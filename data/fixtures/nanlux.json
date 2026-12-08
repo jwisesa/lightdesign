@@ -79,7 +79,16 @@
   "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLUX Catalogue 202608 EN, PDF p.7; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.7; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 5
+   }
+  }
  },
  {
   "id": "nanlux-evoke-150c",
@@ -147,7 +156,21 @@
   "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLUX Catalogue 202608 EN, PDF p.10; filled: size_mm, photometry"
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.10; filled: size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 8
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 8
+   }
+  }
  },
  {
   "id": "nanlux-evoke-600c",
@@ -243,7 +266,21 @@
   "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLUX Catalogue 202608 EN, PDF p.13; filled: size_mm, photometry"
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.13; filled: size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 11
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 11
+   }
+  }
  },
  {
   "id": "nanlux-evoke-900c",
@@ -325,7 +362,21 @@
   "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLUX Catalogue 202608 EN, PDF p.15; filled: watts, size_mm, photometry"
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.15; filled: watts, size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 14
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 14
+   }
+  }
  },
  {
   "id": "nanlux-evoke-1200",
@@ -357,7 +408,9 @@
   "status": null,
   "source_url": "https://groupe-tsf.com/lighting/nanlux-evoke-range/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlux-evoke-1200b",
@@ -439,7 +492,9 @@
   "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLUX Catalogue 202608 EN, PDF p.17; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.17; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlux-evoke-2400b",
@@ -535,7 +590,16 @@
   "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLUX Catalogue 202608 EN, PDF p.19; filled: size_mm, photometry"
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.19; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 18
+   }
+  }
  },
  {
   "id": "nanlux-evoke-5000b",
@@ -631,7 +695,16 @@
   "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLUX Catalogue 202608 EN, PDF p.21; filled: size_mm, photometry"
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.21; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 20
+   }
+  }
  },
  {
   "id": "nanlux-dyno-650c",
@@ -659,7 +732,9 @@
   "status": "current",
   "source_url": "https://punklight.com/product/nanlux-dyno-650c-650w-led-soft-panel/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlux-dyno-1200c",
@@ -687,7 +762,9 @@
   "status": "current",
   "source_url": "https://punklight.com/product/nanlux-dyno-1200c-1200w-led-soft-panel/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlux-tk-140b",
@@ -707,7 +784,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlux/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlux-tk-200",
@@ -727,7 +806,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlux/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlux-tk-280b",
@@ -755,7 +836,9 @@
   "status": null,
   "source_url": "https://punklight.com/product/nanlux-tk-280b-bi-color-soft-panel/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlux-tk-450",
@@ -790,7 +873,9 @@
   "status": null,
   "source_url": "https://punklight.com/product/nanlux-tk-450-daylight-soft-panel/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlux-matrix-2500b",
@@ -858,7 +943,16 @@
   "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLUX Catalogue 202608 EN, PDF p.36; filled: cct, size_mm, photometry"
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.36; filled: cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 35
+   }
+  }
  },
  {
   "id": "nanlux-matrix-2500c",
@@ -926,7 +1020,16 @@
   "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLUX Catalogue 202608 EN, PDF p.36; filled: size_mm, photometry"
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.36; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 35
+   }
+  }
  },
  {
   "id": "nanlite-forza-60-ii",
@@ -961,7 +1064,9 @@
   "status": null,
   "source_url": "https://www.newsshooter.com/2023/01/10/nanlite-forza-60-ii-60b-ii-300-ii-300b-ii-500-ii-500b-ii-announced/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-forza-60b-ii",
@@ -1043,7 +1148,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.8; filled: watts, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.8; filled: watts, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-forza-60c",
@@ -1125,7 +1232,21 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.9; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.9; filled: watts, cct, size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 9
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 6
+   }
+  }
  },
  {
   "id": "nanlite-forza-60cr",
@@ -1207,7 +1328,21 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.9; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.9; filled: watts, cct, size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 9
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 6
+   }
+  }
  },
  {
   "id": "nanlite-forza-150",
@@ -1227,7 +1362,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-forza-150b",
@@ -1309,7 +1446,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.8; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.8; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-forza-200",
@@ -1329,7 +1468,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-forza-300-ii",
@@ -1357,7 +1498,9 @@
   "status": null,
   "source_url": "https://www.newsshooter.com/2023/01/10/nanlite-forza-60-ii-60b-ii-300-ii-300b-ii-500-ii-500b-ii-announced/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-forza-300b-ii",
@@ -1439,7 +1582,16 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.12; filled: watts, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.12; filled: watts, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 12
+   }
+  }
  },
  {
   "id": "nanlite-forza-500-ii",
@@ -1467,7 +1619,9 @@
   "status": "current",
   "source_url": "https://nofilmschool.com/nanlite-pavotube-iixr-forza-ii",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-forza-500b-ii",
@@ -1549,7 +1703,16 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.12; filled: watts, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.12; filled: watts, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 12
+   }
+  }
  },
  {
   "id": "nanlite-forza-720",
@@ -1605,7 +1768,9 @@
   "status": null,
   "source_url": "https://www.newsshooter.com/2022/03/30/nanlite-forza-720-720b/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-forza-720b",
@@ -1659,7 +1824,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.13; filled: size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.13; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fs-60b",
@@ -1741,7 +1908,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.30; filled: photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.30; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fs-150",
@@ -1761,7 +1930,9 @@
   "status": null,
   "source_url": "https://www.cined.com/nanlite-fs-60b-launched-compact-bi-color-studio-light-for-content-creators/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fs-200",
@@ -1781,7 +1952,9 @@
   "status": null,
   "source_url": "https://www.cined.com/nanlite-fs-60b-launched-compact-bi-color-studio-light-for-content-creators/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fs-300",
@@ -1801,7 +1974,9 @@
   "status": null,
   "source_url": "https://www.cined.com/nanlite-fs-60b-launched-compact-bi-color-studio-light-for-content-creators/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fs-150b",
@@ -1883,7 +2058,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.31; filled: size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.31; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fs-200b",
@@ -1965,7 +2142,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.31; filled: size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.31; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fs-300b",
@@ -2047,7 +2226,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.32; filled: size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.32; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fs-300c",
@@ -2129,7 +2310,21 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.32; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.32; filled: watts, cct, size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 29
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 29
+   }
+  }
  },
  {
   "id": "nanlite-fc-60b",
@@ -2211,7 +2406,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.21; filled: size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.21; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fc-120b",
@@ -2293,7 +2490,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.21; filled: size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.21; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fc-120c",
@@ -2375,7 +2574,16 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.22; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.22; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 22
+   }
+  }
  },
  {
   "id": "nanlite-fc-300b",
@@ -2457,7 +2665,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.23; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.23; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fc-500b",
@@ -2539,7 +2749,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.23; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.23; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fc-500c",
@@ -2621,7 +2833,16 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.24; filled: size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.24; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 24
+   }
+  }
  },
  {
   "id": "nanlite-fc-720b",
@@ -2675,7 +2896,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.25; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.25; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-fc-720c",
@@ -2729,7 +2952,21 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.25; filled: cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.25; filled: cct, size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 25
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 19
+   }
+  }
  },
  {
   "id": "nanlite-vela-150b",
@@ -2761,7 +2998,9 @@
   "status": "current",
   "source_url": "https://www.cined.com/nanlite-vela-series-launched-compact-150w-and-300w-all-in-one-spotlights/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-vela-150c",
@@ -2793,7 +3032,9 @@
   "status": "current",
   "source_url": "https://www.cined.com/nanlite-vela-series-launched-compact-150w-and-300w-all-in-one-spotlights/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-vela-300b",
@@ -2832,7 +3073,9 @@
   "status": "current",
   "source_url": "https://www.cined.com/nanlite-vela-series-launched-compact-150w-and-300w-all-in-one-spotlights/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-vela-300c",
@@ -2871,7 +3114,9 @@
   "status": "current",
   "source_url": "https://www.cined.com/nanlite-vela-series-launched-compact-150w-and-300w-all-in-one-spotlights/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-alien-150c",
@@ -2939,7 +3184,21 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.53; filled: size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.53; filled: size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 52
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 52
+   }
+  }
  },
  {
   "id": "nanlite-alien-300c",
@@ -3007,7 +3266,21 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.53; filled: watts, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.53; filled: watts, size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 52
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 52
+   }
+  }
  },
  {
   "id": "nanlite-pavoslim-60b",
@@ -3035,7 +3308,9 @@
   "status": "current",
   "source_url": "https://nanliteus.com/blogs/learn/introducing-nanlite-pavoslim-led-panels-thin-light-bright-fast-and-tough",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-pavoslim-60c",
@@ -3063,7 +3338,16 @@
   "status": "current",
   "source_url": "https://nanliteus.com/blogs/learn/introducing-nanlite-pavoslim-led-panels-thin-light-bright-fast-and-tough",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 45
+   }
+  }
  },
  {
   "id": "nanlite-pavoslim-60cl",
@@ -3131,7 +3415,16 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.46; filled: cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.46; filled: cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 42
+   }
+  }
  },
  {
   "id": "nanlite-pavoslim-120b",
@@ -3159,7 +3452,9 @@
   "status": "current",
   "source_url": "https://nanliteus.com/blogs/learn/introducing-nanlite-pavoslim-led-panels-thin-light-bright-fast-and-tough",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-pavoslim-120c",
@@ -3187,7 +3482,16 @@
   "status": "current",
   "source_url": "https://nanliteus.com/blogs/learn/introducing-nanlite-pavoslim-led-panels-thin-light-bright-fast-and-tough",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 47
+   }
+  }
  },
  {
   "id": "nanlite-pavoslim-240b",
@@ -3255,7 +3559,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.48; filled: cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.48; filled: cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-pavoslim-240c",
@@ -3323,7 +3629,16 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.48; filled: size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.48; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 48
+   }
+  }
  },
  {
   "id": "nanlite-pavoslim-240cl",
@@ -3391,7 +3706,16 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.46; filled: size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.46; filled: size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 42
+   }
+  }
  },
  {
   "id": "nanlite-pavoslim-360c",
@@ -3459,7 +3783,21 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.49; filled: size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.49; filled: size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 43
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 43
+   }
+  }
  },
  {
   "id": "nanlite-600csa",
@@ -3479,7 +3817,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-600dsa",
@@ -3499,7 +3839,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-1200csa",
@@ -3519,7 +3861,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-1200dsa",
@@ -3539,7 +3883,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-mixpad-ii-11c-ii",
@@ -3559,7 +3905,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-mixpad-ii-27c-ii",
@@ -3579,7 +3927,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-mixpanel-60",
@@ -3599,7 +3949,9 @@
   "status": null,
   "source_url": "https://nanlite.com/product?model=fs",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-mixpanel-150",
@@ -3619,7 +3971,9 @@
   "status": null,
   "source_url": "https://nanlite.com/product?model=fs",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-compac-100",
@@ -3639,7 +3993,9 @@
   "status": null,
   "source_url": "https://nanlite.com/product?model=fs",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-compac-100b",
@@ -3659,7 +4015,9 @@
   "status": null,
   "source_url": "https://nanlite.com/product?model=fs",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-compac-68",
@@ -3679,7 +4037,9 @@
   "status": null,
   "source_url": "https://nanlite.com/product?model=fs",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-lumipad-11",
@@ -3699,7 +4059,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-lumipad-25",
@@ -3719,7 +4081,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-miro-30c",
@@ -3739,7 +4103,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-miro-60c",
@@ -3759,7 +4125,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-halo16",
@@ -3779,7 +4147,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-halo18",
@@ -3799,7 +4169,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-halo19",
@@ -3819,7 +4191,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-pavotube-ii-6c",
@@ -3859,7 +4233,9 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.64; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.64; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-pavotube-ii-15c",
@@ -3899,7 +4275,21 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.64; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.64; filled: watts, cct, size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 62
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 62
+   }
+  }
  },
  {
   "id": "nanlite-pavotube-ii-30c",
@@ -3939,7 +4329,21 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.64; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.64; filled: watts, cct, size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 62
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 62
+   }
+  }
  },
  {
   "id": "nanlite-pavotube-ii-6xr",
@@ -3979,7 +4383,21 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, cct, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, cct, size_mm, photometry",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 55
+   },
+   "hsi": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 55
+   }
+  }
  },
  {
   "id": "nanlite-pavotube-ii-15xr",
@@ -4019,7 +4437,16 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 56
+   }
+  }
  },
  {
   "id": "nanlite-pavotube-ii-30xr",
@@ -4059,7 +4486,16 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 56
+   }
+  }
  },
  {
   "id": "nanlite-pavotube-ii-60xr",
@@ -4099,7 +4535,16 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, size_mm, photometry"
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 56
+   }
+  }
  },
  {
   "id": "nanlite-pavotube-t8-7x",
@@ -4139,7 +4584,16 @@
   "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official NANLITE catalogue 2026-05, PDF p.59, technical data; size printed as dia 39 x 1002 mm."
+  "source_note": "Official NANLITE catalogue 2026-05, PDF p.59, technical data; size printed as dia 39 x 1002 mm.",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+    "accessed": "2026-12-09",
+    "page": 57
+   }
+  }
  },
  {
   "id": "nanlite-pavobulb-10c",
@@ -4159,7 +4613,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-litolite-5c",
@@ -4179,7 +4635,9 @@
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-lumo-phone-ring-light",
@@ -4199,7 +4657,9 @@
   "status": "current",
   "source_url": "https://nanliteus.com/shop/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-pico-pocket-led-light",
@@ -4219,7 +4679,9 @@
   "status": "current",
   "source_url": "https://nanliteus.com/shop/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-wand-handheld-light",
@@ -4239,7 +4701,9 @@
   "status": "current",
   "source_url": "https://nanliteus.com/shop/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "nanlite-mixwand-18",
@@ -4259,6 +4723,8 @@
   "status": null,
   "source_url": "https://www.prweb.com/releases/introducing-nanlite-a-brilliant-new-led-brand-is-born-812369059.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  }
 ]

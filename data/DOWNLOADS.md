@@ -147,3 +147,11 @@ Each file's md5 and size were checked; per-file urls and md5s are in data/props_
 | wooden_bookshelf_worn | https://polyhaven.com/a/wooden_bookshelf_worn | 5 | 2777194 | 2026-12-09 |
 | wooden_display_shelves_01 | https://polyhaven.com/a/wooden_display_shelves_01 | 5 | 471129 | 2026-12-09 |
 | worn_metal_rack | https://polyhaven.com/a/worn_metal_rack | 5 | 2009106 | 2026-12-09 |
+
+# Poly Haven HDRIs (data/hdri/, gitignored, CC0-1.0, 1k .hdr, md5 checked)
+
+| Asset | Page | Files | Bytes | Date |
+|---|---|---|---|---|
+| kloofendal_43d_clear_puresky | https://polyhaven.com/a/kloofendal_43d_clear_puresky | 1 | 1184531 | 2026-12-09 |
+| kloofendal_48d_partly_cloudy_puresky | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky | 1 | 1435119 | 2026-12-09 |
+| kloofendal_overcast_puresky | https://polyhaven.com/a/kloofendal_overcast_puresky | 1 | 1174053 | 2026-12-09 |

@@ -14,7 +14,9 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-d/MG6KR.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-mg6k",
@@ -47,7 +49,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-mg4kr",
@@ -79,7 +83,9 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-e/MG4KR.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-mg4k",
@@ -119,7 +125,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5 and p.10; filled: rgb, photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5 and p.10; filled: rgb, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-mg2400bi",
@@ -173,7 +181,9 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_MG2400Bi_CN_EN.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.31, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-b/MG2400Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.31, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-b/MG2400Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-mg1200r",
@@ -206,7 +216,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-mg1200bi",
@@ -238,7 +250,9 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-b/MG1200Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-m1000r",
@@ -320,7 +334,19 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_M1000R.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.63, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.knowled.com/product-b/M1000R.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.63, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.knowled.com/product-b/M1000R.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_M1000R.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_M1000R.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-m600r",
@@ -353,7 +379,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5 and p.17; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5 and p.17; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-m600bi-pro",
@@ -588,7 +616,9 @@
   "status": "current",
   "source_url": "https://stamos.com.gr/en/shop/photo-video/lighting/studio-lights/godox-knowled-m600bi-pro-650w-led-light-2800-6500k-bowens-mount",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-m600bi",
@@ -627,7 +657,9 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-b/M600Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-m600d",
@@ -666,7 +698,9 @@
   "status": "discontinued",
   "source_url": "https://www.cined.com/godox-knowled-m600d-powerful-daylight-cob-light-announced/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-m300r",
@@ -698,7 +732,15 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-e/KNOWLED/M300R.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/product-e/KNOWLED/M300R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-m200d",
@@ -738,7 +780,9 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_M200D_M300D.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.26, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.knowled.com/product-b/1452.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.26, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.knowled.com/product-b/1452.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-m200bi",
@@ -792,7 +836,9 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_M200Bi_M300Bi.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.24, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.knowled.com/product-b/1452.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.24, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.knowled.com/product-b/1452.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-m300d",
@@ -832,7 +878,9 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_M200D_M300D.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.26, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.knowled.com/product-b/1452.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.26, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.knowled.com/product-b/1452.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-m300bi",
@@ -886,7 +934,9 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_M200Bi_M300Bi.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.24, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.knowled.com/product-b/1452.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.24, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.knowled.com/product-b/1452.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ms60bi",
@@ -940,7 +990,9 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_MS60Bi_Spain.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.36, illuminance/spec table, 100% brightness; filled: photometry. Spanish-language manual; printed as approximate averages. Other fields previously from https://www.knowled.com/product-b/MS60R-MS60Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.36, illuminance/spec table, 100% brightness; filled: photometry. Spanish-language manual; printed as approximate averages. Other fields previously from https://www.knowled.com/product-b/MS60R-MS60Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ms60r",
@@ -980,7 +1032,9 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_MS60R.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.79, illuminance table, 100% brightness; filled: photometry. Printed as approximate; table is identical to the RS60R manual. Other fields previously from https://www.knowled.com/product-b/MS60R-MS60Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.79, illuminance table, 100% brightness; filled: photometry. Printed as approximate; table is identical to the RS60R manual. Other fields previously from https://www.knowled.com/product-b/MS60R-MS60Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-p600r-hard-p4",
@@ -1013,7 +1067,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.25; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.25; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-p1200r-hard-p8",
@@ -1046,7 +1102,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.25; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.25; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-p300r",
@@ -1127,7 +1185,19 @@
   "status": null,
   "source_url": "https://www.knowled.com/product-b/P300R-P600R.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/product-b/P300R-P600R.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.knowled.com/product-b/P300R-P600R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-p600r",
@@ -1208,7 +1278,19 @@
   "status": null,
   "source_url": "https://www.knowled.com/product-b/P300R-P600R.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/product-b/P300R-P600R.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.knowled.com/product-b/P300R-P600R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-p1200r-hard-pro",
@@ -1248,7 +1330,19 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard_Pro.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.46, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-e/P1200R-Hard-PRO-P600R-Hard-PRO.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.46, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-e/P1200R-Hard-PRO-P600R-Hard-PRO.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard_Pro.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard_Pro.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-p600r-hard-pro",
@@ -1281,7 +1375,19 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_P600R_Hard_Pro.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.47, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.knowled.com/product-e/P1200R-Hard-PRO-P600R-Hard-PRO.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.47, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.knowled.com/product-e/P1200R-Hard-PRO-P600R-Hard-PRO.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard_Pro.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard_Pro.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-p600r-hard",
@@ -1321,7 +1427,19 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_P600R_Hard.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.43, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-a/P600RHard-P1200RHard.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.43, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-a/P600RHard-P1200RHard.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-p1200r-hard",
@@ -1361,7 +1479,19 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.43, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-a/P600RHard-P1200RHard.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.43, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-a/P600RHard-P1200RHard.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-p600bi-hard",
@@ -1393,7 +1523,9 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-a/P600Bi-Hard.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-pl600-rf",
@@ -1426,7 +1558,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.18; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.18; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-pl1200-rf",
@@ -1459,7 +1593,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.18; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.18; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-am800r",
@@ -1495,7 +1631,19 @@
   "source_url": "https://www.knowled.com/Downloads/KNOWLED_AM800R_CN_EN.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.45, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.knowled.com/product-e/AM800R.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.45, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.knowled.com/product-e/AM800R.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_AM800R_CN_EN.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.knowled.com/product-e/AM800R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-am1600r",
@@ -1531,7 +1679,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.31; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.31; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-f100r",
@@ -1563,7 +1713,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-f200r",
@@ -1595,7 +1747,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-f200sr",
@@ -1627,7 +1781,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-f400r",
@@ -1659,7 +1815,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-f800r",
@@ -1691,7 +1849,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-f200bi",
@@ -1842,7 +2002,9 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-c/2564.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-f400bi",
@@ -1993,7 +2155,9 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-c/2564.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-f600bi",
@@ -2186,7 +2350,9 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-c/2564.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-tp2r",
@@ -2219,7 +2385,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.42; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.42; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-tp4r",
@@ -2252,7 +2420,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.42; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.42; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-tp8r",
@@ -2285,7 +2455,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.42; filled: photometry"
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.42; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-c7r",
@@ -2324,7 +2496,15 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-b/C7R-C10R.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/product-b/C7R-C10R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-c10r",
@@ -2363,7 +2543,15 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-b/C7R-C10R.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/product-b/C7R-C10R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-c5r",
@@ -2409,7 +2597,15 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-a/C5R.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/product-a/C5R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-at200bi",
@@ -2581,7 +2777,9 @@
   "status": "current",
   "source_url": "https://www.knowled.com/product-b/AT200Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ml150-rf",
@@ -2649,7 +2847,15 @@
   "source_url": "https://www.godox.com/Downloads/Godox_ML150-RF_CN_EN.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.43, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/ML150RF.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.43, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/ML150RF.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_ML150-RF_CN_EN.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-sl200-rf",
@@ -2703,7 +2909,19 @@
   "source_url": "https://www.godox.com/Downloads/Godox_SL200RF_SL300RF_CN_EN.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.30, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.godox.com/product-e/SL200RF-SL300RF.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.30, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.godox.com/product-e/SL200RF-SL300RF.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_SL200RF_SL300RF_CN_EN.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/Downloads/Godox_SL200RF_SL300RF_CN_EN.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-sl300-rf",
@@ -2757,7 +2975,19 @@
   "source_url": "https://www.godox.com/Downloads/Godox_SL200RF_SL300RF_CN_EN.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.32, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.godox.com/product-e/SL200RF-SL300RF.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.32, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.godox.com/product-e/SL200RF-SL300RF.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_SL200RF_SL300RF_CN_EN.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/Downloads/Godox_SL200RF_SL300RF_CN_EN.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-ml40bi",
@@ -2811,7 +3041,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_ML40Bi_CN_EN.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.20, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/ML40Bi-ML40R.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.20, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/ML40Bi-ML40R.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ml40r",
@@ -2865,7 +3097,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_ML40R_CN_EN.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.23, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/ML40Bi-ML40R.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.23, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/ML40Bi-ML40R.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-fl15bi",
@@ -2897,7 +3131,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LED/FL15Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-rs100bi",
@@ -2951,7 +3187,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_RS100Bi_CN_EN.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.31, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/RS100Bi-RS100R.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.16 (no usable illuminance-at-distance figure there); 28,600 lux headline not split between Bi and R, so not used; filled: cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Official Godox manual, PDF p.31, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/RS100Bi-RS100R.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.16 (no usable illuminance-at-distance figure there); 28,600 lux headline not split between Bi and R, so not used; filled: cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-rs100r",
@@ -3005,7 +3243,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_RS100R_CN_EN.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.37, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/RS100Bi-RS100R.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.16 (no usable illuminance-at-distance figure there); 28,600 lux headline not split between Bi and R, so not used; filled: cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Official Godox manual, PDF p.37, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/RS100Bi-RS100R.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.16 (no usable illuminance-at-distance figure there); 28,600 lux headline not split between Bi and R, so not used; filled: cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ml80bi",
@@ -3037,7 +3277,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LED/ML80Bi-ML150Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ml150bi",
@@ -3069,7 +3311,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LED/ML80Bi-ML150Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ml100r",
@@ -3123,7 +3367,19 @@
   "source_url": "https://www.godox.com/Downloads/Godox_ML100R.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.48, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/ML100R.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.48, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/ML100R.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_ML100R.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/product-e/LED/ML100R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-ml100bi",
@@ -3156,7 +3412,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.6; filled: photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.6; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ml60ii-bi",
@@ -3189,7 +3447,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.5; filled: photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.5; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-rs60bi",
@@ -3243,7 +3503,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_RS60Bi.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.55, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-b/RS60Bi-RS60R.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.55, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-b/RS60Bi-RS60R.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-rs60r",
@@ -3280,7 +3542,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_RS60R.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.63, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-b/RS60Bi-RS60R.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.63, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-b/RS60Bi-RS60R.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl150iii",
@@ -3312,7 +3576,9 @@
   "status": "current",
   "source_url": "https://www.godox.co.za/product/godox-sl150iii/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl150iiibi",
@@ -3366,7 +3632,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230608/1686195030631446.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl200iii",
@@ -3406,7 +3674,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230608/1686194985473718.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl200iiibi",
@@ -3460,7 +3730,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230608/1686195030631446.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl300iii",
@@ -3500,7 +3772,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230608/1686194985473718.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl300iiibi",
@@ -3554,7 +3828,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230302/1677736142994956.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; the table heads this column \"SL200IIIBi\" a second time, read as SL300IIIBi from its position and 330W; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; the table heads this column \"SL200IIIBi\" a second time, read as SL300IIIBi from its position and 330W; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl60iid",
@@ -3586,7 +3862,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/SL60II.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl60iibi",
@@ -3618,7 +3896,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/SL60II.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl100d",
@@ -3651,7 +3931,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.11; filled: watts, cct, rgb, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.11; filled: watts, cct, rgb, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl100bi",
@@ -3684,7 +3966,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230225/1677298928335653.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Printed as maximum; CCT not stated. Other fields previously from https://www.godox.com/product-d/SL100D-SL100Bi.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.11 (no usable illuminance-at-distance figure there); filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Printed as maximum; CCT not stated. Other fields previously from https://www.godox.com/product-d/SL100D-SL100Bi.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.11 (no usable illuminance-at-distance figure there); filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl150r",
@@ -3731,7 +4015,19 @@
   "source_url": "https://www.godox.com/static/upload/file/20231116/1700126849360213.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-d/LED-SL150R/SL300R.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-d/LED-SL150R/SL300R.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_SL300R.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/Downloads/Godox_SL300R.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-sl300r",
@@ -3778,7 +4074,19 @@
   "source_url": "https://www.godox.com/Downloads/Godox_SL300R.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.11, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-d/LED-SL150R/SL300R.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.11, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-d/LED-SL150R/SL300R.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_SL300R.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/Downloads/Godox_SL300R.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-sz300r",
@@ -3832,7 +4140,15 @@
   "source_url": "https://www.godox.com/static/upload/file/20230714/1689299183595059.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.12, illuminance/spec table, 100% brightness; filled: photometry. Zoom position not stated; printed as average values. Other fields previously from https://www.godox.com/product-a/SZ300R.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.12, illuminance/spec table, 100% brightness; filled: photometry. Zoom position not stated; printed as average values. Other fields previously from https://www.godox.com/product-a/SZ300R.html (2026-12-08).",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-a/SZ300R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-vl150ii",
@@ -3865,7 +4181,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230616/1686885710860476.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VLII.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VLII.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-vl200ii",
@@ -3898,7 +4216,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230616/1686885710860476.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VLII.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VLII.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-vl300ii",
@@ -3931,7 +4251,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230616/1686885710860476.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.12, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VLII.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.12, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VLII.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ul150ii",
@@ -3971,7 +4293,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230425/1682387081956871.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.18, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-a/UL150II-UL150IIBi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.18, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-a/UL150II-UL150IIBi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ul150iibi",
@@ -4025,7 +4349,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230614/1686731582577301.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.19, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-a/UL150II-UL150IIBi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.19, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-a/UL150II-UL150IIBi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sl60",
@@ -4051,7 +4377,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230308/1678245336540885.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.6, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Value is for SL60W (white version). Other fields previously from https://www.godox.com/product-d/SL60.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.6, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Value is for SL60W (white version). Other fields previously from https://www.godox.com/product-d/SL60.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-vl150",
@@ -4084,7 +4412,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230226/1677395219375156.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VL300-VL200-VL150.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VL300-VL200-VL150.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-vl200",
@@ -4117,7 +4447,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230226/1677395219375156.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VL300-VL200-VL150.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VL300-VL200-VL150.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-vl300",
@@ -4150,7 +4482,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230226/1677395219375156.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VL300-VL200-VL150.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VL300-VL200-VL150.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sz150r",
@@ -4183,7 +4517,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230417/1681717515977563.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.13, illuminance/spec table, 100% brightness; filled: photometry. Printed as max/min diffused focal length, approximate; CCT not stated. Other fields previously from https://www.godox.com/product-d/SZ150R-2.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.13, illuminance/spec table, 100% brightness; filled: photometry. Printed as max/min diffused focal length, approximate; CCT not stated. Other fields previously from https://www.godox.com/product-d/SZ150R-2.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sz200bi",
@@ -4209,7 +4545,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230225/1677318920188715.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.13, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Printed as maximum, approximate; zoom and CCT not stated. Other fields previously from https://www.godox.com/product-d/SZ200Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.13, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Printed as maximum, approximate; zoom and CCT not stated. Other fields previously from https://www.godox.com/product-d/SZ200Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ml60bi",
@@ -4235,7 +4573,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20240911/1726039351984642.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.19, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. From the German section; approximate; CCT not stated. Other fields previously from https://www.godox.com/product-d/ML60Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.19, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. From the German section; approximate; CCT not stated. Other fields previously from https://www.godox.com/product-d/ML60Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ml60",
@@ -4261,7 +4601,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20240911/1726039226615823.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Approximate. Other fields previously from https://www.godox.com/product-d/ML60.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Approximate. Other fields previously from https://www.godox.com/product-d/ML60.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ml30",
@@ -4294,7 +4636,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230225/1677297571270087.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.12, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/ML30-ML30Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.12, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/ML30-ML30Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ml30bi",
@@ -4341,7 +4685,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230406/1680770091225645.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.14, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/ML30-ML30Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.14, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/ML30-ML30Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ul150",
@@ -4367,7 +4713,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230226/1677392316508988.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.7, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Approximate. Other fields previously from https://www.godox.com/product-d/UL150.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.7, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Approximate. Other fields previously from https://www.godox.com/product-d/UL150.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ul60",
@@ -4393,7 +4741,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230226/1677391097585180.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Approximate. Other fields previously from https://www.godox.com/product-d/UL60-UL60Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Approximate. Other fields previously from https://www.godox.com/product-d/UL60-UL60Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ul60bi",
@@ -4440,7 +4790,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230424/1682305108313239.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/UL60-UL60Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/UL60-UL60Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-s60",
@@ -4480,7 +4832,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230308/1678245240381756.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.15, illuminance/spec table, 100% brightness; filled: photometry. Spec table, approximate; zoom 6-55 degrees. Other fields previously from https://www.godox.com/product-a/S60-S60Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.15, illuminance/spec table, 100% brightness; filled: photometry. Spec table, approximate; zoom 6-55 degrees. Other fields previously from https://www.godox.com/product-a/S60-S60Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-s60bi",
@@ -4715,7 +5069,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/S60-S60Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-s30",
@@ -4748,7 +5104,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230225/1677298803981993.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.8, illuminance/spec table, 100% brightness; filled: photometry. Spec table, approximate; zoom 6-55 degrees. Other fields previously from https://www.godox.com/product-d/S30.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.8, illuminance/spec table, 100% brightness; filled: photometry. Spec table, approximate; zoom 6-55 degrees. Other fields previously from https://www.godox.com/product-d/S30.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-le200r",
@@ -4776,7 +5134,19 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-le300r",
@@ -4804,7 +5174,19 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-le600r",
@@ -4832,7 +5214,19 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-le200d",
@@ -4865,7 +5259,9 @@
   "source_url": "https://www.godox.com/Downloads/LITEMONS_LE200D.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.16, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-d/LITEMONS/LE200D.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.16, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-d/LITEMONS/LE200D.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-le200bi",
@@ -4898,7 +5294,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.49; filled: photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.49; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-le300bi",
@@ -4931,7 +5329,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.49; filled: photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.49; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-le600bi",
@@ -4985,7 +5385,9 @@
   "source_url": "https://www.godox.com/Downloads/LITEMONS_LE200Bi_LE300Bi_LE600Bi.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.34, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-e/LITEMONS/LE200Bi-LE300Bi-LE600Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.34, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-e/LITEMONS/LE200Bi-LE300Bi-LE600Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-la600bi",
@@ -5013,7 +5415,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LITEMONS/LA600R-LA600Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-la600r",
@@ -5067,7 +5471,9 @@
   "source_url": "https://www.godox.com/Downloads/LITEMONS_LA600R.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.43, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-e/LITEMONS/LA600R-LA600Bi.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.49 (no usable illuminance-at-distance figure there); size converted from inches; filled: watts, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Official Godox manual, PDF p.43, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-e/LITEMONS/LA600R-LA600Bi.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.49 (no usable illuminance-at-distance figure there); size converted from inches; filled: watts, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-la150r",
@@ -5091,7 +5497,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-la200r",
@@ -5115,7 +5523,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-la300r",
@@ -5148,7 +5558,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.50; filled: photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.50; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-la300bi",
@@ -5202,7 +5614,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20240826/1724651555998964.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.38, illuminance/spec table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.38, illuminance/spec table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-la150d",
@@ -5235,7 +5649,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230629/1688029991717253.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/LA.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/LA.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-la200d",
@@ -5261,7 +5677,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.51; filled: photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.51; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-la150bi",
@@ -5308,7 +5726,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230629/1688029991717253.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.11-12, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/LA.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.11-12, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/LA.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-la200bi",
@@ -5355,7 +5775,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230629/1688029991717253.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.12, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/LA.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.12, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/LA.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lc30d",
@@ -5388,7 +5810,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230317/1679040300769885.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.8, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Other fields previously from https://www.godox.com/product-b/LC30D-LC30Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.8, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Other fields previously from https://www.godox.com/product-b/LC30D-LC30Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lc30bi",
@@ -5428,7 +5852,9 @@
   "source_url": "https://www.godox.com/static/upload/file/20230317/1679040300769885.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.8, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Other fields previously from https://www.godox.com/product-b/LC30D-LC30Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.8, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Other fields previously from https://www.godox.com/product-b/LC30D-LC30Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-sr20r",
@@ -5460,7 +5886,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LITEMONS/SR20R.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lp800bi",
@@ -5500,7 +5928,9 @@
   "source_url": "https://www.godox.com/Downloads/LITEMONS_LP800Bi.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.14, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-e/LITEMONS/LP800Bi.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.14, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-e/LITEMONS/LP800Bi.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-c30bi",
@@ -5533,7 +5963,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.54; filled: watts, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.54; filled: watts, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-c30r",
@@ -5566,7 +5998,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.54; filled: watts, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.54; filled: watts, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lp400r",
@@ -5590,7 +6024,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-b/LP-Series.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lp400bi",
@@ -5630,7 +6066,9 @@
   "source_url": "https://www.godox.com/Downloads/LITEMONS_LP400Bi_LP600Bi_CN_EN.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.28, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-b/LP-Series.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.28, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-b/LP-Series.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lp600r",
@@ -5654,7 +6092,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-b/LP-Series.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lp600bi",
@@ -5694,7 +6134,9 @@
   "source_url": "https://www.godox.com/Downloads/LITEMONS_LP400Bi_LP600Bi_CN_EN.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.29, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-b/LP-Series.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.29, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-b/LP-Series.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lp1200r",
@@ -5734,7 +6176,9 @@
   "source_url": "https://www.godox.com/Downloads/LITEMONS_LP1200R.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official Godox manual, PDF p.27, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-b/LP-Series.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.27, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-b/LP-Series.html (2026-12-08).",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lp1200bi",
@@ -5758,7 +6202,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-b/LP-Series.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led6r",
@@ -5791,7 +6237,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.55; filled: watts, cct, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.55; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led6bi",
@@ -5824,7 +6272,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.55; filled: watts, cct, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.55; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-f7-300r",
@@ -5841,7 +6291,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/F7-300R.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-f7-120d",
@@ -5858,7 +6310,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LED-F7-120.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-f7-120bi",
@@ -5875,7 +6329,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LED-F7-120.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-dl330bi",
@@ -5892,7 +6348,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/DL330Bi-DL625Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-dl625bi",
@@ -5909,7 +6367,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/DL330Bi-DL625Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-op200r",
@@ -5926,7 +6386,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/OP200R-OP200Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-op200bi",
@@ -5943,7 +6405,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/OP200R-OP200Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-p120d",
@@ -5960,7 +6424,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LED-P120D-P120Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-p120bi",
@@ -5977,7 +6443,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LED-P120D-P120Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-p200bi",
@@ -5994,7 +6462,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/P200Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-tl180",
@@ -6124,7 +6594,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-b/TL180.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-tl120",
@@ -6254,7 +6726,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-c/TL120.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-tl30",
@@ -6279,7 +6753,9 @@
   "source_url": "https://www.godox.com/product-d/TL30.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.30 (no usable illuminance-at-distance figure there); 740 lux listed without distance; filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.30 (no usable illuminance-at-distance figure there); 740 lux listed without distance; filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-tl60",
@@ -6304,7 +6780,9 @@
   "source_url": "https://www.godox.com/product-d/TL60.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.30 (no usable illuminance-at-distance figure there); 1500 lux listed without distance; filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.30 (no usable illuminance-at-distance figure there); 1500 lux listed without distance; filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lc500r-air",
@@ -6336,7 +6814,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LED/LC500RAir-LR150Air.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lr150-air",
@@ -6368,7 +6848,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LED/LC500RAir-LR150Air.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lc1000bi",
@@ -6392,7 +6874,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-b/LED/LC1000Bi-LC1000R.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lc1000r",
@@ -6416,7 +6900,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-b/LED/LC1000Bi-LC1000R.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lc500-mini",
@@ -6440,7 +6926,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/LED-LC500mini.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lc500r-mini",
@@ -6473,7 +6961,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.35; filled: photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.35; filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lc500r",
@@ -6498,7 +6988,9 @@
   "source_url": "https://www.godox.com/product-d/LC500R.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.35 (no usable illuminance-at-distance figure there); 5800 lux listed without distance; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.35 (no usable illuminance-at-distance figure there); 5800 lux listed without distance; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lc500",
@@ -6531,7 +7023,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.35; filled: watts, cct, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.35; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-litewafer-up150r",
@@ -6563,7 +7057,19 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/UP150R.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-e/UP150R.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/product-e/UP150R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-fl100r",
@@ -6586,7 +7092,19 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-fl200r",
@@ -6609,7 +7127,19 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-fl200sr",
@@ -6632,7 +7162,19 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-p260c-pro",
@@ -6656,7 +7198,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/P260CPro.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-fh50bi",
@@ -6680,7 +7224,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/FH50Bi-FH50R.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-fh50r",
@@ -6704,7 +7250,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/FH50Bi-FH50R.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ldx50bi",
@@ -6728,7 +7276,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/2524.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ldx50r",
@@ -6752,7 +7302,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/2524.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ldx100bi",
@@ -6776,7 +7328,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/2524.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ldx100r",
@@ -6800,7 +7354,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/2524.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led170ii",
@@ -6817,7 +7373,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LED170II-LED308II.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led308ii",
@@ -6834,7 +7392,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LED170II-LED308II.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led1000bi-ii",
@@ -6881,7 +7441,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.23; filled: watts, cct, rgb, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.23; filled: watts, cct, rgb, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led1000d-ii",
@@ -6914,7 +7476,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.23; filled: watts, cct, rgb, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.23; filled: watts, cct, rgb, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ledp260",
@@ -6931,7 +7495,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LEDP260.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ledp120",
@@ -6948,7 +7514,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LEDP120.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-fl60",
@@ -6965,7 +7533,9 @@
   "status": null,
   "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-fl100",
@@ -6982,7 +7552,9 @@
   "status": null,
   "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-fl150s",
@@ -7006,7 +7578,9 @@
   "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.26 (no usable illuminance-at-distance figure there); table gives only \"<4300 lux\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.26 (no usable illuminance-at-distance figure there); table gives only \"<4300 lux\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-fl150r",
@@ -7030,7 +7604,9 @@
   "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.26 (no usable illuminance-at-distance figure there); table gives only \"<4300 lux\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.26 (no usable illuminance-at-distance figure there); table gives only \"<4300 lux\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ldp8d",
@@ -7047,7 +7623,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/2387.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ldp8bi",
@@ -7064,7 +7642,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/2387.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ldp18d",
@@ -7081,7 +7661,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/2387.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ldp18bi",
@@ -7098,7 +7680,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/2387.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ld75r",
@@ -7115,7 +7699,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ld150r",
@@ -7132,7 +7718,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ld150rs",
@@ -7149,7 +7737,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led500l",
@@ -7166,7 +7756,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/LED500L-LED500LR.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led500lr",
@@ -7183,7 +7775,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/LED500L-LED500LR.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led36",
@@ -7200,7 +7794,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led64",
@@ -7217,7 +7813,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led126",
@@ -7234,7 +7832,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-led170",
@@ -7251,7 +7851,9 @@
   "status": "discontinued",
   "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-es30",
@@ -7381,7 +7983,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/ES30.html",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-es45",
@@ -7414,7 +8018,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.41; filled: watts, cct, rgb, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.41; filled: watts, cct, rgb, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-wt25d",
@@ -7438,7 +8044,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-c/Dive-Light.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-wt40d",
@@ -7462,7 +8070,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-c/Dive-Light.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-wt60d",
@@ -7486,7 +8096,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-c/Dive-Light.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-wt25r",
@@ -7510,7 +8122,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-c/Dive-Light.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-wt40r",
@@ -7534,7 +8148,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-c/Dive-Light.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-wt60r",
@@ -7558,7 +8174,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-c/Dive-Light.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lt1",
@@ -7579,7 +8197,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LT1.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ma5r",
@@ -7603,7 +8223,15 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-a/MA5R.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://www.godox.com/product-a/MA5R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-r1",
@@ -7636,7 +8264,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46; filled: watts, cct, rgb, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46; filled: watts, cct, rgb, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-m1",
@@ -7661,7 +8291,9 @@
   "source_url": "https://www.godox.com/product-d/M1.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46 (no usable illuminance-at-distance figure there); 1700 lux listed without distance; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46 (no usable illuminance-at-distance figure there); 1700 lux listed without distance; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ledm32",
@@ -7686,7 +8318,9 @@
   "source_url": "https://www.godox.com/product-d/LEDM32.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46 (no usable illuminance-at-distance figure there); table gives only \">120\", a lower bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46 (no usable illuminance-at-distance figure there); table gives only \">120\", a lower bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ledm150",
@@ -7719,7 +8353,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46; filled: watts, cct, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-cl10",
@@ -7736,7 +8372,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/CL10.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lr120",
@@ -7769,7 +8407,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.41; filled: watts, cct, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.41; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lr150",
@@ -7802,7 +8442,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.41; filled: watts, cct, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.41; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lr160",
@@ -7827,7 +8469,9 @@
   "source_url": "https://www.godox.com/product-d/LR160.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.42 (no usable illuminance-at-distance figure there); table gives only \"Below 400\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.42 (no usable illuminance-at-distance figure there); table gives only \"Below 400\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-lr180",
@@ -7860,7 +8504,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.42; filled: watts, cct, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.42; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-wl4b",
@@ -7893,7 +8539,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.43; filled: watts, cct, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.43; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-wl8p",
@@ -7940,7 +8588,9 @@
   "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.43; filled: watts, cct, size_mm, photometry"
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.43; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ring72",
@@ -7957,7 +8607,9 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/RING72-5.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "godox-ring48",
@@ -7977,6 +8629,8 @@
   "status": "current",
   "source_url": "https://www.godox.com/product-d/Ring48-15.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  }
 ]

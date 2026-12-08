@@ -64,7 +64,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/storm-80c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-storm-400x",
@@ -145,7 +147,15 @@
   "status": "current",
   "source_url": "https://aputure.com/products/storm-400x",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://aputure.com/products/storm-400x",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-storm-700x",
@@ -240,7 +250,15 @@
   "status": "current",
   "source_url": "https://aputure.com/products/storm-700x",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://aputure.com/products/storm-700x",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-storm-1000c",
@@ -321,7 +339,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/storm-1000c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-storm-1200x",
@@ -458,7 +478,15 @@
   "status": "current",
   "source_url": "https://aputure.com/products/storm-1200x",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://aputure.com/products/storm-1200x",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-storm-xt52",
@@ -553,7 +581,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/storm-xt52",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-storm-cs32",
@@ -606,7 +636,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/storm-cs32",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-electro-storm-cs15",
@@ -687,7 +719,9 @@
   "status": null,
   "source_url": "https://aputure.com/products/electro-storm-cs15",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-electro-storm-xt26",
@@ -768,7 +802,15 @@
   "status": "discontinued",
   "source_url": "https://aputure.com/products/electro-storm-xt26",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://aputure.com/products/electro-storm-xt26",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-ls-1200d-pro",
@@ -835,7 +877,9 @@
   "status": "discontinued",
   "source_url": "https://aputure.com/products/ls-1200d-pro",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-600d-pro",
@@ -888,7 +932,9 @@
   "status": "discontinued",
   "source_url": "https://aputure.com/products/ls-600d-pro",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-600d",
@@ -941,7 +987,9 @@
   "status": null,
   "source_url": "https://aputure.com/products/ls-600d",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-600x-pro",
@@ -1022,7 +1070,9 @@
   "status": "discontinued",
   "source_url": "https://aputure.com/products/ls-600x-pro",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-600c-pro",
@@ -1104,7 +1154,9 @@
   "source_url": "https://help.aputure.com/en/ls600c-pro/photometrics-technical-specifications",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Aputure Help Center web page \"LS 600c Pro Photometrics & Technical Specifications\", photometrics table (web page, no page number); size is lamp head without yoke; filled: watts, cct, size_mm, photometry"
+  "source_note": "Aputure Help Center web page \"LS 600c Pro Photometrics & Technical Specifications\", photometrics table (web page, no page number); size is lamp head without yoke; filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-600c-pro-ii",
@@ -1185,7 +1237,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/ls-600c-pro-ii",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-300d-ii",
@@ -1238,7 +1292,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/ls-300d-ii",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-300x",
@@ -1291,7 +1347,9 @@
   "status": "discontinued",
   "source_url": "https://aputure.com/products/ls-300x",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-c300d-ii",
@@ -1338,7 +1396,9 @@
   "source_url": "https://docs.aputure.com/hubfs/Knowledge%20Base/Aputure/LS%20300d%20II/All%20files/LS-C300d-II_Product_Manual_EN.pdf",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Aputure LS C300d II Product Manual, PDF p.21 (printed 20); size converted from cm (L*W*H); filled: watts, cct, size_mm, photometry"
+  "source_note": "Aputure LS C300d II Product Manual, PDF p.21 (printed 20); size converted from cm (L*W*H); filled: watts, cct, size_mm, photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-c120d-ii",
@@ -1392,7 +1452,9 @@
   "source_url": "https://help.aputure.com/en/modifiers/spotlight-mount",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Aputure Help Center web page \"Spotlight Mount\", specifications table, 1 m rows (web page, no page number); filled: photometry"
+  "source_note": "Aputure Help Center web page \"Spotlight Mount\", specifications table, 1 m rows (web page, no page number); filled: photometry",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-60d",
@@ -1431,7 +1493,9 @@
   "status": "discontinued",
   "source_url": "https://aputure.com/products/ls-60d",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-60x",
@@ -1484,7 +1548,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/ls-60x",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-mini-20d",
@@ -1519,7 +1585,9 @@
   "status": null,
   "source_url": "https://www.newsshooter.com/2017/12/19/aputure-ls-mini20d-review/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-mini-20c",
@@ -1539,7 +1607,9 @@
   "status": null,
   "source_url": "https://www.newsshooter.com/2017/12/19/aputure-ls-mini20d-review/",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-nova-ii-2x1",
@@ -1606,7 +1676,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/nova-ii-2x1",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-nova-ii-1x1",
@@ -1659,7 +1731,15 @@
   "status": "current",
   "source_url": "https://aputure.com/products/nova-ii-1x1",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://aputure.com/products/nova-ii-1x1",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-nova-9-2x1",
@@ -1740,7 +1820,15 @@
   "status": "current",
   "source_url": "https://aputure.com/products/nova-9-2x1",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://aputure.com/products/nova-9-2x1",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-nova-p300c",
@@ -1779,7 +1867,19 @@
   "status": "discontinued",
   "source_url": "https://aputure.com/products/nova-p300c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://aputure.com/products/nova-p300c",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://aputure.com/products/nova-p300c",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-nova-p600c",
@@ -1814,7 +1914,19 @@
   "status": "discontinued",
   "source_url": "https://aputure.com/products/nova-p600c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://aputure.com/products/nova-p600c",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://aputure.com/products/nova-p600c",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-infinibar-pb3",
@@ -1867,7 +1979,19 @@
   "status": "current",
   "source_url": "https://aputure.com/products/infinibar-pb3",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://aputure.com/products/infinibar-pb3",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://aputure.com/products/infinibar-pb3",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-infinibar-pb6",
@@ -1920,7 +2044,19 @@
   "status": "current",
   "source_url": "https://aputure.com/products/infinibar-pb6",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://aputure.com/products/infinibar-pb6",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://aputure.com/products/infinibar-pb6",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-infinibar-pb12",
@@ -1973,7 +2109,19 @@
   "status": "current",
   "source_url": "https://aputure.com/products/infinibar-pb12",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://aputure.com/products/infinibar-pb12",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://aputure.com/products/infinibar-pb12",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-mc",
@@ -2019,7 +2167,15 @@
   "status": "current",
   "source_url": "https://aputure.com/products/mc",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://aputure.com/products/mc",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-mc-pro",
@@ -2114,7 +2270,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/mc-pro",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-mt-pro",
@@ -2167,7 +2325,19 @@
   "status": "current",
   "source_url": "https://aputure.com/products/mt-pro",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://aputure.com/products/mt-pro",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://aputure.com/products/mt-pro",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "aputure-accent-b7c",
@@ -2206,7 +2376,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/accent-b7c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-infinimat-1x2",
@@ -2483,7 +2655,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/aputure-infinimat-1x2-with-clear-softbox",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-infinimat-1x4",
@@ -2760,7 +2934,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/aputure-infinimat-1x4-with-clear-softbox",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-infinimat-2x4",
@@ -3037,7 +3213,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/aputure-infinimat-2x4-with-clear-softbox",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-infinimat-4x4",
@@ -3314,7 +3492,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/aputure-infinimat-4x4-with-clear-softbox",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-infinimat-8x8",
@@ -3479,7 +3659,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/aputure-infinimat-8x8-with-clear-softbox",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-infinimat-20x20",
@@ -3644,7 +3826,9 @@
   "status": "current",
   "source_url": "https://aputure.com/products/aputure-infinimat-20x20-with-clear-softbox",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-amaran-hr672",
@@ -3661,7 +3845,9 @@
   "status": null,
   "source_url": "https://aputure.com/products/hr-672",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-amaran-al-f7",
@@ -3678,7 +3864,9 @@
   "status": null,
   "source_url": "https://www.bhphotovideo.com/c/product/1400467-REG/aputure_amaran_al_f7_on_camera_led.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-amaran-al-528s",
@@ -3695,7 +3883,9 @@
   "status": null,
   "source_url": "https://www.bhphotovideo.com/c/product/1146129-REG/aputure_amaran_al_528s_daylight_led.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-amaran-tri-8",
@@ -3712,7 +3902,9 @@
   "status": null,
   "source_url": "https://www.adorama.com/aputri8ca.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-1c",
@@ -3729,7 +3921,9 @@
   "status": null,
   "source_url": "https://www.bhphotovideo.com/c/product/1172655-REG/aputure_ls1cv_light_storm_ls_1c.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "aputure-ls-1s",
@@ -3746,7 +3940,9 @@
   "status": null,
   "source_url": "https://www.bhphotovideo.com/c/product/1287572-REG/aputure_ls1ss_light_storm_ls_1s.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-ray-60c",
@@ -3778,7 +3974,9 @@
   "status": "current",
   "source_url": "https://amarancreators.com/pages/amaran-ray-60c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-ray-120c",
@@ -3810,7 +4008,9 @@
   "status": "current",
   "source_url": "https://amarancreators.com/pages/amaran-ray-120c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-ray-360c",
@@ -3842,7 +4042,9 @@
   "status": "current",
   "source_url": "https://amarancreators.com/pages/amaran-ray-360c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-ray-660c",
@@ -3874,7 +4076,9 @@
   "status": "current",
   "source_url": "https://amarancreators.com/pages/amaran-ray-660c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-halo-60x",
@@ -3934,7 +4138,9 @@
   "status": "current",
   "source_url": "https://help.amarancreators.com/en/amaran-halo-60x-100x/specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-halo-100x",
@@ -3994,7 +4200,9 @@
   "status": "current",
   "source_url": "https://help.amarancreators.com/en/amaran-halo-60x-100x/specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-halo-200x",
@@ -4054,7 +4262,9 @@
   "status": "current",
   "source_url": "https://help.amarancreators.com/en/amaran-halo-200x-300x-600x/specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-halo-300x",
@@ -4114,7 +4324,9 @@
   "status": "current",
   "source_url": "https://help.amarancreators.com/en/amaran-halo-200x-300x-600x/specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-halo-600x",
@@ -4174,7 +4386,9 @@
   "status": "current",
   "source_url": "https://help.amarancreators.com/en/amaran-halo-200x-300x-600x/specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-150c",
@@ -4255,7 +4469,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-150c-300c/photometrics-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-300c",
@@ -4336,7 +4552,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-150c-300c/photometrics-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-100x-s",
@@ -4389,7 +4607,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-200x-s",
@@ -4442,7 +4662,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-100d-s",
@@ -4481,7 +4703,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-100ds-200ds/photometrics-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-200d-s",
@@ -4520,7 +4744,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-100ds-200ds/photometrics-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-cob-60x-s",
@@ -4573,7 +4799,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-60xs/photometrics-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-cob-60d-s",
@@ -4612,7 +4840,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-60ds/photometrics-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-100d",
@@ -4640,7 +4870,9 @@
   "status": null,
   "source_url": "https://www.provideocoalition.com/aputures-new-budget-friendly-amaran-leds/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-100x",
@@ -4668,7 +4900,9 @@
   "status": null,
   "source_url": "https://www.provideocoalition.com/aputures-new-budget-friendly-amaran-leds/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-200d",
@@ -4696,7 +4930,9 @@
   "status": null,
   "source_url": "https://www.provideocoalition.com/aputures-new-budget-friendly-amaran-leds/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-200x",
@@ -4724,7 +4960,9 @@
   "status": null,
   "source_url": "https://www.provideocoalition.com/aputures-new-budget-friendly-amaran-leds/",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "third_party",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-cob-60d",
@@ -4741,7 +4979,9 @@
   "status": null,
   "source_url": "https://amarancreators.com/sitemap/products/1.xml",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-cob-60x",
@@ -4758,7 +4998,9 @@
   "status": null,
   "source_url": "https://amarancreators.com/sitemap/products/1.xml",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-ace-25c",
@@ -4790,7 +5032,9 @@
   "status": "current",
   "source_url": "https://amarancreators.com/pages/amaran-ace-25c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-ace-25x",
@@ -4822,7 +5066,9 @@
   "status": "current",
   "source_url": "https://amarancreators.com/pages/amaran-ace-25x",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-pano-60c",
@@ -4854,7 +5100,9 @@
   "status": "current",
   "source_url": "https://amarancreators.com/pages/amaran-pano-60c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-pano-120c",
@@ -4886,7 +5134,9 @@
   "status": "current",
   "source_url": "https://amarancreators.com/pages/amaran-pano-120c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-verge",
@@ -4914,7 +5164,9 @@
   "status": "current",
   "source_url": "https://amarancreators.com/pages/amaran-verge",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-verge-max",
@@ -4942,7 +5194,9 @@
   "status": "current",
   "source_url": "https://amarancreators.com/pages/amaran-verge",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-go",
@@ -4974,7 +5228,9 @@
   "status": "current",
   "source_url": "https://amarancreators.com/pages/amaran-go",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-p60c",
@@ -5013,7 +5269,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-p60c-p60x/photometrics-and-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-p60x",
@@ -5052,7 +5310,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-p60c-p60x/photometrics-and-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-f21x",
@@ -5101,7 +5361,9 @@
   "status": "current",
   "source_url": "https://help.amarancreators.com/en/amaran-flexible-lights/photometrics-and-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-f21c",
@@ -5150,7 +5412,9 @@
   "status": "current",
   "source_url": "https://help.amarancreators.com/en/amaran-flexible-lights/photometrics-and-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-f22x",
@@ -5199,7 +5463,9 @@
   "status": "current",
   "source_url": "https://help.amarancreators.com/en/amaran-flexible-lights/photometrics-and-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-f22c",
@@ -5227,7 +5493,19 @@
   "status": "current",
   "source_url": "https://amarancreators.com/products/amaran-f22c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://amarancreators.com/products/amaran-f22c",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://amarancreators.com/products/amaran-f22c",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "amaran-amaran-pt1c",
@@ -5266,7 +5544,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-pixel-tubes/photometrics-technical-specifications-amaran-pixel-tube",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-pt2c",
@@ -5305,7 +5585,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-pixel-tubes/photometrics-technical-specifications-amaran-pixel-tube",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-pt4c",
@@ -5344,7 +5626,9 @@
   "status": null,
   "source_url": "https://help.amarancreators.com/en/amaran-pixel-tubes/photometrics-technical-specifications-amaran-pixel-tube",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "amaran-amaran-t2c",
@@ -5372,7 +5656,19 @@
   "status": "current",
   "source_url": "https://amarancreators.com/products/amaran-t2c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://amarancreators.com/products/amaran-t2c",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://amarancreators.com/products/amaran-t2c",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "amaran-amaran-t4c",
@@ -5400,7 +5696,19 @@
   "status": "current",
   "source_url": "https://amarancreators.com/products/amaran-t4c",
   "accessed": "2026-12-08",
-  "confidence": "datasheet"
+  "confidence": "datasheet",
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://amarancreators.com/products/amaran-t4c",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://amarancreators.com/products/amaran-t4c",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "amaran-amaran-sm5c",
@@ -5420,6 +5728,8 @@
   "status": null,
   "source_url": "https://amarancreators.com/pages/amaran-sm5c",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "hsi": null,
+  "gm_tint": null
  }
 ]

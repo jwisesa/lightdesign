@@ -37,7 +37,9 @@
   "source_url": "https://astera-led.com/products/titan/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 135 x 115 deg, so beam_deg is null."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 135 x 115 deg, so beam_deg is null.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-helios-tube",
@@ -77,7 +79,9 @@
   "source_url": "https://astera-led.com/products/helios-tube/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 135 x 115 deg, so beam_deg is null."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 135 x 115 deg, so beam_deg is null.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-hyperion-tube",
@@ -110,7 +114,9 @@
   "source_url": "https://astera-led.com/products/hyperion-tube/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 135 x 115 deg, so beam_deg is null."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 135 x 115 deg, so beam_deg is null.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-leofresnel",
@@ -157,7 +163,9 @@
   "source_url": "https://astera-led.com/products/leofresnel/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-plutofresnel",
@@ -204,7 +212,9 @@
   "source_url": "https://astera-led.com/products/plutofresnel/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-nyx-bulb",
@@ -244,7 +254,9 @@
   "source_url": "https://astera-led.com/products/nyx-bulb/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-lunabulb",
@@ -291,7 +303,9 @@
   "source_url": "https://astera-led.com/products/lunabulb/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Size is the E26 classic-look version."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Size is the E26 classic-look version.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-solabulb",
@@ -338,7 +352,9 @@
   "source_url": "https://astera-led.com/products/solabulb/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Size is the E26 version, zoomed in."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Size is the E26 version, zoomed in.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-quikspot",
@@ -399,7 +415,9 @@
   "source_url": "https://astera-led.com/products/quikspot/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam range 13-60 deg; measurement beam not confirmed."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam range 13-60 deg; measurement beam not confirmed.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-quikpunch",
@@ -460,7 +478,9 @@
   "source_url": "https://astera-led.com/products/quikpunch/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-quikbeam",
@@ -521,7 +541,9 @@
   "source_url": "https://astera-led.com/products/quikbeam/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam range 12.6-58.5 deg; measurement beam not confirmed. Size without yoke."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam range 12.6-58.5 deg; measurement beam not confirmed. Size without yoke.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-pixelbrick",
@@ -568,7 +590,9 @@
   "source_url": "https://astera-led.com/products/pixelbrick/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page.",
+  "hsi": null,
+  "gm_tint": null
  },
  {
   "id": "astera-hydrapanel",
@@ -615,6 +639,8 @@
   "source_url": "https://astera-led.com/products/hydrapanel/specs/",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 110 x 100 deg, so beam_deg is null."
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 110 x 100 deg, so beam_deg is null.",
+  "hsi": null,
+  "gm_tint": null
  }
 ]
