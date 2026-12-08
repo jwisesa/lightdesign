@@ -1,0 +1,185 @@
+import Foundation
+import simd
+
+// Procedural fixture heads. Local frame: +X right, +Y up, +Z along the beam; centred on the origin.
+// ponytail: one generic shape per form factor; per-model meshes if a specific unit must be recognised.
+public enum FormFactor: String, CaseIterable, Sendable {
+    case cob, fresnel, panel, mat, tube, par, bulb, ring
+
+    public init(_ f: FixtureSpec) {
+        switch FixtureCategory(kind: f.kind) {
+        case .cob: self = .cob
+        case .fresnel: self = .fresnel
+        case .panel: self = .panel
+        case .mat: self = .mat
+        case .tube: self = .tube
+        case .par: self = .par
+        case .bulb: self = .bulb
+        case .other:
+            // "other" in the data mixes spots, rings and slabs; sorted by name, line, then thickness.
+            let name = f.model.lowercased(), s = f.sizeMm?.compactMap { $0 } ?? []
+            if name.contains("ring") || name.contains("halo") || name.range(of: #"^lr\d"#, options: .regularExpression) != nil {
+                self = .ring
+            } else if f.line == "Spots" || f.model.contains("PAR") {
+                self = .par
+            } else if s.count == 3, s[2] < 0.5 * min(s[0], s[1]) {
+                self = .panel
+            } else {
+                self = .cob
+            }
+        }
+    }
+
+    /// Used when `size_mm` has no value: width, height, depth in mm. Assumed, not measured.
+    var assumedMm: SIMD3<Double> {
+        switch self {
+        case .cob: [220, 260, 320]
+        case .fresnel: [260, 300, 260]
+        case .panel: [300, 300, 100]
+        case .mat: [600, 600, 25]
+        case .tube: [600, 45, 45]
+        case .par: [200, 220, 180]
+        case .bulb: [70, 70, 120]
+        case .ring: [450, 450, 45]
+        }
+    }
+}
+
+public enum FixtureShape {
+    public enum Role: Sendable { case body, metal, face }
+
+    /// Head size in metres (x width, y height, z depth). `assumed` names the dimensions not taken from `size_mm`.
+    public static func size(_ f: FixtureSpec?) -> (m: SIMD3<Float>, assumed: [String]) {
+        let form = f.map(FormFactor.init) ?? .cob
+        let raw: [Double?] = (f?.sizeMm ?? []).map { ($0 ?? 0) > 0 ? $0 : nil }
+        var v: [Double?] = (0..<3).map { $0 < raw.count ? raw[$0] : nil }
+        // Datasheets disagree on the order for long bodies, so the longest side is the long axis.
+        let known = v.compactMap { $0 }.sorted(by: >)
+        if known.count == 3 {
+            switch form {
+            case .tube: v = [known[0], known[1], known[2]]
+            case .bulb, .fresnel: v = [known[1], known[2], known[0]]
+            default: break
+            }
+        }
+        let def = form.assumedMm
+        let m = SIMD3<Float>((0..<3).map { Float((v[$0] ?? def[$0]) / 1000) })
+        return (m, zip(["width", "height", "depth"], v).filter { $0.1 == nil }.map(\.0))
+    }
+
+    public static func parts(_ f: FixtureSpec?) -> [(mesh: Mesh, role: Role)] {
+        let form = f.map(FormFactor.init) ?? .cob
+        let s = size(f).m, w = s.x, h = s.y, d = s.z
+        var out: [(mesh: Mesh, role: Role)] = []
+        func add(_ m: Mesh, _ r: Role) { out.append((m, r)) }
+        func box(_ size: V3, _ at: V3, _ r: Role) { add(Prim.box(size: size).transformed(by: Prim.translation(at)), r) }
+        func rod(_ a: V3, _ b: V3, _ radius: Float, _ r: Role) { add(Prim.cylinder(from: a, to: b, radius: radius), r) }
+        /// Hollow cone along +Z from radius r0 at z0 to r1 at z1, with an inner wall so it is lit from inside too.
+        func cone(_ r0: Float, _ z0: Float, _ r1: Float, _ z1: Float, _ role: Role) {
+            let n = simd_normalize(SIMD2<Float>(z1 - z0, r0 - r1))
+            for side: Float in [1, -1] {
+                let k: Float = side > 0 ? 1 : 0.97
+                let m = Prim.revolve([(r1 * k, z1, n.x * side, n.y * side), (r0 * k, z0, n.x * side, n.y * side)])
+                add(m.transformed(by: Prim.affine(x: [1, 0, 0], y: [0, 0, 1], z: [0, 1, 0], origin: .zero)), role)
+            }
+        }
+        func disc(_ r: Float, _ z: Float, _ role: Role) { rod([0, 0, z - 0.002], [0, 0, z], r, role) }
+        /// U-shaped yoke: side arms to the pivot, crossbar and spigot underneath.
+        func yoke(halfWidth x: Float, bottom y: Float, z: Float) {
+            let t = max(0.006, min(w, h) * 0.04)
+            for side: Float in [-1, 1] {
+                box([t, -y, t * 2.5], [side * (x - t / 2), y / 2, z], .metal)
+                rod([side * (x - t), 0, z], [side * (x + t / 2), 0, z], t * 1.8, .metal)
+            }
+            box([2 * x, t, t * 2.5], [0, y + t / 2, z], .metal)
+            rod([0, y, z], [0, y - t * 3, z], t * 1.2, .metal)
+        }
+        /// Four flaps hinged on the front edges, opened outwards.
+        func barnDoors(halfW: Float, halfH: Float, z: Float, length L: Float) {
+            let c = cos(Float.pi / 4), t: Float = 0.004
+            let edges: [(along: V3, out: V3, half: Float, reach: Float)] = [
+                ([1, 0, 0], [0, 1, 0], halfW, halfH), ([1, 0, 0], [0, -1, 0], halfW, halfH),
+                ([0, 1, 0], [1, 0, 0], halfH, halfW), ([0, 1, 0], [-1, 0, 0], halfH, halfW),
+            ]
+            for e in edges {
+                let dir = e.out * c + V3(0, 0, c)
+                let at = e.out * e.reach + V3(0, 0, z) + dir * (L / 2)
+                add(Prim.box(size: [2 * e.half, t, L])
+                    .transformed(by: Prim.affine(x: e.along, y: simd_cross(dir, e.along), z: dir, origin: at)), .body)
+            }
+        }
+
+        switch form {
+        case .cob:
+            let r = min(w, h) * 0.34, back = -d / 2, neck = d * 0.18
+            rod([0, 0, back], [0, 0, neck], r, .body)
+            rod([0, 0, back - 0.004], [0, 0, back + d * 0.06], r * 1.08, .metal)   // rear cap
+            box([r * 0.9, r * 0.35, d * 0.35], [0, r, -d * 0.18], .metal)          // ballast ridge
+            let mouth = min(w, h) * 0.5
+            cone(r * 0.75, neck, mouth, d / 2, .metal)                              // reflector
+            disc(r * 0.6, neck + 0.004, .face)
+            yoke(halfWidth: w / 2, bottom: -h / 2, z: -d * 0.12)
+        case .fresnel:
+            let r = min(w, h) * 0.38
+            rod([0, 0, -d / 2], [0, 0, d * 0.3], r, .body)
+            for i in 0..<4 { rod([0, 0, -d * 0.4 + Float(i) * d * 0.1], [0, 0, -d * 0.37 + Float(i) * d * 0.1], r * 1.1, .metal) }
+            cone(r * 1.12, d * 0.3, r * 1.12, d / 2, .metal)                        // lens ring
+            disc(r * 0.95, d * 0.42, .face)
+            for k: Float in [0.66, 0.33] { cone(r * k, d * 0.425, r * (k - 0.05), d * 0.435, .metal) }   // lens steps
+            barnDoors(halfW: r * 0.85, halfH: r * 0.85, z: d / 2, length: r * 1.1)
+            yoke(halfWidth: w / 2, bottom: -h / 2, z: -d * 0.05)
+        case .panel:
+            box([w, h, d], .zero, .body)
+            add(Prim.quad([-w * 0.45, -h * 0.43, d / 2 + 0.001], [w * 0.45, -h * 0.43, d / 2 + 0.001],
+                          [w * 0.45, h * 0.43, d / 2 + 0.001], [-w * 0.45, h * 0.43, d / 2 + 0.001], normal: [0, 0, 1]), .face)
+            barnDoors(halfW: w / 2, halfH: h / 2, z: d / 2, length: min(w, h) * 0.35)
+            yoke(halfWidth: w / 2 + 0.015, bottom: -h / 2 - 0.04, z: 0)
+        case .mat:
+            let t = max(0.008, min(w, h) * 0.018), x = w / 2 - t, y = h / 2 - t
+            box([w - 6 * t, h - 6 * t, min(d, 0.02)], .zero, .face)
+            let c: [V3] = [[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]]
+            for i in 0..<4 {
+                rod(c[i], c[(i + 1) % 4], t, .metal)
+                rod(c[i], [0, 0, -w * 0.12], t * 0.7, .metal)                       // rear X brace
+                box([t * 4, t * 4, t * 1.5], c[i] * 0.94, .body)                    // corner pockets
+            }
+            rod([0, 0, -w * 0.12], [0, 0, -w * 0.12 - 4 * t], t * 1.8, .metal)
+        case .tube:
+            let r = min(h, d) / 2, cap = min(w * 0.06, 0.05), x = w / 2
+            rod([-x + cap, 0, 0], [x - cap, 0, 0], r * 0.92, .face)
+            for side: Float in [-1, 1] { rod([side * (x - cap), 0, 0], [side * x, 0, 0], r, .metal) }
+            box([w - 2 * cap, r * 0.9, r * 0.7], [0, 0, -r * 0.8], .body)           // rear spine
+        case .par:
+            let r = min(w, h) * 0.46
+            cone(r * 0.6, -d / 2, r, -d * 0.1, .body)
+            disc(r * 0.6, -d / 2 + 0.002, .metal)
+            cone(r, -d * 0.1, r, d / 2, .body)
+            cone(r * 1.06, d * 0.4, r * 1.06, d / 2, .metal)                        // front bezel
+            disc(r * 0.97, d * 0.38, .metal)
+            for i in 0..<7 {   // LED cells
+                let a = Float(i) * .pi / 3
+                let p: V3 = i == 6 ? [0, 0, 0] : [cos(a) * r * 0.6, sin(a) * r * 0.6, 0]
+                rod(p + [0, 0, d * 0.38], p + [0, 0, d * 0.4], r * 0.24, .face)
+            }
+            yoke(halfWidth: w / 2, bottom: -h / 2, z: -d * 0.05)
+        case .bulb:
+            let r = min(w, h) / 2, base = r * 0.48
+            rod([0, 0, -d / 2], [0, 0, -d / 2 + d * 0.06], base * 0.5, .body)       // contact
+            rod([0, 0, -d * 0.44], [0, 0, -d * 0.22], base, .metal)                 // screw base
+            for i in 0..<4 { let z = -d * 0.41 + Float(i) * d * 0.05; rod([0, 0, z], [0, 0, z + d * 0.02], base * 1.12, .metal) }
+            let globe = d / 2 - r
+            cone(base, -d * 0.22, r * 0.9, globe - r * 0.4, .body)
+            add(Prim.sphere(center: [0, 0, globe], radius: r), .face)
+        case .ring:
+            let outer = min(w, h) / 2, tube = outer * 0.16, major = outer - tube, n = 32
+            for i in 0..<n {
+                let a = Float(i) / Float(n) * 2 * .pi, b = Float(i + 1) / Float(n) * 2 * .pi
+                let p = V3(cos(a), sin(a), 0) * major, q = V3(cos(b), sin(b), 0) * major
+                add(Prim.capsule(from: p, to: q, radius: tube), .face)
+                add(Prim.capsule(from: p - [0, 0, tube * 0.6], to: q - [0, 0, tube * 0.6], radius: tube), .body)
+            }
+            rod([0, -outer, -tube * 0.6], [0, -outer * 1.25, -tube * 0.6], tube * 0.5, .metal)
+        }
+        return out
+    }
+}

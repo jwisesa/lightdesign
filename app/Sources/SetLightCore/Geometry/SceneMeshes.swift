@@ -2,7 +2,7 @@ import Foundation
 import simd
 
 // Scene geometry for both views. Units: metres. Lines (gizmos) are thirdEye-only.
-// ponytail: fixed tessellation, fixed head sizes (spot can 0.22 m long, 160 mm dia); no LOD.
+// ponytail: fixed tessellation, no LOD. Fixture heads are in FixtureShapes.swift.
 public enum SceneMeshes {
     private static let both: Set<ViewKind> = [.monitor, .thirdEye], eye: Set<ViewKind> = [.thirdEye]
 
@@ -50,19 +50,16 @@ public enum SceneMeshes {
         // lens glow is a visual cue, not photometry; dark when the fixture has no output
         let on = fixture.map { Photometry.resolve($0, l).candela > 0 } ?? false
         let lens = Material.emissive(nits: on && l.dimmer > 0 ? 60 : 0, rgb: rgb)
-        let body = Material.diffuse(albedo: V3(repeating: 0.12))
-        if kind == .spot {
-            let a = p - f * 0.11, b = p + f * 0.11
-            add(Prim.cylinder(from: a, to: b, radius: 0.08), body, both, shadow: false)
-            add(Prim.cylinder(from: b, to: b + f * 0.006, radius: 0.07), lens, both, shadow: false)
-        } else {
-            let (w, h, d) = panelSizeM(fixture)
-            let fr = Prim.frame(origin: p, dir: f)
-            add(Prim.box(size: V3(w, d, h)).transformed(by: fr), body, both, shadow: false)
-            let face = Prim.quad(V3(-w/2, d/2 + 0.001, -h/2), V3(w/2, d/2 + 0.001, -h/2),
-                                 V3(w/2, d/2 + 0.001, h/2), V3(-w/2, d/2 + 0.001, h/2),
-                                 normal: V3(0, 1, 0)).transformed(by: fr)
-            add(face, lens, both, shadow: false)
+        let yaw = Float(l.yawDeg) * .pi / 180
+        let right = V3(cos(yaw), 0, sin(yaw))
+        let place = Prim.affine(x: right, y: simd_cross(right, f), z: f, origin: p)
+        for part in FixtureShape.parts(fixture) {
+            let mat: Material = switch part.role {
+            case .body: .diffuse(albedo: V3(repeating: 0.12))
+            case .metal: .diffuse(albedo: V3(repeating: 0.3))
+            case .face: lens
+            }
+            add(part.mesh.transformed(by: place), mat, both, shadow: false)
         }
 
         // Beam gizmo to the 50% angle, third eye only.
@@ -212,16 +209,6 @@ public enum SceneMeshes {
             if b > 0 { return b }
         }
         return kind == .panel ? 110 : 40
-    }
-
-    /// Panel size in metres from sizeMm; missing or invalid values use 300 x 300 mm (depth 100 mm), assumed.
-    static func panelSizeM(_ f: FixtureSpec?) -> (w: Float, h: Float, d: Float) {
-        let s = f?.sizeMm ?? []
-        func dim(_ i: Int, _ def: Double) -> Float {
-            if i < s.count, let v = s[i], v > 0 { return Float(v / 1000) }
-            return Float(def / 1000)
-        }
-        return (dim(0, 300), dim(1, 300), dim(2, 100))
     }
 
     /// Cone generator lines and far rim circle to the given half angle.

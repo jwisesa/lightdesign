@@ -5,6 +5,7 @@ import simd
 
 struct ThirdEyeView: View {
     @Bindable var model: AppModel
+    @State private var drop = DropPreview()
     @AppStorage("allGizmos") private var allGizmos = false
 
     private var gizmos: Gizmos {
@@ -27,7 +28,11 @@ struct ThirdEyeView: View {
                 .accessibilityLabel("Third eye. Arrow keys move the selection.")
                 labels(size)
                 gizmo(size)
+                dropMarker(size)
             }
+            .onDrop(of: [.plainText], delegate: FixtureDrop(model: model, preview: $drop) {
+                Placement.floorPoint(ray($0, size), room: model.document.room)
+            })
             .overlay(alignment: .bottomLeading) {
                 Text("Drag or two-finger orbit · right, ⇧ middle, Space-drag or ⇧ two-finger pan · wheel or pinch zoom · F frame · ⇧F all · 1/3/7/5 views")
                     .font(.caption).foregroundStyle(.secondary).padding(6).allowsHitTesting(false)
@@ -138,6 +143,28 @@ struct ThirdEyeView: View {
         }
     }
 
+    /// Footprint, riser to head height and name where a dragged fixture would land.
+    private func dropMarker(_ size: CGSize) -> some View {
+        Canvas { context, _ in
+            guard let at = drop.floor, let name = drop.fixture?.model else { return }
+            var ring = Path()
+            ring.addLines((0..<32).compactMap { i -> CGPoint? in
+                let a = Double(i) / 32 * 2 * .pi
+                return screen(at + SIMD3(cos(a), 0, sin(a)) * 0.45, size)
+            })
+            ring.closeSubpath()
+            context.fill(ring, with: .color(.accentColor.opacity(0.3)))
+            context.stroke(ring, with: .color(.accentColor), lineWidth: 2)
+            if let foot = screen(at, size), let head = screen(at + SIMD3(0, 2.2, 0), size) {
+                var riser = Path()
+                riser.addLines([foot, head])
+                context.stroke(riser, with: .color(.accentColor), style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
+                context.draw(Text(name).font(.caption).foregroundStyle(.white), at: CGPoint(x: head.x, y: head.y - 10))
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
     // MARK: Mouse
 
     private func down(_ p: CGPoint, _ button: Int, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
@@ -231,6 +258,48 @@ struct ThirdEyeView: View {
         } else {
             model.document.orbit = Navigate.orbit(orbit, dx: delta.width, dy: delta.height)
         }
+    }
+}
+
+private struct DropPreview {
+    var fixture: FixtureSpec?
+    var floor: SIMD3<Double>?
+}
+
+/// A catalog row dragged onto the third eye. The payload is the fixture id as text; other text is ignored.
+private struct FixtureDrop: DropDelegate {
+    let model: AppModel
+    @Binding var preview: DropPreview
+    let floor: (CGPoint) -> SIMD3<Double>?
+
+    private func fixture(_ info: DropInfo, _ done: @escaping @MainActor (FixtureSpec) -> Void) {
+        guard let provider = info.itemProviders(for: [.plainText]).first else { return }
+        let model = model
+        _ = provider.loadObject(ofClass: NSString.self) { text, _ in
+            guard let id = text as? String else { return }
+            Task { @MainActor in if let f = model.fixture(id) { done(f) } }
+        }
+    }
+
+    func dropEntered(info: DropInfo) {
+        preview = DropPreview(floor: floor(info.location))
+        let preview = $preview
+        fixture(info) { preview.wrappedValue.fixture = $0 }
+    }
+
+    func dropUpdated(info: DropInfo) -> DropProposal? {
+        preview.floor = floor(info.location)
+        return DropProposal(operation: preview.floor == nil ? .forbidden : .copy)
+    }
+
+    func dropExited(info: DropInfo) { preview = DropPreview() }
+
+    func performDrop(info: DropInfo) -> Bool {
+        preview = DropPreview()
+        guard let at = floor(info.location) else { return false }
+        let model = model
+        fixture(info) { model.placeLight($0, at: at) }
+        return true
     }
 }
 

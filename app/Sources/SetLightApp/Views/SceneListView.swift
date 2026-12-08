@@ -121,7 +121,9 @@ struct FixtureCatalogView: View {
                         get: { query.isFiltering != toggled.contains(title) },
                         set: { if $0 != query.isFiltering { toggled.insert(title) } else { toggled.remove(title) } }
                     )) {
-                        ForEach(items) { row($0).tag($0.id) }
+                        ForEach(items) { f in
+                            row(f).tag(f.id).itemProvider { NSItemProvider(object: f.id as NSString) }
+                        }
                     } label: {
                         Text("\(title)  \(Text("\(items.count)").foregroundStyle(.secondary))").monospacedDigit()
                     }
@@ -206,7 +208,9 @@ struct FixtureCatalogView: View {
     }
 
     private func row(_ f: FixtureSpec) -> some View {
-        HStack {
+        let assumed = FixtureShape.size(f).assumed
+        return HStack {
+            FixtureThumbnail(fixture: f, model: model)
             Text(f.model).lineLimit(1).truncationMode(.middle)
             Spacer()
             if (f.photometry ?? []).isEmpty {
@@ -218,6 +222,7 @@ struct FixtureCatalogView: View {
                 Text("\(num(w, 0)) W").foregroundStyle(.secondary).monospacedDigit()
             }
         }
-        .help("\(f.brand) \(f.model) · \(f.kind) · confidence \(f.confidence ?? "unknown")")
+        .help("\(f.brand) \(f.model) · \(f.kind) · confidence \(f.confidence ?? "unknown")"
+              + (assumed.isEmpty ? "" : " · 3D \(assumed.joined(separator: ", ")) assumed"))
     }
 }

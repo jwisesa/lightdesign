@@ -294,6 +294,16 @@ final class AppModel {
         selection = .light(light.id)
     }
 
+    /// A catalog drop: head over the floor point at the usual height, aimed at the face. One undo step.
+    func placeLight(_ f: FixtureSpec, at floor: SIMD3<Double>) {
+        step {
+            var light = LightInstance(fixtureId: f.id, name: f.model, position: SIMD3(floor.x, 2.2, floor.z))
+            Self.aim(&light, at: facePoint)
+            document.lights.append(light)
+            selection = .light(light.id)
+        }
+    }
+
     func deleteSelectedLight() {
         guard case .light(let id) = selection else { return }
         step { document.deleteLight(id) }
