@@ -82,9 +82,10 @@ final class ViewportView: MTKView, MTKViewDelegate {
         renderer.draw(scene3D, model.catalog, view: kind, into: pass, size: drawableSize, commandBuffer: buffer)
         buffer.present(drawable)
         buffer.commit()
+        if kind == .monitor { model.scheduleScope() }
         let converged = renderer.bounceConverged
         var lux: Double?
-        if kind == .monitor {
+        if kind == .monitor || model.monitorHidden {
             let face = scene3D.character.facePoint(model.catalog)
             let toCamera = scene3D.camera.position - face
             lux = scene3D.bounce ?? true
@@ -104,6 +105,8 @@ struct MetalView: NSViewRepresentable {
     /// Passed by value so SwiftUI calls `updateNSView` whenever the scene changes.
     let document: SceneDocument
     var gizmos = Gizmos.all
+    /// Hidden keeps the view and its state but neither draws nor takes events.
+    var hidden = false
     var configure: (ViewportView) -> Void = { _ in }
 
     func makeNSView(context: Context) -> ViewportView {
@@ -123,6 +126,7 @@ struct MetalView: NSViewRepresentable {
         view.scene3D = document
         view.gizmos = gizmos
         configure(view)
+        view.isHidden = hidden
         view.needsDisplay = true
     }
 }

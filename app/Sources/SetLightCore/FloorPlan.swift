@@ -14,6 +14,7 @@ public indirect enum PlanPrimitive: Sendable {
 /// The overhead plan and light schedule on A4 landscape. Top of the page is -Z.
 public struct FloorPlan: Sendable {
     public struct Row: Equatable, Sendable {
+        public var id: UUID
         public var name, fixture, modifiers, cct, dimmer, height, distance, lux, basis: String
         var cells: [String] { [name, fixture, modifiers, cct, dimmer, height, distance, lux, basis] }
     }
@@ -41,11 +42,12 @@ public struct FloorPlan: Sendable {
         return t + "…"
     }
 
-    public init(_ doc: SceneDocument, _ c: Catalog, title: String = "Untitled", date: Date = Date()) {
+    /// The light schedule alone, one row per visible light. Also drives the app's table.
+    public static func schedule(_ doc: SceneDocument, _ c: Catalog) -> [Row] {
         let lights = doc.visibleLights, face = doc.character.facePoint(c)
         func metres(_ v: Double) -> String { String(format: "%.2f m", v) }
 
-        rows = lights.map { l in
+        return lights.map { l in
             let f = c.fixtures.first { $0.id == l.fixtureId }
             let resolved = f.map { Photometry.resolve($0, l, c.modifiers) }
             let basis = resolved?.basis ?? .missing
@@ -60,11 +62,17 @@ public struct FloorPlan: Sendable {
             case .assumed: "ASSUMED"
             case .missing: "MISSING"
             }
-            return Row(name: l.name, fixture: f.map { "\($0.brand) \($0.model)" } ?? l.fixtureId, modifiers: ([f?.mount].compactMap { $0 } + attached).joined(separator: " · "),
+            return Row(id: l.id, name: l.name, fixture: f.map { "\($0.brand) \($0.model)" } ?? l.fixtureId, modifiers: ([f?.mount].compactMap { $0 } + attached).joined(separator: " · "),
                        cct: "\(Int((resolved?.cctK ?? Photometry.cct(l, f)).rounded())) K", dimmer: String(format: "%.1f%%", l.dimmer * 100),
                        height: metres(l.position.y), distance: metres(simd_distance(l.position, face)),
                        lux: word == "MISSING" && l.candelaOverride == nil ? "—" : "\(Int(lux.rounded()))", basis: word)
         }
+    }
+
+    public init(_ doc: SceneDocument, _ c: Catalog, title: String = "Untitled", date: Date = Date()) {
+        let lights = doc.visibleLights, face = doc.character.facePoint(c)
+        func metres(_ v: Double) -> String { String(format: "%.2f m", v) }
+        rows = Self.schedule(doc, c)
 
         // Long schedules go on their own pages, 25 rows each.
         let beside = rows.count <= Self.rowsBesidePlan

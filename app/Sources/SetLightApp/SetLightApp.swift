@@ -70,6 +70,12 @@ struct SetLightApp: App {
                 Button("Focus Monitor") { model.focus(.monitor) }.keyboardShortcut("1")
                 Button("Focus Third Eye") { model.focus(.thirdEye) }.keyboardShortcut("2")
                 Button("Swap Views") { model.swapped.toggle() }.keyboardShortcut("x", modifiers: [.command, .option])
+                Button(model.monitorHidden ? "Show Monitor" : "Hide Monitor") { model.toggleMonitor() }
+                    .keyboardShortcut("m", modifiers: [.command, .shift])
+                Button(model.dock.floating ? "Dock Monitor" : "Float Monitor") {
+                    model.dock.floating.toggle()
+                    model.dock.hidden = false
+                }
                 // X, F and ⌫ are handled by the key monitor so they never steal typing from text fields.
                 Button("Toggle False Color (X)") { model.document.falseColor.toggle() }
                 Button("Toggle Inspector") { model.showInspector.toggle() }.keyboardShortcut("i", modifiers: [.command, .option])

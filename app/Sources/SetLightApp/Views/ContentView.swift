@@ -21,28 +21,13 @@ struct ContentView: View {
         return (name as NSString).deletingPathExtension
     }
 
-    private var monitor: some View {
-        VStack(spacing: 0) {
-            MonitorView(model: model)
-            Timeline(model: model)
-        }
-    }
-
     var body: some View {
         NavigationSplitView {
             SceneListView(model: model)
                 .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 340)
         } detail: {
-            VSplitView {
-                if model.swapped {
-                    ThirdEyeView(model: model).frame(minHeight: 200, idealHeight: 640, maxHeight: .infinity)
-                    monitor.frame(minHeight: 260, idealHeight: 480, maxHeight: .infinity)
-                } else {
-                    monitor.frame(minHeight: 260, idealHeight: 700, maxHeight: .infinity)
-                    ThirdEyeView(model: model).frame(minHeight: 200, idealHeight: 420, maxHeight: .infinity)
-                }
-            }
-            .frame(minWidth: 480)
+            Stage(model: model)
+                .frame(minWidth: 600, minHeight: 560)
             .inspector(isPresented: $model.showInspector) {
                 InspectorView(model: model).inspectorColumnWidth(min: 260, ideal: 280, max: 380)
             }

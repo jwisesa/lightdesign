@@ -37,6 +37,29 @@ final class PostProcess {
         return p
     }
 
+    private lazy var scopePipeline: MTLRenderPipelineState? = {
+        let d = MTLRenderPipelineDescriptor()
+        d.vertexFunction = library.makeFunction(name: "postVertex")
+        d.fragmentFunction = library.makeFunction(name: "scopeFragment")
+        d.colorAttachments[0].pixelFormat = .rgba8Unorm
+        return try? device.makeRenderPipelineState(descriptor: d)
+    }()
+
+    func encodeScope(_ u: PostUniforms, source: MTLTexture, target: MTLTexture, commandBuffer: MTLCommandBuffer) {
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = target
+        pass.colorAttachments[0].loadAction = .dontCare
+        pass.colorAttachments[0].storeAction = .store
+        guard let p = scopePipeline, let e = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else { return }
+        var u = u
+        u.rect = [0, 0, Float(target.width), Float(target.height)]
+        e.setRenderPipelineState(p)
+        e.setFragmentBytes(&u, length: MemoryLayout<PostUniforms>.stride, index: 0)
+        e.setFragmentTexture(source, index: 0)
+        e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+        e.endEncoding()
+    }
+
     /// Draws `source` into the viewport `u.rect` of the pass; the rest keeps the clear color (black bars).
     func encode(_ u: PostUniforms, source: MTLTexture, pass: MTLRenderPassDescriptor, commandBuffer: MTLCommandBuffer) {
         guard let target = pass.colorAttachments[0].texture, let p = pipeline(target.pixelFormat, shaped: u.lens.x > 2 || u.lens.z != 1),

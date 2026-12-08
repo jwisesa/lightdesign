@@ -17,6 +17,7 @@ struct ThirdEyeView: View {
     var body: some View {
         GeometryReader { geo in
             let size = geo.size
+            let compact = size.width < 600   // in the dock or floating: picture only
             ZStack(alignment: .topLeading) {
                 MetalView(model: model, kind: .thirdEye, document: model.document, gizmos: gizmos) { view in
                     view.onDown = { down($0, $1, $2, size) }
@@ -36,9 +37,10 @@ struct ThirdEyeView: View {
             })
             .overlay(alignment: .bottomLeading) {
                 Text("Drag or two-finger orbit · right, ⇧ middle, Space-drag or ⇧ two-finger pan · wheel or pinch zoom · F frame · ⇧F all · [ ] turn prop or grip · K key · Space play · 1/3/7/5 views")
-                    .font(.caption).foregroundStyle(.secondary).padding(6).allowsHitTesting(false)
+                    .font(.caption).foregroundStyle(.secondary).lineLimit(1).padding(6).allowsHitTesting(false)
+                    .opacity(compact ? 0 : 1)
             }
-            .overlay(alignment: .topTrailing) { viewControls }
+            .overlay(alignment: .topLeading) { if !compact { viewControls } }
             .overlay { FocusEdge(on: model.focusedView == .thirdEye) }
             .onChange(of: size, initial: true) { model.thirdEyeSize = size }
         }

@@ -39,6 +39,16 @@ final class AppModel {
 
     var showInspector = true
     var swapped = false
+    /// Where the monitor sits: remembered across launches, not part of the scene.
+    var dock = UserDefaults.standard.data(forKey: "monitorDock").flatMap { try? JSONDecoder().decode(MonitorDock.self, from: $0) } ?? MonitorDock() {
+        didSet { UserDefaults.standard.set(try? JSONEncoder().encode(dock), forKey: "monitorDock") }
+    }
+    /// Swapped, the monitor is the large view and cannot be hidden.
+    var monitorHidden: Bool { dock.hidden && !swapped }
+    /// Waveform counts of the last monitor frame, `Renderer.scopeSize.width` columns.
+    private(set) var waveform: [Int] = []
+    nonisolated static let waveformLevels = 64
+    @ObservationIgnored private var scopePending = false
     var showImporter = false
     var showExporter = false
     var showIssues = false
@@ -503,9 +513,42 @@ final class AppModel {
         document.camera.focusM = simd_distance(document.camera.position, facePoint)
     }
 
+    // MARK: Monitor panel
+
+    func toggleMonitor() {
+        if swapped {   // the monitor is the large view: put it back, then hide it
+            swapped = false
+            dock.hidden = true
+        } else {
+            dock.hidden.toggle()
+        }
+        if dock.hidden, focusedView == .monitor { focus(.thirdEye) }
+    }
+
+    /// At most ten reads a second, and always one after the last frame.
+    func scheduleScope() {
+        guard !scopePending else { return }
+        scopePending = true
+        Task { [self] in
+            try? await Task.sleep(for: .milliseconds(100))
+            scopePending = false
+            renderer?.readScope { [weak self] bytes in
+                let (w, h) = Renderer.scopeSize
+                let bins = Waveform.bins(rgba: bytes, width: w, height: h, levels: AppModel.waveformLevels)
+                Task { @MainActor in self?.waveform = bins }
+            }
+        }
+    }
+
     // MARK: Keyboard
 
     func focus(_ kind: ViewKind) {
+        if kind == .monitor, monitorHidden {
+            dock.hidden = false
+            // the view is unhidden on the next update
+            Task { if let view = viewports[kind]?.view { view.window?.makeFirstResponder(view) } }
+            return
+        }
         guard let view = viewports[kind]?.view else { return }
         view.window?.makeFirstResponder(view)
     }

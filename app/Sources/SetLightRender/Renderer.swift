@@ -59,6 +59,8 @@ public final class Renderer {
     private let post: PostProcess
     private var targets: [ViewKind: (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture)] = [:]
     private static let samples = 4
+    private var lastMonitor: PostUniforms?   // what the waveform needs to re-read the last monitor frame
+    public nonisolated static let scopeSize = (width: 192, height: 108)
     let bounce: Bounce
     // Building and uploading meshes is the main CPU cost; a light drag rebuilds only that light.
     private struct StaticKey: Equatable { var room: Room; var character: Mannequin; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset]; var props: [PropAsset]; var hidden: [String]? }
@@ -112,6 +114,26 @@ public final class Renderer {
         let o = MTLCompileOptions()
         if device.supportsShaderBarycentricCoordinates { o.preprocessorMacros = ["HAS_BARYCENTRIC": NSNumber(value: 1)] }
         return try device.makeLibrary(source: Shaders.source, options: o)
+    }
+
+    /// Reads a small neutral copy of the last monitor frame (RGBA8, `scopeSize`). Renders no scene.
+    /// `done` runs on a Metal thread; nothing happens before the first monitor frame.
+    public func readScope(_ done: @escaping @Sendable ([UInt8]) -> Void) {
+        let (w, h) = Self.scopeSize
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: w, height: h, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .shared
+        // a new texture each time, so a read still in flight is never overwritten
+        guard let u = lastMonitor, let source = targets[.monitor]?.resolve,
+              let target = device.makeTexture(descriptor: d), let cb = queue.makeCommandBuffer() else { return }
+        nonisolated(unsafe) let read = target   // only the completion handler touches it again
+        post.encodeScope(u, source: source, target: target, commandBuffer: cb)
+        cb.addCompletedHandler { @Sendable _ in
+            var bytes = [UInt8](repeating: 0, count: w * h * 4)
+            read.getBytes(&bytes, bytesPerRow: w * 4, from: MTLRegionMake2D(0, 0, w, h), mipmapLevel: 0)
+            done(bytes)
+        }
+        cb.commit()
     }
 
     public func draw(_ s: SceneDocument, _ c: Catalog, view: ViewKind, into: MTLRenderPassDescriptor,
@@ -417,11 +439,12 @@ public final class Renderer {
         }
         e.endEncoding()
 
-        post.encode(PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)],
+        let uniforms = PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)],
                                  p: [input.exposure, input.cocInfinityPx, input.focusM, 0],
                                  flags: [third ? 1 : 0, input.falseColor ? 1 : 0, linear ? 1 : 0, 1],
-                                 lens: input.lens, vignette: input.vignette),
-                    source: t.resolve, pass: into, commandBuffer: cb)
+                                 lens: input.lens, vignette: input.vignette)
+        if input.kind == .monitor { lastMonitor = uniforms }
+        post.encode(uniforms, source: t.resolve, pass: into, commandBuffer: cb)
     }
 
     private static func uniforms(_ list: [RenderLight]) -> [LightUniforms] {

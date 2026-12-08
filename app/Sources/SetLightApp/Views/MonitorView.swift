@@ -11,10 +11,9 @@ struct MonitorView: View {
         let picture = model.catalog.imageSensor(model.document.camera)
         let aspect = picture.widthMm / picture.heightMm
         let warning = model.catalog.coverageWarning(model.document.camera)
-        VStack(spacing: 0) {
-            ZStack {
+        ZStack {
                 Theme.viewportSurround
-                MetalView(model: model, kind: .monitor, document: model.document)
+                MetalView(model: model, kind: .monitor, document: model.document, hidden: model.monitorHidden)
                     .overlay { guides(imageAspect: aspect) }
                     .aspectRatio(aspect, contentMode: .fit)
                     .accessibilityLabel("Camera monitor")
@@ -33,9 +32,7 @@ struct MonitorView: View {
                     Text(message).foregroundStyle(Theme.missing).padding()
                 }
             }
-            .overlay { FocusEdge(on: model.focusedView == .monitor) }
-            strip
-        }
+        .overlay { FocusEdge(on: model.focusedView == .monitor) }
     }
 
     private func guides(imageAspect: Double) -> some View {
@@ -67,7 +64,13 @@ struct MonitorView: View {
         .allowsHitTesting(false)
     }
 
-    private var strip: some View {
+}
+
+/// Camera, depth of field and face exposure, under the waveform.
+struct CameraReadout: View {
+    let model: AppModel
+
+    var body: some View {
         let s = model.document
         let camera = s.camera
         let shutter = Exposure.shutterSeconds(angleDeg: camera.shutterAngleDeg, fps: camera.fps)
@@ -95,44 +98,35 @@ struct MonitorView: View {
         let total = readings.reduce(bounce) { $0 + $1.1 }
         let stop = total > 0 ? "T" + num(Exposure.incidentTStop(lux: total, shutterS: shutter, iso: camera.iso), 1) : "—"
 
-        return VStack(alignment: .leading, spacing: 2) {
-            ScrollView(.horizontal) {
-                HStack(spacing: 14) {
-                    item("Body", model.body.map { "\($0.brand) \($0.model)" } ?? "unknown",
-                         help: "From data/desqueeze/cameras.json")
-                    item("Mode", model.sensor?.name ?? "unknown")
-                    item("Lens", model.lens.map { "\($0.brand) \($0.name)" } ?? "unknown", help: model.lens?.note ?? "")
-                    if let squeeze = model.lens?.squeeze, squeeze != 1 {
-                        item("Squeeze", "\(squeeze.formatted())x", help: "Monitor shows the desqueezed picture")
-                    }
-                    item("Focal", num(camera.focalMm, 0), "mm")
-                    item("T", camera.tStop.formatted(), help: model.lens?.tStopAssumed ?? false ? "Some or all T-stops of this series are ASSUMED" : "")
-                    item("Shutter", num(camera.shutterAngleDeg, 1), "°",
-                         help: "1/\(num(1 / shutter, 0)) s at \(camera.fps.formatted()) fps")
-                    item("ISO", num(camera.iso, 0))
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 2) {
+                item("Focus", num(camera.focusM), "m")
+                item("DOF", "\(near) – \(far)", "m", help: dofHelp)
+                item("Face", stop, help: "Incident T-stop from \(num(total, 0)) lx, dome to camera, C = 250 (assumed). Direct light ignores occlusion; bounce is included.")
+                item("Bounce", num(bounce, 0), "lx", help: "Room bounce at the face, dome to camera.")
+                item("Body", model.body.map { "\($0.brand) \($0.model)" } ?? "unknown",
+                     help: "From data/desqueeze/cameras.json")
+                item("Mode", model.sensor?.name ?? "unknown")
+                item("Lens", model.lens.map { "\($0.brand) \($0.name)" } ?? "unknown", help: model.lens?.note ?? "")
+                if let squeeze = model.lens?.squeeze, squeeze != 1 {
+                    item("Squeeze", "\(squeeze.formatted())x", help: "Monitor shows the desqueezed picture")
+                }
+                item("Focal", num(camera.focalMm, 0), "mm")
+                item("T", camera.tStop.formatted(), help: model.lens?.tStopAssumed ?? false ? "Some or all T-stops of this series are ASSUMED" : "")
+                item("Shutter", num(camera.shutterAngleDeg, 1), "°",
+                     help: "1/\(num(1 / shutter, 0)) s at \(camera.fps.formatted()) fps")
+                item("ISO", num(camera.iso, 0))
+                ForEach(s.lights) { light in
+                    let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light, model.catalog.modifiers).basis } ?? .missing
+                    item(light.name, num(lux[light.id] ?? 0, 0), "lx", spike: Theme.spike(light.id), color: basis.label == "DATASHEET" ? nil : basis.color,
+                         help: "\(basis.explanation). At the face, occlusion not considered.")
                 }
             }
-            ScrollView(.horizontal) {
-                HStack(spacing: 14) {
-                    item("Focus", num(camera.focusM), "m")
-                    item("DOF", "\(near) – \(far)", "m", help: dofHelp)
-                    item("Face", stop, help: "Incident T-stop from \(num(total, 0)) lx, dome to camera, C = 250 (assumed). Direct light ignores occlusion; bounce is included.")
-                    item("Bounce", num(bounce, 0), "lx", help: "Room bounce at the face, dome to camera.")
-                    ForEach(s.lights) { light in
-                        let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light, model.catalog.modifiers).basis } ?? .missing
-                        item(light.name, num(lux[light.id] ?? 0, 0), "lx", spike: Theme.spike(light.id), color: basis.label == "DATASHEET" ? nil : basis.color,
-                             help: "\(basis.explanation). At the face, occlusion not considered.")
-                    }
-                }
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 4)
         }
-        .scrollIndicators(.never)
-        .font(.callout)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 5)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.strip)
-        .overlay(alignment: .top) { Theme.edge.frame(height: 1) }
+        .font(.caption)
     }
 
     private func item(_ label: String, _ value: String, _ unit: String = "", spike: Color? = nil, color: Color? = nil, help: String = "") -> some View {
@@ -143,8 +137,8 @@ struct MonitorView: View {
             if !unit.isEmpty { Text(unit).foregroundStyle(.secondary) }
         }
         .lineLimit(1)
-        .fixedSize()
-        .help(help)
+        .truncationMode(.middle)
+        .help(value + (help.isEmpty ? "" : "\n" + help))
         .accessibilityElement(children: .combine)
     }
 }

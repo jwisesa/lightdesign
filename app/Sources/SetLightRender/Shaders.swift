@@ -373,6 +373,11 @@ enum Shaders {
         return select(pow((c + 0.055) / 1.055, float3(2.4)), c / 12.92, c <= 0.04045);
     }
 
+    static float vignetteGain(float2 q, constant Post& u) {
+        float t = dot(q * q, u.vignette.xy);
+        return u.vignette.w > 1.5 ? exp2(u.vignette.z * t) : 1 / ((1 + t) * (1 + t));
+    }
+
     // Bands in stops around 18% grey (this app's own scale, not a camera maker's).
     static float3 falseColor(float y) {
         float st = log2(max(y, 1e-6) / 0.18);
@@ -383,6 +388,16 @@ enum Shaders {
         if (st < -6) return float3(0.45, 0.10, 0.60);               // purple
         if (st < -4) return float3(0.10, 0.30, 0.85);               // blue
         return float3(srgbEncode(float3(saturate(y))).x);
+    }
+
+    // Small neutral copy of the monitor picture for the waveform: no depth of field, no false colour.
+    // rect: size of the small target in zw.
+    fragment float4 scopeFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]]) {
+        constexpr sampler s(filter::linear, address::clamp_to_edge);
+        float2 uv = pos.xy / u.rect.zw;
+        float3 c = tex.sample(s, uv).rgb * u.p.x;
+        if (u.vignette.w > 0.5) c *= vignetteGain(uv * 2 - 1, u);
+        return float4(srgbEncode(toneMap(c)), 1);
     }
 
     fragment float4 postFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]]) {
@@ -396,8 +411,7 @@ enum Shaders {
             float3 c = depthOfField(tex, px, u) * u.p.x;
             if (u.vignette.w > 0.5) {
                 float2 q = px / u.rect.zw * 2 - 1;
-                float t = dot(q * q, u.vignette.xy);
-                c *= u.vignette.w > 1.5 ? exp2(u.vignette.z * t) : 1 / ((1 + t) * (1 + t));
+                c *= vignetteGain(q, u);
             }
             if (u.flags.z > 0.5) return float4(c, 1);
             out = u.flags.y > 0.5 ? srgbDecode(falseColor(dot(c, float3(0.2126, 0.7152, 0.0722)))) : toneMap(c);
