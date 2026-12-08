@@ -64,6 +64,22 @@
 | godox/1682305108313239.pdf | https://www.godox.com/static/upload/file/20230424/1682305108313239.pdf | 5831373 | 2026-12-09 |
 | godox/1726039226615823.pdf | https://www.godox.com/static/upload/file/20240911/1726039226615823.pdf | 3694338 | 2026-12-09 |
 | godox/Godox_S60Bi-CB.pdf | https://www.godox.com/Downloads/Godox_S60Bi-CB.pdf | 6760401 | 2026-12-09 |
+| godox/1677298803981993.pdf | https://www.godox.com/static/upload/file/20230225/1677298803981993.pdf | 3327429 | 2026-12-09 |
+| godox/1678245240381756.pdf | https://www.godox.com/static/upload/file/20230308/1678245240381756.pdf | 7589863 | 2026-12-09 |
+| godox/1679040300769885.pdf | https://www.godox.com/static/upload/file/20230317/1679040300769885.pdf | 4146052 | 2026-12-09 |
+| godox/1688029991717253.pdf | https://www.godox.com/static/upload/file/20230629/1688029991717253.pdf | 4999929 | 2026-12-09 |
+| godox/1718951836614773.pdf | https://www.godox.com/static/upload/file/20240621/1718951836614773.pdf | 1613824 | 2026-12-09 |
+| godox/1724651555998964.pdf | https://www.godox.com/static/upload/file/20240826/1724651555998964.pdf | 13906584 | 2026-12-09 |
+| godox/1728459739449224.pdf | https://www.godox.com/static/upload/file/20241009/1728459739449224.pdf | 5243314 | 2026-12-09 |
+| godox/1736757567994694.pdf | https://www.godox.com/static/upload/file/20250113/1736757567994694.pdf | 5828254 | 2026-12-09 |
+| godox/Godox_F7-300R_CN_EN.pdf | https://www.godox.com/Downloads/Godox_F7-300R_CN_EN.pdf | 19390026 | 2026-12-09 |
+| godox/LITEMONS_LA600Bi.pdf | https://www.godox.com/Downloads/LITEMONS_LA600Bi.pdf | 5152283 | 2026-12-09 |
+| godox/LITEMONS_LA600R.pdf | https://www.godox.com/Downloads/LITEMONS_LA600R.pdf | 5303768 | 2026-12-09 |
+| godox/LITEMONS_LE200Bi_LE300Bi_LE600Bi.pdf | https://www.godox.com/Downloads/LITEMONS_LE200Bi_LE300Bi_LE600Bi.pdf | 3770615 | 2026-12-09 |
+| godox/LITEMONS_LE200D.pdf | https://www.godox.com/Downloads/LITEMONS_LE200D.pdf | 1926738 | 2026-12-09 |
+| godox/LITEMONS_LP1200R.pdf | https://www.godox.com/Downloads/LITEMONS_LP1200R.pdf | 5891598 | 2026-12-09 |
+| godox/LITEMONS_LP400Bi_LP600Bi_CN_EN.pdf | https://www.godox.com/Downloads/LITEMONS_LP400Bi_LP600Bi_CN_EN.pdf | 13700969 | 2026-12-09 |
+| godox/LITEMONS_LP800Bi.pdf | https://www.godox.com/Downloads/LITEMONS_LP800Bi.pdf | 1345044 | 2026-12-09 |
 
 # Poly Haven models (data/props_src/ and data/props/, gitignored)
 

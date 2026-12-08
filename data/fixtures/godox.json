@@ -3204,7 +3204,36 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 6340,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 6810,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 76800,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 80400,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    199,
    285,
@@ -3212,10 +3241,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/SLIII.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_url": "https://www.godox.com/static/upload/file/20230608/1686195030631446.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl200iii",
@@ -3229,7 +3258,22 @@
    5600
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 7920,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 95600,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    367,
    200,
@@ -3237,10 +3281,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/SLIII.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_url": "https://www.godox.com/static/upload/file/20230608/1686194985473718.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl200iiibi",
@@ -3254,7 +3298,36 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 7040,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 8130,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 83700,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 95400,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    199,
    311,
@@ -3262,10 +3335,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/SLIII.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_url": "https://www.godox.com/static/upload/file/20230608/1686195030631446.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl300iii",
@@ -3279,7 +3352,22 @@
    5600
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 12900,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 99300,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    362,
    194,
@@ -3287,10 +3375,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/SLIII.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_url": "https://www.godox.com/static/upload/file/20230608/1686194985473718.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl300iiibi",
@@ -3304,7 +3392,36 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 8710,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 9730,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 104000,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 117000,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    199,
    356,
@@ -3312,10 +3429,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/SLIII.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; the table heads this column \"SL200IIIBi\" a second time, read as SL300IIIBi from its position and 330W; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_url": "https://www.godox.com/static/upload/file/20230302/1677736142994956.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/SLIII.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; the table heads this column \"SL200IIIBi\" a second time, read as SL300IIIBi from its position and 330W; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl60iid",
@@ -3426,7 +3543,15 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 32100,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    243,
    205,
@@ -3434,10 +3559,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/SL100D-SL100Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.11 (no usable illuminance-at-distance figure there); filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_url": "https://www.godox.com/static/upload/file/20230225/1677298928335653.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Printed as maximum; CCT not stated. Other fields previously from https://www.godox.com/product-d/SL100D-SL100Bi.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.11 (no usable illuminance-at-distance figure there); filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl150r",
@@ -3448,13 +3573,43 @@
   "watts": null,
   "cct": null,
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3360,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3860,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 22900,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 26000,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/LED-SL150R/SL300R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20231116/1700126849360213.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-d/LED-SL150R/SL300R.html (2026-12-08)."
  },
  {
   "id": "godox-sl300r",
@@ -3515,7 +3670,36 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4620,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 6820,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 35200,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 48100,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    354,
    201,
@@ -3523,9 +3707,10 @@
   ],
   "mount": "U-bracket (yoke)",
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-a/SZ300R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230714/1689299183595059.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.12, illuminance/spec table, 100% brightness; filled: photometry. Zoom position not stated; printed as average values. Other fields previously from https://www.godox.com/product-a/SZ300R.html (2026-12-08)."
  },
  {
   "id": "godox-vl150ii",
@@ -3536,13 +3721,29 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 6100,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 76000,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/VLII.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230616/1686885710860476.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VLII.html (2026-12-08)."
  },
  {
   "id": "godox-vl200ii",
@@ -3553,13 +3754,29 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 7400,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 88900,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/VLII.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230616/1686885710860476.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VLII.html (2026-12-08)."
  },
  {
   "id": "godox-vl300ii",
@@ -3570,13 +3787,29 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 11600,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 90000,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/VLII.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230616/1686885710860476.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.12, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VLII.html (2026-12-08)."
  },
  {
   "id": "godox-ul150ii",
@@ -3590,7 +3823,22 @@
    5600
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 5700,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 71700,
+    "distance_m": 1,
+    "modifier": "lamp with cover",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    317,
    218,
@@ -3598,9 +3846,10 @@
   ],
   "mount": "Bowens",
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-a/UL150II-UL150IIBi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230425/1682387081956871.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.18, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-a/UL150II-UL150IIBi.html (2026-12-08)."
  },
  {
   "id": "godox-ul150iibi",
@@ -3614,7 +3863,36 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3870,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4500,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 46100,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 54700,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    317,
    218,
@@ -3622,9 +3900,10 @@
   ],
   "mount": "Bowens",
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-a/UL150II-UL150IIBi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230614/1686731582577301.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.19, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-a/UL150II-UL150IIBi.html (2026-12-08)."
  },
  {
   "id": "godox-sl60",
@@ -3635,13 +3914,22 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4100,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/SL60.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230308/1678245336540885.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.6, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Value is for SL60W (white version). Other fields previously from https://www.godox.com/product-d/SL60.html (2026-12-08)."
  },
  {
   "id": "godox-vl150",
@@ -3652,13 +3940,29 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 6400,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 61000,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/VL300-VL200-VL150.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230226/1677395219375156.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VL300-VL200-VL150.html (2026-12-08)."
  },
  {
   "id": "godox-vl200",
@@ -3669,13 +3973,29 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 7800,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 75000,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/VL300-VL200-VL150.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230226/1677395219375156.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VL300-VL200-VL150.html (2026-12-08)."
  },
  {
   "id": "godox-vl300",
@@ -3686,13 +4006,29 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 10800,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 77000,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/VL300-VL200-VL150.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230226/1677395219375156.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.9, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/VL300-VL200-VL150.html (2026-12-08)."
  },
  {
   "id": "godox-sz150r",
@@ -3703,13 +4039,29 @@
   "watts": null,
   "cct": null,
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 19000,
+    "distance_m": 1,
+    "modifier": "standard reflector flood",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 26000,
+    "distance_m": 1,
+    "modifier": "standard reflector spot",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/SZ150R-2.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230417/1681717515977563.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.13, illuminance/spec table, 100% brightness; filled: photometry. Printed as max/min diffused focal length, approximate; CCT not stated. Other fields previously from https://www.godox.com/product-d/SZ150R-2.html (2026-12-08)."
  },
  {
   "id": "godox-sz200bi",
@@ -3720,13 +4072,22 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 32500,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/SZ200Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230225/1677318920188715.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.13, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Printed as maximum, approximate; zoom and CCT not stated. Other fields previously from https://www.godox.com/product-d/SZ200Bi.html (2026-12-08)."
  },
  {
   "id": "godox-ml60bi",
@@ -3737,13 +4098,22 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 10100,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/ML60Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20240911/1726039351984642.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.19, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. From the German section; approximate; CCT not stated. Other fields previously from https://www.godox.com/product-d/ML60Bi.html (2026-12-08)."
  },
  {
   "id": "godox-ml60",
@@ -3754,13 +4124,22 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 73000,
+    "distance_m": 0.5,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/ML60.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20240911/1726039226615823.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Approximate. Other fields previously from https://www.godox.com/product-d/ML60.html (2026-12-08)."
  },
  {
   "id": "godox-ml30",
@@ -3771,13 +4150,29 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1540,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 8590,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/ML30-ML30Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230225/1677297571270087.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.12, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/ML30-ML30Bi.html (2026-12-08)."
  },
  {
   "id": "godox-ml30bi",
@@ -3788,13 +4183,43 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1330,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1450,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6840,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7470,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/ML30-ML30Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230406/1680770091225645.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.14, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/ML30-ML30Bi.html (2026-12-08)."
  },
  {
   "id": "godox-ul150",
@@ -3805,13 +4230,22 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 58000,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/UL150.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230226/1677392316508988.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.7, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Approximate. Other fields previously from https://www.godox.com/product-d/UL150.html (2026-12-08)."
  },
  {
   "id": "godox-ul60",
@@ -3822,13 +4256,22 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 31000,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/UL60-UL60Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230226/1677391097585180.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Modifier not stated. Approximate. Other fields previously from https://www.godox.com/product-d/UL60-UL60Bi.html (2026-12-08)."
  },
  {
   "id": "godox-ul60bi",
@@ -3839,13 +4282,43 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2050,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2350,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 24600,
+    "distance_m": 1,
+    "modifier": "lamp with cover",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 27800,
+    "distance_m": 1,
+    "modifier": "lamp with cover",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/UL60-UL60Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/static/upload/file/20230424/1682305108313239.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.11, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/UL60-UL60Bi.html (2026-12-08)."
  },
  {
   "id": "godox-s60",
