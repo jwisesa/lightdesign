@@ -848,3 +848,68 @@ extension RenderTests {
         #expect(left.x > 5 * left.y && right.y > 5 * right.x && top.z > 5 * max(top.x, top.y))
     }
 }
+
+extension RenderTests {
+    /// Level ground under the sun: lit = sun·sin(el) + sky, shadowed = sky alone; and a sun drag stays in budget.
+    @Test func sunShadowSkyFillAndDrag() throws {
+        let r = try makeRenderer()
+        var s = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: ""))
+        s.room.outdoor = Outdoor()
+        let sun = try #require(Photometry.renderLights(s, Catalog()).first)
+        let sky = Renderer.sky(s.room)
+        func frame(_ lights: [RenderLight]) throws -> [SIMD4<Float>] {
+            let cam = rig(position: [0, 3, 3], focus: 4, tStop: 22, pitch: -45)
+            let m = ViewMath.camera(cam, sensor: sensor, aspect: Double(W) / Double(H))
+            return try r.linear(FrameInput(items: [quad([0, 0, 0], [8, 0, 0], [0, 0, -8], albedo: 0.18),
+                                                   quad([0, 0.5, 0], [0.4, 0, 0], [0, 0, -0.4], albedo: 0.18)],
+                                           lights: lights, view: m.view, proj: m.proj, kind: .monitor, exposure: 1, sky: sky),
+                                rect: (0, 0, W, H), width: W, height: H)
+        }
+        let cam = rig(position: [0, 3, 3], focus: 4, tStop: 22, pitch: -45)
+        let m = ViewMath.camera(cam, sensor: sensor, aspect: Double(W) / Double(H))
+        func read(_ image: [SIMD4<Float>], _ p: SIMD3<Double>) throws -> Float {
+            let q = try #require(ViewMath.project(p, view: m.view, proj: m.proj, size: CGSize(width: W, height: H)))
+            return image[Int(q.y) * W + Int(q.x)].y
+        }
+        let got = try frame([sun])
+        // the card's shadow falls away from the sun: half a metre along -x and -z at 45/45
+        let shift = 0.5 / sqrt(2.0)
+        let open = try read(got, [1.2, 0, 0.3]), shade = try read(got, [-shift - 0.2, 0, -shift - 0.2])
+        let lit = (80_000 * Float(sin(Double.pi / 4)) * sun.rgb.y + sky.y) * 0.18 / .pi
+        #expect(abs(open - lit) < 0.03 * lit, "\(open) \(lit)")
+        print("sun: open \(open) \(lit), shade \(shade), sky \(sky.y * 0.18 / .pi)")
+        #expect(abs(shade - sky.y * 0.18 / .pi) < 0.05 * shade, "\(shade)")
+        try ImageExport.writePNG(r.image(FrameInput(items: [quad([0, 0, 0], [8, 0, 0], [0, 0, -8], albedo: 0.18), quad([0, 0.5, 0], [0.4, 0, 0], [0, 0, -0.4], albedo: 0.18)], lights: [sun], view: m.view, proj: m.proj, kind: .monitor, exposure: Float(Exposure.scale(tStop: 22, shutterS: 0.02, iso: 100)), sky: sky), rect: (0, 0, W, H), width: W, height: H), to: renders.appendingPathComponent("sun_card.png"))
+
+        let c = dataCatalog
+        var outdoor = try location("outdoor", c)
+        outdoor.camera.focalMm = 25
+        outdoor.orbit = OrbitState(target: [0, 0.8, 0], azimuthDeg: 20, elevationDeg: 25, distanceM: 9)
+        for view in [ViewKind.monitor, .thirdEye] {
+            try ImageExport.writePNG(r.renderImage(outdoor, c, view: view, width: 1280, height: 720),
+                                     to: renders.appendingPathComponent("loc_outdoor_\(view.rawValue).png"))
+        }
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let queue = try #require(device.makeCommandQueue())
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1920, height: 1080, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .private
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
+        var worst = 0.0
+        for i in 0..<31 {
+            outdoor.room.outdoor?.sunAzimuthDeg += 2
+            let t = Date()
+            let cb = try #require(queue.makeCommandBuffer())
+            r.draw(outdoor, c, view: .monitor, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+            cb.commit()
+            cb.waitUntilCompleted()
+            #expect(cb.error == nil)
+            if i > 0 { worst = max(worst, Date().timeIntervalSince(t) * 1000) }
+        }
+        print("sun drag worst \(worst) ms")
+        #if !DEBUG
+        #expect(worst <= 33)
+        #endif
+    }
+}

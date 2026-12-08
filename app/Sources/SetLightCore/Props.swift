@@ -13,6 +13,24 @@ public struct PropInstance: Codable, Equatable, Sendable, Identifiable {
     public var isImport: Bool { ImportedModel.path(asset) != nil }
 }
 
+/// Open ground under a sun and a uniform sky. All defaults are ASSUMED clear-day values, not measurements.
+public struct Outdoor: Codable, Equatable, Sendable {
+    public var sunAzimuthDeg = 45.0     // 0 = from +z (behind the default camera), positive toward +x
+    public var sunElevationDeg = 45.0
+    public var sunLux = 80_000.0        // on a surface facing the sun
+    public var skyLux = 12_000.0        // sky alone on level ground
+    public static let sunCct = 5500.0, skyCct = 7500.0   // assumed
+    public init() {}
+
+    /// Unit vector from the ground toward the sun.
+    public var toSun: SIMD3<Double> {
+        let a = sunAzimuthDeg * .pi / 180, e = sunElevationDeg * .pi / 180
+        return SIMD3(sin(a) * cos(e), sin(e), cos(a) * cos(e))
+    }
+    /// Sky fill on a surface with unit normal `n`, lux. Nothing blocks the sky (assumed).
+    public func skyFill(_ n: SIMD3<Double>) -> Double { skyLux * (1 + n.y) / 2 }
+}
+
 /// An opening in a wall. wall: 0 -x, 1 +x, 2 -z, 3 +z. centerM: along the wall from its middle (+z or +x).
 public struct Window: Codable, Equatable, Sendable {
     public var wall: Int; public var centerM, sillM, widthM, heightM: Double
@@ -26,7 +44,7 @@ public struct LocationPreset: Decodable, Equatable, Sendable, Identifiable {
         public var asset, name: String; public var position: [Double]; public var yawDeg: Double; public var fallbackBoxM: [Double]
     }
     public var id, name, note: String
-    public var iso: Double?   // assumed exposure for the preset's daylight
+    public var iso, tStop: Double?   // assumed exposure for the preset's daylight
     public var room: Room; public var windows: [Window]; public var props: [Item]
 }
 
@@ -125,6 +143,8 @@ public extension SceneDocument {
     /// The camera and lights outside the new walls or ceiling are pulled inside and re-aimed at the face.
     mutating func apply(_ l: LocationPreset) {
         for p in props ?? [] { forget(.prop(p.id)) }
+        // leaving full sun: its stopped-down iris would leave a room black
+        if room.outdoor != nil { camera.tStop = 2.8 }
         room = l.room
         room.windows = l.windows.isEmpty ? nil : l.windows
         room.skyLuminance = l.windows.isEmpty ? nil : Photometry.skyLuminance
@@ -133,6 +153,7 @@ public extension SceneDocument {
         }
         location = l.id
         if let iso = l.iso { camera.iso = iso }
+        if let t = l.tStop { camera.tStop = t }
         keepInside()
     }
 

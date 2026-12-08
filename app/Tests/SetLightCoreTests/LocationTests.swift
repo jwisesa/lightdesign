@@ -16,7 +16,7 @@ private func scene(_ id: String) throws -> SceneDocument {
 }
 
 @Test func presetsLoadWithAndWithoutFiles() throws {
-    #expect(catalog.locations.map(\.id) == ["bedroom", "dining-living", "office", "studio-cyc"])
+    #expect(catalog.locations.map(\.id) == ["bedroom", "dining-living", "office", "studio-cyc", "outdoor"])
     var bare = catalog
     bare.props = []
     for preset in catalog.locations {
@@ -122,4 +122,22 @@ private func scene(_ id: String) throws -> SceneDocument {
     expected.iso = 100
     #expect(cyc.camera == expected && cyc.lights == before.lights && cyc.character == before.character)
     #expect(cyc.room.cyc == nil && cyc.location == "bedroom")
+}
+
+@Test func outdoorSunSkyAndGround() throws {
+    var s = try scene("outdoor")
+    #expect(s.camera.iso == 100 && s.camera.tStop == 22)
+    #expect(Radiosity.patches(room: s.room).allSatisfy { $0.normal == SIMD3(0, 1, 0) })
+    s.room.outdoor?.sunElevationDeg = 30
+    let up = Photometry.illuminance(at: [0, 1, 0], normal: [0, 1, 0], s, Catalog())
+    #expect(up.count == 1 && abs(up[0].1 - 40_000) < 1)   // 80 000 * sin 30
+    let far = Photometry.illuminance(at: [8, 0, -8], normal: [0, 1, 0], s, Catalog())
+    #expect(abs(far[0].1 - up[0].1) < 1e-6)               // no falloff
+    #expect(s.room.outdoor?.skyFill([0, 1, 0]) == 12_000 && s.room.outdoor?.skyFill([1, 0, 0]) == 6_000)
+    #expect(try SceneFile.decode(SceneFile.encode(s)) == s)
+    var wild = s
+    wild.room.outdoor?.sunLux = 1e30
+    #expect(try SceneFile.decode(SceneFile.encode(wild)).room.outdoor?.sunLux == 130_000)
+    s.apply(try #require(catalog.locations.first { $0.id == "bedroom" }))
+    #expect(s.room.outdoor == nil && s.camera.tStop == 2.8)
 }

@@ -83,6 +83,7 @@ final class Bounce {
             var shape = room
             (shape.floorAlbedo, shape.wallAlbedo, shape.ceilingAlbedo) = (0, 0, 0)
             (shape.windows, shape.skyLuminance, shape.cyc) = (nil, nil, nil)
+            if shape.outdoor != nil { shape.outdoor = Outdoor() }   // ground-only geometry, whatever the sun does
             let new = Radiosity.patches(room: room)
             if geometry?.room != shape {
                 geometry = (shape, Radiosity.formFactors(new, h: Radiosity.patchSize(room: room), closed: room.hasCeiling))
@@ -99,7 +100,8 @@ final class Bounce {
         if dirty {
             let gpu = patches.map { GPUPatch(center: SIMD4($0.center, $0.area), normal: SIMD4($0.normal, 0), du: SIMD4($0.du, 0), dv: SIMD4($0.dv, 0)) }
             guard let e = directLux(gpu, lights: lights, lightCount: lightCount, maps: maps, encodeShadows: encodeShadows) else { return false }
-            Ed = e
+            let sky = Renderer.sky(room)
+            Ed = zip(patches, e).map { $1 + sky * (1 + $0.normal.y) / 2 }
             iterations = 0
             shadowed = true
         }

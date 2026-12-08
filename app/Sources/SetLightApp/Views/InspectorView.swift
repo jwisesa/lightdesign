@@ -121,6 +121,11 @@ struct InspectorView: View {
         }
     }
 
+    private func sun(_ path: WritableKeyPath<Outdoor, Double>) -> Binding<Double> {
+        Binding(get: { (model.document.room.outdoor ?? Outdoor())[keyPath: path] },
+                set: { model.document.room.outdoor?[keyPath: path] = $0 })
+    }
+
     private func field(_ p: PropInstance, _ path: WritableKeyPath<PropInstance, Double>) -> Binding<Double> {
         Binding(get: { model.document.prop(p.id)?[keyPath: path] ?? p[keyPath: path] },
                 set: { v in model.updateProp(p.id) { $0[keyPath: path] = v } })
@@ -225,6 +230,17 @@ struct InspectorView: View {
         if model.document.room.cyc != nil {
             TapeSection("Cyc") {
                 Text("The cove is visual only: bounce treats the room as a box.").foregroundStyle(.secondary)
+            }
+        }
+        if model.document.room.outdoor != nil {
+            TapeSection("Sun and sky (ASSUMED)") {
+                NumberRow(title: "Sun azimuth", value: sun(\.sunAzimuthDeg), unit: "°", range: -180...180, step: 5, digits: 0)
+                    .help("0 comes from +z, behind the default camera; positive turns toward +x")
+                NumberRow(title: "Sun elevation", value: sun(\.sunElevationDeg), unit: "°", range: 1...90, step: 1, digits: 0)
+                NumberRow(title: "Sun", value: sun(\.sunLux), unit: "lx", range: 0...130_000, step: 1000, digits: 0)
+                    .help("ASSUMED illuminance facing the sun, 5500 K")
+                NumberRow(title: "Sky", value: sun(\.skyLux), unit: "lx", range: 0...50_000, step: 500, digits: 0)
+                    .help("ASSUMED sky fill on level ground, 7500 K. Nothing blocks the sky.")
             }
         }
         TapeSection("Room") {

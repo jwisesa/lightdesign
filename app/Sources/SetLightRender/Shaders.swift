@@ -4,10 +4,10 @@ enum Shaders {
     #include <metal_stdlib>
     using namespace metal;
 
-    struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; };   // info: lightCount, thirdEye, exposure
+    struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; float4 sky; };   // info: lightCount, thirdEye, exposure. sky: lux on level ground
     struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on
     struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };   // shadow.z: cos^n exponent, 0 = default
-    // pos.w: 1 = panel. dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: source size m, tan(half fov)
+    // pos.w: 1 = panel, 2 = sun (intensity is lux). dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: source size m, tan(half fov)
 
     struct VOut { float4 position [[position]]; float3 world; float3 normal; float3 indirect; float2 uv; };
     // Item.info: y 1 per-vertex bounce / 2 ambient cube, z 1 textured / 2 textured with opacity, w has normal map
@@ -143,7 +143,11 @@ enum Shaders {
         float alpha = shade.x * shade.x;
         float3 diffuse = 0;
         float spec = 0;
-        if (l.pos.w > 0.5) {
+        if (l.pos.w > 1.5) {   // parallel light: no falloff
+            float3 w = -axis;
+            diffuse = max((dot(n, w) + wrap) / (1 + wrap), 0.0) / (1 + wrap);
+            if (alpha > 0) spec = ggx(n, v, w, alpha, shade.y);
+        } else if (l.pos.w > 0.5) {
             // Lambertian rectangle as 4x4 point emitters
             float3 up = abs(axis.y) > 0.99 ? float3(0, 0, 1) : float3(0, 1, 0);
             float3 right = normalize(cross(axis, up));
@@ -306,7 +310,7 @@ enum Shaders {
                 sum.diffuse += one.diffuse;
                 sum.specular += one.specular;
             }
-            c = albedo * (1 - it.shade.y) * (sum.diffuse + in.indirect) / M_PI_F + sum.specular * shine;
+            c = albedo * (1 - it.shade.y) * (sum.diffuse + in.indirect + f.sky.rgb * (0.5 + 0.5 * n.y)) / M_PI_F + sum.specular * shine;
         }
         if (third) {
             // fixed exposure plus a viewing fill so the set stays readable with no lights (not part of the lighting sim)

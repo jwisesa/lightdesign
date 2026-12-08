@@ -44,7 +44,8 @@ final class ShadowMaps {
     /// Half field of view of a light's shadow camera.
     /// ponytail: one map per light, capped at 75°; wider spill is unshadowed. Use cube maps if that shows.
     static func halfFov(_ l: RenderLight) -> Float {
-        l.kind == .panel ? 75 * .pi / 180 : min(75, max(5, 1.5 * l.beamDeg)) * .pi / 180
+        // the sun's narrow, distant camera is close to orthographic
+        l.directional ? l.beamDeg * 1.5 * .pi / 180 : l.kind == .panel ? 75 * .pi / 180 : min(75, max(5, 1.5 * l.beamDeg)) * .pi / 180
     }
 
     static func viewProjection(_ l: RenderLight) -> simd_float4x4 {

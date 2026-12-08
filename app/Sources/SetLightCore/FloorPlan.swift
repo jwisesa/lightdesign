@@ -57,7 +57,7 @@ public struct FloorPlan: Sendable {
             var one = doc
             one.lights = [l]
             one.hidden = nil
-            one.room.skyLuminance = nil
+            (one.room.skyLuminance, one.room.outdoor) = (nil, nil)
             let lux = Photometry.illuminance(at: face, normal: l.position - face, one, c).first?.1 ?? 0
             let word = switch basis {
             case .datasheet: "DATASHEET"
@@ -139,7 +139,7 @@ public struct FloorPlan: Sendable {
         }
 
         var page: [PlanPrimitive] = []
-        if !doc.isHidden(.room) {
+        if !doc.isHidden(.room), room.outdoor == nil {   // open ground has no walls
             let w = room.width / 2, d = room.depth / 2
             page.append(shape([at(-w, -d), at(w, -d), at(w, d), at(-w, d)], width: 2.5))
             for win in room.panes {
@@ -187,7 +187,7 @@ public struct FloorPlan: Sendable {
         for l in lights { block(at(l.position), 8) }
         if !doc.isHidden(.camera) { block(at(doc.camera.position), 9) }
         if !doc.isHidden(.character) { block(at(doc.character.position), 9) }
-        if !doc.isHidden(.room) {   // walls too, so no label breaks them
+        if !doc.isHidden(.room), room.outdoor == nil {   // walls too, so no label breaks them
             let w = room.width * k / 2, d = room.depth * k / 2
             for y in [-d, d] { taken.append(CGRect(x: mid.x - w, y: mid.y + y - 2, width: 2 * w, height: 4)) }
             for x in [-w, w] { taken.append(CGRect(x: mid.x + x - 2, y: mid.y - d, width: 4, height: 2 * d)) }

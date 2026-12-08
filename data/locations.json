@@ -41,5 +41,11 @@
   "windows": [],
   "props": [
    {"asset": "metal_stool_01", "name": "Metal stool", "position": [0.8, -0.8], "yawDeg": 0, "fallbackBoxM": [0.35, 0.88, 0.35]}
-  ]}
+  ]},
+ {"id": "outdoor", "name": "Outdoor", "iso": 100, "tStop": 22,
+  "note": "Open ground under a clear sky. Ground size and reflectance, sun position and lux, and sky fill are all ASSUMED, not measured or computed from a date or place. ISO and T-stop are an assumed starting exposure; ND filters are not simulated.",
+  "room": {"width": 20.0, "depth": 20.0, "height": 8.0, "hasCeiling": false, "wallAlbedo": 0.6, "floorAlbedo": 0.2, "ceilingAlbedo": 0.8,
+           "outdoor": {"sunAzimuthDeg": 45, "sunElevationDeg": 45, "sunLux": 80000, "skyLux": 12000}},
+  "windows": [],
+  "props": []}
 ]

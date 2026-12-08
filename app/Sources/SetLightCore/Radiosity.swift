@@ -36,6 +36,7 @@ public enum Radiosity {
             face([-x, 0, -z], [w, 0, 0], [0, H, 0], [0, 0, 1], wall),
             face([-x, 0, z], [w, 0, 0], [0, H, 0], [0, 0, -1], wall),
         ]
+        if r.outdoor != nil { return [out[0]] }   // ground only
         if r.hasCeiling { out.append(face([-x, H, -z], [w, 0, 0], [0, 0, d], [0, -1, 0], Float(r.ceilingAlbedo))) }
         return out
     }

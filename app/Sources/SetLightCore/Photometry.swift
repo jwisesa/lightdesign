@@ -27,6 +27,22 @@ public enum Photometry {
         }
     }
 
+    /// How far back the sun's shadow camera stands, and the ground radius its map covers.
+    public static let sunStandOffM: Float = 40
+    public static func sunShadowRadius(_ r: Room) -> Float { Float(min(12, max(2, (r.width * r.width + r.depth * r.depth).squareRoot() / 2))) }
+
+    static func sunLights(_ s: SceneDocument) -> [RenderLight] {
+        guard let o = s.room.outdoor, o.sunLux > 0 else { return [] }
+        let c = Colorimetry.rgb(cctK: Outdoor.sunCct), to = ViewMath.f3(o.toSun)
+        var sun = RenderLight(id: UUID(uuidString: "00000000-0000-0000-0001-000000000000")!, kind: .spot,
+                              position: SIMD3(0, 1, 0) + to * sunStandOffM, direction: -to, candela: Float(o.sunLux),
+                              // beam only sizes the shadow camera
+                              beamDeg: atan(sunShadowRadius(s.room) / sunStandOffM) * 180 / .pi / 1.5,
+                              rgb: SIMD3(Float(c.x), Float(c.y), Float(c.z)), panelSizeM: .zero, castsShadows: true)
+        sun.directional = true
+        return [sun]
+    }
+
     static func beamDefault(_ kind: FixtureKind) -> Double { kind == .panel ? 110 : 40 }
 
     /// What a CCT control accepts for this fixture; an unknown end is 1000 or 20000 K.
@@ -161,7 +177,8 @@ public enum Photometry {
     }
 
     public static func renderLights(_ s: SceneDocument, _ c: Catalog) -> [RenderLight] {
-        s.visibleLights.map { l -> RenderLight in
+        // the sun first, so it never loses its shadow slot
+        sunLights(s) + s.visibleLights.map { l -> RenderLight in
             let f = c.fixtures.first { $0.id == l.fixtureId }
             let r = f.map { resolve($0, l, c.modifiers) }
                 ?? Resolved(candela: l.candelaOverride ?? 0, beamDeg: l.beamDegOverride ?? beamDefault(.spot), basis: .missing,
@@ -192,6 +209,9 @@ public enum Photometry {
     public static func illuminance(at point: SIMD3<Double>, normal: SIMD3<Double>, _ s: SceneDocument, _ c: Catalog) -> [(UUID, Double)] {
         let n = simd_normalize(normal)
         return renderLights(s, c).map { (rl) -> (UUID, Double) in
+            if rl.directional {
+                return (rl.id, Double(rl.candela) * max(0, simd_dot(n, -simd_normalize(SIMD3<Double>(rl.direction)))))
+            }
             let lp = SIMD3<Double>(Double(rl.position.x), Double(rl.position.y), Double(rl.position.z))
             let v = point - lp
             let d = simd_length(v)

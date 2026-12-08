@@ -7,7 +7,7 @@ import simd
 
 public enum RendererError: Error { case allocation, gpu(String), export(String) }
 
-private struct FrameUniforms { var view, viewProj: simd_float4x4; var eye, info: SIMD4<Float> }
+private struct FrameUniforms { var view, viewProj: simd_float4x4; var eye, info, sky: SIMD4<Float> }
 /// Indirect lux on +x, -x, +y, -y, +z, -z.
 struct AmbientCube { var px, nx, py, ny, pz, nz: SIMD4<Float> }
 struct ItemUniforms { var model, normal: simd_float4x4; var color, info: SIMD4<Float>; var shade: SIMD4<Float> = .zero; var cube = AmbientCube(px: .zero, nx: .zero, py: .zero, ny: .zero, pz: .zero, nz: .zero) }
@@ -37,6 +37,7 @@ struct FrameInput {
     var room: Room? = nil             // nil = no bounce
     var bounceKey: BounceKey? = nil   // nil = recompute every frame
     var grips: [GripSurface] = []     // boards and frames re-emit the light that reaches them
+    var sky: SIMD3<Float> = .zero     // outdoor sky: lux on level ground, per channel
 }
 
 /// Which third-eye beam cones and camera frustum to draw.
@@ -169,7 +170,9 @@ public final class Renderer {
 
     func input(_ s: SceneDocument, _ c: Catalog, view: ViewKind, rect: (x: Int, y: Int, w: Int, h: Int)) -> FrameInput {
         let aspect = Double(rect.w) / Double(rect.h)
-        let key = StaticKey(room: s.room, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden)
+        var shell = s.room
+        if shell.outdoor != nil { shell.outdoor = Outdoor() }   // dragging the sun rebuilds no geometry
+        let key = StaticKey(room: shell, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden)
         if staticDraws?.key.props != c.props { propDraws = [:] }
         if staticDraws?.key.fixtures != c.fixtures { lightDraws = [:] }
         if staticDraws?.key != key {
@@ -214,11 +217,13 @@ public final class Renderer {
         let bounceKey = BounceKey(room: s.room, character: s.character, lights: s.visibleLights, fixtures: c.fixtures,
                                   characters: c.characters, props: s.visibleProps, hidden: s.hidden, grips: s.visibleGrips)
         let grips = s.gripSurfaces(c)
+        let sky = Self.sky(s.room)
         if view == .thirdEye {
             let m = ViewMath.orbit(s.orbit, aspect: aspect)
-            // fixed viewing exposure: T4, 1/50 s, ISO 800
+            // fixed viewing exposure: T4, 1/50 s, ISO 800; T22, ISO 100 under the sun
+            let sunny = s.room.outdoor != nil
             return FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
-                              exposure: Float(Exposure.scale(tStop: 4, shutterS: 0.02, iso: 800)), room: room, bounceKey: bounceKey, grips: grips)
+                              exposure: Float(Exposure.scale(tStop: sunny ? 22 : 4, shutterS: 0.02, iso: sunny ? 100 : 800)), room: room, bounceKey: bounceKey, grips: grips, sky: sky)
         }
         let mode = c.imageSensor(s.camera), cam = s.camera
         let m = ViewMath.camera(cam, sensor: mode, aspect: aspect)
@@ -232,7 +237,13 @@ public final class Renderer {
                           cocInfinityPx: coc.isFinite ? Float(coc) : 0, focusM: Float(cam.focusM), falseColor: s.falseColor,
                           lens: [Float(glass?.apertureBlades ?? 0), Float((glass?.bladeRotationDeg ?? 0) * .pi / 180), Float(1 / (glass?.squeeze ?? 1)), 0],
                           vignette: [Float(v.kx), Float(v.ky), Float(v.stops ?? 0), v.stops == nil ? 1 : v.stops == 0 ? 0 : 2],
-                          room: room, bounceKey: bounceKey, grips: grips)
+                          room: room, bounceKey: bounceKey, grips: grips, sky: sky)
+    }
+
+    static func sky(_ r: Room) -> SIMD3<Float> {
+        guard let o = r.outdoor else { return .zero }
+        let c = Colorimetry.rgb(cctK: Outdoor.skyCct)
+        return SIMD3(Float(c.x), Float(c.y), Float(c.z)) * Float(o.skyLux)
     }
 
     private func upload(_ items: [DrawItem]) -> [Draw] {
@@ -399,7 +410,7 @@ public final class Renderer {
         pass.colorAttachments[0].storeAction = .multisampleResolve
         // monitor alpha is depth (far); third eye background is a neutral grey
         pass.colorAttachments[0].clearColor = third ? MTLClearColor(red: 0.018, green: 0.018, blue: 0.018, alpha: 1)
-                                                    : MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1000)
+                                                    : MTLClearColor(red: Double(input.sky.x) / .pi, green: Double(input.sky.y) / .pi, blue: Double(input.sky.z) / .pi, alpha: 1000)
         pass.depthAttachment.texture = t.depth
         pass.depthAttachment.loadAction = .clear
         pass.depthAttachment.clearDepth = 1
@@ -409,7 +420,7 @@ public final class Renderer {
         e.setDepthStencilState(depthState)
         let inv = input.view.inverse
         var frame = FrameUniforms(view: input.view, viewProj: input.proj * input.view, eye: inv.columns.3,
-                                  info: [Float(lightCount), third ? 1 : 0, input.exposure, 0])
+                                  info: [Float(lightCount), third ? 1 : 0, input.exposure, 0], sky: SIMD4(input.sky, 0))
         e.setVertexBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
         e.setFragmentBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
         e.setFragmentBuffer(lightBuffer, offset: 0, index: 4)
@@ -475,10 +486,12 @@ public final class Renderer {
             let panel = l.kind == .panel
             // source size for the penumbra: panel or softbox face; spot reflector opening 0.10 m (ASSUMED)
             // ponytail: one number for both axes, so a strip softens as much across as along
-            let size: Float = panel ? max(l.panelSizeM.x, l.panelSizeM.y) : 0.10
+            // sun: 0.53 degrees across, seen from the shadow camera
+            let size: Float = l.directional ? 2 * tan(0.265 * .pi / 180) * Photometry.sunStandOffM
+                : panel ? max(l.panelSizeM.x, l.panelSizeM.y) : 0.10
             return LightUniforms(
                 shadowVP: ShadowMaps.viewProjection(l),
-                pos: SIMD4(l.position, panel ? 1 : 0),
+                pos: SIMD4(l.position, l.directional ? 2 : panel ? 1 : 0),
                 dir: SIMD4(simd_normalize(l.direction), cos(min(.pi, 1.5 * beam))),
                 intensity: SIMD4(l.rgb * l.candela, 0),
                 params: [beam / 2, l.panelSizeM.x, l.panelSizeM.y, slice],
@@ -505,7 +518,9 @@ public final class Renderer {
             guard let buffer = device.makeBuffer(bytes: u, length: u.count * MemoryLayout<LightUniforms>.stride),
                   let e = bounce.directLux(patches, lights: buffer, lightCount: u.count, maps: shadows.texture,
                                            encodeShadows: { encodeShadows(u, draws, $0) }) else { return [] }
-            out = zip(sides, e).compactMap { $0.grip.emitter(eLux: $1, from: $0.side) }
+            out = zip(sides, e).compactMap { s, lux in
+                s.grip.emitter(eLux: lux + input.sky * (1 + s.side * s.grip.normal.y) / 2, from: s.side)
+            }
         }
         if let key = input.bounceKey { gripLight = (key, out) }
         return out

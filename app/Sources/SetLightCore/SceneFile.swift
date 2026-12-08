@@ -36,6 +36,10 @@ public enum SceneFile {
         func c(_ v: inout Double, _ r: ClosedRange<Double>) { v = min(max(v, r.lowerBound), r.upperBound) }
         c(&s.room.width, 1...50); c(&s.room.depth, 1...50); c(&s.room.height, 1...20)
         c(&s.camera.focalMm, 1...2000)
+        if s.room.outdoor != nil {
+            c(&s.room.outdoor!.sunAzimuthDeg, -360...360); c(&s.room.outdoor!.sunElevationDeg, 1...90)
+            c(&s.room.outdoor!.sunLux, 0...130_000); c(&s.room.outdoor!.skyLux, 0...50_000)
+        }
         for i in s.lights.indices {
             c(&s.lights[i].dimmer, 0...1)
             if let k = s.lights[i].cctK { s.lights[i].cctK = min(max(k, 1000), 40000) }   // Colorimetry's range
