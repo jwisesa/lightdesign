@@ -108,7 +108,7 @@ public extension SceneDocument {
     }
 
     /// Replaces the room and furniture; camera (but for its ISO), lights and character stay.
-    /// Lights outside the new walls or ceiling are pulled inside and re-aimed at the face.
+    /// The camera and lights outside the new walls or ceiling are pulled inside and re-aimed at the face.
     mutating func apply(_ l: LocationPreset) {
         for p in props ?? [] { forget(.prop(p.id)) }
         room = l.room
@@ -119,18 +119,23 @@ public extension SceneDocument {
         }
         location = l.id
         if let iso = l.iso { camera.iso = iso }
-        keepLightsInside()
+        keepInside()
     }
 
-    private mutating func keepLightsInside() {
-        let margin = 0.2   // assumed clearance for the head
+    private mutating func keepInside() {
+        let margin = 0.2   // assumed clearance for a light head or the camera
         let x = max(0, room.width / 2 - margin), z = max(0, room.depth / 2 - margin), top = max(0, room.height - margin)
         // eye level of the mannequin proportion: near enough for characters, which need the catalog
         let face = character.position + SIMD3(0, character.heightM * 0.935, 0)
+        func inside(_ p: SIMD3<Double>) -> SIMD3<Double> { SIMD3(min(max(p.x, -x), x), min(p.y, top), min(max(p.z, -z), z)) }
+        let c = inside(camera.position)
+        if c != camera.position {
+            let a = ViewMath.angles(from: c, to: face)
+            (camera.position, camera.yawDeg, camera.pitchDeg) = (c, a.yaw, a.pitch)
+        }
         for i in lights.indices {
-            let p = lights[i].position
-            let q = SIMD3(min(max(p.x, -x), x), min(p.y, top), min(max(p.z, -z), z))
-            guard q != p else { continue }
+            let q = inside(lights[i].position)
+            guard q != lights[i].position else { continue }
             let a = ViewMath.angles(from: q, to: face)
             (lights[i].position, lights[i].yawDeg, lights[i].tiltDeg) = (q, a.yaw, a.pitch)
         }

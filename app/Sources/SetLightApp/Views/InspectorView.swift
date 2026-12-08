@@ -274,6 +274,24 @@ private struct CameraSections: View {
             NumberRow(title: "Roll", value: rig.rollDeg, unit: "°", range: -180...180, step: 1, digits: 1)
             Button("Aim at Character") { model.aimCameraAtCharacter() }
         }
+        TapeSection("Slate") {
+            slateField("Production", \.production)
+            slateField("Scene", \.scene)
+            slateField("Shot", \.shot)
+            slateField("Take", \.take)
+        }
+    }
+
+    /// An empty field is stored as absent, and so is an empty slate.
+    private func slateField(_ title: String, _ path: WritableKeyPath<Slate, String?>) -> some View {
+        TextField(title, text: Binding(
+            get: { model.document.slate?[keyPath: path] ?? "" },
+            set: {
+                var slate = model.document.slate ?? Slate()
+                slate[keyPath: path] = $0.isEmpty ? nil : $0
+                model.document.slate = slate == Slate() ? nil : slate
+            }))
+            .help("Printed on exported stills")
     }
 
     private func assumed(_ text: String) -> some View {

@@ -23,7 +23,7 @@ struct SceneListView: View {
                             Button(preset.name) { model.applyLocation(preset) }
                         }
                     }
-                    .help("Replaces the room and furniture; camera, lights and character stay")
+                    .help("Replaces the room and furniture; character stays; camera and lights are kept inside the walls")
                 }
                 TapeSection("Props") {
                     ForEach(model.document.props ?? []) { prop in

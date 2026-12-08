@@ -80,6 +80,15 @@ private func scene(_ id: String) throws -> SceneDocument {
     for e in cube { #expect(abs(e.x - 100) <= 2) }
 }
 
+@Test func cameraStaysInsideNewRoom() throws {
+    var s = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: "", position: [9, 8, 9]))
+    s.apply(try #require(catalog.locations.first { $0.id == "bedroom" }))
+    let p = s.camera.position
+    #expect(abs(p.x) < s.room.width / 2 && abs(p.z) < s.room.depth / 2 && p.y < s.room.height)
+    let aim = ViewMath.angles(from: p, to: s.character.position + [0, s.character.heightM * 0.935, 0])
+    #expect(s.camera.yawDeg == aim.yaw && s.camera.pitchDeg == aim.pitch)
+}
+
 @Test func propEditing() throws {
     var s = try scene("office")
     let id = try #require(s.props?.first?.id)   
@@ -106,6 +115,7 @@ private func scene(_ id: String) throws -> SceneDocument {
     #expect(Picking.pick(CGPoint(x: 400, y: 300), size: size2, cyc, catalog) == .prop(cyc.props![0].id))
 
     // applying another preset keeps camera (but for its ISO), lights and character
+    cyc.camera.position = [0, 1.6, 1]   // inside both rooms
     let before = cyc
     cyc.apply(try #require(catalog.locations.first { $0.id == "bedroom" }))
     var expected = before.camera
