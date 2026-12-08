@@ -80,6 +80,16 @@
 | godox/LITEMONS_LP1200R.pdf | https://www.godox.com/Downloads/LITEMONS_LP1200R.pdf | 5891598 | 2026-12-09 |
 | godox/LITEMONS_LP400Bi_LP600Bi_CN_EN.pdf | https://www.godox.com/Downloads/LITEMONS_LP400Bi_LP600Bi_CN_EN.pdf | 13700969 | 2026-12-09 |
 | godox/LITEMONS_LP800Bi.pdf | https://www.godox.com/Downloads/LITEMONS_LP800Bi.pdf | 1345044 | 2026-12-09 |
+| godox/1677318965586897.pdf | https://www.godox.com/static/upload/file/20230225/1677318965586897.pdf | 3490252 | 2026-12-09 |
+| godox/1712818434435800.pdf | https://www.godox.com/static/upload/file/20240411/1712818434435800.pdf | 4606498 | 2026-12-09 |
+| godox/Godox_DL330Bi_DL625Bi.pdf | https://www.godox.com/Downloads/Godox_DL330Bi_DL625Bi.pdf | 3030005 | 2026-12-09 |
+| godox/Godox_LC1000R.pdf | https://www.godox.com/Downloads/Godox_LC1000R.pdf | 15892480 | 2026-12-09 |
+| godox/Godox_OP120Bi_OP200Bi_CN_EN.pdf | https://www.godox.com/Downloads/Godox_OP120Bi_OP200Bi_CN_EN.pdf | 3644250 | 2026-12-09 |
+| godox/Godox_OP120R_OP200R_CN_EN.pdf | https://www.godox.com/Downloads/Godox_OP120R_OP200R_CN_EN.pdf | 4037548 | 2026-12-09 |
+| godox/Godox_P120D-P120Bi.pdf | https://www.godox.com/Downloads/Godox_P120D-P120Bi.pdf | 9114180 | 2026-12-09 |
+| godox/Godox_P200Bi_EN.pdf | https://www.godox.com/Downloads/Godox_P200Bi_EN.pdf | 1504778 | 2026-12-09 |
+| godox/Godox_P200Bi_Spain.pdf | https://www.godox.com/Downloads/Godox_P200Bi_Spain.pdf | 951651 | 2026-12-09 |
+| godox/Godox_TL60_TL120_TL180.pdf.pdf | https://www.godox.com/Downloads/Godox_TL60_TL120_TL180.pdf.pdf | 4745792 | 2026-12-09 |
 
 # Poly Haven models (data/props_src/ and data/props/, gitignored)
 
