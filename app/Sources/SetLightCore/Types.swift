@@ -24,6 +24,13 @@ public struct FixtureSpec: Codable, Hashable, Sendable, Identifiable {
     public var sizeMm: [Double?]?     // [w, h] or [w, h, d]; data has nulls; unusable -> default + CatalogIssue
     public var mount: String?; public var status: String?; public var sourceUrl: String?
     public var accessed: String?; public var confidence: String?
+    // data/FIXTURE_FIELDS.md: true only when an official document states it; nil = unknown, not offered
+    public var hsi: Bool?; public var gmTint: Bool?
+    public var colorSource: ColorSources?
+    public struct ColorSources: Codable, Hashable, Sendable {
+        public struct Source: Codable, Hashable, Sendable { public var url: String?; public var accessed: String?; public var page: Int? }
+        public var hsi: Source?; public var gmTint: Source?
+    }
 
     public init(id: String, brand: String, line: String? = nil, model: String, kind: String, watts: Double? = nil, cct: [Double?]? = nil, rgb: Bool? = nil, photometry: [PhotometryPoint]? = nil, sizeMm: [Double?]? = nil, mount: String? = nil, status: String? = nil, sourceUrl: String? = nil, accessed: String? = nil, confidence: String? = nil) {
         self.id = id
@@ -203,6 +210,11 @@ public struct Mannequin: Codable, Equatable, Sendable {
 }
 public enum StandKind: String, Codable, Sendable, CaseIterable { case cStand, comboStand, none }
 
+/// Hue in degrees (0 red, 120 green, 240 blue) and saturation 0...1.
+public struct HSIColor: Codable, Equatable, Sendable {
+    public var hueDeg, saturation: Double
+    public init(hueDeg: Double, saturation: Double) { (self.hueDeg, self.saturation) = (hueDeg, saturation) }
+}
 public struct LightInstance: Codable, Equatable, Sendable, Identifiable {
     public var id = UUID(); public var fixtureId: String; public var name: String
     public var position: SIMD3<Double>  // head centre; y = head height above floor
@@ -214,6 +226,8 @@ public struct LightInstance: Codable, Equatable, Sendable, Identifiable {
     public var gelIds: [String]?
     public var standId: String?                                 // nil = first entry of `stand`'s kind
     public var boomArmM: Double?
+    public var hsi: HSIColor?                                   // set = HSI mode; nil = CCT mode. Intensity is `dimmer`
+    public var tintGM: Double?                                  // CCT mode: -100 magenta ... +100 green; nil = none
 
     public init(id: UUID = UUID(), fixtureId: String, name: String, position: SIMD3<Double>, yawDeg: Double = 0.0, tiltDeg: Double = -20.0, dimmer: Double = 1.0, cctK: Double? = nil, beamDegOverride: Double? = nil, candelaOverride: Double? = nil, stand: StandKind = .cStand, castsShadows: Bool = true) {
         self.id = id

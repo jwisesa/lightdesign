@@ -86,6 +86,8 @@ public enum Photometry {
         public var panelSizeM: SIMD2<Float>
         public var exponent = 0.0                // cos^n from a grid; 0 = the kind's own profile
         public var cctK: Double
+        public var rgb = SIMD3<Double>(repeating: 1)   // linear, luminance 1
+        public var hsi: HSIColor?; public var tintGM: Double?   // as applied: nil when the fixture does not offer it
     }
 
     /// Candela = lux·d² from the usable point with the closest CCT. Never invents photometry.
@@ -165,9 +167,26 @@ public enum Photometry {
             steps.append("\(g.name): x \(y)" + (g.miredShift.map { ", \($0) mired" } ?? "") + " (\(g.confidenceLabel.lowercased()))")
         }
 
+        // colour modes only where the data says the fixture has them
+        var rgb = Colorimetry.rgb(cctK: colour)
+        var applied: (hsi: HSIColor?, tint: Double?) = (nil, nil)
+        var output = 1.0
+        if f.hsi == true, let h = l.hsi {
+            // gels only dim in HSI mode: their colour is not applied to the hue
+            let mix = Colorimetry.hsi(h, white: rgb)
+            (rgb, output, applied.hsi) = (mix.rgb, mix.output, h)
+            derived = true
+            steps.append("HSI \(Int(h.hueDeg))° \(Int((h.saturation * 100).rounded()))%: output x \(String(format: "%.2f", output)) (ASSUMED, no per-colour photometry)")
+        } else if f.gmTint == true, let t = l.tintGM, t != 0 {
+            (rgb, applied.tint) = (Colorimetry.tinted(rgb, gm: t), t)
+            derived = true
+            steps.append("G/M tint \(Int(t)): colour ASSUMED, output unchanged")
+        }
+        candela *= output
+
         let basis: PhotometryBasis
         if let o = l.candelaOverride {
-            candela = o
+            candela = o * output
             basis = .assumed("user-entered candela")
         } else if point == nil {
             basis = .missing
@@ -181,7 +200,7 @@ public enum Photometry {
             basis = .datasheet(point!)
         }
         return Resolved(candela: candela, beamDeg: beamDeg, basis: basis, steps: steps, kind: kind,
-                        panelSizeM: size, exponent: exponent, cctK: colour)
+                        panelSizeM: size, exponent: exponent, cctK: colour, rgb: rgb, hsi: applied.hsi, tintGM: applied.tint)
     }
 
     /// Lumens of the spot model, 2π·I0·∫₀^1.5β exp(−ln2(θ/(β/2))²) sinθ dθ (Simpson).
@@ -201,7 +220,7 @@ public enum Photometry {
             let r = f.map { resolve($0, l, c.modifiers) }
                 ?? Resolved(candela: l.candelaOverride ?? 0, beamDeg: l.beamDegOverride ?? beamDefault(.spot), basis: .missing,
                             kind: .spot, panelSizeM: .zero, cctK: cct(l, nil))
-            let rgb = Colorimetry.rgb(cctK: r.cctK)
+            let rgb = f == nil ? Colorimetry.rgb(cctK: r.cctK) : r.rgb
             let dir = ViewMath.forward(yawDeg: l.yawDeg, tiltDeg: l.tiltDeg)
             var out = RenderLight(
                 id: l.id, kind: r.kind,

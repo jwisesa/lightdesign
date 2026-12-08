@@ -71,6 +71,8 @@ public enum SceneFile {
         for i in s.lights.indices {
             c(&s.lights[i].dimmer, 0...1)
             if let k = s.lights[i].cctK { s.lights[i].cctK = min(max(k, 1000), 40000) }   // Colorimetry's range
+            if let h = s.lights[i].hsi { s.lights[i].hsi = HSIColor(hueDeg: min(max(h.hueDeg, 0), 360), saturation: min(max(h.saturation, 0), 1)) }
+            if let t = s.lights[i].tintGM { s.lights[i].tintGM = min(max(t, -100), 100) }
             if let cd = s.lights[i].candelaOverride { s.lights[i].candelaOverride = min(max(cd, 0), 1e8) }
         }
         for i in (s.animation?.camera ?? []).indices { c(&s.animation!.camera[i].focalMm, 1...2000) }

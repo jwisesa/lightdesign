@@ -1302,3 +1302,21 @@ extension RenderTests {
         try ImageExport.writePNG(r.renderImage(t, c, view: .monitor, width: 1280, height: 720), to: renders.appendingPathComponent("scan_vertex_colours_monitor.png"))
     }
 }
+
+extension RenderTests {
+    /// HSI colour reaches the picture: a blue key reads blue.
+    @Test func hsiColourPicture() throws {
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let r = try Renderer(device: device)
+        let c = dataCatalog
+        var s = SceneFile.defaultScene(c)
+        let f = try #require(c.fixtures.first { $0.hsi == true && Photometry.resolve($0, LightInstance(fixtureId: $0.id, name: "", position: .zero)).candela > 0 })
+        s.lights[0].fixtureId = f.id
+        s.lights = [s.lights[0]]
+        s.lights[0].dimmer = 0.15
+        for (name, hue) in [("hsi_blue", 240.0), ("hsi_red", 0)] {
+            s.lights[0].hsi = HSIColor(hueDeg: hue, saturation: 1)
+            try ImageExport.writePNG(r.renderImage(s, c, view: .monitor, width: 640, height: 360), to: renders.appendingPathComponent("\(name).png"))
+        }
+    }
+}

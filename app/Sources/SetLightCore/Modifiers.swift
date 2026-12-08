@@ -250,6 +250,8 @@ public extension LightInstance {
             cctK = min(max(k, range.lowerBound), range.upperBound)
             if cctK != k { dropped.append("CCT \(Int(k)) K (now \(Int(cctK!)) K)") }
         }
+        if hsi != nil, f.hsi != true { hsi = nil; dropped.append("HSI colour") }
+        if tintGM != nil, f.gmTint != true { tintGM = nil; dropped.append("G/M tint") }
         if candelaOverride != nil { candelaOverride = nil; dropped.append("assumed candela") }
         if beamDegOverride != nil, old.map({ FixtureKind(kindString: $0.kind) }) != FixtureKind(kindString: f.kind) {
             beamDegOverride = nil

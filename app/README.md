@@ -107,6 +107,10 @@ Pilih model impor, bagian "Scan" di inspector:
 5. **Fit room to scan:** ruangan menjadi kotak tak terlihat seukuran scan dan scan dikunci. Bounce hanya perkiraan dari kotak itu (ASSUMED); permukaan scan sendiri tidak memantulkan cahaya.
 6. **Locked** (di bagian Prop): klik tetap memilih, seret memutar pandangan.
 
+## Warna lampu (HSI dan tint)
+
+Hanya muncul bila data fixture menyatakannya (`hsi`, `gm_tint` di `data/FIXTURE_FIELDS.md`); kosong berarti belum diketahui, bukan pasti tidak bisa. Di inspector bagian Output: "Colour mode" CCT atau HSI (hue, saturation, intensity; intensity sama dengan dimmer), dan di mode CCT "Tint G/M" (+ hijau, - magenta). Semua bisa diseret, di-undo, disimpan, dan tampil di light schedule. Warna dan output warna jenuh ASSUMED: tidak ada fotometri per warna.
+
 ## Matahari (tanggal dan tempat)
 
 Pilih Room, lalu di inspector bagian "Sun" nyalakan "From date and place": tanggal, jam (seret, langkah 5 menit), lintang, bujur, selisih UTC (ketik sendiri, termasuk daylight saving), arah utara, dan jenis langit. Posisi matahari memakai persamaan NOAA. Lux (model IES RP-21) dan CCT berlabel ASSUMED. Di ruangan, matahari hanya masuk lewat jendela dan langit-langit terbuka; panah N di lantai third eye menunjukkan utara. Preset Rooftop dan Street memakai tanggal dan tempat contoh.

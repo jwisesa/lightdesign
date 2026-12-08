@@ -42,6 +42,14 @@ public struct FloorPlan: Sendable {
         return t + "…"
     }
 
+    /// "5600 K", "5600 K G+20" or "H240 S80".
+    static func colourText(_ l: LightInstance, _ f: FixtureSpec?, _ r: Photometry.Resolved?) -> String {
+        if let h = r?.hsi { return "H\(Int(h.hueDeg.rounded())) S\(Int((h.saturation * 100).rounded()))" }
+        let k = "\(Int((r?.cctK ?? Photometry.cct(l, f)).rounded())) K"
+        guard let t = r?.tintGM else { return k }
+        return k + (t > 0 ? " G+\(Int(t.rounded()))" : " M+\(Int(-t.rounded()))")
+    }
+
     /// The light schedule alone, one row per visible light. Also drives the app's table,
     /// which lists switched-off lights too so they can be switched back on.
     public static func schedule(_ doc: SceneDocument, _ c: Catalog, includeHidden: Bool = false) -> [Row] {
@@ -65,7 +73,7 @@ public struct FloorPlan: Sendable {
             case .missing: "MISSING"
             }
             return Row(id: l.id, name: l.name, fixture: f.map { "\($0.brand) \($0.model)" } ?? l.fixtureId, modifiers: ([f?.mount].compactMap { $0 } + attached).joined(separator: " · "),
-                       cct: "\(Int((resolved?.cctK ?? Photometry.cct(l, f)).rounded())) K", dimmer: String(format: "%.1f%%", l.dimmer * 100),
+                       cct: colourText(l, f, resolved), dimmer: String(format: "%.1f%%", l.dimmer * 100),
                        height: metres(l.position.y), distance: metres(simd_distance(l.position, face)),
                        lux: word == "MISSING" && l.candelaOverride == nil ? "—" : "\(Int(lux.rounded()))", basis: word)
         }

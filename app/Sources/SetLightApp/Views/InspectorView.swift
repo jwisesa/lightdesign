@@ -705,7 +705,7 @@ private struct LightSections: View {
                 }
             }
             if let fixture {
-                cct(fixture)
+                colour(fixture)
                 beam(resolved?.beamDeg ?? 0)
                 if let resolved, !resolved.steps.isEmpty {
                     LabeledContent("Resulting CCT") { Text("\(num(resolved.cctK, 0)) K").monospacedDigit() }
@@ -825,6 +825,38 @@ private struct LightSections: View {
         }
         .foregroundStyle(Theme.assumed)
         .help("Your own value. Always labelled ASSUMED.")
+    }
+
+    /// CCT, plus HSI and G/M tint where the fixture data states them.
+    @ViewBuilder private func colour(_ f: FixtureSpec) -> some View {
+        if f.hsi == true {
+            Picker("Colour mode", selection: Binding(
+                get: { light.hsi != nil },
+                set: { light.hsi = $0 ? HSIColor(hueDeg: 0, saturation: 1) : nil })) {
+                Text("CCT").tag(false)
+                Text("HSI").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .help(f.colorSource?.hsi?.url ?? "")
+        }
+        if f.hsi == true, light.hsi != nil {
+            NumberRow(title: "Hue", value: Binding(get: { light.hsi?.hueDeg ?? 0 }, set: { light.hsi?.hueDeg = $0 }),
+                      unit: "°", range: 0...360, step: 1, digits: 0)
+            NumberRow(title: "Saturation", value: Binding(get: { (light.hsi?.saturation ?? 0) * 100 }, set: { light.hsi?.saturation = $0 / 100 }),
+                      unit: "%", range: 0...100, step: 1, digits: 0)
+            NumberRow(title: "Intensity", value: Binding(get: { light.dimmer * 100 }, set: { light.dimmer = $0 / 100 }),
+                      unit: "%", range: 0...100, step: 1, digits: 1)
+                .help("The same value as Dimmer")
+            Label("Colour and output of HSI are ASSUMED: no per-colour photometry.", systemImage: "exclamationmark.triangle.fill")
+                .foregroundStyle(Theme.assumed)
+        } else {
+            cct(f)
+            if f.gmTint == true {
+                NumberRow(title: "Tint G/M", value: Binding(get: { light.tintGM ?? 0 }, set: { light.tintGM = $0 == 0 ? nil : $0 }),
+                          range: -100...100, step: 1, digits: 0)
+                    .help("+ green, - magenta. Strength ASSUMED. " + (f.colorSource?.gmTint?.url ?? ""))
+            }
+        }
     }
 
     @ViewBuilder private func cct(_ f: FixtureSpec) -> some View {

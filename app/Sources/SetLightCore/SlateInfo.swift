@@ -9,7 +9,7 @@ public struct Slate: Codable, Equatable, Sendable {
 
 /// What the slate bar of an exported still says.
 public struct SlateInfo: Encodable, Sendable {
-    public struct Light: Encodable, Sendable { public var name: String; public var cct: Int }
+    public struct Light: Encodable, Sendable { public var name: String; public var cct: Int; public var colour: String? = nil }   // colour: HSI or tint
     public var production, scene, shot, take, notes: String?
     public var date, body, mode, lens: String
     public var focalMm, tStop, shutterAngleDeg, fps, iso, focusM: Double
@@ -26,8 +26,10 @@ public struct SlateInfo: Encodable, Sendable {
         (focalMm, tStop, shutterAngleDeg, fps, iso, focusM) = (rig.focalMm, rig.tStop, rig.shutterAngleDeg, rig.fps, rig.iso, rig.focusM)
         lights = doc.visibleLights.map { l in
             let f = c.fixtures.first { $0.id == l.fixtureId }
-            let k = f.map { Photometry.resolve($0, l, c.modifiers).cctK } ?? Photometry.cct(l, f)
-            return Light(name: l.name, cct: Int(k.rounded()))
+            let r = f.map { Photometry.resolve($0, l, c.modifiers) }
+            let k = r?.cctK ?? Photometry.cct(l, f)
+            let special = r?.hsi != nil || r?.tintGM != nil
+            return Light(name: l.name, cct: Int(k.rounded()), colour: special ? FloorPlan.colourText(l, f, r) : nil)
         }
     }
 
@@ -43,7 +45,7 @@ public struct SlateInfo: Encodable, Sendable {
         return [
             "\(or(production))   Scene \(or(scene))   Shot \(or(shot))   Take \(or(take))   \(date)" + (notes.map { "   \($0)" } ?? ""),
             "\(body) · \(mode) · \(lens) · \(n(focalMm)) mm · T\(n(tStop)) · \(n(shutterAngleDeg))° · \(n(fps)) fps · ISO \(n(iso)) · focus \(n(focusM)) m",
-            lights.isEmpty ? "No lights" : lights.map { "\($0.name) \($0.cct) K" }.joined(separator: "   "),
+            lights.isEmpty ? "No lights" : lights.map { "\($0.name) \($0.colour ?? "\($0.cct) K")" }.joined(separator: "   "),
         ]
     }
 }

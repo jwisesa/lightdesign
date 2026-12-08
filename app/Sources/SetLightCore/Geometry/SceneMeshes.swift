@@ -59,7 +59,7 @@ public enum SceneMeshes {
         let p = f3(l.position)
         let f = lightForward(yawDeg: l.yawDeg, tiltDeg: l.tiltDeg)
         let resolved = fixture.map { Photometry.resolve($0, l, c.modifiers) }
-        let rgb = f3(Colorimetry.rgb(cctK: resolved?.cctK ?? Photometry.cct(l, nil)))
+        let rgb = f3(resolved?.rgb ?? Colorimetry.rgb(cctK: Photometry.cct(l, nil)))
 
         // Heads. They do not cast shadows: a head at the light origin would occlude its own light.
         // lens glow is a visual cue, not photometry; dark when the fixture has no output
