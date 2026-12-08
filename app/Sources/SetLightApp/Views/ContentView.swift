@@ -41,6 +41,13 @@ struct ContentView: View {
         .navigationSubtitle(model.hasUnsavedChanges ? "Edited" : "")
         .toolbar {
             ToolbarItemGroup {
+                Picker("Tool", selection: $model.tool) {
+                    ForEach(GizmoTool.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .help("Select (Q), Move (W), Rotate (E), Scale (R: character and room only)")
+                Toggle(isOn: $model.snapping) { Label("Snap", systemImage: "grid") }
+                    .help("Snap 0.10 m, 15°, 0.05 (⇧Tab); hold ⌘ while dragging to invert")
                 if !model.catalog.issues.isEmpty {
                     Button { model.showIssues = true } label: {
                         Label("\(model.catalog.issues.count) catalog issues", systemImage: "exclamationmark.triangle")
@@ -52,7 +59,7 @@ struct ContentView: View {
                 Button { model.undo(redo: true) } label: { Label("Redo", systemImage: "arrow.uturn.forward") }
                     .help("Redo (⇧⌘Z)").disabled(!model.canRedo)
                 Toggle(isOn: $model.document.falseColor) { Label("False Color", systemImage: "circle.lefthalf.filled") }
-                    .help("False color (F)")
+                    .help("False color (X)")
                 Button { model.swapped.toggle() } label: { Label("Swap Views", systemImage: "arrow.up.arrow.down") }
                     .help("Swap monitor and third eye (⌥⌘X)")
                 Button { model.showInspector.toggle() } label: { Label("Inspector", systemImage: "sidebar.right") }

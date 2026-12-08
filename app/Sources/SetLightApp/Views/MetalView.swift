@@ -10,9 +10,13 @@ final class ViewportView: MTKView, MTKViewDelegate {
     var kind: ViewKind = .monitor
     var scene3D: SceneDocument?
     var gizmos = Gizmos.all
-    var onDown: ((CGPoint) -> Void)?
+    /// Mouse input for the third eye: button 0 left, 1 right, 2 other.
+    var onDown: ((CGPoint, Int, NSEvent.ModifierFlags) -> Void)?
     var onDrag: ((CGSize, CGPoint, NSEvent.ModifierFlags) -> Void)?
-    var onScroll: ((Double) -> Void)?
+    /// Returns a context menu to show, if any.
+    var onUp: ((CGPoint) -> NSMenu?)?
+    var onScroll: ((CGSize, Bool, CGPoint, NSEvent.ModifierFlags) -> Void)?
+    var onZoom: ((Double, CGPoint) -> Void)?
     private var last = CGPoint.zero
     private lazy var queue = device?.makeCommandQueue()
 
@@ -39,21 +43,34 @@ final class ViewportView: MTKView, MTKViewDelegate {
         let p = convert(event.locationInWindow, from: nil)
         return CGPoint(x: p.x, y: isFlipped ? p.y : bounds.height - p.y)
     }
-    override func mouseDown(with event: NSEvent) {
+    private func down(_ event: NSEvent, _ button: Int) {
         window?.makeFirstResponder(self)
         last = point(event)
-        onDown?(last)
+        onDown?(last, button, event.modifierFlags)
     }
-    override func mouseDragged(with event: NSEvent) {
+    private func dragged(_ event: NSEvent) {
         let p = point(event)
         onDrag?(CGSize(width: p.x - last.x, height: p.y - last.y), p, event.modifierFlags)
         last = p
     }
+    private func up(_ event: NSEvent) {
+        if let menu = onUp?(point(event)) { NSMenu.popUpContextMenu(menu, with: event, for: self) }
+    }
+    override func mouseDown(with event: NSEvent) { down(event, 0) }
+    override func rightMouseDown(with event: NSEvent) { down(event, 1) }
+    override func otherMouseDown(with event: NSEvent) { down(event, 2) }
+    override func mouseDragged(with event: NSEvent) { dragged(event) }
+    override func rightMouseDragged(with event: NSEvent) { dragged(event) }
+    override func otherMouseDragged(with event: NSEvent) { dragged(event) }
+    override func mouseUp(with event: NSEvent) { up(event) }
+    override func rightMouseUp(with event: NSEvent) { up(event) }
+    override func otherMouseUp(with event: NSEvent) { up(event) }
     override func scrollWheel(with event: NSEvent) {
         guard let onScroll else { return super.scrollWheel(with: event) }
-        onScroll(event.scrollingDeltaY * (event.hasPreciseScrollingDeltas ? 0.005 : 0.08))
+        onScroll(CGSize(width: event.scrollingDeltaX, height: event.scrollingDeltaY), event.hasPreciseScrollingDeltas,
+                 point(event), event.modifierFlags)
     }
-    override func magnify(with event: NSEvent) { onScroll?(event.magnification) }
+    override func magnify(with event: NSEvent) { onZoom?(event.magnification, point(event)) }
 
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) { needsDisplay = true }
 

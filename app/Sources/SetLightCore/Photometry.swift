@@ -46,7 +46,7 @@ public enum Photometry {
     }
 
     public static func renderLights(_ s: SceneDocument, _ c: Catalog) -> [RenderLight] {
-        s.lights.map { l in
+        s.visibleLights.map { l in
             let f = c.fixtures.first { $0.id == l.fixtureId }
             let kind = FixtureKind(kindString: f?.kind ?? "")
             let r: (candela: Double, beamDeg: Double, basis: PhotometryBasis) = f.map { resolve($0, l) }

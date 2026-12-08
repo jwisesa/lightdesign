@@ -23,7 +23,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -50,6 +50,10 @@ enum Headless {
         }
         guard let scenePath = options["--render"] else { return }
         let scene = try SceneFile.decode(Data(contentsOf: URL(fileURLWithPath: scenePath)))
+        if let plan = options["--plan"] {
+            try PlanExport.write(PlanLayout(scene, catalog), to: URL(fileURLWithPath: plan))
+            if options["--out"] == nil { return }
+        }
         guard let view = ViewKind(rawValue: options["--view"] ?? "monitor") else {
             throw Failure(description: "--view must be monitor or thirdEye")
         }

@@ -13,45 +13,81 @@ struct SceneListView: View {
         VSplitView {
             List(selection: $model.selection) {
                 Section("Scene") {
-                    Label("Camera", systemImage: "video").tag(Selection.camera)
-                    Label("Character", systemImage: "figure.stand").tag(Selection.character)
-                    Label("Room", systemImage: "square.split.bottomrightquarter").tag(Selection.room)
+                    row(.camera, "video")
+                    row(.character, "figure.stand")
+                    row(.room, "square.split.bottomrightquarter")
                 }
                 Section("Lights") {
                     if model.document.lights.isEmpty {
                         Text("Add from the catalog below").foregroundStyle(.secondary)
                     }
                     ForEach(model.document.lights) { light in
-                        LightRow(light: light, fixture: model.fixture(light.fixtureId))
-                            .tag(Selection.light(light.id))
-                            .contextMenu {
-                                Button("Delete") {
-                                    model.selection = .light(light.id)
-                                    model.deleteSelectedLight()
-                                }
-                            }
+                        row(.light(light.id), "lightbulb")
                     }
                 }
             }
+            .contextMenu(forSelectionType: Selection.self) { items in
+                if let item = items.first {
+                    Button("Rename") { model.renaming = item }
+                    if case .light = item {
+                        Button("Duplicate") { model.selection = item; model.duplicateSelected() }
+                        Button("Delete") { model.selection = item; model.deleteSelectedLight() }
+                    }
+                    Button("Frame") { model.selection = item; model.frameSelected() }
+                }
+            } primaryAction: { model.renaming = $0.first }
             .frame(minHeight: 140, idealHeight: 260)
 
             FixtureCatalogView(model: model)
                 .frame(minHeight: 200, idealHeight: 600, maxHeight: .infinity)
         }
     }
+
+    private func row(_ item: Selection, _ icon: String) -> some View {
+        OutlinerRow(model: model, item: item, icon: icon).tag(item)
+    }
 }
 
-private struct LightRow: View {
-    let light: LightInstance
-    let fixture: FixtureSpec?
+private struct OutlinerRow: View {
+    let model: AppModel
+    let item: Selection
+    let icon: String
+    @State private var draft = ""
+    @FocusState private var editing: Bool
 
     var body: some View {
-        let basis = fixture.map { Photometry.resolve($0, light).basis } ?? .missing
+        let hidden = model.document.isHidden(item)
         HStack {
-            Label(light.name, systemImage: "lightbulb")
+            Image(systemName: icon).frame(width: 18)
+            if model.renaming == item {
+                TextField("Name", text: $draft)
+                    .textFieldStyle(.roundedBorder)
+                    .focused($editing)
+                    .onAppear { draft = model.document.name(of: item); editing = true }
+                    .onSubmit(commit)
+                    .onExitCommand { model.renaming = nil }
+                    .onChange(of: editing) { if !editing { commit() } }
+            } else {
+                Text(model.document.name(of: item)).foregroundStyle(hidden ? .secondary : .primary).lineLimit(1)
+            }
             Spacer()
-            if case .datasheet = basis {} else { Badge(basis: basis) }
+            if case .light(let id) = item, let light = model.document.lights.first(where: { $0.id == id }) {
+                let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light).basis } ?? .missing
+                if case .datasheet = basis {} else { Badge(basis: basis) }
+            }
+            Button { model.toggleHidden(item) } label: {
+                Image(systemName: hidden ? "eye.slash" : "eye").foregroundStyle(.secondary)
+            }
+            .buttonStyle(.borderless)
+            .help(hidden ? "Show" : "Hide")
+            .accessibilityLabel("\(hidden ? "Show" : "Hide") \(model.document.name(of: item))")
         }
+    }
+
+    private func commit() {
+        guard model.renaming == item else { return }   // cancelled or already committed
+        model.rename(item, to: draft)
+        model.renaming = nil
     }
 }
 

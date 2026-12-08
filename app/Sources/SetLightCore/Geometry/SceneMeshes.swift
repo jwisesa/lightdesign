@@ -11,14 +11,14 @@ public enum SceneMeshes {
     }
 
     public static func build(_ s: SceneDocument, _ c: Catalog) -> [DrawItem] {
-        build(static: s, c) + s.lights.flatMap { build(light: $0, c) }
+        build(static: s, c) + s.visibleLights.flatMap { build(light: $0, c) }
     }
 
     /// Everything that does not depend on a light: room, character, camera gizmos, grid.
     public static func build(static s: SceneDocument, _ c: Catalog) -> [DrawItem] {
-        var items = roomParts(s.room).map { item($0.0, .diffuse(albedo: V3(repeating: $0.1)), both, shadow: false, bounce: true) }
-        items += characterItems(s.character, c)
-        if c.body(s.camera) != nil {
+        var items = (s.isHidden(.room) ? [] : roomParts(s.room)).map { item($0.0, .diffuse(albedo: V3(repeating: $0.1)), both, shadow: false, bounce: true) }
+        if !s.isHidden(.character) { items += characterItems(s.character, c) }
+        if c.body(s.camera) != nil, !s.isHidden(.camera) {
             let g = cameraGizmos(s.camera, sensor: c.imageSensor(s.camera))
             items.append(item(g.body, .diffuse(albedo: V3(repeating: 0.08)), eye, shadow: false))
             var frustum = item(g.frustum, .overlay(rgb: V3(repeating: 0.8)), eye, shadow: false)

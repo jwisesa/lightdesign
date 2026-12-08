@@ -9,6 +9,7 @@ struct BounceKey: Equatable {
     var lights: [LightInstance]
     var fixtures: [FixtureSpec]
     var characters: [CharacterAsset] = []
+    var hidden: [String]? = nil
 }
 
 private struct GPUPatch { var center, normal, du, dv: SIMD4<Float> }   // center.w: area

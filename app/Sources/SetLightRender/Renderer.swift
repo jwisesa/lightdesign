@@ -55,7 +55,7 @@ public final class Renderer {
     private static let samples = 4
     let bounce: Bounce
     // Building and uploading meshes is the main CPU cost; a light drag rebuilds only that light.
-    private struct StaticKey: Equatable { var room: Room; var character: Mannequin; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset] }
+    private struct StaticKey: Equatable { var room: Room; var character: Mannequin; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset]; var hidden: [String]? }
     private var staticDraws: (key: StaticKey, draws: [Draw])?
     private var lightDraws: [UUID: (light: LightInstance, draws: [Draw])] = [:]
 
@@ -122,12 +122,12 @@ public final class Renderer {
 
     private func input(_ s: SceneDocument, _ c: Catalog, view: ViewKind, rect: (x: Int, y: Int, w: Int, h: Int)) -> FrameInput {
         let aspect = Double(rect.w) / Double(rect.h)
-        let key = StaticKey(room: s.room, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters)
+        let key = StaticKey(room: s.room, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters, hidden: s.hidden)
         if staticDraws?.key.fixtures != c.fixtures { lightDraws = [:] }
         if staticDraws?.key != key { staticDraws = (key, upload(SceneMeshes.build(static: s, c))) }
         var draws = (staticDraws?.draws ?? []).filter { !$0.item.isGizmo || gizmos.camera }
         var kept: [UUID: (light: LightInstance, draws: [Draw])] = [:]
-        for l in s.lights {
+        for l in s.visibleLights {
             let entry = lightDraws[l.id].flatMap { $0.light == l ? $0 : nil } ?? (light: l, draws: upload(SceneMeshes.build(light: l, c)))
             kept[l.id] = entry
             let cone = gizmos.lights?.contains(l.id) ?? true
@@ -135,9 +135,9 @@ public final class Renderer {
         }
         lightDraws = kept
         let lights = Photometry.renderLights(s, c)
-        let room = s.bounce ?? true ? s.room : nil
-        let bounceKey = BounceKey(room: s.room, character: s.character, lights: s.lights, fixtures: c.fixtures,
-                                  characters: c.characters)
+        let room = (s.bounce ?? true) && !s.isHidden(.room) ? s.room : nil
+        let bounceKey = BounceKey(room: s.room, character: s.character, lights: s.visibleLights, fixtures: c.fixtures,
+                                  characters: c.characters, hidden: s.hidden)
         if view == .thirdEye {
             let m = ViewMath.orbit(s.orbit, aspect: aspect)
             // fixed viewing exposure: T4, 1/50 s, ISO 800

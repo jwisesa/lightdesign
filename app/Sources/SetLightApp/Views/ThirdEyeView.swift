@@ -4,9 +4,7 @@ import SwiftUI
 import simd
 
 struct ThirdEyeView: View {
-    let model: AppModel
-    /// Object being dragged and its offset from the cursor's floor hit.
-    @State private var drag: (target: Selection, offset: SIMD3<Double>)?
+    @Bindable var model: AppModel
     @AppStorage("allGizmos") private var allGizmos = false
 
     private var gizmos: Gizmos {
@@ -20,25 +18,43 @@ struct ThirdEyeView: View {
             let size = geo.size
             ZStack(alignment: .topLeading) {
                 MetalView(model: model, kind: .thirdEye, document: model.document, gizmos: gizmos) { view in
-                    view.onDown = { down($0, size) }
-                    view.onDrag = { delta, p, flags in dragged(delta, p, flags, size) }
-                    view.onScroll = { zoom($0) }
+                    view.onDown = { down($0, $1, $2, size) }
+                    view.onDrag = { dragged($0, $1, $2, size) }
+                    view.onUp = { up($0, size) }
+                    view.onScroll = { scroll($0, precise: $1, $2, $3, size) }
+                    view.onZoom = { model.document.orbit = Navigate.zoom(model.document.orbit, by: $0, at: $1, size: size) }
                 }
                 .accessibilityLabel("Third eye. Arrow keys move the selection.")
                 labels(size)
+                gizmo(size)
             }
             .overlay(alignment: .bottomLeading) {
-                Text("Drag orbit · ⌥ drag pan · scroll zoom · drag object to move · ⇧ drag height")
+                Text("Drag or two-finger orbit · right, ⇧ middle, Space-drag or ⇧ two-finger pan · wheel or pinch zoom · F frame · ⇧F all · 1/3/7/5 views")
                     .font(.caption).foregroundStyle(.secondary).padding(6).allowsHitTesting(false)
             }
-            .overlay(alignment: .topTrailing) {
-                Toggle("All cones", isOn: $allGizmos)
-                    .toggleStyle(.checkbox).controlSize(.small).padding(8)
-                    .help("Off: beam cone or camera frustum for the selection only")
-            }
+            .overlay(alignment: .topTrailing) { viewControls }
             .overlay { FocusEdge(on: model.focusedView == .thirdEye) }
+            .onChange(of: size, initial: true) { model.thirdEyeSize = size }
         }
         .clipped()
+    }
+
+    private var viewControls: some View {
+        HStack(spacing: 8) {
+            ForEach(ViewPreset.allCases, id: \.self) { preset in
+                Button(preset.rawValue) { model.document.orbit = Navigate.preset(model.document.orbit, preset) }
+            }
+            Toggle("Ortho", isOn: Binding(get: { model.document.orbit.ortho == true },
+                                          set: { model.document.orbit.ortho = $0 ? true : nil }))
+                .toggleStyle(.checkbox)
+            Button("From Camera") { model.document.orbit = Navigate.fromCamera(model.document.orbit, model.document.camera) }
+                .help("Move this view to the film camera")
+            Toggle("All cones", isOn: $allGizmos)
+                .toggleStyle(.checkbox)
+                .help("Off: beam cone or camera frustum for the selection only")
+        }
+        .controlSize(.small)
+        .padding(8)
     }
 
     private func matrices(_ size: CGSize) -> (view: simd_float4x4, proj: simd_float4x4) {
@@ -50,24 +66,59 @@ struct ThirdEyeView: View {
         return ViewMath.project(p, view: m.view, proj: m.proj, size: size)
     }
 
-    private func position(of target: Selection) -> SIMD3<Double>? {
-        switch target {
-        case .camera: model.document.camera.position
-        case .light(let id): model.document.lights.first { $0.id == id }?.position
-        case .character, .room: nil
+    private func ray(_ p: CGPoint, _ size: CGSize) -> Ray {
+        let m = matrices(size)
+        return ViewMath.ray(p, view: m.view, proj: m.proj, size: size)
+    }
+
+    /// Screen polylines of the current tool's handles, about 80 pt long at any distance.
+    private func handleLines(_ size: CGSize) -> [(GizmoHandle, [CGPoint])] {
+        guard let selection = model.selection, !model.document.isHidden(selection),
+              let origin = Gizmo.origin(selection, model.document) else { return [] }
+        let m = matrices(size)
+        let length = 80 * ViewMath.metresPerPoint(at: origin, view: m.view, proj: m.proj, size: size)
+        return Gizmo.handles(model.tool, selection).map { handle in
+            (handle, Gizmo.outline(handle, selection, model.document, length: length).compactMap { screen($0, size) })
         }
+    }
+
+    private func gizmo(_ size: CGSize) -> some View {
+        let lines = handleLines(size)
+        let active = model.activeHandle
+        return Canvas { context, _ in
+            for (handle, points) in lines where points.count > 1 {
+                let axis: Int = switch handle {
+                case .axis(let i), .scale(let i): i
+                case .ring(let i): [1, 0, 2][i]
+                case .floor: 1
+                }
+                let color = handle == active ? Color.yellow : [Color.red, .green, .blue][axis]
+                var path = Path()
+                path.addLines(points)
+                if handle == .floor { context.fill(path, with: .color(color.opacity(0.35))) }
+                context.stroke(path, with: .color(color), lineWidth: 2)
+                if let end = points.last {
+                    let tip = CGRect(x: end.x - 4, y: end.y - 4, width: 8, height: 8)
+                    if case .axis = handle { context.fill(Path(ellipseIn: tip), with: .color(color)) }
+                    if case .scale = handle { context.fill(Path(tip), with: .color(color)) }
+                }
+            }
+        }
+        .allowsHitTesting(false)
     }
 
     private func labels(_ size: CGSize) -> some View {
         let s = model.document
         return ZStack(alignment: .topLeading) {
             Color.clear
-            ForEach(s.lights) { light in
+            ForEach(s.visibleLights) { light in
                 label("\(light.name)  \(num(light.position.y)) m", at: light.position, size,
                       selected: model.selection == .light(light.id), swatch: cctColor(light.cctK ?? 5600))
             }
-            label("Camera  \(num(s.camera.position.y)) m", at: s.camera.position, size,
-                  selected: model.selection == .camera, swatch: nil)
+            if !s.isHidden(.camera) {
+                label("\(s.name(of: .camera))  \(num(s.camera.position.y)) m", at: s.camera.position, size,
+                      selected: model.selection == .camera, swatch: nil)
+            }
         }
         .allowsHitTesting(false)
     }
@@ -87,71 +138,110 @@ struct ThirdEyeView: View {
         }
     }
 
-    /// World ray under a point, from the inverse view-projection (Metal clip depth 0...1).
-    private func ray(_ p: CGPoint, _ size: CGSize) -> (origin: SIMD3<Double>, direction: SIMD3<Double>) {
-        let m = matrices(size)
-        let inverse = (m.proj * m.view).inverse
-        let x = Float(p.x / size.width * 2 - 1), y = Float(1 - p.y / size.height * 2)
-        func world(_ z: Float) -> SIMD3<Double> {
-            let v = inverse * SIMD4<Float>(x, y, z, 1)
-            return SIMD3<Double>(Double(v.x / v.w), Double(v.y / v.w), Double(v.z / v.w))
-        }
-        let a = world(0), b = world(1)
-        return (a, simd_normalize(b - a))
-    }
+    // MARK: Mouse
 
-    /// Hit on the horizontal plane at `height`, so a dragged head stays under the cursor.
-    private func hit(_ p: CGPoint, height: Double, _ size: CGSize) -> SIMD3<Double>? {
-        let r = ray(p, size)
-        guard abs(r.direction.y) > 0.02 else { return nil }
-        let t = (height - r.origin.y) / r.direction.y
-        return t > 0 ? r.origin + r.direction * t : nil
-    }
-
-    private func down(_ p: CGPoint, _ size: CGSize) {
-        let targets = model.document.lights.map { Selection.light($0.id) } + [.camera]
-        let nearest = targets.compactMap { target -> (Selection, Double)? in
-            guard let world = position(of: target), let s = screen(world, size) else { return nil }
-            return (target, hypot(s.x - p.x, s.y - p.y))
+    private func down(_ p: CGPoint, _ button: Int, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
+        var mode = Press.Mode.pending
+        let space = model.spaceDown
+        var duplicate = false
+        if button == 0, !space, let selection = model.selection, let handle = Gizmo.hit(p, handles: handleLines(size)) {
+            model.editGesture(true)
+            if case .light = selection { duplicate = flags.contains(.option) && model.tool == .move }
+            model.activeHandle = handle
+            mode = .gizmo(handle, selection, from: ray(p, size), start: model.document)
+        } else if button == 1 || (button == 0 && space) {
+            mode = .pan
+        } else if button == 2 {
+            mode = flags.contains(.shift) ? .pan : .orbit
         }
-        .min { $0.1 < $1.1 }
-        drag = nil
-        guard let (target, distance) = nearest, distance < 18, let world = position(of: target) else { return }
-        model.selection = target
-        let floor = hit(p, height: world.y, size)
-        drag = (target, floor.map { world - $0 } ?? .zero)
+        model.press = Press(mode: mode, start: p, button: button, duplicate: duplicate)
     }
 
     private func dragged(_ delta: CGSize, _ p: CGPoint, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
-        let m = matrices(size)
-        // Metres per screen point at the orbit target.
-        let scale = 2 * model.document.orbit.distanceM / (Double(abs(m.proj.columns.1.y)) * max(size.height, 1))
-        if let drag, let current = position(of: drag.target) {
-            var next = current
-            if flags.contains(.shift) {
-                next.y = max(0, current.y - delta.height * scale)
-            } else if let floor = hit(p, height: current.y, size) {
-                next.x = floor.x + drag.offset.x
-                next.z = floor.z + drag.offset.z
-            }
-            switch drag.target {
-            case .camera: model.document.camera.position = next
-            case .light(let id): model.updateLight(id) { $0.position = next }
-            case .character, .room: break
-            }
-        } else if flags.contains(.option) {
-            let v = m.view
-            let right = SIMD3<Double>(Double(v.columns.0.x), Double(v.columns.1.x), Double(v.columns.2.x))
-            let up = SIMD3<Double>(Double(v.columns.0.y), Double(v.columns.1.y), Double(v.columns.2.y))
-            model.document.orbit.target += (-delta.width * right + delta.height * up) * scale
-        } else {
-            model.document.orbit.azimuthDeg -= delta.width * 0.4
-            model.document.orbit.elevationDeg = min(max(model.document.orbit.elevationDeg + delta.height * 0.4, -5), 89)
+        guard var press = model.press else { return }
+        let moved = hypot(p.x - press.start.x, p.y - press.start.y) > 3
+        if case .pending = press.mode, moved {
+            press.mode = .orbit
+            model.press = press
+        }
+        // Option-drag on the move gizmo drags a copy.
+        if press.duplicate, moved, case .gizmo(let handle, .light(let id), let from, _) = press.mode,
+           let copy = model.document.duplicateLight(id) {
+            model.selection = .light(copy)
+            // The copy starts where the source is, so it follows the pointer exactly.
+            let origin = Gizmo.origin(.light(id), model.document)
+            model.updateLight(copy) { if let origin { $0.position = origin } }
+            press.mode = .gizmo(handle, .light(copy), from: from, start: model.document)
+            press.duplicate = false
+            model.press = press
+        }
+        if press.duplicate { return }
+        switch press.mode {
+        case .gizmo(let handle, let selection, let from, let start):
+            var next = Gizmo.drag(handle, selection, from: from, to: ray(p, size), start: start,
+                                  snap: model.snapping != flags.contains(.command))
+            (next.orbit, next.falseColor) = (model.document.orbit, model.document.falseColor)
+            model.document = next
+        case .orbit:
+            model.document.orbit = Navigate.orbit(model.document.orbit, dx: delta.width, dy: delta.height)
+        case .pan:
+            model.document.orbit = Navigate.pan(model.document.orbit, dx: delta.width, dy: delta.height, size: size)
+        case .pending, .done: break
         }
     }
 
-    private func zoom(_ amount: Double) {
-        let d = model.document.orbit.distanceM * exp(-amount)
-        model.document.orbit.distanceM = min(max(d, 1), 60)
+    private func up(_ p: CGPoint, _ size: CGSize) -> NSMenu? {
+        guard let press = model.press else { return nil }
+        model.press = nil
+        let clicked = hypot(p.x - press.start.x, p.y - press.start.y) <= 3
+        switch press.mode {
+        case .gizmo:
+            model.editGesture(false)
+            model.activeHandle = nil
+        case .pending where press.button == 0:
+            model.selection = Picking.pick(p, size: size, model.document, model.catalog)
+        case .pan where press.button == 1 && clicked:
+            return menu(Picking.pick(p, size: size, model.document, model.catalog))
+        default: break
+        }
+        return nil
     }
+
+    private func menu(_ hit: Selection?) -> NSMenu {
+        if let hit { model.selection = hit }
+        let menu = NSMenu()
+        if hit != nil {
+            if case .light = hit {
+                menu.addItem(ClosureItem("Duplicate") { model.duplicateSelected() })
+                menu.addItem(ClosureItem("Delete") { model.deleteSelectedLight() })
+            }
+            menu.addItem(ClosureItem("Frame Selection") { model.frameSelected() })
+        }
+        menu.addItem(ClosureItem("Frame All") { model.frameAll() })
+        return menu
+    }
+
+    /// Trackpad two-finger scroll orbits (shift pans); a wheel zooms at the cursor.
+    private func scroll(_ delta: CGSize, precise: Bool, _ p: CGPoint, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
+        let orbit = model.document.orbit
+        if !precise {
+            model.document.orbit = Navigate.zoom(orbit, by: (delta.height + delta.width) * 0.08, at: p, size: size)
+        } else if flags.contains(.shift) {
+            model.document.orbit = Navigate.pan(orbit, dx: delta.width, dy: delta.height, size: size)
+        } else {
+            model.document.orbit = Navigate.orbit(orbit, dx: delta.width, dy: delta.height)
+        }
+    }
+}
+
+private final class ClosureItem: NSMenuItem {
+    private let run: () -> Void
+    init(_ title: String, _ run: @escaping () -> Void) {
+        self.run = run
+        super.init(title: title, action: #selector(fire), keyEquivalent: "")
+        target = self
+    }
+    @available(*, unavailable)
+    required init(coder: NSCoder) { fatalError() }
+    @objc private func fire() { run() }
 }

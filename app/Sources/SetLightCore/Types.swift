@@ -211,6 +211,7 @@ public struct LightInstance: Codable, Equatable, Sendable, Identifiable {
 }
 public struct OrbitState: Codable, Equatable, Sendable {
     public var target = SIMD3<Double>(0, 1, 0), azimuthDeg = 35.0, elevationDeg = 30.0, distanceM = 12.0
+    public var ortho: Bool?              // nil = perspective
 
     public init(target: SIMD3<Double> = SIMD3<Double>(0, 1, 0), azimuthDeg: Double = 35.0, elevationDeg: Double = 30.0, distanceM: Double = 12.0) {
         self.target = target
@@ -225,6 +226,8 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var room = Room(); public var camera: CameraRig; public var character = Mannequin()
     public var lights: [LightInstance] = []; public var orbit = OrbitState(); public var falseColor = false
     public var bounce: Bool?            // room bounce; nil = on, so old files still load
+    public var hidden: [String]?        // Selection keys
+    public var names: [String: String]? // Selection key -> name, for camera, character and room
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion

@@ -17,6 +17,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let handled = MainActor.assumeIsolated { self?.model?.handleKey(code: code, characters: key, flags: flags) ?? false }
             return handled ? nil : event
         }
+        NSEvent.addLocalMonitorForEvents(matching: .keyUp) { [weak self] event in
+            if event.keyCode == 49 { MainActor.assumeIsolated { self?.model?.spaceDown = false } }
+            return event
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
@@ -51,6 +55,9 @@ struct SetLightApp: App {
             CommandGroup(replacing: .saveItem) {
                 Button("Save") { model.save() }.keyboardShortcut("s")
                 Button("Save As…") { model.showExporter = true }.keyboardShortcut("s", modifiers: [.command, .shift])
+                Divider()
+                Button("Export Monitor Still…") { model.exportStill() }.keyboardShortcut("e", modifiers: [.command, .shift])
+                Button("Export Overhead Plan…") { model.exportPlan() }.keyboardShortcut("p", modifiers: [.command, .shift])
             }
             CommandGroup(replacing: .undoRedo) {
                 // Never disabled: text fields need the shortcut even when the scene has no history.
@@ -61,8 +68,8 @@ struct SetLightApp: App {
                 Button("Focus Monitor") { model.focus(.monitor) }.keyboardShortcut("1")
                 Button("Focus Third Eye") { model.focus(.thirdEye) }.keyboardShortcut("2")
                 Button("Swap Views") { model.swapped.toggle() }.keyboardShortcut("x", modifiers: [.command, .option])
-                // F and ⌫ are handled by the key monitor so they never steal typing from text fields.
-                Button("Toggle False Color (F)") { model.document.falseColor.toggle() }
+                // X, F and ⌫ are handled by the key monitor so they never steal typing from text fields.
+                Button("Toggle False Color (X)") { model.document.falseColor.toggle() }
                 Button("Toggle Inspector") { model.showInspector.toggle() }.keyboardShortcut("i", modifiers: [.command, .option])
                 Divider()
             }
@@ -71,6 +78,10 @@ struct SetLightApp: App {
                 Button("Aim Light at Character") { model.aimSelectedLight() }
                     .keyboardShortcut("a", modifiers: [.command, .shift])
                     .disabled(model.selectedLight == nil)
+                Button("Duplicate Light") { model.duplicateSelected() }.keyboardShortcut("d")
+                    .disabled(model.selectedLight == nil)
+                Button("Frame Selection (F)") { model.frameSelected() }
+                Button("Frame All (⇧F)") { model.frameAll() }
                 Button("Delete Light (⌫)") { model.deleteSelectedLight() }.disabled(model.selectedLight == nil)
             }
         }

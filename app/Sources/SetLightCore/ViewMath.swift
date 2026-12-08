@@ -31,8 +31,12 @@ public enum ViewMath {
     public static func orbit(_ o: OrbitState, aspect: Double) -> (view: simd_float4x4, proj: simd_float4x4) {
         let az = o.azimuthDeg * .pi / 180, el = o.elevationDeg * .pi / 180
         let offset = SIMD3<Double>(sin(az) * cos(el), sin(el), cos(az) * cos(el)) * o.distanceM
-        let view = lookAt(eye: f3(o.target + offset), center: f3(o.target), up: SIMD3(0, 1, 0))
-        let proj = perspective(fovy: 40 * .pi / 180, aspect: Float(aspect), near: nearZ, far: farZ)
+        // Up is the derivative of the offset by elevation, so straight down (90) is still defined.
+        let up = SIMD3<Double>(-sin(az) * sin(el), cos(el), -cos(az) * sin(el))
+        let view = lookAt(eye: f3(o.target + offset), center: f3(o.target), up: f3(up))
+        let proj = o.ortho == true
+            ? orthographic(halfHeight: Float(o.distanceM * tan(Navigate.halfFovY)), aspect: Float(aspect), range: farZ)
+            : perspective(fovy: Float(2 * Navigate.halfFovY), aspect: Float(aspect), near: nearZ, far: farZ)
         return (view, proj)
     }
 
@@ -51,6 +55,12 @@ public enum ViewMath {
     static func perspective(fovy: Float, aspect: Float, near: Float, far: Float) -> simd_float4x4 {
         let ys = 1 / tan(fovy / 2), xs = ys / aspect, zs = far / (near - far)
         return simd_float4x4(columns: (SIMD4(xs, 0, 0, 0), SIMD4(0, ys, 0, 0), SIMD4(0, 0, zs, -1), SIMD4(0, 0, zs * near, 0)))
+    }
+
+    /// Depth runs from -range (behind the eye) to +range, so zooming in never clips the set.
+    static func orthographic(halfHeight h: Float, aspect: Float, range: Float) -> simd_float4x4 {
+        simd_float4x4(columns: (SIMD4(1 / (h * aspect), 0, 0, 0), SIMD4(0, 1 / h, 0, 0),
+                                SIMD4(0, 0, -0.5 / range, 0), SIMD4(0, 0, 0.5, 1)))
     }
 
     static func lookAt(eye: SIMD3<Float>, center: SIMD3<Float>, up: SIMD3<Float>) -> simd_float4x4 {

@@ -19,6 +19,7 @@ public enum SceneFile {
             schemaVersion: version, room: loose.room ?? Room(), camera: loose.camera,
             character: loose.character ?? Mannequin(), lights: loose.lights ?? [],
             orbit: loose.orbit ?? OrbitState(), falseColor: loose.falseColor ?? false, bounce: loose.bounce)
+        (scene.hidden, scene.names) = (loose.hidden, loose.names)
         migrate(&scene.camera)
         return scene
     }
@@ -80,6 +81,8 @@ public enum SceneFile {
         var orbit: OrbitState?
         var falseColor: Bool?
         var bounce: Bool?
+        var hidden: [String]?
+        var names: [String: String]?
     }
 }
 
@@ -89,12 +92,23 @@ public struct UndoHistory: Sendable {
     public private(set) var redo: [SceneDocument] = []
     private var lastEdit = -Double.infinity
     private var held = false, recorded = false
+    private var redoBeforeHold: [SceneDocument] = []
     public init() {}
 
     /// While held, every change belongs to the same step however long it takes.
     public mutating func hold(_ on: Bool) {
         (held, recorded) = (on, false)
         lastEdit = -.infinity
+        if on { redoBeforeHold = redo }
+    }
+
+    /// Abandons the held step: returns the document from before it (nil if nothing changed) and leaves no entry.
+    public mutating func cancel() -> SceneDocument? {
+        guard held else { return nil }
+        let before = recorded ? undo.popLast() : nil
+        if before != nil { redo = redoBeforeHold }
+        hold(false)
+        return before
     }
 
     private static func same(_ a: SceneDocument, _ b: SceneDocument) -> Bool {

@@ -32,7 +32,7 @@ swift run SetLightApp --write-default-scene <scene.json>
   The user can type a candela value. It is stored as `candelaOverride` and always shown as ASSUMED.
 - **Shadows**: one 2048² depth map per light, in a texture array. Up to 8 shadowed lights; extra lights get none.
 - **Swift 6 concurrency**: `Renderer` and the app model are `@MainActor`. Core types are `Sendable` values.
-- Out of scope: realistic characters, IES, modifiers, floor plan export, path tracing, undo, animation.
+- Out of scope: realistic characters, IES, modifiers, path tracing, animation. (Undo and overhead plan export came later.)
 
 ## Override: cameras (replaces the original seed-camera idea)
 
@@ -345,13 +345,13 @@ Files: `SetLightApp.swift`, `AppModel.swift`, `Theme.swift`, `Views/*`.
   right = inspector (⌥⌘I).
 - **Monitor overlays** (SwiftUI over the MTKView): frame lines, 90% safe area; bottom strip with body, mode, lens,
   focal length, T-stop, shutter, ISO, focus, near/far DOF, incident stop at the face; lux per light.
-- **Third eye**: drag orbit, scroll zoom, ⌥-drag pan; click selects a light or the camera, drag moves it on the
-  floor, ⇧-drag changes height. Labels via `ViewMath.project`: name + head height ("2.40 m"), lens height.
+- **Third eye**: input, gizmos, views and snapping follow section 3 of REFERENCE.md (maths in `Interaction.swift`).
+  Labels via `ViewMath.project`: name + head height ("2.40 m"), lens height.
 - **Inspector**: `Form`, `.formStyle(.grouped)`, every number with unit and stepper. Light: fixture, status badge,
   source link, accessed + confidence, dimmer, CCT (clamped to range), beam, stand, "Aim at character";
   "Assumed candela" field only when MISSING.
 - **Commands**: ⌘N, ⌘O, ⌘S, ⇧⌘S (`fileImporter`/`fileExporter`, `.setlight.json`), ⌫ deletes the selected light,
-  ⌘1 and ⌘2 focus the monitor or third eye, F toggles false color.
+  ⌘1 and ⌘2 focus the monitor or third eye, X toggles false color, F frames the selection.
 - Catalog issues appear in a sheet opened from a warning button in the toolbar. They are never hidden.
 
 Checks:

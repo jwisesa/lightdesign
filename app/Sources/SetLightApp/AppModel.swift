@@ -4,10 +4,16 @@ import MetalKit
 import Observation
 import SetLightCore
 import SetLightRender
+import UniformTypeIdentifiers
 import simd
 
-enum Selection: Hashable {
-    case camera, character, room, light(UUID)
+/// A mouse press in the third eye, from down to up.
+struct Press {
+    enum Mode { case pending, orbit, pan, gizmo(GizmoHandle, Selection, from: Ray, start: SceneDocument), done }
+    var mode: Mode
+    var start: CGPoint
+    var button: Int
+    var duplicate = false   // option-drag: copy once the pointer really moves
 }
 
 enum PendingAction { case new, open }
@@ -39,6 +45,13 @@ final class AppModel {
     var confirmDiscard: PendingAction?
     var errorMessage: String?
     var searchFocusRequest = 0
+    var tool = GizmoTool.move
+    var snapping = false
+    var renaming: Selection?
+    var activeHandle: GizmoHandle?
+    @ObservationIgnored var press: Press?
+    @ObservationIgnored var spaceDown = false
+    @ObservationIgnored var thirdEyeSize = CGSize(width: 16, height: 9)
     var focusedView: ViewKind?
     @ObservationIgnored var viewports: [ViewKind: WeakViewport] = [:]
 
@@ -166,6 +179,71 @@ final class AppModel {
         if case .light = selection, selectedLight == nil { selection = .camera }
     }
 
+    /// One discrete edit, one undo step, never merged with a neighbour.
+    func step(_ change: () -> Void) {
+        history.hold(true)
+        change()
+        history.hold(false)
+    }
+
+    /// Esc during a gizmo drag: back to the start, with no undo entry.
+    private func cancelDrag() -> Bool {
+        guard case .gizmo = press?.mode else { return false }
+        press?.mode = .done
+        activeHandle = nil
+        if var before = history.cancel() {
+            (before.orbit, before.falseColor) = (document.orbit, document.falseColor)
+            restoring = true
+            document = before
+            restoring = false
+            if case .light = selection, selectedLight == nil { selection = .camera }
+        }
+        return true
+    }
+
+    func duplicateSelected() {
+        guard case .light(let id) = selection else { return }
+        step { if let copy = document.duplicateLight(id) { selection = .light(copy) } }
+    }
+
+    func toggleHidden(_ s: Selection) { step { document.toggleHidden(s) } }
+    func rename(_ s: Selection, to name: String) { step { document.rename(s, to: name) } }
+
+    // MARK: View (never undoable)
+
+    private func frame(_ box: Bounds) {
+        document.orbit = Navigate.frame(document.orbit, box, aspect: thirdEyeSize.width / max(thirdEyeSize.height, 1))
+    }
+    func frameSelected() {
+        if let selection, let box = Picking.bounds(selection, document, catalog) { frame(box) } else { frameAll() }
+    }
+    func frameAll() { frame(Picking.allBounds(document, catalog)) }
+
+    // MARK: Export
+
+    private func save(as name: String, type: UTType, _ write: (URL) throws -> Void) {
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = name
+        panel.allowedContentTypes = [type]
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do { try write(url) } catch { errorMessage = "Export failed: \(error)" }
+    }
+
+    /// Same code path as `--render`, at 1920 wide and the desqueezed aspect.
+    func exportStill() {
+        guard let device else { return }
+        let picture = catalog.imageSensor(document.camera)
+        let height = Int((1920 * picture.heightMm / picture.widthMm).rounded())
+        save(as: "Still.png", type: .png) { url in
+            let image = try Renderer(device: device).renderImage(document, catalog, view: .monitor, width: 1920, height: height)
+            try ImageExport.writePNG(image, to: url)
+        }
+    }
+
+    func exportPlan() {
+        save(as: "Plan.pdf", type: .pdf) { try PlanExport.write(PlanLayout(document, catalog), to: $0) }
+    }
+
     // MARK: Lookups
 
     var body: CameraBody? { catalog.body(document.camera) }
@@ -218,7 +296,7 @@ final class AppModel {
 
     func deleteSelectedLight() {
         guard case .light(let id) = selection else { return }
-        document.lights.removeAll { $0.id == id }
+        step { document.deleteLight(id) }
         selection = .camera
     }
 
@@ -254,28 +332,48 @@ final class AppModel {
     /// Unmodified keys. Returns false while text is being edited or a sheet is up.
     func handleKey(code: UInt16, characters: String?, flags: NSEvent.ModifierFlags) -> Bool {
         guard let window = NSApp.keyWindow, window.sheetParent == nil, window.attachedSheet == nil,
-              !(window.firstResponder is NSText), flags.subtracting(.shift).isEmpty else { return false }
-        if characters?.lowercased() == "f" {
-            document.falseColor.toggle()
+              !(window.firstResponder is NSText) else { return false }
+        if code == 53, cancelDrag() { return true }   // Esc, even with a modifier held
+        guard flags.subtracting(.shift).isEmpty else { return false }
+        let shift = flags.contains(.shift), inThirdEye = focusedView == .thirdEye
+        switch code {
+        case 53:   // Esc clears the selection
+            guard selection != nil, focusedView != nil else { return false }
+            selection = nil
             return true
-        }
-        if code == 51 || code == 117, selectedLight != nil {   // delete, forward delete
+        case 48 where shift: snapping.toggle(); return true   // shift-Tab
+        case 115: frameAll(); return true                     // Home
+        case 49 where inThirdEye: spaceDown = true; return true   // held for panning
+        case 51, 117:
+            guard selectedLight != nil else { return false }
             deleteSelectedLight()
             return true
+        default: break
         }
-        // Arrows nudge the selection on the floor while the third eye has focus.
-        let steps: [UInt16: SIMD3<Double>] = [123: [-1, 0, 0], 124: [1, 0, 0], 125: [0, 0, 1], 126: [0, 0, -1]]
-        if focusedView == .thirdEye, let step = steps[code] {
-            let delta = step * (flags.contains(.shift) ? 0.01 : 0.1)
+        switch characters?.lowercased() {
+        case "q": tool = .select
+        case "w": tool = .move
+        case "e": tool = .rotate
+        case "r": tool = .scale
+        case "f": if shift { frameAll() } else { frameSelected() }
+        case "x": document.falseColor.toggle()
+        case "1" where inThirdEye: document.orbit = Navigate.preset(document.orbit, .front)
+        case "3" where inThirdEye: document.orbit = Navigate.preset(document.orbit, .side)
+        case "7" where inThirdEye: document.orbit = Navigate.preset(document.orbit, .top)
+        case "5" where inThirdEye: document.orbit.ortho = document.orbit.ortho == true ? nil : true
+        default:
+            // Arrows nudge the selection on the floor while the third eye has focus.
+            let steps: [UInt16: SIMD3<Double>] = [123: [-1, 0, 0], 124: [1, 0, 0], 125: [0, 0, 1], 126: [0, 0, -1]]
+            guard inThirdEye, let direction = steps[code] else { return false }
+            let delta = direction * (shift ? 0.01 : 0.1)
             switch selection {
             case .camera: document.camera.position += delta
             case .character: document.character.position += delta
             case .light(let id): updateLight(id) { $0.position += delta }
             case .room, nil: return false
             }
-            return true
         }
-        return false
+        return true
     }
 }
 
