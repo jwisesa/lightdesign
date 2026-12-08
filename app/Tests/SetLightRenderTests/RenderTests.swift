@@ -754,3 +754,62 @@ extension RenderTests {
         #expect(worst < 0.5)
     }
 }
+
+extension RenderTests {
+    /// The largest accepted import, dragged in the default scene.
+    @Test func importedModelDragAndShadow() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("import-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        // a 1 m ball, 300 000 triangles (the limit), written in centimetres
+        let rings = 300, around = 500
+        var obj = ""
+        for i in 0...rings {
+            let a = Double(i) / Double(rings) * .pi
+            for k in 0..<around {
+                let b = Double(k) / Double(around) * 2 * .pi
+                obj += "v \(50 * sin(a) * cos(b)) \(50 * cos(a)) \(50 * sin(a) * sin(b))\n"
+            }
+        }
+        for i in 0..<rings {
+            for k in 0..<around {
+                let a = i * around + k + 1, b = i * around + (k + 1) % around + 1
+                obj += "f \(a) \(b) \(b + around)\nf \(a) \(b + around) \(a + around)\n"
+            }
+        }
+        let url = dir.appendingPathComponent("ball.obj")
+        try Data(obj.utf8).write(to: url)
+
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let r = try Renderer(device: device)
+        let queue = try #require(device.makeCommandQueue())
+        let c = dataCatalog
+        var s = SceneFile.defaultScene(c)
+        let id = try s.importModel(url, at: [0.8, 0, -0.5], c)
+        #expect(s.prop(id)?.scale == 0.01)
+        try ImageExport.writePNG(r.renderImage(s, c, view: .monitor, width: 1280, height: 720), to: renders.appendingPathComponent("import_monitor.png"))
+        try ImageExport.writePNG(r.renderImage(s, c, view: .thirdEye, width: 1280, height: 720), to: renders.appendingPathComponent("import_thirdEye.png"))
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1920, height: 1080, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .private
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
+        for view in [ViewKind.monitor, .thirdEye] {
+            var worst = 0.0
+            for i in 0..<31 {
+                s.updateProp(id) { $0.position.x += 0.01 }
+                let t = Date()
+                let cb = try #require(queue.makeCommandBuffer())
+                r.draw(s, c, view: view, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+                cb.commit()
+                cb.waitUntilCompleted()
+                #expect(cb.error == nil)
+                if i > 0 { worst = max(worst, Date().timeIntervalSince(t) * 1000) }
+            }
+            print("\(view.rawValue) 300k import drag: worst \(worst) ms")
+            #if !DEBUG
+            #expect(worst <= 33)
+            #endif
+        }
+    }
+}

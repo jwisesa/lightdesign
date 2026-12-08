@@ -152,7 +152,7 @@ public struct FloorPlan: Sendable {
         page.append(line([CGPoint(x: mid.x, y: mid.y - 4), CGPoint(x: mid.x, y: mid.y + 4)], 0.6, 0.5))
 
         for p in doc.visibleProps {
-            let s = c.propSize(p.asset)
+            let s = c.propSize(p)
             page.append(shape(box(p.position, s.x, s.z, p.yawDeg), stroke: 0.6, fill: 0.94, width: 0.75))
         }
 
@@ -254,7 +254,7 @@ public struct FloorPlan: Sendable {
         for p in doc.visibleProps {
             let name = doc.names?[Selection.prop(p.id).key] ?? c.propName(p.asset)
             // two lines when the name is wider than the footprint
-            let s = c.propSize(p.asset), a = p.yawDeg * .pi / 180
+            let s = c.propSize(p), a = p.yawDeg * .pi / 180
             let narrow = Self.width(name, 6.5) > (abs(cos(a)) * s.x + abs(sin(a)) * s.z) * k - 4
             propLabels += label(narrow ? name.split(separator: " ").map(String.init) : [name], near: at(p.position), gap: 0, size: 6.5, grey: 0.45)
         }

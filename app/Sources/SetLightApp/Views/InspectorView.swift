@@ -129,9 +129,25 @@ struct InspectorView: View {
     @ViewBuilder private func propSections(_ p: PropInstance) -> some View {
         TapeSection("Prop") {
             LabeledContent("Model", value: model.catalog.propName(p.asset))
-            let size = model.catalog.propSize(p.asset)
+            let size = model.catalog.propSize(p)
             LabeledContent("Size w × h × d") { Text("\(num(size.x)) × \(num(size.y)) × \(num(size.z)) m").monospacedDigit() }
-            if let a = model.catalog.prop(p.asset) {
+            if let path = ImportedModel.path(p.asset) {
+                LabeledContent("File") { Text(URL(filePath: path).lastPathComponent).lineLimit(1).truncationMode(.middle).help(path) }
+                if ImportedModel.cached(path) == nil {
+                    Label("File missing or unreadable: plain box.", systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
+                } else {
+                    let scale = Binding(get: { model.document.prop(p.id)?.scale ?? 1 },
+                                        set: { v in model.updateProp(p.id) { $0.scale = v } })
+                    Picker("File units", selection: scale) {
+                        let units: [(String, Double)] = [("metres", 1), ("centimetres", 0.01), ("millimetres", 0.001), ("inches", 0.0254)]
+                        ForEach(units, id: \.1) { Text($0.0).tag($0.1) }
+                        if !units.contains(where: { $0.1 == scale.wrappedValue }) { Text("custom").tag(scale.wrappedValue) }
+                    }
+                    .help("Guessed from the size on import")
+                    NumberRow(title: "Unit scale", value: scale, range: PropInstance.scaleRange, step: 0.001, digits: 4)
+                        .help("Metres per file unit")
+                }
+            } else if let a = model.catalog.prop(p.asset) {
                 LabeledContent("Source", value: "Poly Haven")
                 LabeledContent("Licence", value: a.license)
                 if let url = URL(string: a.source), url.scheme == "https" { Link("Model page", destination: url) }

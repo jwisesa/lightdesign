@@ -22,6 +22,9 @@ public enum SceneFile {
         (scene.hidden, scene.names, scene.props, scene.location) = (loose.hidden, loose.names, loose.props, loose.location)
         (scene.slate, scene.grip) = (loose.slate, loose.grip)
         scene.animation = loose.animation?.sanitised
+        for i in (scene.props ?? []).indices {
+            if let s = scene.props![i].scale { scene.props![i].scale = PropInstance.scaleRange.contains(s) ? s : nil }
+        }
         migrate(&scene.camera)
         return scene
     }

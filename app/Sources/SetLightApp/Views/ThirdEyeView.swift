@@ -31,7 +31,7 @@ struct ThirdEyeView: View {
                 gizmo(size)
                 dropMarker(size)
             }
-            .onDrop(of: [.plainText], delegate: FixtureDrop(model: model, preview: $drop) {
+            .onDrop(of: [.fileURL, .plainText], delegate: FixtureDrop(model: model, preview: $drop) {
                 Placement.floorPoint(ray($0, size), room: model.document.room)
             })
             .overlay(alignment: .bottomLeading) {
@@ -86,6 +86,7 @@ struct ThirdEyeView: View {
               let origin = Gizmo.origin(selection, model.document) else { return [] }
         let m = matrices(size)
         let length = 80 * ViewMath.metresPerPoint(at: origin, view: m.view, proj: m.proj, size: size)
+        if model.tool == .scale, selection.isProp, model.selectedProp?.isImport != true { return [] }   // furniture is real size
         return Gizmo.handles(model.tool, selection).map { handle in
             (handle, Gizmo.outline(handle, selection, model.document, length: length).compactMap { screen($0, size) })
         }
@@ -333,6 +334,8 @@ private struct FixtureDrop: DropDelegate {
         }
     }
 
+    private func files(_ info: DropInfo) -> [NSItemProvider] { info.itemProviders(for: [.fileURL]) }
+
     func dropEntered(info: DropInfo) {
         preview = DropPreview(floor: floor(info.location))
         let preview = $preview
@@ -346,15 +349,25 @@ private struct FixtureDrop: DropDelegate {
 
     func dropUpdated(info: DropInfo) -> DropProposal? {
         preview.floor = floor(info.location)
-        return DropProposal(operation: preview.floor == nil ? .forbidden : .copy)
+        return DropProposal(operation: preview.floor == nil && files(info).isEmpty ? .forbidden : .copy)
     }
 
     func dropExited(info: DropInfo) { preview = DropPreview() }
 
     func performDrop(info: DropInfo) -> Bool {
         preview = DropPreview()
-        guard let at = floor(info.location) else { return false }
         let model = model
+        let dropped = files(info)
+        if !dropped.isEmpty {   // a model file lands where it is dropped, else at the room centre
+            let at = floor(info.location) ?? .zero
+            for provider in dropped {
+                _ = provider.loadObject(ofClass: URL.self) { url, _ in
+                    if let url { Task { @MainActor in model.importModel(url, at: at) } }
+                }
+            }
+            return true
+        }
+        guard let at = floor(info.location) else { return false }
         item(info) {
             switch $0 {
             case .fixture(let f): model.placeLight(f, at: at)

@@ -339,6 +339,26 @@ final class AppModel {
         step { selection = .prop(document.addProp(asset)) }
     }
 
+    /// File > Import Model, or a file dropped on the third eye. One undo step; a bad file only shows an error.
+    func importModel(_ url: URL, at floor: SIMD3<Double> = .zero) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        var next = document
+        do {
+            let id = try next.importModel(url, at: floor, catalog)
+            step { document = next }
+            selection = .prop(id)
+        } catch {
+            errorMessage = "Could not import \(url.lastPathComponent): \(error.localizedDescription)"
+        }
+    }
+
+    func chooseModel() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = ImportedModel.extensions.compactMap { UTType(filenameExtension: $0) }
+        if panel.runModal() == .OK, let url = panel.url { importModel(url) }
+    }
+
     /// Any change to a prop keeps it on the floor and inside the room.
     func updateProp(_ id: UUID, _ change: (inout PropInstance) -> Void) {
         let room = document.room

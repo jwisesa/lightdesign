@@ -299,7 +299,7 @@ public enum Gizmo {
         case (.rotate, .light), (.rotate, .grip): [.ring(0), .ring(1)]
         case (.rotate, .character), (.rotate, .prop): [.ring(0)]
         case (.move, .prop): [.axis(0), .axis(2), .floor]
-        case (.scale, .character): [.scale(1)]
+        case (.scale, .character), (.scale, .prop): [.scale(1)]   // props: imported models only
         case (.scale, .room): [.scale(0), .scale(1), .scale(2)]
         default: []
         }
@@ -418,7 +418,12 @@ public enum Gizmo {
             func scaled(_ v: Double, _ range: ClosedRange<Double>) -> Double {
                 min(max(snapped(v, scaleStep), range.lowerBound), range.upperBound)
             }
-            if s == .room {
+            if case .prop(let id) = s, let prop = start.prop(id), prop.isImport {
+                // uniform; the handle's pull is read against the model's height
+                let factor = max(snapped(1 + delta / max(catalog.propSize(prop).y, 0.5), scaleStep), scaleStep)
+                let next = min(max((prop.scale ?? 1) * factor, PropInstance.scaleRange.lowerBound), PropInstance.scaleRange.upperBound)
+                doc.updateProp(id) { $0.scale = next; $0.position = catalog.clamped($0, in: start.room) }
+            } else if s == .room {
                 // The room is centred, so a wall dragged by delta changes width or depth by twice that.
                 if i == 0 { doc.room.width = scaled(start.room.width + 2 * delta, 1...50) }
                 if i == 1 { doc.room.height = scaled(start.room.height + delta, 1...20) }

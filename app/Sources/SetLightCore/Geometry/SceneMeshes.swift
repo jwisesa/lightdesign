@@ -187,13 +187,13 @@ public enum SceneMeshes {
 
     /// The bounding box as a mesh: picking, framing, and the stand-in when the files are missing.
     static func propBox(_ p: PropInstance, _ c: Catalog) -> Mesh {
-        let size = f3(c.propSize(p.asset))
+        let size = f3(c.propSize(p))
         return Prim.box(size: size).transformed(by: placement(p) * Prim.translation(V3(0, size.y / 2, 0)))
     }
 
     /// One piece of furniture. Bounce reaches it through an ambient cube, not per vertex.
     public static func build(prop p: PropInstance, _ c: Catalog) -> [DrawItem] {
-        let centre = f3(p.position) + V3(0, Float(c.propSize(p.asset).y / 2), 0)
+        let centre = f3(p.position) + V3(0, Float(c.propSize(p).y / 2), 0)
         var items: [DrawItem]
         if let a = c.prop(p.asset), let groups = a.groups() {
             let place = placement(p)
@@ -202,6 +202,14 @@ public enum SceneMeshes {
                 var i = item(g.mesh.transformed(by: place), .diffuse(albedo: V3(repeating: 1)), both, shadow: true)
                 i.maps = SurfaceMaps(albedo: a.folder.appending(path: mat.albedo), normal: mat.normal.map { a.folder.appending(path: $0) },
                                      alpha: mat.alpha)
+                return i
+            }
+        } else if let path = ImportedModel.path(p.asset), let model = ImportedModel.cached(path) {
+            // placed by the item's transform: a drag does not rewrite the vertices
+            let s = Float(p.scale ?? 1), place = placement(p) * simd_float4x4(diagonal: SIMD4(s, s, s, 1))
+            items = model.parts.map {
+                var i = item($0.mesh, .diffuse(albedo: $0.albedo), both, shadow: true)
+                i.transform = place
                 return i
             }
         } else {

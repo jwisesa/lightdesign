@@ -52,7 +52,7 @@ struct ContentView: View {
                     ForEach(GizmoTool.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                .help("Select (Q), Move (W), Rotate (E), Scale (R: character and room only)")
+                .help("Select (Q), Move (W), Rotate (E), Scale (R: character, room and imported models)")
                 Toggle(isOn: $model.snapping) { Label("Snap", systemImage: "grid") }
                     .help("Snap 0.10 m, 15°, 0.05 (⇧Tab); hold ⌘ while dragging to invert")
                 if !model.catalog.issues.isEmpty {

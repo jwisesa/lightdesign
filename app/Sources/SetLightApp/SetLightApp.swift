@@ -51,6 +51,8 @@ struct SetLightApp: App {
             CommandGroup(replacing: .newItem) {
                 Button("New Scene") { model.request(.new) }.keyboardShortcut("n")
                 Button("Open…") { model.request(.open) }.keyboardShortcut("o")
+                Divider()
+                Button("Import Model…") { model.chooseModel() }.keyboardShortcut("i", modifiers: [.command, .shift])
             }
             CommandGroup(replacing: .saveItem) {
                 Button("Save") { model.save() }.keyboardShortcut("s")

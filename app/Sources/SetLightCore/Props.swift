@@ -5,9 +5,12 @@ import simd
 public struct PropInstance: Codable, Equatable, Sendable, Identifiable {
     public var id = UUID(); public var asset: String
     public var position: SIMD3<Double>; public var yawDeg: Double
-    public init(id: UUID = UUID(), asset: String, position: SIMD3<Double>, yawDeg: Double = 0) {
-        (self.id, self.asset, self.position, self.yawDeg) = (id, asset, position, yawDeg)
+    public var scale: Double?   // imported models: metres per file unit; nil = 1
+    public init(id: UUID = UUID(), asset: String, position: SIMD3<Double>, yawDeg: Double = 0, scale: Double? = nil) {
+        (self.id, self.asset, self.position, self.yawDeg, self.scale) = (id, asset, position, yawDeg, scale)
     }
+    public static let scaleRange = 1e-5...1e3
+    public var isImport: Bool { ImportedModel.path(asset) != nil }
 }
 
 /// An opening in a wall. wall: 0 -x, 1 +x, 2 -z, 3 +z. centerM: along the wall from its middle (+z or +x).
@@ -76,7 +79,15 @@ public extension Catalog {
         locations.lazy.flatMap(\.props).first { $0.asset == asset }
     }
     func prop(_ asset: String) -> PropAsset? { props.first { $0.id == asset } }
-    func propName(_ asset: String) -> String { prop(asset)?.name ?? presetItem(asset)?.name ?? asset }
+    func propName(_ asset: String) -> String {
+        if let path = ImportedModel.path(asset) { return URL(filePath: path).deletingPathExtension().lastPathComponent }
+        return prop(asset)?.name ?? presetItem(asset)?.name ?? asset
+    }
+    /// As placed: an imported model is scaled; a missing one is the plain 0.5 m cube.
+    func propSize(_ p: PropInstance) -> SIMD3<Double> {
+        guard let path = ImportedModel.path(p.asset), let m = ImportedModel.cached(path) else { return propSize(p.asset) }
+        return simd_max(m.size * (p.scale ?? 1), SIMD3(repeating: 0.01))
+    }
     /// Width, height, depth: the baked mesh, else the preset's fallback box, else a 0.5 m cube.
     func propSize(_ asset: String) -> SIMD3<Double> {
         if let a = prop(asset) { return a.bboxM }
@@ -90,10 +101,13 @@ public extension Catalog {
 
     /// On the floor, with the turned bounding box inside the room.
     func clamped(_ p: PropInstance, in room: Room) -> SIMD3<Double> {
-        let size = propSize(p.asset), a = p.yawDeg * .pi / 180
+        let size = propSize(p), a = p.yawDeg * .pi / 180
         let x = (abs(cos(a)) * size.x + abs(sin(a)) * size.z) / 2, z = (abs(sin(a)) * size.x + abs(cos(a)) * size.z) / 2
         let mx = max(0, room.width / 2 - x), mz = max(0, room.depth / 2 - z)
-        return SIMD3(min(max(p.position.x, -mx), mx), 0, min(max(p.position.z, -mz), mz))
+        // an imported set may be bigger than the room: that axis stays free, or it could not be moved
+        let free = p.isImport
+        return SIMD3(free && x >= room.width / 2 ? p.position.x : min(max(p.position.x, -mx), mx), 0,
+                     free && z >= room.depth / 2 ? p.position.z : min(max(p.position.z, -mz), mz))
     }
 }
 
@@ -151,6 +165,16 @@ public extension SceneDocument {
 
     mutating func addProp(_ asset: String) -> UUID {
         let p = PropInstance(asset: asset, position: .zero)
+        props = (props ?? []) + [p]
+        return p.id
+    }
+
+    /// Reads the file (throws on a bad one) and adds it with a guessed unit scale. Returns the new id.
+    mutating func importModel(_ url: URL, at floor: SIMD3<Double> = .zero, _ c: Catalog) throws -> UUID {
+        let model = try ImportedModel.load(url)
+        var p = PropInstance(asset: ImportedModel.prefix + url.standardizedFileURL.path, position: SIMD3(floor.x, 0, floor.z),
+                             scale: ImportedModel.guessScale(model.size))
+        p.position = c.clamped(p, in: room)
         props = (props ?? []) + [p]
         return p.id
     }
