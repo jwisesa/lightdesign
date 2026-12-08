@@ -8181,18 +8181,21 @@
   "fits": [
    "Bowens"
   ],
-  "faceM": null,
+  "faceM": [
+   0.58,
+   0.58
+  ],
   "transmission": null,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
   "datasheetNames": [],
   "source_url": "https://aputure.com/products/light-dome-mini-iii",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "Face size from the official product page (Ø58.0 x 32.7 cm built); faceM is diameter x diameter. Transmission and output not published."
  },
  {
   "id": "aputure-light-dome-iii",
@@ -8202,18 +8205,21 @@
   "fits": [
    "Bowens"
   ],
-  "faceM": null,
+  "faceM": [
+   0.89,
+   0.89
+  ],
   "transmission": null,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
   "datasheetNames": [],
   "source_url": "https://aputure.com/products/light-dome-iii",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "Face size from the official product page (Ø89.0 x 60.0 cm built); faceM is diameter x diameter. Transmission and output not published."
  },
  {
   "id": "aputure-light-dome-se",
@@ -8223,18 +8229,21 @@
   "fits": [
    "Bowens"
   ],
-  "faceM": null,
+  "faceM": [
+   0.82,
+   0.82
+  ],
   "transmission": null,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
   "datasheetNames": [],
   "source_url": "https://aputure.com/products/light-dome-se",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "Face size from the official product page (front diffusion Ø82.0 cm, depth 45 cm); faceM is diameter x diameter. Transmission and output not published."
  },
  {
   "id": "aputure-light-dome-150",
@@ -8388,18 +8397,21 @@
   "fits": [
    "Bowens"
   ],
-  "faceM": null,
+  "faceM": [
+   0.3,
+   0.3
+  ],
   "transmission": null,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
   "datasheetNames": [],
   "source_url": "https://aputure.com/products/lantern-30",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "Face size from the official product page (open Ø30.0 x 39.0 cm); faceM is diameter x diameter. Transmission and output not published."
  },
  {
   "id": "aputure-lantern-90",
