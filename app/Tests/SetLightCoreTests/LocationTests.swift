@@ -1,0 +1,113 @@
+import CryptoKit
+import Foundation
+import Testing
+import simd
+@testable import SetLightCore
+
+private let data = URL(fileURLWithPath: #filePath)
+    .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    .appendingPathComponent("data")
+private let catalog = Catalog.load(dataDir: data)
+
+private func scene(_ id: String) throws -> SceneDocument {
+    var s = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: ""))
+    s.apply(try #require(catalog.locations.first { $0.id == id }))
+    return s
+}
+
+@Test func presetsLoadWithAndWithoutFiles() throws {
+    #expect(catalog.locations.map(\.id) == ["bedroom", "dining-living", "office", "studio-cyc"])
+    var bare = catalog
+    bare.props = []
+    for preset in catalog.locations {
+        let s = try scene(preset.id)
+        #expect(s.props?.count == preset.props.count)
+        for (p, item) in zip(s.props ?? [], preset.props) {
+            let box = SceneMeshes.build(prop: p, bare)
+            #expect(box.count == 1)
+            var q = p
+            q.yawDeg = 0
+            let points = SceneMeshes.build(prop: q, bare)[0].mesh.positions
+            let size = points.reduce(points[0], simd_max) - points.reduce(points[0], simd_min)
+            #expect(simd_reduce_max(simd_abs(size - SIMD3<Float>(SIMD3(item.fallbackBoxM[0], item.fallbackBoxM[1], item.fallbackBoxM[2])))) < 0.001)
+            // inside the room as laid out
+            #expect(simd_distance(catalog.clamped(p, in: s.room), p.position) < 0.02, "\(preset.id) \(p.asset)")
+        }
+        #expect(try SceneFile.decode(SceneFile.encode(s)) == s)
+        #expect(!SceneMeshes.build(s, bare).isEmpty)
+    }
+}
+
+@Test func bakedPropsAreSound() throws {
+    for a in catalog.props {   // none on a clean checkout
+        #expect(a.license == "CC0-1.0")
+        let groups = try #require(a.groups())
+        #expect(groups.reduce(0) { $0 + $1.mesh.indices.count / 3 } <= 6000)
+        let points = groups.flatMap(\.mesh.positions)
+        let lo = points.reduce(points[0], simd_min), hi = points.reduce(points[0], simd_max)
+        #expect(abs(lo.y) < 0.001 && simd_reduce_max(simd_abs((hi - lo) - SIMD3<Float>(a.bboxM))) < 0.002)
+        struct Source: Decodable { struct File: Decodable { var md5: String; var size: Int }; var files: [String: File] }
+        let source = try JSONDecoder().decode(Source.self, from: Data(contentsOf: a.folder.appending(path: "SOURCE.json")))
+        let src = data.appending(path: "props_src/\(a.id)")
+        guard FileManager.default.fileExists(atPath: src.path) else { continue }
+        for (key, file) in source.files {
+            let bytes = try Data(contentsOf: src.appending(path: key))
+            #expect(bytes.count == file.size)
+            #expect(Insecure.MD5.hash(data: bytes).map { String(format: "%02x", $0) }.joined() == file.md5)
+        }
+    }
+}
+
+@Test func windowEmitsAndLetsLightOut() throws {
+    var s = try scene("bedroom")
+    let lights = Photometry.renderLights(s, catalog)
+    #expect(lights.count == 1)
+    #expect(abs(lights[0].candela - 4500) <= 4.5)
+    let patches = Radiosity.patches(room: s.room)
+    let open = patches.filter { $0.rho == 0 }
+    #expect(!open.isEmpty)
+    #expect(open.allSatisfy { abs($0.center.x + 2) < 1e-4 && abs($0.center.z - 0.2) <= 0.5 && $0.center.y >= 0.9 && $0.center.y <= 2.4 })
+    s.room.skyLuminance = nil
+    #expect(Photometry.renderLights(s, catalog).isEmpty)
+    #expect(Radiosity.patches(room: s.room).allSatisfy { $0.rho > 0 })
+}
+
+@Test func ambientCubeInUniformRoom() {
+    let room = Room(hasCeiling: true)
+    let patches = Radiosity.patches(room: room)
+    let cube = Radiosity.ambientCube(at: [0.4, 1, -0.3], patches: patches, M: patches.map { _ in SIMD3(repeating: 100) })
+    #expect(cube.count == 6)
+    for e in cube { #expect(abs(e.x - 100) <= 2) }
+}
+
+@Test func propEditing() throws {
+    var s = try scene("office")
+    let id = try #require(s.props?.first?.id)   
+    let start = s, size = catalog.propSize(s.props![0].asset)
+    func down(_ x: Double) -> Ray { Ray(origin: [x, 5, -0.85], direction: [0, -1, 0]) }
+    s = Gizmo.drag(.floor, .prop(id), from: down(1.25), to: down(99), start: start, snap: false, catalog: catalog)
+    #expect(abs(s.prop(id)!.position.x - (s.room.width / 2 - size.x / 2)) < 1e-9)
+    #expect(s.prop(id)!.position.y == 0)
+    #expect(Gizmo.handles(.move, .prop(id)).contains(.axis(1)) == false)
+
+    let made = s.duplicateProp(id)
+    let copy = try #require(made)
+    #expect(copy != id && s.props?.count == 6)
+    s.toggleHidden(.prop(copy))
+    #expect(s.visibleProps.count == 5)
+    s.deleteProp(copy)
+    #expect(s.props?.count == 5 && s.hidden == nil)
+
+    // a click on the prop picks it; the third eye looks straight down at the stool
+    var cyc = try scene("studio-cyc")
+    cyc.character.position = [-3, 0, 0]
+    cyc.orbit = Navigate.preset(OrbitState(target: [0.8, 0, -0.8], distanceM: 6), .top)
+    let size2 = CGSize(width: 800, height: 600)
+    #expect(Picking.pick(CGPoint(x: 400, y: 300), size: size2, cyc, catalog) == .prop(cyc.props![0].id))
+
+    // applying another preset keeps camera, lights and character
+    let before = cyc
+    cyc.apply(try #require(catalog.locations.first { $0.id == "bedroom" }))
+    #expect(cyc.camera == before.camera && cyc.lights == before.lights && cyc.character == before.character)
+    #expect(cyc.room.cyc == nil && cyc.location == "bedroom")
+}

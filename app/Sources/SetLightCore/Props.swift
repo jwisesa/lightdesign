@@ -1,0 +1,172 @@
+import Foundation
+import simd
+
+/// A piece of furniture in the scene. It stands on the floor, so position.y stays 0.
+public struct PropInstance: Codable, Equatable, Sendable, Identifiable {
+    public var id = UUID(); public var asset: String
+    public var position: SIMD3<Double>; public var yawDeg: Double
+    public init(id: UUID = UUID(), asset: String, position: SIMD3<Double>, yawDeg: Double = 0) {
+        (self.id, self.asset, self.position, self.yawDeg) = (id, asset, position, yawDeg)
+    }
+}
+
+/// An opening in a wall. wall: 0 -x, 1 +x, 2 -z, 3 +z. centerM: along the wall from its middle (+z or +x).
+public struct Window: Codable, Equatable, Sendable {
+    public var wall: Int; public var centerM, sillM, widthM, heightM: Double
+    public init(wall: Int, centerM: Double, sillM: Double, widthM: Double, heightM: Double) {
+        (self.wall, self.centerM, self.sillM, self.widthM, self.heightM) = (wall, centerM, sillM, widthM, heightM)
+    }
+}
+
+public struct LocationPreset: Decodable, Equatable, Sendable, Identifiable {
+    public struct Item: Decodable, Equatable, Sendable {
+        public var asset, name: String; public var position: [Double]; public var yawDeg: Double; public var fallbackBoxM: [Double]
+    }
+    public var id, name, note: String
+    public var room: Room; public var windows: [Window]; public var props: [Item]
+}
+
+/// Furniture baked by tools_scripts/convert_props.py: data/props/<id>/.
+public struct PropAsset: Equatable, Sendable, Identifiable {
+    public var id, name, source, license, licenseUrl: String
+    public var bboxM: SIMD3<Double>
+    public var materials: [CharacterAsset.Material]
+    public var folder: URL
+
+    private struct Manifest: Decodable {
+        var id, name, source, license, licenseUrl: String
+        var bboxM: [Double]
+        var materials: [CharacterAsset.Material]
+        enum CodingKeys: String, CodingKey { case id, name, source, license, licenseUrl = "license_url", bboxM = "bbox_m", materials }
+    }
+
+    /// Every complete <dir>/<id>/. A missing folder is not an issue: the fallback box is used.
+    static func load(dir: URL, _ issues: inout [CatalogIssue]) -> [PropAsset] {
+        let fm = FileManager.default
+        var out: [PropAsset] = []
+        for name in ((try? fm.contentsOfDirectory(atPath: dir.path)) ?? []).sorted() {
+            let folder = dir.appending(path: name, directoryHint: .isDirectory)
+            guard let data = try? Data(contentsOf: folder.appending(path: "manifest.json")) else { continue }
+            do {
+                let m = try JSONDecoder().decode(Manifest.self, from: data)
+                let files = m.materials.flatMap { [$0.albedo, $0.normal].compactMap { $0 } } + ["standing.mesh"]
+                guard m.bboxM.count == 3, m.bboxM.allSatisfy({ $0 > 0 && $0 < 20 }),
+                      files.allSatisfy({ !$0.contains("/") && fm.fileExists(atPath: folder.appending(path: $0).path) }) else {
+                    issues.append(CatalogIssue(file: "props/\(name)", message: "incomplete prop, fallback box used"))
+                    continue
+                }
+                out.append(PropAsset(id: m.id, name: m.name, source: m.source, license: m.license, licenseUrl: m.licenseUrl,
+                                     bboxM: SIMD3(m.bboxM[0], m.bboxM[1], m.bboxM[2]), materials: m.materials, folder: folder))
+            } catch {
+                issues.append(CatalogIssue(file: "props/\(name)", message: "bad manifest: \(error)"))
+            }
+        }
+        return out
+    }
+
+    /// One mesh per material. nil if the file is missing or malformed.
+    public func groups() -> [CharacterAsset.Group]? {
+        CharacterAsset.groups(at: folder.appending(path: "standing.mesh"), materials: materials.count)
+    }
+}
+
+public extension Catalog {
+    private func presetItem(_ asset: String) -> LocationPreset.Item? {
+        locations.lazy.flatMap(\.props).first { $0.asset == asset }
+    }
+    func prop(_ asset: String) -> PropAsset? { props.first { $0.id == asset } }
+    func propName(_ asset: String) -> String { prop(asset)?.name ?? presetItem(asset)?.name ?? asset }
+    /// Width, height, depth: the baked mesh, else the preset's fallback box, else a 0.5 m cube.
+    func propSize(_ asset: String) -> SIMD3<Double> {
+        if let a = prop(asset) { return a.bboxM }
+        guard let b = presetItem(asset)?.fallbackBoxM, b.count == 3, b.allSatisfy({ $0 > 0 }) else { return SIMD3(repeating: 0.5) }
+        return SIMD3(b[0], b[1], b[2])
+    }
+    /// Everything that can be inserted, downloaded or not.
+    var propIds: [String] {
+        Set(props.map(\.id) + locations.flatMap { $0.props.map(\.asset) }).sorted { propName($0) < propName($1) }
+    }
+
+    /// On the floor, with the turned bounding box inside the room.
+    func clamped(_ p: PropInstance, in room: Room) -> SIMD3<Double> {
+        let size = propSize(p.asset), a = p.yawDeg * .pi / 180
+        let x = (abs(cos(a)) * size.x + abs(sin(a)) * size.z) / 2, z = (abs(sin(a)) * size.x + abs(cos(a)) * size.z) / 2
+        let mx = max(0, room.width / 2 - x), mz = max(0, room.depth / 2 - z)
+        return SIMD3(min(max(p.position.x, -mx), mx), 0, min(max(p.position.z, -mz), mz))
+    }
+}
+
+public extension SceneDocument {
+    var visibleProps: [PropInstance] { (props ?? []).filter { !isHidden(.prop($0.id)) } }
+
+    func prop(_ id: UUID) -> PropInstance? { props?.first { $0.id == id } }
+
+    mutating func updateProp(_ id: UUID, _ change: (inout PropInstance) -> Void) {
+        guard let i = props?.firstIndex(where: { $0.id == id }) else { return }
+        change(&props![i])
+    }
+
+    /// Replaces the room and furniture; camera, lights and character stay.
+    mutating func apply(_ l: LocationPreset) {
+        for p in props ?? [] { forget(.prop(p.id)) }
+        room = l.room
+        room.windows = l.windows.isEmpty ? nil : l.windows
+        room.skyLuminance = l.windows.isEmpty ? nil : Photometry.skyLuminance
+        props = l.props.compactMap {
+            $0.position.count == 2 ? PropInstance(asset: $0.asset, position: SIMD3($0.position[0], 0, $0.position[1]), yawDeg: $0.yawDeg) : nil
+        }
+        location = l.id
+    }
+
+    /// Drops the hidden flag and custom name of a removed object.
+    private mutating func forget(_ s: Selection) {
+        if isHidden(s) { toggleHidden(s) }
+        names?[s.key] = nil
+        if names?.isEmpty == true { names = nil }
+    }
+
+    mutating func addProp(_ asset: String) -> UUID {
+        let p = PropInstance(asset: asset, position: .zero)
+        props = (props ?? []) + [p]
+        return p.id
+    }
+
+    /// Copy with a new id, 0.3 m to the side. Returns the new id.
+    mutating func duplicateProp(_ id: UUID) -> UUID? {
+        guard let i = props?.firstIndex(where: { $0.id == id }) else { return nil }
+        var copy = props![i]
+        copy.id = UUID()
+        copy.position.x += 0.3
+        props!.insert(copy, at: i + 1)
+        if let name = names?[Selection.prop(id).key] { names?[Selection.prop(copy.id).key] = name }
+        if isHidden(.prop(id)) { toggleHidden(.prop(copy.id)) }
+        return copy.id
+    }
+
+    mutating func deleteProp(_ id: UUID) {
+        forget(.prop(id))
+        props?.removeAll { $0.id == id }
+        if props?.isEmpty == true { props = nil }
+    }
+}
+
+public extension Room {
+    /// Windows that fit the numbering; others are ignored.
+    var panes: [Window] { (windows ?? []).filter { (0...3).contains($0.wall) && $0.widthM > 0 && $0.heightM > 0 } }
+
+    /// World centre of a window and the wall's inward normal.
+    func centre(of w: Window) -> (position: SIMD3<Double>, inward: SIMD3<Double>) {
+        let y = w.sillM + w.heightM / 2, side: Double = w.wall % 2 == 0 ? -1 : 1
+        return w.wall < 2 ? (SIMD3(side * width / 2, y, w.centerM), SIMD3(-side, 0, 0))
+                          : (SIMD3(w.centerM, y, side * depth / 2), SIMD3(0, 0, -side))
+    }
+
+    /// Is this point of wall `wall` inside a lit window?
+    func isOpen(wall: Int, _ p: SIMD3<Float>) -> Bool {
+        guard (skyLuminance ?? 0) > 0 else { return false }
+        return panes.contains {
+            $0.wall == wall && abs(Double(wall < 2 ? p.z : p.x) - $0.centerM) <= $0.widthM / 2
+                && Double(p.y) >= $0.sillM && Double(p.y) <= $0.sillM + $0.heightM
+        }
+    }
+}

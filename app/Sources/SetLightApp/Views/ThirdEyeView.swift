@@ -34,7 +34,7 @@ struct ThirdEyeView: View {
                 Placement.floorPoint(ray($0, size), room: model.document.room)
             })
             .overlay(alignment: .bottomLeading) {
-                Text("Drag or two-finger orbit · right, ⇧ middle, Space-drag or ⇧ two-finger pan · wheel or pinch zoom · F frame · ⇧F all · 1/3/7/5 views")
+                Text("Drag or two-finger orbit · right, ⇧ middle, Space-drag or ⇧ two-finger pan · wheel or pinch zoom · F frame · ⇧F all · [ ] turn prop · 1/3/7/5 views")
                     .font(.caption).foregroundStyle(.secondary).padding(6).allowsHitTesting(false)
             }
             .overlay(alignment: .topTrailing) { viewControls }
@@ -173,7 +173,10 @@ struct ThirdEyeView: View {
         var duplicate = false
         if button == 0, !space, let selection = model.selection, let handle = Gizmo.hit(p, handles: handleLines(size)) {
             model.editGesture(true)
-            if case .light = selection { duplicate = flags.contains(.option) && model.tool == .move }
+            switch selection {
+            case .light, .prop: duplicate = flags.contains(.option) && model.tool == .move
+            default: break
+            }
             model.activeHandle = handle
             mode = .gizmo(handle, selection, from: ray(p, size), start: model.document)
         } else if button == 1 || (button == 0 && space) {
@@ -192,6 +195,14 @@ struct ThirdEyeView: View {
             model.press = press
         }
         // Option-drag on the move gizmo drags a copy.
+        if press.duplicate, moved, case .gizmo(let handle, .prop(let id), let from, _) = press.mode,
+           let copy = model.document.duplicateProp(id) {
+            model.selection = .prop(copy)
+            if let origin = Gizmo.origin(.prop(id), model.document) { model.document.updateProp(copy) { $0.position = origin } }
+            press.mode = .gizmo(handle, .prop(copy), from: from, start: model.document)
+            press.duplicate = false
+            model.press = press
+        }
         if press.duplicate, moved, case .gizmo(let handle, .light(let id), let from, _) = press.mode,
            let copy = model.document.duplicateLight(id) {
             model.selection = .light(copy)
@@ -206,7 +217,7 @@ struct ThirdEyeView: View {
         switch press.mode {
         case .gizmo(let handle, let selection, let from, let start):
             var next = Gizmo.drag(handle, selection, from: from, to: ray(p, size), start: start,
-                                  snap: model.snapping != flags.contains(.command))
+                                  snap: model.snapping != flags.contains(.command), catalog: model.catalog)
             (next.orbit, next.falseColor) = (model.document.orbit, model.document.falseColor)
             model.document = next
         case .orbit:
@@ -238,9 +249,9 @@ struct ThirdEyeView: View {
         if let hit { model.selection = hit }
         let menu = NSMenu()
         if hit != nil {
-            if case .light = hit {
+            if model.canDuplicate {
                 menu.addItem(ClosureItem("Duplicate") { model.duplicateSelected() })
-                menu.addItem(ClosureItem("Delete") { model.deleteSelectedLight() })
+                menu.addItem(ClosureItem("Delete") { model.deleteSelected() })
             }
             menu.addItem(ClosureItem("Frame Selection") { model.frameSelected() })
         }

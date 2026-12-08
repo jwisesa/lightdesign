@@ -17,6 +17,25 @@ struct SceneListView: View {
                     row(.character, "figure.stand")
                     row(.room, "square.split.bottomrightquarter")
                 }
+                Section("Location") {
+                    Menu(model.catalog.locations.first { $0.id == model.document.location }?.name ?? "Choose preset") {
+                        ForEach(model.catalog.locations) { preset in
+                            Button(preset.name) { model.applyLocation(preset) }
+                        }
+                    }
+                    .help("Replaces the room and furniture; camera, lights and character stay")
+                }
+                Section("Props") {
+                    ForEach(model.document.props ?? []) { prop in
+                        row(.prop(prop.id), "chair")
+                    }
+                    Menu("Add Prop") {
+                        ForEach(model.catalog.propIds, id: \.self) { id in
+                            Button(model.catalog.propName(id)) { model.addProp(id) }
+                        }
+                    }
+                    .help("Inserts at the room centre")
+                }
                 Section("Lights") {
                     if model.document.lights.isEmpty {
                         Text("Add from the catalog below").foregroundStyle(.secondary)
@@ -29,9 +48,11 @@ struct SceneListView: View {
             .contextMenu(forSelectionType: Selection.self) { items in
                 if let item = items.first {
                     Button("Rename") { model.renaming = item }
-                    if case .light = item {
+                    switch item {
+                    case .light, .prop:
                         Button("Duplicate") { model.selection = item; model.duplicateSelected() }
-                        Button("Delete") { model.selection = item; model.deleteSelectedLight() }
+                        Button("Delete") { model.selection = item; model.deleteSelected() }
+                    default: EmptyView()
                     }
                     Button("Frame") { model.selection = item; model.frameSelected() }
                 }
@@ -55,6 +76,14 @@ private struct OutlinerRow: View {
     @State private var draft = ""
     @FocusState private var editing: Bool
 
+    /// An unnamed prop shows its model name.
+    private var title: String {
+        if case .prop(let id) = item, model.document.names?[item.key] == nil, let p = model.document.prop(id) {
+            return model.catalog.propName(p.asset)
+        }
+        return model.document.name(of: item)
+    }
+
     var body: some View {
         let hidden = model.document.isHidden(item)
         HStack {
@@ -63,12 +92,12 @@ private struct OutlinerRow: View {
                 TextField("Name", text: $draft)
                     .textFieldStyle(.roundedBorder)
                     .focused($editing)
-                    .onAppear { draft = model.document.name(of: item); editing = true }
+                    .onAppear { draft = title; editing = true }
                     .onSubmit(commit)
                     .onExitCommand { model.renaming = nil }
                     .onChange(of: editing) { if !editing { commit() } }
             } else {
-                Text(model.document.name(of: item)).foregroundStyle(hidden ? .secondary : .primary).lineLimit(1)
+                Text(title).foregroundStyle(hidden ? .secondary : .primary).lineLimit(1)
             }
             Spacer()
             if case .light(let id) = item, let light = model.document.lights.first(where: { $0.id == id }) {
@@ -80,7 +109,7 @@ private struct OutlinerRow: View {
             }
             .buttonStyle(.borderless)
             .help(hidden ? "Show" : "Hide")
-            .accessibilityLabel("\(hidden ? "Show" : "Hide") \(model.document.name(of: item))")
+            .accessibilityLabel("\(hidden ? "Show" : "Hide") \(title)")
         }
     }
 

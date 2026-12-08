@@ -41,11 +41,14 @@ public enum Radiosity {
     }
 
     public static func patches(room: Room) -> [Patch] {
-        faces(room).flatMap { f -> [Patch] in
+        faces(room).enumerated().flatMap { face, f -> [Patch] in
             let du = f.u / Float(f.nu), dv = f.v / Float(f.nv)
             return (0..<f.nv).flatMap { j in
                 (0..<f.nu).map { i in
-                    Patch(center: f.origin + du * (Float(i) + 0.5) + dv * (Float(j) + 0.5), normal: f.normal, du: du, dv: dv, rho: f.rho)
+                    let c = f.origin + du * (Float(i) + 0.5) + dv * (Float(j) + 0.5)
+                    // faces 1...4 are walls 0...3; light leaves through an open window
+                    return Patch(center: c, normal: f.normal, du: du, dv: dv,
+                                 rho: (1...4).contains(face) && room.isOpen(wall: face - 1, c) ? 0 : f.rho)
                 }
             }
         }
@@ -152,6 +155,12 @@ public enum Radiosity {
             converged = delta <= 1e-3 * top && change <= 1e-3 * sum
         }
         return Solution(M: M, Eind: Eind, iterations: iterations, converged: converged)
+    }
+
+    /// Indirect illuminance on the six axis directions at a point: +x, -x, +y, -y, +z, -z.
+    public static func ambientCube(at p: SIMD3<Float>, patches: [Patch], M: [SIMD3<Float>]) -> [SIMD3<Float>] {
+        let axes: [SIMD3<Float>] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]
+        return axes.map { gather(p: p, n: $0, patches: patches, M: M) }
     }
 
     /// Indirect illuminance at a point. CPU twin of the `gatherIndirect` kernel.

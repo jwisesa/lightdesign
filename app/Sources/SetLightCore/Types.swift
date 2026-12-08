@@ -121,6 +121,8 @@ public struct Catalog: Sendable {
     public var fixtures: [FixtureSpec]; public var cameras: [CameraBody]; public var lenses: [LensSeries]
     public var issues: [CatalogIssue]  // shown in the UI, never silently dropped
     public var characters: [CharacterAsset] = []   // data/characters; empty = mannequin only
+    public var props: [PropAsset] = []             // data/props; missing = fallback boxes
+    public var locations: [LocationPreset] = []    // data/locations.json
 
     public init(fixtures: [FixtureSpec] = [], cameras: [CameraBody] = [], lenses: [LensSeries] = [], issues: [CatalogIssue] = []) {
         self.fixtures = fixtures
@@ -134,6 +136,9 @@ public struct Catalog: Sendable {
 public struct Room: Codable, Equatable, Sendable {
     public var width = 6.0, depth = 5.0, height = 3.0, hasCeiling = false
     public var wallAlbedo = 0.6, floorAlbedo = 0.3, ceilingAlbedo = 0.8   // assumed
+    public var windows: [Window]?
+    public var skyLuminance: Double?    // cd/m², assumed overcast; nil = windows dark
+    public var cyc: [Int]?              // walls with a floor cove, numbered as Window.wall
 
     public init(width: Double = 6.0, depth: Double = 5.0, height: Double = 3.0, hasCeiling: Bool = false, wallAlbedo: Double = 0.6, floorAlbedo: Double = 0.3, ceilingAlbedo: Double = 0.8) {
         self.width = width
@@ -227,7 +232,9 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var lights: [LightInstance] = []; public var orbit = OrbitState(); public var falseColor = false
     public var bounce: Bool?            // room bounce; nil = on, so old files still load
     public var hidden: [String]?        // Selection keys
-    public var names: [String: String]? // Selection key -> name, for camera, character and room
+    public var names: [String: String]? // Selection key -> name, for camera, character, room and props
+    public var props: [PropInstance]?
+    public var location: String?        // LocationPreset id last applied
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion
@@ -292,6 +299,7 @@ public struct DrawItem {               // not Sendable: built and used on the ma
     public var views: Set<ViewKind>; public var castsShadow: Bool   // gizmos: [.thirdEye]; set, stands: both
     public var receivesBounce: Bool     // room, character
     public var maps: SurfaceMaps?       // textured albedo; the diffuse albedo then multiplies it
+    public var cubeCentre: SIMD3<Float>?   // props: where the ambient bounce cube is gathered
 
     public init(mesh: Mesh, transform: simd_float4x4, material: Material, views: Set<ViewKind>, castsShadow: Bool, receivesBounce: Bool = false) {
         self.mesh = mesh

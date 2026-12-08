@@ -78,11 +78,11 @@ struct SetLightApp: App {
                 Button("Aim Light at Character") { model.aimSelectedLight() }
                     .keyboardShortcut("a", modifiers: [.command, .shift])
                     .disabled(model.selectedLight == nil)
-                Button("Duplicate Light") { model.duplicateSelected() }.keyboardShortcut("d")
-                    .disabled(model.selectedLight == nil)
+                Button("Duplicate") { model.duplicateSelected() }.keyboardShortcut("d")
+                    .disabled(!model.canDuplicate)
                 Button("Frame Selection (F)") { model.frameSelected() }
                 Button("Frame All (⇧F)") { model.frameAll() }
-                Button("Delete Light (⌫)") { model.deleteSelectedLight() }.disabled(model.selectedLight == nil)
+                Button("Delete (⌫)") { model.deleteSelected() }.disabled(!model.canDuplicate)
             }
         }
 

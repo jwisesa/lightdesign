@@ -299,3 +299,100 @@ extension RenderTests {
     let a = ViewMath.angles(from: from, to: to)
     #expect(simd_distance(ViewMath.forward(yawDeg: a.yaw, tiltDeg: a.pitch), simd_normalize(to - from)) < 1e-9)
 }
+
+extension RenderTests {
+    private var dataCatalog: Catalog {
+        Catalog.load(dataDir: renders.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("data"))
+    }
+    private func location(_ id: String, _ c: Catalog) throws -> SceneDocument {
+        var s = SceneFile.defaultScene(c)
+        s.apply(try #require(c.locations.first { $0.id == id }))
+        return s
+    }
+
+    @Test func locationRenders() throws {
+        let r = try makeRenderer()
+        let c = dataCatalog
+        for preset in c.locations {
+            var s = try location(preset.id, c)
+            if preset.id != "studio-cyc" { s.camera.tStop = 5.6 }   // daylight is brighter than the default lamps
+            s.camera.focalMm = 25
+            s.orbit = OrbitState(target: [0, 0.8, 0], azimuthDeg: 20, elevationDeg: 40, distanceM: s.room.width * 1.7)
+            r.gizmos = Gizmos(camera: false, lights: [])
+            for view in [ViewKind.monitor, .thirdEye] {
+                try ImageExport.writePNG(r.renderImage(s, c, view: view, width: 1280, height: 720),
+                                         to: renders.appendingPathComponent("loc_\(preset.id)_\(view.rawValue).png"))
+            }
+        }
+    }
+
+    @Test func darkWindowIsNoWindow() throws {
+        let r = try makeRenderer()
+        let c = dataCatalog
+        var s = try location("bedroom", c)
+        s.room.skyLuminance = nil
+        let dark = try r.renderLinear(s, c, view: .monitor, width: W, height: H)
+        s.room.windows = nil
+        // a fresh renderer: a warm-started solve would differ in the last bits
+        #expect(try makeRenderer().renderLinear(s, c, view: .monitor, width: W, height: H) == dark)
+    }
+
+    @Test func movingAPropRebuildsOnlyThatProp() throws {
+        let r = try makeRenderer()
+        let c = dataCatalog
+        var s = try location("office", c)
+        _ = try r.renderImage(s, c, view: .monitor, width: W, height: H)
+        let (fixed, built) = (r.staticBuilds, r.propBuilds)
+        #expect(built == s.props?.count)
+        s.props?[0].position.x -= 1
+        _ = try r.renderImage(s, c, view: .monitor, width: W, height: H)
+        #expect(r.staticBuilds == fixed && r.propBuilds == built + 1)
+    }
+
+    @Test func propDragPerformance() throws {
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let r = try Renderer(device: device)
+        let queue = try #require(device.makeCommandQueue())
+        let c = dataCatalog
+        var s = try location("dining-living", c)
+        s.room.skyLuminance = nil   // exactly four shadowed lights
+        let fixture = try #require(s.lights.first?.fixtureId)
+        while s.lights.count < 4 { s.lights.append(LightInstance(fixtureId: fixture, name: "perf", position: [Double(s.lights.count) - 2, 2.2, 1])) }
+        for i in s.lights.indices { s.lights[i].candelaOverride = 5000 }
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1920, height: 1080, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .private
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
+        for daylight in [false, true] {
+            s.room.skyLuminance = daylight ? Photometry.skyLuminance : nil
+            for view in [ViewKind.monitor, .thirdEye] {
+                func frame() throws {
+                    let cb = try #require(queue.makeCommandBuffer())
+                    r.draw(s, c, view: view, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+                    cb.commit()
+                    cb.waitUntilCompleted()
+                    #expect(cb.error == nil)
+                }
+                let load = Date()
+                try frame()
+                print("preset first frame \(Date().timeIntervalSince(load) * 1000) ms")
+                #if !DEBUG
+                #expect(Date().timeIntervalSince(load) < 1)
+                #endif
+                var worst = 0.0
+                let drag = Date()
+                for _ in 0..<30 {
+                    s.props?[0].position.x -= 0.01
+                    let t = Date()
+                    try frame()
+                    worst = max(worst, Date().timeIntervalSince(t) * 1000)
+                }
+                print("\(view.rawValue) prop drag, daylight \(daylight): \(Date().timeIntervalSince(drag) * 1000 / 30) ms/frame, worst \(worst) ms")
+                #if !DEBUG
+                #expect(worst <= 33)
+                #endif
+            }
+        }
+    }
+}

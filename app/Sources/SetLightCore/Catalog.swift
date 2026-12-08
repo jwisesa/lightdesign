@@ -134,6 +134,11 @@ public extension Catalog {
         let characters = CharacterAsset.load(dir: dataDir.appending(path: "characters"), &issues)
         var catalog = Catalog(fixtures: fixtures, cameras: cameras, lenses: lenses, issues: issues)
         catalog.characters = characters
+        catalog.props = PropAsset.load(dir: dataDir.appending(path: "props"), &catalog.issues)
+        let locationFile = "locations.json"
+        if FileManager.default.fileExists(atPath: dataDir.appending(path: locationFile).path) {
+            catalog.locations = readArray(LocationPreset.self, dataDir.appending(path: locationFile), file: locationFile, &catalog.issues)
+        }
         return catalog
     }
 

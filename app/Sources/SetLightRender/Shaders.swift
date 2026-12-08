@@ -5,12 +5,12 @@ enum Shaders {
     using namespace metal;
 
     struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; };   // info: lightCount, thirdEye, exposure
-    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; };  // info.x: 0 diffuse, 1 emissive, 2 overlay
+    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay
     struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };
     // pos.w: 1 = panel. dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: filter radius m, tan(half fov)
 
     struct VOut { float4 position [[position]]; float3 world; float3 normal; float3 indirect; float2 uv; };
-    // Item.info: y receives bounce, z 1 textured / 2 textured with opacity, w has normal map
+    // Item.info: y 1 per-vertex bounce / 2 ambient cube, z 1 textured / 2 textured with opacity, w has normal map
     constexpr sampler surfaceSampler(filter::linear, mip_filter::linear, address::repeat, max_anisotropy(8));
 
     vertex VOut sceneVertex(uint vid [[vertex_id]], const device float3* pos [[buffer(0)]],
@@ -19,11 +19,15 @@ enum Shaders {
                             const device float2* uvs [[buffer(6)]]) {
         VOut o;
         o.uv = it.info.z > 0.5 ? uvs[vid] : float2(0);
-        o.indirect = it.info.y > 0.5 ? ind[vid] : float3(0);   // info.y: receives bounce
+        o.indirect = it.info.y > 0.5 && it.info.y < 1.5 ? ind[vid] : float3(0);
         float4 w = it.model * float4(pos[vid], 1);
         o.world = w.xyz;
         o.normal = (it.normal * float4(nrm[vid], 0)).xyz;
         o.position = f.viewProj * w;
+        if (it.info.y > 1.5) {   // cube faces +x, -x, +y, -y, +z, -z, blended by the squared normal
+            float3 n = normalize(o.normal), q = n * n;
+            o.indirect = q.x * it.cube[n.x > 0 ? 0 : 1].rgb + q.y * it.cube[n.y > 0 ? 2 : 3].rgb + q.z * it.cube[n.z > 0 ? 4 : 5].rgb;
+        }
         return o;
     }
 

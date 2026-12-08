@@ -9,6 +9,7 @@ struct BounceKey: Equatable {
     var lights: [LightInstance]
     var fixtures: [FixtureSpec]
     var characters: [CharacterAsset] = []
+    var props: [PropInstance] = []
     var hidden: [String]? = nil
 }
 
@@ -58,6 +59,7 @@ final class Bounce {
         if dirty {
             var shape = room
             (shape.floorAlbedo, shape.wallAlbedo, shape.ceilingAlbedo) = (0, 0, 0)
+            (shape.windows, shape.skyLuminance, shape.cyc) = (nil, nil, nil)
             let new = Radiosity.patches(room: room)
             if geometry?.room != shape {
                 geometry = (shape, Radiosity.formFactors(new, h: Radiosity.patchSize(room: room), closed: room.hasCeiling))

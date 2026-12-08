@@ -19,7 +19,7 @@ public enum SceneFile {
             schemaVersion: version, room: loose.room ?? Room(), camera: loose.camera,
             character: loose.character ?? Mannequin(), lights: loose.lights ?? [],
             orbit: loose.orbit ?? OrbitState(), falseColor: loose.falseColor ?? false, bounce: loose.bounce)
-        (scene.hidden, scene.names) = (loose.hidden, loose.names)
+        (scene.hidden, scene.names, scene.props, scene.location) = (loose.hidden, loose.names, loose.props, loose.location)
         migrate(&scene.camera)
         return scene
     }
@@ -83,6 +83,8 @@ public enum SceneFile {
         var bounce: Bool?
         var hidden: [String]?
         var names: [String: String]?
+        var props: [PropInstance]?
+        var location: String?
     }
 }
 

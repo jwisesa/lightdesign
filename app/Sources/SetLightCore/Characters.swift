@@ -55,11 +55,15 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
     /// One mesh per material, unscaled. nil if the file is missing or malformed.
     public func groups(pose: String) -> [Group]? {
         guard let p = poses[pose] ?? poses["standing"] else { return nil }
-        let url = folder.appending(path: p.file)
-        if let hit = Self.cache.withLock({ $0[url] }) { return hit }
-        guard let data = try? Data(contentsOf: url), let groups = Self.parse(data),
-              groups.allSatisfy({ materials.indices.contains($0.material) }) else { return nil }
-        Self.cache.withLock { $0[url] = groups }
+        return Self.groups(at: folder.appending(path: p.file), materials: materials.count)
+    }
+
+    /// Cached load of one SLCH mesh file, shared with PropAsset.
+    static func groups(at url: URL, materials: Int) -> [Group]? {
+        if let hit = cache.withLock({ $0[url] }) { return hit }
+        guard let data = try? Data(contentsOf: url), let groups = parse(data),
+              groups.allSatisfy({ $0.material < materials }) else { return nil }
+        cache.withLock { $0[url] = groups }
         return groups
     }
 

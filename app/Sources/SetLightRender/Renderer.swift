@@ -8,7 +8,9 @@ import simd
 public enum RendererError: Error { case allocation, gpu(String), export(String) }
 
 private struct FrameUniforms { var view, viewProj: simd_float4x4; var eye, info: SIMD4<Float> }
-struct ItemUniforms { var model, normal: simd_float4x4; var color, info: SIMD4<Float> }
+/// Indirect lux on +x, -x, +y, -y, +z, -z.
+struct AmbientCube { var px, nx, py, ny, pz, nz: SIMD4<Float> }
+struct ItemUniforms { var model, normal: simd_float4x4; var color, info: SIMD4<Float>; var cube = AmbientCube(px: .zero, nx: .zero, py: .zero, ny: .zero, pz: .zero, nz: .zero) }
 private struct LightUniforms { var shadowVP: simd_float4x4; var pos, dir, intensity, params, shadow: SIMD4<Float> }
 
 /// A mesh uploaded for drawing.
@@ -55,9 +57,11 @@ public final class Renderer {
     private static let samples = 4
     let bounce: Bounce
     // Building and uploading meshes is the main CPU cost; a light drag rebuilds only that light.
-    private struct StaticKey: Equatable { var room: Room; var character: Mannequin; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset]; var hidden: [String]? }
+    private struct StaticKey: Equatable { var room: Room; var character: Mannequin; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset]; var props: [PropAsset]; var hidden: [String]? }
     private var staticDraws: (key: StaticKey, draws: [Draw])?
     private var lightDraws: [UUID: (light: LightInstance, draws: [Draw])] = [:]
+    private var propDraws: [UUID: (prop: PropInstance, draws: [Draw])] = [:]
+    private(set) var staticBuilds = 0, propBuilds = 0   // for tests
 
     /// False while bounce light is still iterating: draw again.
     public var bounceConverged: Bool { bounce.converged }
@@ -122,9 +126,13 @@ public final class Renderer {
 
     private func input(_ s: SceneDocument, _ c: Catalog, view: ViewKind, rect: (x: Int, y: Int, w: Int, h: Int)) -> FrameInput {
         let aspect = Double(rect.w) / Double(rect.h)
-        let key = StaticKey(room: s.room, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters, hidden: s.hidden)
+        let key = StaticKey(room: s.room, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden)
+        if staticDraws?.key.props != c.props { propDraws = [:] }
         if staticDraws?.key.fixtures != c.fixtures { lightDraws = [:] }
-        if staticDraws?.key != key { staticDraws = (key, upload(SceneMeshes.build(static: s, c))) }
+        if staticDraws?.key != key {
+            staticDraws = (key, upload(SceneMeshes.build(static: s, c)))
+            staticBuilds += 1
+        }
         var draws = (staticDraws?.draws ?? []).filter { !$0.item.isGizmo || gizmos.camera }
         var kept: [UUID: (light: LightInstance, draws: [Draw])] = [:]
         for l in s.visibleLights {
@@ -134,10 +142,21 @@ public final class Renderer {
             draws += entry.draws.filter { !$0.item.isGizmo || cone }
         }
         lightDraws = kept
+        var keptProps: [UUID: (prop: PropInstance, draws: [Draw])] = [:]
+        for p in s.visibleProps {
+            if let entry = propDraws[p.id], entry.prop == p {
+                keptProps[p.id] = entry
+            } else {
+                keptProps[p.id] = (p, upload(SceneMeshes.build(prop: p, c)))
+                propBuilds += 1
+            }
+            draws += keptProps[p.id]?.draws ?? []
+        }
+        propDraws = keptProps
         let lights = Photometry.renderLights(s, c)
         let room = (s.bounce ?? true) && !s.isHidden(.room) ? s.room : nil
         let bounceKey = BounceKey(room: s.room, character: s.character, lights: s.visibleLights, fixtures: c.fixtures,
-                                  characters: c.characters, hidden: s.hidden)
+                                  characters: c.characters, props: s.visibleProps, hidden: s.hidden)
         if view == .thirdEye {
             let m = ViewMath.orbit(s.orbit, aspect: aspect)
             // fixed viewing exposure: T4, 1/50 s, ISO 800
@@ -323,12 +342,22 @@ public final class Renderer {
         e.setFragmentTexture(shadows.texture, index: 0)
         let indirect = input.room == nil ? nil : bounce.indirect
         var next = 0   // receivers are packed in draw order
+        var cubes: [SIMD3<Float>: AmbientCube] = [:]
         for d in draws {
             var offset: Int?
             if d.item.receivesBounce { offset = next; next += d.item.mesh.positions.count }
             guard d.item.views.contains(input.kind) else { continue }
             var u = d.u
-            if let indirect, let offset, (offset + d.item.mesh.positions.count) * 16 <= indirect.length {
+            if input.room != nil, let centre = d.item.cubeCentre, bounce.M.count == bounce.patches.count, !bounce.M.isEmpty {
+                let cube = cubes[centre] ?? {
+                    let e = Radiosity.ambientCube(at: centre, patches: bounce.patches, M: bounce.M).map { SIMD4($0, 0) }
+                    return AmbientCube(px: e[0], nx: e[1], py: e[2], ny: e[3], pz: e[4], nz: e[5])
+                }()
+                cubes[centre] = cube
+                u.cube = cube
+                u.info.y = 2
+                e.setVertexBuffer(d.p, offset: 0, index: 5)
+            } else if let indirect, let offset, (offset + d.item.mesh.positions.count) * 16 <= indirect.length {
                 u.info.y = 1
                 e.setVertexBuffer(indirect, offset: offset * 16, index: 5)
             } else {

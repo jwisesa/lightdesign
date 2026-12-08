@@ -60,6 +60,8 @@ struct InspectorView: View {
                 if let light = model.selectedLight {
                     LightSections(model: model, light: binding(for: light)).id(id)
                 }
+            case .prop:
+                if let p = model.selectedProp { propSections(p).id(p.id) }
             case nil:
                 Text("No selection").foregroundStyle(.secondary)
             }
@@ -115,7 +117,57 @@ struct InspectorView: View {
         }
     }
 
+    private func field(_ p: PropInstance, _ path: WritableKeyPath<PropInstance, Double>) -> Binding<Double> {
+        Binding(get: { model.document.prop(p.id)?[keyPath: path] ?? p[keyPath: path] },
+                set: { v in model.updateProp(p.id) { $0[keyPath: path] = v } })
+    }
+
+    @ViewBuilder private func propSections(_ p: PropInstance) -> some View {
+        Section("Prop") {
+            LabeledContent("Model", value: model.catalog.propName(p.asset))
+            let size = model.catalog.propSize(p.asset)
+            LabeledContent("Size w × h × d") { Text("\(num(size.x)) × \(num(size.y)) × \(num(size.z)) m").monospacedDigit() }
+            if let a = model.catalog.prop(p.asset) {
+                LabeledContent("Source", value: "Poly Haven")
+                LabeledContent("Licence", value: a.license)
+                if let url = URL(string: a.source), url.scheme == "https" { Link("Model page", destination: url) }
+            } else {
+                Text("Model files not downloaded: plain box, size assumed.").foregroundStyle(.secondary)
+            }
+        }
+        Section("Position") {
+            NumberRow(title: "X", value: field(p, \.position.x), unit: "m")
+            NumberRow(title: "Z", value: field(p, \.position.z), unit: "m")
+            NumberRow(title: "Turn", value: field(p, \.yawDeg), unit: "°", range: -180...180, step: 15, digits: 1)
+        }
+        Section {
+            Button("Delete Prop", role: .destructive) { model.deleteSelected() }
+        }
+    }
+
     @ViewBuilder private var room: some View {
+        if let preset = model.catalog.locations.first(where: { $0.id == model.document.location }) {
+            Section("Location (assumed)") {
+                Text(preset.note).foregroundStyle(.secondary)
+            }
+        }
+        if !model.document.room.panes.isEmpty {
+            Section("Windows (assumed overcast sky)") {
+                Toggle("Daylight", isOn: Binding(get: { model.document.room.skyLuminance != nil },
+                                                 set: { model.document.room.skyLuminance = $0 ? Photometry.skyLuminance : nil }))
+                if model.document.room.skyLuminance != nil {
+                    NumberRow(title: "Sky", value: Binding(get: { model.document.room.skyLuminance ?? 0 },
+                                                           set: { model.document.room.skyLuminance = $0 }),
+                              unit: "cd/m²", range: 0...20000, step: 100, digits: 0)
+                        .help("ASSUMED overcast sky luminance at 6500 K. No direct sun.")
+                }
+            }
+        }
+        if model.document.room.cyc != nil {
+            Section("Cyc") {
+                Text("The cove is visual only: bounce treats the room as a box.").foregroundStyle(.secondary)
+            }
+        }
         Section("Room") {
             NumberRow(title: "Width", value: $model.document.room.width, unit: "m", range: 1...50)
             NumberRow(title: "Depth", value: $model.document.room.depth, unit: "m", range: 1...50)
@@ -396,7 +448,7 @@ private struct LightSections: View {
             Button("Aim at Character") { model.aimSelectedLight() }
         }
         Section {
-            Button("Delete Light", role: .destructive) { model.deleteSelectedLight() }
+            Button("Delete Light", role: .destructive) { model.deleteSelected() }
         }
     }
 

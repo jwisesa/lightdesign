@@ -289,3 +289,99 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
         #expect(c.lens(back.camera) != nil)
     }
 }
+
+/// Written by the phase 1 app. Later keys are Optional and must stay absent while nil.
+@Test func v1Golden() throws {
+    let golden = """
+    {
+      "camera" : {
+        "bodyId" : "arri-alexa35",
+        "focalMm" : 50,
+        "focusM" : 2.6,
+        "fps" : 24,
+        "frameLineAspect" : 2.39,
+        "iso" : 800,
+        "lensId" : "generic-prime-t2",
+        "pitchDeg" : -2.8624052261117505,
+        "position" : [
+          0,
+          1.55,
+          2.1
+        ],
+        "rollDeg" : 0,
+        "sensorMode" : "4.6K 16:9",
+        "shutterAngleDeg" : 180,
+        "tStop" : 2.8,
+        "yawDeg" : 0
+      },
+      "character" : {
+        "albedo" : 0.35,
+        "heightM" : 1.75,
+        "position" : [
+          0,
+          0,
+          -0.5
+        ],
+        "yawDeg" : 0
+      },
+      "falseColor" : false,
+      "lights" : [
+        {
+          "castsShadows" : true,
+          "dimmer" : 0.006,
+          "fixtureId" : "aputure-nova-ii-1x1",
+          "id" : "F35602EC-361A-47A3-9E55-7E8FBC4A7660",
+          "name" : "Key",
+          "position" : [
+            -1.3,
+            2.1,
+            0.7
+          ],
+          "stand" : "cStand",
+          "tiltDeg" : -14.953139317842355,
+          "yawDeg" : 47.290610042638534
+        },
+        {
+          "castsShadows" : true,
+          "dimmer" : 0.07,
+          "fixtureId" : "aputure-storm-400x",
+          "id" : "47686BD3-589B-477A-935E-D57D30A37FA4",
+          "name" : "Back",
+          "position" : [
+            1.4,
+            2.5,
+            -2
+          ],
+          "stand" : "cStand",
+          "tiltDeg" : -23.0366763341492,
+          "yawDeg" : -136.97493401088198
+        }
+      ],
+      "orbit" : {
+        "azimuthDeg" : 35,
+        "distanceM" : 11,
+        "elevationDeg" : 30,
+        "target" : [
+          0,
+          1,
+          0
+        ]
+      },
+      "room" : {
+        "ceilingAlbedo" : 0.8,
+        "depth" : 5,
+        "floorAlbedo" : 0.3,
+        "hasCeiling" : false,
+        "height" : 3,
+        "wallAlbedo" : 0.6,
+        "width" : 6
+      },
+      "schemaVersion" : 1
+    }
+    """
+    let scene = try SceneFile.decode(Data(golden.utf8))
+    #expect(scene.props == nil && scene.location == nil && scene.room.windows == nil)
+    let again = String(decoding: SceneFile.encode(scene), as: UTF8.self)
+    for (a, b) in zip(again.split(separator: "\n"), golden.split(separator: "\n")) where a != b { print("golden differs: \(a) | \(b)") }
+    #expect(again == golden)
+}

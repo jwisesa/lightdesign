@@ -11,13 +11,23 @@ public enum SceneMeshes {
     }
 
     public static func build(_ s: SceneDocument, _ c: Catalog) -> [DrawItem] {
-        build(static: s, c) + s.visibleLights.flatMap { build(light: $0, c) }
+        build(static: s, c) + s.visibleProps.flatMap { build(prop: $0, c) } + s.visibleLights.flatMap { build(light: $0, c) }
     }
 
     /// Everything that does not depend on a light: room, character, camera gizmos, grid.
     public static func build(static s: SceneDocument, _ c: Catalog) -> [DrawItem] {
         var items = (s.isHidden(.room) ? [] : roomParts(s.room)).map { item($0.0, .diffuse(albedo: V3(repeating: $0.1)), both, shadow: false, bounce: true) }
         if !s.isHidden(.character) { items += characterItems(s.character, c) }
+        if !s.isHidden(.room) {
+            // after the room faces and the character, which tests find by index
+            items += (s.room.cyc ?? []).map {
+                item(coveMesh(s.room, wall: $0), .diffuse(albedo: V3(repeating: Float(s.room.wallAlbedo))), both, shadow: false, bounce: true)
+            }
+            if let L = s.room.skyLuminance, L > 0 {
+                let rgb = f3(Colorimetry.rgb(cctK: Photometry.skyCct))
+                items += s.room.panes.map { item(windowMesh(s.room, $0), .emissive(nits: Float(L), rgb: rgb), both, shadow: false) }
+            }
+        }
         if c.body(s.camera) != nil, !s.isHidden(.camera) {
             let g = cameraGizmos(s.camera, sensor: c.imageSensor(s.camera))
             items.append(item(g.body, .diffuse(albedo: V3(repeating: 0.08)), eye, shadow: false))
@@ -100,6 +110,82 @@ public enum SceneMeshes {
         for x in stride(from: ceil(-w), through: w, by: 1) { segs.append((V3(x, y, -d), V3(x, y, d))) }
         for z in stride(from: ceil(-d), through: d, by: 1) { segs.append((V3(-w, y, z), V3(w, y, z))) }
         return Prim.lines(segs)
+    }
+
+    // MARK: Window and cove
+
+    /// A quad 5 mm inside its wall.
+    static func windowMesh(_ r: Room, _ w: Window) -> Mesh {
+        let at = r.centre(of: w), n = f3(at.inward)
+        let p = f3(at.position) + n * 0.005
+        let u = (w.wall < 2 ? V3(0, 0, 1) : V3(1, 0, 0)) * Float(w.widthM / 2), v = V3(0, Float(w.heightM / 2), 0)
+        let flip = simd_dot(simd_cross(u, v), n) < 0
+        return Mesh(positions: [p - u - v, p + u - v, p + u + v, p - u + v], normals: [n, n, n, n],
+                    indices: flip ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3])
+    }
+
+    /// Quarter-round sweep from floor to wall, radius 0.6 m (assumed), mitred where two coves meet. Visual only.
+    static func coveMesh(_ r: Room, wall: Int) -> Mesh {
+        guard (0...3).contains(wall) else { return Mesh(positions: [], normals: [], indices: []) }
+        let radius = Float(min(0.6, min(r.width, r.depth) / 2, r.height))
+        let alongZ = wall < 2, side: Float = wall % 2 == 0 ? -1 : 1
+        let half = Float(alongZ ? r.depth : r.width) / 2, reach = Float(alongZ ? r.width : r.depth) / 2
+        let coves = Set(r.cyc ?? [])
+        let low = coves.contains(alongZ ? 2 : 0), high = coves.contains(alongZ ? 3 : 1)
+        let arcs = 8, spans = max(1, Int((half * 2 / 0.4).rounded()))
+        var pos: [V3] = [], nrm: [V3] = [], idx: [UInt32] = []
+        for i in 0...spans {
+            for k in 0...arcs {
+                let a = Float(k) / Float(arcs) * .pi / 2
+                let inset: Float = radius * (1 - sin(a)), y: Float = radius * (1 - cos(a))
+                let from = -half + (low ? inset : 0), to = half - (high ? inset : 0)
+                let t = from + (to - from) * Float(i) / Float(spans), d = side * (reach - inset)
+                let inward = -side * sin(a)
+                let n = alongZ ? V3(inward, cos(a), 0) : V3(0, cos(a), inward)
+                pos.append((alongZ ? V3(d, y, t) : V3(t, y, d)) + n * 0.002)   // clear of the floor and wall it covers
+                nrm.append(n)
+            }
+        }
+        let row = UInt32(arcs + 1)
+        for i in 0..<spans {
+            for k in 0..<arcs {
+                let a = UInt32(i) * row + UInt32(k)
+                idx += [a, a + row, a + row + 1, a, a + row + 1, a + 1]
+            }
+        }
+        return Mesh(positions: pos, normals: nrm, indices: idx)
+    }
+
+    // MARK: Props
+
+    static func placement(_ p: PropInstance) -> simd_float4x4 {
+        placement(Mannequin(yawDeg: p.yawDeg, position: p.position))
+    }
+
+    /// The bounding box as a mesh: picking, framing, and the stand-in when the files are missing.
+    static func propBox(_ p: PropInstance, _ c: Catalog) -> Mesh {
+        let size = f3(c.propSize(p.asset))
+        return Prim.box(size: size).transformed(by: placement(p) * Prim.translation(V3(0, size.y / 2, 0)))
+    }
+
+    /// One piece of furniture. Bounce reaches it through an ambient cube, not per vertex.
+    public static func build(prop p: PropInstance, _ c: Catalog) -> [DrawItem] {
+        let centre = f3(p.position) + V3(0, Float(c.propSize(p.asset).y / 2), 0)
+        var items: [DrawItem]
+        if let a = c.prop(p.asset), let groups = a.groups() {
+            let place = placement(p)
+            items = groups.map { g in
+                let mat = a.materials[g.material]
+                var i = item(g.mesh.transformed(by: place), .diffuse(albedo: V3(repeating: 1)), both, shadow: true)
+                i.maps = SurfaceMaps(albedo: a.folder.appending(path: mat.albedo), normal: mat.normal.map { a.folder.appending(path: $0) },
+                                     alpha: mat.alpha)
+                return i
+            }
+        } else {
+            items = [item(propBox(p, c), .diffuse(albedo: V3(repeating: 0.25)), both, shadow: true)]   // assumed grey
+        }
+        for i in items.indices { items[i].cubeCentre = centre }
+        return items
     }
 
     // MARK: Character

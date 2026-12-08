@@ -5,7 +5,9 @@ import simd
 // Selection, picking, gizmo and navigation maths for the third eye. No UI types.
 
 public enum Selection: Hashable, Sendable {
-    case camera, character, room, light(UUID)
+    case camera, character, room, light(UUID), prop(UUID)
+
+    public var isProp: Bool { if case .prop = self { true } else { false } }
 
     /// Key into the document's `hidden` and `names`.
     public var key: String {
@@ -13,7 +15,7 @@ public enum Selection: Hashable, Sendable {
         case .camera: "camera"
         case .character: "character"
         case .room: "room"
-        case .light(let id): id.uuidString
+        case .light(let id), .prop(let id): id.uuidString
         }
     }
 }
@@ -34,6 +36,7 @@ public extension SceneDocument {
         case .camera: names?[s.key] ?? "Camera"
         case .character: names?[s.key] ?? "Character"
         case .room: names?[s.key] ?? "Room"
+        case .prop: names?[s.key] ?? "Prop"
         }
     }
 
@@ -185,11 +188,12 @@ public enum Picking {
         case .light(let id):
             doc.lights.first { $0.id == id }.map { SceneMeshes.build(light: $0, c).filter { !$0.isGizmo }.map(\.mesh) } ?? []
         case .room: []
+        case .prop(let id): doc.prop(id).map { [SceneMeshes.propBox($0, c)] } ?? []   // oriented bounding box
         }
     }
 
     private static func objects(_ doc: SceneDocument) -> [Selection] {
-        ([.camera, .character] + doc.lights.map { Selection.light($0.id) }).filter { !doc.isHidden($0) }
+        ([.camera, .character] + doc.lights.map { Selection.light($0.id) } + (doc.props ?? []).map { Selection.prop($0.id) }).filter { !doc.isHidden($0) }
     }
 
     /// Möller–Trumbore, both sides. Distance along the ray, or nil.
@@ -211,7 +215,7 @@ public enum Picking {
         var best: (Selection, Double)?
         func offer(_ s: Selection, _ t: Double) { if t < best?.1 ?? .infinity { best = (s, t) } }
         for s in objects(doc) {
-            if let at = Gizmo.origin(s, doc), s != .character,
+            if let at = Gizmo.origin(s, doc), s != .character, !s.isProp,
                let q = ViewMath.project(at, view: m.view, proj: m.proj, size: size), hypot(q.x - p.x, q.y - p.y) < 14 {
                 offer(s, simd_dot(at - ray.origin, ray.direction))
             }
@@ -279,6 +283,7 @@ public enum Gizmo {
         case .character: doc.character.position
         case .light(let id): doc.lights.first { $0.id == id }?.position
         case .room: .zero
+        case .prop(let id): doc.prop(id)?.position
         }
     }
 
@@ -288,7 +293,8 @@ public enum Gizmo {
         case (.move, .camera), (.move, .character), (.move, .light): [.axis(0), .axis(1), .axis(2), .floor]
         case (.rotate, .camera): [.ring(0), .ring(1), .ring(2)]
         case (.rotate, .light): [.ring(0), .ring(1)]
-        case (.rotate, .character): [.ring(0)]
+        case (.rotate, .character), (.rotate, .prop): [.ring(0)]
+        case (.move, .prop): [.axis(0), .axis(2), .floor]
         case (.scale, .character): [.scale(1)]
         case (.scale, .room): [.scale(0), .scale(1), .scale(2)]
         default: []
@@ -307,7 +313,7 @@ public enum Gizmo {
         case .axis(let i), .scale(let i): return unit(i)
         case .floor: return unit(1)
         case .ring(let i):
-            if s == .character { return unit(1) }   // character yaw is a plain turn about +Y
+            if s == .character || s.isProp { return unit(1) }   // character and prop yaw is a plain turn about +Y
             var yaw = doc.camera.yawDeg, tilt = doc.camera.pitchDeg
             if case .light(let id) = s, let l = doc.lights.first(where: { $0.id == id }) { (yaw, tilt) = (l.yawDeg, l.tiltDeg) }
             let a = yaw * .pi / 180
@@ -339,7 +345,8 @@ public enum Gizmo {
     private static func wrap(_ deg: Double) -> Double { deg - 360 * (deg / 360).rounded() }
 
     /// The document after dragging `h` from one ray to another, computed from the document at drag start.
-    public static func drag(_ h: GizmoHandle, _ s: Selection, from a: Ray, to b: Ray, start: SceneDocument, snap on: Bool) -> SceneDocument {
+    public static func drag(_ h: GizmoHandle, _ s: Selection, from a: Ray, to b: Ray, start: SceneDocument, snap on: Bool,
+                            catalog: Catalog = Catalog()) -> SceneDocument {
         guard let o = origin(s, start) else { return start }
         let d = direction(h, s, start)
         var doc = start
@@ -355,6 +362,8 @@ public enum Gizmo {
                 p.y = max(0, p.y)
                 if let i = doc.lights.firstIndex(where: { $0.id == id }) { doc.lights[i].position = p }
             case .room: break
+            case .prop(let id):
+                doc.updateProp(id) { $0.position = p; $0.position = catalog.clamped($0, in: start.room) }
             }
         }
 
@@ -388,6 +397,7 @@ public enum Gizmo {
                     if i == 1 { doc.lights[k].tiltDeg = turned(start.lights[k].tiltDeg) }
                 }
             case .room: break
+            case .prop(let id): doc.updateProp(id) { $0.yawDeg = turned(start.prop(id)?.yawDeg ?? 0) }
             }
         case .scale(let i):
             guard let t0 = axisParameter(a, origin: o, axis: d), let t1 = axisParameter(b, origin: o, axis: d) else { return start }

@@ -176,7 +176,12 @@ final class AppModel {
         restoring = true
         document = next
         restoring = false
+        dropStaleSelection()
+    }
+
+    private func dropStaleSelection() {
         if case .light = selection, selectedLight == nil { selection = .camera }
+        if case .prop = selection, selectedProp == nil { selection = .camera }
     }
 
     /// One discrete edit, one undo step, never merged with a neighbour.
@@ -196,14 +201,49 @@ final class AppModel {
             restoring = true
             document = before
             restoring = false
-            if case .light = selection, selectedLight == nil { selection = .camera }
+            dropStaleSelection()
         }
         return true
     }
 
+    /// Lights and props can be copied and removed.
+    var canDuplicate: Bool { selectedLight != nil || selectedProp != nil }
+
     func duplicateSelected() {
-        guard case .light(let id) = selection else { return }
-        step { if let copy = document.duplicateLight(id) { selection = .light(copy) } }
+        step {
+            switch selection {
+            case .light(let id): if let copy = document.duplicateLight(id) { selection = .light(copy) }
+            case .prop(let id):
+                if let copy = document.duplicateProp(id) {
+                    document.updateProp(copy) { $0.position = catalog.clamped($0, in: document.room) }
+                    selection = .prop(copy)
+                }
+            default: break
+            }
+        }
+    }
+
+    // MARK: Location and props
+
+    var selectedProp: PropInstance? {
+        guard case .prop(let id) = selection else { return nil }
+        return document.prop(id)
+    }
+
+    func applyLocation(_ preset: LocationPreset) {
+        step { document.apply(preset) }
+        dropStaleSelection()
+    }
+
+    /// At the room centre.
+    func addProp(_ asset: String) {
+        step { selection = .prop(document.addProp(asset)) }
+    }
+
+    /// Any change to a prop keeps it on the floor and inside the room.
+    func updateProp(_ id: UUID, _ change: (inout PropInstance) -> Void) {
+        let room = document.room
+        document.updateProp(id) { change(&$0); $0.position = catalog.clamped($0, in: room) }
     }
 
     func toggleHidden(_ s: Selection) { step { document.toggleHidden(s) } }
@@ -304,9 +344,12 @@ final class AppModel {
         }
     }
 
-    func deleteSelectedLight() {
-        guard case .light(let id) = selection else { return }
-        step { document.deleteLight(id) }
+    func deleteSelected() {
+        switch selection {
+        case .light(let id): step { document.deleteLight(id) }
+        case .prop(let id): step { document.deleteProp(id) }
+        default: return
+        }
         selection = .camera
     }
 
@@ -355,12 +398,15 @@ final class AppModel {
         case 115: frameAll(); return true                     // Home
         case 49 where inThirdEye: spaceDown = true; return true   // held for panning
         case 51, 117:
-            guard selectedLight != nil else { return false }
-            deleteSelectedLight()
+            guard canDuplicate else { return false }
+            deleteSelected()
             return true
         default: break
         }
         switch characters?.lowercased() {
+        case "[", "]":
+            guard let prop = selectedProp else { return false }
+            updateProp(prop.id) { $0.yawDeg = ($0.yawDeg + (characters == "[" ? -15 : 15)).remainder(dividingBy: 360) }
         case "q": tool = .select
         case "w": tool = .move
         case "e": tool = .rotate
@@ -380,6 +426,7 @@ final class AppModel {
             case .camera: document.camera.position += delta
             case .character: document.character.position += delta
             case .light(let id): updateLight(id) { $0.position += delta }
+            case .prop(let id): updateProp(id) { $0.position += delta }
             case .room, nil: return false
             }
         }
