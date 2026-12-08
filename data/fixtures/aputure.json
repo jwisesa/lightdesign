@@ -1030,16 +1030,81 @@
   "line": "Light Storm",
   "model": "LS 600c Pro",
   "kind": "cob",
-  "watts": null,
-  "cct": null,
+  "watts": 720,
+  "cct": [
+   2300,
+   10000
+  ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 13700,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 42800,
+    "distance_m": 1,
+    "modifier": "LS 600 Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 21570,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 48700,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 16450,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 51100,
+    "distance_m": 1,
+    "modifier": "LS 600 Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 25500,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 57300,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   302,
+   222,
+   150
+  ],
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://aputure.com/products/ls-600c-pro",
+  "source_url": "https://help.aputure.com/en/ls600c-pro/photometrics-technical-specifications",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Aputure Help Center web page \"LS 600c Pro Photometrics & Technical Specifications\", photometrics table (web page, no page number); size is lamp head without yoke; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "aputure-ls-600c-pro-ii",
@@ -1234,16 +1299,46 @@
   "line": "Light Storm",
   "model": "LS C300d II",
   "kind": "cob",
-  "watts": null,
-  "cct": null,
+  "watts": 350,
+  "cct": [
+   5500,
+   5500
+  ],
   "rgb": false,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 45000,
+    "distance_m": 1,
+    "modifier": "reflector",
+    "cct": 5500,
+    "beam_deg": null
+   },
+   {
+    "lux": 3500,
+    "distance_m": 3,
+    "modifier": "reflector",
+    "cct": 5500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1200,
+    "distance_m": 5,
+    "modifier": "reflector",
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   298,
+   216,
+   345
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://www.bhphotovideo.com/c/product/1483695-REG/aputure_lsc300diiakit_light_storm_c300d_mark.html",
+  "source_url": "https://docs.aputure.com/hubfs/Knowledge%20Base/Aputure/LS%20300d%20II/All%20files/LS-C300d-II_Product_Manual_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Aputure LS C300d II Product Manual, PDF p.21 (printed 20); size converted from cm (L*W*H); filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "aputure-ls-c120d-ii",
@@ -1257,7 +1352,36 @@
    5500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 6100,
+    "distance_m": 1,
+    "modifier": "\"Original\" column (accessory not stated)",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 62200,
+    "distance_m": 1,
+    "modifier": "Spotlight Mount 19 deg",
+    "cct": null,
+    "beam_deg": 19
+   },
+   {
+    "lux": 37500,
+    "distance_m": 1,
+    "modifier": "Spotlight Mount 26 deg",
+    "cct": null,
+    "beam_deg": 26
+   },
+   {
+    "lux": 19620,
+    "distance_m": 1,
+    "modifier": "Spotlight Mount 36 deg",
+    "cct": null,
+    "beam_deg": 36
+   }
+  ],
   "size_mm": [
    300,
    193,
@@ -1265,9 +1389,10 @@
   ],
   "mount": "Bowens",
   "status": null,
-  "source_url": "https://www.rule.com/product/aputure-light-storm-c120d-ii/",
+  "source_url": "https://help.aputure.com/en/modifiers/spotlight-mount",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Aputure Help Center web page \"Spotlight Mount\", specifications table, 1 m rows (web page, no page number); filled: photometry"
  },
  {
   "id": "aputure-ls-60d",

@@ -1,0 +1,620 @@
+[
+ {
+  "id": "astera-titan",
+  "brand": "Astera",
+  "line": "Tubes",
+  "model": "Titan Tube",
+  "kind": "tube",
+  "watts": 48,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 708,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 785,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4000,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1035,
+   43,
+   43
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/titan/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 135 x 115 deg, so beam_deg is null."
+ },
+ {
+  "id": "astera-helios-tube",
+  "brand": "Astera",
+  "line": "Tubes",
+  "model": "Helios Tube",
+  "kind": "tube",
+  "watts": 24,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 360,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 393,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4000,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   550,
+   43,
+   43
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/helios-tube/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 135 x 115 deg, so beam_deg is null."
+ },
+ {
+  "id": "astera-hyperion-tube",
+  "brand": "Astera",
+  "line": "Tubes",
+  "model": "Hyperion Tube",
+  "kind": "tube",
+  "watts": 92,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 1570,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4000,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   2031,
+   43,
+   43
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/hyperion-tube/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 135 x 115 deg, so beam_deg is null."
+ },
+ {
+  "id": "astera-leofresnel",
+  "brand": "Astera",
+  "line": "Fresnels",
+  "model": "LeoFresnel",
+  "kind": "fresnel",
+  "watts": 250,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 57737,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 15
+   },
+   {
+    "lux": 18191,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 35
+   },
+   {
+    "lux": 6639,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 60
+   }
+  ],
+  "size_mm": [
+   455,
+   215,
+   240
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/leofresnel/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page."
+ },
+ {
+  "id": "astera-plutofresnel",
+  "brand": "Astera",
+  "line": "Fresnels",
+  "model": "PlutoFresnel",
+  "kind": "fresnel",
+  "watts": 80,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 38167,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 15
+   },
+   {
+    "lux": 10028,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 35
+   },
+   {
+    "lux": 2872,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 60
+   }
+  ],
+  "size_mm": [
+   281.9,
+   153.5,
+   161.8
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/plutofresnel/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page."
+ },
+ {
+  "id": "astera-nyx-bulb",
+  "brand": "Astera",
+  "line": "Bulbs",
+  "model": "NYX Bulb",
+  "kind": "bulb",
+  "watts": 10,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 114,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": 155
+   },
+   {
+    "lux": 124,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 155
+   }
+  ],
+  "size_mm": [
+   70,
+   70,
+   130
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/nyx-bulb/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page."
+ },
+ {
+  "id": "astera-lunabulb",
+  "brand": "Astera",
+  "line": "Bulbs",
+  "model": "LunaBulb",
+  "kind": "bulb",
+  "watts": 3.3,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 18.3,
+    "distance_m": 1,
+    "modifier": "dome",
+    "cct": 3200,
+    "beam_deg": 240
+   },
+   {
+    "lux": 18.8,
+    "distance_m": 1,
+    "modifier": "dome",
+    "cct": 4000,
+    "beam_deg": 240
+   },
+   {
+    "lux": 19.6,
+    "distance_m": 1,
+    "modifier": "dome",
+    "cct": 5500,
+    "beam_deg": 240
+   }
+  ],
+  "size_mm": [
+   55,
+   55,
+   99
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/lunabulb/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Size is the E26 classic-look version."
+ },
+ {
+  "id": "astera-solabulb",
+  "brand": "Astera",
+  "line": "Bulbs",
+  "model": "SolaBulb",
+  "kind": "bulb",
+  "watts": 15,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 5228,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 15
+   },
+   {
+    "lux": 1652,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 30
+   },
+   {
+    "lux": 615,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 50
+   }
+  ],
+  "size_mm": [
+   114.6,
+   91.8,
+   91.8
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/solabulb/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Size is the E26 version, zoomed in."
+ },
+ {
+  "id": "astera-quikspot",
+  "brand": "Astera",
+  "line": "Spots",
+  "model": "QuikSpot",
+  "kind": "other",
+  "watts": 38,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 2483,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 2722,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2894,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 4000,
+    "beam_deg": null
+   },
+   {
+    "lux": 3010,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2986,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   164,
+   164,
+   182
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/quikspot/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam range 13-60 deg; measurement beam not confirmed."
+ },
+ {
+  "id": "astera-quikpunch",
+  "brand": "Astera",
+  "line": "Spots",
+  "model": "QuikPunch",
+  "kind": "other",
+  "watts": 75,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 5702,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": 13
+   },
+   {
+    "lux": 5987,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": 13
+   },
+   {
+    "lux": 6546,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 4000,
+    "beam_deg": 13
+   },
+   {
+    "lux": 6966,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 13
+   },
+   {
+    "lux": 7093,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": 13
+   }
+  ],
+  "size_mm": [
+   236.2,
+   195.8,
+   295.8
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/quikpunch/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page."
+ },
+ {
+  "id": "astera-quikbeam",
+  "brand": "Astera",
+  "line": "Spots",
+  "model": "QuikBeam",
+  "kind": "other",
+  "watts": 20,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 2059,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 2174,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2257,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 4000,
+    "beam_deg": null
+   },
+   {
+    "lux": 2294,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2285,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   136,
+   120,
+   120
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/quikbeam/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam range 12.6-58.5 deg; measurement beam not confirmed. Size without yoke."
+ },
+ {
+  "id": "astera-pixelbrick",
+  "brand": "Astera",
+  "line": "Spots",
+  "model": "PixelBrick",
+  "kind": "other",
+  "watts": 12,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 6178,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": 13
+   },
+   {
+    "lux": 7144,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": 13
+   },
+   {
+    "lux": 5985,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": 13
+   }
+  ],
+  "size_mm": [
+   91,
+   91,
+   94
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/pixelbrick/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page."
+ },
+ {
+  "id": "astera-hydrapanel",
+  "brand": "Astera",
+  "line": "Panels",
+  "model": "HydraPanel",
+  "kind": "panel",
+  "watts": 17,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 443,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 512,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4000,
+    "beam_deg": null
+   },
+   {
+    "lux": 516,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   166,
+   85,
+   43.5
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/hydrapanel/specs/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 110 x 100 deg, so beam_deg is null."
+ }
+]

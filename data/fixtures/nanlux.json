@@ -5,19 +5,81 @@
   "line": "Evoke",
   "model": "Evoke 5C",
   "kind": "cob",
-  "watts": null,
+  "watts": 6,
   "cct": [
-   null,
-   null
+   1000,
+   20000
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 1835,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2026,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3630,
+    "distance_m": 0.5,
+    "modifier": "Fresnel lens",
+    "cct": 3200,
+    "beam_deg": 25
+   },
+   {
+    "lux": 4020,
+    "distance_m": 0.5,
+    "modifier": "Fresnel lens",
+    "cct": 5600,
+    "beam_deg": 25
+   },
+   {
+    "lux": 2296,
+    "distance_m": 0.5,
+    "modifier": "Fresnel lens",
+    "cct": 3200,
+    "beam_deg": 35
+   },
+   {
+    "lux": 2533,
+    "distance_m": 0.5,
+    "modifier": "Fresnel lens",
+    "cct": 5600,
+    "beam_deg": 35
+   },
+   {
+    "lux": 9710,
+    "distance_m": 0.5,
+    "modifier": "magnetic spot beam lens",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 10770,
+    "distance_m": 0.5,
+    "modifier": "magnetic spot beam lens",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   56,
+   44,
+   45
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://punklight.com/product-category/nanlux/",
+  "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.7; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlux-evoke-150c",
@@ -33,23 +95,59 @@
   "rgb": true,
   "photometry": [
    {
+    "lux": 12120,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12160,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 85400,
+    "distance_m": 1,
+    "modifier": "RF-FE-25 reflector",
+    "cct": 3200,
+    "beam_deg": 25
+   },
+   {
+    "lux": 83500,
+    "distance_m": 1,
+    "modifier": "RF-FE-25 reflector",
+    "cct": 5600,
+    "beam_deg": 25
+   },
+   {
+    "lux": 22640,
+    "distance_m": 1,
+    "modifier": "RF-FE-45 reflector",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
     "lux": 22230,
     "distance_m": 1,
-    "modifier": "45° reflector",
+    "modifier": "RF-FE-45 reflector",
     "cct": 5600,
     "beam_deg": 45
    }
   ],
   "size_mm": [
-   200,
-   230,
-   130
+   209,
+   147,
+   127
   ],
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product/nanlux-evoke-150c-led-full-color-spot-light-with-case/",
+  "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.10; filled: size_mm, photometry"
  },
  {
   "id": "nanlux-evoke-600c",
@@ -65,19 +163,87 @@
   "rgb": true,
   "photometry": [
    {
+    "lux": 22130,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 24620,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 255700,
+    "distance_m": 1,
+    "modifier": "FL-22E Fresnel",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 282100,
+    "distance_m": 1,
+    "modifier": "FL-22E Fresnel",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 27130,
+    "distance_m": 1,
+    "modifier": "FL-22E Fresnel",
+    "cct": 3200,
+    "beam_deg": 50
+   },
+   {
+    "lux": 29710,
+    "distance_m": 1,
+    "modifier": "FL-22E Fresnel",
+    "cct": 5600,
+    "beam_deg": 50
+   },
+   {
+    "lux": 17610,
+    "distance_m": 3,
+    "modifier": "RF-BE-25 reflector",
+    "cct": 3200,
+    "beam_deg": 25
+   },
+   {
     "lux": 20820,
     "distance_m": 3,
-    "modifier": "25° reflector",
+    "modifier": "RF-BE-25 reflector",
     "cct": 5600,
     "beam_deg": 25
+   },
+   {
+    "lux": 6700,
+    "distance_m": 3,
+    "modifier": "RF-BE-45 reflector",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
+    "lux": 7740,
+    "distance_m": 3,
+    "modifier": "RF-BE-45 reflector",
+    "cct": 5600,
+    "beam_deg": 45
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   358,
+   246,
+   205
+  ],
   "mount": "BE (Bowens compatible)",
   "status": null,
-  "source_url": "https://punklight.com/product/nanlux-evoke-600c-led-full-color-spot-light-with-trolley-case/",
+  "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.13; filled: size_mm, photometry"
  },
  {
   "id": "nanlux-evoke-900c",
@@ -85,23 +251,81 @@
   "line": "Evoke",
   "model": "Evoke 900C",
   "kind": "cob",
-  "watts": null,
+  "watts": 940,
   "cct": [
    1800,
    20000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4250,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4341,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 39530,
+    "distance_m": 3,
+    "modifier": "RF-NLM-26 reflector",
+    "cct": 3200,
+    "beam_deg": 26
+   },
+   {
+    "lux": 40300,
+    "distance_m": 3,
+    "modifier": "RF-NLM-26 reflector",
+    "cct": 5600,
+    "beam_deg": 26
+   },
+   {
+    "lux": 12810,
+    "distance_m": 3,
+    "modifier": "RF-NLM-45 reflector",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
+    "lux": 12940,
+    "distance_m": 3,
+    "modifier": "RF-NLM-45 reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 8240,
+    "distance_m": 3,
+    "modifier": "RF-NLM-60 reflector",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
+    "lux": 8541,
+    "distance_m": 3,
+    "modifier": "RF-NLM-60 reflector",
+    "cct": 5600,
+    "beam_deg": 60
+   }
+  ],
   "size_mm": [
-   343,
+   330,
    241,
-   211
+   210
   ],
   "mount": null,
   "status": null,
-  "source_url": "https://groupe-tsf.com/lighting/nanlux-evoke-range/",
+  "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.15; filled: watts, size_mm, photometry"
  },
  {
   "id": "nanlux-evoke-1200",
@@ -141,31 +365,81 @@
   "line": "Evoke",
   "model": "Evoke 1200B",
   "kind": "cob",
-  "watts": null,
+  "watts": 1200,
   "cct": [
    2700,
-   5600
+   6500
   ],
   "rgb": false,
   "photometry": [
    {
+    "lux": 4571,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5258,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 51950,
+    "distance_m": 3,
+    "modifier": "RF-NLM-26 reflector",
+    "cct": 3200,
+    "beam_deg": 26
+   },
+   {
     "lux": 61030,
     "distance_m": 3,
-    "modifier": "reflector (angle not stated)",
-    "cct": null,
-    "beam_deg": null
+    "modifier": "RF-NLM-26 reflector",
+    "cct": 5600,
+    "beam_deg": 26
+   },
+   {
+    "lux": 15900,
+    "distance_m": 3,
+    "modifier": "RF-NLM-45 reflector",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
+    "lux": 18570,
+    "distance_m": 3,
+    "modifier": "RF-NLM-45 reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 10210,
+    "distance_m": 3,
+    "modifier": "RF-NLM-60 reflector",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
+    "lux": 12240,
+    "distance_m": 3,
+    "modifier": "RF-NLM-60 reflector",
+    "cct": 5600,
+    "beam_deg": 60
    }
   ],
   "size_mm": [
-   330,
-   241,
+   503,
+   370,
    210
   ],
   "mount": null,
   "status": null,
-  "source_url": "https://groupe-tsf.com/lighting/nanlux-evoke-range/",
+  "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.17; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlux-evoke-2400b",
@@ -179,17 +453,89 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3478,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3801,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 53800,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-15 reflector",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 61000,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-15 reflector",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 31200,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-30 reflector",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 34800,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-30 reflector",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 12270,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-45 reflector",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
+    "lux": 14070,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-45 reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 8118,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-60 reflector",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
+    "lux": 9214,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-60 reflector",
+    "cct": 5600,
+    "beam_deg": 60
+   }
+  ],
   "size_mm": [
-   427.3,
-   316.4,
-   265.1
+   427,
+   316,
+   265
   ],
   "mount": null,
   "status": null,
-  "source_url": "https://groupe-tsf.com/lighting/nanlux-evoke-range/",
+  "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.19; filled: size_mm, photometry"
  },
  {
   "id": "nanlux-evoke-5000b",
@@ -203,17 +549,89 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 6380,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7720,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 95100,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-15 reflector",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 118700,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-15 reflector",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 47600,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-30 reflector",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 57000,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-30 reflector",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 19780,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-45 reflector",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
+    "lux": 24020,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-45 reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 13160,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-60 reflector",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
+    "lux": 16140,
+    "distance_m": 5,
+    "modifier": "RF-NL-L-60 reflector",
+    "cct": 5600,
+    "beam_deg": 60
+   }
+  ],
   "size_mm": [
    557,
-   462,
-   424
+   457,
+   421
   ],
   "mount": null,
   "status": null,
-  "source_url": "https://groupe-tsf.com/lighting/nanlux-evoke-range/",
+  "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.21; filled: size_mm, photometry"
  },
  {
   "id": "nanlux-dyno-650c",
@@ -382,17 +800,65 @@
   "kind": "other",
   "watts": 2500,
   "cct": [
-   null,
-   null
+   2700,
+   6500
   ],
   "rgb": false,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 11390,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 13470,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 86900,
+    "distance_m": 3,
+    "modifier": "FL-MT25 Fresnel",
+    "cct": 3200,
+    "beam_deg": 16
+   },
+   {
+    "lux": 103000,
+    "distance_m": 3,
+    "modifier": "FL-MT25 Fresnel",
+    "cct": 5600,
+    "beam_deg": 16
+   },
+   {
+    "lux": 21310,
+    "distance_m": 3,
+    "modifier": "FL-MT25 Fresnel",
+    "cct": 3200,
+    "beam_deg": 48
+   },
+   {
+    "lux": 25240,
+    "distance_m": 3,
+    "modifier": "FL-MT25 Fresnel",
+    "cct": 5600,
+    "beam_deg": 48
+   }
+  ],
+  "size_mm": [
+   399,
+   399,
+   234
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlux/",
+  "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.36; filled: cct, size_mm, photometry"
  },
  {
   "id": "nanlux-matrix-2500c",
@@ -408,11 +874,25 @@
   "rgb": true,
   "photometry": [
    {
+    "lux": 8570,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
     "lux": 9570,
     "distance_m": 3,
-    "modifier": "no Fresnel",
+    "modifier": "bare",
     "cct": 5600,
     "beam_deg": null
+   },
+   {
+    "lux": 60500,
+    "distance_m": 3,
+    "modifier": "FL-MT25 Fresnel",
+    "cct": 3200,
+    "beam_deg": 16
    },
    {
     "lux": 67900,
@@ -420,14 +900,33 @@
     "modifier": "FL-MT25 Fresnel",
     "cct": 5600,
     "beam_deg": 16
+   },
+   {
+    "lux": 14500,
+    "distance_m": 3,
+    "modifier": "FL-MT25 Fresnel",
+    "cct": 3200,
+    "beam_deg": 48
+   },
+   {
+    "lux": 16300,
+    "distance_m": 3,
+    "modifier": "FL-MT25 Fresnel",
+    "cct": 5600,
+    "beam_deg": 48
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   399,
+   399,
+   234
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product/nanlux-matrix-2500c-kit/",
+  "source_url": "https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLUX Catalogue 202608 EN, PDF p.36; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-forza-60-ii",
@@ -470,7 +969,7 @@
   "line": "Forza",
   "model": "Forza 60B II",
   "kind": "cob",
-  "watts": 60,
+  "watts": 72,
   "cct": [
    2700,
    6500
@@ -478,19 +977,73 @@
   "rgb": false,
   "photometry": [
    {
+    "lux": 2235,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2577,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 12170,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
     "lux": 14350,
     "distance_m": 1,
-    "modifier": null,
-    "cct": null,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 30120,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 34700,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 5887,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 6852,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 5600,
     "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   200,
+   108,
+   84
+  ],
   "mount": "FM",
   "status": null,
-  "source_url": "https://www.newsshooter.com/2023/01/10/nanlite-forza-60-ii-60b-ii-300-ii-300b-ii-500-ii-500b-ii-announced/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.8; filled: watts, size_mm, photometry"
  },
  {
   "id": "nanlite-forza-60c",
@@ -498,19 +1051,81 @@
   "line": "Forza",
   "model": "Forza 60C",
   "kind": "cob",
-  "watts": null,
+  "watts": 88,
   "cct": [
-   null,
-   null
+   1800,
+   20000
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 5694,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5709,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 12750,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12810,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 36350,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 37520,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 11000,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 11310,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   224,
+   110,
+   88
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://www.focusnordic.com/brands/nanlite",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.9; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlite-forza-60cr",
@@ -518,19 +1133,81 @@
   "line": "Forza",
   "model": "Forza 60CR",
   "kind": "cob",
-  "watts": null,
+  "watts": 88,
   "cct": [
-   null,
-   null
+   1800,
+   20000
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 5694,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5709,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 12750,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12810,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 36350,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 37520,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 11000,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 11310,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   224,
+   110,
+   88
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://www.focusnordic.com/brands/nanlite",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.9; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlite-forza-150",
@@ -558,19 +1235,81 @@
   "line": "Forza",
   "model": "Forza 150B",
   "kind": "cob",
-  "watts": null,
+  "watts": 170,
   "cct": [
-   null,
-   null
+   2700,
+   6500
   ],
   "rgb": false,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 4170,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5121,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 18860,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 23130,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 45370,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 54290,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 10300,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12460,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   247,
+   133,
+   115
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.8; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlite-forza-200",
@@ -626,7 +1365,7 @@
   "line": "Forza",
   "model": "Forza 300B II",
   "kind": "cob",
-  "watts": 300,
+  "watts": 350,
   "cct": [
    2700,
    6500
@@ -634,19 +1373,73 @@
   "rgb": false,
   "photometry": [
    {
-    "lux": 43480,
-    "distance_m": 1,
-    "modifier": "included reflector",
-    "cct": null,
+    "lux": 1336,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1682,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3167,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4016,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 10980,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 13720,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3963,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4955,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 5600,
     "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   330,
+   228,
+   123
+  ],
   "mount": "Bowens",
   "status": null,
-  "source_url": "https://www.newsshooter.com/2023/01/10/nanlite-forza-60-ii-60b-ii-300-ii-300b-ii-500-ii-500b-ii-announced/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.12; filled: watts, size_mm, photometry"
  },
  {
   "id": "nanlite-forza-500-ii",
@@ -682,7 +1475,7 @@
   "line": "Forza",
   "model": "Forza 500B II",
   "kind": "cob",
-  "watts": 500,
+  "watts": 580,
   "cct": [
    2700,
    6500
@@ -690,19 +1483,73 @@
   "rgb": false,
   "photometry": [
    {
-    "lux": 67320,
-    "distance_m": 1,
-    "modifier": "included reflector",
+    "lux": 2367,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2739,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 5312,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 6108,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 14860,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 17400,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6242,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7098,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
     "cct": 5600,
     "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   400,
+   230,
+   142
+  ],
   "mount": "Bowens",
   "status": "current",
-  "source_url": "https://nofilmschool.com/nanlite-pavotube-iixr-forza-ii",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.12; filled: watts, size_mm, photometry"
  },
  {
   "id": "nanlite-forza-720",
@@ -774,68 +1621,45 @@
   "rgb": false,
   "photometry": [
    {
-    "lux": 18640,
-    "distance_m": 1,
-    "modifier": "bare",
-    "cct": 2700,
-    "beam_deg": 120
-   },
-   {
-    "lux": 61650,
-    "distance_m": 1,
-    "modifier": "55° reflector",
-    "cct": 2700,
-    "beam_deg": 55
-   },
-   {
-    "lux": 20920,
-    "distance_m": 1,
+    "lux": 2644,
+    "distance_m": 3,
     "modifier": "bare",
     "cct": 3200,
-    "beam_deg": 120
+    "beam_deg": null
    },
    {
-    "lux": 70151,
-    "distance_m": 1,
-    "modifier": "55° reflector",
+    "lux": 3116,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6604,
+    "distance_m": 3,
+    "modifier": "standard reflector",
     "cct": 3200,
-    "beam_deg": 55
+    "beam_deg": null
    },
    {
-    "lux": 24770,
-    "distance_m": 1,
-    "modifier": "bare",
+    "lux": 7919,
+    "distance_m": 3,
+    "modifier": "standard reflector",
     "cct": 5600,
-    "beam_deg": 120
-   },
-   {
-    "lux": 84460,
-    "distance_m": 1,
-    "modifier": "55° reflector",
-    "cct": 5600,
-    "beam_deg": 55
-   },
-   {
-    "lux": 24630,
-    "distance_m": 1,
-    "modifier": "bare",
-    "cct": 6500,
-    "beam_deg": 120
-   },
-   {
-    "lux": 83250,
-    "distance_m": 1,
-    "modifier": "55° reflector",
-    "cct": 6500,
-    "beam_deg": 55
+    "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   518,
+   228,
+   142
+  ],
   "mount": "Bowens",
   "status": null,
-  "source_url": "https://www.newsshooter.com/2022/03/30/nanlite-forza-720-720b/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.13; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-fs-60b",
@@ -851,9 +1675,58 @@
   "rgb": false,
   "photometry": [
    {
+    "lux": 2630,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2799,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 12370,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
     "lux": 13360,
     "distance_m": 1,
-    "modifier": "included reflector",
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 30260,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 32510,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 7645,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 8223,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
     "cct": 5600,
     "beam_deg": null
    }
@@ -865,9 +1738,10 @@
   ],
   "mount": "FM",
   "status": null,
-  "source_url": "https://www.cined.com/nanlite-fs-60b-launched-compact-bi-color-studio-light-for-content-creators/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.30; filled: photometry"
  },
  {
   "id": "nanlite-fs-150",
@@ -943,33 +1817,73 @@
   "rgb": false,
   "photometry": [
    {
-    "lux": 26300,
+    "lux": 6126,
     "distance_m": 1,
-    "modifier": "55° reflector",
-    "cct": 5600,
-    "beam_deg": 55
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
    },
    {
     "lux": 7298,
     "distance_m": 1,
     "modifier": "bare",
     "cct": 5600,
-    "beam_deg": 120
+    "beam_deg": null
    },
    {
-    "lux": 6126,
+    "lux": 36490,
     "distance_m": 1,
-    "modifier": "bare",
+    "modifier": "standard reflector",
     "cct": 3200,
-    "beam_deg": 120
+    "beam_deg": null
+   },
+   {
+    "lux": 43630,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 120000,
+    "distance_m": 1,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 142000,
+    "distance_m": 1,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 16850,
+    "distance_m": 1,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 19920,
+    "distance_m": 1,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   356,
+   213,
+   115
+  ],
   "mount": "Bowens",
   "status": null,
-  "source_url": "https://www.newsshooter.com/2022/12/20/nanlite-fs-150b-fs-200b-review/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.31; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-fs-200b",
@@ -985,33 +1899,73 @@
   "rgb": false,
   "photometry": [
    {
-    "lux": 29490,
+    "lux": 7845,
     "distance_m": 1,
-    "modifier": "55° reflector",
-    "cct": 5600,
-    "beam_deg": 55
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
    },
    {
     "lux": 8578,
     "distance_m": 1,
     "modifier": "bare",
     "cct": 5600,
-    "beam_deg": 120
+    "beam_deg": null
    },
    {
-    "lux": 7845,
+    "lux": 45760,
     "distance_m": 1,
-    "modifier": "bare",
+    "modifier": "standard reflector",
     "cct": 3200,
-    "beam_deg": 120
+    "beam_deg": null
+   },
+   {
+    "lux": 50700,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 142000,
+    "distance_m": 1,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 158000,
+    "distance_m": 1,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 21880,
+    "distance_m": 1,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 23900,
+    "distance_m": 1,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   309,
+   232,
+   123
+  ],
   "mount": "Bowens",
   "status": null,
-  "source_url": "https://www.newsshooter.com/2022/12/20/nanlite-fs-150b-fs-200b-review/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.31; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-fs-300b",
@@ -1027,33 +1981,73 @@
   "rgb": false,
   "photometry": [
    {
-    "lux": 38720,
-    "distance_m": 1,
-    "modifier": "55° reflector",
-    "cct": 5600,
-    "beam_deg": 55
-   },
-   {
-    "lux": 11130,
-    "distance_m": 1,
-    "modifier": "bare",
-    "cct": 5600,
-    "beam_deg": 120
-   },
-   {
-    "lux": 11150,
-    "distance_m": 1,
+    "lux": 1406,
+    "distance_m": 3,
     "modifier": "bare",
     "cct": 3200,
-    "beam_deg": 120
+    "beam_deg": null
+   },
+   {
+    "lux": 1394,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6123,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 6113,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 10550,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 10340,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3401,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3395,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   343,
+   232,
+   123
+  ],
   "mount": "Bowens",
   "status": "current",
-  "source_url": "https://www.newsshooter.com/2022/12/29/nanlite-fs-300b-review/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.32; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-fs-300c",
@@ -1061,19 +2055,81 @@
   "line": "FS",
   "model": "FS-300C",
   "kind": "cob",
-  "watts": null,
+  "watts": 300,
   "cct": [
-   null,
-   null
+   2700,
+   7500
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 2173,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2097,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 5071,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4907,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 12090,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 11690,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4789,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4627,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   346,
+   233,
+   123
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://nanliteus.com/shop/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.32; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlite-fc-60b",
@@ -1089,19 +2145,73 @@
   "rgb": false,
   "photometry": [
    {
+    "lux": 2686,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3027,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 11270,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
     "lux": 12510,
     "distance_m": 1,
-    "modifier": "45° reflector",
+    "modifier": "standard reflector",
     "cct": 5600,
-    "beam_deg": 45
+    "beam_deg": null
+   },
+   {
+    "lux": 29200,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 32950,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6843,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7707,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   169,
+   106,
+   180
+  ],
   "mount": "FM (Bowens adapter)",
   "status": "current",
-  "source_url": "https://www.newsshooter.com/2024/05/21/nanlite-announces-the-fc-120b-fc-60b/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.21; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-fc-120b",
@@ -1117,19 +2227,73 @@
   "rgb": false,
   "photometry": [
    {
+    "lux": 4709,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5333,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 15110,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
     "lux": 17450,
     "distance_m": 1,
-    "modifier": "45° reflector",
+    "modifier": "standard reflector",
     "cct": 5600,
-    "beam_deg": 45
+    "beam_deg": null
+   },
+   {
+    "lux": 45310,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 51680,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 11550,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 13120,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   191,
+   115,
+   193
+  ],
   "mount": "FM (Bowens adapter)",
   "status": "current",
-  "source_url": "https://www.newsshooter.com/2024/05/21/nanlite-announces-the-fc-120b-fc-60b/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.21; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-fc-120c",
@@ -1137,19 +2301,81 @@
   "line": "FC",
   "model": "FC-120C",
   "kind": "cob",
-  "watts": null,
+  "watts": 145,
   "cct": [
-   null,
-   null
+   2700,
+   7500
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 7617,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7508,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 13100,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12850,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 35920,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 35170,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 16490,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 16150,
+    "distance_m": 1,
+    "modifier": "FL-11 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   191,
+   115,
+   193
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.22; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlite-fc-300b",
@@ -1157,19 +2383,81 @@
   "line": "FC",
   "model": "FC-300B",
   "kind": "cob",
-  "watts": null,
+  "watts": 350,
   "cct": [
-   null,
-   null
+   2700,
+   6500
   ],
   "rgb": false,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 1319,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1380,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 5674,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5808,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 11184,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12576,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3528,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3592,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   360,
+   246,
+   135
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.23; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlite-fc-500b",
@@ -1177,34 +2465,81 @@
   "line": "FC",
   "model": "FC-500B",
   "kind": "cob",
-  "watts": null,
+  "watts": 520,
   "cct": [
-   null,
-   null
+   2700,
+   6500
   ],
   "rgb": false,
   "photometry": [
    {
-    "lux": 53300,
-    "distance_m": 1,
-    "modifier": "55° reflector (reviewer measured)",
-    "cct": 5600,
-    "beam_deg": 55
+    "lux": 2224,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
    },
    {
-    "lux": 41700,
-    "distance_m": 1,
-    "modifier": "55° reflector (reviewer measured)",
+    "lux": 2624,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 7725,
+    "distance_m": 3,
+    "modifier": "standard reflector",
     "cct": 3200,
-    "beam_deg": 55
+    "beam_deg": null
+   },
+   {
+    "lux": 9402,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 17560,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 22340,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 5481,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 6507,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   373,
+   246,
+   149
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://www.newsshooter.com/2024/08/09/nanlite-fc-500c-review/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.23; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlite-fc-500c",
@@ -1220,33 +2555,73 @@
   "rgb": true,
   "photometry": [
    {
-    "lux": 57050,
-    "distance_m": 1,
-    "modifier": "55° reflector",
-    "cct": 5600,
-    "beam_deg": 55
-   },
-   {
-    "lux": 28770,
-    "distance_m": 1,
-    "modifier": "bare",
-    "cct": 5600,
-    "beam_deg": 120
-   },
-   {
-    "lux": 27970,
-    "distance_m": 1,
+    "lux": 3215,
+    "distance_m": 3,
     "modifier": "bare",
     "cct": 3200,
-    "beam_deg": 120
+    "beam_deg": null
+   },
+   {
+    "lux": 3303,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 7500,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7687,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 15290,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 15600,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6587,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 6738,
+    "distance_m": 3,
+    "modifier": "FL-20G Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   373,
+   246,
+   149
+  ],
   "mount": "Bowens",
   "status": null,
-  "source_url": "https://www.newsshooter.com/2024/08/09/nanlite-fc-500c-review/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.24; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-fc-720b",
@@ -1254,19 +2629,53 @@
   "line": "FC",
   "model": "FC-720B",
   "kind": "cob",
-  "watts": null,
+  "watts": 750,
   "cct": [
-   null,
-   null
+   2700,
+   6500
   ],
   "rgb": false,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 4980,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5680,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 11090,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12690,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   330,
+   242,
+   164
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://nanliteus.com/shop/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.25; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlite-fc-720c",
@@ -1276,32 +2685,51 @@
   "kind": "cob",
   "watts": 750,
   "cct": [
-   null,
-   null
+   2400,
+   12000
   ],
   "rgb": true,
   "photometry": [
    {
-    "lux": 91100,
-    "distance_m": 1,
-    "modifier": "45° reflector (reviewer measured)",
-    "cct": 5600,
-    "beam_deg": 45
+    "lux": 4740,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
    },
    {
-    "lux": 47700,
-    "distance_m": 1,
-    "modifier": "bare (reviewer measured)",
+    "lux": 5040,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 10750,
+    "distance_m": 3,
+    "modifier": "standard reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 11400,
+    "distance_m": 3,
+    "modifier": "standard reflector",
     "cct": 5600,
     "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   330,
+   242,
+   164
+  ],
   "mount": "Bowens",
   "status": "current",
-  "source_url": "https://www.newsshooter.com/2026/03/29/nanlite-fc-720c-review/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.25; filled: cct, size_mm, photometry"
  },
  {
   "id": "nanlite-vela-150b",
@@ -1459,19 +2887,59 @@
   "rgb": true,
   "photometry": [
    {
+    "lux": 12000,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
     "lux": 13050,
     "distance_m": 1,
-    "modifier": "not stated",
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 60
+   },
+   {
+    "lux": 6098,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 6701,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3052,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3328,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
     "cct": 5600,
     "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   392,
+   370,
+   95
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://www.newsshooter.com/2024/08/13/nanlite-alien-150c-300c-panel-lights/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.53; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-alien-300c",
@@ -1479,7 +2947,7 @@
   "line": "Alien",
   "model": "Alien 300C",
   "kind": "panel",
-  "watts": 350,
+  "watts": 260,
   "cct": [
    2700,
    12000
@@ -1487,19 +2955,59 @@
   "rgb": true,
   "photometry": [
    {
+    "lux": 25150,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
     "lux": 28630,
     "distance_m": 1,
-    "modifier": "not stated",
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 60
+   },
+   {
+    "lux": 13030,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 14800,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6680,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7608,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
     "cct": 5600,
     "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   514,
+   454,
+   99
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://www.newsshooter.com/2024/08/13/nanlite-alien-150c-300c-panel-lights/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.53; filled: watts, size_mm, photometry"
  },
  {
   "id": "nanlite-pavoslim-60b",
@@ -1566,16 +3074,64 @@
   "watts": 72,
   "cct": [
    2700,
-   6500
+   7500
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 6012,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
+    "lux": 7094,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 60
+   },
+   {
+    "lux": 2651,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3130,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1238,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1465,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   602,
+   152,
+   19
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://nanliteus.com/pages/pavoslim",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.46; filled: cct, size_mm, photometry"
  },
  {
   "id": "nanlite-pavoslim-120b",
@@ -1642,16 +3198,64 @@
   "watts": 260,
   "cct": [
    2700,
-   7500
+   6500
   ],
   "rgb": false,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 20890,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 22990,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 10130,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 11220,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4678,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5197,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   609,
+   602,
+   29
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://nanliteus.com/pages/pavoslim",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.48; filled: cct, size_mm, photometry"
  },
  {
   "id": "nanlite-pavoslim-240c",
@@ -1665,13 +3269,61 @@
    7500
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 22770,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 24970,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 10900,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12010,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 5011,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5517,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   609,
+   602,
+   29
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://nanliteus.com/pages/pavoslim",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.48; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-pavoslim-240cl",
@@ -1685,13 +3337,61 @@
    7500
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 19570,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
+    "lux": 21030,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 60
+   },
+   {
+    "lux": 10070,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 10850,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 5149,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5571,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1206,
+   307,
+   20
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://nanliteus.com/pages/pavoslim",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.46; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-pavoslim-360c",
@@ -1705,13 +3405,61 @@
    12000
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 25250,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 27060,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 13430,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 14430,
+    "distance_m": 1,
+    "modifier": "softbox and lite diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 8680,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 9330,
+    "distance_m": 1,
+    "modifier": "softbox and standard diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1203,
+   606,
+   20
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://nanliteus.com/pages/pavoslim",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.49; filled: size_mm, photometry"
  },
  {
   "id": "nanlite-600csa",
@@ -2079,19 +3827,39 @@
   "line": "PavoTube II",
   "model": "PavoTube II 6C",
   "kind": "tube",
-  "watts": null,
+  "watts": 11,
   "cct": [
-   null,
-   null
+   2700,
+   7500
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 128,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 145,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   41,
+   41,
+   250
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.64; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlite-pavotube-ii-15c",
@@ -2099,19 +3867,39 @@
   "line": "PavoTube II",
   "model": "PavoTube II 15C",
   "kind": "tube",
-  "watts": null,
+  "watts": 30,
   "cct": [
-   null,
-   null
+   2700,
+   7500
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 391,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 423,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   48,
+   48,
+   770
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://nanliteus.com/shop/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.64; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlite-pavotube-ii-30c",
@@ -2119,19 +3907,39 @@
   "line": "PavoTube II",
   "model": "PavoTube II 30C",
   "kind": "tube",
-  "watts": null,
+  "watts": 60,
   "cct": [
-   null,
-   null
+   2700,
+   7500
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 599,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 647,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   48,
+   48,
+   1170
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://nanliteus.com/shop/",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.64; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "nanlite-pavotube-ii-6xr",
@@ -2139,27 +3947,7 @@
   "line": "PavoTube II XR",
   "model": "PavoTube II 6XR",
   "kind": "tube",
-  "watts": null,
-  "cct": [
-   null,
-   null
-  ],
-  "rgb": true,
-  "photometry": [],
-  "size_mm": null,
-  "mount": null,
-  "status": null,
-  "source_url": "https://www.bhphotovideo.com/c/product/1886511-REG/nanlite_pt6xr_pavotube_ii_6xr_rgb.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
- },
- {
-  "id": "nanlite-pavotube-ii-15xr",
-  "brand": "Nanlite",
-  "line": "PavoTube II XR",
-  "model": "PavoTube II 15XR",
-  "kind": "tube",
-  "watts": null,
+  "watts": 16,
   "cct": [
    2700,
    12000
@@ -2167,19 +3955,71 @@
   "rgb": true,
   "photometry": [
    {
-    "lux": 377,
+    "lux": 130,
     "distance_m": 1,
-    "modifier": "none",
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 139,
+    "distance_m": 1,
+    "modifier": "bare",
     "cct": 5600,
     "beam_deg": null
    }
   ],
-  "size_mm": null,
+  "size_mm": [
+   41,
+   41,
+   250
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://nofilmschool.com/nanlite-pavotube-iixr-forza-ii",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, cct, size_mm, photometry"
+ },
+ {
+  "id": "nanlite-pavotube-ii-15xr",
+  "brand": "Nanlite",
+  "line": "PavoTube II XR",
+  "model": "PavoTube II 15XR",
+  "kind": "tube",
+  "watts": 35,
+  "cct": [
+   2700,
+   12000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 350,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 377,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   43,
+   43,
+   600
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, size_mm, photometry"
  },
  {
   "id": "nanlite-pavotube-ii-30xr",
@@ -2187,19 +4027,39 @@
   "line": "PavoTube II XR",
   "model": "PavoTube II 30XR",
   "kind": "tube",
-  "watts": null,
+  "watts": 70,
   "cct": [
    2700,
    12000
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 688,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 746,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   43,
+   43,
+   1145
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://nofilmschool.com/nanlite-pavotube-iixr-forza-ii",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, size_mm, photometry"
  },
  {
   "id": "nanlite-pavotube-ii-60xr",
@@ -2207,19 +4067,39 @@
   "line": "PavoTube II XR",
   "model": "PavoTube II 60XR",
   "kind": "tube",
-  "watts": null,
+  "watts": 106,
   "cct": [
    2700,
    12000
   ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 928,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 991,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   43,
+   43,
+   2220
+  ],
   "mount": null,
   "status": null,
-  "source_url": "https://nofilmschool.com/nanlite-pavotube-iixr-forza-ii",
+  "source_url": "https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "NANLITE Catalogue 202605 EN, PDF p.58; filled: watts, size_mm, photometry"
  },
  {
   "id": "nanlite-pavotube-t8-7x",

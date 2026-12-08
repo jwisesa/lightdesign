@@ -44,9 +44,10 @@
   ],
   "mount": "Godox G-mount",
   "status": "current",
-  "source_url": "https://www.newsshooter.com/2025/05/01/godox-released-knowled-mg6k-brighter-than-6kw-hmi/",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5; filled: photometry"
  },
  {
   "id": "godox-mg4kr",
@@ -91,8 +92,23 @@
    2800,
    10000
   ],
-  "rgb": null,
-  "photometry": [],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 25600,
+    "distance_m": 5,
+    "modifier": "MGR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 124000,
+    "distance_m": 5,
+    "modifier": "MGR15 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    265,
    339,
@@ -100,9 +116,10 @@
   ],
   "mount": "Godox G-mount",
   "status": "current",
-  "source_url": "https://www.knowled.com/product-e/KNOWLED/MG4K.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5 and p.10; filled: rgb, photometry"
  },
  {
   "id": "godox-mg2400bi",
@@ -142,17 +159,10 @@
   "rgb": true,
   "photometry": [
    {
-    "lux": 21300,
+    "lux": 118000,
     "distance_m": 3,
-    "modifier": "included 45° reflector",
+    "modifier": "GR15 reflector",
     "cct": 5600,
-    "beam_deg": 45
-   },
-   {
-    "lux": 56500,
-    "distance_m": 3,
-    "modifier": "GF14 Fresnel",
-    "cct": null,
     "beam_deg": null
    }
   ],
@@ -163,9 +173,10 @@
   ],
   "mount": "Godox G-mount",
   "status": "current",
-  "source_url": "https://www.newsshooter.com/2024/08/19/godox-knowled-mg1200r-rgb-led-monolight/",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "third_party"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5; filled: photometry"
  },
  {
   "id": "godox-mg1200bi",
@@ -235,7 +246,15 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 136000,
+    "distance_m": 1,
+    "modifier": "BR45 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    317,
    501,
@@ -243,9 +262,10 @@
   ],
   "mount": "Bowens",
   "status": "current",
-  "source_url": "https://www.knowled.com/product-b/KNOWLED/M600R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.5 and p.17; filled: photometry"
  },
  {
   "id": "godox-m600bi-pro",
@@ -748,7 +768,15 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 9230,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    431,
    151,
@@ -756,9 +784,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-e/P600R-Hard-P4-P1200R-Hard-P8.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.25; filled: photometry"
  },
  {
   "id": "godox-p1200r-hard-p8",
@@ -772,7 +801,15 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 20000,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    737,
    151,
@@ -780,9 +817,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-e/P600R-Hard-P4-P1200R-Hard-P8.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.25; filled: photometry"
  },
  {
   "id": "godox-p300r",
@@ -1079,7 +1117,15 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 13500,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    311,
    312,
@@ -1087,9 +1133,10 @@
   ],
   "mount": "Flat Bowens",
   "status": "current",
-  "source_url": "https://www.knowled.com/product-e/PL600RF-PL1200RF.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.18; filled: photometry"
  },
  {
   "id": "godox-pl1200-rf",
@@ -1103,7 +1150,15 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 21500,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    312,
    391,
@@ -1111,9 +1166,10 @@
   ],
   "mount": "Flat Bowens",
   "status": "current",
-  "source_url": "https://www.knowled.com/product-e/PL600RF-PL1200RF.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.18; filled: photometry"
  },
  {
   "id": "godox-am800r",
@@ -1147,13 +1203,29 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 24600,
+    "distance_m": 1,
+    "modifier": "AM88R light body",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 24600,
+    "distance_m": 1,
+    "modifier": "AM48R light body",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://www.knowled.com/product-e/KNOWLED/AM1600R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.31; filled: photometry"
  },
  {
   "id": "godox-f100r",
@@ -1167,16 +1239,25 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4740,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    344,
    636
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-b/F100R-F200R-F200SR-F400R-F800R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry"
  },
  {
   "id": "godox-f200r",
@@ -1190,16 +1271,25 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 8900,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    637,
    637
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-b/F100R-F200R-F200SR-F400R-F800R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry"
  },
  {
   "id": "godox-f200sr",
@@ -1213,16 +1303,25 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 7900,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    344,
    1220
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-b/F100R-F200R-F200SR-F400R-F800R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry"
  },
  {
   "id": "godox-f400r",
@@ -1236,16 +1335,25 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 14400,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    637,
    1221
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-b/F100R-F200R-F200SR-F400R-F800R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry"
  },
  {
   "id": "godox-f800r",
@@ -1259,16 +1367,25 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 24200,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    1221,
    1221
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-b/F100R-F200R-F200SR-F400R-F800R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.36; filled: photometry"
  },
  {
   "id": "godox-f200bi",
@@ -1777,7 +1894,15 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 565,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    47,
    47,
@@ -1785,9 +1910,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-c/TP2R-TP4R-TP8R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.42; filled: photometry"
  },
  {
   "id": "godox-tp4r",
@@ -1801,7 +1927,15 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 765,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    47,
    47,
@@ -1809,9 +1943,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-c/TP2R-TP4R-TP8R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.42; filled: photometry"
  },
  {
   "id": "godox-tp8r",
@@ -1825,7 +1960,15 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 994,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    47,
    47,
@@ -1833,9 +1976,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-c/TP2R-TP4R-TP8R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_KNOWLED_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox KNOWLED Lighting Catalogue (Ver. EN5TH20260626), PDF p.42; filled: photometry"
  },
  {
   "id": "godox-c7r",
@@ -2292,15 +2436,23 @@
   "model": "RS100Bi",
   "kind": "cob",
   "watts": null,
-  "cct": null,
+  "cct": [
+   2800,
+   6500
+  ],
   "rgb": false,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   234,
+   78,
+   78
+  ],
   "mount": "Godox S-mount",
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LED/RS100Bi-RS100R.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.16 (no usable illuminance-at-distance figure there); 28,600 lux headline not split between Bi and R, so not used; filled: cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-rs100r",
@@ -2309,15 +2461,23 @@
   "model": "RS100R",
   "kind": "cob",
   "watts": null,
-  "cct": null,
+  "cct": [
+   1800,
+   10000
+  ],
   "rgb": true,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   234,
+   78,
+   78
+  ],
   "mount": "Godox S-mount",
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LED/RS100Bi-RS100R.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.16 (no usable illuminance-at-distance figure there); 28,600 lux headline not split between Bi and R, so not used; filled: cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-ml80bi",
@@ -2419,7 +2579,15 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 34300,
+    "distance_m": 1,
+    "modifier": "ML-L15 lens reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    122,
    110,
@@ -2427,9 +2595,10 @@
   ],
   "mount": "Godox mount",
   "status": "current",
-  "source_url": "https://www.godox.com/product-a/LED/ML100Bi.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.6; filled: photometry"
  },
  {
   "id": "godox-ml60ii-bi",
@@ -2443,7 +2612,15 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 22500,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    88,
    92,
@@ -2451,9 +2628,10 @@
   ],
   "mount": "Godox mount",
   "status": "current",
-  "source_url": "https://www.godox.com/product-b/ML60IIBi.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.5; filled: photometry"
  },
  {
   "id": "godox-rs60bi",
@@ -2538,16 +2716,24 @@
   "line": "Godox",
   "model": "SL150IIIBi",
   "kind": "cob",
-  "watts": null,
-  "cct": null,
+  "watts": 160,
+  "cct": [
+   2800,
+   6500
+  ],
   "rgb": false,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   199,
+   285,
+   288
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/SLIII.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl200iii",
@@ -2555,16 +2741,24 @@
   "line": "Godox",
   "model": "SL200III",
   "kind": "cob",
-  "watts": null,
-  "cct": null,
+  "watts": 215,
+  "cct": [
+   5600,
+   5600
+  ],
   "rgb": false,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   367,
+   200,
+   160
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/SLIII.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl200iiibi",
@@ -2572,16 +2766,24 @@
   "line": "Godox",
   "model": "SL200IIIBi",
   "kind": "cob",
-  "watts": null,
-  "cct": null,
+  "watts": 215,
+  "cct": [
+   2800,
+   6500
+  ],
   "rgb": false,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   199,
+   311,
+   295
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/SLIII.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl300iii",
@@ -2589,16 +2791,24 @@
   "line": "Godox",
   "model": "SL300III",
   "kind": "cob",
-  "watts": null,
-  "cct": null,
+  "watts": 330,
+  "cct": [
+   5600,
+   5600
+  ],
   "rgb": false,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   362,
+   194,
+   310
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/SLIII.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl300iiibi",
@@ -2606,16 +2816,24 @@
   "line": "Godox",
   "model": "SL300IIIBi",
   "kind": "cob",
-  "watts": null,
-  "cct": null,
+  "watts": 330,
+  "cct": [
+   2800,
+   6500
+  ],
   "rgb": false,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   199,
+   356,
+   316
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/SLIII.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.12 (no usable illuminance-at-distance figure there); size converted from cm; the table heads this column \"SL200IIIBi\" a second time, read as SL300IIIBi from its position and 330W; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl60iid",
@@ -2687,16 +2905,32 @@
   "line": "Godox",
   "model": "SL100D",
   "kind": "cob",
-  "watts": null,
-  "cct": null,
-  "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "watts": 100,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 32100,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   243,
+   205,
+   127
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/SL100D-SL100Bi.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.11; filled: watts, cct, rgb, size_mm, photometry"
  },
  {
   "id": "godox-sl100bi",
@@ -2704,16 +2938,24 @@
   "line": "Godox",
   "model": "SL100Bi",
   "kind": "cob",
-  "watts": null,
-  "cct": null,
-  "rgb": null,
+  "watts": 100,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   243,
+   205,
+   127
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/SL100D-SL100Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.11 (no usable illuminance-at-distance figure there); filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-sl150r",
@@ -3482,7 +3724,15 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 57700,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    158,
    239,
@@ -3490,9 +3740,10 @@
   ],
   "mount": "Bowens",
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/LITEMONS/LE200Bi-LE300Bi-LE600Bi.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.49; filled: photometry"
  },
  {
   "id": "godox-le300bi",
@@ -3506,7 +3757,15 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 58900,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    158,
    239,
@@ -3514,9 +3773,10 @@
   ],
   "mount": "Bowens",
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/LITEMONS/LE200Bi-LE300Bi-LE600Bi.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.49; filled: photometry"
  },
  {
   "id": "godox-le600bi",
@@ -3576,19 +3836,24 @@
   "line": "Litemons",
   "model": "LA600R",
   "kind": "cob",
-  "watts": null,
+  "watts": 600,
   "cct": [
    1800,
    10000
   ],
   "rgb": true,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   275,
+   292,
+   375
+  ],
   "mount": "Flat Bowens",
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LITEMONS/LA600R-LA600Bi.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.49 (no usable illuminance-at-distance figure there); size converted from inches; filled: watts, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-la150r",
@@ -3650,7 +3915,15 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 94700,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    231,
    156,
@@ -3658,9 +3931,10 @@
   ],
   "mount": "Bowens",
   "status": "current",
-  "source_url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.50; filled: photometry"
  },
  {
   "id": "godox-la300bi",
@@ -3712,13 +3986,22 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 101000,
+    "distance_m": 1,
+    "modifier": "reflector",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://www.godox.com/product-d/LA.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.51; filled: photometry"
  },
  {
   "id": "godox-la150bi",
@@ -3864,13 +4147,21 @@
   "line": "Litemons",
   "model": "C30Bi",
   "kind": "panel",
-  "watts": null,
+  "watts": 30,
   "cct": [
    2800,
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2200,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    133,
    78,
@@ -3878,9 +4169,10 @@
   ],
   "mount": "1/4\" thread",
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/LITEMONS/C30Bi-C30R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.54; filled: watts, photometry"
  },
  {
   "id": "godox-c30r",
@@ -3888,13 +4180,21 @@
   "line": "Litemons",
   "model": "C30R",
   "kind": "panel",
-  "watts": null,
+  "watts": 30,
   "cct": [
    1800,
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2200,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    133,
    78,
@@ -3902,9 +4202,10 @@
   ],
   "mount": "1/4\" thread",
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/LITEMONS/C30Bi-C30R.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.54; filled: watts, photometry"
  },
  {
   "id": "godox-lp400r",
@@ -4056,16 +4357,32 @@
   "line": "Litemons",
   "model": "LED6R",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 6,
+  "cct": [
+   3200,
+   6500
+  ],
   "rgb": true,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 270,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   77,
+   66,
+   30
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LED6R-LED6Bi.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.55; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "godox-led6bi",
@@ -4073,16 +4390,32 @@
   "line": "Litemons",
   "model": "LED6Bi",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 6,
+  "cct": [
+   3200,
+   6500
+  ],
   "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 360,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   77,
+   66,
+   30
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LED6R-LED6Bi.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.55; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "godox-f7-300r",
@@ -4520,16 +4853,24 @@
   "line": "Godox",
   "model": "TL30",
   "kind": "tube",
-  "watts": null,
-  "cct": null,
-  "rgb": null,
+  "watts": 8,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": true,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   42,
+   42,
+   300
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/TL30.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.30 (no usable illuminance-at-distance figure there); 740 lux listed without distance; filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-tl60",
@@ -4537,16 +4878,24 @@
   "line": "Godox",
   "model": "TL60",
   "kind": "tube",
-  "watts": null,
-  "cct": null,
-  "rgb": null,
+  "watts": 18,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": true,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   48,
+   48,
+   750
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/TL60.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.30 (no usable illuminance-at-distance figure there); 1500 lux listed without distance; filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-lc500r-air",
@@ -4696,7 +5045,15 @@
    8500
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1580,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    43,
    44,
@@ -4704,9 +5061,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-a/LED-LC500mini.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.35; filled: photometry"
  },
  {
   "id": "godox-lc500r",
@@ -4714,16 +5072,24 @@
   "line": "Godox",
   "model": "LC500R",
   "kind": "tube",
-  "watts": null,
-  "cct": null,
+  "watts": 23,
+  "cct": [
+   2500,
+   8500
+  ],
   "rgb": true,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   616,
+   56,
+   56
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LC500R.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.35 (no usable illuminance-at-distance figure there); 5800 lux listed without distance; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-lc500",
@@ -4731,16 +5097,32 @@
   "line": "Godox",
   "model": "LC500",
   "kind": "tube",
-  "watts": null,
-  "cct": null,
+  "watts": 18,
+  "cct": [
+   3300,
+   6500
+  ],
   "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 1200,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   565,
+   56,
+   56
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LC500.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.35; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "godox-litewafer-up150r",
@@ -5051,16 +5433,46 @@
   "line": "Godox",
   "model": "LED1000Bi II",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
-  "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "watts": 70,
+  "cct": [
+   3300,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 2200,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3300,
+    "beam_deg": null
+   },
+   {
+    "lux": 4800,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2600,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   430,
+   460,
+   100
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LED1000BiII-LED1000DII.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.23; filled: watts, cct, rgb, size_mm, photometry"
  },
  {
   "id": "godox-led1000d-ii",
@@ -5068,16 +5480,32 @@
   "line": "Godox",
   "model": "LED1000D II",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
-  "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "watts": 70,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 5400,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   430,
+   460,
+   100
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LED1000BiII-LED1000DII.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.23; filled: watts, cct, rgb, size_mm, photometry"
  },
  {
   "id": "godox-ledp260",
@@ -5153,16 +5581,23 @@
   "line": "Godox",
   "model": "FL150S",
   "kind": "mat",
-  "watts": null,
-  "cct": null,
+  "watts": 150,
+  "cct": [
+   3300,
+   5600
+  ],
   "rgb": null,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   600,
+   600
+  ],
   "mount": null,
   "status": null,
   "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.26 (no usable illuminance-at-distance figure there); table gives only \"<4300 lux\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-fl150r",
@@ -5170,16 +5605,23 @@
   "line": "Godox",
   "model": "FL150R",
   "kind": "mat",
-  "watts": null,
-  "cct": null,
+  "watts": 150,
+  "cct": [
+   3300,
+   5600
+  ],
   "rgb": true,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   300,
+   1200
+  ],
   "mount": null,
   "status": null,
   "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.26 (no usable illuminance-at-distance figure there); table gives only \"<4300 lux\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-ldp8d",
@@ -5538,16 +5980,32 @@
   "line": "Godox",
   "model": "ES45",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
-  "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "watts": 47.6,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 4100,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   367,
+   230,
+   31
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/ES45-20.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.41; filled: watts, cct, rgb, size_mm, photometry"
  },
  {
   "id": "godox-wt25d",
@@ -5744,16 +6202,32 @@
   "line": "Godox",
   "model": "R1",
   "kind": "other",
-  "watts": null,
-  "cct": null,
-  "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "watts": 5,
+  "cct": [
+   2500,
+   8500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 605,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   75,
+   75,
+   23
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/R1.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46; filled: watts, cct, rgb, size_mm, photometry"
  },
  {
   "id": "godox-m1",
@@ -5761,16 +6235,24 @@
   "line": "Godox",
   "model": "M1",
   "kind": "other",
-  "watts": null,
-  "cct": null,
+  "watts": 13,
+  "cct": [
+   2500,
+   8500
+  ],
   "rgb": true,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   145,
+   70,
+   15
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/M1.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46 (no usable illuminance-at-distance figure there); 1700 lux listed without distance; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-ledm32",
@@ -5778,16 +6260,24 @@
   "line": "Godox",
   "model": "LEDM32",
   "kind": "other",
-  "watts": null,
-  "cct": null,
+  "watts": 1.4,
+  "cct": [
+   5200,
+   5200
+  ],
   "rgb": null,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   50,
+   50,
+   28
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LEDM32.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46 (no usable illuminance-at-distance figure there); table gives only \">120\", a lower bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-ledm150",
@@ -5795,16 +6285,32 @@
   "line": "Godox",
   "model": "LEDM150",
   "kind": "other",
-  "watts": null,
-  "cct": null,
+  "watts": 9,
+  "cct": [
+   5600,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 1029,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   132,
+   80,
+   20
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LEDM150.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "godox-cl10",
@@ -5829,16 +6335,32 @@
   "line": "Godox",
   "model": "LR120",
   "kind": "other",
-  "watts": null,
-  "cct": null,
+  "watts": 10,
+  "cct": [
+   3000,
+   6000
+  ],
   "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 550,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   305,
+   395,
+   35
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LR120-LR150.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.41; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "godox-lr150",
@@ -5846,16 +6368,32 @@
   "line": "Godox",
   "model": "LR150",
   "kind": "other",
-  "watts": null,
-  "cct": null,
+  "watts": 38,
+  "cct": [
+   3000,
+   6000
+  ],
   "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 1400,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   455,
+   555,
+   45
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LR120-LR150.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.41; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "godox-lr160",
@@ -5863,16 +6401,24 @@
   "line": "Godox",
   "model": "LR160",
   "kind": "other",
-  "watts": null,
-  "cct": null,
+  "watts": 18,
+  "cct": [
+   3300,
+   8000
+  ],
   "rgb": null,
   "photometry": [],
-  "size_mm": null,
+  "size_mm": [
+   492,
+   590,
+   40
+  ],
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LR160.html",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "missing",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.42 (no usable illuminance-at-distance figure there); table gives only \"Below 400\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-lr180",
@@ -5880,16 +6426,32 @@
   "line": "Godox",
   "model": "LR180",
   "kind": "other",
-  "watts": null,
-  "cct": null,
+  "watts": 27,
+  "cct": [
+   3300,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 600,
+    "distance_m": 1,
+    "modifier": "white light-passing board, black version",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   361,
+   460,
+   40
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LR180.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.42; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "godox-wl4b",
@@ -5897,16 +6459,32 @@
   "line": "Godox",
   "model": "WL4B",
   "kind": "other",
-  "watts": null,
-  "cct": null,
+  "watts": 4,
+  "cct": [
+   5600,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 1900,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": 55
+   }
+  ],
+  "size_mm": [
+   45,
+   45,
+   47
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/WL4B.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.43; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "godox-wl8p",
@@ -5914,16 +6492,46 @@
   "line": "Godox",
   "model": "WL8P",
   "kind": "other",
-  "watts": null,
-  "cct": null,
+  "watts": 10,
+  "cct": [
+   2700,
+   8500
+  ],
   "rgb": null,
-  "photometry": [],
-  "size_mm": null,
+  "photometry": [
+   {
+    "lux": 3370,
+    "distance_m": 0.3,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 1250,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 323,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   110,
+   57,
+   33
+  ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/WL8P.html",
+  "source_url": "https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
   "accessed": "2026-12-08",
-  "confidence": "missing"
+  "confidence": "datasheet",
+  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.43; filled: watts, cct, size_mm, photometry"
  },
  {
   "id": "godox-ring72",

@@ -1,0 +1,4820 @@
+[
+ {
+  "id": "arri-alexa35",
+  "brand": "ARRI",
+  "name": "Alexa 35",
+  "modes": [
+   {
+    "name": "4.6K 3:2 Open Gate",
+    "w": 4608,
+    "h": 3164,
+    "sw": 28,
+    "sh": 19.2,
+    "src": "https://www.arri.com/alexa35"
+   },
+   {
+    "name": "4.6K 16:9",
+    "w": 4608,
+    "h": 2592,
+    "sw": 28,
+    "sh": 15.7,
+    "src": "https://www.arri.com/alexa35"
+   },
+   {
+    "name": "4K 16:9",
+    "w": 4096,
+    "h": 2304,
+    "sw": 24.9,
+    "sh": 14,
+    "src": "https://www.arri.com/alexa35"
+   },
+   {
+    "name": "4K 2:1",
+    "w": 4096,
+    "h": 2048,
+    "sw": 24.9,
+    "sh": 12.4,
+    "src": "https://www.arri.com/alexa35"
+   },
+   {
+    "name": "3.8K 16:9 UHD",
+    "w": 3840,
+    "h": 2160,
+    "sw": 23.3,
+    "sh": 13.1,
+    "src": "https://www.arri.com/alexa35"
+   },
+   {
+    "name": "3.3K 6:5",
+    "w": 3328,
+    "h": 2790,
+    "sw": 20.22,
+    "sh": 16.95,
+    "src": "https://www.arri.com/alexa35"
+   },
+   {
+    "name": "3K 1:1",
+    "w": 3072,
+    "h": 3072,
+    "sw": 18.7,
+    "sh": 18.7,
+    "src": "https://www.arri.com/alexa35"
+   },
+   {
+    "name": "2.7K 8:9",
+    "w": 2743,
+    "h": 3086,
+    "sw": 16.7,
+    "sh": 18.7,
+    "src": "https://www.arri.com/alexa35"
+   },
+   {
+    "name": "2K 16:9 S16",
+    "w": 2048,
+    "h": 1152,
+    "sw": 12.4,
+    "sh": 7,
+    "src": "https://www.arri.com/alexa35"
+   }
+  ]
+ },
+ {
+  "id": "arri-alexa-mini",
+  "brand": "ARRI",
+  "name": "Alexa Mini",
+  "modes": [
+   {
+    "name": "Open Gate 3.4K",
+    "w": 3424,
+    "h": 2202,
+    "sw": 28.25,
+    "sh": 18.17,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini"
+   },
+   {
+    "name": "3.2K 16:9",
+    "w": 3200,
+    "h": 1800,
+    "sw": 26.4,
+    "sh": 14.85,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini"
+   },
+   {
+    "name": "HD 16:9 2.8K",
+    "w": 2880,
+    "h": 1620,
+    "sw": 23.76,
+    "sh": 13.37,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini"
+   },
+   {
+    "name": "4:3 2.8K",
+    "w": 2880,
+    "h": 2160,
+    "sw": 23.76,
+    "sh": 17.82,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini"
+   },
+   {
+    "name": "2K 16:9",
+    "w": 2868,
+    "h": 1612,
+    "sw": 23.66,
+    "sh": 13.3,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini"
+   },
+   {
+    "name": "2.39:1 2K Ana",
+    "w": 2560,
+    "h": 2145,
+    "sw": 21.12,
+    "sh": 17.7,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini"
+   },
+   {
+    "name": "HD Ana",
+    "w": 1920,
+    "h": 2160,
+    "sw": 15.84,
+    "sh": 17.82,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini"
+   },
+   {
+    "name": "S16 HD",
+    "w": 1600,
+    "h": 900,
+    "sw": 13.2,
+    "sh": 7.43,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini"
+   }
+  ]
+ },
+ {
+  "id": "arri-alexa-mini-lf",
+  "brand": "ARRI",
+  "name": "Alexa Mini LF",
+  "modes": [
+   {
+    "name": "4.5K LF 3:2 Open Gate",
+    "w": 4448,
+    "h": 3096,
+    "sw": 36.7,
+    "sh": 25.54,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf"
+   },
+   {
+    "name": "4.5K LF 2.39:1",
+    "w": 4448,
+    "h": 1856,
+    "sw": 36.7,
+    "sh": 15.31,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf"
+   },
+   {
+    "name": "4.3K LF 16:9",
+    "w": 4320,
+    "h": 2430,
+    "sw": 35.64,
+    "sh": 20.05,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf"
+   },
+   {
+    "name": "3.8K LF 16:9",
+    "w": 3840,
+    "h": 2160,
+    "sw": 31.68,
+    "sh": 17.82,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf"
+   },
+   {
+    "name": "2.8K LF 1:1",
+    "w": 2880,
+    "h": 2880,
+    "sw": 23.76,
+    "sh": 23.76,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf"
+   },
+   {
+    "name": "3.4K S35 3:2",
+    "w": 3424,
+    "h": 2202,
+    "sw": 28.25,
+    "sh": 18.16,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf"
+   },
+   {
+    "name": "3.2K S35 16:9",
+    "w": 3200,
+    "h": 1800,
+    "sw": 26.4,
+    "sh": 14.85,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf"
+   },
+   {
+    "name": "2.8K S35 4:3",
+    "w": 2880,
+    "h": 2160,
+    "sw": 23.76,
+    "sh": 17.81,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf"
+   },
+   {
+    "name": "2.8K S35 16:9",
+    "w": 2880,
+    "h": 1620,
+    "sw": 23.76,
+    "sh": 13.36,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf"
+   }
+  ]
+ },
+ {
+  "id": "arri-alexa-lf",
+  "brand": "ARRI",
+  "name": "Alexa LF",
+  "modes": [
+   {
+    "name": "LF Open Gate 4.5K",
+    "w": 4448,
+    "h": 3096,
+    "sw": 36.7,
+    "sh": 25.54,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-lf"
+   },
+   {
+    "name": "LF 16:9 UHD",
+    "w": 3840,
+    "h": 2160,
+    "sw": 31.68,
+    "sh": 17.82,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-lf"
+   },
+   {
+    "name": "LF 2.39:1 4.5K",
+    "w": 4448,
+    "h": 1856,
+    "sw": 36.7,
+    "sh": 15.31,
+    "src": "https://www.arri.com/en/camera-systems/cameras/alexa-lf"
+   }
+  ]
+ },
+ {
+  "id": "arri-alexa65",
+  "brand": "ARRI",
+  "name": "Alexa 65",
+  "modes": [
+   {
+    "name": "Open Gate",
+    "w": 6560,
+    "h": 3100,
+    "sw": 54.12,
+    "sh": 25.58,
+    "src": "https://www.arrirental.com/en/cameras/alexa-65"
+   },
+   {
+    "name": "1.78 Crop Mode",
+    "w": 5120,
+    "h": 2880,
+    "sw": 42.24,
+    "sh": 23.76,
+    "d": 1,
+    "src": "https://www.arrirental.com/en/cameras/alexa-65"
+   },
+   {
+    "name": "1.50 Crop Mode",
+    "w": 4320,
+    "h": 2880,
+    "sw": 35.64,
+    "sh": 23.76,
+    "d": 1,
+    "src": "https://www.arrirental.com/en/cameras/alexa-65"
+   },
+   {
+    "name": "LF Open Gate",
+    "w": 4448,
+    "h": 3096,
+    "sw": 36.7,
+    "sh": 25.55,
+    "d": 1,
+    "src": "https://www.arrirental.com/en/cameras/alexa-65"
+   },
+   {
+    "name": "4K UHD",
+    "w": 3840,
+    "h": 2160,
+    "sw": 31.68,
+    "sh": 17.82,
+    "d": 1,
+    "src": "https://www.arrirental.com/en/cameras/alexa-65"
+   }
+  ]
+ },
+ {
+  "id": "red-v-raptor-8k-vv",
+  "brand": "RED",
+  "name": "V-Raptor 8K VV",
+  "modes": [
+   {
+    "name": "8K 17:9",
+    "w": 8192,
+    "h": 4320,
+    "sw": 40.96,
+    "sh": 21.6,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "8K 2:1",
+    "w": 8192,
+    "h": 4096,
+    "sw": 40.96,
+    "sh": 20.48,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "8K 2.4:1",
+    "w": 8192,
+    "h": 3456,
+    "sw": 40.96,
+    "sh": 17.28,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "8K 16:9",
+    "w": 7680,
+    "h": 4320,
+    "sw": 38.4,
+    "sh": 21.6,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "8K 1:1",
+    "w": 4320,
+    "h": 4320,
+    "sw": 21.6,
+    "sh": 21.6,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "8K 4:3 2x",
+    "w": 5760,
+    "h": 4320,
+    "sw": 28.8,
+    "sh": 21.6,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "8K 6:5 2x",
+    "w": 5184,
+    "h": 4320,
+    "sw": 25.92,
+    "sh": 21.6,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "8K 3:2 1.8x",
+    "w": 6480,
+    "h": 4320,
+    "sw": 32.4,
+    "sh": 21.6,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "7K 17:9",
+    "w": 7168,
+    "h": 3780,
+    "sw": 35.84,
+    "sh": 18.9,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "7K 2:1",
+    "w": 7168,
+    "h": 3584,
+    "sw": 35.84,
+    "sh": 17.92,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "7K 2.4:1",
+    "w": 7168,
+    "h": 3002,
+    "sw": 35.84,
+    "sh": 15.01,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "7K 16:9",
+    "w": 6720,
+    "h": 3780,
+    "sw": 33.6,
+    "sh": 18.9,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "7K 1:1",
+    "w": 3780,
+    "h": 3780,
+    "sw": 18.9,
+    "sh": 18.9,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "7K 4:3 2x",
+    "w": 5040,
+    "h": 3780,
+    "sw": 25.2,
+    "sh": 18.9,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "7K 6:5 2x",
+    "w": 4536,
+    "h": 3780,
+    "sw": 22.68,
+    "sh": 18.9,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "7K 3:2 1.8x",
+    "w": 5670,
+    "h": 3780,
+    "sw": 28.35,
+    "sh": 18.9,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 17:9",
+    "w": 6144,
+    "h": 3240,
+    "sw": 30.72,
+    "sh": 16.2,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 2:1",
+    "w": 6144,
+    "h": 3072,
+    "sw": 30.72,
+    "sh": 15.36,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 2.4:1",
+    "w": 6144,
+    "h": 2592,
+    "sw": 30.72,
+    "sh": 12.87,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 16:9",
+    "w": 5760,
+    "h": 3240,
+    "sw": 28.8,
+    "sh": 16.2,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 1:1",
+    "w": 3240,
+    "h": 3240,
+    "sw": 16.2,
+    "sh": 16.2,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "5K 17:9",
+    "w": 5120,
+    "h": 2700,
+    "sw": 25.6,
+    "sh": 13.5,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "5K 2:1",
+    "w": 5120,
+    "h": 2560,
+    "sw": 25.6,
+    "sh": 12.8,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "5K 2.4:1",
+    "w": 5120,
+    "h": 2160,
+    "sw": 25.6,
+    "sh": 10.8,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "5K 16:9",
+    "w": 4800,
+    "h": 2700,
+    "sw": 24,
+    "sh": 13.5,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "5K 1:1",
+    "w": 2700,
+    "h": 2700,
+    "sw": 13.5,
+    "sh": 13.5,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "4K 17:9",
+    "w": 4096,
+    "h": 2160,
+    "sw": 20.48,
+    "sh": 10.8,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "4K 2:1",
+    "w": 4096,
+    "h": 2048,
+    "sw": 20.48,
+    "sh": 10.24,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "4K 2.4:1",
+    "w": 4096,
+    "h": 1728,
+    "sw": 20.48,
+    "sh": 8.64,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "4K 16:9",
+    "w": 3840,
+    "h": 2160,
+    "sw": 19.2,
+    "sh": 10.8,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "4K 1:1",
+    "w": 2160,
+    "h": 2160,
+    "sw": 10.8,
+    "sh": 10.8,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "3K 17:9",
+    "w": 3072,
+    "h": 1620,
+    "sw": 15.36,
+    "sh": 8.1,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "3K 2:1",
+    "w": 3072,
+    "h": 1536,
+    "sw": 15.36,
+    "sh": 7.68,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "3K 2.4:1",
+    "w": 3072,
+    "h": 1296,
+    "sw": 15.36,
+    "sh": 6.48,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "3K 16:9",
+    "w": 2880,
+    "h": 1620,
+    "sw": 14.4,
+    "sh": 8.1,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "3K 1:1",
+    "w": 1620,
+    "h": 1620,
+    "sw": 8.1,
+    "sh": 8.1,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "2K 17:9",
+    "w": 2048,
+    "h": 1080,
+    "sw": 10.24,
+    "sh": 5.4,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "2K 2:1",
+    "w": 2048,
+    "h": 1024,
+    "sw": 10.24,
+    "sh": 5.12,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "2K 2.4:1",
+    "w": 2048,
+    "h": 864,
+    "sw": 10.24,
+    "sh": 4.32,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "2K 16:9",
+    "w": 1920,
+    "h": 1080,
+    "sw": 9.6,
+    "sh": 5.4,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "2K 1:1",
+    "w": 1080,
+    "h": 1080,
+    "sw": 5.4,
+    "sh": 5.4,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "4K 8:1",
+    "w": 4096,
+    "h": 512,
+    "sw": 20.48,
+    "sh": 2.56,
+    "src": "https://docs.red.com/955-0199/955-0199_V1.4_Rev-A%20RED%20PS,%20V-RAPTOR%208K%20VV%206K%20S35%20(Dual%20Format)%20Operation%20Guide%20HTML/Content/4_Menus/b_ProjSet/Format/All_Formats.htm"
+   }
+  ]
+ },
+ {
+  "id": "red-v-raptor-x-8k-vv",
+  "brand": "RED",
+  "name": "V-Raptor [X] 8K VV",
+  "modes": [
+   {
+    "name": "8K 17:9",
+    "w": 8192,
+    "h": 4320,
+    "sw": 40.96,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "8K 2:1",
+    "w": 8192,
+    "h": 4096,
+    "sw": 40.96,
+    "sh": 20.48,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "8K 2.4:1",
+    "w": 8192,
+    "h": 3456,
+    "sw": 40.96,
+    "sh": 17.28,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "8K 16:9",
+    "w": 7680,
+    "h": 4320,
+    "sw": 38.4,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "8K 1:1",
+    "w": 4320,
+    "h": 4320,
+    "sw": 21.6,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "8K 4:3 2x",
+    "w": 5760,
+    "h": 4320,
+    "sw": 28.8,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "8K 6:5 2x",
+    "w": 5184,
+    "h": 4320,
+    "sw": 25.92,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "8K 3:2 1.8x",
+    "w": 6480,
+    "h": 4320,
+    "sw": 32.4,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "7K 17:9",
+    "w": 7168,
+    "h": 3780,
+    "sw": 35.84,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "7K 2:1",
+    "w": 7168,
+    "h": 3584,
+    "sw": 35.84,
+    "sh": 17.92,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "7K 2.4:1",
+    "w": 7168,
+    "h": 3002,
+    "sw": 35.84,
+    "sh": 15.01,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "7K 16:9",
+    "w": 6720,
+    "h": 3780,
+    "sw": 33.6,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "7K 1:1",
+    "w": 3780,
+    "h": 3780,
+    "sw": 18.9,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "7K 4:3 2x",
+    "w": 5040,
+    "h": 3780,
+    "sw": 25.2,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "7K 6:5 2x",
+    "w": 4536,
+    "h": 3780,
+    "sw": 22.68,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "7K 3:2 1.8x",
+    "w": 5670,
+    "h": 3780,
+    "sw": 28.35,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "6K 17:9",
+    "w": 6144,
+    "h": 3240,
+    "sw": 30.72,
+    "sh": 16.2,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "6K 2:1",
+    "w": 6144,
+    "h": 3072,
+    "sw": 30.72,
+    "sh": 15.36,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "6K 2.4:1",
+    "w": 6144,
+    "h": 2592,
+    "sw": 30.72,
+    "sh": 12.96,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "6K 16:9",
+    "w": 5760,
+    "h": 3240,
+    "sw": 28.8,
+    "sh": 16.2,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "6K 1:1",
+    "w": 3240,
+    "h": 3240,
+    "sw": 16.2,
+    "sh": 16.2,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "5K 17:9",
+    "w": 5120,
+    "h": 2700,
+    "sw": 25.6,
+    "sh": 13.5,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "5K 2:1",
+    "w": 5120,
+    "h": 2560,
+    "sw": 25.6,
+    "sh": 12.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "5K 2.4:1",
+    "w": 5120,
+    "h": 2160,
+    "sw": 25.6,
+    "sh": 10.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "5K 16:9",
+    "w": 4800,
+    "h": 2700,
+    "sw": 24,
+    "sh": 13.5,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "5K 1:1",
+    "w": 2700,
+    "h": 2700,
+    "sw": 13.5,
+    "sh": 13.5,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "4K 17:9",
+    "w": 4096,
+    "h": 2160,
+    "sw": 20.48,
+    "sh": 10.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "4K 2:1",
+    "w": 4096,
+    "h": 2048,
+    "sw": 20.48,
+    "sh": 10.24,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "4K 2.4:1",
+    "w": 4096,
+    "h": 1728,
+    "sw": 20.48,
+    "sh": 8.64,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "4K 16:9",
+    "w": 3840,
+    "h": 2160,
+    "sw": 19.2,
+    "sh": 10.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "4K 1:1",
+    "w": 2160,
+    "h": 2160,
+    "sw": 10.8,
+    "sh": 10.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "3K 17:9",
+    "w": 3072,
+    "h": 1620,
+    "sw": 15.36,
+    "sh": 8.1,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "3K 2:1",
+    "w": 3072,
+    "h": 1536,
+    "sw": 15.36,
+    "sh": 7.68,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "3K 2.4:1",
+    "w": 3072,
+    "h": 1296,
+    "sw": 15.36,
+    "sh": 6.48,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "3K 16:9",
+    "w": 2880,
+    "h": 1620,
+    "sw": 14.4,
+    "sh": 8.1,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "3K 1:1",
+    "w": 1620,
+    "h": 1620,
+    "sw": 8.1,
+    "sh": 8.1,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "2K 17:9",
+    "w": 2048,
+    "h": 1080,
+    "sw": 10.24,
+    "sh": 5.4,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "2K 2:1",
+    "w": 2048,
+    "h": 1024,
+    "sw": 10.24,
+    "sh": 5.12,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "2K 2.4:1",
+    "w": 2048,
+    "h": 864,
+    "sw": 10.24,
+    "sh": 4.32,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "2K 16:9",
+    "w": 1920,
+    "h": 1080,
+    "sw": 9.6,
+    "sh": 5.4,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "2K 1:1",
+    "w": 1080,
+    "h": 1080,
+    "sw": 5.4,
+    "sh": 5.4,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   },
+   {
+    "name": "4K 8:1",
+    "w": 4096,
+    "h": 512,
+    "sw": 20.48,
+    "sh": 2.56,
+    "d": 1,
+    "src": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+%5BX%5D+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+   }
+  ]
+ },
+ {
+  "id": "red-v-raptor-xl-8k-vv",
+  "brand": "RED",
+  "name": "V-Raptor XL 8K VV",
+  "modes": [
+   {
+    "name": "8K 17:9",
+    "w": 8192,
+    "h": 4320,
+    "sw": 40.96,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "8K 2:1",
+    "w": 8192,
+    "h": 4096,
+    "sw": 40.96,
+    "sh": 20.48,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "8K 2.4:1",
+    "w": 8192,
+    "h": 3456,
+    "sw": 40.96,
+    "sh": 17.28,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "8K 16:9",
+    "w": 7680,
+    "h": 4320,
+    "sw": 38.4,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "8K 1:1",
+    "w": 4320,
+    "h": 4320,
+    "sw": 21.6,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "8K 4:3 2x",
+    "w": 5760,
+    "h": 4320,
+    "sw": 28.8,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "8K 6:5 2x",
+    "w": 5184,
+    "h": 4320,
+    "sw": 25.92,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "8K 3:2 1.8x",
+    "w": 6480,
+    "h": 4320,
+    "sw": 32.4,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "7K 17:9",
+    "w": 7168,
+    "h": 3780,
+    "sw": 35.84,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "7K 2:1",
+    "w": 7168,
+    "h": 3584,
+    "sw": 35.84,
+    "sh": 17.92,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "7K 2.4:1",
+    "w": 7168,
+    "h": 3002,
+    "sw": 35.84,
+    "sh": 15.01,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "7K 16:9",
+    "w": 6720,
+    "h": 3780,
+    "sw": 33.6,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "7K 1:1",
+    "w": 3780,
+    "h": 3780,
+    "sw": 18.9,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "7K 4:3 2x",
+    "w": 5040,
+    "h": 3780,
+    "sw": 25.2,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "7K 6:5 2x",
+    "w": 4536,
+    "h": 3780,
+    "sw": 22.68,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "7K 3:2 1.8x",
+    "w": 5670,
+    "h": 3780,
+    "sw": 28.35,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "6K 17:9",
+    "w": 6144,
+    "h": 3240,
+    "sw": 30.72,
+    "sh": 16.2,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "6K 2:1",
+    "w": 6144,
+    "h": 3072,
+    "sw": 30.72,
+    "sh": 15.36,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "6K 2.4:1",
+    "w": 6144,
+    "h": 2592,
+    "sw": 30.72,
+    "sh": 12.96,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "6K 16:9",
+    "w": 5760,
+    "h": 3240,
+    "sw": 28.8,
+    "sh": 16.2,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "6K 1:1",
+    "w": 3240,
+    "h": 3240,
+    "sw": 16.2,
+    "sh": 16.2,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "5K 17:9",
+    "w": 5120,
+    "h": 2700,
+    "sw": 25.6,
+    "sh": 13.5,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "5K 2:1",
+    "w": 5120,
+    "h": 2560,
+    "sw": 25.6,
+    "sh": 12.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "5K 2.4:1",
+    "w": 5120,
+    "h": 2160,
+    "sw": 25.6,
+    "sh": 10.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "5K 16:9",
+    "w": 4800,
+    "h": 2700,
+    "sw": 24,
+    "sh": 13.5,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "5K 1:1",
+    "w": 2700,
+    "h": 2700,
+    "sw": 13.5,
+    "sh": 13.5,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "4K 17:9",
+    "w": 4096,
+    "h": 2160,
+    "sw": 20.48,
+    "sh": 10.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "4K 2:1",
+    "w": 4096,
+    "h": 2048,
+    "sw": 20.48,
+    "sh": 10.24,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "4K 2.4:1",
+    "w": 4096,
+    "h": 1728,
+    "sw": 20.48,
+    "sh": 8.64,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "4K 16:9",
+    "w": 3840,
+    "h": 2160,
+    "sw": 19.2,
+    "sh": 10.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "4K 1:1",
+    "w": 2160,
+    "h": 2160,
+    "sw": 10.8,
+    "sh": 10.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "3K 17:9",
+    "w": 3072,
+    "h": 1620,
+    "sw": 15.36,
+    "sh": 8.1,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "3K 2:1",
+    "w": 3072,
+    "h": 1536,
+    "sw": 15.36,
+    "sh": 7.68,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "3K 2.4:1",
+    "w": 3072,
+    "h": 1296,
+    "sw": 15.36,
+    "sh": 6.48,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "3K 16:9",
+    "w": 2880,
+    "h": 1620,
+    "sw": 14.4,
+    "sh": 8.1,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "3K 1:1",
+    "w": 1620,
+    "h": 1620,
+    "sw": 8.1,
+    "sh": 8.1,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "2K 17:9",
+    "w": 2048,
+    "h": 1080,
+    "sw": 10.24,
+    "sh": 5.4,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "2K 2:1",
+    "w": 2048,
+    "h": 1024,
+    "sw": 10.24,
+    "sh": 5.12,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "2K 2.4:1",
+    "w": 2048,
+    "h": 864,
+    "sw": 10.24,
+    "sh": 4.32,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "2K 16:9",
+    "w": 1920,
+    "h": 1080,
+    "sw": 9.6,
+    "sh": 5.4,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "2K 1:1",
+    "w": 1080,
+    "h": 1080,
+    "sw": 5.4,
+    "sh": 5.4,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   },
+   {
+    "name": "4K 8:1",
+    "w": 4096,
+    "h": 512,
+    "sw": 20.48,
+    "sh": 2.56,
+    "d": 1,
+    "src": "https://docs.red.com/955-0227/955-0227_V1.7%20Rev-A%20RED%20PS%2C%20V-RAPTOR%20XL%20%5BX%5D%208K%20VV%20Operation%20Guide%20HTML/Content/B_TechSpecs/Specs_V-RAPTOR_XL%20%5BX%5D.htm"
+   }
+  ]
+ },
+ {
+  "id": "red-v-raptor-8k-s35",
+  "brand": "RED",
+  "name": "V-Raptor S35 8K",
+  "modes": [
+   {
+    "name": "8K 17:9",
+    "w": 8192,
+    "h": 4320,
+    "sw": 26.21,
+    "sh": 13.82,
+    "d": 1,
+    "src": "https://docs.red.com/955-0215/955-0215_V1.4_Rev-B%20RED%20PS,%20V-RAPTOR%208K%20S35%20Operation%20Guide/Content/C_TechSpecs/Specs_V-RAPTOR.htm"
+   },
+   {
+    "name": "7K 17:9",
+    "w": 7168,
+    "h": 3780,
+    "sw": 22.93,
+    "sh": 12.09,
+    "d": 1,
+    "src": "https://docs.red.com/955-0215/955-0215_V1.4_Rev-B%20RED%20PS,%20V-RAPTOR%208K%20S35%20Operation%20Guide/Content/C_TechSpecs/Specs_V-RAPTOR.htm"
+   },
+   {
+    "name": "6K 17:9",
+    "w": 6144,
+    "h": 3240,
+    "sw": 19.66,
+    "sh": 10.37,
+    "d": 1,
+    "src": "https://docs.red.com/955-0215/955-0215_V1.4_Rev-B%20RED%20PS,%20V-RAPTOR%208K%20S35%20Operation%20Guide/Content/C_TechSpecs/Specs_V-RAPTOR.htm"
+   },
+   {
+    "name": "5K 17:9",
+    "w": 5120,
+    "h": 2700,
+    "sw": 16.38,
+    "sh": 8.64,
+    "d": 1,
+    "src": "https://docs.red.com/955-0215/955-0215_V1.4_Rev-B%20RED%20PS,%20V-RAPTOR%208K%20S35%20Operation%20Guide/Content/C_TechSpecs/Specs_V-RAPTOR.htm"
+   },
+   {
+    "name": "4K 17:9",
+    "w": 4096,
+    "h": 2160,
+    "sw": 13.11,
+    "sh": 6.91,
+    "d": 1,
+    "src": "https://docs.red.com/955-0215/955-0215_V1.4_Rev-B%20RED%20PS,%20V-RAPTOR%208K%20S35%20Operation%20Guide/Content/C_TechSpecs/Specs_V-RAPTOR.htm"
+   },
+   {
+    "name": "3K 17:9",
+    "w": 3072,
+    "h": 1620,
+    "sw": 9.83,
+    "sh": 5.18,
+    "d": 1,
+    "src": "https://docs.red.com/955-0215/955-0215_V1.4_Rev-B%20RED%20PS,%20V-RAPTOR%208K%20S35%20Operation%20Guide/Content/C_TechSpecs/Specs_V-RAPTOR.htm"
+   },
+   {
+    "name": "2K 17:9",
+    "w": 2048,
+    "h": 1080,
+    "sw": 6.55,
+    "sh": 3.46,
+    "d": 1,
+    "src": "https://docs.red.com/955-0215/955-0215_V1.4_Rev-B%20RED%20PS,%20V-RAPTOR%208K%20S35%20Operation%20Guide/Content/C_TechSpecs/Specs_V-RAPTOR.htm"
+   }
+  ]
+ },
+ {
+  "id": "red-komodo-6k",
+  "brand": "RED",
+  "name": "Komodo 6K",
+  "modes": [
+   {
+    "name": "6K 17:9",
+    "w": 6144,
+    "h": 3240,
+    "sw": 27.03,
+    "sh": 14.26,
+    "d": 1,
+    "src": "https://docs.red.com/955-0196_v1.6/Content/A_TechSpecs/Specs_KOMODO_6K.htm"
+   },
+   {
+    "name": "6K 2.4:1",
+    "w": 6144,
+    "h": 2592,
+    "sw": 27.03,
+    "sh": 11.41,
+    "d": 1,
+    "src": "https://docs.red.com/955-0196_v1.6/Content/A_TechSpecs/Specs_KOMODO_6K.htm"
+   },
+   {
+    "name": "5K 17:9",
+    "w": 5120,
+    "h": 2700,
+    "sw": 22.53,
+    "sh": 11.88,
+    "d": 1,
+    "src": "https://docs.red.com/955-0196_v1.6/Content/A_TechSpecs/Specs_KOMODO_6K.htm"
+   },
+   {
+    "name": "4K 17:9",
+    "w": 4096,
+    "h": 2160,
+    "sw": 18.02,
+    "sh": 9.51,
+    "d": 1,
+    "src": "https://docs.red.com/955-0196_v1.6/Content/A_TechSpecs/Specs_KOMODO_6K.htm"
+   },
+   {
+    "name": "2K 17:9",
+    "w": 2048,
+    "h": 1080,
+    "sw": 9.01,
+    "sh": 4.75,
+    "d": 1,
+    "src": "https://docs.red.com/955-0196_v1.6/Content/A_TechSpecs/Specs_KOMODO_6K.htm"
+   }
+  ]
+ },
+ {
+  "id": "red-komodo-x-6k",
+  "brand": "RED",
+  "name": "Komodo-X 6K",
+  "modes": [
+   {
+    "name": "6K 17:9",
+    "w": 6144,
+    "h": 3240,
+    "sw": 27.03,
+    "sh": 14.26,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 2:1",
+    "w": 6144,
+    "h": 3072,
+    "sw": 27.03,
+    "sh": 13.52,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 2.4:1",
+    "w": 6144,
+    "h": 2592,
+    "sw": 27.03,
+    "sh": 11.4,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 16:9",
+    "w": 5760,
+    "h": 3240,
+    "sw": 25.34,
+    "sh": 14.26,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 1:1",
+    "w": 3240,
+    "h": 3240,
+    "sw": 14.26,
+    "sh": 14.26,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 4:3 2x",
+    "w": 4320,
+    "h": 3240,
+    "sw": 19.01,
+    "sh": 14.26,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 6:5 2x",
+    "w": 3888,
+    "h": 3240,
+    "sw": 17.11,
+    "sh": 14.26,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "6K 3:2 1.8x",
+    "w": 4860,
+    "h": 3240,
+    "sw": 21.38,
+    "sh": 14.26,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "5K 17:9",
+    "w": 5120,
+    "h": 2700,
+    "sw": 22.53,
+    "sh": 11.88,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "5K 16:9",
+    "w": 4800,
+    "h": 2700,
+    "sw": 21.12,
+    "sh": 11.88,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "4K 17:9",
+    "w": 4096,
+    "h": 2160,
+    "sw": 18.02,
+    "sh": 9.5,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "4K 16:9",
+    "w": 3840,
+    "h": 2160,
+    "sw": 16.9,
+    "sh": 9.5,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   },
+   {
+    "name": "2K 17:9",
+    "w": 2048,
+    "h": 1080,
+    "sw": 9.01,
+    "sh": 4.75,
+    "src": "https://docs.red.com/955-0219/955-0219_V1.0%20Rev-A%20RED%20PS,%20KOMODO-X%20Operation%20Guide/Content/4_Menus/02_ProjSet/Format/All_Formats.htm"
+   }
+  ]
+ },
+ {
+  "id": "red-monstro-8k-vv",
+  "brand": "RED",
+  "name": "Monstro 8K VV",
+  "modes": [
+   {
+    "name": "8K Full Format",
+    "w": 8192,
+    "h": 4320,
+    "sw": 40.96,
+    "sh": 21.6,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "8K 2.4:1",
+    "w": 8192,
+    "h": 3456,
+    "sw": 40.96,
+    "sh": 17.28,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "7K Full Format",
+    "w": 7168,
+    "h": 3780,
+    "sw": 35.84,
+    "sh": 18.9,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "7K 2.4:1",
+    "w": 7168,
+    "h": 3024,
+    "sw": 35.84,
+    "sh": 15.12,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "6K Full Format",
+    "w": 6144,
+    "h": 3240,
+    "sw": 30.72,
+    "sh": 16.2,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "6K 2.4:1",
+    "w": 6144,
+    "h": 2592,
+    "sw": 30.72,
+    "sh": 12.96,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "5K Full Format",
+    "w": 5120,
+    "h": 2700,
+    "sw": 25.6,
+    "sh": 13.5,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "5K 2.4:1",
+    "w": 5120,
+    "h": 2160,
+    "sw": 25.6,
+    "sh": 10.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "4K Full Format",
+    "w": 4096,
+    "h": 2160,
+    "sw": 20.48,
+    "sh": 10.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "4K 2.4:1",
+    "w": 4096,
+    "h": 1728,
+    "sw": 20.48,
+    "sh": 8.64,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "3K Full Format",
+    "w": 3072,
+    "h": 1620,
+    "sw": 15.36,
+    "sh": 8.1,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "3K 2.4:1",
+    "w": 3072,
+    "h": 1296,
+    "sw": 15.36,
+    "sh": 6.48,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "2K Full Format",
+    "w": 2048,
+    "h": 1080,
+    "sw": 10.24,
+    "sh": 5.4,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   },
+   {
+    "name": "2K 2.4:1",
+    "w": 2048,
+    "h": 864,
+    "sw": 10.24,
+    "sh": 4.32,
+    "d": 1,
+    "src": "https://docs.red.com/955-0160/WEAPONMONSTRO8KVVOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+   }
+  ]
+ },
+ {
+  "id": "red-helium-8k-s35",
+  "brand": "RED",
+  "name": "Helium 8K S35",
+  "modes": [
+   {
+    "name": "8K Full Format",
+    "w": 8192,
+    "h": 4320,
+    "sw": 29.9,
+    "sh": 15.77,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "8K 2.4:1",
+    "w": 8192,
+    "h": 3456,
+    "sw": 29.9,
+    "sh": 12.62,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "7K Full Format",
+    "w": 7168,
+    "h": 3780,
+    "sw": 26.16,
+    "sh": 13.8,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "7K 2.4:1",
+    "w": 7168,
+    "h": 3024,
+    "sw": 26.16,
+    "sh": 11.04,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "6K Full Format",
+    "w": 6144,
+    "h": 3240,
+    "sw": 22.42,
+    "sh": 11.83,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "6K 2.4:1",
+    "w": 6144,
+    "h": 2592,
+    "sw": 22.42,
+    "sh": 9.46,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "5K Full Format",
+    "w": 5120,
+    "h": 2700,
+    "sw": 18.69,
+    "sh": 9.86,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "5K 2.4:1",
+    "w": 5120,
+    "h": 2160,
+    "sw": 18.69,
+    "sh": 7.88,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "4K Full Format",
+    "w": 4096,
+    "h": 2160,
+    "sw": 14.95,
+    "sh": 7.88,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "4K 2.4:1",
+    "w": 4096,
+    "h": 1728,
+    "sw": 14.95,
+    "sh": 6.31,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "3K Full Format",
+    "w": 3072,
+    "h": 1620,
+    "sw": 11.21,
+    "sh": 5.91,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "3K 2.4:1",
+    "w": 3072,
+    "h": 1296,
+    "sw": 11.21,
+    "sh": 4.73,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "2K Full Format",
+    "w": 2048,
+    "h": 1080,
+    "sw": 7.47,
+    "sh": 3.94,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   },
+   {
+    "name": "2K 2.4:1",
+    "w": 2048,
+    "h": 864,
+    "sw": 7.47,
+    "sh": 3.15,
+    "d": 1,
+    "src": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+   }
+  ]
+ },
+ {
+  "id": "red-gemini-5k-s35",
+  "brand": "RED",
+  "name": "Gemini 5K S35",
+  "modes": [
+   {
+    "name": "5K Full Height 1.7:1",
+    "w": 5120,
+    "h": 3000,
+    "sw": 30.72,
+    "sh": 18,
+    "d": 1,
+    "src": "https://docs.red.com/955-0159_v7.4/EPIC-W_GEMINI_7_4/en-us/Content/A_TechSpecs/Specs_GEMINI.htm"
+   },
+   {
+    "name": "5K Full Format",
+    "w": 5120,
+    "h": 2700,
+    "sw": 30.72,
+    "sh": 16.2,
+    "d": 1,
+    "src": "https://docs.red.com/955-0159_v7.4/EPIC-W_GEMINI_7_4/en-us/Content/A_TechSpecs/Specs_GEMINI.htm"
+   },
+   {
+    "name": "5K 2.4:1",
+    "w": 5120,
+    "h": 2160,
+    "sw": 30.72,
+    "sh": 12.96,
+    "d": 1,
+    "src": "https://docs.red.com/955-0159_v7.4/EPIC-W_GEMINI_7_4/en-us/Content/A_TechSpecs/Specs_GEMINI.htm"
+   },
+   {
+    "name": "4K Full Format",
+    "w": 4096,
+    "h": 2160,
+    "sw": 24.58,
+    "sh": 12.96,
+    "d": 1,
+    "src": "https://docs.red.com/955-0159_v7.4/EPIC-W_GEMINI_7_4/en-us/Content/A_TechSpecs/Specs_GEMINI.htm"
+   },
+   {
+    "name": "4K 2.4:1",
+    "w": 4096,
+    "h": 1728,
+    "sw": 24.58,
+    "sh": 10.37,
+    "d": 1,
+    "src": "https://docs.red.com/955-0159_v7.4/EPIC-W_GEMINI_7_4/en-us/Content/A_TechSpecs/Specs_GEMINI.htm"
+   },
+   {
+    "name": "3K Full Format",
+    "w": 3072,
+    "h": 1620,
+    "sw": 18.43,
+    "sh": 9.72,
+    "d": 1,
+    "src": "https://docs.red.com/955-0159_v7.4/EPIC-W_GEMINI_7_4/en-us/Content/A_TechSpecs/Specs_GEMINI.htm"
+   },
+   {
+    "name": "3K 2.4:1",
+    "w": 3072,
+    "h": 1296,
+    "sw": 18.43,
+    "sh": 7.78,
+    "d": 1,
+    "src": "https://docs.red.com/955-0159_v7.4/EPIC-W_GEMINI_7_4/en-us/Content/A_TechSpecs/Specs_GEMINI.htm"
+   },
+   {
+    "name": "2K Full Format",
+    "w": 2048,
+    "h": 1080,
+    "sw": 12.29,
+    "sh": 6.48,
+    "d": 1,
+    "src": "https://docs.red.com/955-0159_v7.4/EPIC-W_GEMINI_7_4/en-us/Content/A_TechSpecs/Specs_GEMINI.htm"
+   },
+   {
+    "name": "2K 2.4:1",
+    "w": 2048,
+    "h": 864,
+    "sw": 12.29,
+    "sh": 5.18,
+    "d": 1,
+    "src": "https://docs.red.com/955-0159_v7.4/EPIC-W_GEMINI_7_4/en-us/Content/A_TechSpecs/Specs_GEMINI.htm"
+   }
+  ]
+ },
+ {
+  "id": "kinefinity-mavo-edge-8k",
+  "brand": "Kinefinity",
+  "name": "MAVO Edge 8K",
+  "modes": [
+   {
+    "name": "FF 8K OG",
+    "w": 8192,
+    "h": 5288,
+    "sw": 36,
+    "sh": 23.3,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 8K DCI",
+    "w": 8192,
+    "h": 4320,
+    "sw": 36,
+    "sh": 19,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 8K 2.4:1",
+    "w": 8192,
+    "h": 3384,
+    "sw": 36,
+    "sh": 14.9,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 8K UHD",
+    "w": 7680,
+    "h": 4320,
+    "sw": 33.8,
+    "sh": 19,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 7.6K 2.4:1",
+    "w": 7680,
+    "h": 3200,
+    "sw": 33.8,
+    "sh": 14.1,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 7.2K 3:2",
+    "w": 7168,
+    "h": 4760,
+    "sw": 31.5,
+    "sh": 21,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 6.4K 4:3",
+    "w": 6400,
+    "h": 4760,
+    "sw": 28.1,
+    "sh": 21,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 5.7K 6:5",
+    "w": 5760,
+    "h": 4760,
+    "sw": 25.3,
+    "sh": 21,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 4.8K 3:2 (OS)",
+    "w": 4864,
+    "h": 3176,
+    "sw": 31.5,
+    "sh": 21,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 4.2K 4:3 (OS)",
+    "w": 4224,
+    "h": 3176,
+    "sw": 28.1,
+    "sh": 21,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 4K OG (OS)",
+    "w": 4096,
+    "h": 2644,
+    "sw": 36,
+    "sh": 23.3,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 4K DCI (OS)",
+    "w": 4096,
+    "h": 2160,
+    "sw": 36,
+    "sh": 19,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 4K 2.4:1 (OS)",
+    "w": 4096,
+    "h": 1692,
+    "sw": 36,
+    "sh": 14.9,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 3.8K 6:5 (OS)",
+    "w": 3840,
+    "h": 3176,
+    "sw": 25.3,
+    "sh": 21,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 4K UHD (OS)",
+    "w": 3840,
+    "h": 2160,
+    "sw": 33.8,
+    "sh": 19,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "FF 3.8K 2.4:1 (OS)",
+    "w": 3840,
+    "h": 1600,
+    "sw": 33.8,
+    "sh": 14.1,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 6K 3:2",
+    "w": 6144,
+    "h": 3840,
+    "sw": 27,
+    "sh": 16.8,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 6K DCI",
+    "w": 6144,
+    "h": 3240,
+    "sw": 27,
+    "sh": 14.2,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 6K 2.4:1",
+    "w": 6144,
+    "h": 2560,
+    "sw": 27,
+    "sh": 11.3,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 6K UHD",
+    "w": 5760,
+    "h": 3240,
+    "sw": 25.2,
+    "sh": 14.2,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 5K 4:3",
+    "w": 5120,
+    "h": 3840,
+    "sw": 22.5,
+    "sh": 16.8,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 5K DCI",
+    "w": 5120,
+    "h": 2700,
+    "sw": 22.5,
+    "sh": 11.9,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 5K 2.4:1",
+    "w": 5120,
+    "h": 2160,
+    "sw": 22.5,
+    "sh": 9.5,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 4.8K 6:5",
+    "w": 4864,
+    "h": 3840,
+    "sw": 21.4,
+    "sh": 16.8,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 4K 3:2 (OS)",
+    "w": 4096,
+    "h": 2560,
+    "sw": 27,
+    "sh": 16.8,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 4K DCI (OS)",
+    "w": 4096,
+    "h": 2160,
+    "sw": 27,
+    "sh": 14.2,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 4K UHD (OS)",
+    "w": 3840,
+    "h": 2160,
+    "sw": 25.2,
+    "sh": 14.2,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 3.8K 2.4:1 (OS)",
+    "w": 3840,
+    "h": 1600,
+    "sw": 25.2,
+    "sh": 10.5,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 3.4K 4:3 (OS)",
+    "w": 3456,
+    "h": 2560,
+    "sw": 22.5,
+    "sh": 16.8,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   },
+   {
+    "name": "S35 3K 6:5 (OS)",
+    "w": 3072,
+    "h": 2560,
+    "sw": 21.4,
+    "sh": 16.8,
+    "src": "https://kinefinity.com/products/mavo-edge-8k/specs"
+   }
+  ]
+ },
+ {
+  "id": "kinefinity-mavo-edge-6k",
+  "brand": "Kinefinity",
+  "name": "MAVO Edge 6K",
+  "modes": [
+   {
+    "name": "FF 6K OG",
+    "w": 6016,
+    "h": 3984,
+    "sw": 36,
+    "sh": 24,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 6K 17:9",
+    "w": 6016,
+    "h": 3172,
+    "sw": 36,
+    "sh": 19.1,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 6K 2.4:1",
+    "w": 6016,
+    "h": 2520,
+    "sw": 36,
+    "sh": 15.2,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 5.7K 3:2",
+    "w": 5760,
+    "h": 3700,
+    "sw": 34.5,
+    "sh": 22.2,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 6K UHD",
+    "w": 5760,
+    "h": 3240,
+    "sw": 34.5,
+    "sh": 19.5,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 5.7K 2.4:1",
+    "w": 5760,
+    "h": 2400,
+    "sw": 34.5,
+    "sh": 14.4,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 5K 4:3",
+    "w": 5120,
+    "h": 3700,
+    "sw": 30.6,
+    "sh": 22.3,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 5K DCI",
+    "w": 5120,
+    "h": 2700,
+    "sw": 30.6,
+    "sh": 16.2,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 5K 2.4:1",
+    "w": 5120,
+    "h": 2160,
+    "sw": 30.6,
+    "sh": 12.9,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 4.6K 6:5",
+    "w": 4608,
+    "h": 3700,
+    "sw": 27.6,
+    "sh": 22.3,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 3.8K 3:2 (OS)",
+    "w": 3840,
+    "h": 2460,
+    "sw": 34.5,
+    "sh": 22.2,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 4K UHD (OS)",
+    "w": 3840,
+    "h": 2160,
+    "sw": 34.5,
+    "sh": 19.5,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 3.8K 2.4:1 (OS)",
+    "w": 3840,
+    "h": 1600,
+    "sw": 34.5,
+    "sh": 14.4,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 3.4K 4:3 (OS)",
+    "w": 3456,
+    "h": 2460,
+    "sw": 31,
+    "sh": 22.1,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "FF 3K 6:5 (OS)",
+    "w": 3072,
+    "h": 2460,
+    "sw": 27.6,
+    "sh": 22.1,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "S35 4K 3:2",
+    "w": 4096,
+    "h": 2700,
+    "sw": 24.5,
+    "sh": 16.1,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "S35 4K DCI",
+    "w": 4096,
+    "h": 2160,
+    "sw": 24.5,
+    "sh": 12.9,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "S35 4K 2.4:1",
+    "w": 4096,
+    "h": 1720,
+    "sw": 24.5,
+    "sh": 10.3,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "S35 4K UHD",
+    "w": 3840,
+    "h": 2160,
+    "sw": 23,
+    "sh": 12.9,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "S35 3.8K 2.4:1",
+    "w": 3840,
+    "h": 1600,
+    "sw": 23,
+    "sh": 9.6,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "S35 3.6K 4:3",
+    "w": 3712,
+    "h": 2700,
+    "sw": 22.2,
+    "sh": 16.1,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "S35 3.2K 6:5",
+    "w": 3328,
+    "h": 2700,
+    "sw": 19.9,
+    "sh": 16.1,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   },
+   {
+    "name": "S35 2.7K 1:1",
+    "w": 2688,
+    "h": 2688,
+    "sw": 16.1,
+    "sh": 16.1,
+    "src": "https://kinefinity.com/products/mavo-edge-6k/specs"
+   }
+  ]
+ },
+ {
+  "id": "kinefinity-mavo-lf",
+  "brand": "Kinefinity",
+  "name": "MAVO LF",
+  "modes": [
+   {
+    "name": "FF 6K OG",
+    "w": 6016,
+    "h": 3984,
+    "sw": 36,
+    "sh": 24,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 6K 17:9",
+    "w": 6016,
+    "h": 3172,
+    "sw": 36,
+    "sh": 19.1,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 6K 2.4:1",
+    "w": 6016,
+    "h": 2520,
+    "sw": 36,
+    "sh": 15.2,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 5.7K 3:2",
+    "w": 5760,
+    "h": 3700,
+    "sw": 34.5,
+    "sh": 22.2,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 6K UHD",
+    "w": 5760,
+    "h": 3240,
+    "sw": 34.5,
+    "sh": 19.5,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 5.7K 2.4:1",
+    "w": 5760,
+    "h": 2400,
+    "sw": 34.5,
+    "sh": 14.4,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 5K 4:3",
+    "w": 5120,
+    "h": 3700,
+    "sw": 30.6,
+    "sh": 22.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 5K DCI",
+    "w": 5120,
+    "h": 2700,
+    "sw": 30.6,
+    "sh": 16.2,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 5K 2.4:1",
+    "w": 5120,
+    "h": 2160,
+    "sw": 30.6,
+    "sh": 12.9,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 4.6K 6:5",
+    "w": 4608,
+    "h": 3700,
+    "sw": 27.6,
+    "sh": 22.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 3.8K 3:2 (OS)",
+    "w": 3840,
+    "h": 2460,
+    "sw": 34.5,
+    "sh": 22.2,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 4K UHD (OS)",
+    "w": 3840,
+    "h": 2160,
+    "sw": 34.5,
+    "sh": 19.5,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 3.8K 2.4:1 (OS)",
+    "w": 3840,
+    "h": 1600,
+    "sw": 34.5,
+    "sh": 14.4,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 3.4K 4:3 (OS)",
+    "w": 3456,
+    "h": 2460,
+    "sw": 31,
+    "sh": 22.1,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "FF 3K 6:5 (OS)",
+    "w": 3072,
+    "h": 2460,
+    "sw": 27.6,
+    "sh": 22.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 4K 3:2",
+    "w": 4096,
+    "h": 2700,
+    "sw": 24.5,
+    "sh": 16.1,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 4K DCI",
+    "w": 4096,
+    "h": 2160,
+    "sw": 24.5,
+    "sh": 12.9,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 4K 2.4:1",
+    "w": 4096,
+    "h": 1720,
+    "sw": 24.5,
+    "sh": 10.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 4K UHD",
+    "w": 3840,
+    "h": 2160,
+    "sw": 23,
+    "sh": 12.9,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 3.8K 2.4:1",
+    "w": 3840,
+    "h": 1600,
+    "sw": 23,
+    "sh": 9.6,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 3.6K 4:3",
+    "w": 3712,
+    "h": 2700,
+    "sw": 22.2,
+    "sh": 16.1,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 3.2K 6:5",
+    "w": 3328,
+    "h": 2700,
+    "sw": 19.9,
+    "sh": 16.1,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 2.7K 1:1",
+    "w": 2688,
+    "h": 2688,
+    "sw": 16.1,
+    "sh": 16.1,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   }
+  ]
+ },
+ {
+  "id": "kinefinity-mavo-s35",
+  "brand": "Kinefinity",
+  "name": "MAVO S35",
+  "modes": [
+   {
+    "name": "S35 6K OG",
+    "w": 6144,
+    "h": 4016,
+    "sw": 24,
+    "sh": 16,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 6K DCI",
+    "w": 6144,
+    "h": 3240,
+    "sw": 24,
+    "sh": 12.9,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 6K 2.4:1",
+    "w": 6144,
+    "h": 2516,
+    "sw": 24,
+    "sh": 10,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 6K UHD",
+    "w": 5760,
+    "h": 3240,
+    "sw": 22.5,
+    "sh": 12.9,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 5K 17:9",
+    "w": 5120,
+    "h": 2700,
+    "sw": 20,
+    "sh": 10.8,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 5.7K 3:2",
+    "w": 5760,
+    "h": 3840,
+    "sw": 22.5,
+    "sh": 15.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 5K 4:3",
+    "w": 5120,
+    "h": 3840,
+    "sw": 20,
+    "sh": 15.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 4.8K 6:5",
+    "w": 4864,
+    "h": 3840,
+    "sw": 19,
+    "sh": 15.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 4K DCI (OS)",
+    "w": 4096,
+    "h": 2160,
+    "sw": 24,
+    "sh": 12.9,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 4K 2.4:1 (OS)",
+    "w": 4096,
+    "h": 1672,
+    "sw": 24,
+    "sh": 10,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 3.8K 3:2 (OS)",
+    "w": 3840,
+    "h": 2460,
+    "sw": 22.5,
+    "sh": 15.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 4K UHD (OS)",
+    "w": 3840,
+    "h": 2160,
+    "sw": 22.5,
+    "sh": 12.9,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 3.8K 2.4:1 (OS)",
+    "w": 3840,
+    "h": 1576,
+    "sw": 24,
+    "sh": 10,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 3.4K 4:3 (OS)",
+    "w": 3456,
+    "h": 2460,
+    "sw": 20,
+    "sh": 15.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S35 3K 6:5 (OS)",
+    "w": 3072,
+    "h": 2460,
+    "sw": 19,
+    "sh": 15.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "M43 4K DCI",
+    "w": 4096,
+    "h": 2160,
+    "sw": 16,
+    "sh": 8.6,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "M43 4K 2.4:1",
+    "w": 4096,
+    "h": 1672,
+    "sw": 16,
+    "sh": 6.8,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "M43 4K UHD",
+    "w": 3840,
+    "h": 2160,
+    "sw": 15,
+    "sh": 8.6,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "M43 3.8K 2.4:1",
+    "w": 3840,
+    "h": 1576,
+    "sw": 15,
+    "sh": 6.4,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "M43 4K 4:3",
+    "w": 4096,
+    "h": 3072,
+    "sw": 16,
+    "sh": 12.2,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S16 2K DCI",
+    "w": 2048,
+    "h": 1080,
+    "sw": 8,
+    "sh": 4.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S16 2K 2.4:1",
+    "w": 2048,
+    "h": 832,
+    "sw": 8,
+    "sh": 3.4,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S16 2K FHD",
+    "w": 1920,
+    "h": 1080,
+    "sw": 7.5,
+    "sh": 4.3,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   },
+   {
+    "name": "S16 1.9K 2.4:1",
+    "w": 1920,
+    "h": 784,
+    "sw": 7.5,
+    "sh": 3.2,
+    "src": "https://kinefinity.com/products/mavo-mark2/specs"
+   }
+  ]
+ },
+ {
+  "id": "sony-venice2-86k",
+  "brand": "Sony",
+  "name": "Venice 2 (8.6K)",
+  "modes": [
+   {
+    "name": "8.6K 3:2",
+    "w": 8640,
+    "h": 5760,
+    "sw": 35.9,
+    "sh": 24,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "8.2K 17:9",
+    "w": 8192,
+    "h": 4320,
+    "sw": 34.1,
+    "sh": 18,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "7.6K 16:9",
+    "w": 7680,
+    "h": 4320,
+    "sw": 32,
+    "sh": 18,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "5.8K 6:5 (anamorphic)",
+    "w": 5792,
+    "h": 4854,
+    "sw": 24.1,
+    "sh": 20.2,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "5.8K 17:9",
+    "w": 5792,
+    "h": 3056,
+    "sw": 24.1,
+    "sh": 12.7,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "5.4K 16:9",
+    "w": 5434,
+    "h": 3056,
+    "sw": 22.6,
+    "sh": 12.7,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   }
+  ]
+ },
+ {
+  "id": "sony-venice2-6k",
+  "brand": "Sony",
+  "name": "Venice 2 (6K)",
+  "modes": [
+   {
+    "name": "6K 3:2",
+    "w": 6048,
+    "h": 4032,
+    "sw": 35.9,
+    "sh": 24,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "6K 1.85:1",
+    "w": 6054,
+    "h": 3272,
+    "sw": 36,
+    "sh": 19.4,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "6K 17:9",
+    "w": 6054,
+    "h": 3192,
+    "sw": 36,
+    "sh": 19,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "6K 2.39:1",
+    "w": 6048,
+    "h": 2534,
+    "sw": 35.9,
+    "sh": 15,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "5.7K 16:9",
+    "w": 5674,
+    "h": 3192,
+    "sw": 33.7,
+    "sh": 18.9,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "4K 6:5 (anamorphic)",
+    "w": 4096,
+    "h": 3432,
+    "sw": 24.3,
+    "sh": 20.4,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "4K 4:3 (anamorphic)",
+    "w": 4096,
+    "h": 3024,
+    "sw": 24.3,
+    "sh": 18,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "4K 17:9",
+    "w": 4096,
+    "h": 2160,
+    "sw": 24.3,
+    "sh": 12.8,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "4K 2.39:1",
+    "w": 4096,
+    "h": 1716,
+    "sw": 24.3,
+    "sh": 10.3,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   },
+   {
+    "name": "3.8K 16:9",
+    "w": 3840,
+    "h": 2160,
+    "sw": 22.8,
+    "sh": 12.8,
+    "src": "https://77snszqv.media.zestyio.com/VENICE-2-Ops-V1.pdf"
+   }
+  ]
+ },
+ {
+  "id": "sony-venice1",
+  "brand": "Sony",
+  "name": "Venice",
+  "modes": [
+   {
+    "name": "3.8K 16:9",
+    "w": 3840,
+    "h": 2160,
+    "sw": 22.8,
+    "sh": 12.8,
+    "src": "https://www.afcinema.com/IMG/pdf/a/8/f/user_guide_sony_venice_en_.pdf"
+   },
+   {
+    "name": "4K 17:9",
+    "w": 4096,
+    "h": 2160,
+    "sw": 24.3,
+    "sh": 12.8,
+    "src": "https://www.afcinema.com/IMG/pdf/a/8/f/user_guide_sony_venice_en_.pdf"
+   },
+   {
+    "name": "4K 4:3 (anamorphic)",
+    "w": 4096,
+    "h": 3024,
+    "sw": 24.3,
+    "sh": 18.3,
+    "src": "https://www.afcinema.com/IMG/pdf/a/8/f/user_guide_sony_venice_en_.pdf"
+   },
+   {
+    "name": "6K 3:2",
+    "w": 6048,
+    "h": 4032,
+    "sw": 35.9,
+    "sh": 24,
+    "src": "https://www.afcinema.com/IMG/pdf/a/8/f/user_guide_sony_venice_en_.pdf"
+   }
+  ]
+ },
+ {
+  "id": "sony-fx9",
+  "brand": "Sony",
+  "name": "PXW-FX9",
+  "modes": [
+   {
+    "name": "FF 6K scan (DCI 4K rec)",
+    "w": 4096,
+    "h": 2160,
+    "sw": 35.7,
+    "sh": 18.8,
+    "src": "https://sony-cinematography.com/articles/fx9-firmware-version-2-scan-modes-deep-dive/ (full sensor 35.7x18.8 mm)"
+   },
+   {
+    "name": "FF crop 5K scan (DCI 4K rec)",
+    "w": 4096,
+    "h": 2160,
+    "sw": 28.56,
+    "sh": 15.04,
+    "d": 1,
+    "src": "https://sony-cinematography.com/articles/fx9-firmware-version-2-scan-modes-deep-dive/ (sensor 35.7x18.8 mm; Sony states FF crop 5K = 1.25x and S35 4K = 1.5x vs FF 6K; DCI 4K record per v2; mm = 35.7x18.8 / crop)"
+   },
+   {
+    "name": "S35 4K scan (DCI 4K rec)",
+    "w": 4096,
+    "h": 2160,
+    "sw": 23.8,
+    "sh": 12.53,
+    "d": 1,
+    "src": "https://sony-cinematography.com/articles/fx9-firmware-version-2-scan-modes-deep-dive/ (sensor 35.7x18.8 mm; Sony states FF crop 5K = 1.25x and S35 4K = 1.5x vs FF 6K; DCI 4K record per v2; mm = 35.7x18.8 / crop)"
+   }
+  ]
+ },
+ {
+  "id": "sony-fx3",
+  "brand": "Sony",
+  "name": "FX3",
+  "modes": [
+   {
+    "name": "4K 16:9 full-frame",
+    "w": 3840,
+    "h": 2160,
+    "sw": 35.6,
+    "sh": 20.04,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2210/v1/en/print.pdf (sensor 35.6x23.8 mm, still 16:9 4240x2384 of 4240x2832; crop factor per Help Guide 'Angle of view'; full width assumed for full-frame movies)"
+   },
+   {
+    "name": "4K DCI full-frame",
+    "w": 4096,
+    "h": 2160,
+    "sw": 35.6,
+    "sh": 18.77,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2210/v1/en/print.pdf (sensor 35.6x23.8 mm, still 16:9 4240x2384 of 4240x2832; crop factor per Help Guide 'Angle of view'; full width assumed for full-frame movies)"
+   },
+   {
+    "name": "4K 120p/100p",
+    "w": 3840,
+    "h": 2160,
+    "sw": 32.36,
+    "sh": 18.21,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2210/v1/en/print.pdf (sensor 35.6x23.8 mm, still 16:9 4240x2384 of 4240x2832; crop factor per Help Guide 'Angle of view'; full width assumed for full-frame movies)"
+   },
+   {
+    "name": "FHD Super 35",
+    "w": 1920,
+    "h": 1080,
+    "sw": 23.73,
+    "sh": 13.36,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2210/v1/en/print.pdf (sensor 35.6x23.8 mm, still 16:9 4240x2384 of 4240x2832; crop factor per Help Guide 'Angle of view'; full width assumed for full-frame movies)"
+   }
+  ]
+ },
+ {
+  "id": "sony-a7s3",
+  "brand": "Sony",
+  "name": "Alpha 7S III",
+  "modes": [
+   {
+    "name": "4K 16:9 full-frame",
+    "w": 3840,
+    "h": 2160,
+    "sw": 35.6,
+    "sh": 20.04,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2410/v1/en/print.pdf (sensor 35.6x23.8 mm, still 16:9 4240x2384 of 4240x2832; crop factor per Help Guide 'Angle of view'; full width assumed for full-frame movies)"
+   },
+   {
+    "name": "4K 120p/100p",
+    "w": 3840,
+    "h": 2160,
+    "sw": 32.36,
+    "sh": 18.21,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2410/v1/en/print.pdf (sensor 35.6x23.8 mm, still 16:9 4240x2384 of 4240x2832; crop factor per Help Guide 'Angle of view'; full width assumed for full-frame movies)"
+   },
+   {
+    "name": "FHD Super 35",
+    "w": 1920,
+    "h": 1080,
+    "sw": 23.73,
+    "sh": 13.36,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2410/v1/en/print.pdf (sensor 35.6x23.8 mm, still 16:9 4240x2384 of 4240x2832; crop factor per Help Guide 'Angle of view'; full width assumed for full-frame movies)"
+   }
+  ]
+ },
+ {
+  "id": "sony-a7m4",
+  "brand": "Sony",
+  "name": "Alpha 7 IV",
+  "modes": [
+   {
+    "name": "4K 16:9 full-frame (up to 30p)",
+    "w": 3840,
+    "h": 2160,
+    "sw": 35.9,
+    "sh": 20.18,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2110/v1/en/print.pdf (sensor 35.9x23.9 mm, still 16:9 7008x3944 of 7008x4672; crop factor per Help Guide 'Angle of view'; full width assumed for full-frame movies)"
+   },
+   {
+    "name": "4K 60p/50p Super 35",
+    "w": 3840,
+    "h": 2160,
+    "sw": 23.93,
+    "sh": 13.45,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2110/v1/en/print.pdf (sensor 35.9x23.9 mm, still 16:9 7008x3944 of 7008x4672; crop factor per Help Guide 'Angle of view'; full width assumed for full-frame movies)"
+   },
+   {
+    "name": "FHD Super 35",
+    "w": 1920,
+    "h": 1080,
+    "sw": 23.93,
+    "sh": 13.45,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2110/v1/en/print.pdf (sensor 35.9x23.9 mm, still 16:9 7008x3944 of 7008x4672; crop factor per Help Guide 'Angle of view'; full width assumed for full-frame movies)"
+   }
+  ]
+ },
+ {
+  "id": "sony-a1",
+  "brand": "Sony",
+  "name": "Alpha 1",
+  "modes": [
+   {
+    "name": "8K 16:9",
+    "w": 7680,
+    "h": 4320,
+    "sw": 32.64,
+    "sh": 18.42,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2420/v1/en/print.pdf (sensor 35.9x24.0 mm; Help Guide: full-frame-size movies and 4K 120p/100p have ~1.1x angle of view, S35 ~1.5x; 16:9 height from still 8640x4864 of 8640x5760)"
+   },
+   {
+    "name": "4K 16:9 full-frame",
+    "w": 3840,
+    "h": 2160,
+    "sw": 32.64,
+    "sh": 18.42,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2420/v1/en/print.pdf (sensor 35.9x24.0 mm; Help Guide: full-frame-size movies and 4K 120p/100p have ~1.1x angle of view, S35 ~1.5x; 16:9 height from still 8640x4864 of 8640x5760)"
+   },
+   {
+    "name": "FHD Super 35",
+    "w": 1920,
+    "h": 1080,
+    "sw": 23.93,
+    "sh": 13.51,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2420/v1/en/print.pdf (sensor 35.9x24.0 mm; Help Guide: full-frame-size movies and 4K 120p/100p have ~1.1x angle of view, S35 ~1.5x; 16:9 height from still 8640x4864 of 8640x5760)"
+   }
+  ]
+ },
+ {
+  "id": "sony-a1m2",
+  "brand": "Sony",
+  "name": "Alpha 1 II",
+  "modes": [
+   {
+    "name": "8K 16:9",
+    "w": 7680,
+    "h": 4320,
+    "sw": 32.64,
+    "sh": 18.42,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2440/v1/en/print.pdf (sensor 35.9x24.0 mm; Help Guide: full-frame-size movies and 4K 120p/100p have ~1.1x angle of view, S35 ~1.5x; 16:9 height from still 8640x4864 of 8640x5760)"
+   },
+   {
+    "name": "4K 16:9 full-frame",
+    "w": 3840,
+    "h": 2160,
+    "sw": 32.64,
+    "sh": 18.42,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2440/v1/en/print.pdf (sensor 35.9x24.0 mm; Help Guide: full-frame-size movies and 4K 120p/100p have ~1.1x angle of view, S35 ~1.5x; 16:9 height from still 8640x4864 of 8640x5760)"
+   },
+   {
+    "name": "FHD Super 35",
+    "w": 1920,
+    "h": 1080,
+    "sw": 23.93,
+    "sh": 13.51,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2440/v1/en/print.pdf (sensor 35.9x24.0 mm; Help Guide: full-frame-size movies and 4K 120p/100p have ~1.1x angle of view, S35 ~1.5x; 16:9 height from still 8640x4864 of 8640x5760)"
+   }
+  ]
+ },
+ {
+  "id": "sony-fx30",
+  "brand": "Sony",
+  "name": "FX30",
+  "modes": [
+   {
+    "name": "4K UHD",
+    "w": 3840,
+    "h": 2160,
+    "sw": 22.4,
+    "sh": 12.6,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2220/v1/en/print.pdf (APS-C sensor 23.3x15.5 mm; Help Guide angle-of-view factors 1.04 / 1.3 / 1.5 / 1.6; 16:9 or 17:9 height from width)"
+   },
+   {
+    "name": "4K DCI",
+    "w": 4096,
+    "h": 2160,
+    "sw": 22.4,
+    "sh": 11.81,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2220/v1/en/print.pdf (APS-C sensor 23.3x15.5 mm; Help Guide angle-of-view factors 1.04 / 1.3 / 1.5 / 1.6; 16:9 or 17:9 height from width)"
+   },
+   {
+    "name": "4K 120p/100p",
+    "w": 3840,
+    "h": 2160,
+    "sw": 14.56,
+    "sh": 8.19,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2220/v1/en/print.pdf (APS-C sensor 23.3x15.5 mm; Help Guide angle-of-view factors 1.04 / 1.3 / 1.5 / 1.6; 16:9 or 17:9 height from width)"
+   },
+   {
+    "name": "FHD 240p/200p",
+    "w": 1920,
+    "h": 1080,
+    "sw": 15.53,
+    "sh": 8.74,
+    "d": 1,
+    "src": "https://helpguide.sony.net/ilc/2220/v1/en/print.pdf (APS-C sensor 23.3x15.5 mm; Help Guide angle-of-view factors 1.04 / 1.3 / 1.5 / 1.6; 16:9 or 17:9 height from width)"
+   }
+  ]
+ },
+ {
+  "id": "canon-c70",
+  "brand": "Canon",
+  "name": "EOS C70",
+  "modes": [
+   {
+    "name": "S35 4096x2160 (DCI 4K)",
+    "w": 4096,
+    "h": 2160,
+    "sw": 26.2,
+    "sh": 13.8,
+    "src": "https://cvp.com/pdf/eos-c70-specification-sheet.pdf"
+   },
+   {
+    "name": "S35 3840x2160 (UHD)",
+    "w": 3840,
+    "h": 2160,
+    "sw": 24.6,
+    "sh": 13.8,
+    "src": "https://cvp.com/pdf/eos-c70-specification-sheet.pdf"
+   },
+   {
+    "name": "S16 crop 2048x1080",
+    "w": 2048,
+    "h": 1080,
+    "sw": 13.1,
+    "sh": 6.9,
+    "d": 1,
+    "src": "https://cvp.com/pdf/eos-c70-specification-sheet.pdf (Canon spec sheet; S16 area = S35 DCI 26.2x13.8 x 1.460/2.920 lens magnification, UHD/HD 24.6x13.8 x 1.534/3.069)"
+   },
+   {
+    "name": "S16 crop 1920x1080",
+    "w": 1920,
+    "h": 1080,
+    "sw": 12.3,
+    "sh": 6.9,
+    "d": 1,
+    "src": "https://cvp.com/pdf/eos-c70-specification-sheet.pdf (Canon spec sheet; S16 area = S35 DCI 26.2x13.8 x 1.460/2.920 lens magnification, UHD/HD 24.6x13.8 x 1.534/3.069)"
+   }
+  ]
+ },
+ {
+  "id": "canon-c300mk3",
+  "brand": "Canon",
+  "name": "EOS C300 Mark III",
+  "modes": [
+   {
+    "name": "S35 4096x2160 (DCI 4K)",
+    "w": 4096,
+    "h": 2160,
+    "sw": 26.2,
+    "sh": 13.8,
+    "src": "https://www.canon-europe.com/video-cameras/eos-c300-mark-iii/specifications/"
+   },
+   {
+    "name": "S35 3840x2160 (UHD)",
+    "w": 3840,
+    "h": 2160,
+    "sw": 24.6,
+    "sh": 13.8,
+    "src": "https://www.canon-europe.com/video-cameras/eos-c300-mark-iii/specifications/"
+   }
+  ]
+ },
+ {
+  "id": "canon-c500mk2",
+  "brand": "Canon",
+  "name": "EOS C500 Mark II",
+  "modes": [
+   {
+    "name": "FF 5.9K 5952x3140",
+    "w": 5952,
+    "h": 3140,
+    "sw": 38.1,
+    "sh": 20.1,
+    "src": "https://www.canon-europe.com/video-cameras/eos-c500-mark-ii/specifications/"
+   },
+   {
+    "name": "FF DCI 4096x2160",
+    "w": 4096,
+    "h": 2160,
+    "sw": 38.1,
+    "sh": 20.1,
+    "src": "https://www.canon-europe.com/video-cameras/eos-c500-mark-ii/specifications/"
+   },
+   {
+    "name": "FF UHD 3840x2160",
+    "w": 3840,
+    "h": 2160,
+    "sw": 35.7,
+    "sh": 20.1,
+    "src": "https://www.canon-europe.com/video-cameras/eos-c500-mark-ii/specifications/"
+   },
+   {
+    "name": "S35 crop 4096x2160",
+    "w": 4096,
+    "h": 2160,
+    "sw": 26.22,
+    "sh": 13.83,
+    "d": 1,
+    "src": "https://www.canon-europe.com/video-cameras/eos-c500-mark-ii/specifications/ (Canon: FF 38.1x20.1 mm for 5952x3140 px; S35 crop derived by pixel ratio 38.1*w/5952, 20.1*h/3140)"
+   },
+   {
+    "name": "S35 crop 3840x2160",
+    "w": 3840,
+    "h": 2160,
+    "sw": 24.58,
+    "sh": 13.83,
+    "d": 1,
+    "src": "https://www.canon-europe.com/video-cameras/eos-c500-mark-ii/specifications/ (Canon: FF 38.1x20.1 mm for 5952x3140 px; S35 crop derived by pixel ratio 38.1*w/5952, 20.1*h/3140)"
+   }
+  ]
+ },
+ {
+  "id": "canon-c80",
+  "brand": "Canon",
+  "name": "EOS C80",
+  "modes": [
+   {
+    "name": "FF 6K RAW 6000x3164",
+    "w": 6000,
+    "h": 3164,
+    "sw": 36,
+    "sh": 19,
+    "src": "https://www.canon.ca/dam/products/BUSINESS-UNIT/ITCG/Video-Cameras/Cinema-EOS-Cameras/EOS-C80/EOS-C80-Specifications.pdf"
+   },
+   {
+    "name": "FF DCI 4096x2160",
+    "w": 4096,
+    "h": 2160,
+    "sw": 36,
+    "sh": 19,
+    "src": "https://www.canon.ca/dam/products/BUSINESS-UNIT/ITCG/Video-Cameras/Cinema-EOS-Cameras/EOS-C80/EOS-C80-Specifications.pdf"
+   },
+   {
+    "name": "FF UHD 3840x2160",
+    "w": 3840,
+    "h": 2160,
+    "sw": 33.8,
+    "sh": 19,
+    "src": "https://www.canon.ca/dam/products/BUSINESS-UNIT/ITCG/Video-Cameras/Cinema-EOS-Cameras/EOS-C80/EOS-C80-Specifications.pdf"
+   },
+   {
+    "name": "S35 crop RAW 4368x2304",
+    "w": 4368,
+    "h": 2304,
+    "sw": 26.2,
+    "sh": 13.8,
+    "src": "https://www.canon.ca/dam/products/BUSINESS-UNIT/ITCG/Video-Cameras/Cinema-EOS-Cameras/EOS-C80/EOS-C80-Specifications.pdf"
+   },
+   {
+    "name": "S35 crop DCI 4096x2160",
+    "w": 4096,
+    "h": 2160,
+    "sw": 26.2,
+    "sh": 13.8,
+    "src": "https://www.canon.ca/dam/products/BUSINESS-UNIT/ITCG/Video-Cameras/Cinema-EOS-Cameras/EOS-C80/EOS-C80-Specifications.pdf"
+   },
+   {
+    "name": "S35 crop UHD 3840x2160",
+    "w": 3840,
+    "h": 2160,
+    "sw": 24.6,
+    "sh": 13.8,
+    "src": "https://www.canon.ca/dam/products/BUSINESS-UNIT/ITCG/Video-Cameras/Cinema-EOS-Cameras/EOS-C80/EOS-C80-Specifications.pdf"
+   }
+  ]
+ },
+ {
+  "id": "canon-c400",
+  "brand": "Canon",
+  "name": "EOS C400",
+  "modes": [
+   {
+    "name": "FF 6K RAW 6000x3164",
+    "w": 6000,
+    "h": 3164,
+    "sw": 36,
+    "sh": 19,
+    "src": "https://www.canon.com.cy/cameras/eos-c400/specifications/"
+   },
+   {
+    "name": "FF DCI 4096x2160",
+    "w": 4096,
+    "h": 2160,
+    "sw": 36,
+    "sh": 19,
+    "src": "https://www.canon.com.cy/cameras/eos-c400/specifications/"
+   },
+   {
+    "name": "FF UHD 3840x2160",
+    "w": 3840,
+    "h": 2160,
+    "sw": 33.8,
+    "sh": 19,
+    "src": "https://www.canon.com.cy/cameras/eos-c400/specifications/"
+   },
+   {
+    "name": "S35 crop RAW 4368x2304",
+    "w": 4368,
+    "h": 2304,
+    "sw": 26.17,
+    "sh": 13.81,
+    "d": 1,
+    "src": "https://www.canon.com.cy/cameras/eos-c400/specifications/ (Canon: FF 36.0x19.0 mm for 6008x3170 px; crop derived by pixel ratio 36.0*w/6008, 19.0*h/3170)"
+   },
+   {
+    "name": "S16 crop RAW 2184x1152",
+    "w": 2184,
+    "h": 1152,
+    "sw": 13.09,
+    "sh": 6.9,
+    "d": 1,
+    "src": "https://www.canon.com.cy/cameras/eos-c400/specifications/ (Canon: FF 36.0x19.0 mm for 6008x3170 px; crop derived by pixel ratio 36.0*w/6008, 19.0*h/3170)"
+   }
+  ]
+ },
+ {
+  "id": "canon-r5c",
+  "brand": "Canon",
+  "name": "EOS R5 C",
+  "modes": [
+   {
+    "name": "FF 8K DCI 8192x4320",
+    "w": 8192,
+    "h": 4320,
+    "sw": 36,
+    "sh": 19,
+    "src": "https://www.foto.no/media/multicase/documents/canon/eos%20r5c_spesifikasjoner.pdf"
+   },
+   {
+    "name": "FF 8K UHD 7680x4320",
+    "w": 7680,
+    "h": 4320,
+    "sw": 33.8,
+    "sh": 19,
+    "src": "https://www.foto.no/media/multicase/documents/canon/eos%20r5c_spesifikasjoner.pdf"
+   },
+   {
+    "name": "FF DCI 4096x2160",
+    "w": 4096,
+    "h": 2160,
+    "sw": 36,
+    "sh": 19,
+    "src": "https://www.foto.no/media/multicase/documents/canon/eos%20r5c_spesifikasjoner.pdf"
+   },
+   {
+    "name": "FF UHD 3840x2160",
+    "w": 3840,
+    "h": 2160,
+    "sw": 33.8,
+    "sh": 19,
+    "src": "https://www.foto.no/media/multicase/documents/canon/eos%20r5c_spesifikasjoner.pdf"
+   },
+   {
+    "name": "S35 crop 5952x3140 (5.9K)",
+    "w": 5952,
+    "h": 3140,
+    "sw": 26.16,
+    "sh": 13.81,
+    "d": 1,
+    "src": "https://www.foto.no/media/multicase/documents/canon/eos%20r5c_spesifikasjoner.pdf (Canon spec sheet: FF 36.0x19.0 mm for 8192x4320 px; crop derived by pixel ratio 36.0*w/8192, 19.0*h/4320)"
+   },
+   {
+    "name": "S16 crop 2976x1570 (2.9K)",
+    "w": 2976,
+    "h": 1570,
+    "sw": 13.08,
+    "sh": 6.91,
+    "d": 1,
+    "src": "https://www.foto.no/media/multicase/documents/canon/eos%20r5c_spesifikasjoner.pdf (Canon spec sheet: FF 36.0x19.0 mm for 8192x4320 px; crop derived by pixel ratio 36.0*w/8192, 19.0*h/4320)"
+   }
+  ]
+ },
+ {
+  "id": "bmd-pocket-6k-pro",
+  "brand": "Blackmagic",
+  "name": "Pocket Cinema Camera 6K Pro",
+  "modes": [
+   {
+    "name": "6K 17:9",
+    "w": 6144,
+    "h": 3456,
+    "sw": 23.1,
+    "sh": 12.99,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12"
+   },
+   {
+    "name": "6K 2.4:1",
+    "w": 6144,
+    "h": 2560,
+    "sw": 23.1,
+    "sh": 9.62,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12 (full sensor 23.10x12.99mm at 6144x3456 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "5.7K 17:9",
+    "w": 5744,
+    "h": 3024,
+    "sw": 21.6,
+    "sh": 11.37,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12 (full sensor 23.10x12.99mm at 6144x3456 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "3.7K 6:5 anamorphic",
+    "w": 3728,
+    "h": 3104,
+    "sw": 14.02,
+    "sh": 11.67,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12 (full sensor 23.10x12.99mm at 6144x3456 per BMD; 1:1 windowing assumed)"
+   }
+  ]
+ },
+ {
+  "id": "bmd-pocket-6k-g2",
+  "brand": "Blackmagic",
+  "name": "Pocket Cinema Camera 6K G2",
+  "modes": [
+   {
+    "name": "6K 17:9",
+    "w": 6144,
+    "h": 3456,
+    "sw": 23.1,
+    "sh": 12.99,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12"
+   },
+   {
+    "name": "6K 2.4:1",
+    "w": 6144,
+    "h": 2560,
+    "sw": 23.1,
+    "sh": 9.62,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12 (full sensor 23.10x12.99mm at 6144x3456 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "5.7K 17:9",
+    "w": 5744,
+    "h": 3024,
+    "sw": 21.6,
+    "sh": 11.37,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12 (full sensor 23.10x12.99mm at 6144x3456 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "3.7K 6:5 anamorphic",
+    "w": 3728,
+    "h": 3104,
+    "sw": 14.02,
+    "sh": 11.67,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12 (full sensor 23.10x12.99mm at 6144x3456 per BMD; 1:1 windowing assumed)"
+   }
+  ]
+ },
+ {
+  "id": "bmd-pocket-4k",
+  "brand": "Blackmagic",
+  "name": "Pocket Cinema Camera 4K",
+  "modes": [
+   {
+    "name": "4K DCI",
+    "w": 4096,
+    "h": 2160,
+    "sw": 18.96,
+    "sh": 10,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12"
+   },
+   {
+    "name": "4K 2.4:1",
+    "w": 4096,
+    "h": 1720,
+    "sw": 18.96,
+    "sh": 7.96,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12 (full sensor 18.96x10mm at 4096x2160 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "Ultra HD",
+    "w": 3840,
+    "h": 2160,
+    "sw": 17.78,
+    "sh": 10,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12 (full sensor 18.96x10mm at 4096x2160 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "2.8K anamorphic 4:3",
+    "w": 2880,
+    "h": 2160,
+    "sw": 13.33,
+    "sh": 10,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs/W-CIN-12 (full sensor 18.96x10mm at 4096x2160 per BMD; 1:1 windowing assumed)"
+   }
+  ]
+ },
+ {
+  "id": "bmd-cinema-6k-ff",
+  "brand": "Blackmagic",
+  "name": "Cinema Camera 6K (Full Frame)",
+  "modes": [
+   {
+    "name": "6K Open Gate 3:2",
+    "w": 6048,
+    "h": 4032,
+    "sw": 36,
+    "sh": 24,
+    "src": "https://www.blackmagicdesign.com/products/blackmagiccinemacamera/techspecs/W-CIN-24"
+   },
+   {
+    "name": "Anamorphic 6:5",
+    "w": 4832,
+    "h": 4032,
+    "sw": 28.76,
+    "sh": 24,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagiccinemacamera/techspecs/W-CIN-24 (full sensor 36x24mm at 6048x4032 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "6K DCI 17:9",
+    "w": 6048,
+    "h": 3200,
+    "sw": 36,
+    "sh": 19.05,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagiccinemacamera/techspecs/W-CIN-24 (full sensor 36x24mm at 6048x4032 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "6K 2.4:1",
+    "w": 6048,
+    "h": 2520,
+    "sw": 36,
+    "sh": 15,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagiccinemacamera/techspecs/W-CIN-24 (full sensor 36x24mm at 6048x4032 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "Super 35 4:3",
+    "w": 4096,
+    "h": 3072,
+    "sw": 24.38,
+    "sh": 18.29,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagiccinemacamera/techspecs/W-CIN-24 (full sensor 36x24mm at 6048x4032 per BMD; 1:1 windowing assumed)"
+   }
+  ]
+ },
+ {
+  "id": "bmd-pyxis-6k",
+  "brand": "Blackmagic",
+  "name": "PYXIS 6K",
+  "modes": [
+   {
+    "name": "6K Open Gate 3:2",
+    "w": 6048,
+    "h": 4032,
+    "sw": 36,
+    "sh": 24,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs/W-CIN-27"
+   },
+   {
+    "name": "Anamorphic 6:5",
+    "w": 4832,
+    "h": 4032,
+    "sw": 28.76,
+    "sh": 24,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs/W-CIN-27 (full sensor 36x24mm at 6048x4032 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "6K 16:9",
+    "w": 6048,
+    "h": 3408,
+    "sw": 36,
+    "sh": 20.29,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs/W-CIN-27 (full sensor 36x24mm at 6048x4032 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "6K DCI 17:9",
+    "w": 6048,
+    "h": 3200,
+    "sw": 36,
+    "sh": 19.05,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs/W-CIN-27 (full sensor 36x24mm at 6048x4032 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "6K 2.4:1",
+    "w": 6048,
+    "h": 2520,
+    "sw": 36,
+    "sh": 15,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs/W-CIN-27 (full sensor 36x24mm at 6048x4032 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "Super 35 4:3",
+    "w": 4096,
+    "h": 3072,
+    "sw": 24.38,
+    "sh": 18.29,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs/W-CIN-27 (full sensor 36x24mm at 6048x4032 per BMD; 1:1 windowing assumed)"
+   }
+  ]
+ },
+ {
+  "id": "bmd-ursa-cine-12k-lf",
+  "brand": "Blackmagic",
+  "name": "URSA Cine 12K LF",
+  "modes": [
+   {
+    "name": "12K 3:2 full sensor",
+    "w": 12288,
+    "h": 8040,
+    "sw": 35.64,
+    "sh": 23.32,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs/W-CIN-31"
+   },
+   {
+    "name": "12K 16:9",
+    "w": 12288,
+    "h": 6912,
+    "sw": 35.64,
+    "sh": 20.05,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs/W-CIN-31 (full sensor 35.64x23.32mm at 12288x8040 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "12K 17:9",
+    "w": 12288,
+    "h": 6480,
+    "sw": 35.64,
+    "sh": 18.8,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs/W-CIN-31 (full sensor 35.64x23.32mm at 12288x8040 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "12K 2.4:1",
+    "w": 12288,
+    "h": 5112,
+    "sw": 35.64,
+    "sh": 14.83,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs/W-CIN-31 (full sensor 35.64x23.32mm at 12288x8040 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "12K 6:5",
+    "w": 9648,
+    "h": 8040,
+    "sw": 27.98,
+    "sh": 23.32,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs/W-CIN-31 (full sensor 35.64x23.32mm at 12288x8040 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "Super 35 3:2",
+    "w": 9408,
+    "h": 6264,
+    "sw": 27.29,
+    "sh": 18.17,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs/W-CIN-31 (full sensor 35.64x23.32mm at 12288x8040 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "Super 35 16:9",
+    "w": 8688,
+    "h": 4896,
+    "sw": 25.2,
+    "sh": 14.2,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs/W-CIN-31 (full sensor 35.64x23.32mm at 12288x8040 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "Super 35 17:9",
+    "w": 9312,
+    "h": 4896,
+    "sw": 27.01,
+    "sh": 14.2,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs/W-CIN-31 (full sensor 35.64x23.32mm at 12288x8040 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "Super 35 2.4:1",
+    "w": 9312,
+    "h": 3864,
+    "sw": 27.01,
+    "sh": 11.21,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs/W-CIN-31 (full sensor 35.64x23.32mm at 12288x8040 per BMD; 1:1 windowing assumed)"
+   },
+   {
+    "name": "Super 35 6:5",
+    "w": 7680,
+    "h": 6408,
+    "sw": 22.28,
+    "sh": 18.59,
+    "d": 1,
+    "src": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs/W-CIN-31 (full sensor 35.64x23.32mm at 12288x8040 per BMD; 1:1 windowing assumed)"
+   }
+  ]
+ },
+ {
+  "id": "nikon-z9",
+  "brand": "Nikon",
+  "name": "Z9",
+  "modes": [
+   {
+    "name": "RAW 8256x4644 FX",
+    "w": 8256,
+    "h": 4644,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/z9/en/video_frame_size_and_rate_options_33.html + https://onlinemanual.nikonimglib.com/z9/en/06_video_recording_03.html"
+   },
+   {
+    "name": "8K UHD FX",
+    "w": 7680,
+    "h": 4320,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/z9/en/video_frame_size_and_rate_options_33.html + https://onlinemanual.nikonimglib.com/z9/en/06_video_recording_03.html"
+   },
+   {
+    "name": "RAW 4128x2322 FX",
+    "w": 4128,
+    "h": 2322,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/z9/en/video_frame_size_and_rate_options_33.html + https://onlinemanual.nikonimglib.com/z9/en/06_video_recording_03.html"
+   },
+   {
+    "name": "RAW 5.4K DX",
+    "w": 5392,
+    "h": 3032,
+    "sw": 23.5,
+    "sh": 13.2,
+    "src": "https://onlinemanual.nikonimglib.com/z9/en/video_frame_size_and_rate_options_33.html + https://onlinemanual.nikonimglib.com/z9/en/06_video_recording_03.html"
+   },
+   {
+    "name": "RAW 4K 2.3x crop",
+    "w": 3840,
+    "h": 2160,
+    "sw": 16.7,
+    "sh": 9.4,
+    "src": "https://onlinemanual.nikonimglib.com/z9/en/video_frame_size_and_rate_options_33.html + https://onlinemanual.nikonimglib.com/z9/en/06_video_recording_03.html"
+   }
+  ]
+ },
+ {
+  "id": "nikon-z8",
+  "brand": "Nikon",
+  "name": "Z8",
+  "modes": [
+   {
+    "name": "RAW 8256x4644 FX",
+    "w": 8256,
+    "h": 4644,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/z8/en/video_frame_size_and_rate_options_41.html + https://onlinemanual.nikonimglib.com/z8/en/video_image_area_options_42.html (8K and 4128 FX per Z8 image area page/Z9 table; Z8 crop mm: FX 35.9x20.2, DX 23.5x13.2, 2.3x 16.7x9.4)"
+   },
+   {
+    "name": "8K UHD FX",
+    "w": 7680,
+    "h": 4320,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/z8/en/video_frame_size_and_rate_options_41.html + https://onlinemanual.nikonimglib.com/z8/en/video_image_area_options_42.html (8K and 4128 FX per Z8 image area page/Z9 table; Z8 crop mm: FX 35.9x20.2, DX 23.5x13.2, 2.3x 16.7x9.4)"
+   },
+   {
+    "name": "RAW 4128x2322 FX",
+    "w": 4128,
+    "h": 2322,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/z8/en/video_frame_size_and_rate_options_41.html + https://onlinemanual.nikonimglib.com/z8/en/video_image_area_options_42.html (8K and 4128 FX per Z8 image area page/Z9 table; Z8 crop mm: FX 35.9x20.2, DX 23.5x13.2, 2.3x 16.7x9.4)"
+   },
+   {
+    "name": "RAW 5.4K DX",
+    "w": 5392,
+    "h": 3032,
+    "sw": 23.5,
+    "sh": 13.2,
+    "src": "https://onlinemanual.nikonimglib.com/z8/en/video_frame_size_and_rate_options_41.html + https://onlinemanual.nikonimglib.com/z8/en/video_image_area_options_42.html (8K and 4128 FX per Z8 image area page/Z9 table; Z8 crop mm: FX 35.9x20.2, DX 23.5x13.2, 2.3x 16.7x9.4)"
+   },
+   {
+    "name": "RAW 4K 2.3x crop",
+    "w": 3840,
+    "h": 2160,
+    "sw": 16.7,
+    "sh": 9.4,
+    "src": "https://onlinemanual.nikonimglib.com/z8/en/video_frame_size_and_rate_options_41.html + https://onlinemanual.nikonimglib.com/z8/en/video_image_area_options_42.html (8K and 4128 FX per Z8 image area page/Z9 table; Z8 crop mm: FX 35.9x20.2, DX 23.5x13.2, 2.3x 16.7x9.4)"
+   }
+  ]
+ },
+ {
+  "id": "nikon-z6iii",
+  "brand": "Nikon",
+  "name": "Z6 III",
+  "modes": [
+   {
+    "name": "RAW 6K FX",
+    "w": 6048,
+    "h": 3402,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/z6III/en/video_frame_size_and_rate_options_45.html + https://onlinemanual.nikonimglib.com/z6III/en/video_image_area_options_45.html"
+   },
+   {
+    "name": "5.4K FX",
+    "w": 5376,
+    "h": 3024,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/z6III/en/video_frame_size_and_rate_options_45.html + https://onlinemanual.nikonimglib.com/z6III/en/video_image_area_options_45.html"
+   },
+   {
+    "name": "RAW 4K FX",
+    "w": 4032,
+    "h": 2268,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/z6III/en/video_frame_size_and_rate_options_45.html + https://onlinemanual.nikonimglib.com/z6III/en/video_image_area_options_45.html"
+   },
+   {
+    "name": "RAW 4K DX",
+    "w": 3984,
+    "h": 2240,
+    "sw": 23.7,
+    "sh": 13.3,
+    "src": "https://onlinemanual.nikonimglib.com/z6III/en/video_frame_size_and_rate_options_45.html + https://onlinemanual.nikonimglib.com/z6III/en/video_image_area_options_45.html"
+   },
+   {
+    "name": "4K UHD 120p DX",
+    "w": 3840,
+    "h": 2160,
+    "sw": 23.7,
+    "sh": 13.3,
+    "src": "https://onlinemanual.nikonimglib.com/z6III/en/video_frame_size_and_rate_options_45.html + https://onlinemanual.nikonimglib.com/z6III/en/video_image_area_options_45.html"
+   }
+  ]
+ },
+ {
+  "id": "nikon-zr",
+  "brand": "Nikon",
+  "name": "ZR",
+  "modes": [
+   {
+    "name": "RAW 6K FX",
+    "w": 6048,
+    "h": 3402,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/zr/en/19-02.html + https://onlinemanual.nikonimglib.com/zr/en/19-11.html"
+   },
+   {
+    "name": "5.4K FX",
+    "w": 5376,
+    "h": 3024,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/zr/en/19-02.html + https://onlinemanual.nikonimglib.com/zr/en/19-11.html"
+   },
+   {
+    "name": "RAW 4K FX",
+    "w": 4032,
+    "h": 2268,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/zr/en/19-02.html + https://onlinemanual.nikonimglib.com/zr/en/19-11.html"
+   },
+   {
+    "name": "RAW 4K DX",
+    "w": 3984,
+    "h": 2240,
+    "sw": 23.7,
+    "sh": 13.3,
+    "src": "https://onlinemanual.nikonimglib.com/zr/en/19-02.html + https://onlinemanual.nikonimglib.com/zr/en/19-11.html"
+   },
+   {
+    "name": "4K UHD 120p DX",
+    "w": 3840,
+    "h": 2160,
+    "sw": 23.7,
+    "sh": 13.3,
+    "src": "https://onlinemanual.nikonimglib.com/zr/en/19-02.html + https://onlinemanual.nikonimglib.com/zr/en/19-11.html"
+   }
+  ]
+ },
+ {
+  "id": "nikon-zf",
+  "brand": "Nikon",
+  "name": "Z f",
+  "modes": [
+   {
+    "name": "4K UHD FX",
+    "w": 3840,
+    "h": 2160,
+    "sw": 35.9,
+    "sh": 20.2,
+    "src": "https://onlinemanual.nikonimglib.com/zf/en/video_image_area_options_47.html"
+   },
+   {
+    "name": "4K UHD 60p DX",
+    "w": 3840,
+    "h": 2160,
+    "sw": 23.7,
+    "sh": 13.3,
+    "src": "https://onlinemanual.nikonimglib.com/zf/en/video_image_area_options_47.html"
+   }
+  ]
+ },
+ {
+  "id": "fujifilm-gfx100-ii",
+  "brand": "Fujifilm",
+  "name": "GFX100 II",
+  "modes": [
+   {
+    "name": "8K 16:9",
+    "w": 7680,
+    "h": 4320,
+    "sw": 29.01,
+    "sh": 16.32,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/gfx100-ii/specifications/ (sensor 43.8x32.9mm; width = 43.8/1.51x crop magnification from spec page; height from mode aspect)"
+   },
+   {
+    "name": "DCI8K 17:9",
+    "w": 8192,
+    "h": 4320,
+    "sw": 30.85,
+    "sh": 16.27,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/gfx100-ii/specifications/ (sensor 43.8x32.9mm; width = 43.8/1.42x crop magnification from spec page; height from mode aspect)"
+   },
+   {
+    "name": "CINE 5.8K 2.35:1",
+    "w": 5824,
+    "h": 2476,
+    "sw": 43.8,
+    "sh": 18.62,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/gfx100-ii/specifications/ (sensor 43.8x32.9mm; width = 43.8/1x crop magnification from spec page; height from mode aspect)"
+   },
+   {
+    "name": "5.4K 17:9",
+    "w": 5440,
+    "h": 2868,
+    "sw": 40.93,
+    "sh": 21.58,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/gfx100-ii/specifications/ (sensor 43.8x32.9mm; width = 43.8/1.07x crop magnification from spec page; height from mode aspect)"
+   },
+   {
+    "name": "4.8K 3:2",
+    "w": 4776,
+    "h": 3184,
+    "sw": 36.2,
+    "sh": 24.13,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/gfx100-ii/specifications/ (sensor 43.8x32.9mm; width = 43.8/1.21x crop magnification from spec page; height from mode aspect)"
+   },
+   {
+    "name": "4.8K 16:9",
+    "w": 4776,
+    "h": 2688,
+    "sw": 36.2,
+    "sh": 20.37,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/gfx100-ii/specifications/ (sensor 43.8x32.9mm; width = 43.8/1.21x crop magnification from spec page; height from mode aspect)"
+   }
+  ]
+ },
+ {
+  "id": "fujifilm-x-h2s",
+  "brand": "Fujifilm",
+  "name": "X-H2S",
+  "modes": [
+   {
+    "name": "6.2K 3:2",
+    "w": 6240,
+    "h": 4160,
+    "sw": 23.5,
+    "sh": 15.6,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/x-h2s/specifications/"
+   },
+   {
+    "name": "4K 16:9",
+    "w": 3840,
+    "h": 2160,
+    "sw": 23.5,
+    "sh": 13.22,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/x-h2s/specifications/ (sensor 23.5mm wide; width = 23.5/1x crop magnification (DIS off) from spec page; height from mode aspect)"
+   },
+   {
+    "name": "DCI 4K 17:9",
+    "w": 4096,
+    "h": 2160,
+    "sw": 23.5,
+    "sh": 12.39,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/x-h2s/specifications/ (sensor 23.5mm wide; width = 23.5/1x crop magnification (DIS off) from spec page; height from mode aspect)"
+   },
+   {
+    "name": "High speed 4K 120p",
+    "w": 3840,
+    "h": 2160,
+    "sw": 18.22,
+    "sh": 10.25,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/x-h2s/specifications/ (sensor 23.5mm wide; width = 23.5/1.29x crop magnification (DIS off) from spec page; height from mode aspect)"
+   },
+   {
+    "name": "HDMI RAW 4.8K 16:9",
+    "w": 4848,
+    "h": 2728,
+    "sw": 18.22,
+    "sh": 10.25,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/x-h2s/specifications/ (sensor 23.5mm wide; width = 23.5/1.29x crop magnification (DIS off) from spec page; height from mode aspect)"
+   }
+  ]
+ },
+ {
+  "id": "fujifilm-x-h2",
+  "brand": "Fujifilm",
+  "name": "X-H2",
+  "modes": [
+   {
+    "name": "8K 16:9",
+    "w": 7680,
+    "h": 4320,
+    "sw": 23.5,
+    "sh": 13.22,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/x-h2/specifications/ (sensor 23.5mm wide; width = 23.5/1x crop magnification (DIS off) from spec page; height from mode aspect)"
+   },
+   {
+    "name": "4K HQ 16:9",
+    "w": 3840,
+    "h": 2160,
+    "sw": 23.5,
+    "sh": 13.22,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/x-h2/specifications/ (sensor 23.5mm wide; width = 23.5/1x crop magnification (DIS off) from spec page; height from mode aspect)"
+   },
+   {
+    "name": "DCI 4K HQ 17:9",
+    "w": 4096,
+    "h": 2160,
+    "sw": 23.5,
+    "sh": 12.39,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/x-h2/specifications/ (sensor 23.5mm wide; width = 23.5/1x crop magnification (DIS off) from spec page; height from mode aspect)"
+   }
+  ]
+ },
+ {
+  "id": "fujifilm-x-s20",
+  "brand": "Fujifilm",
+  "name": "X-S20",
+  "modes": [
+   {
+    "name": "6.2K 3:2",
+    "w": 6240,
+    "h": 4160,
+    "sw": 23.5,
+    "sh": 15.6,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/x-s20/specifications/"
+   },
+   {
+    "name": "HDMI RAW 5.2K 16:9",
+    "w": 5232,
+    "h": 2944,
+    "sw": 19.75,
+    "sh": 11.11,
+    "d": 1,
+    "src": "http://www.fujifilm-x.com/en-us/products/cameras/x-s20/specifications/ (sensor 23.5mm wide; width = 23.5/1.19x crop magnification (DIS off) from spec page; height from mode aspect)"
+   }
+  ]
+ },
+ {
+  "id": "sony-fx6",
+  "brand": "Sony",
+  "name": "FX6",
+  "modes": [
+   {
+    "name": "4K UHD full frame (up to 60p)",
+    "w": 3840,
+    "h": 2160,
+    "sw": 35.6,
+    "sh": 20,
+    "d": 1,
+    "src": "https://en.wikipedia.org/wiki/Sony_FX6 (sensor 35.6 x 23.8 mm); https://www.newsshooter.com/2021/03/11/sony-fx6-review/ (UHD full width up to 60p per secondary analysis; sh = 35.6*9/16 = 20.0)"
+   },
+   {
+    "name": "4K DCI full frame (up to 59.94p, 5% windowed)",
+    "w": 4096,
+    "h": 2160,
+    "sw": 33.8,
+    "sh": 17.8,
+    "d": 1,
+    "src": "https://www.cined.com/sony-fx6-review/ (DCI cropped/windowed by 5%, as quoted in secondary analysis; sw = 35.6*0.95 = 33.8; sh = 33.8*2160/4096 = 17.8)"
+   },
+   {
+    "name": "4K UHD S&Q 100/120p (10% crop)",
+    "w": 3840,
+    "h": 2160,
+    "sw": 32,
+    "sh": 18,
+    "d": 1,
+    "src": "https://www.newsshooter.com/2021/03/11/sony-fx6-review/ (slight 10% crop at UHD 100/120fps; sw = 35.6*0.9 = 32.0; sh = 32.0*9/16 = 18.0)"
+   },
+   {
+    "name": "Full HD Super35 1.5x crop",
+    "w": 1920,
+    "h": 1080,
+    "sw": 23.7,
+    "sh": 15.9,
+    "d": 1,
+    "src": "https://www.newsshooter.com/2021/03/11/sony-fx6-review/ (1.5x S35 shooting mode, HD only); https://en.wikipedia.org/wiki/Sony_FX6 (35.6 x 23.8 mm; sw = 35.6/1.5 = 23.7, sh = 23.8/1.5 = 15.9)"
+   },
+   {
+    "name": "Full HD S&Q 100-240p full frame only",
+    "w": 1920,
+    "h": 1080,
+    "sw": 35.6,
+    "sh": 20,
+    "d": 1,
+    "src": "https://www.newsshooter.com/2021/03/11/sony-fx6-review/ (100/120/200/240p S&Q works only in full-frame mode, not S35; sh = 35.6*9/16 = 20.0)"
+   },
+   {
+    "name": "Full HD full frame (up to 59.94p)",
+    "w": 1920,
+    "h": 1080,
+    "sw": 35.6,
+    "sh": 20,
+    "d": 1
+   },
+   {
+    "name": "RAW 4.2K uncropped 1.77:1 (HDMI to recorder)",
+    "w": 4264,
+    "h": 2408,
+    "sw": 35.8,
+    "sh": 20.22,
+    "d": 1
+   },
+   {
+    "name": "RAW 4.2K cropped 1.78:1 (HDMI to recorder)",
+    "w": 4240,
+    "h": 2385,
+    "sw": 35.6,
+    "sh": 20.02,
+    "d": 1
+   },
+   {
+    "name": "ProRes RAW 4K DCI from full frame (SDI to recorder)",
+    "w": 4096,
+    "h": 2160,
+    "sw": 33.8,
+    "sh": 17.8,
+    "d": 1
+   },
+   {
+    "name": "ProRes RAW 4K UHD from full frame (SDI to recorder)",
+    "w": 3840,
+    "h": 2160,
+    "sw": 35.6,
+    "sh": 20,
+    "d": 1
+   }
+  ]
+ },
+ {
+  "id": "sony-burano",
+  "brand": "Sony",
+  "name": "BURANO",
+  "modes": [
+   {
+    "name": "FF 8.6K 16:9 X-OCN LT",
+    "w": 8632,
+    "h": 4856,
+    "sw": 35.909,
+    "sh": 20.201,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "FF 8.6K 17:9 X-OCN LT",
+    "w": 8632,
+    "h": 4552,
+    "sw": 35.909,
+    "sh": 18.936,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "FF 8.6K 17:9 XAVC-H I (8.2K)",
+    "w": 8192,
+    "h": 4320,
+    "sw": 35.909,
+    "sh": 18.936,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "FF 8.6K 16:9 XAVC-H I (7.7K)",
+    "w": 7680,
+    "h": 4320,
+    "sw": 35.909,
+    "sh": 20.201,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "FFc 6K 16:9 X-OCN LT",
+    "w": 6052,
+    "h": 3404,
+    "sw": 25.176,
+    "sh": 14.161,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "FFc 6K 17:9 X-OCN LT",
+    "w": 6052,
+    "h": 3192,
+    "sw": 25.176,
+    "sh": 13.279,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "FFc 6K 17:9 XAVC-I",
+    "w": 4096,
+    "h": 2160,
+    "sw": 25.176,
+    "sh": 13.279,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "FFc 6K 16:9 XAVC-I",
+    "w": 3840,
+    "h": 2160,
+    "sw": 25.176,
+    "sh": 14.161,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "FFc 6K 16:9 XAVC-L FHD",
+    "w": 1920,
+    "h": 1080,
+    "sw": 25.176,
+    "sh": 14.161,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "S35 5.8K 16:9 X-OCN LT",
+    "w": 5760,
+    "h": 3240,
+    "sw": 23.962,
+    "sh": 13.478,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "S35 5.8K 17:9 X-OCN LT",
+    "w": 5760,
+    "h": 3036,
+    "sw": 23.962,
+    "sh": 12.63,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "S35 5.8K 17:9 XAVC-I",
+    "w": 4096,
+    "h": 2160,
+    "sw": 23.962,
+    "sh": 12.63,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "S35 5.8K 16:9 XAVC-I",
+    "w": 3840,
+    "h": 2160,
+    "sw": 23.962,
+    "sh": 13.478,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "S35 5.8K 16:9 XAVC-L FHD",
+    "w": 1920,
+    "h": 1080,
+    "sw": 23.962,
+    "sh": 13.478,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   },
+   {
+    "name": "S35c 4K 17:9 X-OCN LT",
+    "w": 4096,
+    "h": 2160,
+    "sw": 17.039,
+    "sh": 8.986,
+    "src": "https://camdb.matchmovemachine.com/camera/sony-burano"
+   }
+  ]
+ },
+ {
+  "id": "arricam-lt",
+  "brand": "ARRI",
+  "name": "ARRICAM LT (film)",
+  "modes": [
+   {
+    "name": "4-perf Super 35 full aperture · 4K scan",
+    "w": 4096,
+    "h": 3076,
+    "sw": 24.9,
+    "sh": 18.7,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "4-perf Academy · 4K scan",
+    "w": 4096,
+    "h": 2979,
+    "sw": 22.0,
+    "sh": 16.0,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "3-perf Super 35 · 4K scan",
+    "w": 4096,
+    "h": 2287,
+    "sw": 24.9,
+    "sh": 13.9
+   }
+  ]
+ },
+ {
+  "id": "arricam-st",
+  "brand": "ARRI",
+  "name": "ARRICAM ST (film)",
+  "modes": [
+   {
+    "name": "4-perf Super 35 full aperture · 4K scan",
+    "w": 4096,
+    "h": 3076,
+    "sw": 24.9,
+    "sh": 18.7,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "4-perf Academy · 4K scan",
+    "w": 4096,
+    "h": 2979,
+    "sw": 22.0,
+    "sh": 16.0,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "3-perf Super 35 · 4K scan",
+    "w": 4096,
+    "h": 2287,
+    "sw": 24.9,
+    "sh": 13.9
+   }
+  ]
+ },
+ {
+  "id": "arri-435",
+  "brand": "ARRI",
+  "name": "ARRI 435 (film)",
+  "modes": [
+   {
+    "name": "4-perf Super 35 full aperture · 4K scan",
+    "w": 4096,
+    "h": 3076,
+    "sw": 24.9,
+    "sh": 18.7,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "4-perf Academy · 4K scan",
+    "w": 4096,
+    "h": 2979,
+    "sw": 22.0,
+    "sh": 16.0,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "3-perf Super 35 · 4K scan",
+    "w": 4096,
+    "h": 2287,
+    "sw": 24.9,
+    "sh": 13.9
+   },
+   {
+    "name": "2-perf Super 35 · 4K scan",
+    "w": 4096,
+    "h": 1513,
+    "sw": 24.9,
+    "sh": 9.2
+   }
+  ]
+ },
+ {
+  "id": "arri-416",
+  "brand": "ARRI",
+  "name": "ARRI 416 (film)",
+  "modes": [
+   {
+    "name": "Super 16 (single-perf) · 3K scan",
+    "w": 3072,
+    "h": 1818,
+    "sw": 12.52,
+    "sh": 7.41,
+    "src": "https://en.wikipedia.org/wiki/16_mm_film"
+   }
+  ]
+ },
+ {
+  "id": "arri-16sr3",
+  "brand": "ARRI",
+  "name": "ARRI 16SR3 (film)",
+  "modes": [
+   {
+    "name": "Super 16 (single-perf) · 3K scan",
+    "w": 3072,
+    "h": 1818,
+    "sw": 12.52,
+    "sh": 7.41,
+    "src": "https://en.wikipedia.org/wiki/16_mm_film"
+   },
+   {
+    "name": "16 mm standard (single or double perf) · 2K scan",
+    "w": 2048,
+    "h": 1495,
+    "sw": 10.26,
+    "sh": 7.49,
+    "src": "https://en.wikipedia.org/wiki/16_mm_film"
+   }
+  ]
+ },
+ {
+  "id": "arri-765",
+  "brand": "ARRI",
+  "name": "ARRI 765 (film)",
+  "modes": [
+   {
+    "name": "65 mm 5-perf · 6K scan",
+    "w": 6144,
+    "h": 2686,
+    "sw": 52.63,
+    "sh": 23.01,
+    "src": "https://en.wikipedia.org/wiki/65_mm_film"
+   }
+  ]
+ },
+ {
+  "id": "panavision-millennium-xl2",
+  "brand": "Panavision",
+  "name": "Millennium XL2 (film)",
+  "modes": [
+   {
+    "name": "4-perf Super 35 full aperture · 4K scan",
+    "w": 4096,
+    "h": 3076,
+    "sw": 24.9,
+    "sh": 18.7,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "4-perf Academy · 4K scan",
+    "w": 4096,
+    "h": 2979,
+    "sw": 22.0,
+    "sh": 16.0,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "3-perf Super 35 · 4K scan",
+    "w": 4096,
+    "h": 2287,
+    "sw": 24.9,
+    "sh": 13.9
+   }
+  ]
+ },
+ {
+  "id": "panavision-platinum",
+  "brand": "Panavision",
+  "name": "Panaflex Platinum (film)",
+  "modes": [
+   {
+    "name": "4-perf Super 35 full aperture · 4K scan",
+    "w": 4096,
+    "h": 3076,
+    "sw": 24.9,
+    "sh": 18.7,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "4-perf Academy · 4K scan",
+    "w": 4096,
+    "h": 2979,
+    "sw": 22.0,
+    "sh": 16.0,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "3-perf Super 35 · 4K scan",
+    "w": 4096,
+    "h": 2287,
+    "sw": 24.9,
+    "sh": 13.9
+   }
+  ]
+ },
+ {
+  "id": "panavision-system-65",
+  "brand": "Panavision",
+  "name": "System 65 (film)",
+  "modes": [
+   {
+    "name": "65 mm 5-perf · 6K scan",
+    "w": 6144,
+    "h": 2686,
+    "sw": 52.63,
+    "sh": 23.01,
+    "src": "https://en.wikipedia.org/wiki/65_mm_film"
+   }
+  ]
+ },
+ {
+  "id": "aaton-penelope",
+  "brand": "Aaton",
+  "name": "Penelope (film)",
+  "modes": [
+   {
+    "name": "4-perf Super 35 full aperture · 4K scan",
+    "w": 4096,
+    "h": 3076,
+    "sw": 24.9,
+    "sh": 18.7,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "3-perf Super 35 · 4K scan",
+    "w": 4096,
+    "h": 2287,
+    "sw": 24.9,
+    "sh": 13.9
+   },
+   {
+    "name": "2-perf Super 35 · 4K scan",
+    "w": 4096,
+    "h": 1513,
+    "sw": 24.9,
+    "sh": 9.2
+   }
+  ]
+ },
+ {
+  "id": "aaton-a-minima",
+  "brand": "Aaton",
+  "name": "A-Minima (film)",
+  "modes": [
+   {
+    "name": "Super 16 (single-perf) · 3K scan",
+    "w": 3072,
+    "h": 1818,
+    "sw": 12.52,
+    "sh": 7.41,
+    "src": "https://en.wikipedia.org/wiki/16_mm_film"
+   }
+  ]
+ },
+ {
+  "id": "moviecam-compact",
+  "brand": "Moviecam",
+  "name": "Compact (film)",
+  "modes": [
+   {
+    "name": "4-perf Super 35 full aperture · 4K scan",
+    "w": 4096,
+    "h": 3076,
+    "sw": 24.9,
+    "sh": 18.7,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   },
+   {
+    "name": "4-perf Academy · 4K scan",
+    "w": 4096,
+    "h": 2979,
+    "sw": 22.0,
+    "sh": 16.0,
+    "src": "https://en.wikipedia.org/wiki/35_mm_movie_film"
+   }
+  ]
+ },
+ {
+  "id": "bolex-h16",
+  "brand": "Bolex",
+  "name": "H16 (film)",
+  "modes": [
+   {
+    "name": "16 mm standard (single or double perf) · 2K scan",
+    "w": 2048,
+    "h": 1495,
+    "sw": 10.26,
+    "sh": 7.49,
+    "src": "https://en.wikipedia.org/wiki/16_mm_film"
+   }
+  ]
+ },
+ {
+  "id": "imax-msm-9802",
+  "brand": "IMAX",
+  "name": "MSM 9802 (film)",
+  "modes": [
+   {
+    "name": "IMAX 15-perf · 8K scan",
+    "w": 8192,
+    "h": 6005,
+    "sw": 70.41,
+    "sh": 51.61,
+    "src": "https://en.wikipedia.org/wiki/65_mm_film"
+   }
+  ]
+ },
+ {
+  "id": "vistavision-generic",
+  "brand": "VistaVision",
+  "name": "VistaVision camera (film, generic)",
+  "modes": [
+   {
+    "name": "VistaVision 8-perf · 6K scan",
+    "w": 6144,
+    "h": 4107,
+    "sw": 37.7,
+    "sh": 25.2
+   }
+  ]
+ }
+]

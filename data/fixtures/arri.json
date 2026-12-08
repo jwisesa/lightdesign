@@ -1,0 +1,367 @@
+[
+ {
+  "id": "arri-skypanel-x21",
+  "brand": "ARRI",
+  "line": "SkyPanel X",
+  "model": "SkyPanel X21",
+  "kind": "panel",
+  "watts": 800,
+  "cct": [
+   1500,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 4800,
+    "distance_m": 10,
+    "modifier": "HyPer Optic (native hard)",
+    "cct": 5600,
+    "beam_deg": 11
+   }
+  ],
+  "size_mm": [
+   738,
+   339,
+   154
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-x/tech-data",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI web page (no page number). 'Max. output' row; 11 deg is the listed hard beam. Size: fixture only."
+ },
+ {
+  "id": "arri-skypanel-x22",
+  "brand": "ARRI",
+  "line": "SkyPanel X",
+  "model": "SkyPanel X22",
+  "kind": "panel",
+  "watts": 1600,
+  "cct": [
+   1500,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 9600,
+    "distance_m": 10,
+    "modifier": "HyPer Optic (native hard)",
+    "cct": 5600,
+    "beam_deg": 11
+   }
+  ],
+  "size_mm": [
+   738,
+   668,
+   154
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-x/tech-data",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI web page (no page number). 'Max. output' row; 11 deg is the listed hard beam. Size: fixture only."
+ },
+ {
+  "id": "arri-skypanel-x23",
+  "brand": "ARRI",
+  "line": "SkyPanel X",
+  "model": "SkyPanel X23",
+  "kind": "panel",
+  "watts": 2400,
+  "cct": [
+   1500,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 14400,
+    "distance_m": 10,
+    "modifier": "HyPer Optic (native hard)",
+    "cct": 5600,
+    "beam_deg": 11
+   }
+  ],
+  "size_mm": [
+   738,
+   1002,
+   154
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-x/tech-data",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI web page (no page number). 'Max. output' row; 11 deg is the listed hard beam. Size: fixture only."
+ },
+ {
+  "id": "arri-skypanel-s60-pro",
+  "brand": "ARRI",
+  "line": "SkyPanel Pro",
+  "model": "SkyPanel S60 Pro",
+  "kind": "panel",
+  "watts": 500,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 647,
+    "distance_m": 5,
+    "modifier": "Standard Diffusion",
+    "cct": 3200,
+    "beam_deg": 103
+   },
+   {
+    "lux": 680,
+    "distance_m": 5,
+    "modifier": "Standard Diffusion",
+    "cct": 5600,
+    "beam_deg": 103
+   },
+   {
+    "lux": 960,
+    "distance_m": 5,
+    "modifier": "Intensifier",
+    "cct": 3200,
+    "beam_deg": 71
+   },
+   {
+    "lux": 1001,
+    "distance_m": 5,
+    "modifier": "Intensifier",
+    "cct": 5600,
+    "beam_deg": 71
+   },
+   {
+    "lux": 659,
+    "distance_m": 5,
+    "modifier": "Lite Diffusion",
+    "cct": 3200,
+    "beam_deg": 105
+   },
+   {
+    "lux": 684,
+    "distance_m": 5,
+    "modifier": "Lite Diffusion",
+    "cct": 5600,
+    "beam_deg": 105
+   },
+   {
+    "lux": 470,
+    "distance_m": 5,
+    "modifier": "Heavy Diffusion",
+    "cct": 3200,
+    "beam_deg": 114
+   },
+   {
+    "lux": 494,
+    "distance_m": 5,
+    "modifier": "Heavy Diffusion",
+    "cct": 5600,
+    "beam_deg": 114
+   }
+  ],
+  "size_mm": null,
+  "mount": "28 mm junior pin",
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-pro/tech-data",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI web page (no page number). Watts is maximum. Only the 645 x 300 mm aperture is given, not fixture size, so size_mm is null."
+ },
+ {
+  "id": "arri-skypanel-s30-c",
+  "brand": "ARRI",
+  "line": "SkyPanel Classic",
+  "model": "SkyPanel S30-C",
+  "kind": "panel",
+  "watts": 200,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   426,
+   507,
+   133
+  ],
+  "mount": "16/28 mm combo pin",
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/tech-data-downloads",
+  "accessed": "2026-12-08",
+  "confidence": "missing",
+  "source_note": "Official ARRI web page (no page number). No lux figure on the page; beam 105 deg. Watts is maximum. Size HxWxL excl. pin (manual yoke)."
+ },
+ {
+  "id": "arri-skypanel-s120-c",
+  "brand": "ARRI",
+  "line": "SkyPanel Classic",
+  "model": "SkyPanel S120-C",
+  "kind": "panel",
+  "watts": 400,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   473,
+   1467,
+   133
+  ],
+  "mount": "28 mm junior pin",
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/tech-data-downloads",
+  "accessed": "2026-12-08",
+  "confidence": "missing",
+  "source_note": "Official ARRI web page (no page number). No lux figure on the page; beam 105 deg. Watts is maximum. Size HxWxL excl. pin (manual yoke)."
+ },
+ {
+  "id": "arri-skypanel-s360-c",
+  "brand": "ARRI",
+  "line": "SkyPanel Classic",
+  "model": "SkyPanel S360-C",
+  "kind": "panel",
+  "watts": 1500,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   1122,
+   1594,
+   203
+  ],
+  "mount": "28 mm junior pin",
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/tech-data-downloads",
+  "accessed": "2026-12-08",
+  "confidence": "missing",
+  "source_note": "Official ARRI web page (no page number). No lux figure on the page; beam 105 deg. Watts is maximum. Size HxWxL excl. pin (manual yoke)."
+ },
+ {
+  "id": "arri-l5-c-plus",
+  "brand": "ARRI",
+  "line": "L-Series Plus",
+  "model": "L5-C Plus",
+  "kind": "fresnel",
+  "watts": 135,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": "16/28 mm combo pin",
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-spotlights/l-series-plus/tech-specs",
+  "accessed": "2026-12-08",
+  "confidence": "missing",
+  "source_note": "Official ARRI web page (no page number). No lux figure in page text. Watts is maximum. Beam 12-46 deg (L7: 12-45)."
+ },
+ {
+  "id": "arri-l7-c-plus",
+  "brand": "ARRI",
+  "line": "L-Series Plus",
+  "model": "L7-C Plus",
+  "kind": "fresnel",
+  "watts": 220,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": "28 mm junior pin",
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-spotlights/l-series-plus/tech-specs",
+  "accessed": "2026-12-08",
+  "confidence": "missing",
+  "source_note": "Official ARRI web page (no page number). No lux figure in page text. Watts is maximum. Beam 12-46 deg (L7: 12-45)."
+ },
+ {
+  "id": "arri-orbiter",
+  "brand": "ARRI",
+  "line": "Orbiter",
+  "model": "Orbiter",
+  "kind": "other",
+  "watts": 500,
+  "cct": [
+   2000,
+   20000
+  ],
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": "28 mm junior pin",
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-spotlights/orbiter/tech-specs",
+  "accessed": "2026-12-08",
+  "confidence": "missing",
+  "source_note": "Official ARRI web page (no page number). No lux figure in page text. Watts is maximum (400 nominal)."
+ },
+ {
+  "id": "arri-omnibar-2",
+  "brand": "ARRI",
+  "line": "Omnibar",
+  "model": "Omnibar 2",
+  "kind": "tube",
+  "watts": 25,
+  "cct": [
+   1700,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   609,
+   44.6,
+   40
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-linear-lights/omnibar/omnibar-tech-data-downloads",
+  "accessed": "2026-12-08",
+  "confidence": "missing",
+  "source_note": "Official ARRI web page (no page number). No lux figure on the page. Size without optics."
+ },
+ {
+  "id": "arri-omnibar-4",
+  "brand": "ARRI",
+  "line": "Omnibar",
+  "model": "Omnibar 4",
+  "kind": "tube",
+  "watts": 50,
+  "cct": [
+   1700,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   1196,
+   44.6,
+   40
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.arri.com/en/lighting/led-linear-lights/omnibar/omnibar-tech-data-downloads",
+  "accessed": "2026-12-08",
+  "confidence": "missing",
+  "source_note": "Official ARRI web page (no page number). No lux figure on the page. Size without optics."
+ }
+]
