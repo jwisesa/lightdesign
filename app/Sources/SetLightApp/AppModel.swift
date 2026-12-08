@@ -153,8 +153,11 @@ final class AppModel {
 
     func save() {
         guard let url = fileURL else { showExporter = true; return }
+        // encode is empty only if a number is not finite: never write that over the file
+        let data = SceneFile.encode(document)
+        guard !data.isEmpty else { errorMessage = "Could not save \(url.lastPathComponent): the scene holds an invalid number."; return }
         do {
-            try SceneFile.encode(document).write(to: url, options: .atomic)
+            try data.write(to: url, options: .atomic)
             savedDocument = document
         } catch {
             errorMessage = "Could not save \(url.lastPathComponent): \(error.localizedDescription)"

@@ -7,7 +7,10 @@ struct SceneJSON: FileDocument {
     var data: Data
     init(data: Data) { self.data = data }
     init(configuration: ReadConfiguration) throws { data = configuration.file.regularFileContents ?? Data() }
-    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper { FileWrapper(regularFileWithContents: data) }
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        guard !data.isEmpty else { throw CocoaError(.fileWriteUnknown) }   // encode failed: write nothing
+        return FileWrapper(regularFileWithContents: data)
+    }
 }
 
 struct ContentView: View {
