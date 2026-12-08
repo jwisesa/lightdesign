@@ -1,0 +1,2091 @@
+{
+ "checked": "2026-12-08",
+ "method": "situs/spec sheet resmi (status 'dicek resmi'), selebihnya ringkasan hasil web search",
+ "series": {
+  "cooke-anamorphic-i-s35": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "25",
+     "t": "2.3"
+    },
+    {
+     "f": "32",
+     "t": "2.3"
+    },
+    {
+     "f": "40",
+     "t": "2.3"
+    },
+    {
+     "f": "50",
+     "t": "2.3"
+    },
+    {
+     "f": "65 Macro",
+     "t": "2.6"
+    },
+    {
+     "f": "75",
+     "t": "2.3"
+    },
+    {
+     "f": "100",
+     "t": "2.3"
+    },
+    {
+     "f": "135",
+     "t": "2.3"
+    },
+    {
+     "f": "180",
+     "t": "2.8"
+    },
+    {
+     "f": "300",
+     "t": "3.5"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Anamorphic-i-S35_Specification_110222.pdf"
+   ]
+  },
+  "cooke-anamorphic-i-ff-plus": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "32",
+     "t": "2.3"
+    },
+    {
+     "f": "40",
+     "t": "2.3"
+    },
+    {
+     "f": "50",
+     "t": "2.3"
+    },
+    {
+     "f": "75",
+     "t": "2.3"
+    },
+    {
+     "f": "85 Macro",
+     "t": "2.8"
+    },
+    {
+     "f": "100",
+     "t": "2.3"
+    },
+    {
+     "f": "135",
+     "t": "2.3"
+    },
+    {
+     "f": "180",
+     "t": "2.3"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Anamorphic-i-Full-Frame_Specification_110222.pdf"
+   ]
+  },
+  "cooke-s4i": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "12",
+     "t": "2"
+    },
+    {
+     "f": "14",
+     "t": "2"
+    },
+    {
+     "f": "16",
+     "t": "2"
+    },
+    {
+     "f": "18",
+     "t": "2"
+    },
+    {
+     "f": "21",
+     "t": "2"
+    },
+    {
+     "f": "25",
+     "t": "2"
+    },
+    {
+     "f": "27",
+     "t": "2"
+    },
+    {
+     "f": "32",
+     "t": "2"
+    },
+    {
+     "f": "35",
+     "t": "2"
+    },
+    {
+     "f": "40",
+     "t": "2"
+    },
+    {
+     "f": "50",
+     "t": "2"
+    },
+    {
+     "f": "65",
+     "t": "2"
+    },
+    {
+     "f": "75",
+     "t": "2"
+    },
+    {
+     "f": "100",
+     "t": "2"
+    },
+    {
+     "f": "135",
+     "t": "2"
+    },
+    {
+     "f": "150",
+     "t": "2"
+    },
+    {
+     "f": "180",
+     "t": "2"
+    },
+    {
+     "f": "300",
+     "t": "2.8"
+    }
+   ],
+   "note": "Spec sheet Cooke versi 110222.",
+   "src": [
+    "https://cookeoptics.com/wp-content/uploads/2021/11/COOKE_S4i_Specification_110222.pdf"
+   ]
+  },
+  "cooke-s7i": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "16",
+     "t": "2"
+    },
+    {
+     "f": "18",
+     "t": "2"
+    },
+    {
+     "f": "21",
+     "t": "2"
+    },
+    {
+     "f": "25",
+     "t": "2"
+    },
+    {
+     "f": "27",
+     "t": "2"
+    },
+    {
+     "f": "32",
+     "t": "2"
+    },
+    {
+     "f": "40",
+     "t": "2"
+    },
+    {
+     "f": "50",
+     "t": "2"
+    },
+    {
+     "f": "65",
+     "t": "2"
+    },
+    {
+     "f": "75",
+     "t": "2"
+    },
+    {
+     "f": "100",
+     "t": "2"
+    },
+    {
+     "f": "135",
+     "t": "2"
+    },
+    {
+     "f": "180",
+     "t": "2"
+    },
+    {
+     "f": "300",
+     "t": "3.3"
+    }
+   ],
+   "note": "Spec sheet Cooke versi 030623. Lensa macro tidak ada di sheet ini.",
+   "src": [
+    "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_S7i_Specification_030623.pdf"
+   ]
+  },
+  "cooke-panchro-i-classic-s35": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "18",
+     "t": "2.2"
+    },
+    {
+     "f": "21",
+     "t": "2.2"
+    },
+    {
+     "f": "25",
+     "t": "2.2"
+    },
+    {
+     "f": "27",
+     "t": "2.2"
+    },
+    {
+     "f": "32",
+     "t": "2.2"
+    },
+    {
+     "f": "40",
+     "t": "2.2"
+    },
+    {
+     "f": "50",
+     "t": "2.2"
+    },
+    {
+     "f": "65 Macro",
+     "t": "2.4"
+    },
+    {
+     "f": "75",
+     "t": "2.2"
+    },
+    {
+     "f": "100",
+     "t": "2.6"
+    },
+    {
+     "f": "135",
+     "t": "2.8"
+    },
+    {
+     "f": "152",
+     "t": "3"
+    }
+   ],
+   "note": "Spec sheet Cooke versi 030623.",
+   "src": [
+    "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Panchro-i-Classic-S35_Specification_030623.pdf"
+   ]
+  },
+  "cooke-panchro-i-classic-ff": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "18",
+     "t": "2.2"
+    },
+    {
+     "f": "21",
+     "t": "2.2"
+    },
+    {
+     "f": "25",
+     "t": "2.2"
+    },
+    {
+     "f": "27",
+     "t": "2.2"
+    },
+    {
+     "f": "32",
+     "t": "2.2"
+    },
+    {
+     "f": "40",
+     "t": "2.2"
+    },
+    {
+     "f": "50",
+     "t": "2.2"
+    },
+    {
+     "f": "65 Macro",
+     "t": "2.4"
+    },
+    {
+     "f": "75",
+     "t": "2.2"
+    },
+    {
+     "f": "100",
+     "t": "2.6"
+    },
+    {
+     "f": "135",
+     "t": "2.8"
+    },
+    {
+     "f": "152",
+     "t": "3"
+    }
+   ],
+   "note": "Spec sheet Cooke versi 030623; 18 mm ditandai bisa berubah.",
+   "src": [
+    "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Panchro-i-Classic-FF_Specification_030623.pdf"
+   ]
+  },
+  "hawk-v-lite-2x": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "28",
+     "t": "2.2"
+    },
+    {
+     "f": "35",
+     "t": "2.2"
+    },
+    {
+     "f": "45",
+     "t": "2.2"
+    },
+    {
+     "f": "55",
+     "t": "2.2"
+    },
+    {
+     "f": "55 Macro",
+     "t": "2.2"
+    },
+    {
+     "f": "65",
+     "t": "2.2"
+    },
+    {
+     "f": "80",
+     "t": "2.2"
+    },
+    {
+     "f": "110",
+     "t": "3"
+    },
+    {
+     "f": "140",
+     "t": "3.5"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.vantagefilm.com/en/products/hawk-anamorphic-lenses/v-lite"
+   ]
+  },
+  "hawk-v-lite-vintage74-2x": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "28",
+     "t": "2.3"
+    },
+    {
+     "f": "35",
+     "t": "2.3"
+    },
+    {
+     "f": "45",
+     "t": "2.3"
+    },
+    {
+     "f": "55",
+     "t": "2.3"
+    },
+    {
+     "f": "55 Macro",
+     "t": "2.3"
+    },
+    {
+     "f": "65",
+     "t": "2.3"
+    },
+    {
+     "f": "80",
+     "t": "2.3"
+    },
+    {
+     "f": "110",
+     "t": "3.1"
+    },
+    {
+     "f": "140",
+     "t": "3.6"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.vantagefilm.com/en/products/hawk-enhanced-flares/hawk-v-lite-vintage74"
+   ]
+  },
+  "hawk-v-plus-2x": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "30",
+     "t": "2.2"
+    },
+    {
+     "f": "35",
+     "t": "2.2"
+    },
+    {
+     "f": "40",
+     "t": "2.2"
+    },
+    {
+     "f": "50",
+     "t": "2.2"
+    },
+    {
+     "f": "65 SCF",
+     "t": "3"
+    },
+    {
+     "f": "75",
+     "t": "2.2"
+    },
+    {
+     "f": "85",
+     "t": "2.2"
+    },
+    {
+     "f": "100",
+     "t": "2.2"
+    },
+    {
+     "f": "120 SCF",
+     "t": "3.5"
+    },
+    {
+     "f": "135",
+     "t": "3"
+    },
+    {
+     "f": "150",
+     "t": "3"
+    },
+    {
+     "f": "45-90",
+     "t": "2.8"
+    },
+    {
+     "f": "80-180",
+     "t": "2.8"
+    }
+   ],
+   "note": "Zoom 30-60 mm muncul di tabel rental 2023 tetapi tidak di halaman zoom 2x.",
+   "src": [
+    "https://www.vantagefilm.com/en/products/hawk-anamorphic-lenses/v-plus",
+    "https://www.vantagefilm.com/en/products/hawk-anamorphic-lenses/zooms"
+   ]
+  },
+  "hawk-c-series-2x": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "40",
+     "t": "2.2"
+    },
+    {
+     "f": "50",
+     "t": "2.2"
+    },
+    {
+     "f": "60",
+     "t": "2.2"
+    },
+    {
+     "f": "75",
+     "t": "2.2"
+    },
+    {
+     "f": "100",
+     "t": "3"
+    },
+    {
+     "f": "100 MKII",
+     "t": "2.8"
+    },
+    {
+     "f": "55-165",
+     "t": "4"
+    }
+   ],
+   "note": "55-165 adalah zoom.",
+   "src": [
+    "https://www.vantagefilm.com/en/products/hawk-anamorphic-lenses/c-series"
+   ]
+  },
+  "hawk-v-lite-1.3x": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "20",
+     "t": "2.2"
+    },
+    {
+     "f": "24",
+     "t": "2.2"
+    },
+    {
+     "f": "28",
+     "t": "2.2"
+    },
+    {
+     "f": "35",
+     "t": "2.2"
+    },
+    {
+     "f": "45",
+     "t": "2.2"
+    },
+    {
+     "f": "55",
+     "t": "2.2"
+    },
+    {
+     "f": "55 Macro",
+     "t": "2.2"
+    },
+    {
+     "f": "65",
+     "t": "2.2"
+    },
+    {
+     "f": "80",
+     "t": "2.2"
+    },
+    {
+     "f": "110",
+     "t": "3"
+    },
+    {
+     "f": "140",
+     "t": "3.5"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.vantagefilm.com/en/products/hawk-1-3x/v-lite"
+   ]
+  },
+  "hawk-v-plus-1.3x-zooms": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "30-60",
+     "t": "2.8"
+    },
+    {
+     "f": "45-90",
+     "t": "2.8"
+    },
+    {
+     "f": "80-180",
+     "t": "2.8"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.vantagefilm.com/en/products/hawk-1-3x/zooms"
+   ]
+  },
+  "hawk65-1.3x": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "35",
+     "t": "2.2"
+    },
+    {
+     "f": "45",
+     "t": "2.2"
+    },
+    {
+     "f": "50",
+     "t": "2.2"
+    },
+    {
+     "f": "60",
+     "t": "2.2"
+    },
+    {
+     "f": "70",
+     "t": "2.2"
+    },
+    {
+     "f": "80",
+     "t": "2.8"
+    },
+    {
+     "f": "95",
+     "t": "2.8"
+    },
+    {
+     "f": "120",
+     "t": "2.8"
+    },
+    {
+     "f": "150",
+     "t": "2.8"
+    }
+   ],
+   "note": "Varian lama: 40 mm dan 65 mm Macro.",
+   "src": [
+    "https://www.vantagefilm.com/en/products/hawk-1-3x/hawk65"
+   ]
+  },
+  "arri-zeiss-master-anamorphic": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "28",
+     "t": "1.9"
+    },
+    {
+     "f": "35",
+     "t": "1.9"
+    },
+    {
+     "f": "40",
+     "t": "1.9"
+    },
+    {
+     "f": "50",
+     "t": "1.9"
+    },
+    {
+     "f": "60",
+     "t": "1.9"
+    },
+    {
+     "f": "75",
+     "t": "1.9"
+    },
+    {
+     "f": "100",
+     "t": "1.9"
+    },
+    {
+     "f": "135",
+     "t": "1.9"
+    },
+    {
+     "f": "180",
+     "t": "2.8"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.arri.com/en/cine-lenses/arri-zeiss-fujinon-lenses/master-anamorphics/arri-master-anamorphic-technical-data"
+   ]
+  },
+  "arri-signature-prime": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "12",
+     "t": "1.8"
+    },
+    {
+     "f": "15",
+     "t": "1.8"
+    },
+    {
+     "f": "18",
+     "t": "1.8"
+    },
+    {
+     "f": "21",
+     "t": "1.8"
+    },
+    {
+     "f": "25",
+     "t": "1.8"
+    },
+    {
+     "f": "29",
+     "t": "1.8"
+    },
+    {
+     "f": "35",
+     "t": "1.8"
+    },
+    {
+     "f": "40",
+     "t": "1.8"
+    },
+    {
+     "f": "47",
+     "t": "1.8"
+    },
+    {
+     "f": "58",
+     "t": "1.8"
+    },
+    {
+     "f": "75",
+     "t": "1.8"
+    },
+    {
+     "f": "95",
+     "t": "1.8"
+    },
+    {
+     "f": "125",
+     "t": "1.8"
+    },
+    {
+     "f": "150",
+     "t": "1.8"
+    },
+    {
+     "f": "200",
+     "t": "2.5"
+    },
+    {
+     "f": "280",
+     "t": "2.8"
+    }
+   ],
+   "note": "Brosur ARRI.",
+   "src": [
+    "https://www.arri.com/resource/blob/225644/19851d0ec1bdff88d86e254dd71f34f3/signature-brochure-data.pdf"
+   ]
+  },
+  "zeiss-supreme-prime": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "15",
+     "t": "1.8"
+    },
+    {
+     "f": "18",
+     "t": "1.5"
+    },
+    {
+     "f": "21",
+     "t": "1.5"
+    },
+    {
+     "f": "25",
+     "t": "1.5"
+    },
+    {
+     "f": "29",
+     "t": "1.5"
+    },
+    {
+     "f": "35",
+     "t": "1.5"
+    },
+    {
+     "f": "40",
+     "t": "1.5"
+    },
+    {
+     "f": "50",
+     "t": "1.5"
+    },
+    {
+     "f": "65",
+     "t": "1.5"
+    },
+    {
+     "f": "85",
+     "t": "1.5"
+    },
+    {
+     "f": "100",
+     "t": "1.5"
+    },
+    {
+     "f": "135",
+     "t": "1.5"
+    },
+    {
+     "f": "150",
+     "t": "1.8"
+    },
+    {
+     "f": "200",
+     "t": "2.2"
+    }
+   ],
+   "note": "150 dan 200 mm dari presentasi Zeiss lama.",
+   "src": [
+    "https://Zeiss.com/cine/supremeprime",
+    "https://www.slideshare.net/slideshow/zeiss-presentation-using-full-frame-camera-lenses/232069182"
+   ]
+  },
+  "zeiss-master-prime": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "12",
+     "t": "1.3"
+    },
+    {
+     "f": "14",
+     "t": "1.3"
+    },
+    {
+     "f": "16",
+     "t": "1.3"
+    },
+    {
+     "f": "18",
+     "t": "1.3"
+    },
+    {
+     "f": "21",
+     "t": "1.3"
+    },
+    {
+     "f": "25",
+     "t": "1.3"
+    },
+    {
+     "f": "27",
+     "t": "1.3"
+    },
+    {
+     "f": "32",
+     "t": "1.3"
+    },
+    {
+     "f": "35",
+     "t": "1.3"
+    },
+    {
+     "f": "40",
+     "t": "1.3"
+    },
+    {
+     "f": "50",
+     "t": "1.3"
+    },
+    {
+     "f": "65",
+     "t": "1.3"
+    },
+    {
+     "f": "75",
+     "t": "1.3"
+    },
+    {
+     "f": "100",
+     "t": "1.3"
+    },
+    {
+     "f": "135",
+     "t": "1.3"
+    },
+    {
+     "f": "150",
+     "t": "1.3"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.zeiss.com/consumer-products/int/cinematography/master-prime-lenses.html"
+   ]
+  },
+  "zeiss-cp3": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "15",
+     "t": "2.9"
+    },
+    {
+     "f": "18",
+     "t": "2.9"
+    },
+    {
+     "f": "21",
+     "t": "2.9"
+    },
+    {
+     "f": "25",
+     "t": "2.1"
+    },
+    {
+     "f": "28",
+     "t": "2.1"
+    },
+    {
+     "f": "35",
+     "t": "2.1"
+    },
+    {
+     "f": "50",
+     "t": "2.1"
+    },
+    {
+     "f": "85",
+     "t": "2.1"
+    },
+    {
+     "f": "100",
+     "t": "2.1"
+    },
+    {
+     "f": "135",
+     "t": "2.1"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.zeiss.com/cine/cp3"
+   ]
+  },
+  "panavision-ultra-panatar-ii": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "35",
+     "t": "2.8"
+    },
+    {
+     "f": "40",
+     "t": "2.8"
+    },
+    {
+     "f": "50",
+     "t": "2.8"
+    },
+    {
+     "f": "65",
+     "t": "2.8"
+    },
+    {
+     "f": "85",
+     "t": "2.8"
+    },
+    {
+     "f": "100",
+     "t": "2.8"
+    },
+    {
+     "f": "135",
+     "t": "2.8"
+    },
+    {
+     "f": "180",
+     "t": "2.8"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.panavision.com/camera-and-optics/optics/product-detail/ultra-panatar-ii"
+   ]
+  },
+  "fujinon-premista": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "19-45",
+     "t": "2.9"
+    },
+    {
+     "f": "28-100",
+     "t": "2.9"
+    },
+    {
+     "f": "80-250",
+     "t": "2.9-3.5"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.afcinema.com/IMG/pdf/8/f/1/premista_range-2.pdf"
+   ]
+  },
+  "sigma-cine-ff-high-speed": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "14",
+     "t": "2"
+    },
+    {
+     "f": "20",
+     "t": "1.5"
+    },
+    {
+     "f": "24",
+     "t": "1.5"
+    },
+    {
+     "f": "28",
+     "t": "1.5"
+    },
+    {
+     "f": "35",
+     "t": "1.5"
+    },
+    {
+     "f": "40",
+     "t": "1.5"
+    },
+    {
+     "f": "50",
+     "t": "1.5"
+    },
+    {
+     "f": "65",
+     "t": "1.5"
+    },
+    {
+     "f": "85",
+     "t": "1.5"
+    },
+    {
+     "f": "105",
+     "t": "1.5"
+    },
+    {
+     "f": "135",
+     "t": "2"
+    }
+   ],
+   "note": "Dari daftar lini di situs Sigma.",
+   "src": [
+    "https://www.sigma-global.com/en/cine-lenses/"
+   ]
+  },
+  "tokina-vista": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "18",
+     "t": "1.5"
+    },
+    {
+     "f": "21",
+     "t": "1.5"
+    },
+    {
+     "f": "25",
+     "t": "1.5"
+    },
+    {
+     "f": "29",
+     "t": "1.5"
+    },
+    {
+     "f": "35",
+     "t": "1.5"
+    },
+    {
+     "f": "40",
+     "t": "1.5"
+    },
+    {
+     "f": "50",
+     "t": "1.5"
+    },
+    {
+     "f": "65",
+     "t": "1.5"
+    },
+    {
+     "f": "85",
+     "t": "1.5"
+    },
+    {
+     "f": "105",
+     "t": "1.5"
+    },
+    {
+     "f": "135",
+     "t": "1.5"
+    }
+   ],
+   "note": "Vista Prime. Vista ONE tidak ada di situs resmi saat dicek.",
+   "src": [
+    "https://www.tokinacinema.com/vista-prime-t15"
+   ]
+  },
+  "dzofilm-vespid": {
+   "status": "P",
+   "lenses": [
+    {
+     "f": "12",
+     "t": "2.8"
+    },
+    {
+     "f": "16",
+     "t": null
+    },
+    {
+     "f": "21",
+     "t": null
+    },
+    {
+     "f": "25",
+     "t": "2.1"
+    },
+    {
+     "f": "35",
+     "t": "2.1"
+    },
+    {
+     "f": "40",
+     "t": null
+    },
+    {
+     "f": "50",
+     "t": "2.1"
+    },
+    {
+     "f": "75",
+     "t": "2.1"
+    },
+    {
+     "f": "90 Macro",
+     "t": "2.8"
+    },
+    {
+     "f": "100",
+     "t": "2.1"
+    },
+    {
+     "f": "125",
+     "t": "2.1"
+    }
+   ],
+   "note": "Focal length dari situs resmi; T-stop dari sumber berita.",
+   "src": [
+    "https://dzofilm.com/en/lens/prime/vespid-prime",
+    "https://theasc.com/article/dzofilm-launches-2-lens-series-completes-vespid-line/",
+    "https://nofilmschool.com/dzofilm-vespid-primes"
+   ]
+  },
+  "dzofilm-arcana-1.5x": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "32",
+     "t": "2.1"
+    },
+    {
+     "f": "45",
+     "t": "2.1"
+    },
+    {
+     "f": "75",
+     "t": "2.1"
+    }
+   ],
+   "note": "Set awal.",
+   "src": [
+    "https://dzofilm.com/en/products/arcana"
+   ]
+  },
+  "dzofilm-pavo-2x": {
+   "status": "P",
+   "lenses": [
+    {
+     "f": "28",
+     "t": "2.1"
+    },
+    {
+     "f": "32",
+     "t": "2.1"
+    },
+    {
+     "f": "40",
+     "t": "2.1"
+    },
+    {
+     "f": "55",
+     "t": "2.1"
+    },
+    {
+     "f": "65 Macro",
+     "t": "2.8"
+    },
+    {
+     "f": "75",
+     "t": "2.1"
+    },
+    {
+     "f": "100",
+     "t": "2.4"
+    },
+    {
+     "f": "135",
+     "t": "2.5"
+    },
+    {
+     "f": "180",
+     "t": "2.8"
+    }
+   ],
+   "note": "Focal length dari situs resmi; T-stop dari sumber berita. 100 mm: pengumuman resmi 2023 menyiratkan T2.1, sumber lain T2.4.",
+   "src": [
+    "https://dzofilm.com/en/lens/anamorphic/pavo",
+    "https://cined.com/dzofilm-pavo-2x-anamorphic-lens-series-officially-released",
+    "https://theasc.com/articles/dzofilm-adds-3-lenses-nbsp-to-pavo-line"
+   ]
+  },
+  "sirui-jupiter-28-85": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "28-85",
+     "t": "3.2"
+    }
+   ],
+   "note": "Dari nama produk di database.",
+   "src": [
+    "https://cf.sirui.com/lens/Product/jupiter"
+   ]
+  },
+  "sirui-jupiter-primes": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "24",
+     "t": "2"
+    },
+    {
+     "f": "35",
+     "t": "2"
+    },
+    {
+     "f": "50",
+     "t": "2"
+    },
+    {
+     "f": "75",
+     "t": "2.8"
+    },
+    {
+     "f": "100",
+     "t": "2.8"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.adorama.com/sirui-jupiter-series-macro-cine-5-lens-kit/p/sit5setef"
+   ]
+  },
+  "sirui-nightwalker": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "16",
+     "t": "1.2"
+    },
+    {
+     "f": "24",
+     "t": "1.2"
+    },
+    {
+     "f": "35",
+     "t": "1.2"
+    },
+    {
+     "f": "55",
+     "t": "1.2"
+    },
+    {
+     "f": "75",
+     "t": "1.2"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://store.sirui.com/products/night-walker-t1-2-s35-cine-lens-series"
+   ]
+  },
+  "sirui-venus-1.6x": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "35",
+     "t": "2.9"
+    },
+    {
+     "f": "50",
+     "t": "2.9"
+    },
+    {
+     "f": "75",
+     "t": "2.9"
+    },
+    {
+     "f": "100",
+     "t": "2.9"
+    },
+    {
+     "f": "150",
+     "t": "2.9"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.ducloslenses.com/products/venus-anamorphic-50mm-t2-9"
+   ]
+  },
+  "sirui-saturn-1.6x": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "35",
+     "t": "2.9"
+    },
+    {
+     "f": "50",
+     "t": "2.9"
+    },
+    {
+     "f": "75",
+     "t": "2.9"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.bhphotovideo.com/c/product/1994709-REG/sirui_st2_3sl_saturn_v2_t2_9_1_6x.html"
+   ]
+  },
+  "slr-magic-anamorphot-cine-1.33x": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "35",
+     "t": "2.4"
+    },
+    {
+     "f": "50",
+     "t": "2.8"
+    },
+    {
+     "f": "70",
+     "t": "4"
+    }
+   ],
+   "note": "35 mm hanya S35/APS-C.",
+   "src": [
+    "https://www.slrmagic.com/133xanamorphotcine"
+   ]
+  },
+  "atlas-orion-2x": {
+   "status": "K",
+   "lenses": [
+    {
+     "f": "18",
+     "t": null
+    },
+    {
+     "f": "21",
+     "t": null
+    },
+    {
+     "f": "25",
+     "t": null
+    },
+    {
+     "f": "32",
+     "t": null
+    },
+    {
+     "f": "40",
+     "t": null
+    },
+    {
+     "f": "50",
+     "t": null
+    },
+    {
+     "f": "65",
+     "t": null
+    },
+    {
+     "f": "80",
+     "t": null
+    },
+    {
+     "f": "100",
+     "t": null
+    },
+    {
+     "f": "200",
+     "t": null
+    }
+   ],
+   "note": "T-stop sangat berbeda antar sumber (sekitar T2 sampai T3.2), jadi tidak diisi. Situs resmi tidak bisa dibaca (dibatasi/404).",
+   "src": [
+    "https://www.atlaslensco.com/orion-series/"
+   ]
+  },
+  "atlas-mercury-1.5x": {
+   "status": "S",
+   "lenses": [
+    {
+     "f": "24",
+     "t": "2.2"
+    },
+    {
+     "f": "36",
+     "t": "2.2"
+    },
+    {
+     "f": "42",
+     "t": "2.2"
+    },
+    {
+     "f": "54",
+     "t": "2.2"
+    },
+    {
+     "f": "72",
+     "t": "2.2"
+    },
+    {
+     "f": "27",
+     "t": null
+    },
+    {
+     "f": "32",
+     "t": null
+    },
+    {
+     "f": "95",
+     "t": null
+    },
+    {
+     "f": "138",
+     "t": null
+    }
+   ],
+   "note": "Situs resmi tidak bisa dibaca (dibatasi).",
+   "src": [
+    "https://atlaslensco.com/mercury-series-6-lens-set-36-42-54-72-95-138"
+   ]
+  },
+  "laowa-nanomorph-lf-1.5x": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "32",
+     "t": "2.9"
+    },
+    {
+     "f": "42",
+     "t": "2.9"
+    },
+    {
+     "f": "55",
+     "t": "2.9"
+    },
+    {
+     "f": "85",
+     "t": "2.9"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://laowacine.com/product/nanomorph-lf-1-5x-anamorphic-series/"
+   ]
+  },
+  "laowa-proteus-2x": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "35",
+     "t": "2"
+    },
+    {
+     "f": "45",
+     "t": "2"
+    },
+    {
+     "f": "60",
+     "t": "2"
+    },
+    {
+     "f": "85",
+     "t": "2"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.newsshooter.com/2023/07/02/laowa-proteus-2x-anamorphic-series-review/"
+   ]
+  },
+  "laowa-ranger-ff-zooms": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "16-30",
+     "t": "2.9"
+    },
+    {
+     "f": "28-75",
+     "t": "2.9"
+    },
+    {
+     "f": "75-180",
+     "t": "2.9"
+    }
+   ],
+   "note": "Tersedia versi Standard dan Lite.",
+   "src": [
+    "https://laowacine.com/product/laowa-ranger-compact-cine-zoom-series"
+   ]
+  },
+  "blazar-remus-1.5x": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "33",
+     "t": "1.8"
+    },
+    {
+     "f": "35",
+     "t": "1.6"
+    },
+    {
+     "f": "45",
+     "t": "2"
+    },
+    {
+     "f": "50",
+     "t": "2"
+    },
+    {
+     "f": "65",
+     "t": "2"
+    },
+    {
+     "f": "85",
+     "t": "2.8"
+    },
+    {
+     "f": "100",
+     "t": "2.8"
+    },
+    {
+     "f": "125",
+     "t": "4"
+    }
+   ],
+   "note": "35 mm hanya S35. Remus II (seri terpisah): 50 mm T2.4.",
+   "src": [
+    "https://blazarlens.com/specs/"
+   ]
+  },
+  "blazar-remus-35mm-1.5x": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "35",
+     "t": "1.6"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.newsshooter.com/2024/07/01/blazar-remus-s35-35mm-t1-6-1-5x-anamorphic-lens-review/"
+   ]
+  },
+  "blazar-great-joy-1.8x": {
+   "status": "K",
+   "lenses": [
+    {
+     "f": "35",
+     "t": "2.9"
+    },
+    {
+     "f": "50",
+     "t": "2.9"
+    },
+    {
+     "f": "85",
+     "t": "2.9"
+    }
+   ],
+   "note": "Satu artikel menulis 85 mm T2.8. Tidak ada di situs resmi Blazar.",
+   "src": [
+    "https://nofilmschool.com/great-joy-rounds-out-its-budget-anamorphic-line-85mm-t29-18x-lens"
+   ]
+  },
+  "vazen-1.8x-ff": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "50",
+     "t": "2.1"
+    },
+    {
+     "f": "85",
+     "t": "2.8"
+    }
+   ],
+   "note": "Vazen 28 T2.2, 40 T2, 65 T2 adalah versi MFT, bukan FF.",
+   "src": [
+    "https://www.newsshooter.com/2021/10/04/vazen-50mm-t2-1-1-8x-anamorphic-lens-review/"
+   ]
+  },
+  "angenieux-optimo-anamorphic-2x": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "30-72",
+     "t": "4"
+    },
+    {
+     "f": "56-152",
+     "t": "4"
+    }
+   ],
+   "note": "Seri lain: 44-440 dan 42-420 T4.5.",
+   "src": [
+    "https://www.abelcine.com/rent/lenses-accessories/cine-lenses/angenieux-anamorphic-zooms"
+   ]
+  },
+  "angenieux-optimo-ultra-12x-s35": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "24-290",
+     "t": "2.8"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.abelcine.com/buy/lenses-accessories/cine-lenses/angenieux-24-290mm-optimo-ultra-12x-zoom-s35-u35-pl-mount-1"
+   ]
+  },
+  "angenieux-optimo-ultra-12x-ff": {
+   "status": "S",
+   "lenses": [
+    {
+     "f": "?",
+     "t": "4.2"
+    }
+   ],
+   "note": "Satu sumber menyebut T4.2 di full frame; rentang focal length konfigurasi FF/VV tidak ditemukan. Situs resmi gagal diakses (sertifikat).",
+   "src": [
+    "https://nofilmschool.com/2018/04/angenieux-optimo-ultra-12x-zoom-lens"
+   ]
+  },
+  "angenieux-optimo-24-290": {
+   "status": "S",
+   "lenses": [
+    {
+     "f": "24-290",
+     "t": "2.8"
+    }
+   ],
+   "note": "T-stop disamakan dari data Ultra 12x S35; lensa versi lama ini belum dicek tersendiri. Situs resmi gagal diakses (sertifikat).",
+   "src": [
+    "https://www.afcinema.com/IMG/pdf/8/4/7/24_290_product_sheet.pdf"
+   ]
+  },
+  "angenieux-ez-s35": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "30-90",
+     "t": "2"
+    },
+    {
+     "f": "15-40",
+     "t": "2"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.fdtimes.com/2016/09/06/angenieux-type-ez/"
+   ]
+  },
+  "angenieux-ez-ff": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "45-135",
+     "t": "3"
+    },
+    {
+     "f": "22-60",
+     "t": "3"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.fdtimes.com/2016/09/06/angenieux-type-ez/"
+   ]
+  },
+  "leitz-summilux-c": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "16",
+     "t": "1.4"
+    },
+    {
+     "f": "18",
+     "t": "1.4"
+    },
+    {
+     "f": "21",
+     "t": "1.4"
+    },
+    {
+     "f": "25",
+     "t": "1.4"
+    },
+    {
+     "f": "29",
+     "t": "1.4"
+    },
+    {
+     "f": "35",
+     "t": "1.4"
+    },
+    {
+     "f": "40",
+     "t": "1.4"
+    },
+    {
+     "f": "50",
+     "t": "1.4"
+    },
+    {
+     "f": "65",
+     "t": "1.4"
+    },
+    {
+     "f": "75",
+     "t": "1.4"
+    },
+    {
+     "f": "100",
+     "t": "1.4"
+    },
+    {
+     "f": "135",
+     "t": "1.4"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://leitz-cine.com/product/summilux-c"
+   ]
+  },
+  "leitz-summicron-c": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "15",
+     "t": "2"
+    },
+    {
+     "f": "18",
+     "t": "2"
+    },
+    {
+     "f": "21",
+     "t": "2"
+    },
+    {
+     "f": "25",
+     "t": "2"
+    },
+    {
+     "f": "29",
+     "t": "2"
+    },
+    {
+     "f": "35",
+     "t": "2"
+    },
+    {
+     "f": "40",
+     "t": "2"
+    },
+    {
+     "f": "50",
+     "t": "2"
+    },
+    {
+     "f": "75",
+     "t": "2"
+    },
+    {
+     "f": "100",
+     "t": "2"
+    },
+    {
+     "f": "135",
+     "t": "2"
+    }
+   ],
+   "note": "Produksi sudah dihentikan.",
+   "src": [
+    "https://www.leitz-cine.com/summicron-c"
+   ]
+  },
+  "leica-thalia": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "24",
+     "t": "3.6"
+    },
+    {
+     "f": "30",
+     "t": "2.9"
+    },
+    {
+     "f": "35",
+     "t": "2.6"
+    },
+    {
+     "f": "45",
+     "t": "2.9"
+    },
+    {
+     "f": "55",
+     "t": "2.8"
+    },
+    {
+     "f": "70",
+     "t": "2.6"
+    },
+    {
+     "f": "100",
+     "t": "2.2"
+    },
+    {
+     "f": "120",
+     "t": "2.6"
+    },
+    {
+     "f": "180",
+     "t": "3.6"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.tvbeurope.com/?p=4152"
+   ]
+  },
+  "canon-cn-e-primes": {
+   "status": "K",
+   "lenses": [
+    {
+     "f": "14",
+     "t": "3.1"
+    },
+    {
+     "f": "20",
+     "t": "1.5"
+    },
+    {
+     "f": "24",
+     "t": "1.5"
+    },
+    {
+     "f": "35",
+     "t": "1.5"
+    },
+    {
+     "f": "50",
+     "t": "1.3"
+    },
+    {
+     "f": "85",
+     "t": "1.3"
+    },
+    {
+     "f": "135",
+     "t": "2.2"
+    }
+   ],
+   "note": "Sumber mencampur nama CN-E dan Sumire; perlu dicek di situs Canon. Situs resmi menolak akses (403).",
+   "src": [
+    "https://www.canon-europe.com/lenses/cn-e-cinema-lenses"
+   ]
+  },
+  "samyang-xeen-cf": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "16",
+     "t": "2.6"
+    },
+    {
+     "f": "24",
+     "t": "1.5"
+    },
+    {
+     "f": "35",
+     "t": "1.5"
+    },
+    {
+     "f": "50",
+     "t": "1.5"
+    },
+    {
+     "f": "85",
+     "t": "1.5"
+    },
+    {
+     "f": "135",
+     "t": "2.2"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://theasc.com/articles/rokinon-grows-xeen-cf-line"
+   ]
+  },
+  "nisi-athena-prime": {
+   "status": "L",
+   "lenses": [
+    {
+     "f": "14",
+     "t": "2.4"
+    },
+    {
+     "f": "18",
+     "t": "2.2"
+    },
+    {
+     "f": "25",
+     "t": "1.9"
+    },
+    {
+     "f": "35",
+     "t": "1.9"
+    },
+    {
+     "f": "40",
+     "t": "1.9"
+    },
+    {
+     "f": "50",
+     "t": "1.9"
+    },
+    {
+     "f": "85",
+     "t": "1.9"
+    },
+    {
+     "f": "135",
+     "t": "2.2"
+    }
+   ],
+   "note": "",
+   "src": [
+    "https://www.newsshooter.com/2024/04/15/nisi-18mm-t2-2-40mm-t1-9-135mm-t2-2-athena-primes-first-look/"
+   ]
+  },
+  "meike-s35-cine-prime": {
+   "status": "R",
+   "lenses": [
+    {
+     "f": "12",
+     "t": "2.5"
+    },
+    {
+     "f": "18",
+     "t": "2.1"
+    },
+    {
+     "f": "25",
+     "t": "2.1"
+    },
+    {
+     "f": "35",
+     "t": "2.1"
+    },
+    {
+     "f": "50",
+     "t": "2.1"
+    },
+    {
+     "f": "75",
+     "t": "2.1"
+    },
+    {
+     "f": "100",
+     "t": "2.1"
+    }
+   ],
+   "note": "Halaman resmi terpotong; mungkin masih ada lensa lain (sumber lain menyebut 105 mm).",
+   "src": [
+    "https://meikeglobal.com/collections/super-35-frame"
+   ]
+  },
+  "meike-ff-prime": {
+   "status": "P",
+   "lenses": [
+    {
+     "f": "16",
+     "t": "2.5"
+    },
+    {
+     "f": "24",
+     "t": "2.1"
+    },
+    {
+     "f": "35",
+     "t": "2.1"
+    },
+    {
+     "f": "50",
+     "t": "2.1"
+    },
+    {
+     "f": "85",
+     "t": "2.1"
+    },
+    {
+     "f": "105",
+     "t": null
+    },
+    {
+     "f": "135",
+     "t": "2.4"
+    }
+   ],
+   "note": "Focal length dari situs resmi; T-stop dari sumber berita.",
+   "src": [
+    "https://meikeglobal.com/",
+    "https://www.cined.com/meike-135mm-t2-4-full-frame-cine-prime-released/"
+   ]
+  }
+ }
+}

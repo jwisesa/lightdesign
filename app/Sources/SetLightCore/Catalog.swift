@@ -49,6 +49,39 @@ private struct RawLens: Decodable {
     }
 }
 
+/// data/desqueeze/lens-focals.json: focal lengths and T-stops per series id.
+private struct FocalFile: Decodable {
+    struct Series: Decodable {
+        struct Lens: Decodable { var f: String?; var t: String? }
+        var status: String?; var lenses: [Lens]; var src: [String]?
+    }
+    var checked: String?; var series: [String: Series]
+}
+
+private extension LensSeries {
+    /// A value the file does not give ("?", null) keeps what the series name said, still flagged ASSUMED.
+    mutating func apply(_ data: FocalFile.Series, checked: String) {
+        var focals: Set<Double> = [], stops: [Double: Double] = [:], unknownStop = false
+        for lens in data.lenses {
+            let ends = (lens.f ?? "").prefix { "0123456789.-".contains($0) }.split(separator: "-").compactMap { Double($0) }
+            guard let a = ends.first, a > 0 else { continue }
+            let b = max(ends.last ?? a, a)   // zoom: both ends plus common values inside
+            let mm = Set([a, b] + [18, 25, 35, 50, 85, 135, 180].filter { $0 > a && $0 < b })
+            focals.formUnion(mm)
+            let t = (lens.t ?? "").split(separator: "-").compactMap { Double($0) }.filter { $0 > 0 }
+            if t.isEmpty { unknownStop = true; continue }
+            // A ramping zoom "2.9-3.5": the slower stop at the long end only.
+            for f in mm { let stop = f == b && b > a ? t.last! : t.first!; stops[f] = min(stops[f] ?? stop, stop) }
+        }
+        if !focals.isEmpty { focalsMm = focals.sorted(); focalsAssumed = false }
+        if let widest = stops.values.min() { tStop = widest; stopsByFocal = stops; tStopAssumed = unknownStop }
+        let status = ["R": "checked against maker", "K": "focal lengths from maker, T-stops not checked",
+                      "L": "from web sources, not checked against maker", "P": "partial", "S": "sources disagree"][data.status ?? ""]
+        dataStatus = status.map { "\($0) (\(checked))" }
+        sourceUrl = data.src?.first ?? sourceUrl
+    }
+}
+
 /// An entry of data/lenses.json: our own generic series.
 private struct GenericLens: Decodable {
     var id: String; var name: String; var focalsMm: [Double]; var tStop: Double
@@ -152,8 +185,19 @@ public extension Catalog {
         let genericFile = "lenses.json"
         let generic = FileManager.default.fileExists(atPath: dataDir.appending(path: genericFile).path)
             ? readArray(GenericLens.self, dataDir.appending(path: genericFile), file: genericFile, &issues).map(\.series) : []
-        let lenses = [LensSeries.generic] + (generic.filter { $0.id != LensSeries.generic.id }
-            + readArray(RawLens.self, dataDir.appending(path: lensFile), file: lensFile, &issues).map(\.series)).map(\.withoutSphericalFalloff)
+        var database = readArray(RawLens.self, dataDir.appending(path: lensFile), file: lensFile, &issues).map(\.series)
+        let focalFile = "desqueeze/lens-focals.json"
+        let focalURL = dataDir.appending(path: focalFile)
+        if FileManager.default.fileExists(atPath: focalURL.path) {
+            if let file = (try? Data(contentsOf: focalURL)).flatMap({ try? JSONDecoder().decode(FocalFile.self, from: $0) }) {
+                for i in database.indices {
+                    if let series = file.series[database[i].id] { database[i].apply(series, checked: file.checked ?? "date unknown") }
+                }
+            } else {
+                issues.append(CatalogIssue(file: focalFile, message: "unreadable, focal lengths and T-stops stay ASSUMED"))
+            }
+        }
+        let lenses = [LensSeries.generic] + (generic.filter { $0.id != LensSeries.generic.id } + database).map(\.withoutSphericalFalloff)
         let characters = CharacterAsset.load(dir: dataDir.appending(path: "characters"), &issues)
         var catalog = Catalog(fixtures: fixtures, cameras: cameras, lenses: lenses, issues: issues)
         catalog.characters = characters

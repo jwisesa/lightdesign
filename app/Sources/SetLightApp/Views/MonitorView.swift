@@ -106,7 +106,7 @@ struct MonitorView: View {
                         item("Squeeze", "\(squeeze.formatted())x", help: "Monitor shows the desqueezed picture")
                     }
                     item("Focal", num(camera.focalMm, 0), "mm")
-                    item("T", camera.tStop.formatted(), help: model.lens?.tStopAssumed ?? false ? "Widest T-stop of this series is ASSUMED" : "")
+                    item("T", camera.tStop.formatted(), help: model.lens?.tStopAssumed ?? false ? "Some or all T-stops of this series are ASSUMED" : "")
                     item("Shutter", num(camera.shutterAngleDeg, 1), "°",
                          help: "1/\(num(1 / shutter, 0)) s at \(camera.fps.formatted()) fps")
                     item("ISO", num(camera.iso, 0))

@@ -63,7 +63,7 @@ public enum SceneFile {
         if let lens = c.lenses.first {
             rig.lensId = lens.id
             rig.focalMm = lens.focalsMm.contains(50) ? 50 : (lens.focalsMm.first ?? 50)
-            rig.tStop = max(lens.tStop, 2.8)
+            rig.tStop = max(lens.widest(atMm: rig.focalMm), 2.8)
         }
         var character = Mannequin(position: SIMD3(0, 0, -0.5))
         // A textured adult when the data folder has one, else the mannequin.

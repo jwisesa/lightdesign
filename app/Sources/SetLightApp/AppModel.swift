@@ -441,7 +441,7 @@ final class AppModel {
         if !lens.focalsMm.contains(camera.focalMm) {
             camera.focalMm = lens.focalsMm.min { abs($0 - camera.focalMm) < abs($1 - camera.focalMm) } ?? camera.focalMm
         }
-        camera.tStop = max(camera.tStop, lens.tStop)
+        camera.tStop = max(camera.tStop, lens.widest(atMm: camera.focalMm))
         document.camera = camera
     }
 

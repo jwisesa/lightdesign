@@ -436,4 +436,12 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
         #expect(a?.squeeze == 2 && a?.focalsMm == [40, 50, 75, 100] && a?.tStop == 2.8 && a?.status == "generic")
         #expect(c.lenses.first == LensSeries.generic && c.lenses.filter { $0.id == LensSeries.generic.id }.count == 1)
     }
+
+    @Test func focalLengthsAndStopsFromTheDatabase() throws {
+        let data = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appending(path: "../../../data").standardized
+        let c = Catalog.load(dataDir: data)
+        let s4 = try #require(c.lenses.first { $0.id == "cooke-s4i" })
+        #expect(s4.focalsMm.first == 12 && s4.focalsMm.last == 300 && !s4.focalsAssumed && !s4.tStopAssumed)
+        #expect(s4.widest(atMm: 50) == 2 && s4.widest(atMm: 300) == 2.8 && s4.tStop == 2)
+    }
 }

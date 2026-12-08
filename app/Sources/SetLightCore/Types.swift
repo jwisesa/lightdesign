@@ -93,6 +93,9 @@ public struct LensSeries: Hashable, Sendable, Identifiable {
     public var imageCircleMm: Double?                     // nil = unknown, no coverage check
     public var format: String?; public var kind: String?; public var note: String?; public var sourceUrl: String?
     public var focalsAssumed = false, tStopAssumed = false
+    public var stopsByFocal: [Double: Double] = [:]       // widest T per focal length; empty = `tStop` for all
+    public var dataStatus: String?                        // how far the focal and T-stop list was checked
+    public func widest(atMm focal: Double) -> Double { stopsByFocal[focal] ?? tStop }
     public var apertureBlades: Int?                       // nil = round
     public var bladeRotationDeg: Double?
     public var vignetteCornerStops: Double?               // wide open, negative; nil = natural cos⁴ falloff (ASSUMED thin lens); the catalog sets 0 (none) on spherical lenses without data

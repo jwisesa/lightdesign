@@ -296,8 +296,13 @@ private struct CameraSections: View {
                 Picker("Focal length", selection: rig.focalMm) {
                     ForEach(Set(lens.focalsMm + [model.document.camera.focalMm]).sorted(), id: \.self) { Text("\(num($0, 0)) mm").tag($0) }
                 }
+                .onChange(of: model.document.camera.focalMm) { _, focal in
+                    let widest = lens.widest(atMm: focal)
+                    if model.document.camera.tStop < widest { model.document.camera.tStop = widest }
+                }
                 if lens.focalsAssumed { assumed("Focal lengths ASSUMED: generic set") }
-                if lens.tStopAssumed { assumed("Widest T\(lens.tStop.formatted()) ASSUMED") }
+                if lens.tStopAssumed { assumed("Some or all T-stops of this series ASSUMED") }
+                if let status = lens.dataStatus { Text("Lens data: \(status)").font(.caption).foregroundStyle(.secondary) }
                 LabeledContent("Squeeze", value: "\(lens.squeeze.formatted())x")
                 LabeledContent("Image circle", value: lens.imageCircleMm.map { "\(num($0, 1)) mm" } ?? "unknown")
                     .help(lens.note ?? "")
@@ -357,7 +362,7 @@ private struct CameraSections: View {
     }
 
     private var stopChoices: [Double] {
-        let widest = model.lens?.tStop ?? 0
+        let widest = model.lens?.widest(atMm: model.document.camera.focalMm) ?? 0
         return (Self.stops.filter { $0 >= widest } + [widest]).filter { $0 > 0 }
     }
 
