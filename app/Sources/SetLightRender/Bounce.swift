@@ -22,7 +22,7 @@ final class Bounce {
     private static let perFrame = 8, total = 100
     private let device: MTLDevice
     private let queue: MTLCommandQueue
-    private let direct, gather: MTLComputePipelineState
+    private let direct, directNets, gather: MTLComputePipelineState
 
     private(set) var patches: [Radiosity.Patch] = []
     private(set) var M: [SIMD3<Float>] = []
@@ -41,11 +41,16 @@ final class Bounce {
             guard let f = library.makeFunction(name: name) else { throw RendererError.allocation }
             return try device.makeComputePipelineState(function: f)
         }
-        direct = try pipeline("patchDirect")
+        direct = try device.makeComputePipelineState(function: Renderer.function(library, "patchDirect", nets: false))
+        directNets = try device.makeComputePipelineState(function: Renderer.function(library, "patchDirect", nets: true))
         gather = try pipeline("gatherIndirect")
     }
 
     func disable() { converged = true }
+
+    /// The frame's nets, set by the renderer before any pass.
+    var nets: MTLBuffer?
+    var hasNets = false
 
     /// Lux (rgb) on each patch from `lights`, with the surfaces' own shading function and shadow maps.
     /// `encodeShadows` runs first in the same command buffer. Waits for the result.
@@ -60,8 +65,9 @@ final class Bounce {
         e.setBuffer(out, offset: 0, index: 1)
         e.setBytes(&count, length: 4, index: 2)
         e.setBuffer(lights, offset: 0, index: 4)
+        e.setBuffer(nets, offset: 0, index: 7)
         e.setTexture(maps, index: 0)
-        dispatch(e, direct, n)
+        dispatch(e, hasNets ? directNets : direct, n)
         e.endEncoding()
         cb.commit()
         cb.waitUntilCompleted()

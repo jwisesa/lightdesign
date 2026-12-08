@@ -188,6 +188,8 @@ struct InspectorView: View {
                     Text("Reflects \(num(r)) of the direct light on its front, diffusely. Does not absorb room bounce.").foregroundStyle(.secondary)
                 case .frame(let t):
                     Text("Passes \(num(t)) of the direct light, fully diffused.").foregroundStyle(.secondary)
+                case .net(let t):
+                    Text("Passes \(num(t)) of the direct light through, not diffused. Does not dim room bounce, and the camera sees through it unchanged.").foregroundStyle(.secondary)
                 case .inert(let why):
                     Label("No effect on light: \(why)", systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
                 }

@@ -65,6 +65,46 @@ import Testing
         }
     }
 
+    @Test func netsAndSilks() throws {
+        for m in Self.catalog.modifiers where m.category == "net" && m.faceM != nil {
+            let t = m.id.contains("single") ? 0.707 : 0.5
+            #expect(m.gripEffect == .net(t) && m.confidence == "assumed", "\(m.id)")
+        }
+        for m in Self.catalog.modifiers where m.category == "silk" {
+            #expect(m.gripEffect == .frame(0.36) && m.confidence == "assumed" && m.note?.contains("ASSUMED") == true, "\(m.id)")
+        }
+        // an empty frame has no fabric to simulate
+        for m in Self.catalog.modifiers where m.category == "frame_size" {
+            if case .inert = m.gripEffect {} else { Issue.record("\(m.id)") }
+        }
+    }
+
+    @Test func assumedBoardsBoxesAndGrids() throws {
+        for (id, rho) in [("ultrabounce-4x4", 0.8), ("muslin-unbleached-4x4", 0.5), ("griff-4x4", 0.8)] {
+            #expect(Self.catalog.modifier(id)?.gripEffect == .board(rho))
+        }
+        if case .inert = try #require(Self.catalog.modifier("mirror-board-4x4")).gripEffect {} else { Issue.record("specular board simulated") }
+
+        let spot = FixtureSpec(id: "s", brand: "T", model: "S", kind: "spot",
+                               photometry: [PhotometryPoint(lux: 10000, distanceM: 1, beamDeg: 40)], mount: "Bowens")
+        let box = resolve(spot, mods: ["nanlite-sb-o-rp120-octa"])
+        #expect(box.kind == .panel && box.panelSizeM == SIMD2(1.2, 1.2))
+        #expect(abs(box.candela - 0.5 * Photometry.spotFlux(candela: 10000, beamDeg: 40) / .pi) < 1e-9)
+        if case .assumed = box.basis {} else { Issue.record("not ASSUMED") }
+        var grid = try #require(Self.catalog.modifier("aputure-30-grid"))
+        grid.datasheetNames = []
+        let l = { var l = LightInstance(fixtureId: "s", name: "t", position: .zero); l.modifierIds = [grid.id]; return l }()
+        let gridded = Photometry.resolve(spot, l, [grid])
+        #expect(gridded.candela == 9000 && abs(pow(cos(15 * Double.pi / 180), gridded.exponent) - 0.5) < 1e-9)
+        // a value added by assumption says so
+        for m in Self.catalog.modifiers where m.note?.contains("ASSUMED") == true { #expect(m.confidence == "assumed", "\(m.id)") }
+        // no face size, no angle: still not simulated
+        for id in ["aputure-light-dome-mini-iii", "aputure-grid-light-dome-se", "umbrella-silver-bounce-32", "godox-cs-65t"] {
+            let m = try #require(Self.catalog.modifier(id))
+            if case .notSimulated = m.support(spot) {} else { Issue.record("\(id) simulated") }
+        }
+    }
+
     @Test func savesStayCompatible() throws {
         var s = SceneFile.defaultScene(Self.catalog)
         #expect(!String(decoding: SceneFile.encode(s), as: UTF8.self).contains("grip"))

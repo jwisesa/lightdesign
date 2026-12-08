@@ -9,6 +9,8 @@ enum Shaders {
     struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };   // shadow.z: cos^n exponent, 0 = default
     // pos.w: 1 = panel, 2 = sun (intensity is lux). dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: source size m, tan(half fov)
 
+    struct Net { float4 centre; float4 n; float4 u; float4 v; };   // centre.w: transmission; u, v: unit axes, w the half size. Count in Light.shadow.w
+    constant bool hasNets [[function_constant(5)]];   // a second pipeline, so frames without nets pay nothing
     struct VOut { float4 position [[position]]; float3 world; float3 normal; float3 indirect; float2 uv; };
     // Item.info: y 1 per-vertex bounce / 2 ambient cube, z 1 textured / 2 textured with opacity, w has normal map
     constexpr sampler surfaceSampler(filter::linear, mip_filter::linear, address::repeat, max_anisotropy(8));
@@ -135,9 +137,29 @@ enum Shaders {
         return D * F * g1l * g1v / (4 * nv);
     }
 
+    // Nets dim without diffusing: no shadow map, just whether the ray to the light crosses the quad.
+    // ponytail: one ray to the light's centre with a linear edge over the source size, not per panel sample
+    static float netFactor(constant Light& l, float3 p, constant Net* nets) {
+        float t = 1;
+        if (!hasNets) return t;
+        int count = int(l.shadow.w);
+        float3 ray = l.pos.w > 1.5 ? -l.dir.xyz * length(l.pos.xyz - p) : l.pos.xyz - p;
+        for (int i = 0; i < count; i++) {
+            float3 n = nets[i].n.xyz, c = nets[i].centre.xyz - p;
+            float s = dot(c, n) / dot(ray, n);
+            if (!(s > 1e-4 && s < 1)) continue;   // also a ray along the net's plane
+            float3 h = ray * s - c;
+            // distance inside each edge, in metres
+            float2 in = float2(nets[i].u.w, nets[i].v.w) - abs(float2(dot(h, nets[i].u.xyz), dot(h, nets[i].v.xyz)));
+            float2 cover = saturate(0.5 + in / max(l.shadow.x * s, 0.002));
+            t *= 1 - (1 - nets[i].centre.w) * cover.x * cover.y;
+        }
+        return t;
+    }
+
     // shade: roughness, F0, wrap on. o: where the shadow is looked up.
     static Lit lightSurface(constant Light& l, float3 p, float3 n, float3 v, float4 shade, float3 o, float3 on,
-                            depth2d_array<float> maps, float spin) {
+                            depth2d_array<float> maps, float spin, constant Net* nets) {
         float3 axis = l.dir.xyz;
         float3 wrap = shade.z > 0.5 ? float3(0.08, 0.04, 0.02) : float3(0);   // ASSUMED subsurface widths, kept subtle
         float alpha = shade.x * shade.x;
@@ -184,11 +206,12 @@ enum Shaders {
         if (max(diffuse.r, spec) <= 0) return { float3(0), float3(0) };
         float wrapN = shade.z > 0.5 ? saturate(dot(n, normalize(l.pos.xyz - p)) / 0.08) : 1.0;
         float s = shadowFactor(l, o, on, maps, spin, wrapN);
+        if (s > 0) s *= netFactor(l, o, nets);
         return { l.intensity.xyz * diffuse * s, l.intensity.xyz * spec * s };
     }
 
-    static float3 illuminance(constant Light& l, float3 p, float3 n, depth2d_array<float> maps) {
-        return lightSurface(l, p, n, n, float4(0), p, n, maps, 0).diffuse;
+    static float3 illuminance(constant Light& l, float3 p, float3 n, depth2d_array<float> maps, constant Net* nets) {
+        return lightSurface(l, p, n, n, float4(0), p, n, maps, 0, nets).diffuse;
     }
 
     struct Patch { float4 center; float4 normal; float4 du; float4 dv; };   // center.w: area
@@ -196,12 +219,13 @@ enum Shaders {
     // Direct lux on each patch, 2x2 points, with the same function the surfaces are shaded with.
     kernel void patchDirect(uint i [[thread_position_in_grid]], const device Patch* patches [[buffer(0)]],
                             device float3* out [[buffer(1)]], constant uint& count [[buffer(2)]],
-                            constant Light* lights [[buffer(4)]], depth2d_array<float> maps [[texture(0)]]) {
+                            constant Light* lights [[buffer(4)]], depth2d_array<float> maps [[texture(0)]],
+                            constant Net* nets [[buffer(7)]]) {
         Patch q = patches[i];
         float3 e = 0;
         for (int k = 0; k < 4; k++) {
             float3 p = q.center.xyz + q.du.xyz * ((k & 1) ? 0.25 : -0.25) + q.dv.xyz * ((k & 2) ? 0.25 : -0.25);
-            for (uint l = 0; l < count; l++) e += illuminance(lights[l], p, q.normal.xyz, maps);
+            for (uint l = 0; l < count; l++) e += illuminance(lights[l], p, q.normal.xyz, maps, nets);
         }
         out[i] = e / 4;
     }
@@ -249,7 +273,8 @@ enum Shaders {
                                 constant Light* lights [[buffer(4)]], depth2d_array<float> maps [[texture(0)]],
                                 texture2d<float> albedoMap [[texture(1)]], texture2d<float> normalMap [[texture(2)]],
                                 const device uint* indices [[buffer(7)]], const device float3* positions [[buffer(8)]],
-                                const device float3* normals [[buffer(9)]], uint prim [[primitive_id]]
+                                const device float3* normals [[buffer(9)]], uint prim [[primitive_id]],
+                                constant Net* nets [[buffer(10)]]
     #ifdef HAS_BARYCENTRIC
                                 , float3 bary [[barycentric_coord]]
     #endif
@@ -306,7 +331,7 @@ enum Shaders {
                 float texel = 2 * lights[i].shadow.y * length(lights[i].pos.xyz - in.world) / 2048;
                 from += smoothN * texel * (1 + 3 * (1 - saturate(dot(smoothN, normalize(lights[i].pos.xyz - in.world)))));
     #endif
-                Lit one = lightSurface(lights[i], in.world, n, v, it.shade, from, n, maps, spin);
+                Lit one = lightSurface(lights[i], in.world, n, v, it.shade, from, n, maps, spin, nets);
                 sum.diffuse += one.diffuse;
                 sum.specular += one.specular;
             }

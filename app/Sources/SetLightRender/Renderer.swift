@@ -53,11 +53,12 @@ public final class Renderer {
     public var gizmos = Gizmos.all
     private let device: MTLDevice
     private let queue: MTLCommandQueue
-    private let scenePipeline: MTLRenderPipelineState
+    private let scenePipelines: [MTLRenderPipelineState]   // without and with nets
     private var textures: [URL: MTLTexture] = [:]   // ponytail: never evicted; 4 characters are ~350 MB at worst
     private var modelTextures: [UUID: MTLTexture] = [:]
     private let depthState: MTLDepthStencilState
     private let shadows: ShadowMaps
+    private var netCount = 0
     private let post: PostProcess
     private var targets: [ViewKind: (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture)] = [:]
     private static let samples = 4
@@ -97,11 +98,13 @@ public final class Renderer {
         let library = try Self.library(device)
         let d = MTLRenderPipelineDescriptor()
         d.vertexFunction = library.makeFunction(name: "sceneVertex")
-        d.fragmentFunction = library.makeFunction(name: "sceneFragment")
         d.colorAttachments[0].pixelFormat = .rgba16Float
         d.depthAttachmentPixelFormat = .depth32Float
         d.rasterSampleCount = Self.samples
-        scenePipeline = try device.makeRenderPipelineState(descriptor: d)
+        scenePipelines = try [false, true].map {
+            d.fragmentFunction = try Self.function(library, "sceneFragment", nets: $0)
+            return try device.makeRenderPipelineState(descriptor: d)
+        }
         let ds = MTLDepthStencilDescriptor()
         ds.depthCompareFunction = .lessEqual
         ds.isDepthWriteEnabled = true
@@ -110,6 +113,13 @@ public final class Renderer {
         shadows = try ShadowMaps(device: device, library: library)
         post = PostProcess(device: device, library: library)
         bounce = try Bounce(device: device, queue: queue, library: library)
+    }
+
+    static func function(_ library: MTLLibrary, _ name: String, nets: Bool) throws -> any MTLFunction {
+        let v = MTLFunctionConstantValues()
+        var on = nets
+        v.setConstantValue(&on, type: .bool, index: 5)
+        return try library.makeFunction(name: name, constantValues: v)
     }
 
     static func library(_ device: MTLDevice) throws -> MTLLibrary {
@@ -384,8 +394,14 @@ public final class Renderer {
         let bouncing = input.grips.reduce(0) { sum, g in switch g.effect { case .board, .frame: sum + 2; default: sum } }
         shadows.reserve(max(1, min(ShadowMaps.maxLights, source.filter(\.castsShadows).count + bouncing)))
         drawnShadows = [:]
+        let nets = input.grips.compactMap(\.net)
+        let packed = nets.isEmpty ? [SIMD4<Float>](repeating: .zero, count: 4) : nets.flatMap { $0 }   // the binding must exist
+        guard let netBuffer = device.makeBuffer(bytes: packed, length: packed.count * 16) else { return }
+        bounce.nets = netBuffer
+        netCount = nets.count
+        bounce.hasNets = netCount > 0
         emitters = gripEmitters(input, source, draws)
-        var lights = Self.uniforms(source + emitters)
+        var lights = Self.uniforms(source + emitters, nets: netCount)
         let lightCount = lights.count
         if lights.isEmpty {   // the binding must exist even when the count is 0
             lights = [LightUniforms(shadowVP: matrix_identity_float4x4, pos: .zero, dir: .zero, intensity: .zero, params: .zero, shadow: .zero)]
@@ -416,7 +432,7 @@ public final class Renderer {
         pass.depthAttachment.clearDepth = 1
         pass.depthAttachment.storeAction = .dontCare
         guard let e = cb.makeRenderCommandEncoder(descriptor: pass) else { return }
-        e.setRenderPipelineState(scenePipeline)
+        e.setRenderPipelineState(scenePipelines[netCount > 0 ? 1 : 0])
         e.setDepthStencilState(depthState)
         let inv = input.view.inverse
         var frame = FrameUniforms(view: input.view, viewProj: input.proj * input.view, eye: inv.columns.3,
@@ -424,6 +440,7 @@ public final class Renderer {
         e.setVertexBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
         e.setFragmentBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
         e.setFragmentBuffer(lightBuffer, offset: 0, index: 4)
+        e.setFragmentBuffer(netBuffer, offset: 0, index: 10)
         e.setFragmentTexture(shadows.texture, index: 0)
         let indirect = input.room == nil ? nil : bounce.indirect
         var next = 0   // receivers are packed in draw order
@@ -477,7 +494,7 @@ public final class Renderer {
         post.encode(uniforms, source: t.resolve, pass: into, commandBuffer: cb)
     }
 
-    private static func uniforms(_ list: [RenderLight]) -> [LightUniforms] {
+    private static func uniforms(_ list: [RenderLight], nets: Int) -> [LightUniforms] {
         var slices = 0
         return list.map { l in
             var slice: Float = -1
@@ -495,7 +512,7 @@ public final class Renderer {
                 dir: SIMD4(simd_normalize(l.direction), cos(min(.pi, 1.5 * beam))),
                 intensity: SIMD4(l.rgb * l.candela, 0),
                 params: [beam / 2, l.panelSizeM.x, l.panelSizeM.y, slice],
-                shadow: [size, tan(ShadowMaps.halfFov(l)), l.exponent, 0])
+                shadow: [size, tan(ShadowMaps.halfFov(l)), l.exponent, Float(nets)])
         }
     }
 
@@ -514,7 +531,7 @@ public final class Renderer {
         var out: [RenderLight] = []
         for _ in 0..<(active.count > 1 ? 2 : 1) {
             let all = source + out
-            let u = Self.uniforms(all)
+            let u = Self.uniforms(all, nets: netCount)
             guard let buffer = device.makeBuffer(bytes: u, length: u.count * MemoryLayout<LightUniforms>.stride),
                   let e = bounce.directLux(patches, lights: buffer, lightCount: u.count, maps: shadows.texture,
                                            encodeShadows: { encodeShadows(u, draws, $0) }) else { return [] }

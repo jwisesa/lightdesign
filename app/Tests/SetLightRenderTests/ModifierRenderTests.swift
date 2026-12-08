@@ -131,6 +131,26 @@ private let data = root.appending(path: "../data").standardized
         #expect(lit[i].y > 0 && flagged[i].y < 0.05 * lit[i].y, "flag \(flagged[i].y) vs \(lit[i].y)")
     }
 
+    /// A net takes its fraction off the light behind it and nothing off the rest; two stack.
+    @Test func netDimsWithoutDiffusing() throws {
+        let r = try renderer()
+        let board = GripSurface(id: UUID(), centre: [0, 1, 0], normal: [0, 0, 1], du: [1, 0, 0], dv: [0, 1, 0], effect: .board(0.8))
+        func net(_ x: Float, _ z: Float) -> GripSurface {
+            GripSurface(id: UUID(), centre: [x, 1, z], normal: [0, 0, 1], du: [1.2, 0, 0], dv: [0, 1.2, 0], effect: .net(0.5))
+        }
+        let lights = [spot(at: [0, 1, 2], toward: [0, 1, 0])]
+        func candela(_ nets: [GripSurface]) throws -> Float {
+            _ = try r.image(input(lights, [board] + nets), rect: (0, 0, 64, 36), width: 64, height: 36)
+            #expect(r.emitters.count == 1)   // a net emits nothing
+            return try #require(r.emitters.first).candela
+        }
+        let bare = try candela([])
+        #expect(try abs(candela([net(0, 1)]) / bare - 0.5) < 0.005)
+        #expect(try abs(candela([net(0, 1), net(0, 0.5)]) / bare - 0.25) < 0.005)
+        #expect(try abs(candela([net(3, 1)]) / bare - 1) < 0.001)   // beside the beam
+        #expect(try abs(candela([net(0, 3)]) / bare - 1) < 0.001)   // behind the light
+    }
+
     @Test func performanceModifiersAndStands() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
         let r = try Renderer(device: device)
@@ -148,7 +168,11 @@ private let data = root.appending(path: "../data").standardized
         d.storageMode = .private
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
-        for view in [ViewKind.monitor, .thirdEye] {
+        let net = try #require(c.modifier("net-double-48x48"))
+        // Second round: a net in place of the frame. ponytail: 3 grips only; 4 grips with a net measured
+        // about 36 ms worst on the M1 Pro, over budget.
+        for (view, netted) in [(ViewKind.monitor, false), (.thirdEye, false), (.monitor, true), (.thirdEye, true)] {
+            if netted, s.grip?[2].modifierId != net.id { s.grip?[2].modifierId = net.id; s.grip?[2].sizeM = net.faceM ?? [] }
             func frame() throws {
                 let cb = try #require(queue.makeCommandBuffer())
                 r.draw(s, c, view: view, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
@@ -165,7 +189,7 @@ private let data = root.appending(path: "../data").standardized
                 try frame()
                 worst = max(worst, Date().timeIntervalSince(t) * 1000)
             }
-            print("\(view.rawValue) key drag with 2 boards + 1 frame: \(Date().timeIntervalSince(start) * 1000 / 30) ms/frame, worst \(worst) ms")
+            print("\(view.rawValue) key drag with 2 boards + 1 \(netted ? "net" : "frame"): \(Date().timeIntervalSince(start) * 1000 / 30) ms/frame, worst \(worst) ms")
             #if !DEBUG
             #expect(worst <= 33)
             #endif

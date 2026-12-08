@@ -177,6 +177,7 @@ public struct FloorPlan: Sendable {
             case .flag: [line(ends, 0, 4)]
             case .board(let r): [line(ends, r < 0.1 ? 0 : 0.55, 3), tick]
             case .frame: [line(ends, 0, 3), line(ends, 1, 1.4), tick]
+            case .net: [line(ends, 0.2, 2.5, dashed: true), tick]
             default: [line(ends, 0.4, 1.2, dashed: true)]
             }
             page.append(.group(id: "grip-\(g.id.uuidString)", symbol))

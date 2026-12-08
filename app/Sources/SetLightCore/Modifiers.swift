@@ -74,16 +74,16 @@ public extension Modifier {
         case flag                   // blocks light
         case board(Double)          // reflectance
         case frame(Double)          // transmission, diffusing
+        case net(Double)            // transmission, light keeps its direction
         case inert(String)          // drawn only; the reason
     }
 
     var gripEffect: GripEffect {
         switch type {
         case "board": reflectance.map { .board($0) } ?? .inert("no reflectance value")
-        case "flag": category == "flag" ? .flag : .inert("\(category) is not yet simulated")
-        case "frame":
-            if category == "net" { .inert("nets are not yet simulated") }
-            else if let t = transmission, t > 0 { .frame(t) }
+        case "flag", "frame":
+            if category == "flag" { .flag }
+            else if let t = transmission, t > 0 { category == "net" ? .net(t) : .frame(t) }
             else { .inert("no transmission value") }
         default: .inert("not a frame, flag or board")
         }
@@ -118,6 +118,13 @@ public struct GripSurface: Sendable {
     public var effect: Modifier.GripEffect
     public init(id: UUID, centre: SIMD3<Float>, normal: SIMD3<Float>, du: SIMD3<Float>, dv: SIMD3<Float>, effect: Modifier.GripEffect) {
         (self.id, self.centre, self.normal, self.du, self.dv, self.effect) = (id, centre, normal, du, dv, effect)
+    }
+
+    /// What the shader needs to dim light through a net: centre and transmission, normal, then each unit axis with its half size.
+    public var net: [SIMD4<Float>]? {
+        guard case .net(let t) = effect else { return nil }
+        let w = simd_length(du), h = simd_length(dv)
+        return [SIMD4(centre, Float(t)), SIMD4(normal, 0), SIMD4(du / w, w / 2), SIMD4(dv / h, h / 2)]
     }
 
     /// The panel a board or frame becomes once `eLux` (rgb) falls on the face looking along `from`.

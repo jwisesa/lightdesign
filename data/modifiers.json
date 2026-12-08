@@ -2540,7 +2540,7 @@
    1.2,
    1.2
   ],
-  "transmission": null,
+  "transmission": 0.36,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -2549,7 +2549,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "fabric transmission unknown: not selectable until measured"
+  "note": "ASSUMED T 0.36: silk fabric not published, LEE 216 full diffusion used as a stand-in"
  },
  {
   "id": "solid-4x4",
@@ -2592,8 +2592,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null,
-  "note": "reflectance not published in sources read"
+  "reflectance": 0.8,
+  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly"
  },
  {
   "id": "muslin-4x4",
@@ -2636,7 +2636,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null
+  "reflectance": 0.5,
+  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled"
  },
  {
   "id": "griff-4x4",
@@ -2657,7 +2658,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null
+  "reflectance": 0.8,
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled"
  },
  {
   "id": "net-single-4x4",
@@ -2864,7 +2866,7 @@
    1.8,
    1.8
   ],
-  "transmission": null,
+  "transmission": 0.36,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -2873,7 +2875,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "fabric transmission unknown: not selectable until measured"
+  "note": "ASSUMED T 0.36: silk fabric not published, LEE 216 full diffusion used as a stand-in"
  },
  {
   "id": "solid-6x6",
@@ -2916,8 +2918,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null,
-  "note": "reflectance not published in sources read"
+  "reflectance": 0.8,
+  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly"
  },
  {
   "id": "muslin-6x6",
@@ -2960,7 +2962,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null
+  "reflectance": 0.5,
+  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled"
  },
  {
   "id": "griff-6x6",
@@ -2981,7 +2984,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null
+  "reflectance": 0.8,
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled"
  },
  {
   "id": "net-single-6x6",
@@ -3188,7 +3192,7 @@
    2.4,
    2.4
   ],
-  "transmission": null,
+  "transmission": 0.36,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -3197,7 +3201,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "fabric transmission unknown: not selectable until measured"
+  "note": "ASSUMED T 0.36: silk fabric not published, LEE 216 full diffusion used as a stand-in"
  },
  {
   "id": "solid-8x8",
@@ -3240,8 +3244,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null,
-  "note": "reflectance not published in sources read"
+  "reflectance": 0.8,
+  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly"
  },
  {
   "id": "muslin-8x8",
@@ -3284,7 +3288,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null
+  "reflectance": 0.5,
+  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled"
  },
  {
   "id": "griff-8x8",
@@ -3305,7 +3310,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null
+  "reflectance": 0.8,
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled"
  },
  {
   "id": "net-single-8x8",
@@ -3512,7 +3518,7 @@
    3.6,
    3.6
   ],
-  "transmission": null,
+  "transmission": 0.36,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -3521,7 +3527,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "fabric transmission unknown: not selectable until measured"
+  "note": "ASSUMED T 0.36: silk fabric not published, LEE 216 full diffusion used as a stand-in"
  },
  {
   "id": "solid-12x12",
@@ -3564,8 +3570,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null,
-  "note": "reflectance not published in sources read"
+  "reflectance": 0.8,
+  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly"
  },
  {
   "id": "muslin-12x12",
@@ -3608,7 +3614,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null
+  "reflectance": 0.5,
+  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled"
  },
  {
   "id": "griff-12x12",
@@ -3629,7 +3636,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null
+  "reflectance": 0.8,
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled"
  },
  {
   "id": "net-single-12x12",
@@ -3836,7 +3844,7 @@
    6.0,
    6.0
   ],
-  "transmission": null,
+  "transmission": 0.36,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -3845,7 +3853,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "fabric transmission unknown: not selectable until measured"
+  "note": "ASSUMED T 0.36: silk fabric not published, LEE 216 full diffusion used as a stand-in"
  },
  {
   "id": "solid-20x20",
@@ -3888,8 +3896,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null,
-  "note": "reflectance not published in sources read"
+  "reflectance": 0.8,
+  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly"
  },
  {
   "id": "muslin-20x20",
@@ -3932,7 +3940,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null
+  "reflectance": 0.5,
+  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled"
  },
  {
   "id": "griff-20x20",
@@ -3953,7 +3962,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": null
+  "reflectance": 0.8,
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled"
  },
  {
   "id": "net-single-20x20",
@@ -4071,7 +4081,7 @@
    0.305,
    0.457
   ],
-  "transmission": null,
+  "transmission": 0.36,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -4079,7 +4089,8 @@
   "source_url": null,
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "assumed"
+  "confidence": "assumed",
+  "note": "ASSUMED T 0.36: silk fabric not published, LEE 216 full diffusion used as a stand-in"
  },
  {
   "id": "flag-18x24",
@@ -4155,7 +4166,7 @@
    0.457,
    0.61
   ],
-  "transmission": null,
+  "transmission": 0.36,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -4163,7 +4174,8 @@
   "source_url": null,
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "assumed"
+  "confidence": "assumed",
+  "note": "ASSUMED T 0.36: silk fabric not published, LEE 216 full diffusion used as a stand-in"
  },
  {
   "id": "flag-24x36",
@@ -4239,7 +4251,7 @@
    0.61,
    0.914
   ],
-  "transmission": null,
+  "transmission": 0.36,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -4247,7 +4259,8 @@
   "source_url": null,
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "assumed"
+  "confidence": "assumed",
+  "note": "ASSUMED T 0.36: silk fabric not published, LEE 216 full diffusion used as a stand-in"
  },
  {
   "id": "flag-48x48",
@@ -4323,7 +4336,7 @@
    1.219,
    1.219
   ],
-  "transmission": null,
+  "transmission": 0.36,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -4331,7 +4344,8 @@
   "source_url": null,
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "assumed"
+  "confidence": "assumed",
+  "note": "ASSUMED T 0.36: silk fabric not published, LEE 216 full diffusion used as a stand-in"
  },
  {
   "id": "flag-24x72",
@@ -4407,7 +4421,7 @@
    0.61,
    1.829
   ],
-  "transmission": null,
+  "transmission": 0.36,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -4415,7 +4429,8 @@
   "source_url": null,
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "assumed"
+  "confidence": "assumed",
+  "note": "ASSUMED T 0.36: silk fabric not published, LEE 216 full diffusion used as a stand-in"
  },
  {
   "id": "poly-4x4",
@@ -5223,7 +5238,7 @@
    "magnet, 1/4\"-20, cold shoe"
   ],
   "faceM": null,
-  "transmission": null,
+  "transmission": 0.9,
   "gridDeg": 30,
   "beamDeg": null,
   "miredShift": null,
@@ -5233,13 +5248,13 @@
   "source_url": "https://aputure.com/products/mc-pro",
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "datasheet",
+  "confidence": "assumed",
   "brand": "Aputure",
   "fixtureIds": [
    "aputure-mc-pro"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. ASSUMED on-axis T 0.9, borrowed from the aputure-mt-pro 45 deg grid row (142/159); not measured for this grid"
  },
  {
   "id": "aputure-30-reflector",
@@ -5350,7 +5365,7 @@
    "magnet, 1/4\"-20"
   ],
   "faceM": null,
-  "transmission": null,
+  "transmission": 0.9,
   "gridDeg": 45,
   "beamDeg": null,
   "miredShift": null,
@@ -5360,13 +5375,13 @@
   "source_url": "https://aputure.com/products/mt-pro",
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "datasheet",
+  "confidence": "assumed",
   "brand": "Aputure",
   "fixtureIds": [
    "aputure-mt-pro"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. ASSUMED on-axis T 0.9, borrowed from the aputure-mt-pro 45 deg grid row (142/159); not measured for this grid"
  },
  {
   "id": "aputure-45-reflector",
@@ -7958,7 +7973,7 @@
    0.6,
    0.6
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -7968,14 +7983,14 @@
   "source_url": "https://help.amarancreators.com/en/amaran-halo-60x-100x/specifications",
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "datasheet",
+  "confidence": "assumed",
   "brand": "amaran",
   "fixtureIds": [
    "amaran-halo-100x",
    "amaran-halo-60x"
   ],
   "beamDegByFixture": {},
-  "note": "datasheetNames match fixture rows; faceM nominal from the name (assumed)"
+  "note": "datasheetNames match fixture rows; faceM nominal from the name (assumed). ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "light-dome-90",
@@ -7990,7 +8005,7 @@
    0.9,
    0.9
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8000,7 +8015,7 @@
   "source_url": "https://help.amarancreators.com/en/amaran-halo-200x-300x-600x/specifications",
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "datasheet",
+  "confidence": "assumed",
   "brand": "amaran",
   "fixtureIds": [
    "amaran-halo-200x",
@@ -8008,7 +8023,7 @@
    "amaran-halo-600x"
   ],
   "beamDegByFixture": {},
-  "note": "datasheetNames match fixture rows; faceM nominal from the name (assumed)"
+  "note": "datasheetNames match fixture rows; faceM nominal from the name (assumed). ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "amaran-mini-fresnel-flood",
@@ -8233,7 +8248,7 @@
    1.5,
    1.5
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8243,7 +8258,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "aputure-quick-dome-40",
@@ -8257,7 +8272,7 @@
    0.4,
    0.4
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8267,7 +8282,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "aputure-quick-dome-60",
@@ -8281,7 +8296,7 @@
    0.6,
    0.6
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8291,7 +8306,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "aputure-quick-dome-90",
@@ -8305,7 +8320,7 @@
    0.9,
    0.9
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8315,7 +8330,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "aputure-light-octadome-120",
@@ -8329,7 +8344,7 @@
    1.2,
    1.2
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8339,7 +8354,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "aputure-lantern",
@@ -8491,7 +8506,7 @@
    0.3,
    1.2
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8501,7 +8516,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "Box inferred from its listed control grid; size from name"
+  "note": "Box inferred from its listed control grid; size from name. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "aputure-grid-light-box-30x120",
@@ -8539,7 +8554,7 @@
    0.45,
    0.45
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8549,7 +8564,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "Box inferred from its listed control grid; size from name"
+  "note": "Box inferred from its listed control grid; size from name. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "aputure-grid-light-box-45x45",
@@ -8587,7 +8602,7 @@
    0.6,
    0.9
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8597,7 +8612,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "Box inferred from its listed control grid; size from name"
+  "note": "Box inferred from its listed control grid; size from name. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "aputure-grid-light-box-60x90",
@@ -8656,7 +8671,7 @@
    0.3,
    0.3
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8666,7 +8681,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "amaran-p-octa-dome-60",
@@ -8680,7 +8695,7 @@
    0.6,
    0.6
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8690,7 +8705,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "amaran-p-octa-dome-90",
@@ -8704,7 +8719,7 @@
    0.9,
    0.9
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8714,7 +8729,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "amaran-p-octa-dome-120",
@@ -8728,7 +8743,7 @@
    1.2,
    1.2
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -8738,7 +8753,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "amaran-p-lantern-65",
@@ -9143,7 +9158,7 @@
   "category": "grid",
   "fits": [],
   "faceM": null,
-  "transmission": null,
+  "transmission": 0.9,
   "gridDeg": 45,
   "beamDeg": null,
   "miredShift": null,
@@ -9151,13 +9166,13 @@
   "source_url": "https://amarancreators.com/products/45-grid-for-amaran-f22c-x",
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "datasheet",
+  "confidence": "assumed",
   "brand": "amaran",
   "fixtureIds": [
    "amaran-amaran-f22c",
    "amaran-amaran-f22x"
   ],
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED on-axis T 0.9, borrowed from the aputure-mt-pro 45 deg grid row (142/159); not measured for this grid"
  },
  {
   "id": "amaran-grid-45-f21",
@@ -9166,7 +9181,7 @@
   "category": "grid",
   "fits": [],
   "faceM": null,
-  "transmission": null,
+  "transmission": 0.9,
   "gridDeg": 45,
   "beamDeg": null,
   "miredShift": null,
@@ -9174,13 +9189,13 @@
   "source_url": "https://amarancreators.com/products/45-grid-for-amaran-f21c-x",
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "datasheet",
+  "confidence": "assumed",
   "brand": "amaran",
   "fixtureIds": [
    "amaran-amaran-f21c",
    "amaran-amaran-f21x"
   ],
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED on-axis T 0.9, borrowed from the aputure-mt-pro 45 deg grid row (142/159); not measured for this grid"
  },
  {
   "id": "aputure-grid-45-nova-p600c",
@@ -9189,7 +9204,7 @@
   "category": "grid",
   "fits": [],
   "faceM": null,
-  "transmission": null,
+  "transmission": 0.9,
   "gridDeg": 45,
   "beamDeg": null,
   "miredShift": null,
@@ -9197,12 +9212,12 @@
   "source_url": "https://aputure.com/products/nova-p600c-45-metal-grid",
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "datasheet",
+  "confidence": "assumed",
   "brand": "Aputure",
   "fixtureIds": [
    "aputure-nova-p600c"
   ],
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED on-axis T 0.9, borrowed from the aputure-mt-pro 45 deg grid row (142/159); not measured for this grid"
  },
  {
   "id": "aputure-p-cf4-fresnel",
@@ -9961,7 +9976,7 @@
    0.4,
    0.4
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -9971,7 +9986,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-60-cm-octa-fm",
@@ -9985,7 +10000,7 @@
    0.6,
    0.6
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -9995,7 +10010,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-rapid-90-parabolic",
@@ -10009,7 +10024,7 @@
    0.9,
    0.9
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10019,7 +10034,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-rapid-120-parabolic",
@@ -10033,7 +10048,7 @@
    1.2,
    1.2
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10043,7 +10058,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-para-120",
@@ -10057,7 +10072,7 @@
    1.2,
    1.2
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10067,7 +10082,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-para-150",
@@ -10081,7 +10096,7 @@
    1.5,
    1.5
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10091,7 +10106,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-lantern-80",
@@ -10153,7 +10168,7 @@
    0.9,
    0.6
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10163,7 +10178,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-stripbank-12x55-in",
@@ -10177,7 +10192,7 @@
    0.305,
    1.397
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10187,7 +10202,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-asymmetrical-stripbank-18x43-in",
@@ -10201,7 +10216,7 @@
    0.457,
    1.092
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10211,7 +10226,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-sb-o-rp120-octa",
@@ -10225,7 +10240,7 @@
    1.2,
    1.2
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10235,7 +10250,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-sb-rt-rp100x70",
@@ -10249,7 +10264,7 @@
    1.0,
    0.7
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10259,7 +10274,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-sb-s-rp90-square",
@@ -10273,7 +10288,7 @@
    0.9,
    0.9
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10283,7 +10298,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "nanlite-umbrella-deep-silver-135",
@@ -10635,7 +10650,7 @@
    0.6,
    0.6
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10645,7 +10660,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Godox",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "godox-qr-p70t",
@@ -10659,7 +10674,7 @@
    0.7,
    0.7
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10669,7 +10684,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Godox",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "godox-qr-p90t",
@@ -10683,7 +10698,7 @@
    0.9,
    0.9
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10693,7 +10708,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Godox",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "godox-qr-p120t",
@@ -10707,7 +10722,7 @@
    1.2,
    1.2
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10717,7 +10732,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Godox",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "godox-qr-p150t",
@@ -10731,7 +10746,7 @@
    1.5,
    1.5
   ],
-  "transmission": null,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -10741,7 +10756,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Godox",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. ASSUMED T 0.5 (1 stop, typical double diffusion, as the generic softbox); not published or measured"
  },
  {
   "id": "godox-cs-50t",

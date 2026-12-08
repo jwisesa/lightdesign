@@ -94,14 +94,13 @@ extension SceneMeshes {
         case .flag: (albedo, shadow) = ((Float(m?.reflectance ?? 0.03), Float(m?.reflectance ?? 0.03)), true)
         case .board(let r): (albedo, shadow) = ((Float(r), r < 0.1 ? Float(r) : 0.5), true)
         case .frame(let t): (albedo, shadow) = ((Float(t), Float(t)), true)
-        case .inert: (albedo, shadow) = ((0.05, 0.05), false)
+        case .net, .inert: (albedo, shadow) = ((0.05, 0.05), false)
         }
         var items: [DrawItem]
-        if case .inert = effect {
-            // outline only, so it neither hides nor blocks anything
-            items = []
-        } else {
-            items = [item(face(1), albedo.front, shadow: shadow), item(face(-1), albedo.back, shadow: shadow)]
+        switch effect {
+        // outline only, so it hides nothing; a net dims light in the shader, not in the shadow map
+        case .net, .inert: items = []
+        default: items = [item(face(1), albedo.front, shadow: shadow), item(face(-1), albedo.back, shadow: shadow)]
         }
         let corners = [p - u - v, p + u - v, p + u + v, p - u + v]
         var frame = (0..<4).map { Prim.cylinder(from: corners[$0], to: corners[($0 + 1) % 4], radius: 0.012) }
