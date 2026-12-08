@@ -16,7 +16,8 @@ private func scene(_ id: String) throws -> SceneDocument {
 }
 
 @Test func presetsLoadWithAndWithoutFiles() throws {
-    #expect(catalog.locations.map(\.id) == ["bedroom", "dining-living", "office", "studio-cyc", "outdoor"])
+    #expect(catalog.locations.map(\.id) == ["bedroom", "dining-living", "office", "studio-cyc", "outdoor",
+                                              "cafe", "kitchen", "car-interior", "rooftop", "street", "warehouse", "classroom", "corridor"])
     var bare = catalog
     bare.props = []
     for preset in catalog.locations {
@@ -35,6 +36,23 @@ private func scene(_ id: String) throws -> SceneDocument {
         }
         #expect(try SceneFile.decode(SceneFile.encode(s)) == s)
         #expect(!SceneMeshes.build(s, bare).isEmpty)
+    }
+}
+
+/// PHASE3 E1: a built-in box has one size, and no listed prop is moved by the room clamp.
+@Test func builtInBoxesAndPositionsFit() throws {
+    let items = catalog.locations.flatMap(\.props)
+    for (id, all) in Dictionary(grouping: items.filter { $0.asset.hasPrefix("box:") }, by: \.asset) {
+        #expect(Set(all.map(\.fallbackBoxM)).count == 1, "\(id)")
+        #expect(catalog.prop(id) == nil)
+    }
+    var bare = catalog
+    bare.props = []
+    for preset in catalog.locations {
+        let s = try scene(preset.id)
+        for p in s.props ?? [] {
+            for c in [catalog, bare] { #expect(simd_distance(c.clamped(p, in: s.room), p.position) <= 0.01, "\(preset.id) \(p.asset)") }
+        }
     }
 }
 

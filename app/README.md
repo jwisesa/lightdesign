@@ -98,6 +98,8 @@ Skrip pengunduh dan konversi ada di `tools_scripts/`; cara menjalankannya tertul
 
 ## Keterbatasan
 
+- **Preset lokasi:** ukuran ruang, reflektansi, jendela, dan posisi semuanya ASSUMED. Prop `box:` (counter, kursi mobil, fasad, dsb.) selalu berupa kotak. Car interior hanya kotak pengganti kabin; karakter bawaan tetap berdiri dan menembus atap (atur sendiri ke pose duduk), dan lampu bawaan bisa membuatnya terlalu terang.
+
 - **Akurasi:** targetnya ±1 stop terhadap perhitungan teori. Belum pernah dibandingkan dengan pengukuran light meter di set nyata. Jangan pakai angkanya sebagai pengganti metering.
 - **Label ASSUMED** berarti angkanya asumsi, bukan datasheet atau pengukuran. Alasannya ada di catatan item. MISSING berarti data tidak ada dan tidak dipakai. Angka kamera dan lensa perlu dicek ke spesifikasi pabrik.
 - **UI sebagian besar belum diuji.** Tes otomatis mencakup logika inti dan renderer, bukan interaksi jendela.

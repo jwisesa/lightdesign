@@ -16,7 +16,13 @@ import urllib.request
 IDS = ["GothicBed_01", "ClassicNightstand_01", "painted_wooden_cabinet", "ArmChair_01",
        "dining_table", "dining_chair_02", "Sofa_01", "CoffeeTable_01", "Shelf_01",
        "metal_office_desk", "modern_arm_chair_01", "WoodenChair_01", "steel_frame_shelves_01", "drawer_cabinet",
-       "metal_stool_01"]
+       "metal_stool_01",
+       "CoffeeCart_01", "bar_chair_round_01", "round_wooden_table_02", "gallinera_chair", "electric_stove",
+       "painted_wooden_chair_01", "exterior_aircon_unit", "outdoor_table_chair_set_01", "plastic_monobloc_chair_01", "street_lamp_01",
+       "fire_hydrant", "metal_trash_can", "utility_box_01", "modular_street_seating", "covered_car",
+       "concrete_road_barrier", "steel_frame_shelves_03", "worn_metal_rack", "barrel_03", "plastic_crate_02",
+       "hand_truck", "industrial_storage_cart", "rollershutter_door", "cardboard_box_01", "SchoolDesk_01",
+       "SchoolChair_01", "projector_screen", "wooden_display_shelves_01", "side_table_tall_01", "wooden_bookshelf_worn"]
 AGENT = "SetLightLite-asset-fetch/1.0"
 HOSTS = {"api.polyhaven.com", "dl.polyhaven.org"}
 LIMIT = 200 * 1024 * 1024
@@ -45,6 +51,9 @@ def safe(key):
 def main(out):
     plan, total = [], 0
     for asset in IDS:
+        # `box:` ids are built-in boxes, never downloaded; an existing folder was fetched before
+        if asset.startswith("box:") or os.path.exists(os.path.join(out, asset)):
+            continue
         api = f"https://api.polyhaven.com/files/{asset}"
         main_file = json.loads(get(api, 4 * 1024 * 1024))["gltf"]["1k"]["gltf"]
         files = {f"{asset}_1k.gltf": main_file, **main_file["include"]}

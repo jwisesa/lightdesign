@@ -26,10 +26,22 @@ LIMIT = 6000
 # Explicit corrections, written into the manifest. Only where the glTF disagrees with the dimensions
 # api.polyhaven.com/info/<id> publishes for the same asset (read 2026-12-08).
 SCALE = {"steel_frame_shelves_01": (0.1, "glTF is 21.4 m tall; published dimension is 2.14 m")}
+# Quarter turn about Y for a model whose front is +X, so that the app's front (+Z) is its front.
+TURN = {"wooden_display_shelves_01"}
 NAMES = {"GothicBed_01": "Bed", "ClassicNightstand_01": "Nightstand", "painted_wooden_cabinet": "Wooden cabinet",
          "ArmChair_01": "Armchair", "dining_table": "Dining table", "dining_chair_02": "Dining chair",
          "Sofa_01": "Sofa", "CoffeeTable_01": "Coffee table", "Shelf_01": "Shelf", "metal_office_desk": "Office desk",
-         "modern_arm_chair_01": "Modern armchair", "steel_frame_shelves_01": "Steel shelves", "drawer_cabinet": "Drawer cabinet", "metal_stool_01": "Metal stool"}
+         "modern_arm_chair_01": "Modern armchair", "steel_frame_shelves_01": "Steel shelves", "drawer_cabinet": "Drawer cabinet", "metal_stool_01": "Metal stool",
+         "CoffeeCart_01": "Coffee cart", "bar_chair_round_01": "Bar stool", "round_wooden_table_02": "Round table",
+         "gallinera_chair": "Cafe chair", "electric_stove": "Electric stove", "painted_wooden_chair_01": "Painted chair",
+         "exterior_aircon_unit": "Aircon unit", "outdoor_table_chair_set_01": "Outdoor table set", "plastic_monobloc_chair_01": "Plastic chair",
+         "street_lamp_01": "Street lamp", "fire_hydrant": "Fire hydrant", "metal_trash_can": "Trash can",
+         "utility_box_01": "Utility box", "modular_street_seating": "Street seating", "covered_car": "Covered car",
+         "concrete_road_barrier": "Road barrier", "steel_frame_shelves_03": "Warehouse shelves", "worn_metal_rack": "Metal rack",
+         "barrel_03": "Barrel", "plastic_crate_02": "Plastic crate", "hand_truck": "Hand truck",
+         "industrial_storage_cart": "Storage cart", "rollershutter_door": "Roller shutter", "cardboard_box_01": "Cardboard box",
+         "SchoolDesk_01": "School desk", "SchoolChair_01": "School chair", "projector_screen": "Projector screen",
+         "wooden_display_shelves_01": "Display shelves", "side_table_tall_01": "Side table", "wooden_bookshelf_worn": "Bookshelf"}
 
 
 def verify(src, source):
@@ -83,8 +95,14 @@ def convert(src_root, out_root, cid):
             if uri:
                 entry[slot] = os.path.splitext(os.path.basename(uri))[0] + ".png"
                 convert_texture(os.path.join(src, uri), os.path.join(out, entry[slot]), 1024)
-        if entry["albedo"] is None:
-            raise RuntimeError(f"{cid}: no color texture for {m['name']}")
+        if entry["albedo"] is None:   # flat colour material: a 4 px swatch of its baseColorFactor
+            f = m["pbrMetallicRoughness"].get("baseColorFactor", [1, 1, 1, 1])
+            entry["albedo"] = f"flat_{len(materials)}.png"
+            swatch = bpy.data.images.new("flat", 4, 4, alpha=False)
+            srgb = [12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055 for v in f[:3]]
+            swatch.pixels = (srgb + [1]) * 16
+            swatch.filepath_raw, swatch.file_format = os.path.join(out, entry["albedo"]), "PNG"
+            swatch.save()
         materials.append(entry)
 
     verts, index, groups = [], {}, {}
@@ -97,7 +115,8 @@ def convert(src_root, out_root, cid):
         flip = world.determinant() < 0
         uvs = me.uv_layers.active.data
         for tri in me.loop_triangles:
-            mat = names.index(me.materials[tri.material_index].name)
+            name = me.materials[tri.material_index].name   # Blender may add .001
+            mat = names.index(name if name in names else name.rsplit(".", 1)[0])
             out_ix = groups.setdefault(mat, [])
             corners = list(zip(tri.loops, tri.vertices))
             for loop, vi in (corners[::-1] if flip else corners):
@@ -113,6 +132,8 @@ def convert(src_root, out_root, cid):
                 out_ix.append(i)
         ev.to_mesh_clear()
 
+    if cid in TURN:   # (x, y, z) -> (-z, y, x): +X ends up at +Z
+        verts = [((-p[2], p[1], p[0]), (-n[2], n[1], n[0]), uv) for p, n, uv in verts]
     lo = [min(v[0][k] for v in verts) for k in range(3)]
     hi = [max(v[0][k] for v in verts) for k in range(3)]
     shift = ((lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2)
@@ -136,4 +157,6 @@ def convert(src_root, out_root, cid):
 
 args = sys.argv[sys.argv.index("--") + 1:]
 for cid in NAMES:
+    if os.path.exists(os.path.join(args[1], cid, "manifest.json")):
+        continue   # baked before; delete the folder to bake again
     convert(os.path.abspath(args[0]), os.path.abspath(args[1]), cid)

@@ -969,3 +969,46 @@ extension RenderTests {
         #endif
     }
 }
+
+extension RenderTests {
+    /// PHASE3 E3: every preset's first frame (cold radiosity) under 1 s; a light drag in the warehouse in budget.
+    @Test func presetPerformance() throws {
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let queue = try #require(device.makeCommandQueue())
+        let c = dataCatalog
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1920, height: 1080, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .private
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
+        func frame(_ r: Renderer, _ s: SceneDocument) throws -> Double {
+            let t = Date()
+            let cb = try #require(queue.makeCommandBuffer())
+            r.draw(s, c, view: .monitor, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+            cb.commit()
+            cb.waitUntilCompleted()
+            #expect(cb.error == nil)
+            return Date().timeIntervalSince(t) * 1000
+        }
+        for preset in c.locations {
+            let ms = try frame(Renderer(device: device), location(preset.id, c))
+            print("\(preset.id) first frame \(ms) ms")
+            #if !DEBUG
+            #expect(ms < 1000, "\(preset.id)")
+            #endif
+        }
+        let r = try Renderer(device: device)
+        var s = try location("warehouse", c)
+        s.room.skyLuminance = nil   // exactly four shadowed lights
+        let fixture = try #require(s.lights.first?.fixtureId)
+        while s.lights.count < 4 { s.lights.append(LightInstance(fixtureId: fixture, name: "perf", position: [Double(s.lights.count) - 2, 2.2, 1])) }
+        for i in s.lights.indices { s.lights[i].candelaOverride = 5000 }
+        _ = try frame(r, s)
+        var total = 0.0
+        for _ in 0..<30 { s.lights[0].position.x += 0.02; total += try frame(r, s) }
+        print("warehouse light drag \(total / 30) ms/frame")
+        #if !DEBUG
+        #expect(total / 30 <= 33)
+        #endif
+    }
+}
