@@ -15,6 +15,9 @@
 | arrilite-plus-overview-poster-en-data.pdf | https://www.arri.com/resource/blob/188696/993588d692e352bc1ae2da3210e4c003/arrilite-plus-overview-poster-en-data.pdf | 268675 | 2026-12-09 |
 | 80-0024378-arri-skypanel-technical-specifications-poster-en-data.pdf | https://www.arri.com/resource/blob/83696/264ddcb2768afdc3c19957873574acd0/80-0024378-arri-skypanel-technical-specifications-poster-en-data.pdf | 504336 | 2026-12-09 |
 | arri-skypanel-photometrics-overview-data.pdf | https://www.arri.com/resource/blob/241788/02c92695933016dd0c957f4c24c5e743/arri-skypanel-photometrics-overview-data.pdf | 1179127 | 2026-12-09 |
+| arri-orbiter-data-sheet-en-sep2022-2-data.pdf | https://www.arri.com/resource/blob/294120/1e4261476a297dd1ff2576e9ad8b5c1f/arri-orbiter-data-sheet-en-sep2022-2-data.pdf | 923933 | 2026-12-09 |
+| arri-orbiter-beam-photometrics-data.pdf | https://www.arri.com/resource/blob/306136/cc0136747fad8c9129c6f829de217d73/arri-orbiter-beam-photometrics-data.pdf | 102932 | 2026-12-09 |
+| omnibar-photometrics-data-data.jpg | https://www.arri.com/resource/blob/391502/4f26499f05048f435e210b256fddfaf6/omnibar-photometrics-data-data.jpg | 667833 | 2026-12-09 |
 
 # Poly Haven models (data/props_src/ and data/props/, gitignored)
 

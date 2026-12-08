@@ -350,14 +350,127 @@
    20000
   ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 130000,
+    "distance_m": 1,
+    "modifier": "Open Face 15°",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 138000,
+    "distance_m": 1,
+    "modifier": "Open Face 15° HiOut",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 41600,
+    "distance_m": 1,
+    "modifier": "Open Face 30°",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 44700,
+    "distance_m": 1,
+    "modifier": "Open Face 30° HiOut",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 15900,
+    "distance_m": 1,
+    "modifier": "Open Face 60°",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
+    "lux": 16100,
+    "distance_m": 1,
+    "modifier": "Open Face 60° HiOut",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
+    "lux": 162000,
+    "distance_m": 1,
+    "modifier": "Open Face 15°",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 178000,
+    "distance_m": 1,
+    "modifier": "Open Face 15° HiOut",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 54900,
+    "distance_m": 1,
+    "modifier": "Open Face 30°",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 58000,
+    "distance_m": 1,
+    "modifier": "Open Face 30° HiOut",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 20000,
+    "distance_m": 1,
+    "modifier": "Open Face 60°",
+    "cct": 5600,
+    "beam_deg": 60
+   },
+   {
+    "lux": 21000,
+    "distance_m": 1,
+    "modifier": "Open Face 60° HiOut",
+    "cct": 5600,
+    "beam_deg": 60
+   },
+   {
+    "lux": 25080,
+    "distance_m": 5,
+    "modifier": "Orbiter Beam",
+    "cct": 3200,
+    "beam_deg": 4
+   },
+   {
+    "lux": 33400,
+    "distance_m": 5,
+    "modifier": "Orbiter Beam",
+    "cct": 5600,
+    "beam_deg": 4
+   },
+   {
+    "lux": 26840,
+    "distance_m": 5,
+    "modifier": "Orbiter Beam HiOut",
+    "cct": 3200,
+    "beam_deg": 4
+   },
+   {
+    "lux": 36040,
+    "distance_m": 5,
+    "modifier": "Orbiter Beam HiOut",
+    "cct": 5600,
+    "beam_deg": 4
+   }
+  ],
   "size_mm": null,
   "mount": "28 mm junior pin",
   "status": "current",
-  "source_url": "https://www.arri.com/en/lighting/led-spotlights/orbiter/tech-specs",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Official ARRI web page (no page number). No lux figure in page text. Watts is maximum (400 nominal)."
+  "source_url": "https://www.arri.com/resource/blob/294120/1e4261476a297dd1ff2576e9ad8b5c1f/arri-orbiter-data-sheet-en-sep2022-2-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI data sheet (Feb 2024), p.2, open face rows (HiCRI unless marked HiOut). Beam optic rows from https://www.arri.com/resource/blob/306136/cc0136747fad8c9129c6f829de217d73/arri-orbiter-beam-photometrics-data.pdf. CRI avg >98, TLCI >95 in High CRI mode. Fixture-only weight 11.7 kg. Other fields as previously sourced from https://www.arri.com/en/lighting/led-spotlights/orbiter/tech-specs (2026-12-08)."
  },
  {
   "id": "arri-omnibar-2",
@@ -371,7 +484,64 @@
    20000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 710,
+    "distance_m": 1,
+    "modifier": "Open Face",
+    "cct": 3200,
+    "beam_deg": 115
+   },
+   {
+    "lux": 784,
+    "distance_m": 1,
+    "modifier": "Open Face",
+    "cct": 5600,
+    "beam_deg": 115
+   },
+   {
+    "lux": 431,
+    "distance_m": 1,
+    "modifier": "Round Diffuser",
+    "cct": 3200,
+    "beam_deg": 145
+   },
+   {
+    "lux": 473,
+    "distance_m": 1,
+    "modifier": "Round Diffuser",
+    "cct": 5600,
+    "beam_deg": 145
+   },
+   {
+    "lux": 377,
+    "distance_m": 1,
+    "modifier": "Flat Diffuser",
+    "cct": 3200,
+    "beam_deg": 130
+   },
+   {
+    "lux": 419,
+    "distance_m": 1,
+    "modifier": "Flat Diffuser",
+    "cct": 5600,
+    "beam_deg": 130
+   },
+   {
+    "lux": 751,
+    "distance_m": 1,
+    "modifier": "Intensifier",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
+    "lux": 834,
+    "distance_m": 1,
+    "modifier": "Intensifier",
+    "cct": 5600,
+    "beam_deg": 60
+   }
+  ],
   "size_mm": [
    609,
    44.6,
@@ -379,10 +549,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.arri.com/en/lighting/led-linear-lights/omnibar/omnibar-tech-data-downloads",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Official ARRI web page (no page number). No lux figure on the page. Size without optics."
+  "source_url": "https://www.arri.com/resource/blob/391502/4f26499f05048f435e210b256fddfaf6/omnibar-photometrics-data-data.jpg",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI Omnibar photometrics graphic, 1 m rows. Size (printed 'L x 44.6 x 40 mm', stored L, 40, 44.6) and weight 1.3 kg without optics from https://www.arri.com/en/lighting/led-linear-lights/omnibar/omnibar-tech-data-downloads."
  },
  {
   "id": "arri-omnibar-4",
@@ -396,7 +566,64 @@
    20000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1339,
+    "distance_m": 1,
+    "modifier": "Open Face",
+    "cct": 3200,
+    "beam_deg": 115
+   },
+   {
+    "lux": 1475,
+    "distance_m": 1,
+    "modifier": "Open Face",
+    "cct": 5600,
+    "beam_deg": 115
+   },
+   {
+    "lux": 752,
+    "distance_m": 1,
+    "modifier": "Round Diffuser",
+    "cct": 3200,
+    "beam_deg": 145
+   },
+   {
+    "lux": 832,
+    "distance_m": 1,
+    "modifier": "Round Diffuser",
+    "cct": 5600,
+    "beam_deg": 145
+   },
+   {
+    "lux": 663,
+    "distance_m": 1,
+    "modifier": "Flat Diffuser",
+    "cct": 3200,
+    "beam_deg": 130
+   },
+   {
+    "lux": 737,
+    "distance_m": 1,
+    "modifier": "Flat Diffuser",
+    "cct": 5600,
+    "beam_deg": 130
+   },
+   {
+    "lux": 1168,
+    "distance_m": 1,
+    "modifier": "Intensifier",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
+    "lux": 1287,
+    "distance_m": 1,
+    "modifier": "Intensifier",
+    "cct": 5600,
+    "beam_deg": 60
+   }
+  ],
   "size_mm": [
    1196,
    44.6,
@@ -404,10 +631,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.arri.com/en/lighting/led-linear-lights/omnibar/omnibar-tech-data-downloads",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Official ARRI web page (no page number). No lux figure on the page. Size without optics."
+  "source_url": "https://www.arri.com/resource/blob/391502/4f26499f05048f435e210b256fddfaf6/omnibar-photometrics-data-data.jpg",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI Omnibar photometrics graphic, 1 m rows. Size (printed 'L x 44.6 x 40 mm', stored L, 40, 44.6) and weight 2.3 kg without optics from https://www.arri.com/en/lighting/led-linear-lights/omnibar/omnibar-tech-data-downloads."
  },
  {
   "id": "arri-m8",
