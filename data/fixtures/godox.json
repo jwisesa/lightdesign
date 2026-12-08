@@ -1033,8 +1033,14 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "source_note": "Official Godox manual, PDF p.79, illuminance table, 100% brightness; filled: photometry. Printed as approximate; table is identical to the RS60R manual. Other fields previously from https://www.knowled.com/product-b/MS60R-MS60Bi.html (2026-12-08).",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.knowled.com/Downloads/KNOWLED_MS60R.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-p600r-hard-p4",
@@ -3098,8 +3104,14 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "source_note": "Official Godox manual, PDF p.23, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/ML40Bi-ML40R.html (2026-12-08).",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_ML40R_CN_EN.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-fl15bi",
@@ -3244,8 +3256,18 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "source_note": "Official Godox manual, PDF p.37, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/RS100Bi-RS100R.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.16 (no usable illuminance-at-distance figure there); 28,600 lux headline not split between Bi and R, so not used; filled: cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_RS100R_CN_EN.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/Downloads/Godox_RS100R_CN_EN.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-ml80bi",
@@ -3543,8 +3565,14 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "source_note": "Official Godox manual, PDF p.63, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-b/RS60Bi-RS60R.html (2026-12-08).",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_RS60R.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-sl150iii",
@@ -5472,8 +5500,18 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "source_note": "Official Godox manual, PDF p.43, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-e/LITEMONS/LA600R-LA600Bi.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.49 (no usable illuminance-at-distance figure there); size converted from inches; filled: watts, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/LITEMONS_LA600R.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/Downloads/LITEMONS_LA600R.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-la150r",
@@ -5499,7 +5537,13 @@
   "accessed": "2026-12-08",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-la200r",
@@ -5525,7 +5569,13 @@
   "accessed": "2026-12-08",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": true,
+  "color_source": {
+   "gm_tint": {
+    "url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-la300r",
@@ -6025,8 +6075,18 @@
   "source_url": "https://www.godox.com/product-b/LP-Series.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/LITEMONS_LP1200R.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/Downloads/LITEMONS_LP1200R.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-lp400bi",
@@ -6093,8 +6153,18 @@
   "source_url": "https://www.godox.com/product-b/LP-Series.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/LITEMONS_LP1200R.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/Downloads/LITEMONS_LP1200R.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-lp600bi",
@@ -6177,8 +6247,18 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "source_note": "Official Godox manual, PDF p.27, illuminance/spec table, 100% brightness; filled: photometry. Printed as average values. Other fields previously from https://www.godox.com/product-b/LP-Series.html (2026-12-08).",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/LITEMONS_LP1200R.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/Downloads/LITEMONS_LP1200R.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-lp1200bi",
@@ -6387,8 +6467,14 @@
   "source_url": "https://www.godox.com/product-d/OP200R-OP200Bi.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_OP120R_OP200R_CN_EN.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-op200bi",
@@ -7251,8 +7337,14 @@
   "source_url": "https://www.godox.com/product-a/FH50Bi-FH50R.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-a/FH50Bi-FH50R.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-ldx50bi",
@@ -7303,8 +7395,14 @@
   "source_url": "https://www.godox.com/product-a/2524.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-a/2524.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-ldx100bi",
@@ -7355,8 +7453,14 @@
   "source_url": "https://www.godox.com/product-a/2524.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-a/2524.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-led170ii",
@@ -8123,8 +8227,14 @@
   "source_url": "https://www.godox.com/product-c/Dive-Light.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-c/Dive-Light.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-wt40r",
@@ -8149,8 +8259,14 @@
   "source_url": "https://www.godox.com/product-c/Dive-Light.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-c/Dive-Light.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-wt60r",
@@ -8175,8 +8291,14 @@
   "source_url": "https://www.godox.com/product-c/Dive-Light.html",
   "accessed": "2026-12-08",
   "confidence": "missing",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/product-c/Dive-Light.html",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-lt1",
