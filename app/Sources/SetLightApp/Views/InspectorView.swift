@@ -144,6 +144,9 @@ struct InspectorView: View {
                                            set: { v in model.step { model.updateProp(p.id) { $0.locked = v ? true : nil } } }))
                 .help("Click still selects; dragging it orbits the view")
             let size = model.catalog.propSize(p)
+            if let path = Backdrop.path(p.asset), BackdropImage.cached(path) == nil {
+                Label("Picture missing or unreadable: grey sheet.", systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
+            }
             LabeledContent("Size w × h × d") { Text("\(num(size.x)) × \(num(size.y)) × \(num(size.z)) m").monospacedDigit() }
             if let path = ImportedModel.path(p.asset) {
                 LabeledContent("File") { Text(URL(filePath: path).lastPathComponent).lineLimit(1).truncationMode(.middle).help(path) }
@@ -165,17 +168,52 @@ struct InspectorView: View {
                 LabeledContent("Source", value: "Poly Haven")
                 LabeledContent("Licence", value: a.license)
                 if let url = URL(string: a.source), url.scheme == "https" { Link("Model page", destination: url) }
-            } else {
+            } else if p.backdrop == nil {
                 Text("Model files not downloaded: plain box, size assumed.").foregroundStyle(.secondary)
             }
         }
+        if p.backdrop != nil { backdropSection(p) }
         TapeSection("Position") {
-            NumberRow(title: "X", value: field(p, \.position.x), unit: "m")
-            NumberRow(title: "Z", value: field(p, \.position.z), unit: "m")
+            NumberRow(title: "X", value: field(p, \.position.x), unit: "m", range: -100...100)
+            NumberRow(title: "Z", value: field(p, \.position.z), unit: "m", range: -100...100)
             NumberRow(title: "Turn", value: field(p, \.yawDeg), unit: "°", range: -180...180, step: 15, digits: 1)
         }
         Section {
             Button("Delete Prop", role: .destructive) { model.deleteSelected() }
+        }
+    }
+
+    private func backdropValue<T>(_ p: PropInstance, _ path: WritableKeyPath<Backdrop, T>) -> Binding<T> {
+        Binding(get: { (model.document.prop(p.id)?.backdrop ?? Backdrop())[keyPath: path] },
+                set: { v in model.updateProp(p.id) { $0.backdrop?[keyPath: path] = v } })
+    }
+
+    @ViewBuilder private func backdropSection(_ p: PropInstance) -> some View {
+        let b = p.backdrop ?? Backdrop()
+        TapeSection("Backdrop") {
+            NumberRow(title: "Width", value: Binding(get: { b.widthM }, set: { v in
+                model.updateProp(p.id) {   // the picture keeps its shape
+                    guard let old = $0.backdrop else { return }
+                    $0.backdrop?.widthM = v
+                    $0.backdrop?.heightM = old.heightM * v / old.widthM
+                }
+            }), unit: "m", range: 0.1...100, step: 0.1)
+            NumberRow(title: "Height", value: backdropValue(p, \.heightM), unit: "m", range: 0.1...100, step: 0.1)
+            NumberRow(title: "Bottom", value: backdropValue(p, \.bottomM), unit: "m", range: -50...50, step: 0.1)
+            Toggle("Emissive (translight / LED)", isOn: Binding(get: { b.nits != nil }, set: { on in
+                model.step { model.updateProp(p.id) { $0.backdrop?.nits = on ? Backdrop.defaultNits : nil } }
+            }))
+            if b.nits != nil {
+                NumberRow(title: "White", value: Binding(get: { b.nits ?? 0 }, set: { v in model.updateProp(p.id) { $0.backdrop?.nits = v } }),
+                          unit: "cd/m²", range: 0...100_000, step: 10, digits: 0)
+                    .help("ASSUMED: a backlit translight varies with its lamps")
+                Toggle("Lights the set", isOn: Binding(get: { b.lightsSet == true }, set: { on in
+                    model.step { model.updateProp(p.id) { $0.backdrop?.lightsSet = on ? true : nil } }
+                }))
+                .help("ASSUMED Lambertian emitter, one soft source from the mean picture")
+            } else {
+                Text("Printed backing, lit by the set.").foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -268,6 +306,27 @@ struct InspectorView: View {
         }
     }
 
+    @ViewBuilder private var environmentSection: some View {
+        TapeSection("Environment (HDRI)") {
+            if let e = model.document.environment {
+                LabeledContent("File") { Text(URL(filePath: e.path).lastPathComponent).lineLimit(1).truncationMode(.middle).help(e.path) }
+                if EnvironmentMap.cached(e.path) == nil {
+                    Label("File missing or unreadable.", systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
+                }
+                NumberRow(title: "Rotation", value: Binding(get: { model.document.environment?.rotationDeg ?? 0 },
+                                                            set: { model.document.environment?.rotationDeg = $0 }),
+                          unit: "°", range: -360...360, step: 5, digits: 0)
+                if model.document.room.outdoor != nil {
+                    Toggle("Sky fill from picture", isOn: Binding(get: { model.document.environment?.skyFill != false },
+                                                                  set: { model.document.environment?.skyFill = $0 ? nil : false }))
+                }
+                Text("Brightness is scaled to the scene sky; the sun disc is clipped (ASSUMED threshold).").foregroundStyle(.secondary)
+            }
+            Button("Choose .hdr or .exr…") { model.chooseEnvironment() }
+            if model.document.environment != nil { Button("Remove") { model.step { model.document.environment = nil } } }
+        }
+    }
+
     @ViewBuilder private var room: some View {
         if let preset = model.catalog.locations.first(where: { $0.id == model.document.location }) {
             TapeSection("Location (assumed)") {
@@ -287,9 +346,25 @@ struct InspectorView: View {
                 }
             }
         }
+        if !model.document.room.panes.isEmpty, model.document.room.outdoor == nil {
+            TapeSection("View outside") {
+                ForEach(Array(model.document.room.panes.enumerated()), id: \.offset) { i, w in
+                    Button("Window \(i + 1): View Outside…") { model.chooseBackdrop(window: w) }
+                }
+            }
+        }
+        environmentSection
         if model.document.room.cyc != nil {
             TapeSection("Cyc") {
-                Text("The cove is visual only: bounce treats the room as a box.").foregroundStyle(.secondary)
+                Picker("Paint", selection: Binding(get: { model.document.room.cycColor ?? [] },
+                                                    set: { v in model.step { model.document.room.cycColor = v.isEmpty ? nil : v } })) {
+                    let swatches: [(String, [Double])] = [("White paint (as walls)", []), ("18% grey", [0.18, 0.18, 0.18]),
+                        ("Chroma green, ASSUMED", [0.10, 0.45, 0.12]), ("Chroma blue, ASSUMED", [0.05, 0.12, 0.50]), ("Black, ASSUMED", [0.03, 0.03, 0.03])]
+                    ForEach(swatches, id: \.0) { Text($0.0).tag($0.1) }
+                    if let k = model.document.room.cycColor, !swatches.contains(where: { $0.1 == k }) { Text("custom").tag(k) }
+                }
+                Text("Paint values other than 18% grey are ASSUMED: no measured data, check with a swatch. Colour spill from the cyc is not simulated. The cove is visual only: bounce treats the room as a box.")
+                    .foregroundStyle(.secondary)
             }
         }
         if model.document.room.outdoor != nil, model.document.sun == nil {

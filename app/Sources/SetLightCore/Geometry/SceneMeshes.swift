@@ -17,14 +17,21 @@ public enum SceneMeshes {
 
     /// Everything that does not depend on a light: room, character, camera gizmos, grid.
     public static func build(static s: SceneDocument, _ c: Catalog) -> [DrawItem] {
-        var items = (s.isHidden(.room) ? [] : roomParts(s.room)).map { item($0.0, .diffuse(albedo: V3(repeating: $0.1)), both, shadow: false, bounce: true) }
+        let paint = s.room.cycColor.flatMap { $0.count == 3 ? V3(Float($0[0]), Float($0[1]), Float($0[2])) : nil }
+        func painted(_ wall: Int) -> V3? { s.room.cyc?.contains(wall) == true ? paint : nil }
+        var items = (s.isHidden(.room) ? [] : roomParts(s.room)).enumerated().map { i, part in
+            // faces: floor, then walls 0...3, then the ceiling
+            var it = item(part.0, .diffuse(albedo: painted(i - 1) ?? V3(repeating: part.1)), both, shadow: false, bounce: true)
+            it.isShell = true
+            return it
+        }
         if !s.isHidden(.character) { items += characterItems(s.character, c) }
         if !s.isHidden(.room) {
             // after the room faces and the character, which tests find by index
             items += (s.room.cyc ?? []).map {
-                item(coveMesh(s.room, wall: $0), .diffuse(albedo: V3(repeating: Float(s.room.wallAlbedo))), both, shadow: false, bounce: true)
+                item(coveMesh(s.room, wall: $0), .diffuse(albedo: painted($0) ?? V3(repeating: Float(s.room.wallAlbedo))), both, shadow: false, bounce: true)
             }
-            if let L = s.room.skyLuminance, L > 0 {
+            if let L = s.room.skyLuminance, L > 0, !s.openWindows {
                 let rgb = f3(Colorimetry.rgb(cctK: s.room.daylight?.cctSky ?? Photometry.skyCct))
                 items += s.room.panes.map { item(windowMesh(s.room, $0), .emissive(nits: Float(L), rgb: rgb), both, shadow: false) }
             }
@@ -188,14 +195,16 @@ public enum SceneMeshes {
     /// The bounding box as a mesh: picking, framing, and the stand-in when the files are missing.
     static func propBox(_ p: PropInstance, _ c: Catalog) -> Mesh {
         let size = f3(c.propSize(p))
-        return Prim.box(size: size).transformed(by: placement(p) * Prim.translation(V3(0, size.y / 2, 0)))
+        return Prim.box(size: size).transformed(by: placement(p) * Prim.translation(V3(0, Float(p.backdrop?.bottomM ?? 0) + size.y / 2, 0)))
     }
 
     /// One piece of furniture. Bounce reaches it through an ambient cube, not per vertex.
     public static func build(prop p: PropInstance, _ c: Catalog) -> [DrawItem] {
         let centre = f3(p.position) + V3(0, Float(c.propSize(p).y / 2), 0)
         var items: [DrawItem]
-        if let a = c.prop(p.asset), let groups = a.groups() {
+        if let b = p.backdrop {
+            return [backdropItem(p, b)]
+        } else if let a = c.prop(p.asset), let groups = a.groups() {
             let place = placement(p)
             items = groups.map { g in
                 let mat = a.materials[g.material]
@@ -218,6 +227,21 @@ public enum SceneMeshes {
         }
         for i in items.indices { items[i].cubeCentre = centre }
         return items
+    }
+
+    private static func backdropItem(_ p: PropInstance, _ b: Backdrop) -> DrawItem {
+        let w = Float(b.widthM / 2), lo = Float(b.bottomM), hi = Float(b.bottomM + b.heightM)
+        var mesh = Mesh(positions: [V3(-w, lo, 0), V3(w, lo, 0), V3(w, hi, 0), V3(-w, hi, 0)], normals: [V3](repeating: V3(0, 0, 1), count: 4),
+                        indices: [0, 1, 2, 0, 2, 3])
+        mesh.uvs = [SIMD2(0, 1), SIMD2(1, 1), SIMD2(1, 0), SIMD2(0, 0)]
+        let image = Backdrop.path(p.asset).flatMap(BackdropImage.cached)
+        let white = V3(repeating: image == nil ? 0.18 : 1)   // a missing file is a grey sheet
+        // a translight casts no shadow, or it would black out the sun behind the window it hangs outside
+        var i = item(mesh, b.nits.map { .emissive(nits: Float($0), rgb: white) } ?? .diffuse(albedo: white), both, shadow: b.nits == nil)
+        i.transform = placement(p)
+        i.image = image?.texture
+        if b.nits == nil { i.cubeCentre = f3(p.position) + V3(0, (lo + hi) / 2, 0) }
+        return i
     }
 
     // MARK: Character

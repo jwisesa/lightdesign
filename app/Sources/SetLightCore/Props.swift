@@ -7,6 +7,7 @@ public struct PropInstance: Codable, Equatable, Sendable, Identifiable {
     public var position: SIMD3<Double>; public var yawDeg: Double
     public var scale: Double?   // imported models: metres per file unit; nil = 1
     public var locked: Bool?    // click selects, drag orbits; nil = movable
+    public var backdrop: Backdrop?   // for "image:" assets
     public init(id: UUID = UUID(), asset: String, position: SIMD3<Double>, yawDeg: Double = 0, scale: Double? = nil) {
         (self.id, self.asset, self.position, self.yawDeg, self.scale) = (id, asset, position, yawDeg, scale)
     }
@@ -101,11 +102,12 @@ public extension Catalog {
     }
     func prop(_ asset: String) -> PropAsset? { props.first { $0.id == asset } }
     func propName(_ asset: String) -> String {
-        if let path = ImportedModel.path(asset) { return URL(filePath: path).deletingPathExtension().lastPathComponent }
+        if let path = ImportedModel.path(asset) ?? Backdrop.path(asset) { return URL(filePath: path).deletingPathExtension().lastPathComponent }
         return prop(asset)?.name ?? presetItem(asset)?.name ?? asset
     }
     /// As placed: an imported model is scaled; a missing one is the plain 0.5 m cube.
     func propSize(_ p: PropInstance) -> SIMD3<Double> {
+        if let b = p.backdrop { return SIMD3(b.widthM, b.heightM, 0.02) }
         guard let path = ImportedModel.path(p.asset), let m = ImportedModel.cached(path) else { return propSize(p.asset) }
         return simd_max(m.size * (p.scale ?? 1), SIMD3(repeating: 0.01))
     }
@@ -122,6 +124,8 @@ public extension Catalog {
 
     /// On the floor, with the turned bounding box inside the room.
     func clamped(_ p: PropInstance, in room: Room) -> SIMD3<Double> {
+        // a backdrop may stand outside a window
+        if p.backdrop != nil { return SIMD3(min(max(p.position.x, -100), 100), 0, min(max(p.position.z, -100), 100)) }
         let size = propSize(p), a = p.yawDeg * .pi / 180
         let x = (abs(cos(a)) * size.x + abs(sin(a)) * size.z) / 2, z = (abs(sin(a)) * size.x + abs(cos(a)) * size.z) / 2
         let mx = max(0, room.width / 2 - x), mz = max(0, room.depth / 2 - z)

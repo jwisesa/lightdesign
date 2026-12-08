@@ -100,8 +100,16 @@ Skrip pengunduh dan konversi ada di `tools_scripts/`; cara menjalankannya tertul
 
 Pilih Room, lalu di inspector bagian "Sun" nyalakan "From date and place": tanggal, jam (seret, langkah 5 menit), lintang, bujur, selisih UTC (ketik sendiri, termasuk daylight saving), arah utara, dan jenis langit. Posisi matahari memakai persamaan NOAA. Lux (model IES RP-21) dan CCT berlabel ASSUMED. Di ruangan, matahari hanya masuk lewat jendela dan langit-langit terbuka; panah N di lantai third eye menunjukkan utara. Preset Rooftop dan Street memakai tanggal dan tempat contoh.
 
+## Latar belakang
+
+- **Backdrop:** File > Add Backdrop… atau seret gambar ke third eye. Tanpa "Emissive" ia cetakan yang diterangi set; dengan "Emissive" ia translight/LED wall (default 300 cd/m², ASSUMED), dan "Lights the set" membuatnya ikut menerangi. Gizmo Scale mengubah lebar dan tinggi bersamaan. Boleh berdiri di luar ruangan.
+- **Pemandangan jendela:** pilih Room, "Window N: View Outside…". Jendela jadi tembus pandang bila ada backdrop di luar ruangan atau HDRI.
+- **Environment (HDRI):** `.hdr` atau `.exr` equirectangular, di inspector Room. Kecerahan disesuaikan ke langit scene dan cakram matahari dipotong (ASSUMED). Tiga langit CC0 Poly Haven: `python3 -I tools_scripts/fetch_polyhaven.py --hdri data/hdri`.
+- **Warna cyc:** putih, abu 18%, chroma green, chroma blue, hitam. Selain abu 18% semuanya ASSUMED.
+
 ## Keterbatasan
 
+- **Latar:** warna cyc tidak memantul sebagai warna (hanya luminansnya); backdrop yang menerangi set memakai satu sumber dari rata-rata gambar; di ruangan HDRI hanya latar, tidak menambah cahaya.
 - **Matahari lewat jendela:** dinding tidak membuat bayangan; hanya lubang jendela yang membatasi, dengan tepi tajam. Langit dianggap seragam.
 - **Preset lokasi:** ukuran ruang, reflektansi, jendela, dan posisi semuanya ASSUMED. Prop `box:` (counter, kursi mobil, fasad, dsb.) selalu berupa kotak. Car interior hanya kotak pengganti kabin; karakter bawaan tetap berdiri dan menembus atap (atur sendiri ke pose duduk), dan lampu bawaan bisa membuatnya terlalu terang.
 

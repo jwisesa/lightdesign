@@ -277,6 +277,11 @@ public struct FloorPlan: Sendable {
         let info = "\(location) · \(day) · scale 1:\(scaleDenominator) at A4 · approximate: not for rigging"
         page.append(.text(info, at: CGPoint(x: 812 - Self.width(info, 9), y: 34), size: 9, grey: 0, bold: false))
         page.append(line([CGPoint(x: 30, y: 42), CGPoint(x: 812, y: 42)], 0, 0.75))
+        let backings = doc.visibleProps.compactMap { p in p.backdrop?.nits.map { "\(c.propName(p.asset)) \(Int($0)) cd/m²" } }
+        if !backings.isEmpty || doc.environment != nil {
+            let text = "Backgrounds (luminance ASSUMED): " + (backings + (doc.environment.map { ["HDRI \(URL(filePath: $0.path).lastPathComponent), scaled to the scene sky, sun disc clipped"] } ?? [])).joined(separator: "; ")
+            page.append(.text(Self.fit(text, 782, 7), at: CGPoint(x: 30, y: 59), size: 7, grey: 0.2, bold: false))
+        }
         if let sun = doc.sun {
             let p = sun.position, o = sun.outdoor
             let text = String(format: "Sun %@ UTC%+g, lat %.2f lon %.2f, %@ sky: elevation %.1f°, azimuth %.1f° (NOAA equations); sun %.0f lx, sky %.0f lx, %.0f K ASSUMED (IES model constants unchecked)",

@@ -104,7 +104,7 @@ struct CameraReadout: View {
         let readings = Photometry.illuminance(at: face, normal: normal, s, model.catalog)
         let lux = Dictionary(readings, uniquingKeysWith: +)
         let bounce = s.bounce ?? true ? model.bounceLux : 0
-        let sky = s.sunResolved.room.outdoor?.skyFill(normal) ?? 0
+        let sky = s.skyFill(normal)
         let total = readings.reduce(bounce + sky) { $0 + $1.1 }
         let stop = total > 0 ? "T" + num(Exposure.incidentTStop(lux: total, shutterS: shutter, iso: camera.iso), 1) : "—"
 

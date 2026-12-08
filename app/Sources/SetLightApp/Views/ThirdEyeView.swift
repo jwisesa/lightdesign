@@ -105,7 +105,7 @@ struct ThirdEyeView: View {
               let origin = Gizmo.origin(selection, doc) else { return [] }
         let m = matrices(size)
         let length = 80 * ViewMath.metresPerPoint(at: origin, view: m.view, proj: m.proj, size: size)
-        if model.tool == .scale, selection.isProp, model.selectedProp?.isImport != true { return [] }   // furniture is real size
+        if model.tool == .scale, selection.isProp, model.selectedProp?.isImport != true, model.selectedProp?.backdrop == nil { return [] }   // furniture is real size
         return Gizmo.handles(model.tool, selection).map { handle in
             (handle, Gizmo.outline(handle, selection, doc, length: length).compactMap { screen($0, size) })
         }

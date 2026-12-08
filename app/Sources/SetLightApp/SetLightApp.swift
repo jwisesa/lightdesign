@@ -53,6 +53,7 @@ struct SetLightApp: App {
                 Button("Open…") { model.request(.open) }.keyboardShortcut("o")
                 Divider()
                 Button("Import Model…") { model.chooseModel() }.keyboardShortcut("i", modifiers: [.command, .shift])
+                Button("Add Backdrop…") { model.chooseBackdrop() }
             }
             CommandGroup(replacing: .saveItem) {
                 Button("Save") { model.save() }.keyboardShortcut("s")

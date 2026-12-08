@@ -147,6 +147,7 @@ public struct Room: Codable, Equatable, Sendable {
     public var windows: [Window]?
     public var skyLuminance: Double?    // cd/m², assumed overcast; nil = windows dark
     public var cyc: [Int]?              // walls with a floor cove, numbered as Window.wall
+    public var cycColor: [Double]?      // linear RGB reflectance of the cyc walls and coves; nil = wallAlbedo
     public var outdoor: Outdoor?        // sun and sky over open ground, no walls; nil = a room
     public var daylight: Outdoor?       // a room's computed sun (`sunResolved`); never stored
 
@@ -253,6 +254,7 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var grip: [GripInstance]?    // frames, flags, boards
     public var animation: Animation?    // camera and character keys; nil = a static scene
     public var sun: SunSetting?         // sun from date and place; nil = the manual sun
+    public var environment: SkyEnvironment?
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion
@@ -324,6 +326,7 @@ public enum Surface: Equatable, Sendable {
 
 public struct DrawItem {               // not Sendable: built and used on the main actor
     public var isGizmo = false      // beam cone or frustum: the third eye can hide it
+    public var isShell = false      // a room face: window openings are cut out of it
     public var mesh: Mesh; public var transform: simd_float4x4; public var material: Material
     public var views: Set<ViewKind>; public var castsShadow: Bool   // gizmos: [.thirdEye]; set, stands: both
     public var receivesBounce: Bool     // room, character

@@ -23,6 +23,7 @@ public enum SceneFile {
         (scene.slate, scene.grip) = (loose.slate, loose.grip)
         scene.animation = loose.animation?.sanitised
         scene.sun = loose.sun
+        scene.environment = loose.environment
         for i in (scene.props ?? []).indices {
             if let s = scene.props![i].scale { scene.props![i].scale = PropInstance.scaleRange.contains(s) ? s : nil }
         }
@@ -38,6 +39,14 @@ public enum SceneFile {
         c(&s.room.width, 1...50); c(&s.room.depth, 1...50); c(&s.room.height, 1...20)
         c(&s.camera.focalMm, 1...2000)
         s.room.daylight = nil
+        if let k = s.room.cycColor { s.room.cycColor = k.count == 3 ? k.map { min(max($0, 0), 1) } : nil }
+        if s.environment != nil { c(&s.environment!.rotationDeg, -360...360) }
+        for i in (s.props ?? []).indices where s.props![i].backdrop != nil {
+            var b = s.props![i].backdrop!
+            c(&b.widthM, 0.1...100); c(&b.heightM, 0.1...100); c(&b.bottomM, -50...50)
+            if b.nits != nil { c(&b.nits!, 0...100_000) }
+            s.props![i].backdrop = b
+        }
         if s.room.outdoor != nil { (s.room.outdoor!.cctSun, s.room.outdoor!.cctSky) = (nil, nil) }
         if s.sun != nil {
             c(&s.sun!.utcOffsetH, -14...14); c(&s.sun!.latitude, -90...90)
@@ -122,6 +131,7 @@ public enum SceneFile {
         var grip: [GripInstance]?
         var animation: Animation?
         var sun: SunSetting?
+        var environment: SkyEnvironment?
     }
 }
 

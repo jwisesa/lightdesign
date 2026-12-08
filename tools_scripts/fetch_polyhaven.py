@@ -26,6 +26,7 @@ IDS = ["GothicBed_01", "ClassicNightstand_01", "painted_wooden_cabinet", "ArmCha
 AGENT = "SetLightLite-asset-fetch/1.0"
 HOSTS = {"api.polyhaven.com", "dl.polyhaven.org"}
 LIMIT = 200 * 1024 * 1024
+HDRIS = ["kloofendal_43d_clear_puresky", "kloofendal_48d_partly_cloudy_puresky", "kloofendal_overcast_puresky"]
 
 
 def get(url, limit):
@@ -46,6 +47,30 @@ def safe(key):
     if os.path.isabs(key) or "\\" in key or any(p in ("", ".", "..") for p in parts):
         raise SystemExit(f"refusing path {key!r}")
     return parts
+
+
+def hdri(out):
+    """--hdri data/hdri: the 1k .hdr of each sky in HDRIS."""
+    for asset in HDRIS:
+        folder = os.path.join(out, asset)
+        if os.path.exists(folder):
+            continue
+        api = f"https://api.polyhaven.com/files/{asset}"
+        f = json.loads(get(api, 4 * 1024 * 1024))["hdri"]["1k"]["hdr"]
+        if int(f["size"]) > 8 * 1024 * 1024:
+            raise SystemExit(f"{asset}: larger than expected")
+        data = get(f["url"], int(f["size"]))
+        if len(data) != int(f["size"]) or hashlib.md5(data).hexdigest() != f["md5"]:
+            raise SystemExit(f"{asset}: md5 or size mismatch, not written")
+        os.makedirs(folder)
+        key = f"{asset}_1k.hdr"
+        with open(os.path.join(folder, key), "xb") as fh:
+            fh.write(data)
+        with open(os.path.join(folder, "SOURCE.json"), "x") as fh:
+            json.dump({"id": asset, "page": f"https://polyhaven.com/a/{asset}", "api": api,
+                       "files": {key: {x: f[x] for x in ("url", "md5", "size")}}, "license": "CC0-1.0",
+                       "license_url": "https://polyhaven.com/license", "accessed": datetime.date.today().isoformat()}, fh, indent=2)
+        print(f"ok {asset} {len(data)}")
 
 
 def main(out):
@@ -83,4 +108,7 @@ def main(out):
         print(f"ok {asset}")
 
 
-main(sys.argv[1])
+if sys.argv[1] == "--hdri":
+    hdri(sys.argv[2])
+else:
+    main(sys.argv[1])

@@ -4,12 +4,13 @@ enum Shaders {
     #include <metal_stdlib>
     using namespace metal;
 
-    struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; float4 sky; };   // info: lightCount, thirdEye, exposure. sky: lux on level ground
-    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on
+    struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; float4 sky; float4 sh[9]; };   // info: lightCount, thirdEye, exposure, open windows. sky: lux on level ground; w 1 = use sh (environment irradiance)
+    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on, room face
     struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };   // shadow.z: cos^n exponent, 0 = default
     // pos.w: 1 = panel, 2 = sun (intensity is lux; params.y: 1 = through apertures only, params.z: their count). dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: source size m, tan(half fov)
 
     struct Net { float4 centre; float4 n; float4 u; float4 v; };   // centre.w: transmission; u, v: unit axes, w the half size. Count in Light.shadow.w
+    constant bool hasScenery [[function_constant(6)]];   // open windows or environment sky fill; separate for the same reason
     constant bool hasNets [[function_constant(5)]];   // a second pipeline, so frames without nets pay nothing
     struct Aperture { float4 origin; float4 u; float4 v; };   // a rectangle on the room box that lets the sun in
     // 1 if the ray from p toward the sun leaves through an aperture. CPU twin: Room.sunlit
@@ -25,6 +26,12 @@ enum Shaders {
             if (x >= 0 && x <= 1 && y >= 0 && y <= 1) return 1;
         }
         return 0;
+    }
+    static float3 shIrradiance(constant float4* sh, float3 n) {
+        float3 e = sh[0].rgb * 0.282095 + 0.488603 * (sh[1].rgb * n.y + sh[2].rgb * n.z + sh[3].rgb * n.x)
+            + 1.092548 * (sh[4].rgb * n.x * n.y + sh[5].rgb * n.y * n.z + sh[7].rgb * n.x * n.z)
+            + sh[6].rgb * (0.315392 * (3 * n.z * n.z - 1)) + sh[8].rgb * (0.546274 * (n.x * n.x - n.y * n.y));
+        return max(e, 0.0);
     }
     struct VOut { float4 position [[position]]; float3 world; float3 normal; float3 indirect; float2 uv; };
     // Item.info: y 1 per-vertex bounce / 2 ambient cube, z 1 textured / 2 textured with opacity, w has normal map
@@ -301,6 +308,13 @@ enum Shaders {
         depth = abs(depth);
         uint mask = 0xF;   // 4x MSAA; alpha holds depth, so opacity becomes sample coverage
         if (it.info.x > 1.5) return { float4(it.color.rgb, third ? 1.0 : depth), mask };
+        if (hasScenery && it.shade.w > 0.5) {   // a room face: cut the window openings
+            for (int i = 0; i < int(f.info.w); i++) {
+                float3 u = holes[i].u.xyz, h = holes[i].v.xyz, q = in.world - holes[i].origin.xyz;
+                float x = dot(q, u) / dot(u, u), y = dot(q, h) / dot(h, h);
+                if (abs(dot(q, normalize(cross(u, h)))) < 0.01 && x > 0 && x < 1 && y > 0 && y < 1) discard_fragment();
+            }
+        }
         float3 n = normalize(in.normal);
         float3 v = normalize(f.eye.xyz - in.world);
         float3 albedo = it.color.rgb;
@@ -321,7 +335,7 @@ enum Shaders {
         }
         float3 c;
         if (it.info.x > 0.5) {
-            c = it.color.rgb;
+            c = albedo;   // emissive: colour x nits, times the picture on a translight
         } else {
             // Hanika, "Hacking the shadow terminator" (Ray Tracing Gems II): look the shadow up from the
             // smooth surface the vertex normals describe, not from the flat triangle. Only ever outwards.
@@ -352,7 +366,7 @@ enum Shaders {
                 sum.diffuse += one.diffuse;
                 sum.specular += one.specular;
             }
-            c = albedo * (1 - it.shade.y) * (sum.diffuse + in.indirect + f.sky.rgb * (0.5 + 0.5 * n.y)) / M_PI_F + sum.specular * shine;
+            c = albedo * (1 - it.shade.y) * (sum.diffuse + in.indirect + (hasScenery && f.sky.w > 0.5 ? shIrradiance(f.sh, n) : f.sky.rgb * (0.5 + 0.5 * n.y))) / M_PI_F + sum.specular * shine;
         }
         if (third) {
             // fixed exposure plus a viewing fill so the set stays readable with no lights (not part of the lighting sim)
@@ -360,6 +374,22 @@ enum Shaders {
             return { float4(c * f.info.z + (it.info.x > 0.5 ? float3(0) : albedo * fill), 0), mask };
         }
         return { float4(c, depth), mask };
+    }
+
+    // The environment where nothing was drawn. p: cd/m2 per unit, rotation rad, thirdEye, exposure
+    struct Back { float4x4 inverse; float4 eye; float4 p; };
+    struct BackOut { float4 position [[position]]; float2 ndc; };
+    vertex BackOut backVertex(uint vid [[vertex_id]]) {
+        float2 q = float2((vid << 1) & 2, vid & 2) * 2 - 1;
+        return { float4(q, 1, 1), q };
+    }
+    fragment float4 backFragment(BackOut in [[stage_in]], constant Back& b [[buffer(0)]], texture2d<float> env [[texture(0)]]) {
+        float4 far = b.inverse * float4(in.ndc, 1, 1);
+        float3 d = normalize(far.xyz / far.w - b.eye.xyz);
+        constexpr sampler s(filter::linear, s_address::repeat, t_address::clamp_to_edge);
+        float2 uv = float2(fract(-(atan2(d.x, d.z) + b.p.y) / (2 * M_PI_F)), acos(clamp(d.y, -1.0, 1.0)) / M_PI_F);
+        float3 c = env.sample(s, uv, level(0)).rgb * b.p.x;
+        return b.p.z > 0.5 ? float4(c * b.p.w, 0) : float4(c, 1000);
     }
 
     struct Post { float4 rect; float4 p; float4 flags; float4 lens; float4 vignette; };

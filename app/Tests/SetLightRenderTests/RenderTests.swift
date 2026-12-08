@@ -1085,3 +1085,134 @@ extension RenderTests {
         }
     }
 }
+
+extension RenderTests {
+    private var skies: URL { renders.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("data/hdri") }
+
+    private func picture(_ name: String, _ draw: (CGContext) -> Void) throws -> URL {
+        let url = renders.appendingPathComponent(name)
+        try FileManager.default.createDirectory(at: renders, withIntermediateDirectories: true)
+        let context = try #require(CGContext(data: nil, width: 640, height: 400, bitsPerComponent: 8, bytesPerRow: 0,
+                                             space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        draw(context)
+        try ImageExport.writePNG(#require(context.makeImage()), to: url)
+        return url
+    }
+
+    /// PHASE3 C3: an 18% grey print under 1000 lx reads 0.18.
+    @Test func printedBackingReadsAsAGreyCard() throws {
+        let r = try makeRenderer()
+        let url = try picture("grey18.png") { c in
+            c.setFillColor(CGColor(colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!, components: [0.4614, 0.4614, 0.4614, 1])!)
+            c.fill(CGRect(x: 0, y: 0, width: 640, height: 400))
+        }
+        var s = SceneDocument(camera: rig(position: [0, 1, 1.5], focus: 1.5))
+        let added = s.addBackdrop(url, at: .zero)
+        let id = try #require(added)
+        s.updateProp(id) { $0.backdrop?.widthM = 1; $0.backdrop?.heightM = 1; $0.backdrop?.bottomM = 0.5 }
+        let items = SceneMeshes.build(prop: s.prop(id)!, catalog)
+        let px = try render(r, items, [spot(at: [0, 1, 2], toward: [0, 1, 0], candela: 4000)], s.camera, name: "backing_grey")
+        let v = px[(H / 2) * W + W / 2].y
+        #expect(abs(log2(v / 0.18)) <= 1.0 / 3, "\(v)")
+    }
+
+    /// PHASE3 C4: a backdrop outside the bedroom window shows through it; without it the render is as before.
+    @Test func backdropShowsThroughTheWindow() throws {
+        let c = dataCatalog
+        let url = try picture("view.png") { g in
+            g.setFillColor(red: 0.1, green: 0.6, blue: 0.2, alpha: 1); g.fill(CGRect(x: 0, y: 0, width: 640, height: 200))
+            g.setFillColor(red: 0.3, green: 0.5, blue: 0.9, alpha: 1); g.fill(CGRect(x: 0, y: 200, width: 640, height: 200))
+        }
+        var s = try location("bedroom", c)
+        let target = s.room.centre(of: s.room.panes[0]).position
+        s.camera.position = [0.8, 1.6, 0.4]
+        let a = ViewMath.angles(from: s.camera.position, to: target)
+        (s.camera.yawDeg, s.camera.pitchDeg, s.camera.focalMm, s.camera.tStop, s.camera.iso) = (a.yaw, a.pitch, 25, 8, 100)
+        let before = try makeRenderer().renderLinear(s, c, view: .monitor, width: W, height: H)
+        var with = s
+        let added = with.viewOutside(with.room.panes[0], image: url)
+        let id = try #require(added)
+        let r = try makeRenderer()
+        let seen = try r.renderLinear(with, c, view: .monitor, width: W, height: H)
+        let centre = (H / 2) * W + W / 2
+        #expect(seen[centre].y != before[centre].y && seen[centre].x < seen[centre].y + seen[centre].z)
+        try ImageExport.writePNG(r.renderImage(with, c, view: .monitor, width: 1280, height: 720), to: renders.appendingPathComponent("bg_window_view.png"))
+        with.deleteProp(id)
+        #expect(try makeRenderer().renderLinear(with, c, view: .monitor, width: W, height: H) == before)
+    }
+
+    /// Pictures of an HDRI outdoors, through a window, and of a green cyc.
+    @Test func environmentAndCycPictures() throws {
+        let r = try makeRenderer()
+        let c = dataCatalog
+        r.gizmos = Gizmos(camera: false, lights: [])
+        func shot(_ s: SceneDocument, _ view: ViewKind, _ name: String) throws {
+            try ImageExport.writePNG(r.renderImage(s, c, view: view, width: 1280, height: 720), to: renders.appendingPathComponent(name))
+        }
+        var cyc = try location("studio-cyc", c)
+        cyc.room.cycColor = [0.10, 0.45, 0.12]
+        cyc.camera.focalMm = 25
+        cyc.orbit = OrbitState(target: [0, 0.8, 0], azimuthDeg: 20, elevationDeg: 30, distanceM: 14)
+        try shot(cyc, .thirdEye, "bg_cyc.png")
+        try shot(cyc, .monitor, "bg_cyc_monitor.png")
+        let clear = skies.appendingPathComponent("kloofendal_43d_clear_puresky/kloofendal_43d_clear_puresky_1k.hdr")
+        guard FileManager.default.fileExists(atPath: clear.path) else { return }
+        var out = try location("rooftop", c)
+        out.environment = SkyEnvironment(path: clear.path)
+        out.camera.focalMm = 18
+        out.camera.pitchDeg = 5
+        out.orbit = OrbitState(target: [0, 1, 0], azimuthDeg: 20, elevationDeg: 8, distanceM: 10)
+        try shot(out, .monitor, "bg_hdri_monitor.png")
+        try shot(out, .thirdEye, "bg_hdri_third.png")
+        var room = try location("bedroom", c)
+        room.environment = SkyEnvironment(path: clear.path)
+        let target = room.room.centre(of: room.room.panes[0]).position
+        room.camera.position = [0.8, 1.2, 0.4]
+        let a = ViewMath.angles(from: room.camera.position, to: target)
+        (room.camera.yawDeg, room.camera.pitchDeg, room.camera.focalMm, room.camera.tStop, room.camera.iso) = (a.yaw, a.pitch, 25, 8, 100)
+        try shot(room, .monitor, "bg_hdri_window.png")
+    }
+
+    /// PHASE3 C6.
+    @Test func backgroundPerformance() throws {
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let r = try Renderer(device: device)
+        let queue = try #require(device.makeCommandQueue())
+        let c = dataCatalog
+        let url = try picture("view.png") { g in g.setFillColor(gray: 0.6, alpha: 1); g.fill(CGRect(x: 0, y: 0, width: 640, height: 400)) }
+        var s = try location("rooftop", c)
+        let clear = skies.appendingPathComponent("kloofendal_43d_clear_puresky/kloofendal_43d_clear_puresky_1k.hdr")
+        if FileManager.default.fileExists(atPath: clear.path) { s.environment = SkyEnvironment(path: clear.path) }
+        for z in [-6.0, 6.0] {
+            let added = s.addBackdrop(url, at: [0, 0, z])
+            s.updateProp(try #require(added)) { $0.backdrop?.nits = 3000; $0.backdrop?.lightsSet = z > 0 ? true : nil }
+        }
+        s.sun = nil   // exactly four shadowed lights besides the backdrop
+        s.room.outdoor?.sunLux = 0
+        let fixture = try #require(s.lights.first?.fixtureId)
+        while s.lights.count < 4 { s.lights.append(LightInstance(fixtureId: fixture, name: "perf", position: [Double(s.lights.count) - 2, 2.2, 1])) }
+        for i in s.lights.indices { s.lights[i].candelaOverride = 5000 }
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1920, height: 1080, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .private
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
+        for view in [ViewKind.monitor, .thirdEye] {
+            var total = 0.0
+            for i in 0...30 {
+                s.lights[0].position.x += 0.02
+                let t = Date()
+                let cb = try #require(queue.makeCommandBuffer())
+                r.draw(s, c, view: view, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+                cb.commit()
+                cb.waitUntilCompleted()
+                #expect(cb.error == nil)
+                if i > 0 { total += Date().timeIntervalSince(t) * 1000 }
+            }
+            print("\(view.rawValue) backgrounds light drag \(total / 30) ms/frame")
+            #if !DEBUG
+            #expect(total / 30 <= 33)
+            #endif
+        }
+    }
+}

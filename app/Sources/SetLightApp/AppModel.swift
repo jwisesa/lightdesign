@@ -461,6 +461,7 @@ final class AppModel {
     func importModel(_ url: URL, at floor: SIMD3<Double> = .zero) {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        if Backdrop.extensions.contains(url.pathExtension.lowercased()) { return addBackdrop(url, at: floor) }
         var next = document
         do {
             let id = try next.importModel(url, at: floor, catalog)
@@ -469,6 +470,32 @@ final class AppModel {
         } catch {
             errorMessage = "Could not import \(url.lastPathComponent): \(error.localizedDescription)"
         }
+    }
+
+    func addBackdrop(_ url: URL, at floor: SIMD3<Double>? = nil, window: Window? = nil) {
+        var next = document
+        guard let id = window.map({ next.viewOutside($0, image: url) }) ?? next.addBackdrop(url, at: floor == .zero ? nil : floor) else {
+            errorMessage = "Could not read the picture \(url.lastPathComponent)."
+            return
+        }
+        step { document = next }
+        selection = .prop(id)
+    }
+
+    private func pick(_ extensions: [String]) -> URL? {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = extensions.compactMap { UTType(filenameExtension: $0) }
+        return panel.runModal() == .OK ? panel.url : nil
+    }
+
+    func chooseBackdrop(window: Window? = nil) {
+        if let url = pick(Backdrop.extensions) { addBackdrop(url, window: window) }
+    }
+
+    func chooseEnvironment() {
+        guard let url = pick(["hdr", "exr"]) else { return }
+        guard EnvironmentMap.cached(url.path) != nil else { errorMessage = "Could not read \(url.lastPathComponent)."; return }
+        step { document.environment = SkyEnvironment(path: url.standardizedFileURL.path) }
     }
 
     func chooseModel() {
@@ -645,7 +672,7 @@ final class AppModel {
         let normal = simd_length(toward) > 0 ? simd_normalize(toward) : SIMD3(0, 0, 1)
         let direct = Photometry.illuminance(at: point, normal: normal, doc, catalog)
         let bounce = doc.bounce ?? true ? renderer?.bounceLux(at: point, normal: normal) ?? 0 : 0
-        let sky = doc.sunResolved.room.outdoor?.skyFill(normal) ?? 0
+        let sky = doc.skyFill(normal)
         let own = doc.lights.compactMap { l in direct.first { $0.0 == l.id }.map { (name: l.name, lux: $0.1) } }
         return MeterReading(point: point, lights: own, bounce: bounce, total: direct.reduce(bounce + sky) { $0 + $1.1 })
     }

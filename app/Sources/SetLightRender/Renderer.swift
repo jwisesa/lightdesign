@@ -7,7 +7,9 @@ import simd
 
 public enum RendererError: Error { case allocation, gpu(String), export(String) }
 
-private struct FrameUniforms { var view, viewProj: simd_float4x4; var eye, info, sky: SIMD4<Float> }
+private struct SHUniforms { var a = SIMD4<Float>(), b = SIMD4<Float>(), c = SIMD4<Float>(), d = SIMD4<Float>(), e = SIMD4<Float>(), f = SIMD4<Float>(), g = SIMD4<Float>(), h = SIMD4<Float>(), i = SIMD4<Float>() }
+private struct FrameUniforms { var view, viewProj: simd_float4x4; var eye, info, sky: SIMD4<Float>; var sh = SHUniforms() }
+private struct BackUniforms { var inverse: simd_float4x4; var eye, p: SIMD4<Float> }
 /// Indirect lux on +x, -x, +y, -y, +z, -z.
 struct AmbientCube { var px, nx, py, ny, pz, nz: SIMD4<Float> }
 struct ItemUniforms { var model, normal: simd_float4x4; var color, info: SIMD4<Float>; var shade: SIMD4<Float> = .zero; var cube = AmbientCube(px: .zero, nx: .zero, py: .zero, ny: .zero, pz: .zero, nz: .zero) }
@@ -39,6 +41,9 @@ struct FrameInput {
     var grips: [GripSurface] = []     // boards and frames re-emit the light that reaches them
     var sky: SIMD3<Float> = .zero     // outdoor sky: lux on level ground, per channel
     var apertures: [SIMD4<Float>] = []   // origin, u, v per rectangle that lets the sun into a room
+    var openWindows = 0                  // this many leading apertures are cut out of the room faces
+    var environment: (map: EnvironmentMap, light: SkyFill, rotation: Float)? = nil
+    var skyFill: SkyFill? = nil          // environment irradiance instead of the uniform sky
 }
 
 /// Which third-eye beam cones and camera frustum to draw.
@@ -57,9 +62,12 @@ public final class Renderer {
     public var deferBounce = false
     private let device: MTLDevice
     private let queue: MTLCommandQueue
-    private let scenePipelines: [MTLRenderPipelineState]   // without and with nets
+    private let scenePipelines: [MTLRenderPipelineState]   // by nets (1) and scenery (2)
     private var textures: [URL: MTLTexture] = [:]   // ponytail: never evicted; 4 characters are ~350 MB at worst
     private var modelTextures: [UUID: MTLTexture] = [:]
+    private let backPipeline: MTLRenderPipelineState
+    private let backDepth: MTLDepthStencilState
+    private var envTexture: (id: UUID, texture: MTLTexture)?
     private let depthState: MTLDepthStencilState
     private let shadows: ShadowMaps
     private var netCount = 0
@@ -79,7 +87,7 @@ public final class Renderer {
     public nonisolated static let scopeSize = (width: 192, height: 108)
     let bounce: Bounce
     // Building and uploading meshes is the main CPU cost; a light drag rebuilds only that light.
-    private struct StaticKey: Equatable { var room: Room; var character: Mannequin; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset]; var props: [PropAsset]; var hidden: [String]? }
+    private struct StaticKey: Equatable { var open: Bool; var room: Room; var character: Mannequin; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset]; var props: [PropAsset]; var hidden: [String]? }
     private var staticDraws: (key: StaticKey, draws: [Draw])?
     private var lightDraws: [UUID: (light: LightInstance, draws: [Draw])] = [:]
     private var propDraws: [UUID: (prop: PropInstance, draws: [Draw])] = [:]
@@ -114,8 +122,8 @@ public final class Renderer {
         d.colorAttachments[0].pixelFormat = .rgba16Float
         d.depthAttachmentPixelFormat = .depth32Float
         d.rasterSampleCount = Self.samples
-        scenePipelines = try [false, true].map {
-            d.fragmentFunction = try Self.function(library, "sceneFragment", nets: $0)
+        scenePipelines = try (0..<4).map {
+            d.fragmentFunction = try Self.function(library, "sceneFragment", nets: $0 & 1 != 0, scenery: $0 & 2 != 0)
             return try device.makeRenderPipelineState(descriptor: d)
         }
         let ds = MTLDepthStencilDescriptor()
@@ -123,15 +131,23 @@ public final class Renderer {
         ds.isDepthWriteEnabled = true
         guard let depthState = device.makeDepthStencilState(descriptor: ds) else { throw RendererError.allocation }
         self.depthState = depthState
+        d.vertexFunction = library.makeFunction(name: "backVertex")
+        d.fragmentFunction = library.makeFunction(name: "backFragment")
+        backPipeline = try device.makeRenderPipelineState(descriptor: d)
+        ds.isDepthWriteEnabled = false
+        guard let backDepth = device.makeDepthStencilState(descriptor: ds) else { throw RendererError.allocation }
+        self.backDepth = backDepth
         shadows = try ShadowMaps(device: device, library: library)
         post = PostProcess(device: device, library: library)
         bounce = try Bounce(device: device, queue: queue, library: library)
     }
 
-    static func function(_ library: MTLLibrary, _ name: String, nets: Bool) throws -> any MTLFunction {
+    static func function(_ library: MTLLibrary, _ name: String, nets: Bool, scenery: Bool = false) throws -> any MTLFunction {
         let v = MTLFunctionConstantValues()
         var on = nets
         v.setConstantValue(&on, type: .bool, index: 5)
+        var more = scenery
+        v.setConstantValue(&more, type: .bool, index: 6)
         return try library.makeFunction(name: name, constantValues: v)
     }
 
@@ -213,7 +229,7 @@ public final class Renderer {
         var shell = s.room
         if shell.outdoor != nil { shell.outdoor = Outdoor() }   // dragging the sun rebuilds no geometry
         if let d = shell.daylight { shell.daylight = Outdoor(); shell.daylight?.cctSky = d.cctSky }
-        let key = StaticKey(room: shell, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden)
+        let key = StaticKey(open: s.openWindows, room: shell, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden)
         if staticDraws?.key.props != c.props { propDraws = [:] }
         if staticDraws?.key.fixtures != c.fixtures { lightDraws = [:] }
         if staticDraws?.key != key {
@@ -256,19 +272,27 @@ public final class Renderer {
         let lights = Photometry.renderLights(s, c)
         let room = (s.bounce ?? true) && !s.isHidden(.room) ? s.room : nil
         let bounceKey = BounceKey(room: s.room, character: s.character, lights: s.visibleLights, fixtures: c.fixtures,
-                                  characters: c.characters, props: s.visibleProps, hidden: s.hidden, grips: s.visibleGrips)
+                                  characters: c.characters, props: s.visibleProps, hidden: s.hidden, grips: s.visibleGrips, environment: s.environment)
         let grips = s.gripSurfaces(c)
         let sky = Self.sky(s.room)
         let apertures = s.room.outdoor != nil ? [] : s.room.apertures.flatMap {
             [SIMD4(ViewMath.f3($0.origin), 0), SIMD4(ViewMath.f3($0.u), 0), SIMD4(ViewMath.f3($0.v), 0)]
+        }
+        let env = s.environmentLight.map { (map: $0.map, light: $0.light, rotation: Float((s.environment?.rotationDeg ?? 0) * .pi / 180)) }
+        let fill = s.room.outdoor != nil && s.environment?.skyFill != false ? env?.light : nil
+        let open = s.openWindows ? min(s.room.panes.count, 8) : 0
+        func complete(_ f: FrameInput) -> FrameInput {
+            var f = f
+            (f.openWindows, f.environment, f.skyFill) = (open, env, fill)
+            return f
         }
         if view == .thirdEye {
             let m = ViewMath.orbit(s.orbit, aspect: aspect)
             // fixed viewing exposure: T4, 1/50 s, ISO 800; T22, ISO 100 under the sun
             let sunny = s.room.outdoor != nil
             let sunInRoom = s.room.daylight != nil   // T8, ISO 400, so the sun patch does not clip
-            return FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
-                              exposure: Float(Exposure.scale(tStop: sunny ? 22 : sunInRoom ? 8 : 4, shutterS: 0.02, iso: sunny ? 100 : sunInRoom ? 400 : 800)), room: room, bounceKey: bounceKey, grips: grips, sky: sky, apertures: apertures)
+            return complete(FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
+                              exposure: Float(Exposure.scale(tStop: sunny ? 22 : sunInRoom ? 8 : 4, shutterS: 0.02, iso: sunny ? 100 : sunInRoom ? 400 : 800)), room: room, bounceKey: bounceKey, grips: grips, sky: sky, apertures: apertures))
         }
         let mode = c.imageSensor(s.camera), cam = s.camera
         let m = ViewMath.camera(cam, sensor: mode, aspect: aspect)
@@ -277,12 +301,12 @@ public final class Renderer {
         let coc = Optics.cocPixels(depthM: 1e7, camera: cam, sensor: mode, imageWidthPx: rect.w)
         let glass = c.lens(cam)
         let v = Optics.vignette(focalMm: cam.focalMm, picture: mode, cornerStops: glass.map(\.vignetteCornerStops) ?? 0)   // unknown lens id: no falloff
-        return FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
+        return complete(FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
                           exposure: Float(Exposure.scale(tStop: cam.tStop, shutterS: shutter, iso: cam.iso)),
                           cocInfinityPx: coc.isFinite ? Float(coc) : 0, focusM: Float(cam.focusM), falseColor: s.falseColor,
                           lens: [Float(glass?.apertureBlades ?? 0), Float((glass?.bladeRotationDeg ?? 0) * .pi / 180), Float(1 / (glass?.squeeze ?? 1)), 0],
                           vignette: [Float(v.kx), Float(v.ky), Float(v.stops ?? 0), v.stops == nil ? 1 : v.stops == 0 ? 0 : 2],
-                          room: room, bounceKey: bounceKey, grips: grips, sky: sky, apertures: apertures)
+                          room: room, bounceKey: bounceKey, grips: grips, sky: sky, apertures: apertures))
     }
 
     static func sky(_ r: Room) -> SIMD3<Float> {
@@ -313,6 +337,7 @@ public final class Renderer {
             case .skin: d.u.shade = [0.6, 0.02, 1, 0]
             case .gloss(let roughness): d.u.shade = [roughness, 0.028, 0, 0]
             }
+            if item.isShell { d.u.shade.w = 1 }
             // an unreadable texture leaves the surface plain grey rather than white
             if let maps = item.maps {
                 if mesh.uvs.count == mesh.positions.count, let albedo = texture(maps.albedo, srgb: true), let uv = buffer(mesh.uvs) {
@@ -336,6 +361,18 @@ public final class Renderer {
         }
     }
 
+    private func environmentTexture(_ map: EnvironmentMap) -> MTLTexture? {
+        if let t = envTexture, t.id == map.id { return t.texture }
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba32Float, width: EnvironmentMap.width, height: EnvironmentMap.height, mipmapped: false)
+        d.usage = .shaderRead
+        guard let t = device.makeTexture(descriptor: d) else { return nil }
+        map.pixels.withUnsafeBytes {
+            t.replace(region: MTLRegionMake2D(0, 0, d.width, d.height), mipmapLevel: 0, withBytes: $0.baseAddress!, bytesPerRow: d.width * 16)
+        }
+        envTexture = (map.id, t)
+        return t
+    }
+
     // ponytail: kept for the renderer's life; a model file edited many times leaves its old textures behind
     private func texture(_ t: ModelTexture) -> MTLTexture? {
         if let hit = modelTextures[t.id] { return hit }
@@ -343,8 +380,14 @@ public final class Renderer {
             .SRGB: true, .generateMipmaps: true,
             .textureStorageMode: MTLStorageMode.private.rawValue, .textureUsage: MTLTextureUsage.shaderRead.rawValue,
         ])
-        modelTextures[t.id] = made
-        return made
+        // The loader ignores .SRGB for a CGImage: read the texels as sRGB through a view.
+        let decoded = switch made?.pixelFormat {
+        case .rgba8Unorm: made?.makeTextureView(pixelFormat: .rgba8Unorm_srgb)
+        case .bgra8Unorm: made?.makeTextureView(pixelFormat: .bgra8Unorm_srgb)
+        default: made
+        }
+        modelTextures[t.id] = decoded
+        return decoded
     }
 
     private func texture(_ url: URL, srgb: Bool) -> MTLTexture? {
@@ -457,7 +500,7 @@ public final class Renderer {
         var shadowed = false
         if let room = input.room {
             shadowed = bounce.update(room: room, key: input.bounceKey, draws: draws, lights: lightBuffer, lightCount: lightCount,
-                                     maps: shadows.texture, full: full, hold: deferBounce && !full) { encodeShadows(lights, draws, $0) }
+                                     maps: shadows.texture, full: full, hold: deferBounce && !full, skyFill: input.skyFill) { encodeShadows(lights, draws, $0) }
         } else {
             bounce.disable()
         }
@@ -483,11 +526,16 @@ public final class Renderer {
             lastDepth = resolved
         }
         guard let e = cb.makeRenderCommandEncoder(descriptor: pass) else { return }
-        e.setRenderPipelineState(scenePipelines[netCount > 0 ? 1 : 0])
+        e.setRenderPipelineState(scenePipelines[(netCount > 0 ? 1 : 0) + (input.openWindows > 0 || input.skyFill != nil ? 2 : 0)])
         e.setDepthStencilState(depthState)
         let inv = input.view.inverse
         var frame = FrameUniforms(view: input.view, viewProj: input.proj * input.view, eye: inv.columns.3,
-                                  info: [Float(lightCount), third ? 1 : 0, input.exposure, 0], sky: SIMD4(input.sky, 0))
+                                  info: [Float(lightCount), third ? 1 : 0, input.exposure, Float(input.openWindows)], sky: SIMD4(input.sky, 0))
+        if let fill = input.skyFill {
+            let v = fill.sh.map { SIMD4($0, 0) }
+            frame.sh = SHUniforms(a: v[0], b: v[1], c: v[2], d: v[3], e: v[4], f: v[5], g: v[6], h: v[7], i: v[8])
+            frame.sky.w = 1
+        }
         e.setVertexBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
         e.setFragmentBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
         e.setFragmentBuffer(lightBuffer, offset: 0, index: 4)
@@ -535,6 +583,15 @@ public final class Renderer {
             e.setFragmentBytes(&u, length: MemoryLayout<ItemUniforms>.stride, index: 3)
             e.drawIndexedPrimitives(type: d.item.mesh.isLines ? .line : .triangle, indexCount: d.item.mesh.indices.count,
                                     indexType: .uint32, indexBuffer: d.i, indexBufferOffset: 0)
+        }
+        if let env = input.environment, let texture = environmentTexture(env.map) {
+            var u = BackUniforms(inverse: frame.viewProj.inverse, eye: inv.columns.3,
+                                 p: [env.light.scale, env.rotation, third ? 1 : 0, input.exposure])
+            e.setRenderPipelineState(backPipeline)
+            e.setDepthStencilState(backDepth)
+            e.setFragmentBytes(&u, length: MemoryLayout<BackUniforms>.stride, index: 0)
+            e.setFragmentTexture(texture, index: 0)
+            e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         }
         e.endEncoding()
 
@@ -589,7 +646,7 @@ public final class Renderer {
                   let e = bounce.directLux(patches, lights: buffer, lightCount: u.count, maps: shadows.texture,
                                            encodeShadows: { encodeShadows(u, draws, $0) }) else { return [] }
             out = zip(sides, e).compactMap { s, lux in
-                s.grip.emitter(eLux: lux + input.sky * (1 + s.side * s.grip.normal.y) / 2, from: s.side)
+                s.grip.emitter(eLux: lux + (input.skyFill?.lux(s.grip.normal * s.side) ?? input.sky * (1 + s.side * s.grip.normal.y) / 2), from: s.side)
             }
         }
         if let key = input.bounceKey { gripLight = (key, out) }

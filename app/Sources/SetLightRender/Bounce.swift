@@ -12,6 +12,7 @@ struct BounceKey: Equatable {
     var props: [PropInstance] = []
     var hidden: [String]? = nil
     var grips: [GripInstance] = []
+    var environment: SkyEnvironment? = nil
 }
 
 struct GPUPatch { var center, normal, du, dv: SIMD4<Float> }   // center.w: area
@@ -82,7 +83,7 @@ final class Bounce {
     /// Returns true if the shadow maps were rendered.
     @discardableResult
     func update(room: Room, key newKey: BounceKey?, draws: [Draw], lights: MTLBuffer, lightCount: Int,
-                maps: MTLTexture, full: Bool, hold: Bool = false, encodeShadows: (MTLCommandBuffer) -> Bool) -> Bool {
+                maps: MTLTexture, full: Bool, hold: Bool = false, skyFill: SkyFill? = nil, encodeShadows: (MTLCommandBuffer) -> Bool) -> Bool {
         // Hold the last solution while dragging, as long as it still lines up: same room shell, same vertices.
         let vertexCount = draws.reduce(0) { $0 + ($1.item.receivesBounce ? $1.item.mesh.positions.count : 0) }
         if hold, let indirect, indirect.length == max(1, vertexCount) * 16,
@@ -97,7 +98,7 @@ final class Bounce {
         if dirty {
             var shape = room
             (shape.floorAlbedo, shape.wallAlbedo, shape.ceilingAlbedo) = (0, 0, 0)
-            (shape.windows, shape.skyLuminance, shape.cyc) = (nil, nil, nil)
+            (shape.windows, shape.skyLuminance, shape.cyc, shape.cycColor) = (nil, nil, nil, nil)
             if shape.outdoor != nil { shape.outdoor = Outdoor() }   // ground-only geometry, whatever the sun does
             shape.daylight = nil
             let new = Radiosity.patches(room: room)
@@ -117,7 +118,7 @@ final class Bounce {
             let gpu = patches.map { GPUPatch(center: SIMD4($0.center, $0.area), normal: SIMD4($0.normal, 0), du: SIMD4($0.du, 0), dv: SIMD4($0.dv, 0)) }
             guard let e = directLux(gpu, lights: lights, lightCount: lightCount, maps: maps, encodeShadows: encodeShadows) else { return false }
             let sky = Renderer.sky(room)
-            Ed = zip(patches, e).map { $1 + sky * (1 + $0.normal.y) / 2 }
+            Ed = zip(patches, e).map { $1 + (skyFill?.lux($0.normal) ?? sky * (1 + $0.normal.y) / 2) }
             iterations = 0
             shadowed = true
         }

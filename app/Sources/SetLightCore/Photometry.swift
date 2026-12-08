@@ -27,6 +27,21 @@ public enum Photometry {
         }
     }
 
+    /// A translight that lights the set: one panel, I0 = mean luminance x area. Basis: ASSUMED Lambertian emitter.
+    static func backdropLights(_ s: SceneDocument) -> [RenderLight] {
+        s.visibleProps.compactMap { p in
+            guard let b = p.backdrop, b.lightsSet == true, let nits = b.nits, nits > 0,
+                  let image = Backdrop.path(p.asset).flatMap(BackdropImage.cached) else { return nil }
+            let y = simd_dot(image.mean, SIMD3(0.2126, 0.7152, 0.0722))
+            guard y > 0 else { return nil }
+            let a = p.yawDeg * .pi / 180, n = SIMD3(sin(a), 0, cos(a))
+            return RenderLight(id: p.id, kind: .panel,
+                               position: ViewMath.f3(p.position + SIMD3(0, b.bottomM + b.heightM / 2, 0) + n * 0.02), direction: ViewMath.f3(n),
+                               candela: Float(nits * y * b.widthM * b.heightM), beamDeg: 110, rgb: ViewMath.f3(image.mean / y),
+                               panelSizeM: SIMD2(Float(b.widthM), Float(b.heightM)), castsShadows: true)
+        }
+    }
+
     /// How far back the sun's shadow camera stands, and the ground radius its map covers.
     public static let sunStandOffM: Float = 40
     public static func sunShadowRadius(_ r: Room) -> Float { Float(min(12, max(2, (r.width * r.width + r.depth * r.depth).squareRoot() / 2))) }
@@ -196,7 +211,7 @@ public enum Photometry {
                 panelSizeM: r.panelSizeM, castsShadows: l.castsShadows)
             out.exponent = Float(r.exponent)
             return out
-        } + windowLights(s)   // after the lights, so they take shadow slots last
+        } + windowLights(s) + backdropLights(s)   // after the lights, so they take shadow slots last
     }
 
     static func panelSize(_ f: FixtureSpec?, _ kind: FixtureKind) -> SIMD2<Float> {

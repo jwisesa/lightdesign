@@ -503,7 +503,12 @@ public enum Gizmo {
             func scaled(_ v: Double, _ range: ClosedRange<Double>) -> Double {
                 min(max(snapped(v, scaleStep), range.lowerBound), range.upperBound)
             }
-            if case .prop(let id) = s, let prop = start.prop(id), prop.isImport {
+            if case .prop(let id) = s, let prop = start.prop(id), let b = prop.backdrop {
+                // width and height together
+                let factor = max(snapped(1 + delta / max(b.heightM, 0.5), scaleStep), scaleStep)
+                let k = min(max(factor, 0.1 / min(b.widthM, b.heightM)), 100 / max(b.widthM, b.heightM))
+                doc.updateProp(id) { $0.backdrop?.widthM = b.widthM * k; $0.backdrop?.heightM = b.heightM * k }
+            } else if case .prop(let id) = s, let prop = start.prop(id), prop.isImport {
                 // uniform; the handle's pull is read against the model's height
                 let factor = max(snapped(1 + delta / max(catalog.propSize(prop).y, 0.5), scaleStep), scaleStep)
                 let next = min(max((prop.scale ?? 1) * factor, PropInstance.scaleRange.lowerBound), PropInstance.scaleRange.upperBound)

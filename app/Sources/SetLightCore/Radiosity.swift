@@ -29,12 +29,18 @@ public enum Radiosity {
             Face(origin: o, u: u, v: v, normal: n, nu: max(1, Int((simd_length(u) / h).rounded())),
                  nv: max(1, Int((simd_length(v) / h).rounded())), rho: rho)
         }
+        // a coloured cyc wall bounces with its Rec.709 luminance: bounce is scalar per patch
+        // ponytail: no colour spill; make rho RGB in `solve` when spill matters
+        func side(_ i: Int) -> Float {
+            guard let k = r.cycColor, k.count == 3, r.cyc?.contains(i) == true else { return wall }
+            return Float(0.2126 * k[0] + 0.7152 * k[1] + 0.0722 * k[2])
+        }
         var out = [
             face([-x, 0, -z], [w, 0, 0], [0, 0, d], [0, 1, 0], Float(r.floorAlbedo)),
-            face([-x, 0, -z], [0, 0, d], [0, H, 0], [1, 0, 0], wall),
-            face([x, 0, -z], [0, 0, d], [0, H, 0], [-1, 0, 0], wall),
-            face([-x, 0, -z], [w, 0, 0], [0, H, 0], [0, 0, 1], wall),
-            face([-x, 0, z], [w, 0, 0], [0, H, 0], [0, 0, -1], wall),
+            face([-x, 0, -z], [0, 0, d], [0, H, 0], [1, 0, 0], side(0)),
+            face([x, 0, -z], [0, 0, d], [0, H, 0], [-1, 0, 0], side(1)),
+            face([-x, 0, -z], [w, 0, 0], [0, H, 0], [0, 0, 1], side(2)),
+            face([-x, 0, z], [w, 0, 0], [0, H, 0], [0, 0, -1], side(3)),
         ]
         if r.outdoor != nil { return [out[0]] }   // ground only
         if r.hasCeiling { out.append(face([-x, H, -z], [w, 0, 0], [0, 0, d], [0, -1, 0], Float(r.ceilingAlbedo))) }
