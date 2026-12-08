@@ -125,7 +125,11 @@ final class Bounce {
             e.setBuffer(d.n, offset: 0, index: 4)
             e.setBytes(&u, length: MemoryLayout<ItemUniforms>.stride, index: 5)
             e.setBuffer(out, offset: offset * 16, index: 1)
-            dispatch(e, gather, d.item.mesh.positions.count)
+            // one SIMD group per vertex: whole groups, so no lane reads past the vertices
+            let w = gather.threadExecutionWidth
+            e.setComputePipelineState(gather)
+            e.dispatchThreads(MTLSize(width: d.item.mesh.positions.count * w, height: 1, depth: 1),
+                              threadsPerThreadgroup: MTLSize(width: w, height: 1, depth: 1))
             offset += d.item.mesh.positions.count
         }
         e.endEncoding()

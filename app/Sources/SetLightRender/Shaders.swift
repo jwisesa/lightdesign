@@ -208,15 +208,18 @@ enum Shaders {
         return max(dot(n, d), 0.0) * max(-dot(xn, d), 0.0) * area / (M_PI_F * r2 * r2);
     }
 
-    // Twin of Radiosity.gather.
-    kernel void gatherIndirect(uint vid [[thread_position_in_grid]], const device Patch* patches [[buffer(0)]],
+    // Twin of Radiosity.gather. One SIMD group per vertex, its lanes splitting the patches: a thread per vertex
+    // left most of the GPU idle (a few thousand vertices, each looping over every patch).
+    kernel void gatherIndirect(uint tid [[thread_position_in_grid]], uint lane [[thread_index_in_simdgroup]],
+                               uint width [[threads_per_simdgroup]], const device Patch* patches [[buffer(0)]],
                                device float3* out [[buffer(1)]], constant uint& count [[buffer(2)]],
                                const device float3* pos [[buffer(3)]], const device float3* nrm [[buffer(4)]],
                                constant Item& it [[buffer(5)]], const device float3* M [[buffer(6)]]) {
+        uint vid = tid / width;
         float3 p = (it.model * float4(pos[vid], 1)).xyz;
         float3 n = normalize((it.normal * float4(nrm[vid], 0)).xyz);
         float3 sum = 0;
-        for (uint j = 0; j < count; j++) {
+        for (uint j = lane; j < count; j += width) {
             Patch q = patches[j];
             float3 d = q.center.xyz - p;
             float k = 0;
@@ -230,7 +233,8 @@ enum Shaders {
             }
             sum += M[j] * k;
         }
-        out[vid] = sum;
+        sum = simd_sum(sum);
+        if (lane == 0) out[vid] = sum;
     }
 
     // Monitor: rgb = luminance cd/m2, a = view depth in metres.
