@@ -20,7 +20,11 @@ final class AppModel {
     let renderer: Renderer?
     let rendererError: String?
 
-    var document: SceneDocument
+    var document: SceneDocument {
+        didSet { if !restoring { history.record(oldValue, document, at: Date.timeIntervalSinceReferenceDate) } }
+    }
+    private var history = UndoHistory()
+    @ObservationIgnored private var restoring = false
     private var savedDocument: SceneDocument
     private(set) var fileURL: URL?
     var selection: Selection? = .camera
@@ -102,7 +106,10 @@ final class AppModel {
     }
 
     private func replace(with scene: SceneDocument, url: URL?) {
+        restoring = true
         document = scene
+        restoring = false
+        history = UndoHistory()
         savedDocument = scene
         fileURL = url
         selection = .camera
@@ -131,6 +138,25 @@ final class AppModel {
     func didExport(to url: URL) {
         fileURL = url
         savedDocument = document
+    }
+
+    // MARK: Undo
+
+    var canUndo: Bool { !history.undo.isEmpty }
+    var canRedo: Bool { !history.redo.isEmpty }
+
+    /// While text is being edited, ⌘Z belongs to the field editor.
+    func undo(redo: Bool = false) {
+        if let text = NSApp.keyWindow?.firstResponder as? NSText, let manager = text.undoManager,
+           redo ? manager.canRedo : manager.canUndo {
+            if redo { manager.redo() } else { manager.undo() }
+            return
+        }
+        guard let next = redo ? history.redo(from: document) : history.undo(from: document) else { return }
+        restoring = true
+        document = next
+        restoring = false
+        if case .light = selection, selectedLight == nil { selection = .camera }
     }
 
     // MARK: Lookups

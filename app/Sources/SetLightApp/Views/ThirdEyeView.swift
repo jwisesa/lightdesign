@@ -1,4 +1,5 @@
 import SetLightCore
+import SetLightRender
 import SwiftUI
 import simd
 
@@ -6,12 +7,19 @@ struct ThirdEyeView: View {
     let model: AppModel
     /// Object being dragged and its offset from the cursor's floor hit.
     @State private var drag: (target: Selection, offset: SIMD3<Double>)?
+    @AppStorage("allGizmos") private var allGizmos = false
+
+    private var gizmos: Gizmos {
+        if allGizmos { return .all }
+        if case .light(let id) = model.selection { return Gizmos(camera: false, lights: [id]) }
+        return Gizmos(camera: model.selection == .camera, lights: [])
+    }
 
     var body: some View {
         GeometryReader { geo in
             let size = geo.size
             ZStack(alignment: .topLeading) {
-                MetalView(model: model, kind: .thirdEye, document: model.document) { view in
+                MetalView(model: model, kind: .thirdEye, document: model.document, gizmos: gizmos) { view in
                     view.onDown = { down($0, size) }
                     view.onDrag = { delta, p, flags in dragged(delta, p, flags, size) }
                     view.onScroll = { zoom($0) }
@@ -22,6 +30,11 @@ struct ThirdEyeView: View {
             .overlay(alignment: .bottomLeading) {
                 Text("Drag orbit · ⌥ drag pan · scroll zoom · drag object to move · ⇧ drag height")
                     .font(.caption).foregroundStyle(.secondary).padding(6).allowsHitTesting(false)
+            }
+            .overlay(alignment: .topTrailing) {
+                Toggle("All cones", isOn: $allGizmos)
+                    .toggleStyle(.checkbox).controlSize(.small).padding(8)
+                    .help("Off: beam cone or camera frustum for the selection only")
             }
             .overlay { FocusEdge(on: model.focusedView == .thirdEye) }
         }

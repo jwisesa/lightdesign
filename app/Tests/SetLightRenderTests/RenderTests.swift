@@ -257,6 +257,7 @@ extension RenderTests {
         let data = renders.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("data")
         let c = Catalog.load(dataDir: data)
         var s = SceneFile.defaultScene(c)
+        s.character.characterId = nil   // the assertions below probe the mannequin mesh
         for on in [false, true] {
             s.bounce = on
             try ImageExport.writePNG(r.renderImage(s, c, view: .monitor, width: 1920, height: 1080),

@@ -35,10 +35,12 @@ public enum SceneFile {
             rig.focalMm = lens.focalsMm.contains(50) ? 50 : (lens.focalsMm.first ?? 50)
             rig.tStop = max(lens.tStop, 2.8)
         }
-        let character = Mannequin(position: SIMD3(0, 0, -0.5))
-        let face = SIMD3<Double>(0, character.heightM * 0.93, -0.5)
+        var character = Mannequin(position: SIMD3(0, 0, -0.5))
+        // A textured adult when the data folder has one, else the mannequin.
+        character.characterId = (c.characters.first { $0.id == "Male_Adult_01" } ?? c.characters.first)?.id
+        let face = character.facePoint(c)
         rig.position = SIMD3(0, 1.55, 2.1)
-        let framing = ViewMath.angles(from: rig.position, to: SIMD3(0, 1.42, -0.5))
+        let framing = ViewMath.angles(from: rig.position, to: SIMD3(0, face.y - 0.2, -0.5))
         (rig.yawDeg, rig.pitchDeg) = (framing.yaw, framing.pitch)
         rig.focusM = (simd_distance(rig.position, face) * 100).rounded() / 100
 
@@ -69,5 +71,40 @@ public enum SceneFile {
         var orbit: OrbitState?
         var falseColor: Bool?
         var bounce: Bool?
+    }
+}
+
+/// Undo and redo as whole-document snapshots. Orbit and false color are view state and never undone.
+public struct UndoHistory: Sendable {
+    public private(set) var undo: [SceneDocument] = []
+    public private(set) var redo: [SceneDocument] = []
+    private var lastEdit = -Double.infinity
+    public init() {}
+
+    private static func same(_ a: SceneDocument, _ b: SceneDocument) -> Bool {
+        var a = a
+        (a.orbit, a.falseColor) = (b.orbit, b.falseColor)
+        return a == b
+    }
+
+    // ponytail: edits closer than 0.4 s are one step (drags, sliders, key repeat); gesture begin/end if that merges too much.
+    public mutating func record(_ old: SceneDocument, _ new: SceneDocument, at time: Double) {
+        guard !Self.same(old, new) else { return }
+        if time - lastEdit > 0.4 { undo.append(old) }
+        if undo.count > 200 { undo.removeFirst() }
+        lastEdit = time
+        redo = []
+    }
+
+    public mutating func undo(from current: SceneDocument) -> SceneDocument? { step(current, \.undo, \.redo) }
+    public mutating func redo(from current: SceneDocument) -> SceneDocument? { step(current, \.redo, \.undo) }
+
+    private mutating func step(_ current: SceneDocument, _ from: WritableKeyPath<Self, [SceneDocument]>,
+                               _ to: WritableKeyPath<Self, [SceneDocument]>) -> SceneDocument? {
+        guard var next = self[keyPath: from].popLast() else { return nil }
+        self[keyPath: to].append(current)
+        lastEdit = -.infinity
+        (next.orbit, next.falseColor) = (current.orbit, current.falseColor)
+        return next
     }
 }

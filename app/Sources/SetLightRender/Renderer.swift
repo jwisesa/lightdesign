@@ -33,8 +33,17 @@ struct FrameInput {
     var bounceKey: BounceKey? = nil   // nil = recompute every frame
 }
 
+/// Which third-eye beam cones and camera frustum to draw.
+public struct Gizmos: Equatable, Sendable {
+    public var camera: Bool
+    public var lights: Set<UUID>?   // nil = every light
+    public init(camera: Bool, lights: Set<UUID>?) { self.camera = camera; self.lights = lights }
+    public static let all = Gizmos(camera: true, lights: nil)
+}
+
 @MainActor
 public final class Renderer {
+    public var gizmos = Gizmos.all
     private let device: MTLDevice
     private let queue: MTLCommandQueue
     private let scenePipeline: MTLRenderPipelineState
@@ -122,12 +131,13 @@ public final class Renderer {
         let key = StaticKey(room: s.room, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters)
         if staticDraws?.key.fixtures != c.fixtures { lightDraws = [:] }
         if staticDraws?.key != key { staticDraws = (key, upload(SceneMeshes.build(static: s, c))) }
-        var draws = staticDraws?.draws ?? []
+        var draws = (staticDraws?.draws ?? []).filter { !$0.item.isGizmo || gizmos.camera }
         var kept: [UUID: (light: LightInstance, draws: [Draw])] = [:]
         for l in s.lights {
             let entry = lightDraws[l.id].flatMap { $0.light == l ? $0 : nil } ?? (light: l, draws: upload(SceneMeshes.build(light: l, c)))
             kept[l.id] = entry
-            draws += entry.draws
+            let cone = gizmos.lights?.contains(l.id) ?? true
+            draws += entry.draws.filter { !$0.item.isGizmo || cone }
         }
         lightDraws = kept
         let lights = Photometry.renderLights(s, c)

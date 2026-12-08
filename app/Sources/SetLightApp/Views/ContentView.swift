@@ -47,6 +47,10 @@ struct ContentView: View {
                     }
                     .help("\(model.catalog.issues.count) catalog issues")
                 }
+                Button { model.undo() } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
+                    .help("Undo (⌘Z)").disabled(!model.canUndo)
+                Button { model.undo(redo: true) } label: { Label("Redo", systemImage: "arrow.uturn.forward") }
+                    .help("Redo (⇧⌘Z)").disabled(!model.canRedo)
                 Toggle(isOn: $model.document.falseColor) { Label("False Color", systemImage: "circle.lefthalf.filled") }
                     .help("False color (F)")
                 Button { model.swapped.toggle() } label: { Label("Swap Views", systemImage: "arrow.up.arrow.down") }

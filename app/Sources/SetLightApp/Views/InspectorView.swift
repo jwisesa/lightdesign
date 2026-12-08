@@ -17,9 +17,10 @@ struct NumberRow: View {
             HStack(spacing: 4) {
                 TextField(title, value: clamped, format: .number.precision(.fractionLength(0...digits)))
                     .labelsHidden()
+                    .textFieldStyle(.roundedBorder)
                     .multilineTextAlignment(.trailing)
                     .monospacedDigit()
-                    .frame(width: 64)
+                    .frame(width: 72)
                 Text(unit).foregroundStyle(.secondary).frame(width: 24, alignment: .leading)
                 Stepper(title, value: clamped, step: step).labelsHidden()
             }
@@ -170,11 +171,8 @@ private struct CameraSections: View {
                     ForEach(lens.focalsMm, id: \.self) { Text("\(num($0, 0)) mm").tag($0) }
                 }
             }
-            LabeledContent("T-stop") {
-                HStack(spacing: 4) {
-                    Text("T\(model.document.camera.tStop.formatted())").monospacedDigit()
-                    Stepper("T-stop") { stepStop(1) } onDecrement: { stepStop(-1) }.labelsHidden()
-                }
+            Picker("T-stop", selection: rig.tStop) {
+                ForEach(stopChoices, id: \.self) { Text("T\($0.formatted())").tag($0) }
             }
             NumberRow(title: "Focus", value: rig.focusM, unit: "m", range: (model.lens?.closeFocusM ?? 0.1)...1000, step: 0.05)
             Button("Focus on Character") { model.focusOnCharacter() }
@@ -222,11 +220,10 @@ private struct CameraSections: View {
         model.document.camera = camera
     }
 
-    private func stepStop(_ direction: Int) {
-        let now = model.document.camera.tStop
+    /// The lens's widest stop, the third stops above it, and the current value if it is neither (older files).
+    private var stopChoices: [Double] {
         let widest = model.lens?.tStop ?? 0
-        let next = direction > 0 ? Self.stops.first { $0 > now + 0.001 } : Self.stops.last { $0 < now - 0.001 }
-        if let next { model.document.camera.tStop = max(next, widest) }
+        return Set(Self.stops.filter { $0 >= widest } + [widest, model.document.camera.tStop]).filter { $0 > 0 }.sorted()
     }
 }
 
@@ -293,7 +290,7 @@ private struct LightSections: View {
         let basis = resolved?.basis ?? .missing
 
         Section("Light") {
-            TextField("Name", text: $light.name)
+            TextField("Name", text: $light.name).textFieldStyle(.roundedBorder)
             LabeledContent("Fixture") {
                 Text(fixture.map { "\($0.brand) \($0.model)" } ?? "Not in catalog: \(light.fixtureId)")
             }
@@ -360,6 +357,7 @@ private struct LightSections: View {
                     set: { light.candelaOverride = $0.flatMap { $0 > 0 ? min($0, 100_000_000) : nil } }
                 ), format: .number, prompt: Text("none"))
                     .labelsHidden()
+                    .textFieldStyle(.roundedBorder)
                     .multilineTextAlignment(.trailing)
                     .monospacedDigit()
                 Text("cd").foregroundStyle(.secondary)

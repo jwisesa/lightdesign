@@ -1,5 +1,6 @@
 import MetalKit
 import SetLightCore
+import SetLightRender
 import SwiftUI
 import simd
 
@@ -8,6 +9,7 @@ final class ViewportView: MTKView, MTKViewDelegate {
     var model: AppModel?
     var kind: ViewKind = .monitor
     var scene3D: SceneDocument?
+    var gizmos = Gizmos.all
     var onDown: ((CGPoint) -> Void)?
     var onDrag: ((CGSize, CGPoint, NSEvent.ModifierFlags) -> Void)?
     var onScroll: ((Double) -> Void)?
@@ -59,6 +61,7 @@ final class ViewportView: MTKView, MTKViewDelegate {
         guard let model, let scene3D, let renderer = model.renderer,
               let pass = currentRenderPassDescriptor, let drawable = currentDrawable,
               let buffer = queue?.makeCommandBuffer() else { return }
+        renderer.gizmos = gizmos
         renderer.draw(scene3D, model.catalog, view: kind, into: pass, size: drawableSize, commandBuffer: buffer)
         buffer.present(drawable)
         buffer.commit()
@@ -83,6 +86,7 @@ struct MetalView: NSViewRepresentable {
     let kind: ViewKind
     /// Passed by value so SwiftUI calls `updateNSView` whenever the scene changes.
     let document: SceneDocument
+    var gizmos = Gizmos.all
     var configure: (ViewportView) -> Void = { _ in }
 
     func makeNSView(context: Context) -> ViewportView {
@@ -100,6 +104,7 @@ struct MetalView: NSViewRepresentable {
 
     func updateNSView(_ view: ViewportView, context: Context) {
         view.scene3D = document
+        view.gizmos = gizmos
         configure(view)
         view.needsDisplay = true
     }

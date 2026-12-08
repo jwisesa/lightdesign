@@ -294,6 +294,7 @@ public struct SurfaceMaps: Equatable, Sendable {
     public var albedo: URL; public var normal: URL?; public var alpha: Bool
 }
 public struct DrawItem {               // not Sendable: built and used on the main actor
+    public var isGizmo = false      // beam cone or frustum: the third eye can hide it
     public var mesh: Mesh; public var transform: simd_float4x4; public var material: Material
     public var views: Set<ViewKind>; public var castsShadow: Bool   // gizmos: [.thirdEye]; set, stands: both
     public var receivesBounce: Bool     // room, character

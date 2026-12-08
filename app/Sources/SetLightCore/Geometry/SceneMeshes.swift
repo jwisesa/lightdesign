@@ -22,7 +22,9 @@ public enum SceneMeshes {
            let mode = body.modes.first(where: { $0.name == s.camera.sensorMode }) {
             let g = cameraGizmos(s.camera, sensor: mode)
             items.append(item(g.body, .diffuse(albedo: V3(repeating: 0.08)), eye, shadow: false))
-            items.append(item(g.frustum, .overlay(rgb: V3(repeating: 0.8)), eye, shadow: false))
+            var frustum = item(g.frustum, .overlay(rgb: V3(repeating: 0.8)), eye, shadow: false)
+            frustum.isGizmo = true
+            items.append(frustum)
         }
         items.append(item(floorGrid(s.room), .overlay(rgb: V3(repeating: 0.35)), eye, shadow: false))
         return items
@@ -69,6 +71,7 @@ public enum SceneMeshes {
         if beam > 0 {
             add(Prim.lines(coneSegments(origin: p, forward: f, halfAngleDeg: beam / 2, length: 3)),
                 .overlay(rgb: rgb), eye, shadow: false)
+            items[items.count - 1].isGizmo = true
         }
         return items
     }

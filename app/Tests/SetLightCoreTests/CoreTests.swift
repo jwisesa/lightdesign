@@ -223,3 +223,19 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
         #expect(near(Double(p.y), 540, 0.5))
     }
 }
+
+@Test func undoHistorySteps() {
+    var h = UndoHistory()
+    let a = SceneFile.defaultScene(Catalog())
+    var b = a; b.camera.iso = 1600
+    var c = b; c.camera.iso = 3200
+    var view = a; view.falseColor = true
+    h.record(a, view, at: 0)
+    #expect(h.undo.isEmpty)          // view state is not an edit
+    h.record(a, b, at: 1)
+    h.record(b, c, at: 1.1)          // coalesced with the edit above
+    #expect(h.undo.count == 1)
+    #expect(h.undo(from: c) == a)
+    #expect(h.redo(from: a) == c)
+    #expect(h.redo(from: c) == nil)
+}

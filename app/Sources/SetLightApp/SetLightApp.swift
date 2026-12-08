@@ -52,6 +52,11 @@ struct SetLightApp: App {
                 Button("Save") { model.save() }.keyboardShortcut("s")
                 Button("Save As…") { model.showExporter = true }.keyboardShortcut("s", modifiers: [.command, .shift])
             }
+            CommandGroup(replacing: .undoRedo) {
+                // Never disabled: text fields need the shortcut even when the scene has no history.
+                Button("Undo") { model.undo() }.keyboardShortcut("z")
+                Button("Redo") { model.undo(redo: true) }.keyboardShortcut("z", modifiers: [.command, .shift])
+            }
             CommandGroup(after: .toolbar) {
                 Button("Focus Monitor") { model.focus(.monitor) }.keyboardShortcut("1")
                 Button("Focus Third Eye") { model.focus(.thirdEye) }.keyboardShortcut("2")

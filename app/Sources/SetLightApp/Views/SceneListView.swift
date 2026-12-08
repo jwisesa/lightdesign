@@ -106,12 +106,16 @@ struct FixtureCatalogView: View {
             }
             HStack {
                 Button("Add Light", systemImage: "plus") { add(picked) }.disabled(picked == nil)
+                Text(picked.flatMap { model.fixture($0)?.model } ?? "Select a fixture above")
+                    .font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                 Spacer()
             }
+            .help(picked == nil ? "Select a fixture in the list, or double-click one to add it" : "Add the selected fixture")
             .controlSize(.small)
             .padding(8)
         }
         .onChange(of: model.searchFocusRequest) { searching = true }
+        .onChange(of: query) { picked = nil }
     }
 
     private func add(_ id: String?) {
