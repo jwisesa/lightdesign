@@ -69,6 +69,8 @@ public struct LocationPreset: Decodable, Equatable, Sendable, Identifiable {
     public var iso, tStop: Double?   // assumed exposure for the preset's daylight
     public var room: Room; public var windows: [Window]; public var props: [Item]
     public var sun: SunSetting?
+    public struct Seat: Decodable, Equatable, Sendable { public var position: [Double]; public var yawDeg: Double }
+    public var seat: Seat?           // the actor is seated here; position is x, y, z (y < 0 sinks the feet)
 }
 
 /// Furniture baked by tools_scripts/convert_props.py: data/props/<id>/.
@@ -181,6 +183,11 @@ public extension SceneDocument {
         (location, sun) = (l.id, l.sun)
         if let iso = l.iso { camera.iso = iso }
         if let t = l.tStop { camera.tStop = t }
+        if character.position.y < 0 { character.position.y = 0 }   // leaving a sunk seat
+        if let s = l.seat, s.position.count == 3 {
+            character.position = SIMD3(s.position[0], s.position[1], s.position[2])
+            (character.yawDeg, character.pose) = (s.yawDeg, "seated")
+        }
         keepInside()
     }
 
@@ -188,7 +195,7 @@ public extension SceneDocument {
         let margin = 0.2   // assumed clearance for a light head or the camera
         let x = max(0, room.width / 2 - margin), z = max(0, room.depth / 2 - margin), top = max(0, room.height - margin)
         // eye level of the mannequin proportion: near enough for characters, which need the catalog
-        let face = character.position + SIMD3(0, character.heightM * 0.935, 0)
+        let face = character.position + SIMD3(0, character.heightM * (character.pose == "seated" ? 0.72 : 0.935), 0)
         func inside(_ p: SIMD3<Double>) -> SIMD3<Double> { SIMD3(min(max(p.x, -x), x), min(p.y, top), min(max(p.z, -z), z)) }
         let c = inside(camera.position)
         if c != camera.position {

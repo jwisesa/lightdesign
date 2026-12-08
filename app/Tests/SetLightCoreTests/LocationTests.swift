@@ -56,6 +56,17 @@ private func scene(_ id: String) throws -> SceneDocument {
     }
 }
 
+@Test func carActorFitsUnderRoof() throws {
+    var s = try scene("car-interior")
+    #expect(s.character.pose == "seated")
+    #expect(try SceneFile.decode(SceneFile.encode(s)).character == s.character)
+    for a in catalog.characters {
+        #expect(s.character.position.y + (try #require(a.poses["seated"])).height < s.room.height, "\(a.id)")
+    }
+    s.apply(try #require(catalog.locations.first { $0.id == "office" }))
+    #expect(s.character.position.y == 0)
+}
+
 @Test func bakedPropsAreSound() throws {
     for a in catalog.props {   // none on a clean checkout
         #expect(a.license == "CC0-1.0")
