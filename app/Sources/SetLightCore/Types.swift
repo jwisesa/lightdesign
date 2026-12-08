@@ -148,6 +148,7 @@ public struct Room: Codable, Equatable, Sendable {
     public var skyLuminance: Double?    // cd/m², assumed overcast; nil = windows dark
     public var cyc: [Int]?              // walls with a floor cove, numbered as Window.wall
     public var cycColor: [Double]?      // linear RGB reflectance of the cyc walls and coves; nil = wallAlbedo
+    public var invisible: Bool?         // not drawn, still bounces: the box around an imported scan
     public var outdoor: Outdoor?        // sun and sky over open ground, no walls; nil = a room
     public var daylight: Outdoor?       // a room's computed sun (`sunResolved`); never stored
 
@@ -302,6 +303,7 @@ public struct Mesh: Sendable {
     public var positions: [SIMD3<Float>]; public var normals: [SIMD3<Float>]; public var indices: [UInt32]
     public var isLines = false          // gizmos, frustum, cones, grid
     public var uvs: [SIMD2<Float>] = []   // textured meshes only; v = 0 at the image top
+    public var colors: [SIMD3<Float>] = []   // linear vertex colours of imported scans; they multiply the albedo
 
     public init(positions: [SIMD3<Float>], normals: [SIMD3<Float>], indices: [UInt32], isLines: Bool = false) {
         self.positions = positions

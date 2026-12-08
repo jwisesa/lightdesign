@@ -8,10 +8,29 @@ public struct PropInstance: Codable, Equatable, Sendable, Identifiable {
     public var scale: Double?   // imported models: metres per file unit; nil = 1
     public var locked: Bool?    // click selects, drag orbits; nil = movable
     public var backdrop: Backdrop?   // for "image:" assets
+    // alignment of imported scans; all nil = as the file reads
+    public var upAxis: String?       // which axis of the file points up: "+y" "+z" "-z" "+x" "-x" "-y"
+    public var align: [Double]?      // unit quaternion x y z w, applied after the up axis
+    public var lift: Double?         // metres, added after the lowest point is put on the floor
     public init(id: UUID = UUID(), asset: String, position: SIMD3<Double>, yawDeg: Double = 0, scale: Double? = nil) {
         (self.id, self.asset, self.position, self.yawDeg, self.scale) = (id, asset, position, yawDeg, scale)
     }
     public static let scaleRange = 1e-5...1e3
+    public static let upAxes = ["+y", "+z", "-z", "+x", "-x", "-y"]
+    /// Turns the model as read into the upright, levelled one. nil when there is nothing to turn.
+    public var rotation: simd_quatd? {
+        let up: simd_quatd? = switch upAxis {
+        case "+z": simd_quatd(angle: -.pi / 2, axis: [1, 0, 0])
+        case "-z": simd_quatd(angle: .pi / 2, axis: [1, 0, 0])
+        case "+x": simd_quatd(angle: .pi / 2, axis: [0, 0, 1])
+        case "-x": simd_quatd(angle: -.pi / 2, axis: [0, 0, 1])
+        case "-y": simd_quatd(angle: .pi, axis: [1, 0, 0])
+        default: nil
+        }
+        guard let a = align, a.count == 4 else { return up }
+        let q = simd_quatd(ix: a[0], iy: a[1], iz: a[2], r: a[3])
+        return up.map { q * $0 } ?? q
+    }
     public var isImport: Bool { ImportedModel.path(asset) != nil }
 }
 
@@ -109,7 +128,8 @@ public extension Catalog {
     func propSize(_ p: PropInstance) -> SIMD3<Double> {
         if let b = p.backdrop { return SIMD3(b.widthM, b.heightM, 0.02) }
         guard let path = ImportedModel.path(p.asset), let m = ImportedModel.cached(path) else { return propSize(p.asset) }
-        return simd_max(m.size * (p.scale ?? 1), SIMD3(repeating: 0.01))
+        let size = p.rotation.map { let b = m.bounds(turned: $0, path: path); return b.max - b.min } ?? m.size
+        return simd_max(size * (p.scale ?? 1), SIMD3(repeating: 0.01))
     }
     /// Width, height, depth: the baked mesh, else the preset's fallback box, else a 0.5 m cube.
     func propSize(_ asset: String) -> SIMD3<Double> {
@@ -199,7 +219,11 @@ public extension SceneDocument {
 
     /// Reads the file (throws on a bad one) and adds it with a guessed unit scale. Returns the new id.
     mutating func importModel(_ url: URL, at floor: SIMD3<Double> = .zero, _ c: Catalog) throws -> UUID {
-        let model = try ImportedModel.load(url)
+        try addModel(url, ImportedModel.load(url), at: floor, c)
+    }
+
+    /// The same for a file already read.
+    mutating func addModel(_ url: URL, _ model: ImportedModel, at floor: SIMD3<Double> = .zero, _ c: Catalog) throws -> UUID {
         var p = PropInstance(asset: ImportedModel.prefix + url.standardizedFileURL.path, position: SIMD3(floor.x, 0, floor.z),
                              scale: ImportedModel.guessScale(model.size))
         p.position = c.clamped(p, in: room)

@@ -14,13 +14,14 @@ public final class ModelTexture: Sendable {
 
 /// A user's own set or prop: GLB/glTF (parsed here), OBJ and USD(Z) (Model I/O). It is a PropInstance whose
 /// asset is "file:<absolute path>"; the scene stores the path only. Geometry, base colour
-/// factors and (GLB/glTF, OBJ+MTL) base colour textures. A texture that cannot be read leaves grey.
-// ponytail: opaque base colour only (no alpha, normal or roughness maps, no USD textures, no texture
-// transforms or wrap modes: always repeat); synchronous load on the main thread.
+/// factors, vertex colours and base colour textures. A texture that cannot be read leaves grey. PLY is parsed here too.
+// ponytail: opaque base colour only (no alpha, normal or roughness maps, no texture transforms or wrap
+// modes: always repeat).
 public struct ImportedModel: Sendable {
     public struct Part: Sendable { public var albedo: SIMD3<Float>; public var mesh: Mesh; public var texture: ModelTexture? }
     public var parts: [Part]          // file units, footprint centred on the origin, lowest point at y = 0
     public var size: SIMD3<Double>    // file units
+    public var proxy: Mesh? = nil     // above `proxyTriangles`: what the shadow passes draw instead
     public var triangles: Int { parts.reduce(0) { $0 + $1.mesh.indices.count / 3 } }
 
     public struct Failure: LocalizedError {
@@ -29,11 +30,14 @@ public struct ImportedModel: Sendable {
     }
 
     public static let prefix = "file:"
-    public static let extensions = ["glb", "gltf", "obj", "usdz", "usd", "usda", "usdc"]
-    static let maxBytes = 200 << 20
-    static let maxTriangles = 300_000
+    public static let extensions = ["glb", "gltf", "obj", "usdz", "usd", "usda", "usdc", "ply"]
+    static let maxBytes = 1 << 30
+    static let maxTriangles = 500_000        // drawn
+    static let maxSource = 5_000_000         // in the file; above `maxTriangles` it is decimated
+    static let proxyTriangles = 100_000
     static let maxImageBytes = 32 << 20, maxImagePixels = 40_000_000, maxImageSide = 16_384
-    static let textureSide = 1024, maxTextures = 32   // at most about 180 MB on the GPU
+    static let textureSide = 4096, maxTextures = 32
+    static let textureBytes = 256 << 20   // all of a model's textures on the GPU, mipmaps included
     static let grey = SIMD3<Float>(repeating: 0.35)   // assumed, where the file gives no colour
 
     public static func path(_ asset: String) -> String? { asset.hasPrefix(prefix) ? String(asset.dropFirst(prefix.count)) : nil }
@@ -52,20 +56,41 @@ public struct ImportedModel: Sendable {
     public static func cached(_ path: String) -> ImportedModel? {
         guard let a = try? FileManager.default.attributesOfItem(atPath: path) else { return nil }
         let stamp = "\(a[.modificationDate] ?? "") \(a[.size] ?? "")"
+        if isLoading(path) { return nil }
         if let hit = cache.withLock({ $0[path] }), hit.stamp == stamp { return hit.model }
         let model = try? load(URL(filePath: path))
         cache.withLock { $0[path] = (stamp, model) }
         return model
     }
 
+    private static let pending = Mutex<[String: Int]>([:])
+    public static func isLoading(_ path: String) -> Bool { pending.withLock { $0[path] != nil } }
+    public static var loadingCount: Int { pending.withLock { $0.count } }
+
+    /// Parses and decimates off the calling thread. Until it is done `cached` gives nil for the path.
+    public static func preload(_ path: String) -> Task<ImportedModel, any Error> {
+        pending.withLock { $0[path, default: 0] += 1 }
+        return Task.detached(priority: .userInitiated) {
+            defer { pending.withLock { if let n = $0[path] { $0[path] = n > 1 ? n - 1 : nil } } }
+            let a = try? FileManager.default.attributesOfItem(atPath: path)
+            let stamp = "\(a?[.modificationDate] ?? "") \(a?[.size] ?? "")"
+            if let hit = cache.withLock({ $0[path] }), hit.stamp == stamp, let m = hit.model { return m }
+            let result = Result { try load(URL(filePath: path)) }
+            cache.withLock { $0[path] = (stamp, try? result.get()) }
+            return try result.get()
+        }
+    }
+
     // MARK: Load
 
     public static func load(_ url: URL) throws -> ImportedModel {
         let ext = url.pathExtension.lowercased()
-        guard extensions.contains(ext) else { throw Failure("Unsupported file type .\(ext). Use GLB, glTF, OBJ or USDZ.") }
+        guard extensions.contains(ext) else { throw Failure("Unsupported file type .\(ext). Use GLB, glTF, OBJ, USDZ or PLY.") }
         var build = Builder()
         if ext == "glb" || ext == "gltf" {
             try GLTF.read(url, into: &build)
+        } else if ext == "ply" {
+            try PLY.read(url, into: &build)
         } else {
             _ = try read(url)   // size and regular-file check
             try modelIO(url, into: &build)
@@ -91,15 +116,20 @@ public struct ImportedModel: Sendable {
               w > 0, h > 0, w <= maxImageSide, h <= maxImageSide, w * h <= maxImagePixels,
               let small = CGImageSourceCreateThumbnailAtIndex(source, 0, [
                   kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: textureSide,
-              ] as CFDictionary),
-              let space = CGColorSpace(name: CGColorSpace.sRGB),
-              let context = CGContext(data: nil, width: small.width, height: small.height, bitsPerComponent: 8, bytesPerRow: 0,
+              ] as CFDictionary) else { return nil }
+        return redraw(small, width: small.width, height: small.height)
+    }
+
+    /// One known layout whatever the source was; see-through texels land on mid grey.
+    static func redraw(_ image: CGImage, width: Int, height: Int) -> ModelTexture? {
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
                                       space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
-        // one known layout whatever the file was; see-through texels land on mid grey
-        let all = CGRect(x: 0, y: 0, width: small.width, height: small.height)
+        let all = CGRect(x: 0, y: 0, width: width, height: height)
         context.setFillColor(gray: 0.5, alpha: 1)
         context.fill(all)
-        context.draw(small, in: all)
+        context.interpolationQuality = .high
+        context.draw(image, in: all)
         return context.makeImage().map(ModelTexture.init)
     }
 
@@ -149,12 +179,28 @@ public struct ImportedModel: Sendable {
     private static func modelIO(_ url: URL, into build: inout Builder) throws {
         let mtl = url.pathExtension.lowercased() == "obj" ? materials(obj: url, into: &build) : [:]
         let asset = MDLAsset(url: url, vertexDescriptor: nil, bufferAllocator: nil, preserveTopology: false, error: nil)
+        let usd = url.pathExtension.lowercased().hasPrefix("usd")
+        if usd { asset.loadTextures() }
+        var decoded: [ObjectIdentifier: ModelTexture?] = [:]
+        func usdTexture(_ material: MDLMaterial?) -> ModelTexture? {
+            guard usd, let p = material?.property(with: .baseColor), p.type == .texture, let t = p.textureSamplerValue?.texture else { return nil }
+            if let hit = decoded[ObjectIdentifier(t)] { return hit }
+            let w = Int(t.dimensions.x), h = Int(t.dimensions.y)
+            var out: ModelTexture?
+            if w > 0, h > 0, w <= maxImageSide, h <= maxImageSide, w * h <= maxImagePixels,
+               let image = t.imageFromTexture()?.takeUnretainedValue() {
+                let k = min(1, Double(textureSide) / Double(max(w, h)))
+                out = build.keep(redraw(image, width: max(1, Int(Double(w) * k)), height: max(1, Int(Double(h) * k))))
+            }
+            decoded[ObjectIdentifier(t)] = out
+            return out
+        }
         // Z-up files (common in USD) are stood up
         let up = asset.upAxis.z > 0.5 ? simd_float4x4(simd_quatf(angle: -.pi / 2, axis: [1, 0, 0])) : matrix_identity_float4x4
         for case let m as MDLMesh in asset.childObjects(of: MDLMesh.self) {
-            guard m.vertexCount > 0, m.vertexCount <= 3 * maxTriangles,
+            guard m.vertexCount > 0, m.vertexCount <= 3 * maxSource,
                   let p = m.vertexAttributeData(forAttributeNamed: MDLVertexAttributePosition, as: .float3) else {
-                if m.vertexCount > 3 * maxTriangles { throw Failure("The model has too many vertices.") }
+                if m.vertexCount > 3 * maxSource { throw Failure("The model has too many vertices.") }
                 continue
             }
             let n = m.vertexAttributeData(forAttributeNamed: MDLVertexAttributeNormal, as: .float3)
@@ -166,6 +212,9 @@ public struct ImportedModel: Sendable {
                 }
             }
             let positions = vectors(p), normals = n.map(vectors)
+            // OBJ "v x y z r g b": sRGB (ASSUMED), as MeshLab and scanning apps write it
+            let colors = m.vertexAttributeData(forAttributeNamed: MDLVertexAttributeColor, as: .float3)
+                .map { vectors($0).map { SIMD3(PLY.linear($0.x), PLY.linear($0.y), PLY.linear($0.z)) } }
             // OBJ counts v from the bottom of the image
             let uvs = m.vertexAttributeData(forAttributeNamed: MDLVertexAttributeTextureCoordinate, as: .float2).map { d in
                 (0..<m.vertexCount).map {
@@ -175,19 +224,20 @@ public struct ImportedModel: Sendable {
             }
             let world = up * MDLTransform.globalTransform(with: m, atTime: 0)
             for case let s as MDLSubmesh in m.submeshes ?? [] where s.geometryType == .triangles {
-                guard s.indexCount <= 3 * maxTriangles else { throw Failure("The model has more than \(maxTriangles) triangles.") }
+                guard s.indexCount <= 3 * maxSource else { throw Failure("The model has more than \(maxSource) triangles.") }
                 let map = s.indexBuffer(asIndexType: .uInt32).map()
                 let indices = (0..<s.indexCount).map { map.bytes.loadUnaligned(fromByteOffset: $0 * 4, as: UInt32.self) }
                 var albedo = grey
                 // Model I/O reports black for "no material", so exact black reads as unknown
                 if let c = s.material?.property(with: .baseColor), c.type == .float3, c.float3Value != .zero { albedo = c.float3Value }
-                var texture: ModelTexture?
+                var texture = uvs == nil ? nil : usdTexture(s.material)
+                if texture != nil || (colors != nil && albedo == grey) { albedo = SIMD3(repeating: 1) }
                 if let own = s.material.flatMap({ mtl[$0.name] }) {
                     texture = uvs == nil ? nil : own.texture
                     // exporters often write Kd 0 0 0 or leave it out beside a map: the map is then used as is
                     if let c = own.color, c != .zero { albedo = c } else if texture != nil { albedo = SIMD3(repeating: 1) }
                 }
-                try build.add(positions, normals, indices, world, albedo, uvs: uvs, texture: texture)
+                try build.add(positions, normals, indices, world, albedo, uvs: uvs, texture: texture, colors: colors)
             }
         }
     }
@@ -202,7 +252,12 @@ public struct ImportedModel: Sendable {
 
         /// Decodes while the model is under its texture budget.
         mutating func texture(_ data: () -> Data?) -> ModelTexture? {
-            guard textures.count < maxTextures, let t = data().flatMap(decode) else { return nil }
+            guard textures.count < maxTextures else { return nil }
+            return keep(data().flatMap(decode))
+        }
+
+        mutating func keep(_ t: ModelTexture?) -> ModelTexture? {
+            guard textures.count < maxTextures, let t else { return nil }
             textures[t.id] = t
             return t
         }
@@ -210,10 +265,10 @@ public struct ImportedModel: Sendable {
         /// `normals` nil or of the wrong length: flat normals are made.
         mutating func add(_ positions: [SIMD3<Float>], _ normals: [SIMD3<Float>]?, _ indices: [UInt32],
                           _ world: simd_float4x4, _ albedo: SIMD3<Float>,
-                          uvs: [SIMD2<Float>]? = nil, texture: ModelTexture? = nil) throws {
+                          uvs: [SIMD2<Float>]? = nil, texture: ModelTexture? = nil, colors: [SIMD3<Float>]? = nil) throws {
             let count = indices.count / 3 * 3
             triangles += count / 3
-            guard triangles <= maxTriangles else { throw Failure("The model has more than \(maxTriangles) triangles.") }
+            guard triangles <= maxSource else { throw Failure("The model has more than \(maxSource) triangles.") }
             guard indices.allSatisfy({ $0 < positions.count }) else { throw Failure("The model has an index out of range.") }
             let moved = positions.map { p in let q = world * SIMD4(p, 1); return SIMD3(q.x, q.y, q.z) }
             guard moved.allSatisfy({ simd_reduce_max(simd_abs($0)) < 1e7 }) else { throw Failure("The model has invalid coordinates.") }
@@ -233,6 +288,12 @@ public struct ImportedModel: Sendable {
                 order.append(key)
             }
             let base = UInt32(mesh.positions.count)
+            let tint: [SIMD3<Float>]? = colors?.count == positions.count
+                ? colors!.map { $0.x.isFinite && $0.y.isFinite && $0.z.isFinite ? simd_clamp($0, .zero, SIMD3(repeating: 1)) : SIMD3(repeating: 1) } : nil
+            // a part where only some pieces are coloured: the others are white
+            if tint != nil, mesh.colors.count < mesh.positions.count {
+                mesh.colors += Array(repeating: SIMD3(repeating: 1), count: mesh.positions.count - mesh.colors.count)
+            }
             if let normals, normals.count == positions.count {
                 let r = simd_float3x3(SIMD3(world.columns.0.x, world.columns.0.y, world.columns.0.z),
                                       SIMD3(world.columns.1.x, world.columns.1.y, world.columns.1.z),
@@ -245,17 +306,34 @@ public struct ImportedModel: Sendable {
                 }
                 mesh.indices += indices.prefix(count).map { base + $0 }
                 mesh.uvs += safe
+                mesh.colors += tint ?? []
             } else {
                 for i in stride(from: 0, to: count, by: 3) {
                     let a = moved[Int(indices[i])], b = moved[Int(indices[i + 1])], c = moved[Int(indices[i + 2])]
                     let n = simd_cross(b - a, c - a), l = simd_length(n)
                     mesh.positions += [a, b, c]
                     if !safe.isEmpty { mesh.uvs += (0..<3).map { safe[Int(indices[i + $0])] } }
+                    if let tint { mesh.colors += (0..<3).map { tint[Int(indices[i + $0])] } }
                     mesh.normals += Array(repeating: l > 0 ? n / l : SIMD3(0, 1, 0), count: 3)
                     mesh.indices += [0, 1, 2].map { base + UInt32(i + $0) }
                 }
             }
+            if !mesh.colors.isEmpty, mesh.colors.count < mesh.positions.count {
+                mesh.colors += Array(repeating: SIMD3(repeating: 1), count: mesh.positions.count - mesh.colors.count)
+            }
             parts[key] = mesh
+        }
+
+        /// One common factor, so that all textures fit the GPU budget.
+        private func shrinkTextures(_ parts: inout [Part]) {
+            let all = Dictionary(parts.compactMap { $0.texture.map { ($0.id, $0) } }, uniquingKeysWith: { a, _ in a })
+            let bytes = all.values.reduce(0) { $0 + $1.image.width * $1.image.height * 4 * 4 / 3 }
+            guard bytes > textureBytes else { return }
+            let k = (Double(textureBytes) / Double(bytes)).squareRoot()
+            let small = all.mapValues { t in
+                redraw(t.image, width: max(1, Int(Double(t.image.width) * k)), height: max(1, Int(Double(t.image.height) * k)))
+            }
+            for i in parts.indices { if let t = parts[i].texture { parts[i].texture = small[t.id] ?? nil } }
         }
 
         func finish() throws -> ImportedModel {
@@ -265,8 +343,29 @@ public struct ImportedModel: Sendable {
             for part in out { for p in part.mesh.positions { lo = simd_min(lo, p); hi = simd_max(hi, p) } }
             guard simd_reduce_max(hi - lo) > 0 else { throw Failure("The model has no size.") }
             let origin = SIMD3((lo.x + hi.x) / 2, lo.y, (lo.z + hi.z) / 2)
+            if triangles > maxTriangles {
+                guard !out.contains(where: { $0.texture != nil }) else {
+                    throw Failure("The model has \(triangles) triangles with textures (limit \(maxTriangles)): export at a lower detail level.")
+                }
+                let small = Decimate.cluster(out.map(\.mesh), to: maxTriangles).meshes
+                for i in out.indices { out[i].mesh = small[i] }
+                out.removeAll { $0.mesh.indices.isEmpty }
+                guard !out.isEmpty else { throw Failure("The model could not be simplified. Export at a lower detail level.") }
+            }
             for i in out.indices { out[i].mesh.positions = out[i].mesh.positions.map { $0 - origin } }
-            return ImportedModel(parts: out, size: SIMD3<Double>(hi - lo))
+            shrinkTextures(&out)
+            var model = ImportedModel(parts: out, size: SIMD3<Double>(hi - lo))
+            if model.triangles > proxyTriangles {
+                let all = Decimate.cluster(out.map(\.mesh), to: proxyTriangles).meshes
+                var one = Mesh(positions: [], normals: [], indices: [])
+                for m in all {
+                    let base = UInt32(one.positions.count)
+                    one.positions += m.positions; one.normals += m.normals
+                    one.indices += m.indices.map { base + $0 }
+                }
+                model.proxy = one
+            }
+            return model
         }
     }
 }
@@ -360,7 +459,7 @@ private enum GLTF {
             let bytes = try buffer(view.buffer)
             let element = size * n, stride = view.byteStride ?? element
             let start = view.byteOffset ?? 0, inner = a.byteOffset ?? 0
-            guard a.count >= 0, a.count <= 3 * ImportedModel.maxTriangles, start >= 0, start <= bytes.count,
+            guard a.count >= 0, a.count <= 3 * ImportedModel.maxSource, start >= 0, start <= bytes.count,
                   view.byteLength >= 0, view.byteLength <= bytes.count - start, stride >= element, stride <= 1024,
                   inner >= 0, inner <= view.byteLength,
                   a.count == 0 || (a.count - 1) * stride + element <= view.byteLength - inner else { throw damaged }
@@ -407,6 +506,21 @@ private enum GLTF {
             }
         }
 
+        /// COLOR_0, already linear: float or normalised integer, 3 or 4 components.
+        func vertexColors(_ index: Int) -> [SIMD3<Float>]? {
+            guard let type = try? at(file.accessors, index).type, type == "VEC3" || type == "VEC4" else { return nil }
+            return try? elements(index, type == "VEC3" ? 3 : 4, types: [5121: 1, 5123: 2, 5126: 4]) { raw, o, kind -> SIMD3<Float> in
+                switch kind {
+                case 5121: SIMD3(Float(raw[o]), Float(raw[o + 1]), Float(raw[o + 2])) / 255
+                case 5123: SIMD3(Float(raw.loadUnaligned(fromByteOffset: o, as: UInt16.self)),
+                                 Float(raw.loadUnaligned(fromByteOffset: o + 2, as: UInt16.self)),
+                                 Float(raw.loadUnaligned(fromByteOffset: o + 4, as: UInt16.self))) / 65535
+                default: SIMD3(raw.loadUnaligned(fromByteOffset: o, as: Float.self), raw.loadUnaligned(fromByteOffset: o + 4, as: Float.self),
+                               raw.loadUnaligned(fromByteOffset: o + 8, as: Float.self))
+                }
+            }
+        }
+
         func mesh(_ i: Int, _ world: simd_float4x4) throws {
             for p in try at(file.meshes, i).primitives where p.mode ?? 4 == 4 {   // triangle lists only
                 guard let pos = p.attributes["POSITION"] else { continue }
@@ -418,7 +532,8 @@ private enum GLTF {
                             : raw.loadUnaligned(fromByteOffset: o, as: UInt32.self)
                     }
                 } ?? (0..<UInt32(positions.count)).map { $0 }
-                var albedo = ImportedModel.grey
+                let colors = p.attributes["COLOR_0"].flatMap(vertexColors)
+                var albedo = colors == nil ? ImportedModel.grey : SIMD3<Float>(repeating: 1)
                 var uvs: [SIMD2<Float>]?, texture: ModelTexture?
                 if let m = p.material {
                     let pbr = try at(file.materials, m).pbrMetallicRoughness
@@ -433,7 +548,7 @@ private enum GLTF {
                     // a texture that cannot be used leaves grey, not the bare factor
                     if pbr?.baseColorTexture == nil || texture != nil, c.count >= 3 { albedo = SIMD3(c[0], c[1], c[2]) }
                 }
-                try build.add(positions, normals, indices, world, albedo, uvs: uvs, texture: texture)
+                try build.add(positions, normals, indices, world, albedo, uvs: uvs, texture: texture, colors: colors)
             }
         }
 

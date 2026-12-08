@@ -29,6 +29,7 @@ struct SceneListView: View {
                     ForEach(model.document.props ?? []) { prop in
                         row(.prop(prop.id), "chair")
                     }
+                    ForEach(Array(model.importing.enumerated()), id: \.offset) { Text("\($0.element) · Loading…").foregroundStyle(.secondary) }
                     Menu("Add Prop") {
                         ForEach(model.catalog.propIds, id: \.self) { id in
                             Button(model.catalog.propName(id)) { model.addProp(id) }
@@ -96,10 +97,15 @@ private struct OutlinerRow: View {
     @State private var draft = ""
     @FocusState private var editing: Bool
 
+    private func loading(_ p: PropInstance) -> String {
+        _ = model.modelsLoaded
+        return ImportedModel.path(p.asset).map(ImportedModel.isLoading) == true ? " · Loading…" : ""
+    }
+
     /// An unnamed prop shows its model name.
     private var title: String {
         if case .prop(let id) = item, model.document.names?[item.key] == nil, let p = model.document.prop(id) {
-            return model.catalog.propName(p.asset)
+            return model.catalog.propName(p.asset) + loading(p)
         }
         if case .grip(let id) = item, model.document.names?[item.key] == nil, let g = model.document.gripItem(id) {
             return model.catalog.gripName(g)

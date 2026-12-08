@@ -78,7 +78,7 @@ Monitor (kamera film, bisa di-undo): seret untuk pan/tilt (0,1° per poin); ⌥-
 ## Import dan export
 
 - **Scene:** file JSON. Tidak ada autosave.
-- **Import model:** GLB, glTF, OBJ, USDZ, USD, USDA, USDC, lewat ⇧⌘I atau seret file ke third eye. Batas 200 MB dan 300.000 segitiga. Scene hanya menyimpan path absolut file, jadi file yang dipindah tidak ditemukan. Yang dibaca hanya geometri dan warna dasar; tekstur hanya untuk GLB/glTF dan OBJ+MTL.
+- **Import model:** GLB, glTF, OBJ, USDZ, USD, USDA, USDC, PLY (ASCII atau binary little endian), lewat ⇧⌘I atau seret file ke third eye. File maksimal 1 GB. Sampai 500.000 segitiga dipakai apa adanya; 500.000 sampai 5 juta disederhanakan otomatis bila tanpa tekstur, dan ditolak bila bertekstur; di atas 5 juta ditolak. Point cloud dan Gaussian splat ditolak; FBX, LAS, E57, SPZ tidak didukung. Scene hanya menyimpan path absolut file, jadi file yang dipindah tidak ditemukan. Yang dibaca: geometri, warna dasar, tekstur warna dasar (sisi maksimal 4096, total 256 MB di GPU), dan warna per vertex.
 - **Still:** PNG lebar 1920 dengan slate.
 - **Floor plan:** PDF, SVG, atau PNG, dengan light schedule.
 - **Tanpa jendela:** jalankan `.build/release/SetLightApp` dengan `--render scene.json` dan `--out gambar.png`, `--still still.png`, atau `--plan denah.pdf`. Opsi lain: `--view monitor|thirdEye`, `--size 1920x1080`, `--location <id>`, `--frames 0-119` (butuh animasi, `--out` menjadi folder), `--data <folder>`. `--write-default-scene scene.json` menulis scene bawaan.
@@ -96,6 +96,17 @@ Monitor (kamera film, bisa di-undo): seret untuk pan/tilt (0,1° per poin); ⌥-
 
 Skrip pengunduh dan konversi ada di `tools_scripts/`; cara menjalankannya tertulis di awal tiap file. Daftar unduhan ada di `data/DOWNLOADS.md`.
 
+## Scan 3D (hasil photogrammetry atau LiDAR)
+
+Pilih model impor, bagian "Scan" di inspector:
+
+1. **Up axis:** bila scan rebah, pilih sumbu file yang menghadap atas.
+2. **Level floor:** klik tombolnya, lalu klik lantai scan di third eye.
+3. **Align wall:** klik dinding scan; scan diputar sejajar sumbu ruangan.
+4. **Set scale:** klik dua titik yang jarak aslinya diketahui, ketik jaraknya, Apply scale.
+5. **Fit room to scan:** ruangan menjadi kotak tak terlihat seukuran scan dan scan dikunci. Bounce hanya perkiraan dari kotak itu (ASSUMED); permukaan scan sendiri tidak memantulkan cahaya.
+6. **Locked** (di bagian Prop): klik tetap memilih, seret memutar pandangan.
+
 ## Matahari (tanggal dan tempat)
 
 Pilih Room, lalu di inspector bagian "Sun" nyalakan "From date and place": tanggal, jam (seret, langkah 5 menit), lintang, bujur, selisih UTC (ketik sendiri, termasuk daylight saving), arah utara, dan jenis langit. Posisi matahari memakai persamaan NOAA. Lux (model IES RP-21) dan CCT berlabel ASSUMED. Di ruangan, matahari hanya masuk lewat jendela dan langit-langit terbuka; panah N di lantai third eye menunjukkan utara. Preset Rooftop dan Street memakai tanggal dan tempat contoh.
@@ -109,6 +120,7 @@ Pilih Room, lalu di inspector bagian "Sun" nyalakan "From date and place": tangg
 
 ## Keterbatasan
 
+- **Scan:** penyederhanaan memakai pengelompokan vertex, jadi bagian tipis dan tepi tajam melunak; bayangan model di atas 100.000 segitiga memakai versi lebih kasar. Level floor kurang teliti pada mesh yang jarang dan bergelombang. Picking pada scan memakai kotaknya. Saat impor model besar, namanya tampil "Loading…" di daftar scene.
 - **Latar:** warna cyc tidak memantul sebagai warna (hanya luminansnya); backdrop yang menerangi set memakai satu sumber dari rata-rata gambar; di ruangan HDRI hanya latar, tidak menambah cahaya.
 - **Matahari lewat jendela:** dinding tidak membuat bayangan; hanya lubang jendela yang membatasi, dengan tepi tajam. Langit dianggap seragam.
 - **Preset lokasi:** ukuran ruang, reflektansi, jendela, dan posisi semuanya ASSUMED. Prop `box:` (counter, kursi mobil, fasad, dsb.) selalu berupa kotak. Car interior hanya kotak pengganti kabin; karakter bawaan tetap berdiri dan menembus atap (atur sendiri ke pose duduk), dan lampu bawaan bisa membuatnya terlalu terang.

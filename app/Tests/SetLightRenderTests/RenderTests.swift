@@ -1216,3 +1216,89 @@ extension RenderTests {
         }
     }
 }
+
+extension RenderTests {
+    /// 500k textured triangles and four shadowed lights; then a vertex-coloured scan with the room fitted to it.
+    @Test func scanPerformanceAndPicture() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("scanr-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let space = try #require(CGColorSpace(name: CGColorSpace.sRGB))
+        let g = try #require(CGContext(data: nil, width: 4096, height: 4096, bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        for i in 0..<64 {
+            g.setFillColor(CGColor(red: i % 2 == 0 ? 0.7 : 0.2, green: 0.5, blue: 0.3, alpha: 1))
+            g.fill(CGRect(x: (i % 8) * 512, y: (i / 8) * 512, width: 512, height: 512))
+        }
+        try ImageExport.writePNG(try #require(g.makeImage()), to: dir.appendingPathComponent("t.png"))
+        try Data("newmtl m\nKd 1 1 1\nmap_Kd t.png\n".utf8).write(to: dir.appendingPathComponent("m.mtl"))
+        let n = 500
+        var obj = "mtllib m.mtl\nusemtl m\n"
+        for z in 0...n {
+            for x in 0...n {
+                let u = Double(x) / Double(n), v = Double(z) / Double(n)
+                obj += "v \(u * 4 - 2) \(0.15 * sin(u * 20) * cos(v * 20)) \(v * 3 - 1.5)\nvt \(u) \(v)\n"
+            }
+        }
+        for z in 0..<n {
+            for x in 0..<n {
+                let a = z * (n + 1) + x + 1, b = a + n + 1
+                obj += "f \(a)/\(a) \(b)/\(b) \(a + 1)/\(a + 1)\nf \(a + 1)/\(a + 1) \(b)/\(b) \(b + 1)/\(b + 1)\n"
+            }
+        }
+        let url = dir.appendingPathComponent("ground.obj")
+        try Data(obj.utf8).write(to: url)
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let r = try Renderer(device: device)
+        let queue = try #require(device.makeCommandQueue())
+        let c = dataCatalog
+        var s = SceneFile.defaultScene(c)
+        _ = try s.importModel(url, c)
+        #expect(ImportedModel.cached(url.path)?.triangles == 500_000 && ImportedModel.cached(url.path)?.proxy != nil)
+        var light = try #require(s.lights.first)
+        s.lights = (0..<4).map { i in
+            light.id = UUID()
+            light.position = SIMD3(Double(i) - 1.5, 2.4, 1.2)
+            light.castsShadows = true
+            return light
+        }
+        try ImageExport.writePNG(r.renderImage(s, c, view: .thirdEye, width: 1280, height: 720), to: renders.appendingPathComponent("scan_textured.png"))
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1920, height: 1080, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .private
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
+        r.deferBounce = true
+        for view in [ViewKind.monitor, .thirdEye] {
+            var worst = 0.0, total = 0.0
+            for i in 0..<31 {
+                s.lights[0].position.x += 0.01
+                let t = Date()
+                let cb = try #require(queue.makeCommandBuffer())
+                r.draw(s, c, view: view, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+                cb.commit()
+                cb.waitUntilCompleted()
+                #expect(cb.error == nil)
+                if i > 0 { let ms = Date().timeIntervalSince(t) * 1000; worst = max(worst, ms); total += ms }
+            }
+            print("\(view.rawValue) 500k textured, 4 lights, light drag: \(total / 30) ms/frame, worst \(worst) ms")
+            #if !DEBUG
+            #expect(total / 30 <= 33)   // per frame, as the other drag cases; single frames of the third eye spike past it
+            #endif
+        }
+        r.deferBounce = false
+
+        // a coloured room corner from PLY: red floor, green wall
+        var ply = "ply\nformat ascii 1.0\nelement vertex 8\nproperty float x\nproperty float y\nproperty float z\nproperty uchar red\nproperty uchar green\nproperty uchar blue\nelement face 2\nproperty list uchar int vertex_indices\nend_header\n"
+        for p in ["-2 0 -2", "-2 0 2", "2 0 2", "2 0 -2"] { ply += "\(p) 200 60 60\n" }
+        for p in ["-2 0 -2", "2 0 -2", "2 2.5 -2", "-2 2.5 -2"] { ply += "\(p) 60 180 60\n" }
+        ply += "4 0 1 2 3\n4 4 5 6 7\n"
+        let corner = dir.appendingPathComponent("corner.ply")
+        try Data(ply.utf8).write(to: corner)
+        var t = SceneFile.defaultScene(c)
+        let id = try t.importModel(corner, c)
+        t.fitRoom(toScan: id, c)
+        #expect(t.room.width == 4 && t.room.depth == 4 && t.room.height == 2.5)
+        try ImageExport.writePNG(r.renderImage(t, c, view: .thirdEye, width: 1280, height: 720), to: renders.appendingPathComponent("scan_vertex_colours.png"))
+        try ImageExport.writePNG(r.renderImage(t, c, view: .monitor, width: 1280, height: 720), to: renders.appendingPathComponent("scan_vertex_colours_monitor.png"))
+    }
+}

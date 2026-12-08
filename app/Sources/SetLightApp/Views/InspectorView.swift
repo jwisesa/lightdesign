@@ -137,6 +137,40 @@ struct InspectorView: View {
                 set: { v in model.updateProp(p.id) { $0[keyPath: path] = v } })
     }
 
+    @ViewBuilder private func scanSection(_ p: PropInstance) -> some View {
+        TapeSection("Scan") {
+            Picker("Up axis", selection: Binding(get: { model.document.prop(p.id)?.upAxis ?? "" },
+                                                 set: { v in model.step { model.updateProp(p.id) { $0.upAxis = v.isEmpty ? nil : v; $0.align = nil; $0.lift = nil } } })) {
+                Text("Auto").tag("")
+                ForEach(PropInstance.upAxes, id: \.self) { Text($0.uppercased()).tag($0) }
+            }
+            .help("Which axis of the file points up. Changing it clears the floor levelling")
+            scanButton("Level floor", .floor, "Then click the scan's floor in the third eye")
+            scanButton("Align wall", .wall, "Then click a wall of the scan")
+            scanButton("Set scale", .scale, "Then click two points whose real distance you know")
+            if model.scanTool == .scale {
+                if model.scanPoints.count == 2 {
+                    NumberRow(title: "Real distance", value: Binding(get: { model.scanDistanceM }, set: { model.scanDistanceM = $0 }),
+                              range: 0.001...1000, step: 0.01, digits: 3)
+                    Button("Apply scale") { model.applyScanScale(p.id) }
+                } else {
+                    Text("\(model.scanPoints.count) of 2 points").foregroundStyle(.secondary)
+                }
+            }
+            Button("Fit room to scan") { model.step { model.document.fitRoom(toScan: p.id, model.catalog) } }
+                .help("Room becomes an unseen box the size of the scan and the scan is locked")
+            if model.document.room.invisible == true {
+                Label(Scan.note, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
+                Button("Show room walls") { model.step { model.document.room.invisible = nil } }
+            }
+        }
+    }
+
+    private func scanButton(_ title: String, _ tool: AppModel.ScanTool, _ help: String) -> some View {
+        Button(model.scanTool == tool ? "Click the scan… (\(title))" : title) { model.scanTool = model.scanTool == tool ? nil : tool }
+            .help(help)
+    }
+
     @ViewBuilder private func propSections(_ p: PropInstance) -> some View {
         TapeSection("Prop") {
             LabeledContent("Model", value: model.catalog.propName(p.asset))
@@ -173,6 +207,7 @@ struct InspectorView: View {
             }
         }
         if p.backdrop != nil { backdropSection(p) }
+        if p.isImport { scanSection(p) }
         TapeSection("Position") {
             NumberRow(title: "X", value: field(p, \.position.x), unit: "m", range: -100...100)
             NumberRow(title: "Z", value: field(p, \.position.z), unit: "m", range: -100...100)

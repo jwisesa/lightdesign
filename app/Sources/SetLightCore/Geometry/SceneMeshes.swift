@@ -19,14 +19,15 @@ public enum SceneMeshes {
     public static func build(static s: SceneDocument, _ c: Catalog) -> [DrawItem] {
         let paint = s.room.cycColor.flatMap { $0.count == 3 ? V3(Float($0[0]), Float($0[1]), Float($0[2])) : nil }
         func painted(_ wall: Int) -> V3? { s.room.cyc?.contains(wall) == true ? paint : nil }
-        var items = (s.isHidden(.room) ? [] : roomParts(s.room)).enumerated().map { i, part in
+        let walls = !s.isHidden(.room) && s.room.invisible != true
+        var items = (walls ? roomParts(s.room) : []).enumerated().map { i, part in
             // faces: floor, then walls 0...3, then the ceiling
             var it = item(part.0, .diffuse(albedo: painted(i - 1) ?? V3(repeating: part.1)), both, shadow: false, bounce: true)
             it.isShell = true
             return it
         }
         if !s.isHidden(.character) { items += characterItems(s.character, c) }
-        if !s.isHidden(.room) {
+        if walls {
             // after the room faces and the character, which tests find by index
             items += (s.room.cyc ?? []).map {
                 item(coveMesh(s.room, wall: $0), .diffuse(albedo: painted($0) ?? V3(repeating: Float(s.room.wallAlbedo))), both, shadow: false, bounce: true)
@@ -192,15 +193,32 @@ public enum SceneMeshes {
         placement(Mannequin(yawDeg: p.yawDeg, position: p.position))
     }
 
+    /// Model units to world for an imported model. The turned model is centred on the position with its
+    /// lowest point on the floor, then lifted.
+    static func modelTransform(_ p: PropInstance, _ model: ImportedModel, path: String) -> simd_float4x4 {
+        let s = Float(p.scale ?? 1)
+        var m = placement(p)
+        if let lift = p.lift { m = m * Prim.translation(V3(0, Float(lift), 0)) }
+        m = m * simd_float4x4(diagonal: SIMD4(s, s, s, 1))
+        if let q = p.rotation {
+            let b = model.bounds(turned: q, path: path)
+            m = m * Prim.translation(V3(Float(-(b.min.x + b.max.x) / 2), Float(-b.min.y), Float(-(b.min.z + b.max.z) / 2)))
+                * simd_float4x4(simd_quatf(vector: SIMD4<Float>(q.vector)))
+        }
+        return m
+    }
+
     /// The bounding box as a mesh: picking, framing, and the stand-in when the files are missing.
     static func propBox(_ p: PropInstance, _ c: Catalog) -> Mesh {
         let size = f3(c.propSize(p))
-        return Prim.box(size: size).transformed(by: placement(p) * Prim.translation(V3(0, Float(p.backdrop?.bottomM ?? 0) + size.y / 2, 0)))
+        // a lifted scan's box follows it
+        let lift = Float(p.lift ?? 0)
+        return Prim.box(size: size).transformed(by: placement(p) * Prim.translation(V3(0, Float(p.backdrop?.bottomM ?? 0) + lift + size.y / 2, 0)))
     }
 
     /// One piece of furniture. Bounce reaches it through an ambient cube, not per vertex.
     public static func build(prop p: PropInstance, _ c: Catalog) -> [DrawItem] {
-        let centre = f3(p.position) + V3(0, Float(c.propSize(p).y / 2), 0)
+        let centre = f3(p.position) + V3(0, Float(c.propSize(p).y / 2 + (p.lift ?? 0)), 0)
         var items: [DrawItem]
         if let b = p.backdrop {
             return [backdropItem(p, b)]
@@ -215,12 +233,17 @@ public enum SceneMeshes {
             }
         } else if let path = ImportedModel.path(p.asset), let model = ImportedModel.cached(path) {
             // placed by the item's transform: a drag does not rewrite the vertices
-            let s = Float(p.scale ?? 1), place = placement(p) * simd_float4x4(diagonal: SIMD4(s, s, s, 1))
+            let place = modelTransform(p, model, path: path)
             items = model.parts.map {
-                var i = item($0.mesh, .diffuse(albedo: $0.albedo), both, shadow: true)
+                var i = item($0.mesh, .diffuse(albedo: $0.albedo), both, shadow: model.proxy == nil)
                 i.transform = place
                 i.image = $0.texture
                 return i
+            }
+            if let proxy = model.proxy {   // seen by no view, only by the shadow passes
+                var i = item(proxy, .diffuse(albedo: V3(repeating: 0.5)), [], shadow: true)
+                i.transform = place
+                items.append(i)
             }
         } else {
             items = [item(propBox(p, c), .diffuse(albedo: V3(repeating: 0.25)), both, shadow: true)]   // assumed grey

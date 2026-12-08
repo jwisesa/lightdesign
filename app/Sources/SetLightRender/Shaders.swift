@@ -33,15 +33,16 @@ enum Shaders {
             + sh[6].rgb * (0.315392 * (3 * n.z * n.z - 1)) + sh[8].rgb * (0.546274 * (n.x * n.x - n.y * n.y));
         return max(e, 0.0);
     }
-    struct VOut { float4 position [[position]]; float3 world; float3 normal; float3 indirect; float2 uv; };
+    struct VOut { float4 position [[position]]; float3 world; float3 normal; float3 indirect; float2 uv; float3 tint; };
     // Item.info: y 1 per-vertex bounce / 2 ambient cube, z 1 textured / 2 textured with opacity, w has normal map
     constexpr sampler surfaceSampler(filter::linear, mip_filter::linear, address::repeat, max_anisotropy(8));
 
     vertex VOut sceneVertex(uint vid [[vertex_id]], const device float3* pos [[buffer(0)]],
                             const device float3* nrm [[buffer(1)]], constant Frame& f [[buffer(2)]],
                             constant Item& it [[buffer(3)]], const device float3* ind [[buffer(5)]],
-                            const device float2* uvs [[buffer(6)]]) {
+                            const device float2* uvs [[buffer(6)]], const device float3* colors [[buffer(4)]]) {
         VOut o;
+        o.tint = it.color.w > 1.5 ? colors[vid] : float3(1);
         o.uv = it.info.z > 0.5 ? uvs[vid] : float2(0);
         o.indirect = it.info.y > 0.5 && it.info.y < 1.5 ? ind[vid] : float3(0);
         float4 w = it.model * float4(pos[vid], 1);
@@ -317,7 +318,7 @@ enum Shaders {
         }
         float3 n = normalize(in.normal);
         float3 v = normalize(f.eye.xyz - in.world);
-        float3 albedo = it.color.rgb;
+        float3 albedo = it.color.rgb * in.tint;
         float3 smoothN = n;
         if (it.info.z > 0.5) {
             float4 t = albedoMap.sample(surfaceSampler, in.uv);

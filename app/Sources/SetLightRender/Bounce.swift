@@ -12,6 +12,7 @@ struct BounceKey: Equatable {
     var props: [PropInstance] = []
     var hidden: [String]? = nil
     var grips: [GripInstance] = []
+    var loading = 0              // imported models still being read: their size is not yet known
     var environment: SkyEnvironment? = nil
 }
 

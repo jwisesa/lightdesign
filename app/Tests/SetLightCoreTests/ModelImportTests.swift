@@ -171,7 +171,7 @@ private func textured(image: String, index: Int = 0) -> Data {
 @Test func importsBaseColourTexturesWithinLimits() throws {
     let dir = try folder()
     defer { try? FileManager.default.removeItem(at: dir) }
-    let image = try png(2048, 512)
+    let image = try png(8192, 2048)
     try image.write(to: dir.appending(path: "wood.png"))
     func load(_ name: String, _ data: Data) throws -> ImportedModel {
         try data.write(to: dir.appending(path: name))
@@ -180,7 +180,7 @@ private func textured(image: String, index: Int = 0) -> Data {
     for source in ["{\"uri\":\"wood.png\"}", "{\"uri\":\"data:image/png;base64,\(image.base64EncodedString())\"}"] {
         let part = try load("a.glb", textured(image: source)).parts[0]
         let t = try #require(part.texture)
-        #expect(t.image.width == 1024 && t.image.height == 256)
+        #expect(t.image.width == 4096 && t.image.height == 1024)
         #expect(part.mesh.uvs.count == part.mesh.positions.count && part.albedo == SIMD3(repeating: 0.5))
     }
     // unusable textures: the model still loads, plain grey

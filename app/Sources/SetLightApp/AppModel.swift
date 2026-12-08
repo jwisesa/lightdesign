@@ -180,6 +180,11 @@ final class AppModel {
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         do {
             let scene = try SceneFile.decode(Data(contentsOf: url))
+            // marked as loading before the first frame, so that no big file is read on the main thread
+            for path in Set((scene.props ?? []).compactMap({ ImportedModel.path($0.asset) })) {
+                let task = ImportedModel.preload(path)
+                Task { _ = try? await task.value; modelsLoaded += 1 }
+            }
             replace(with: scene, url: url)
             if !catalog.cameras.isEmpty, catalog.body(scene.camera) == nil {
                 errorMessage = "Camera '\(scene.camera.bodyId)' is not in the camera database. The view uses another sensor until you choose a camera."
@@ -460,16 +465,57 @@ final class AppModel {
     /// File > Import Model, or a file dropped on the third eye. One undo step; a bad file only shows an error.
     func importModel(_ url: URL, at floor: SIMD3<Double> = .zero) {
         let scoped = url.startAccessingSecurityScopedResource()
-        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        if Backdrop.extensions.contains(url.pathExtension.lowercased()) { return addBackdrop(url, at: floor) }
-        var next = document
-        do {
-            let id = try next.importModel(url, at: floor, catalog)
-            step { document = next }
-            selection = .prop(id)
-        } catch {
-            errorMessage = "Could not import \(url.lastPathComponent): \(error.localizedDescription)"
+        let done = { if scoped { url.stopAccessingSecurityScopedResource() } }
+        if Backdrop.extensions.contains(url.pathExtension.lowercased()) { addBackdrop(url, at: floor); return done() }
+        let task = ImportedModel.preload(url.standardizedFileURL.path)
+        importing.append(url.lastPathComponent)
+        Task {
+            defer {
+                done()
+                if let i = importing.firstIndex(of: url.lastPathComponent) { importing.remove(at: i) }
+                modelsLoaded += 1
+            }
+            do {
+                let read = try await task.value
+                var next = document
+                let id = try next.addModel(url, read, at: floor, catalog)
+                step { document = next }
+                selection = .prop(id)
+            } catch {
+                errorMessage = "Could not import \(url.lastPathComponent): \(error.localizedDescription)"
+            }
         }
+    }
+
+    // MARK: Scan alignment (PHASE3 B): the next third-eye clicks on the selected import
+
+    enum ScanTool { case floor, wall, scale }
+    var scanTool: ScanTool? { didSet { scanPoints = [] } }
+    var scanPoints: [SIMD3<Double>] = []
+    var scanDistanceM = 1.0
+    var importing: [String] = []
+    var modelsLoaded = 0   // read by the viewports so they redraw when a file arrives
+
+    func scanClick(_ ray: Ray) {
+        guard let tool = scanTool, case .prop(let id) = selection, let p = document.prop(id), p.isImport,
+              let hit = Scan.hit(ray, p) else { return }
+        switch tool {
+        case .floor: step { updateProp(id) { Scan.levelFloor(hit, &$0) } }
+        case .wall: step { updateProp(id) { Scan.alignWall(hit, &$0) } }
+        case .scale:
+            if scanPoints.count >= 2 { scanPoints = [] }
+            scanPoints.append(hit.point)
+            if scanPoints.count == 2 { scanDistanceM = simd_distance(scanPoints[0], scanPoints[1]) }
+            return
+        }
+        scanTool = nil
+    }
+
+    func applyScanScale(_ id: UUID) {
+        guard scanPoints.count == 2 else { return }
+        let (a, b, real) = (scanPoints[0], scanPoints[1], scanDistanceM)
+        step { updateProp(id) { Scan.setScale(a, b, realM: real, &$0) } }
+        scanTool = nil
     }
 
     func addBackdrop(_ url: URL, at floor: SIMD3<Double>? = nil, window: Window? = nil) {

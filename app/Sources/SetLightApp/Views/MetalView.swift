@@ -121,6 +121,7 @@ struct MetalView: NSViewRepresentable {
     var gizmos = Gizmos.all
     /// Hidden keeps the view and its state but neither draws nor takes events.
     var hidden = false
+    var loaded = 0   // changes when an imported file arrives
     var configure: (ViewportView) -> Void = { _ in }
 
     func makeNSView(context: Context) -> ViewportView {

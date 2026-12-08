@@ -18,7 +18,7 @@ private struct LightUniforms { var shadowVP: simd_float4x4; var pos, dir, intens
 /// A mesh uploaded for drawing.
 struct Draw {
     var item: DrawItem; var p, n, i: MTLBuffer; var u: ItemUniforms
-    var uv: MTLBuffer? = nil; var albedo: MTLTexture? = nil; var normalMap: MTLTexture? = nil
+    var uv: MTLBuffer? = nil; var colors: MTLBuffer? = nil; var albedo: MTLTexture? = nil; var normalMap: MTLTexture? = nil
     var glow: (id: UUID, normal: SIMD3<Float>)? = nil   // a frame face: drawn with the luminance leaving it
 }
 
@@ -90,7 +90,7 @@ public final class Renderer {
     private struct StaticKey: Equatable { var open: Bool; var room: Room; var character: Mannequin; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset]; var props: [PropAsset]; var hidden: [String]? }
     private var staticDraws: (key: StaticKey, draws: [Draw])?
     private var lightDraws: [UUID: (light: LightInstance, draws: [Draw])] = [:]
-    private var propDraws: [UUID: (prop: PropInstance, draws: [Draw])] = [:]
+    private var propDraws: [UUID: (prop: PropInstance, loading: Bool, draws: [Draw])] = [:]
     private var gripDraws: [UUID: (grip: GripInstance, draws: [Draw])] = [:]
     private var gripLight: (key: BounceKey, emitters: [RenderLight])?
     private var drawnShadows: [Float: simd_float4x4] = [:]   // slice -> matrix, this frame
@@ -245,12 +245,13 @@ public final class Renderer {
             draws += entry.draws.filter { !$0.item.isGizmo || cone }
         }
         lightDraws = kept
-        var keptProps: [UUID: (prop: PropInstance, draws: [Draw])] = [:]
+        var keptProps: [UUID: (prop: PropInstance, loading: Bool, draws: [Draw])] = [:]
         for p in s.visibleProps {
-            if let entry = propDraws[p.id], entry.prop == p {
+            let loading = ImportedModel.path(p.asset).map(ImportedModel.isLoading) ?? false
+            if let entry = propDraws[p.id], entry.prop == p, entry.loading == loading {
                 keptProps[p.id] = entry
             } else {
-                keptProps[p.id] = (p, upload(SceneMeshes.build(prop: p, c)))
+                keptProps[p.id] = (p, loading, upload(SceneMeshes.build(prop: p, c)))
                 propBuilds += 1
             }
             draws += keptProps[p.id]?.draws ?? []
@@ -272,7 +273,7 @@ public final class Renderer {
         let lights = Photometry.renderLights(s, c)
         let room = (s.bounce ?? true) && !s.isHidden(.room) ? s.room : nil
         let bounceKey = BounceKey(room: s.room, character: s.character, lights: s.visibleLights, fixtures: c.fixtures,
-                                  characters: c.characters, props: s.visibleProps, hidden: s.hidden, grips: s.visibleGrips, environment: s.environment)
+                                  characters: c.characters, props: s.visibleProps, hidden: s.hidden, grips: s.visibleGrips, loading: ImportedModel.loadingCount, environment: s.environment)
         let grips = s.gripSurfaces(c)
         let sky = Self.sky(s.room)
         let apertures = s.room.outdoor != nil ? [] : s.room.apertures.flatMap {
@@ -338,6 +339,7 @@ public final class Renderer {
             case .gloss(let roughness): d.u.shade = [roughness, 0.028, 0, 0]
             }
             if item.isShell { d.u.shade.w = 1 }
+            if mesh.colors.count == mesh.positions.count, let c = buffer(mesh.colors) { (d.colors, d.u.color.w) = (c, 2) }
             // an unreadable texture leaves the surface plain grey rather than white
             if let maps = item.maps {
                 if mesh.uvs.count == mesh.positions.count, let albedo = texture(maps.albedo, srgb: true), let uv = buffer(mesh.uvs) {
@@ -573,6 +575,7 @@ public final class Renderer {
             }
             e.setVertexBuffer(d.p, offset: 0, index: 0)
             e.setVertexBuffer(d.n, offset: 0, index: 1)
+            e.setVertexBuffer(d.colors ?? d.p, offset: 0, index: 4)   // read only when coloured
             e.setVertexBuffer(d.uv ?? d.p, offset: 0, index: 6)   // read only when textured
             e.setFragmentTexture(d.albedo, index: 1)
             e.setFragmentTexture(d.normalMap, index: 2)

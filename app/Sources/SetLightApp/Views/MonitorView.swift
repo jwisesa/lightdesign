@@ -13,7 +13,7 @@ struct MonitorView: View {
         let warning = model.catalog.coverageWarning(model.document.camera)
         ZStack {
                 Theme.viewportSurround
-                MetalView(model: model, kind: .monitor, document: model.shown, interacting: model.interacting, hidden: model.monitorHidden) { view in
+                MetalView(model: model, kind: .monitor, document: model.shown, interacting: model.interacting, hidden: model.monitorHidden, loaded: model.modelsLoaded) { view in
                     view.onDown = { p, button, _ in if button == 0 { model.monitorDown(p) } }
                     view.onDrag = { _, p, flags in model.monitorDragged(p, option: flags.contains(.option)) }
                     view.onUp = { _ in model.monitorUp(); return nil }

@@ -22,7 +22,7 @@ struct ThirdEyeView: View {
             let size = geo.size
             let compact = size.width < 600   // in the dock or floating: picture only
             ZStack(alignment: .topLeading) {
-                MetalView(model: model, kind: .thirdEye, document: model.shown, interacting: model.interacting, gizmos: gizmos) { view in
+                MetalView(model: model, kind: .thirdEye, document: model.shown, interacting: model.interacting, gizmos: gizmos, loaded: model.modelsLoaded) { view in
                     view.onDown = { down($0, $1, $2, size) }
                     view.onDrag = { dragged($0, $1, $2, size) }
                     view.onUp = { up($0, size) }
@@ -282,6 +282,15 @@ struct ThirdEyeView: View {
         model.commitLive()   // a scroll orbit still pending
         model.pause()
         let button = ViewportInput.button(raw, control: flags.contains(.control))
+        if model.scanTool != nil, button == 0 {
+            if case .prop(let id) = model.selection, model.document.prop(id)?.isImport == true {
+                let m = ViewMath.orbit(model.document.orbit, aspect: size.width / max(size.height, 1))
+                model.scanClick(ViewMath.ray(p, view: m.view, proj: m.proj, size: size))
+                model.press = Press(mode: .done, start: p, button: button)
+                return
+            }
+            model.scanTool = nil
+        }
         if model.placingMeter, button == 0 {
             model.placingMeter = false
             if let hit = Picking.point(p, size: size, model.document, model.catalog) { model.meterPoint = hit }

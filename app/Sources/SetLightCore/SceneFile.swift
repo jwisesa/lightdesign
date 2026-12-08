@@ -41,6 +41,16 @@ public enum SceneFile {
         s.room.daylight = nil
         if let k = s.room.cycColor { s.room.cycColor = k.count == 3 ? k.map { min(max($0, 0), 1) } : nil }
         if s.environment != nil { c(&s.environment!.rotationDeg, -360...360) }
+        s.props = s.props?.map { p in
+            var p = p
+            if let u = p.upAxis, !PropInstance.upAxes.contains(u) { p.upAxis = nil }
+            if let q = p.align {
+                let n = q.count == 4 ? q.reduce(0) { $0 + $1 * $1 }.squareRoot() : 0
+                p.align = n > 1e-9 && n.isFinite ? (abs(n - 1) > 1e-9 ? q.map { $0 / n } : q) : nil
+            }
+            if let l = p.lift { c(&p.lift!, -1000...1000); if !l.isFinite { p.lift = nil } }
+            return p
+        }
         for i in (s.props ?? []).indices where s.props![i].backdrop != nil {
             var b = s.props![i].backdrop!
             c(&b.widthM, 0.1...100); c(&b.heightM, 0.1...100); c(&b.bottomM, -50...50)
