@@ -79,7 +79,14 @@ public struct UndoHistory: Sendable {
     public private(set) var undo: [SceneDocument] = []
     public private(set) var redo: [SceneDocument] = []
     private var lastEdit = -Double.infinity
+    private var held = false, recorded = false
     public init() {}
+
+    /// While held, every change belongs to the same step however long it takes.
+    public mutating func hold(_ on: Bool) {
+        (held, recorded) = (on, false)
+        lastEdit = -.infinity
+    }
 
     private static func same(_ a: SceneDocument, _ b: SceneDocument) -> Bool {
         var a = a
@@ -90,7 +97,8 @@ public struct UndoHistory: Sendable {
     // ponytail: edits closer than 0.4 s are one step (drags, sliders, key repeat); gesture begin/end if that merges too much.
     public mutating func record(_ old: SceneDocument, _ new: SceneDocument, at time: Double) {
         guard !Self.same(old, new) else { return }
-        if time - lastEdit > 0.4 { undo.append(old) }
+        if held ? !recorded : time - lastEdit > 0.4 { undo.append(old) }
+        recorded = held
         if undo.count > 200 { undo.removeFirst() }
         lastEdit = time
         redo = []
@@ -106,5 +114,14 @@ public struct UndoHistory: Sendable {
         lastEdit = -.infinity
         (next.orbit, next.falseColor) = (current.orbit, current.falseColor)
         return next
+    }
+}
+
+/// Value change for a horizontal drag: one step per 4 points; fine is a tenth, coarse is tenfold.
+public enum Scrub {
+    public static func value(_ v: Double, points: Double, step: Double, range: ClosedRange<Double>,
+                             fine: Bool = false, coarse: Bool = false) -> Double {
+        let factor = fine ? 0.1 : coarse ? 10 : 1
+        return min(max(v + points / 4 * step * factor, range.lowerBound), range.upperBound)
     }
 }

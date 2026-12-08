@@ -239,3 +239,18 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
     #expect(h.redo(from: a) == c)
     #expect(h.redo(from: c) == nil)
 }
+
+@Test func scrubStepsAndOneUndoPerDrag() {
+    #expect(Scrub.value(1, points: 8, step: 0.5, range: 0...10) == 2)
+    #expect(Scrub.value(1, points: 8, step: 0.5, range: 0...10, fine: true) == 1.1)
+    #expect(Scrub.value(1, points: 8, step: 0.5, range: 0...10, coarse: true) == 10)
+    var h = UndoHistory()
+    let a = SceneFile.defaultScene(Catalog())
+    var b = a; b.camera.position.x = 1
+    var c = b; c.camera.position.x = 2
+    h.hold(true)
+    h.record(a, b, at: 0)
+    h.record(b, c, at: 5)
+    h.hold(false)
+    #expect(h.undo == [a])
+}

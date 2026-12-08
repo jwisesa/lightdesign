@@ -57,38 +57,37 @@ private struct LightRow: View {
 
 struct FixtureCatalogView: View {
     let model: AppModel
-    @State private var query = ""
+    @State private var query = FixtureQuery()
     @State private var picked: String?
-    @State private var expanded: Set<String> = []
+    /// Groups the user opened; while searching or filtering, the ones they closed.
+    @State private var toggled: Set<String> = []
     @FocusState private var searching: Bool
 
-    private var groups: [(brand: String, fixtures: [FixtureSpec])] {
-        let hits = model.catalog.fixtures.filter {
-            matches(query, "\($0.brand) \($0.line ?? "") \($0.model) \($0.kind)")
-        }
-        return Dictionary(grouping: hits, by: \.brand)
-            .map { ($0.key, $0.value.sorted { $0.model.localizedStandardCompare($1.model) == .orderedAscending }) }
-            .sorted { $0.0 < $1.0 }
-    }
-
     var body: some View {
-        let groups = groups
+        let fixtures = model.catalog.fixtures
+        let groups = query.groups(fixtures)
+        let shown = groups.reduce(0) { $0 + $1.fixtures.count }
         VStack(spacing: 0) {
-            TextField("Search \(model.catalog.fixtures.count) fixtures", text: $query)
+            TextField("Search fixtures", text: $query.text)
                 .textFieldStyle(.roundedBorder)
                 .focused($searching)
-                .padding(8)
+                .padding([.horizontal, .top], 8)
                 .onSubmit { if let first = groups.first?.fixtures.first { model.addLight(first) } }
-                .onExitCommand { query = "" }
+                .onExitCommand { query.text = "" }
+            filters
+            Text(query.isFiltering ? "\(shown) of \(fixtures.count) fixtures" : "\(fixtures.count) fixtures")
+                .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 8).padding(.bottom, 4)
             List(selection: $picked) {
-                ForEach(groups, id: \.brand) { brand, fixtures in
+                ForEach(groups, id: \.title) { title, items in
                     DisclosureGroup(isExpanded: Binding(
-                        get: { !query.isEmpty || expanded.contains(brand) },
-                        set: { if $0 { expanded.insert(brand) } else { expanded.remove(brand) } }
+                        get: { query.isFiltering != toggled.contains(title) },
+                        set: { if $0 != query.isFiltering { toggled.insert(title) } else { toggled.remove(title) } }
                     )) {
-                        ForEach(fixtures) { row($0).tag($0.id) }
+                        ForEach(items) { row($0).tag($0.id) }
                     } label: {
-                        Text("\(brand)  \(Text("\(fixtures.count)").foregroundStyle(.secondary))").monospacedDigit()
+                        Text("\(title)  \(Text("\(items.count)").foregroundStyle(.secondary))").monospacedDigit()
                     }
                 }
             }
@@ -102,7 +101,15 @@ struct FixtureCatalogView: View {
                 return .handled
             }
             .overlay {
-                if groups.isEmpty && !query.isEmpty { ContentUnavailableView.search(text: query) }
+                if groups.isEmpty {
+                    ContentUnavailableView {
+                        Label("No Fixtures", systemImage: "magnifyingglass")
+                    } description: {
+                        Text("Nothing matches the search and filters.")
+                    } actions: {
+                        Button("Clear") { clear() }
+                    }
+                }
             }
             HStack {
                 Button("Add Light", systemImage: "plus") { add(picked) }.disabled(picked == nil)
@@ -116,6 +123,46 @@ struct FixtureCatalogView: View {
         }
         .onChange(of: model.searchFocusRequest) { searching = true }
         .onChange(of: query) { picked = nil }
+        .onChange(of: query.grouping) { toggled = [] }
+        .onChange(of: query.isFiltering) { toggled = [] }
+    }
+
+    private var filters: some View {
+        let brands = Set(model.catalog.fixtures.map(\.brand)).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+        let used = Set(model.catalog.fixtures.map { FixtureCategory(kind: $0.kind) })
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Picker("Type filter", selection: $query.category) {
+                    Text("All types").tag(FixtureCategory?.none)
+                    ForEach(FixtureCategory.allCases.filter(used.contains), id: \.self) { Text($0.rawValue).tag(Optional($0)) }
+                }
+                .labelsHidden()
+                Picker("Brand filter", selection: $query.brand) {
+                    Text("All brands").tag(String?.none)
+                    ForEach(brands, id: \.self) { Text($0).tag(Optional($0)) }
+                }
+                .labelsHidden()
+            }
+            HStack {
+                Picker("Group", selection: $query.grouping) {
+                    ForEach(FixtureQuery.Grouping.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                }
+                .labelsHidden()
+                Picker("Sort", selection: $query.sort) {
+                    ForEach(FixtureQuery.Sort.allCases, id: \.self) { Text("Sort: \($0.rawValue)").tag($0) }
+                }
+                .labelsHidden()
+            }
+            Toggle(isOn: $query.onlyPhotometry) { Text("Has photometry").fixedSize() }.toggleStyle(.checkbox)
+        }
+        .controlSize(.small)
+        .padding(.horizontal, 8).padding(.vertical, 4)
+    }
+
+    private func clear() {
+        var next = FixtureQuery()
+        (next.sort, next.grouping) = (query.sort, query.grouping)
+        query = next
     }
 
     private func add(_ id: String?) {
@@ -128,6 +175,9 @@ struct FixtureCatalogView: View {
             Spacer()
             if (f.photometry ?? []).isEmpty {
                 Badge(basis: .missing)
+            } else if query.sort == .output {
+                Text(FixtureQuery.lux(f).map { "\(num($0, 0)) lx" } ?? "unknown").foregroundStyle(.secondary).monospacedDigit()
+                    .help("Datasheet, at 1 m")
             } else if let w = f.watts {
                 Text("\(num(w, 0)) W").foregroundStyle(.secondary).monospacedDigit()
             }

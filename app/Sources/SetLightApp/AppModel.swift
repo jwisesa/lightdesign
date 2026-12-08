@@ -142,6 +142,9 @@ final class AppModel {
 
     // MARK: Undo
 
+    /// A drag in progress: all its changes become one undo step.
+    func editGesture(_ active: Bool) { history.hold(active) }
+
     var canUndo: Bool { !history.undo.isEmpty }
     var canRedo: Bool { !history.redo.isEmpty }
 

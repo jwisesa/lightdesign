@@ -2,28 +2,35 @@ import SetLightCore
 import SwiftUI
 import simd
 
-/// Label, editable number, unit, stepper. Values are clamped to `range`.
+/// Label, scrubbable number, unit. Values are clamped to `range`.
 struct NumberRow: View {
     let title: String
     @Binding var value: Double
     var unit = ""
     var range: ClosedRange<Double> = -100...100
-    var step = 0.1
+    var step = 0.05
     var digits = 2
 
     var body: some View {
-        let clamped = Binding(get: { value }, set: { value = min(max($0, range.lowerBound), range.upperBound) })
         LabeledContent(title) {
             HStack(spacing: 4) {
-                TextField(title, value: clamped, format: .number.precision(.fractionLength(0...digits)))
-                    .labelsHidden()
-                    .textFieldStyle(.roundedBorder)
-                    .multilineTextAlignment(.trailing)
-                    .monospacedDigit()
-                    .frame(width: 72)
+                ScrubField(title: title, value: $value, range: range, step: step, digits: digits)
                 Text(unit).foregroundStyle(.secondary).frame(width: 24, alignment: .leading)
-                Stepper(title, value: clamped, step: step).labelsHidden()
             }
+        }
+    }
+}
+
+/// Standard values only; a value from an older file stays selectable.
+private struct ValuePicker: View {
+    let title: String
+    @Binding var value: Double
+    let values: [Double]
+    let label: (Double) -> String
+
+    var body: some View {
+        Picker(title, selection: $value) {
+            ForEach(Set(values + [value]).sorted(), id: \.self) { Text(label($0)).tag($0) }
         }
     }
 }
@@ -65,6 +72,7 @@ struct InspectorView: View {
         }
         .formStyle(.grouped)
         .controlSize(.small)
+        .environment(model)
     }
 
     /// Looks the light up by id, so a deleted light can never be an out-of-range index.
@@ -136,6 +144,9 @@ private struct CameraSections: View {
 
     /// Third-stop T-stop markings.
     private static let stops = [0.95, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16, 18, 20, 22]
+    private static let isos: [Double] = [100, 125, 160, 200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6400, 8000, 10_000, 12_800, 16_000, 20_000, 25_600]
+    private static let angles = [11.25, 22.5, 45, 72, 90, 120, 144, 172.8, 180, 270, 360]
+    private static let rates = [23.976, 24, 25, 29.97, 30, 48, 50, 59.94, 60, 96, 100, 120]
     private static let aspects = [1.33, 1.66, 1.78, 1.85, 2.0, 2.39]
 
     private var rig: Binding<CameraRig> { $model.document.camera }
@@ -171,16 +182,14 @@ private struct CameraSections: View {
                     ForEach(lens.focalsMm, id: \.self) { Text("\(num($0, 0)) mm").tag($0) }
                 }
             }
-            Picker("T-stop", selection: rig.tStop) {
-                ForEach(stopChoices, id: \.self) { Text("T\($0.formatted())").tag($0) }
-            }
-            NumberRow(title: "Focus", value: rig.focusM, unit: "m", range: (model.lens?.closeFocusM ?? 0.1)...1000, step: 0.05)
+            ValuePicker(title: "T-stop", value: rig.tStop, values: stopChoices) { "T\($0.formatted())" }
+            focusSlider
             Button("Focus on Character") { model.focusOnCharacter() }
         }
         Section("Exposure") {
-            NumberRow(title: "Shutter angle", value: rig.shutterAngleDeg, unit: "°", range: 1...360, step: 1, digits: 1)
-            NumberRow(title: "Frame rate", value: rig.fps, unit: "fps", range: 1...1000, step: 1, digits: 3)
-            NumberRow(title: "ISO", value: rig.iso, range: 25...102_400, step: 100, digits: 0)
+            ValuePicker(title: "Shutter angle", value: rig.shutterAngleDeg, values: Self.angles) { "\($0.formatted())°" }
+            ValuePicker(title: "Frame rate", value: rig.fps, values: Self.rates) { "\($0.formatted()) fps" }
+            ValuePicker(title: "ISO", value: rig.iso, values: Self.isos) { num($0, 0) }
             Picker("Frame lines", selection: rig.frameLineAspect) {
                 Text("None").tag(Double?.none)
                 ForEach(Self.aspects, id: \.self) { Text("\(num($0)):1").tag(Double?.some($0)) }
@@ -220,10 +229,25 @@ private struct CameraSections: View {
         model.document.camera = camera
     }
 
-    /// The lens's widest stop, the third stops above it, and the current value if it is neither (older files).
     private var stopChoices: [Double] {
         let widest = model.lens?.tStop ?? 0
-        return Set(Self.stops.filter { $0 >= widest } + [widest, model.document.camera.tStop]).filter { $0 > 0 }.sorted()
+        return (Self.stops.filter { $0 >= widest } + [widest]).filter { $0 > 0 }
+    }
+
+    /// Logarithmic, so close focus gets most of the travel.
+    private var focusSlider: some View {
+        let near = max(model.lens?.closeFocusM ?? 0.3, 0.05), far = 30.0
+        let position = Binding(
+            get: { log(min(max(model.document.camera.focusM, near), far)) },
+            set: { model.document.camera.focusM = (exp($0) * 100).rounded() / 100 })
+        return LabeledContent("Focus") {
+            HStack {
+                Slider(value: position, in: log(near)...log(far), onEditingChanged: model.editGesture) { Text("Focus") }
+                    .labelsHidden()
+                    .accessibilityValue("\(num(model.document.camera.focusM)) metres")
+                Text("\(num(model.document.camera.focusM)) m").monospacedDigit().frame(width: 52, alignment: .trailing)
+            }
+        }
     }
 }
 
@@ -309,7 +333,7 @@ private struct LightSections: View {
         Section("Output") {
             LabeledContent("Dimmer") {
                 HStack {
-                    Slider(value: $light.dimmer, in: 0...1) { Text("Dimmer") }.labelsHidden()
+                    Slider(value: $light.dimmer, in: 0...1, onEditingChanged: model.editGesture) { Text("Dimmer") }.labelsHidden()
                     Text("\(num(light.dimmer * 100, 0)) %").monospacedDigit().frame(width: 44, alignment: .trailing)
                 }
             }
@@ -352,14 +376,10 @@ private struct LightSections: View {
     private var assumedCandela: some View {
         LabeledContent("Assumed candela") {
             HStack(spacing: 4) {
-                TextField("Assumed candela", value: Binding(
-                    get: { light.candelaOverride },
-                    set: { light.candelaOverride = $0.flatMap { $0 > 0 ? min($0, 100_000_000) : nil } }
-                ), format: .number, prompt: Text("none"))
-                    .labelsHidden()
-                    .textFieldStyle(.roundedBorder)
-                    .multilineTextAlignment(.trailing)
-                    .monospacedDigit()
+                // 0 means none. The step grows with the value so both 50 cd and 500 000 cd are reachable.
+                ScrubField(title: "Assumed candela",
+                           value: Binding(get: { light.candelaOverride ?? 0 }, set: { light.candelaOverride = $0 > 0 ? $0 : nil }),
+                           range: 0...100_000_000, step: max(10, (light.candelaOverride ?? 0) * 0.02), digits: 0)
                 Text("cd").foregroundStyle(.secondary)
             }
         }
