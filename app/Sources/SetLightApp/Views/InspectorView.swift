@@ -220,13 +220,62 @@ struct InspectorView: View {
         }
     }
 
+    private func sunValue<T>(_ path: WritableKeyPath<SunSetting, T>) -> Binding<T> {
+        Binding(get: { (model.document.sun ?? SunSetting())[keyPath: path] },
+                set: { model.document.sun?[keyPath: path] = $0 })
+    }
+
+    @ViewBuilder private var sunSection: some View {
+        TapeSection("Sun") {
+            Toggle("From date and place", isOn: Binding(get: { model.document.sun != nil },
+                                                         set: { model.document.sun = $0 ? SunSetting() : nil }))
+            if let sun = model.document.sun {
+                let gmt = TimeZone(identifier: "GMT")!
+                DatePicker("Date", selection: Binding(get: { sun.wallClock ?? Date() },
+                                                      set: { d in model.document.sun?.setWallClock(d) }), displayedComponents: .date)
+                    .environment(\.timeZone, gmt)
+                    .environment(\.calendar, { var c = Calendar(identifier: .gregorian); c.timeZone = gmt; return c }())
+                LabeledContent("Time") {
+                    // minutes after midnight, in 5 minute steps
+                    ScrubField(title: "Time", value: Binding(get: {
+                        let t = (sun.wallClock ?? Date()).timeIntervalSince1970
+                        return (t - (t / 86400).rounded(.down) * 86400) / 60
+                    }, set: { m in
+                        let t = (sun.wallClock ?? Date()).timeIntervalSince1970
+                        model.document.sun?.setWallClock(Date(timeIntervalSince1970: (t / 86400).rounded(.down) * 86400 + (m / 5).rounded() * 300))
+                    }), range: 0...1435, step: 5, digits: 0, format: { String(format: "%02d:%02d", Int($0) / 60, Int($0) % 60) })
+                }
+                NumberRow(title: "Latitude", value: sunValue(\.latitude), unit: "°", range: -90...90, step: 0.5)
+                NumberRow(title: "Longitude", value: sunValue(\.longitude), unit: "°", range: -180...180, step: 0.5)
+                NumberRow(title: "UTC offset", value: sunValue(\.utcOffsetH), unit: "h", range: -14...14, step: 0.25)
+                    .help("Typed by you, daylight saving included. There is no time zone database.")
+                NumberRow(title: "North", value: sunValue(\.northDeg), unit: "°", range: -360...360, step: 5, digits: 0)
+                    .help("Scene azimuth of true north; 180 is -Z, away from the default camera")
+                Picker("Sky", selection: sunValue(\.sky)) { ForEach(SunSetting.skies, id: \.self) { Text($0.capitalized).tag($0) } }
+                let p = sun.position, o = sun.outdoor
+                LabeledContent("Elevation", value: String(format: "%.1f°", p.elevationDeg)).help("NOAA solar equations, with refraction")
+                LabeledContent("Azimuth", value: String(format: "%.1f°", p.azimuthDeg)).help("NOAA solar equations, clockwise from north")
+                LabeledContent("Sun", value: String(format: "%.0f lx · ASSUMED", o.sunLux))
+                    .help("IES RP-21 model: constants as commonly quoted, only clear-sky c checked")
+                LabeledContent("Sky light", value: String(format: "%.0f lx · ASSUMED", o.skyLux))
+                    .help("IES RP-21 model, constants not checked; twilight to -6° assumed")
+                LabeledContent("Sun CCT", value: String(format: "%.0f K · ASSUMED", o.cctSun ?? 0)).help("No dataset found")
+                if model.document.room.outdoor == nil {
+                    Text("The sun enters only through windows and an open ceiling. Window sky is sky lux / π (ASSUMED uniform).")
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
     @ViewBuilder private var room: some View {
         if let preset = model.catalog.locations.first(where: { $0.id == model.document.location }) {
             TapeSection("Location (assumed)") {
                 Text(preset.note).foregroundStyle(.secondary)
             }
         }
-        if !model.document.room.panes.isEmpty {
+        sunSection
+        if !model.document.room.panes.isEmpty, model.document.sun == nil {
             TapeSection("Windows (assumed overcast sky)") {
                 Toggle("Daylight", isOn: Binding(get: { model.document.room.skyLuminance != nil },
                                                  set: { model.document.room.skyLuminance = $0 ? Photometry.skyLuminance : nil }))
@@ -234,7 +283,7 @@ struct InspectorView: View {
                     NumberRow(title: "Sky", value: Binding(get: { model.document.room.skyLuminance ?? 0 },
                                                            set: { model.document.room.skyLuminance = $0 }),
                               unit: "cd/m²", range: 0...20000, step: 100, digits: 0)
-                        .help("ASSUMED overcast sky luminance at 6500 K. No direct sun.")
+                        .help("ASSUMED overcast sky luminance at 6500 K. No direct sun: turn on Sun above for that.")
                 }
             }
         }
@@ -243,7 +292,7 @@ struct InspectorView: View {
                 Text("The cove is visual only: bounce treats the room as a box.").foregroundStyle(.secondary)
             }
         }
-        if model.document.room.outdoor != nil {
+        if model.document.room.outdoor != nil, model.document.sun == nil {
             TapeSection("Sun and sky (ASSUMED)") {
                 NumberRow(title: "Sun azimuth", value: sun(\.sunAzimuthDeg), unit: "°", range: -180...180, step: 5, digits: 0)
                     .help("0 comes from +z, behind the default camera; positive turns toward +x")

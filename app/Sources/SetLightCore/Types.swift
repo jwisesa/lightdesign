@@ -148,6 +148,7 @@ public struct Room: Codable, Equatable, Sendable {
     public var skyLuminance: Double?    // cd/m², assumed overcast; nil = windows dark
     public var cyc: [Int]?              // walls with a floor cove, numbered as Window.wall
     public var outdoor: Outdoor?        // sun and sky over open ground, no walls; nil = a room
+    public var daylight: Outdoor?       // a room's computed sun (`sunResolved`); never stored
 
     public init(width: Double = 6.0, depth: Double = 5.0, height: Double = 3.0, hasCeiling: Bool = false, wallAlbedo: Double = 0.6, floorAlbedo: Double = 0.3, ceilingAlbedo: Double = 0.8) {
         self.width = width
@@ -251,6 +252,7 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var slate: Slate?            // production/scene/shot/take for exported stills
     public var grip: [GripInstance]?    // frames, flags, boards
     public var animation: Animation?    // camera and character keys; nil = a static scene
+    public var sun: SunSetting?         // sun from date and place; nil = the manual sun
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion
@@ -278,6 +280,7 @@ public struct RenderLight: Sendable {
     public var castsShadows: Bool
     public var exponent: Float = 0      // grid: cos^n profile; 0 = the kind's own
     public var directional = false      // the sun: parallel light, `candela` holds lux, `position` only places its shadow camera
+    // for the sun, `panelSizeM` is (1 if only apertures let it in, aperture count)
 
     public init(id: UUID, kind: FixtureKind, position: SIMD3<Float>, direction: SIMD3<Float>, candela: Float, beamDeg: Float, rgb: SIMD3<Float>, panelSizeM: SIMD2<Float>, castsShadows: Bool) {
         self.id = id

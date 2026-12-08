@@ -645,7 +645,7 @@ final class AppModel {
         let normal = simd_length(toward) > 0 ? simd_normalize(toward) : SIMD3(0, 0, 1)
         let direct = Photometry.illuminance(at: point, normal: normal, doc, catalog)
         let bounce = doc.bounce ?? true ? renderer?.bounceLux(at: point, normal: normal) ?? 0 : 0
-        let sky = doc.room.outdoor?.skyFill(normal) ?? 0
+        let sky = doc.sunResolved.room.outdoor?.skyFill(normal) ?? 0
         let own = doc.lights.compactMap { l in direct.first { $0.0 == l.id }.map { (name: l.name, lux: $0.1) } }
         return MeterReading(point: point, lights: own, bounce: bounce, total: direct.reduce(bounce + sky) { $0 + $1.1 })
     }

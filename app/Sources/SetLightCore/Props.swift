@@ -21,6 +21,7 @@ public struct Outdoor: Codable, Equatable, Sendable {
     public var sunLux = 80_000.0        // on a surface facing the sun
     public var skyLux = 12_000.0        // sky alone on level ground
     public static let sunCct = 5500.0, skyCct = 7500.0   // assumed
+    public var cctSun, cctSky: Double?  // set only from `SunSetting`; nil = the constants
     public init() {}
 
     /// Unit vector from the ground toward the sun.
@@ -47,6 +48,7 @@ public struct LocationPreset: Decodable, Equatable, Sendable, Identifiable {
     public var id, name, note: String
     public var iso, tStop: Double?   // assumed exposure for the preset's daylight
     public var room: Room; public var windows: [Window]; public var props: [Item]
+    public var sun: SunSetting?
 }
 
 /// Furniture baked by tools_scripts/convert_props.py: data/props/<id>/.
@@ -152,7 +154,7 @@ public extension SceneDocument {
         props = l.props.compactMap {
             $0.position.count == 2 ? PropInstance(asset: $0.asset, position: SIMD3($0.position[0], 0, $0.position[1]), yawDeg: $0.yawDeg) : nil
         }
-        location = l.id
+        (location, sun) = (l.id, l.sun)
         if let iso = l.iso { camera.iso = iso }
         if let t = l.tStop { camera.tStop = t }
         keepInside()

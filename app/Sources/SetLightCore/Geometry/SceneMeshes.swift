@@ -25,7 +25,7 @@ public enum SceneMeshes {
                 item(coveMesh(s.room, wall: $0), .diffuse(albedo: V3(repeating: Float(s.room.wallAlbedo))), both, shadow: false, bounce: true)
             }
             if let L = s.room.skyLuminance, L > 0 {
-                let rgb = f3(Colorimetry.rgb(cctK: Photometry.skyCct))
+                let rgb = f3(Colorimetry.rgb(cctK: s.room.daylight?.cctSky ?? Photometry.skyCct))
                 items += s.room.panes.map { item(windowMesh(s.room, $0), .emissive(nits: Float(L), rgb: rgb), both, shadow: false) }
             }
         }

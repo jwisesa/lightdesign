@@ -12,6 +12,7 @@ struct ScrubField: View {
     var width = 72.0
     /// Standard values only: dragging steps through them, typing picks the nearest.
     var choices: [Double]? = nil
+    var format: ((Double) -> String)? = nil   // shown text, when it is not the plain number
 
     /// For `editGesture`: one drag is one undo step.
     @Environment(AppModel.self) private var model
@@ -35,7 +36,7 @@ struct ScrubField: View {
                     .onExitCommand { typing = false }
                     .onChange(of: focused) { _, on in if !on { typing = false } }
             } else {
-                Text(value.formatted(.number.precision(.fractionLength(0...digits))))
+                Text(format?(value) ?? value.formatted(.number.precision(.fractionLength(0...digits))))
                     .frame(maxWidth: .infinity, alignment: .trailing)
                     .padding(.horizontal, 5)
                     .padding(.vertical, 2)
@@ -45,7 +46,7 @@ struct ScrubField: View {
                     .help("Drag to adjust (⇧ fine, ⌥ coarse). Click to type.")
                     .accessibilityElement()
                     .accessibilityLabel(title)
-                    .accessibilityValue(value.formatted())
+                    .accessibilityValue(format?(value) ?? value.formatted())
                     .accessibilityAdjustableAction { direction in
                         if let choices { raw = index(value) + (direction == .increment ? 1 : -1); pick(choices) }
                         else { set(value + (direction == .increment ? step : -step)) }

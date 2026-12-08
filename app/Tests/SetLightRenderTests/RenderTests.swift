@@ -1012,3 +1012,76 @@ extension RenderTests {
         #endif
     }
 }
+
+extension RenderTests {
+    /// PHASE3 D2: the GPU gate agrees with `Room.sunlit`.
+    @Test func sunThroughAWindow() throws {
+        let r = try makeRenderer()
+        var room = Room(width: 4, depth: 3.6, height: 2.6, hasCeiling: true)
+        room.windows = [Window(wall: 0, centerM: 0.2, sillM: 0.9, widthM: 1, heightM: 1.5)]
+        let to = simd_normalize(SIMD3<Float>(-1, 1, 0))
+        var sun = RenderLight(id: UUID(), kind: .spot, position: SIMD3(0, 1, 0) + to * 40, direction: -to, candela: 80_000, beamDeg: 3,
+                              rgb: [1, 1, 1], panelSizeM: [1, 1], castsShadows: true)
+        sun.directional = true
+        let cam = rig(position: [0, 2.4, 1.7], focus: 3, tStop: 22, pitch: -55, focal: 24)
+        let m = ViewMath.camera(cam, sensor: sensor, aspect: Double(W) / Double(H))
+        let holes = room.apertures.flatMap { [SIMD4(ViewMath.f3($0.origin), 0), SIMD4(ViewMath.f3($0.u), 0), SIMD4(ViewMath.f3($0.v), 0)] }
+        let input = FrameInput(items: [quad([0, 0, 0], [2, 0, 0], [0, 0, -1.8], albedo: 0.18)], lights: [sun], view: m.view, proj: m.proj,
+                               kind: .monitor, exposure: Float(Exposure.scale(tStop: 22, shutterS: 0.02, iso: 100)), apertures: holes)
+        let px = try r.linear(input, rect: (0, 0, W, H), width: W, height: H)
+        func value(_ p: SIMD3<Double>) throws -> Float {
+            let q = try #require(ViewMath.project(p, view: m.view, proj: m.proj, size: CGSize(width: W, height: H)))
+            return px[Int(q.y) * W + Int(q.x)].y
+        }
+        let lit = try value([-0.5, 0, 0.2])
+        for dark in [SIMD3<Double>(0.5, 0, 0.2), [-0.5, 0, 1.0]] { #expect(lit > 20 * (try value(dark)) && lit > 0.01) }
+        try ImageExport.writePNG(r.image(input, rect: (0, 0, W, H), width: W, height: H), to: renders.appendingPathComponent("sun_window_gate.png"))
+    }
+
+    /// PHASE3 D4, and pictures of a bedroom and the two sunny presets.
+    @Test func sunScrubPerformance() throws {
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let r = try Renderer(device: device)
+        let queue = try #require(device.makeCommandQueue())
+        let c = dataCatalog
+        var s = try location("bedroom", c)
+        var sun = SunSetting()
+        // evening sun from the west (-x), through the window on wall 0
+        (sun.local, sun.northDeg) = ("2026-06-21T17:00", 180)
+        s.sun = sun
+        s.camera.focalMm = 25
+        s.orbit = OrbitState(target: [0, 0.8, 0], azimuthDeg: 35, elevationDeg: 55, distanceM: 7)
+        r.gizmos = Gizmos(camera: false, lights: [])
+        for view in [ViewKind.monitor, .thirdEye] {
+            var still = s
+            still.camera.iso = 100; still.camera.tStop = 8
+            try ImageExport.writePNG(r.renderImage(still, c, view: view, width: 1280, height: 720), to: renders.appendingPathComponent("sun_bedroom_\(view.rawValue).png"))
+        }
+        let fixture = try #require(s.lights.first?.fixtureId)
+        while s.lights.count < 4 { s.lights.append(LightInstance(fixtureId: fixture, name: "perf", position: [Double(s.lights.count) - 2, 2.2, 1])) }
+        for i in s.lights.indices { s.lights[i].candelaOverride = 5000 }
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1920, height: 1080, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .private
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
+        r.deferBounce = true   // as while dragging the time field
+        for view in [ViewKind.monitor, .thirdEye] {
+            var total = 0.0
+            for i in 0...30 {
+                s.sun?.local = String(format: "2026-06-21T%02d:%02d", 15 + i / 12, (i % 12) * 5)
+                let t = Date()
+                let cb = try #require(queue.makeCommandBuffer())
+                r.draw(s, c, view: view, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+                cb.commit()
+                cb.waitUntilCompleted()
+                #expect(cb.error == nil)
+                if i > 0 { total += Date().timeIntervalSince(t) * 1000 }
+            }
+            print("\(view.rawValue) time scrub \(total / 30) ms/frame")
+            #if !DEBUG
+            #expect(total / 30 <= 33)
+            #endif
+        }
+    }
+}

@@ -51,6 +51,7 @@ final class Bounce {
     /// The frame's nets, set by the renderer before any pass.
     var nets: MTLBuffer?
     var hasNets = false
+    var apertures: MTLBuffer?
 
     /// Lux (rgb) on each patch from `lights`, with the surfaces' own shading function and shadow maps.
     /// `encodeShadows` runs first in the same command buffer. Waits for the result.
@@ -66,6 +67,7 @@ final class Bounce {
         e.setBytes(&count, length: 4, index: 2)
         e.setBuffer(lights, offset: 0, index: 4)
         e.setBuffer(nets, offset: 0, index: 7)
+        e.setBuffer(apertures, offset: 0, index: 8)
         e.setTexture(maps, index: 0)
         dispatch(e, hasNets ? directNets : direct, n)
         e.endEncoding()
@@ -97,6 +99,7 @@ final class Bounce {
             (shape.floorAlbedo, shape.wallAlbedo, shape.ceilingAlbedo) = (0, 0, 0)
             (shape.windows, shape.skyLuminance, shape.cyc) = (nil, nil, nil)
             if shape.outdoor != nil { shape.outdoor = Outdoor() }   // ground-only geometry, whatever the sun does
+            shape.daylight = nil
             let new = Radiosity.patches(room: room)
             if geometry?.room != shape {
                 geometry = (shape, Radiosity.formFactors(new, h: Radiosity.patchSize(room: room), closed: room.hasCeiling))

@@ -22,6 +22,7 @@ public enum SceneFile {
         (scene.hidden, scene.names, scene.props, scene.location) = (loose.hidden, loose.names, loose.props, loose.location)
         (scene.slate, scene.grip) = (loose.slate, loose.grip)
         scene.animation = loose.animation?.sanitised
+        scene.sun = loose.sun
         for i in (scene.props ?? []).indices {
             if let s = scene.props![i].scale { scene.props![i].scale = PropInstance.scaleRange.contains(s) ? s : nil }
         }
@@ -36,6 +37,14 @@ public enum SceneFile {
         func c(_ v: inout Double, _ r: ClosedRange<Double>) { v = min(max(v, r.lowerBound), r.upperBound) }
         c(&s.room.width, 1...50); c(&s.room.depth, 1...50); c(&s.room.height, 1...20)
         c(&s.camera.focalMm, 1...2000)
+        s.room.daylight = nil
+        if s.room.outdoor != nil { (s.room.outdoor!.cctSun, s.room.outdoor!.cctSky) = (nil, nil) }
+        if s.sun != nil {
+            c(&s.sun!.utcOffsetH, -14...14); c(&s.sun!.latitude, -90...90)
+            c(&s.sun!.longitude, -180...180); c(&s.sun!.northDeg, -360...360)
+            if !SunSetting.skies.contains(s.sun!.sky) { s.sun!.sky = "clear" }
+            if s.sun!.wallClock == nil { s.sun!.local = SunSetting().local }
+        }
         if s.room.outdoor != nil {
             c(&s.room.outdoor!.sunAzimuthDeg, -360...360); c(&s.room.outdoor!.sunElevationDeg, 1...90)
             c(&s.room.outdoor!.sunLux, 0...130_000); c(&s.room.outdoor!.skyLux, 0...50_000)
@@ -112,6 +121,7 @@ public enum SceneFile {
         var slate: Slate?
         var grip: [GripInstance]?
         var animation: Animation?
+        var sun: SunSetting?
     }
 }
 

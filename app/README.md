@@ -96,8 +96,13 @@ Monitor (kamera film, bisa di-undo): seret untuk pan/tilt (0,1° per poin); ⌥-
 
 Skrip pengunduh dan konversi ada di `tools_scripts/`; cara menjalankannya tertulis di awal tiap file. Daftar unduhan ada di `data/DOWNLOADS.md`.
 
+## Matahari (tanggal dan tempat)
+
+Pilih Room, lalu di inspector bagian "Sun" nyalakan "From date and place": tanggal, jam (seret, langkah 5 menit), lintang, bujur, selisih UTC (ketik sendiri, termasuk daylight saving), arah utara, dan jenis langit. Posisi matahari memakai persamaan NOAA. Lux (model IES RP-21) dan CCT berlabel ASSUMED. Di ruangan, matahari hanya masuk lewat jendela dan langit-langit terbuka; panah N di lantai third eye menunjukkan utara. Preset Rooftop dan Street memakai tanggal dan tempat contoh.
+
 ## Keterbatasan
 
+- **Matahari lewat jendela:** dinding tidak membuat bayangan; hanya lubang jendela yang membatasi, dengan tepi tajam. Langit dianggap seragam.
 - **Preset lokasi:** ukuran ruang, reflektansi, jendela, dan posisi semuanya ASSUMED. Prop `box:` (counter, kursi mobil, fasad, dsb.) selalu berupa kotak. Car interior hanya kotak pengganti kabin; karakter bawaan tetap berdiri dan menembus atap (atur sendiri ke pose duduk), dan lampu bawaan bisa membuatnya terlalu terang.
 
 - **Akurasi:** targetnya ±1 stop terhadap perhitungan teori. Belum pernah dibandingkan dengan pengukuran light meter di set nyata. Jangan pakai angkanya sebagai pengganti metering.

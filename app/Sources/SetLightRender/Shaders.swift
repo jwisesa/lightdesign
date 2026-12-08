@@ -7,10 +7,25 @@ enum Shaders {
     struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; float4 sky; };   // info: lightCount, thirdEye, exposure. sky: lux on level ground
     struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on
     struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };   // shadow.z: cos^n exponent, 0 = default
-    // pos.w: 1 = panel, 2 = sun (intensity is lux). dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: source size m, tan(half fov)
+    // pos.w: 1 = panel, 2 = sun (intensity is lux; params.y: 1 = through apertures only, params.z: their count). dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: source size m, tan(half fov)
 
     struct Net { float4 centre; float4 n; float4 u; float4 v; };   // centre.w: transmission; u, v: unit axes, w the half size. Count in Light.shadow.w
     constant bool hasNets [[function_constant(5)]];   // a second pipeline, so frames without nets pay nothing
+    struct Aperture { float4 origin; float4 u; float4 v; };   // a rectangle on the room box that lets the sun in
+    // 1 if the ray from p toward the sun leaves through an aperture. CPU twin: Room.sunlit
+    static float sunGate(float3 p, float3 d, int count, constant Aperture* holes) {
+        for (int i = 0; i < count; i++) {
+            float3 u = holes[i].u.xyz, v = holes[i].v.xyz, n = cross(u, v);
+            float along = dot(n, d);
+            if (abs(along) < 1e-9) continue;
+            float t = dot(holes[i].origin.xyz - p, n) / along;
+            if (t <= 1e-4) continue;
+            float3 q = p + d * t - holes[i].origin.xyz;
+            float x = dot(q, u) / dot(u, u), y = dot(q, v) / dot(v, v);
+            if (x >= 0 && x <= 1 && y >= 0 && y <= 1) return 1;
+        }
+        return 0;
+    }
     struct VOut { float4 position [[position]]; float3 world; float3 normal; float3 indirect; float2 uv; };
     // Item.info: y 1 per-vertex bounce / 2 ambient cube, z 1 textured / 2 textured with opacity, w has normal map
     constexpr sampler surfaceSampler(filter::linear, mip_filter::linear, address::repeat, max_anisotropy(8));
@@ -159,7 +174,7 @@ enum Shaders {
 
     // shade: roughness, F0, wrap on. o: where the shadow is looked up.
     static Lit lightSurface(constant Light& l, float3 p, float3 n, float3 v, float4 shade, float3 o, float3 on,
-                            depth2d_array<float> maps, float spin, constant Net* nets) {
+                            depth2d_array<float> maps, float spin, constant Net* nets, constant Aperture* holes) {
         float3 axis = l.dir.xyz;
         float3 wrap = shade.z > 0.5 ? float3(0.08, 0.04, 0.02) : float3(0);   // ASSUMED subsurface widths, kept subtle
         float alpha = shade.x * shade.x;
@@ -207,11 +222,13 @@ enum Shaders {
         float wrapN = shade.z > 0.5 ? saturate(dot(n, normalize(l.pos.xyz - p)) / 0.08) : 1.0;
         float s = shadowFactor(l, o, on, maps, spin, wrapN);
         if (s > 0) s *= netFactor(l, o, nets);
+        if (s > 0 && l.pos.w > 1.5 && l.params.y > 0.5) s *= sunGate(p, -axis, int(l.params.z), holes);
         return { l.intensity.xyz * diffuse * s, l.intensity.xyz * spec * s };
     }
 
-    static float3 illuminance(constant Light& l, float3 p, float3 n, depth2d_array<float> maps, constant Net* nets) {
-        return lightSurface(l, p, n, n, float4(0), p, n, maps, 0, nets).diffuse;
+    static float3 illuminance(constant Light& l, float3 p, float3 n, depth2d_array<float> maps, constant Net* nets,
+                              constant Aperture* holes) {
+        return lightSurface(l, p, n, n, float4(0), p, n, maps, 0, nets, holes).diffuse;
     }
 
     struct Patch { float4 center; float4 normal; float4 du; float4 dv; };   // center.w: area
@@ -220,12 +237,12 @@ enum Shaders {
     kernel void patchDirect(uint i [[thread_position_in_grid]], const device Patch* patches [[buffer(0)]],
                             device float3* out [[buffer(1)]], constant uint& count [[buffer(2)]],
                             constant Light* lights [[buffer(4)]], depth2d_array<float> maps [[texture(0)]],
-                            constant Net* nets [[buffer(7)]]) {
+                            constant Net* nets [[buffer(7)]], constant Aperture* holes [[buffer(8)]]) {
         Patch q = patches[i];
         float3 e = 0;
         for (int k = 0; k < 4; k++) {
             float3 p = q.center.xyz + q.du.xyz * ((k & 1) ? 0.25 : -0.25) + q.dv.xyz * ((k & 2) ? 0.25 : -0.25);
-            for (uint l = 0; l < count; l++) e += illuminance(lights[l], p, q.normal.xyz, maps, nets);
+            for (uint l = 0; l < count; l++) e += illuminance(lights[l], p, q.normal.xyz, maps, nets, holes);
         }
         out[i] = e / 4;
     }
@@ -274,7 +291,7 @@ enum Shaders {
                                 texture2d<float> albedoMap [[texture(1)]], texture2d<float> normalMap [[texture(2)]],
                                 const device uint* indices [[buffer(7)]], const device float3* positions [[buffer(8)]],
                                 const device float3* normals [[buffer(9)]], uint prim [[primitive_id]],
-                                constant Net* nets [[buffer(10)]]
+                                constant Net* nets [[buffer(10)]], constant Aperture* holes [[buffer(11)]]
     #ifdef HAS_BARYCENTRIC
                                 , float3 bary [[barycentric_coord]]
     #endif
@@ -331,7 +348,7 @@ enum Shaders {
                 float texel = 2 * lights[i].shadow.y * length(lights[i].pos.xyz - in.world) / 2048;
                 from += smoothN * texel * (1 + 3 * (1 - saturate(dot(smoothN, normalize(lights[i].pos.xyz - in.world)))));
     #endif
-                Lit one = lightSurface(lights[i], in.world, n, v, it.shade, from, n, maps, spin, nets);
+                Lit one = lightSurface(lights[i], in.world, n, v, it.shade, from, n, maps, spin, nets, holes);
                 sum.diffuse += one.diffuse;
                 sum.specular += one.specular;
             }

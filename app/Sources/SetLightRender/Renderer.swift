@@ -38,6 +38,7 @@ struct FrameInput {
     var bounceKey: BounceKey? = nil   // nil = recompute every frame
     var grips: [GripSurface] = []     // boards and frames re-emit the light that reaches them
     var sky: SIMD3<Float> = .zero     // outdoor sky: lux on level ground, per channel
+    var apertures: [SIMD4<Float>] = []   // origin, u, v per rectangle that lets the sun into a room
 }
 
 /// Which third-eye beam cones and camera frustum to draw.
@@ -208,8 +209,10 @@ public final class Renderer {
 
     func input(_ s: SceneDocument, _ c: Catalog, view: ViewKind, rect: (x: Int, y: Int, w: Int, h: Int)) -> FrameInput {
         let aspect = Double(rect.w) / Double(rect.h)
+        let s = s.sunResolved
         var shell = s.room
         if shell.outdoor != nil { shell.outdoor = Outdoor() }   // dragging the sun rebuilds no geometry
+        if let d = shell.daylight { shell.daylight = Outdoor(); shell.daylight?.cctSky = d.cctSky }
         let key = StaticKey(room: shell, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden)
         if staticDraws?.key.props != c.props { propDraws = [:] }
         if staticDraws?.key.fixtures != c.fixtures { lightDraws = [:] }
@@ -256,12 +259,16 @@ public final class Renderer {
                                   characters: c.characters, props: s.visibleProps, hidden: s.hidden, grips: s.visibleGrips)
         let grips = s.gripSurfaces(c)
         let sky = Self.sky(s.room)
+        let apertures = s.room.outdoor != nil ? [] : s.room.apertures.flatMap {
+            [SIMD4(ViewMath.f3($0.origin), 0), SIMD4(ViewMath.f3($0.u), 0), SIMD4(ViewMath.f3($0.v), 0)]
+        }
         if view == .thirdEye {
             let m = ViewMath.orbit(s.orbit, aspect: aspect)
             // fixed viewing exposure: T4, 1/50 s, ISO 800; T22, ISO 100 under the sun
             let sunny = s.room.outdoor != nil
+            let sunInRoom = s.room.daylight != nil   // T8, ISO 400, so the sun patch does not clip
             return FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
-                              exposure: Float(Exposure.scale(tStop: sunny ? 22 : 4, shutterS: 0.02, iso: sunny ? 100 : 800)), room: room, bounceKey: bounceKey, grips: grips, sky: sky)
+                              exposure: Float(Exposure.scale(tStop: sunny ? 22 : sunInRoom ? 8 : 4, shutterS: 0.02, iso: sunny ? 100 : sunInRoom ? 400 : 800)), room: room, bounceKey: bounceKey, grips: grips, sky: sky, apertures: apertures)
         }
         let mode = c.imageSensor(s.camera), cam = s.camera
         let m = ViewMath.camera(cam, sensor: mode, aspect: aspect)
@@ -275,12 +282,12 @@ public final class Renderer {
                           cocInfinityPx: coc.isFinite ? Float(coc) : 0, focusM: Float(cam.focusM), falseColor: s.falseColor,
                           lens: [Float(glass?.apertureBlades ?? 0), Float((glass?.bladeRotationDeg ?? 0) * .pi / 180), Float(1 / (glass?.squeeze ?? 1)), 0],
                           vignette: [Float(v.kx), Float(v.ky), Float(v.stops ?? 0), v.stops == nil ? 1 : v.stops == 0 ? 0 : 2],
-                          room: room, bounceKey: bounceKey, grips: grips, sky: sky)
+                          room: room, bounceKey: bounceKey, grips: grips, sky: sky, apertures: apertures)
     }
 
     static func sky(_ r: Room) -> SIMD3<Float> {
         guard let o = r.outdoor else { return .zero }
-        let c = Colorimetry.rgb(cctK: Outdoor.skyCct)
+        let c = Colorimetry.rgb(cctK: o.cctSky ?? Outdoor.skyCct)
         return SIMD3(Float(c.x), Float(c.y), Float(c.z)) * Float(o.skyLux)
     }
 
@@ -434,6 +441,9 @@ public final class Renderer {
         let packed = nets.isEmpty ? [SIMD4<Float>](repeating: .zero, count: 4) : nets.flatMap { $0 }   // the binding must exist
         guard let netBuffer = device.makeBuffer(bytes: packed, length: packed.count * 16) else { return }
         bounce.nets = netBuffer
+        let holes = input.apertures.isEmpty ? [SIMD4<Float>](repeating: .zero, count: 3) : input.apertures
+        guard let apertureBuffer = device.makeBuffer(bytes: holes, length: holes.count * 16) else { return }
+        bounce.apertures = apertureBuffer
         netCount = nets.count
         bounce.hasNets = netCount > 0
         emitters = gripEmitters(input, source, draws, full: full)
@@ -482,6 +492,7 @@ public final class Renderer {
         e.setFragmentBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
         e.setFragmentBuffer(lightBuffer, offset: 0, index: 4)
         e.setFragmentBuffer(netBuffer, offset: 0, index: 10)
+        e.setFragmentBuffer(apertureBuffer, offset: 0, index: 11)
         e.setFragmentTexture(shadows.texture, index: 0)
         let indirect = input.room == nil ? nil : bounce.indirect
         var next = 0   // receivers are packed in draw order

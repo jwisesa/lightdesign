@@ -16,7 +16,7 @@ public enum Photometry {
     /// One panel per window, I0 = L·A. Basis: assumed overcast sky luminance.
     static func windowLights(_ s: SceneDocument) -> [RenderLight] {
         guard let L = s.room.skyLuminance, L > 0, !s.isHidden(.room) else { return [] }
-        let c = Colorimetry.rgb(cctK: skyCct)
+        let c = Colorimetry.rgb(cctK: s.room.daylight?.cctSky ?? skyCct)
         return s.room.panes.enumerated().map { i, w in
             let at = s.room.centre(of: w)
             // a stable id per window slot
@@ -32,13 +32,15 @@ public enum Photometry {
     public static func sunShadowRadius(_ r: Room) -> Float { Float(min(12, max(2, (r.width * r.width + r.depth * r.depth).squareRoot() / 2))) }
 
     static func sunLights(_ s: SceneDocument) -> [RenderLight] {
-        guard let o = s.room.outdoor, o.sunLux > 0 else { return [] }
-        let c = Colorimetry.rgb(cctK: Outdoor.sunCct), to = ViewMath.f3(o.toSun)
+        // indoors only a computed sun shines, and only through the apertures
+        guard let o = s.room.outdoor ?? s.room.daylight, o.sunLux > 0 else { return [] }
+        let gated = s.room.outdoor == nil && !s.isHidden(.room)
+        let c = Colorimetry.rgb(cctK: o.cctSun ?? Outdoor.sunCct), to = ViewMath.f3(o.toSun)
         var sun = RenderLight(id: UUID(uuidString: "00000000-0000-0000-0001-000000000000")!, kind: .spot,
                               position: SIMD3(0, 1, 0) + to * sunStandOffM, direction: -to, candela: Float(o.sunLux),
                               // beam only sizes the shadow camera
                               beamDeg: atan(sunShadowRadius(s.room) / sunStandOffM) * 180 / .pi / 1.5,
-                              rgb: SIMD3(Float(c.x), Float(c.y), Float(c.z)), panelSizeM: .zero, castsShadows: true)
+                              rgb: SIMD3(Float(c.x), Float(c.y), Float(c.z)), panelSizeM: gated ? SIMD2(1, Float(s.room.apertures.count)) : .zero, castsShadows: true)
         sun.directional = true
         return [sun]
     }
@@ -177,8 +179,9 @@ public enum Photometry {
     }
 
     public static func renderLights(_ s: SceneDocument, _ c: Catalog) -> [RenderLight] {
+        let s = s.sunResolved
         // the sun first, so it never loses its shadow slot
-        sunLights(s) + s.visibleLights.map { l -> RenderLight in
+        return sunLights(s) + s.visibleLights.map { l -> RenderLight in
             let f = c.fixtures.first { $0.id == l.fixtureId }
             let r = f.map { resolve($0, l, c.modifiers) }
                 ?? Resolved(candela: l.candelaOverride ?? 0, beamDeg: l.beamDegOverride ?? beamDefault(.spot), basis: .missing,
@@ -210,7 +213,9 @@ public enum Photometry {
         let n = simd_normalize(normal)
         return renderLights(s, c).map { (rl) -> (UUID, Double) in
             if rl.directional {
-                return (rl.id, Double(rl.candela) * max(0, simd_dot(n, -simd_normalize(SIMD3<Double>(rl.direction)))))
+                let to = -simd_normalize(SIMD3<Double>(rl.direction))
+                if rl.panelSizeM.x > 0, !s.room.sunlit(point, toSun: to) { return (rl.id, 0) }
+                return (rl.id, Double(rl.candela) * max(0, simd_dot(n, to)))
             }
             let lp = SIMD3<Double>(Double(rl.position.x), Double(rl.position.y), Double(rl.position.z))
             let v = point - lp

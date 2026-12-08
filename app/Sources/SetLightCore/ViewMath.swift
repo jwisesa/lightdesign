@@ -49,7 +49,7 @@ public enum ViewMath {
         return CGPoint(x: (Double(ndc.x) + 1) / 2 * size.width, y: (1 - Double(ndc.y)) / 2 * size.height)
     }
 
-    static func f3(_ v: SIMD3<Double>) -> SIMD3<Float> { SIMD3(Float(v.x), Float(v.y), Float(v.z)) }
+    public static func f3(_ v: SIMD3<Double>) -> SIMD3<Float> { SIMD3(Float(v.x), Float(v.y), Float(v.z)) }
 
     /// Right-handed, Metal depth range 0...1.
     static func perspective(fovy: Float, aspect: Float, near: Float, far: Float) -> simd_float4x4 {

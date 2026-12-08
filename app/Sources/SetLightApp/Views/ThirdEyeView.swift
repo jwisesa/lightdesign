@@ -33,6 +33,7 @@ struct ThirdEyeView: View {
                     view.onHover = { hover($0, size) }
                 }
                 .accessibilityLabel("Third eye. Arrow keys move the selection.")
+                northArrow(size)
                 cameraPath(size)
                 labels(size)
                 gizmo(size)
@@ -158,6 +159,23 @@ struct ThirdEyeView: View {
                 context.fill(Path(ellipseIn: CGRect(x: knob.at.x - 6, y: knob.at.y - 6, width: 12, height: 12)), with: .color(color))
                 context.draw(Text(knob.name).font(.caption.bold()).foregroundStyle(color), at: CGPoint(x: knob.at.x, y: knob.at.y + (knob.ring == 0 ? -14 : 14)))
             }
+        }
+        .allowsHitTesting(false)
+    }
+
+    /// True north on the floor, while the sun comes from date and place.
+    private func northArrow(_ size: CGSize) -> some View {
+        let s = model.shown
+        return Canvas { context, _ in
+            guard let sun = s.sun else { return }
+            let a = sun.northDeg * .pi / 180, north = SIMD3(sin(a), 0, cos(a)), side = SIMD3(cos(a), 0, -sin(a))
+            let tail = SIMD3(-s.room.width / 2 + 0.7, 0.01, s.room.depth / 2 - 0.7), tip = tail + north * 0.5
+            var path = Path()
+            for (from, to) in [(tail - north * 0.5, tip), (tip, tip - north * 0.18 + side * 0.12), (tip, tip - north * 0.18 - side * 0.12)] {
+                if let p = screen(from, size), let q = screen(to, size) { path.move(to: p); path.addLine(to: q) }
+            }
+            context.stroke(path, with: .color(Theme.tape), lineWidth: 2)
+            if let p = screen(tip + north * 0.2, size) { context.draw(Text("N").font(.caption.bold()).foregroundStyle(Theme.tape), at: p) }
         }
         .allowsHitTesting(false)
     }

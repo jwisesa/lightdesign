@@ -57,7 +57,7 @@ public struct FloorPlan: Sendable {
             var one = doc
             one.lights = [l]
             one.hidden = nil
-            (one.room.skyLuminance, one.room.outdoor) = (nil, nil)
+            (one.room.skyLuminance, one.room.outdoor, one.sun) = (nil, nil, nil)
             let lux = Photometry.illuminance(at: face, normal: l.position - face, one, c).first?.1 ?? 0
             let word = switch basis {
             case .datasheet: "DATASHEET"
@@ -277,6 +277,12 @@ public struct FloorPlan: Sendable {
         let info = "\(location) · \(day) · scale 1:\(scaleDenominator) at A4 · approximate: not for rigging"
         page.append(.text(info, at: CGPoint(x: 812 - Self.width(info, 9), y: 34), size: 9, grey: 0, bold: false))
         page.append(line([CGPoint(x: 30, y: 42), CGPoint(x: 812, y: 42)], 0, 0.75))
+        if let sun = doc.sun {
+            let p = sun.position, o = sun.outdoor
+            let text = String(format: "Sun %@ UTC%+g, lat %.2f lon %.2f, %@ sky: elevation %.1f°, azimuth %.1f° (NOAA equations); sun %.0f lx, sky %.0f lx, %.0f K ASSUMED (IES model constants unchecked)",
+                              sun.local, sun.utcOffsetH, sun.latitude, sun.longitude, sun.sky, p.elevationDeg, p.azimuthDeg, o.sunLux, o.skyLux, o.cctSun ?? 0)
+            page.append(.text(Self.fit(text, 782, 7), at: CGPoint(x: 30, y: 50), size: 7, grey: 0.2, bold: false))
+        }
         let barY = area.maxY - 4
         page.append(line([CGPoint(x: 30, y: barY), CGPoint(x: 30 + k, y: barY)], 0, 2))
         for x in [30, 30 + k] { page.append(line([CGPoint(x: x, y: barY - 4), CGPoint(x: x, y: barY + 4)], 0, 1)) }

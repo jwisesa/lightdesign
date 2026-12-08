@@ -63,6 +63,7 @@ private final class Ids: NSObject, XMLParserDelegate {
 
 @Test func switchingLocationKeepsLightsInside() throws {
     var s = SceneFile.defaultScene(catalog)
+    s.lights[0].position = [0, 1, 0.5]   // inside every preset, the car cabin included
     s.lights.append(LightInstance(fixtureId: "x", name: "far", position: [4.8, 4.5, -3.8]))
     let inside = s.lights[0]
     for preset in catalog.locations {

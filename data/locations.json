@@ -92,7 +92,8 @@
    {"asset": "box:car_rear_bench", "name": "Rear bench", "position": [0, 0.9], "yawDeg": 0, "fallbackBoxM": [1.3, 0.9, 0.55]}
   ]},
  {"id": "rooftop", "name": "Rooftop", "iso": 100, "tStop": 22,
-  "note": "Ground size, reflectance and positions are ASSUMED. Sun and sky are ASSUMED clear-day values. ISO and T-stop are an assumed starting exposure; ND filters are not simulated.",
+  "sun": {"local": "2026-06-21T15:00", "utcOffsetH": 0, "latitude": 51.5, "longitude": -0.13, "northDeg": 180, "sky": "clear"},
+  "note": "Ground size, reflectance and positions are ASSUMED. Sun from an example date and place, ASSUMED. ISO and T-stop are an assumed starting exposure; ND filters are not simulated.",
   "room": {"width": 14, "depth": 14, "height": 8, "hasCeiling": false, "wallAlbedo": 0.6, "floorAlbedo": 0.25, "ceilingAlbedo": 0.8, "outdoor": {"sunAzimuthDeg": 45, "sunElevationDeg": 45, "sunLux": 80000, "skyLux": 12000}},
   "windows": [],
   "props": [
@@ -106,7 +107,8 @@
    {"asset": "plastic_monobloc_chair_01", "name": "Plastic chair", "position": [-2, 2], "yawDeg": 30, "fallbackBoxM": [0.64, 0.88, 0.63]}
   ]},
  {"id": "street", "name": "Street", "iso": 100, "tStop": 22,
-  "note": "Ground size, reflectance and positions are ASSUMED. Sun and sky are ASSUMED clear-day values. ISO and T-stop are an assumed starting exposure; ND filters are not simulated.",
+  "sun": {"local": "2026-06-21T15:00", "utcOffsetH": 0, "latitude": 51.5, "longitude": -0.13, "northDeg": 180, "sky": "clear"},
+  "note": "Ground size, reflectance and positions are ASSUMED. Sun from an example date and place, ASSUMED. ISO and T-stop are an assumed starting exposure; ND filters are not simulated.",
   "room": {"width": 16, "depth": 30, "height": 10, "hasCeiling": false, "wallAlbedo": 0.6, "floorAlbedo": 0.12, "ceilingAlbedo": 0.8, "outdoor": {"sunAzimuthDeg": 45, "sunElevationDeg": 45, "sunLux": 80000, "skyLux": 12000}},
   "windows": [],
   "props": [
