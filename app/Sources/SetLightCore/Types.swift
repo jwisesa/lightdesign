@@ -124,6 +124,7 @@ public struct Catalog: Sendable {
     public var props: [PropAsset] = []             // data/props; missing = fallback boxes
     public var locations: [LocationPreset] = []    // data/locations.json
     public var modifiers: [Modifier] = []          // data/modifiers.json
+    public var stands: [Stand] = []                // data/stands.json
 
     public init(fixtures: [FixtureSpec] = [], cameras: [CameraBody] = [], lenses: [LensSeries] = [], issues: [CatalogIssue] = []) {
         self.fixtures = fixtures
@@ -201,6 +202,8 @@ public struct LightInstance: Codable, Equatable, Sendable, Identifiable {
     public var stand: StandKind = .cStand, castsShadows = true
     public var modifierIds: [String]?                           // head outward
     public var gelIds: [String]?
+    public var standId: String?                                 // nil = first entry of `stand`'s kind
+    public var boomArmM: Double?
 
     public init(id: UUID = UUID(), fixtureId: String, name: String, position: SIMD3<Double>, yawDeg: Double = 0.0, tiltDeg: Double = -20.0, dimmer: Double = 1.0, cctK: Double? = nil, beamDegOverride: Double? = nil, candelaOverride: Double? = nil, stand: StandKind = .cStand, castsShadows: Bool = true) {
         self.id = id

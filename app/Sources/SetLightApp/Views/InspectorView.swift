@@ -500,11 +500,7 @@ private struct LightSections: View {
         }
         if let fixture { modifierSection(fixture, resolved?.steps ?? []) }
         TapeSection("Rigging") {
-            Picker("Stand", selection: $light.stand) {
-                Text("C-stand").tag(StandKind.cStand)
-                Text("Combo stand").tag(StandKind.comboStand)
-                Text("None").tag(StandKind.none)
-            }
+            standRows
             NumberRow(title: "X", value: $light.position.x, unit: "m")
             NumberRow(title: "Head height", value: $light.position.y, unit: "m", range: 0...20)
             NumberRow(title: "Z", value: $light.position.z, unit: "m")
@@ -555,6 +551,42 @@ private struct LightSections: View {
                     if let m = model.catalog.modifier(id) { model.toggleModifier(m) }
                 }
             }
+        }
+    }
+
+    @ViewBuilder private var standRows: some View {
+        let stand = model.catalog.stand(for: light)
+        Picker("Stand", selection: Binding(get: { stand?.id ?? "" }, set: { id in
+            let s = model.catalog.stands.first { $0.id == id }
+            light.standId = s?.id
+            light.stand = s.map { $0.kind == "combo" ? .comboStand : .cStand } ?? .none
+        })) {
+            Text("None").tag("")
+            ForEach(model.catalog.stands) { Text($0.name).tag($0.id) }
+        }
+        if let stand {
+            if stand.outOfRange(light.position.y) {
+                Label("Head height out of range for \(stand.name)", systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(Theme.assumed)
+            }
+            LabeledContent("Height range") {
+                Text("\(stand.minHeightM.map { num($0) } ?? "unknown") to \(stand.maxHeightM.map { num($0) } ?? "unknown") m").monospacedDigit()
+            }
+            LabeledContent("Footprint") {
+                Text("\(num(stand.footprint)) m\(stand.footprintM == nil ? " assumed" : "")").monospacedDigit()
+                    .foregroundStyle(stand.footprintM == nil ? Theme.assumed : .primary)
+            }
+            if stand.isBoom {
+                NumberRow(title: "Boom reach", value: Binding(get: { light.boomArm(stand) }, set: { light.boomArmM = $0 }),
+                          unit: "m", range: 0.1...(stand.armLengthM ?? 2))
+            }
+            LabeledContent("Max load", value: stand.maxLoadKg.map { "\(num($0, 1)) kg" } ?? "unknown")
+            LabeledContent("Confidence") {
+                Text((stand.status ?? "assumed").replacingOccurrences(of: "_", with: " ").uppercased())
+                    .foregroundStyle(stand.status == "datasheet" ? Color.secondary : Theme.assumed)
+                    .help(stand.note ?? "")
+            }
+            SourceLink(url: stand.sourceUrl)
         }
     }
 

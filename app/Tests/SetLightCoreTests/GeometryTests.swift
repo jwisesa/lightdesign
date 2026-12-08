@@ -34,6 +34,42 @@ import Testing
         }
     }
 
+    private static let stands = Catalog.load(dataDir: URL(filePath: #filePath).appending(path: "../../../../data").standardized).stands
+
+    @Test func standsFollowTheData() throws {
+        #expect(Self.stands.count == 5)
+        for s in Self.stands where !s.isBoom {
+            let kind: StandKind = s.kind == "combo" ? .comboStand : .cStand
+            for h in [0.5, 2.0, 3.5, 4.0] {
+                let p = SceneMeshes.standMesh(kind, headHeightM: h, spec: s).positions
+                #expect(abs(Double(p.map(\.y).max()!) - s.height(h)) < 0.001, "\(s.id) \(h)")
+                // leg tips lie on the footprint circle (rod radius aside)
+                let reach = p.map { (Double($0.x * $0.x + $0.z * $0.z)).squareRoot() }.max()!
+                #expect(abs(2 * reach - s.footprint) < 0.035, "\(s.id) footprint \(2 * reach)")
+            }
+        }
+        let c33 = try #require(Self.stands.first { $0.id == "avenger-a2033f" })
+        #expect(c33.outOfRange(4) && c33.height(4) == 3.28 && !c33.outOfRange(2))
+    }
+
+    @Test func boomReachesBackFromTheHead() throws {
+        #expect(simd_distance(SceneMeshes.boomRiser(head: [0, 2.5, 0], yawDeg: 0, arm: 1), [0, 2.5, 1]) < 0.001)
+        let boom = try #require(Self.stands.first { $0.isBoom })
+        let z = SceneMeshes.boomMesh(boom, head: [0, 2.5, 0], yawDeg: 0, arm: 1).positions.map(\.z)
+        #expect(z.max()! > 1.4 && z.min()! > -0.1)
+    }
+
+    @Test func oldComboFileDrawsACombo() throws {
+        var c = Catalog()
+        c.stands = Self.stands
+        let l = LightInstance(fixtureId: "x", name: "x", position: [0, 2, 0], stand: .comboStand)
+        #expect(c.stand(for: l)?.kind == "combo")
+        let t = Date()
+        _ = SceneMeshes.build(light: l, c)
+        #expect(Date().timeIntervalSince(t) < 0.05)
+        _ = SceneMeshes.standMesh(.cStand, headHeightM: 2, spec: c.stands.first)
+    }
+
     // Check 2: mannequin bounding box height = heightM +/- 1%.
     @Test func mannequinHeightMatches() {
         for h in [1.75, 1.5] {

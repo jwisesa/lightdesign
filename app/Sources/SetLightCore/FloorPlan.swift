@@ -197,8 +197,17 @@ public struct FloorPlan: Sendable {
             let beam = resolved?.beamDeg ?? l.beamDegOverride ?? 40
             let p = l.position, o = at(p)
             var g: [PlanPrimitive] = []
-            if l.stand != .none {   // footprint diameters assumed: C-stand 0.9 m, combo 1.2 m
-                g.append(.circle(o, radius: (l.stand == .cStand ? 0.45 : 0.6) * k, stroke: 0.7, fill: nil, width: 0.5))
+            if l.stand != .none {
+                let spec = c.stand(for: l)
+                var foot = o
+                if let spec, spec.isBoom {
+                    let riser = SceneMeshes.boomRiser(head: p, yawDeg: l.yawDeg, arm: l.boomArm(spec))
+                    foot = at(riser)
+                    g.append(line([o, at(riser + (riser - p) * 0.4)], 0.3, 1.5))
+                }
+                // without data: C-stand 0.9 m, combo 1.2 m (assumed)
+                let diameter = spec?.footprint ?? (l.stand == .cStand ? 0.9 : 1.2)
+                g.append(.circle(foot, radius: diameter / 2 * k, stroke: 0.7, fill: nil, width: 0.5))
             }
             let wedge = [-0.5, 0.5].map { side -> CGPoint in
                 let d = ViewMath.forward(yawDeg: l.yawDeg + side * min(beam, 170), tiltDeg: 0)

@@ -66,7 +66,14 @@ public enum SceneMeshes {
         let headFront = FixtureShape.size(fixture).m.z / 2
         if l.stand != .none {   // under the head, which a softbox pushes back
             let top = p - f * setBack
-            let m = standMesh(l.stand, headHeightM: Double(max(top.y, 0.2))).transformed(by: Prim.translation(V3(top.x, 0, top.z)))
+            let spec = c.stand(for: l)
+            let m: Mesh
+            if let spec, spec.isBoom {
+                m = boomMesh(spec, head: top, yawDeg: l.yawDeg, arm: Float(l.boomArm(spec)))
+            } else {
+                m = standMesh(l.stand, headHeightM: Double(max(top.y, 0.2)), spec: spec)
+                    .transformed(by: Prim.translation(V3(top.x, 0, top.z)))
+            }
             add(m, .diffuse(albedo: V3(repeating: 0.2)), both, shadow: true)
         }
         for part in modifierParts(attached, headRadius: min(FixtureShape.size(fixture).m.x, FixtureShape.size(fixture).m.y) * 0.5,
@@ -270,29 +277,49 @@ public enum SceneMeshes {
 
     // MARK: Stands
 
-    /// C-stand (0.9 m footprint, two risers) or combo stand (1.2 m footprint, one riser), base at origin.
-    /// The top of the riser is at headHeightM. Empty mesh for .none.
-    static func standMesh(_ kind: StandKind, headHeightM: Double) -> Mesh {
-        let H = Float(headHeightM)
-        let foot: Float
-        switch kind {
-        case .cStand: foot = 0.45
-        case .comboStand: foot = 0.6
-        case .none: return Mesh(positions: [], normals: [], indices: [])
-        }
-        let hub = V3(0, 0.12, 0)
+    /// C-stand: turtle base with one raised leg and two risers. Combo: three legs and one heavier riser.
+    /// Base at the origin; the top is at headHeightM, held inside the stand's own range. Empty mesh for .none.
+    static func standMesh(_ kind: StandKind, headHeightM: Double, spec: Stand? = nil) -> Mesh {
+        guard kind != .none else { return Mesh(positions: [], normals: [], indices: []) }
+        let combo = spec.map { $0.kind == "combo" } ?? (kind == .comboStand)
+        let H = Float(spec?.height(headHeightM) ?? headHeightM)
+        let foot = Float(spec?.footprint ?? (combo ? 1.2 : 0.9)) / 2
+        let hubY = min(0.12, H * 0.5)
         var parts: [Mesh] = (0..<3).map { k in
             let a = Float(k) * 2 * .pi / 3 + .pi / 2
-            return Prim.cylinder(from: V3(foot * cos(a), 0, foot * sin(a)), to: hub, radius: 0.015)
+            // the C-stand's sliding leg joins higher up
+            let y = !combo && k == 0 ? min(hubY * 2.2, H * 0.8) : hubY
+            return Prim.cylinder(from: V3(foot * cos(a), 0, foot * sin(a)), to: V3(0, y, 0), radius: 0.015)
         }
-        if kind == .cStand {
-            let split = hub.y + (H - hub.y) * 0.5
+        let hub = V3(0, hubY, 0)
+        if combo {
+            parts.append(Prim.cylinder(from: hub, to: V3(0, H, 0), radius: 0.025))
+        } else {
+            let split = hubY + (H - hubY) * 0.5
             parts.append(Prim.cylinder(from: hub, to: V3(0, split, 0), radius: 0.02))
             parts.append(Prim.cylinder(from: V3(0, split, 0), to: V3(0, H, 0), radius: 0.016))
-        } else {
-            parts.append(Prim.cylinder(from: hub, to: V3(0, H, 0), radius: 0.025))
         }
         return Mesh.merged(parts)
+    }
+
+    /// Where a boom's riser tops out: the arm's length behind the head.
+    static func boomRiser(head: SIMD3<Double>, yawDeg: Double, arm: Double) -> SIMD3<Double> {
+        head - ViewMath.forward(yawDeg: yawDeg, tiltDeg: 0) * arm
+    }
+
+    /// World space: C-stand style base and riser, a level arm to the head, and a counterweight 0.4 arm behind.
+    static func boomMesh(_ spec: Stand, head: V3, yawDeg: Double, arm: Float) -> Mesh {
+        let back = -lightForward(yawDeg: yawDeg, tiltDeg: 0)
+        let y = max(Float(spec.height(Double(head.y))), 0.2)
+        let top = V3(head.x, y, head.z) + back * arm
+        let weight = top + back * (0.4 * arm)
+        var base = spec
+        base.kind = "cStand"
+        return .merged([
+            standMesh(.cStand, headHeightM: Double(y), spec: base).transformed(by: Prim.translation(V3(top.x, 0, top.z))),
+            Prim.cylinder(from: weight, to: V3(head.x, y, head.z), radius: 0.016),
+            Prim.sphere(center: weight, radius: 0.08),
+        ])
     }
 
     // MARK: Fixtures

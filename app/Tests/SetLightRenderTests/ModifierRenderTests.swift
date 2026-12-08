@@ -55,6 +55,27 @@ private let data = root.appending(path: "../data").standardized
         }
     }
 
+    /// renders/stands.png and renders/plan_grip.png for looking at.
+    @Test func standsAndPlan() throws {
+        let c = Catalog.load(dataDir: data)
+        var s = try scene(c)
+        s.lights[0].modifierIds = ["light-dome-90"]
+        var boom = s.lights[0]
+        (boom.id, boom.name, boom.position, boom.yawDeg, boom.tiltDeg, boom.standId, boom.modifierIds) = (UUID(), "Boom", [0.2, 2.5, -0.5], 0, -70, "avenger-d600", nil)
+        var combo = s.lights[0]
+        (combo.id, combo.name, combo.position, combo.standId, combo.stand, combo.modifierIds) = (UUID(), "Combo", [2, 2.4, -1], nil, .comboStand, nil)
+        s.lights += [boom, combo]
+        for id in ["frame-4x4-lee-216", "flag-24x36"] {
+            let m = try #require(c.modifier(id))
+            _ = s.addGrip(m, at: [id.hasPrefix("flag") ? 1 : -1, 0, -1], facing: s.character.facePoint(c))
+        }
+        s.orbit = OrbitState(target: [0, 1.2, 0], azimuthDeg: 55, elevationDeg: 18, distanceM: 7.5)
+        let r = try renderer()
+        r.gizmos = Gizmos(camera: false, lights: [])
+        try ImageExport.writePNG(r.renderImage(s, c, view: .thirdEye, width: 1280, height: 720), to: root.appending(path: "renders/stands.png"))
+        try PlanExport.write(FloorPlan(s, c), to: root.appending(path: "renders/plan_grip.png"))
+    }
+
     private func spot(at p: SIMD3<Float>, toward t: SIMD3<Float>, candela: Float = 4000) -> RenderLight {
         RenderLight(id: UUID(), kind: .spot, position: p, direction: simd_normalize(t - p), candela: candela, beamDeg: 60,
                     rgb: [1, 1, 1], panelSizeM: .zero, castsShadows: true)
@@ -110,7 +131,7 @@ private let data = root.appending(path: "../data").standardized
         #expect(lit[i].y > 0 && flagged[i].y < 0.05 * lit[i].y, "flag \(flagged[i].y) vs \(lit[i].y)")
     }
 
-    @Test func modifierPerformance() throws {
+    @Test func performanceModifiersAndStands() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
         let r = try Renderer(device: device)
         let queue = try #require(device.makeCommandQueue())

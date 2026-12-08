@@ -76,7 +76,7 @@ extension SceneMeshes {
         return out
     }
 
-    /// A frame, flag or board on a plain stand: two faces 2 mm apart, an edge, and a riser to the floor.
+    /// A frame, flag or board on a C-stand arm: two faces 2 mm apart and an edge.
     public static func build(grip g: GripInstance, _ c: Catalog) -> [DrawItem] {
         let m = c.modifier(g.modifierId), effect = m?.gripEffect ?? .inert("not in the catalog")
         let b = g.basis, s = g.size
@@ -105,15 +105,18 @@ extension SceneMeshes {
         }
         let corners = [p - u - v, p + u - v, p + u + v, p - u + v]
         var frame = (0..<4).map { Prim.cylinder(from: corners[$0], to: corners[($0 + 1) % 4], radius: 0.012) }
-        let foot = V3(p.x, 0, p.z), bottom = p - v
-        if bottom.y > 0.15 {
-            let hub = foot + V3(0, 0.12, 0), joint = V3(p.x, bottom.y, p.z)
-            frame.append(Prim.cylinder(from: hub, to: joint, radius: 0.018))
-            frame.append(Prim.cylinder(from: joint, to: bottom, radius: 0.012))
-            for k in 0..<3 {
-                let a = Float(k) * 2 * .pi / 3
-                frame.append(Prim.cylinder(from: foot + V3(0.45 * cos(a), 0, 0.45 * sin(a)), to: hub, radius: 0.012))
-            }
+        // C-stand beside the grip, grip head and 40" arm to it
+        let side = f3(b.u), riser = p + side * Float(s.x / 2 + 0.1)
+        if riser.y > 0.15 {
+            let spec = c.stands.first { $0.kind == "cStand" }
+            // not clamped: the arm must meet the grip wherever it is
+            var free = spec
+            free?.minHeightM = nil
+            free?.maxHeightM = nil
+            frame.append(standMesh(.cStand, headHeightM: Double(riser.y), spec: free)
+                .transformed(by: Prim.translation(V3(riser.x, 0, riser.z))))
+            frame.append(Prim.sphere(center: riser, radius: 0.04))
+            frame.append(Prim.cylinder(from: riser, to: riser - side * 1.016, radius: 0.008))
         }
         items.append(item(.merged(frame), 0.2, shadow: false))
         return items
