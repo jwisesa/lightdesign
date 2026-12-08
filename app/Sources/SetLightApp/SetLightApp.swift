@@ -56,8 +56,8 @@ struct SetLightApp: App {
                 Button("Save") { model.save() }.keyboardShortcut("s")
                 Button("Save As…") { model.showExporter = true }.keyboardShortcut("s", modifiers: [.command, .shift])
                 Divider()
-                Button("Export Monitor Still…") { model.exportStill() }.keyboardShortcut("e", modifiers: [.command, .shift])
-                Button("Export Overhead Plan…") { model.exportPlan() }.keyboardShortcut("p", modifiers: [.command, .shift])
+                Button("Export Floor Plan…") { model.exportPlan() }.keyboardShortcut("e", modifiers: [.command, .shift])
+                Button("Export Still…") { model.exportStill() }.keyboardShortcut("e", modifiers: [.command, .option])
             }
             CommandGroup(replacing: .undoRedo) {
                 // Never disabled: text fields need the shortcut even when the scene has no history.

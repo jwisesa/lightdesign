@@ -235,6 +235,7 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var names: [String: String]? // Selection key -> name, for camera, character, room and props
     public var props: [PropInstance]?
     public var location: String?        // LocationPreset id last applied
+    public var slate: Slate?            // production/scene/shot/take for exported stills
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion

@@ -261,27 +261,32 @@ final class AppModel {
 
     // MARK: Export
 
-    private func save(as name: String, type: UTType, _ write: (URL) throws -> Void) {
+    private func save(as name: String, types: [UTType], _ write: (URL) throws -> Void) {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = name
-        panel.allowedContentTypes = [type]
+        panel.allowedContentTypes = types
+        panel.showsContentTypes = types.count > 1   // format pop-up
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do { try write(url) } catch { errorMessage = "Export failed: \(error)" }
     }
 
-    /// Same code path as `--render`, at 1920 wide and the desqueezed aspect.
+    private var baseName: String { fileURL.map { ($0.lastPathComponent as NSString).deletingPathExtension } ?? "Untitled" }
+
+    /// Same code path as `--still`, at 1920 wide and the desqueezed aspect, plus the slate bar.
     func exportStill() {
         guard let device else { return }
         let picture = catalog.imageSensor(document.camera)
         let height = Int((1920 * picture.heightMm / picture.widthMm).rounded())
-        save(as: "Still.png", type: .png) { url in
+        save(as: "Still.png", types: [.png]) { url in
             let image = try Renderer(device: device).renderImage(document, catalog, view: .monitor, width: 1920, height: height)
-            try ImageExport.writePNG(image, to: url)
+            try ImageExport.writeStill(image, document, catalog, to: url)
         }
     }
 
     func exportPlan() {
-        save(as: "Plan.pdf", type: .pdf) { try PlanExport.write(PlanLayout(document, catalog), to: $0) }
+        save(as: "Plan.pdf", types: [.pdf, .svg, .png]) {
+            try PlanExport.write(FloorPlan(document, catalog, title: baseName), to: $0)
+        }
     }
 
     // MARK: Lookups

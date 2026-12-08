@@ -20,6 +20,7 @@ public enum SceneFile {
             character: loose.character ?? Mannequin(), lights: loose.lights ?? [],
             orbit: loose.orbit ?? OrbitState(), falseColor: loose.falseColor ?? false, bounce: loose.bounce)
         (scene.hidden, scene.names, scene.props, scene.location) = (loose.hidden, loose.names, loose.props, loose.location)
+        scene.slate = loose.slate
         migrate(&scene.camera)
         return scene
     }
@@ -85,6 +86,7 @@ public enum SceneFile {
         var names: [String: String]?
         var props: [PropInstance]?
         var location: String?
+        var slate: Slate?
     }
 }
 

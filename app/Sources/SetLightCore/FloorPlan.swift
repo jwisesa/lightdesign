@@ -1,0 +1,263 @@
+import CoreGraphics
+import CoreText
+import Foundation
+import simd
+
+/// One drawing instruction in page points, origin top-left. Grey 0 = black, 1 = white.
+public indirect enum PlanPrimitive: Sendable {
+    case path([CGPoint], closed: Bool, stroke: Double?, fill: Double?, width: Double, dashed: Bool)
+    case circle(CGPoint, radius: Double, stroke: Double?, fill: Double?, width: Double)
+    case text(String, at: CGPoint, size: Double, grey: Double, bold: Bool)   // `at` is the left end of the baseline
+    case group(id: String, [PlanPrimitive])
+}
+
+/// The overhead plan and light schedule on A4 landscape. Top of the page is -Z.
+public struct FloorPlan: Sendable {
+    public struct Row: Equatable, Sendable {
+        public var name, fixture, modifiers, cct, dimmer, height, distance, lux, basis: String
+        var cells: [String] { [name, fixture, modifiers, cct, dimmer, height, distance, lux, basis] }
+    }
+    public let size = CGSize(width: 842, height: 595)
+    public var pages: [[PlanPrimitive]] = []
+    public var rows: [Row] = []
+    public var scaleDenominator = 50
+    public var pointsPerMetre = 0.0
+    public var roomCentre = CGPoint.zero
+
+    static let rowsPerPage = 25, rowsBesidePlan = 8, rowHeight = 13.0
+    private static let headers = ["Light", "Fixture", "Mount / modifier / gels", "CCT", "Dimmer", "Head height", "To face", "Lux at face", "Basis"]
+    private static let columns = [30.0, 135, 350, 478, 530, 580, 645, 700, 757, 812]
+
+    static func width(_ s: String, _ size: Double, bold: Bool = false) -> Double {
+        let font = CTFontCreateWithName((bold ? "Helvetica-Bold" : "Helvetica") as CFString, size, nil)
+        let a = NSAttributedString(string: s, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font])
+        return CTLineGetTypographicBounds(CTLineCreateWithAttributedString(a), nil, nil, nil)
+    }
+
+    private static func fit(_ s: String, _ w: Double, _ size: Double) -> String {
+        guard width(s, size) > w else { return s }
+        var t = s
+        while !t.isEmpty, width(t + "…", size) > w { t.removeLast() }
+        return t + "…"
+    }
+
+    public init(_ doc: SceneDocument, _ c: Catalog, title: String = "Untitled", date: Date = Date()) {
+        let lights = doc.visibleLights, face = doc.character.facePoint(c)
+        func metres(_ v: Double) -> String { String(format: "%.2f m", v) }
+
+        rows = lights.map { l in
+            let f = c.fixtures.first { $0.id == l.fixtureId }
+            let basis = f.map { Photometry.resolve($0, l).basis } ?? .missing
+            // incident reading with the meter pointed at that light; no occlusion
+            var one = doc
+            one.lights = [l]
+            one.room.skyLuminance = nil
+            let lux = Photometry.illuminance(at: face, normal: l.position - face, one, c).first?.1 ?? 0
+            let word = switch basis {
+            case .datasheet: "DATASHEET"
+            case .assumed: "ASSUMED"
+            case .missing: "MISSING"
+            }
+            return Row(name: l.name, fixture: f.map { "\($0.brand) \($0.model)" } ?? l.fixtureId, modifiers: "",
+                       cct: "\(Int(Photometry.cct(l, f).rounded())) K", dimmer: String(format: "%.1f%%", l.dimmer * 100),
+                       height: metres(l.position.y), distance: metres(simd_distance(l.position, face)),
+                       lux: word == "MISSING" && l.candelaOverride == nil ? "—" : "\(Int(lux.rounded()))", basis: word)
+        }
+
+        // Long schedules go on their own pages, 25 rows each.
+        let beside = rows.count <= Self.rowsBesidePlan
+        let tableTop = beside ? 595 - 24 - Double(max(rows.count, 1) + 1) * Self.rowHeight : 571
+        let area = CGRect(x: 30, y: 52, width: 782, height: tableTop - 62)
+        let room = doc.room
+        func perMetre(_ d: Int) -> Double { 1000 / Double(d) * 72 / 25.4 }
+        scaleDenominator = [50, 100, 200].first {
+            room.width * perMetre($0) <= area.width - 80 && room.depth * perMetre($0) <= area.height - 40
+        } ?? 500
+        let k = perMetre(scaleDenominator)
+        pointsPerMetre = k
+        let mid = CGPoint(x: area.midX, y: area.midY)
+        roomCentre = mid
+        func at(_ x: Double, _ z: Double) -> CGPoint { CGPoint(x: mid.x + x * k, y: mid.y + z * k) }
+        func at(_ p: SIMD3<Double>) -> CGPoint { at(p.x, p.z) }
+        /// Corners of a w×d rectangle on the floor, turned by yaw.
+        func box(_ p: SIMD3<Double>, _ w: Double, _ d: Double, _ yawDeg: Double, front: Double? = nil) -> [CGPoint] {
+            let a = yawDeg * .pi / 180, fw = front ?? w
+            return [(-w / 2, -d / 2), (w / 2, -d / 2), (fw / 2, d / 2), (-fw / 2, d / 2)].map { x, z in
+                at(p.x + x * cos(a) + z * sin(a), p.z - x * sin(a) + z * cos(a))
+            }
+        }
+        func line(_ p: [CGPoint], _ grey: Double = 0, _ w: Double = 1, dashed: Bool = false) -> PlanPrimitive {
+            .path(p, closed: false, stroke: grey, fill: nil, width: w, dashed: dashed)
+        }
+        func shape(_ p: [CGPoint], stroke: Double = 0, fill: Double? = nil, width: Double = 1) -> PlanPrimitive {
+            .path(p, closed: true, stroke: stroke, fill: fill, width: width, dashed: false)
+        }
+
+        // Labels avoid symbols and each other: first free spot around the anchor, else the least covered one.
+        var taken: [CGRect] = []
+        func block(_ p: CGPoint, _ r: Double) { taken.append(CGRect(x: p.x - r, y: p.y - r, width: 2 * r, height: 2 * r)) }
+        var labels: [PlanPrimitive] = [], propLabels: [PlanPrimitive] = []
+        func label(_ texts: [String], near p: CGPoint, gap: Double = 10, size: Double = 8, grey: Double = 0) -> [PlanPrimitive] {
+            let w = texts.map { Self.width($0, size) }.max() ?? 0, step = size + 1, h = step * Double(texts.count)
+            var best = CGRect.zero, cost = Double.infinity
+            search: for extra in [0.0, 12, 26, 42] {
+                let g = gap + extra
+                // gap 0 (props) tries dead centre first
+                for (dx, dy) in (gap == 0 && extra == 0 ? [(-w / 2, -h / 2), (-w / 2, -h * 1.5), (-w / 2, h / 2)] : []) + [(g, -h / 2), (-g - w, -h / 2), (-w / 2, g), (-w / 2, -g - h),
+                                 (g * 0.7, g * 0.7), (g * 0.7, -g * 0.7 - h), (-g * 0.7 - w, g * 0.7), (-g * 0.7 - w, -g * 0.7 - h)] {
+                    let r = CGRect(x: p.x + dx, y: p.y + dy, width: w, height: h)
+                    var overlap = taken.reduce(0.0) { sum, t in
+                        let i = t.intersection(r)
+                        return sum + (i.isNull ? 0 : i.width * i.height)
+                    }
+                    let inside = area.insetBy(dx: -20, dy: -6).intersection(r)
+                    overlap += 4 * (w * h - (inside.isNull ? 0 : inside.width * inside.height))
+                    if overlap < cost { (best, cost) = (r, overlap) }
+                    if cost == 0 { break search }
+                }
+            }
+            taken.append(best)
+            // white behind the words so lines do not run through them (not for furniture names)
+            let halo: [PlanPrimitive] = gap == 0 ? [] : [.path([CGPoint(x: best.minX - 1, y: best.minY), CGPoint(x: best.maxX + 1, y: best.minY),
+                                                       CGPoint(x: best.maxX + 1, y: best.maxY), CGPoint(x: best.minX - 1, y: best.maxY)],
+                                                      closed: true, stroke: nil, fill: 1, width: 0, dashed: false)]
+            return halo + texts.enumerated().map { i, t in
+                .text(t, at: CGPoint(x: best.minX, y: best.minY + step * Double(i) + size * 0.85), size: size, grey: grey, bold: false)
+            }
+        }
+
+        var page: [PlanPrimitive] = []
+        if !doc.isHidden(.room) {
+            let w = room.width / 2, d = room.depth / 2
+            page.append(shape([at(-w, -d), at(w, -d), at(w, d), at(-w, d)], width: 2.5))
+            for win in room.panes {
+                let centre = room.centre(of: win), n = centre.inward
+                let along = win.wall < 2 ? SIMD3<Double>(0, 0, 1) : SIMD3<Double>(1, 0, 0)
+                let a = at(centre.position - along * (win.widthM / 2)), b = at(centre.position + along * (win.widthM / 2))
+                page.append(line([a, b], 1, 4))
+                for side in [-2.0, 2.0] {
+                    page.append(line([CGPoint(x: a.x + n.x * side, y: a.y + n.z * side), CGPoint(x: b.x + n.x * side, y: b.y + n.z * side)], 0, 0.75))
+                }
+            }
+            for (text, p) in [(metres(room.width), CGPoint(x: mid.x, y: at(0, -d).y - 7)), (metres(room.depth), CGPoint(x: at(-w, 0).x - 20, y: mid.y))] {
+                let tw = Self.width(text, 8)
+                page.append(.text(text, at: CGPoint(x: p.x - tw / 2, y: p.y + 3), size: 8, grey: 0.35, bold: false))
+                taken.append(CGRect(x: p.x - tw / 2, y: p.y - 5, width: tw, height: 10))
+            }
+        }
+        // room-centre mark
+        page.append(line([CGPoint(x: mid.x - 4, y: mid.y), CGPoint(x: mid.x + 4, y: mid.y)], 0.6, 0.5))
+        page.append(line([CGPoint(x: mid.x, y: mid.y - 4), CGPoint(x: mid.x, y: mid.y + 4)], 0.6, 0.5))
+
+        for p in doc.visibleProps {
+            let s = c.propSize(p.asset)
+            page.append(shape(box(p.position, s.x, s.z, p.yawDeg), stroke: 0.6, fill: 0.94, width: 0.75))
+        }
+
+        // symbols first, so every label can avoid all of them
+        for l in lights { block(at(l.position), 8) }
+        if !doc.isHidden(.camera) { block(at(doc.camera.position), 9) }
+        if !doc.isHidden(.character) { block(at(doc.character.position), 9) }
+        if !doc.isHidden(.room) {   // walls too, so no label breaks them
+            let w = room.width * k / 2, d = room.depth * k / 2
+            for y in [-d, d] { taken.append(CGRect(x: mid.x - w, y: mid.y + y - 2, width: 2 * w, height: 4)) }
+            for x in [-w, w] { taken.append(CGRect(x: mid.x + x - 2, y: mid.y - d, width: 4, height: 2 * d)) }
+        }
+
+        if !doc.isHidden(.character) {
+            let p = doc.character.position, a = doc.character.yawDeg * .pi / 180, o = at(p)
+            page.append(.circle(o, radius: 7, stroke: 0, fill: 1, width: 1.5))
+            page.append(line([CGPoint(x: o.x + 7 * sin(a), y: o.y + 7 * cos(a)), CGPoint(x: o.x + 13 * sin(a), y: o.y + 13 * cos(a))], 0, 1.5))
+        }
+
+        var dimensions: [(CGPoint, String)] = []
+        for l in lights {
+            let f = c.fixtures.first { $0.id == l.fixtureId }
+            let panel = FixtureKind(kindString: f?.kind ?? "") == .panel
+            let beam = f.map { Photometry.resolve($0, l).beamDeg } ?? l.beamDegOverride ?? 40
+            let p = l.position, o = at(p)
+            var g: [PlanPrimitive] = []
+            if l.stand != .none {   // footprint diameters assumed: C-stand 0.9 m, combo 1.2 m
+                g.append(.circle(o, radius: (l.stand == .cStand ? 0.45 : 0.6) * k, stroke: 0.7, fill: nil, width: 0.5))
+            }
+            let wedge = [-0.5, 0.5].map { side -> CGPoint in
+                let d = ViewMath.forward(yawDeg: l.yawDeg + side * min(beam, 170), tiltDeg: 0)
+                return at(p.x + d.x * 0.8, p.z + d.z * 0.8)
+            }
+            g.append(line([wedge[0], o, wedge[1]], 0.45, 0.75))
+            if !doc.isHidden(.character) {
+                let t = at(face)
+                g.append(line([o, t], 0.55, 0.5, dashed: true))
+                dimensions.append((CGPoint(x: (o.x + t.x) / 2, y: (o.y + t.y) / 2), metres(hypot(face.x - p.x, face.z - p.z))))
+            }
+            // symbol: rectangle = panel, trapezoid = spot; fixed paper size
+            let m = 1 / k
+            g.append(shape(box(p, (panel ? 18 : 8) * m, (panel ? 6 : 12) * m, l.yawDeg, front: panel ? nil : 14 * m), fill: 0.8, width: 1.2))
+            page.append(.group(id: "light-\(l.id.uuidString)", g))
+        }
+
+        var cameraText: [String] = []
+        if !doc.isHidden(.camera) {
+            let rig = doc.camera, p = rig.position, m = 1 / k
+            let half = Optics.horizontalFOVDeg(focalMm: rig.focalMm, sensorWidthMm: c.imageSensor(rig).widthMm) / 2
+            let edges = [-half, half].map { a -> CGPoint in
+                let f = ViewMath.forward(yawDeg: rig.yawDeg + a, tiltDeg: 0), r = max(rig.focusM, 0.5) / cos(a * .pi / 180)
+                return at(p.x + f.x * r, p.z + f.z * r)
+            }
+            let f = ViewMath.forward(yawDeg: rig.yawDeg, tiltDeg: 0)
+            let lensAt = SIMD3(p.x + f.x * 9 * m, 0, p.z + f.z * 9 * m)
+            page.append(.group(id: "camera", [
+                line([edges[0], at(p), edges[1]], 0.3, 0.75),
+                line([edges[0], edges[1]], 0.6, 0.5, dashed: true),
+                shape(box(p, 10 * m, 14 * m, rig.yawDeg), fill: 0.2),
+                shape(box(lensAt, 7 * m, 4 * m, rig.yawDeg), fill: 0.2),
+            ]))
+            cameraText = [doc.name(of: .camera), "h \(metres(p.y)) · \(Int(rig.focalMm.rounded())) mm"]
+        }
+
+        for l in lights { labels += label([l.name, "h \(metres(l.position.y))"], near: at(l.position), gap: 12) }
+        if !cameraText.isEmpty { labels += label(cameraText, near: at(doc.camera.position), gap: 12) }
+        if !doc.isHidden(.character) { labels += label([doc.name(of: .character)], near: at(doc.character.position), gap: 11) }
+        for (p, text) in dimensions { labels += label([text], near: p, gap: 3, size: 7, grey: 0.3) }
+        for p in doc.visibleProps {
+            let name = doc.names?[Selection.prop(p.id).key] ?? c.propName(p.asset)
+            // two lines when the name is wider than the footprint
+            let s = c.propSize(p.asset), a = p.yawDeg * .pi / 180
+            let narrow = Self.width(name, 6.5) > (abs(cos(a)) * s.x + abs(sin(a)) * s.z) * k - 4
+            propLabels += label(narrow ? name.split(separator: " ").map(String.init) : [name], near: at(p.position), gap: 0, size: 6.5, grey: 0.45)
+        }
+        page += propLabels + labels
+
+        let day = date.formatted(.iso8601.year().month().day())
+        let location = c.locations.first { $0.id == doc.location }?.name ?? "No location preset"
+        page.append(.text(Self.fit(title, 420, 14), at: CGPoint(x: 30, y: 34), size: 14, grey: 0, bold: true))
+        let info = "\(location) · \(day) · scale 1:\(scaleDenominator) at A4 · approximate: not for rigging"
+        page.append(.text(info, at: CGPoint(x: 812 - Self.width(info, 9), y: 34), size: 9, grey: 0, bold: false))
+        page.append(line([CGPoint(x: 30, y: 42), CGPoint(x: 812, y: 42)], 0, 0.75))
+        let barY = area.maxY - 4
+        page.append(line([CGPoint(x: 30, y: barY), CGPoint(x: 30 + k, y: barY)], 0, 2))
+        for x in [30, 30 + k] { page.append(line([CGPoint(x: x, y: barY - 4), CGPoint(x: x, y: barY + 4)], 0, 1)) }
+        page.append(.text("1 m", at: CGPoint(x: 36 + k, y: barY + 3), size: 8, grey: 0, bold: false))
+
+        func table(_ rows: ArraySlice<Row>, top: Double) -> [PlanPrimitive] {
+            var out: [PlanPrimitive] = []
+            for (i, cells) in ([Self.headers] + rows.map(\.cells)).enumerated() {
+                let y = top + Double(i) * Self.rowHeight
+                for (j, cell) in cells.enumerated() where !cell.isEmpty {
+                    out.append(.text(Self.fit(cell, Self.columns[j + 1] - Self.columns[j] - 4, 8),
+                                     at: CGPoint(x: Self.columns[j], y: y + 9), size: 8, grey: 0, bold: i == 0))
+                }
+                out.append(line([CGPoint(x: 30, y: y + Self.rowHeight - 0.5), CGPoint(x: 812, y: y + Self.rowHeight - 0.5)], i == 0 ? 0 : 0.8, 0.5))
+            }
+            return out
+        }
+        if beside {
+            pages = [page + table(rows[...], top: tableTop)]
+        } else {
+            pages = [page] + stride(from: 0, to: rows.count, by: Self.rowsPerPage).map {
+                [.text("Light schedule · \(Self.fit(title, 420, 12))", at: CGPoint(x: 30, y: 34), size: 12, grey: 0, bold: true)]
+                    + table(rows[$0 ..< min($0 + Self.rowsPerPage, rows.count)], top: 52)
+            }
+        }
+    }
+}

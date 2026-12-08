@@ -23,7 +23,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -49,10 +49,15 @@ enum Headless {
             try SceneFile.encode(SceneFile.defaultScene(catalog)).write(to: url)
         }
         guard let scenePath = options["--render"] else { return }
-        let scene = try SceneFile.decode(Data(contentsOf: URL(fileURLWithPath: scenePath)))
+        var scene = try SceneFile.decode(Data(contentsOf: URL(fileURLWithPath: scenePath)))
+        if let id = options["--location"] {
+            guard let preset = catalog.locations.first(where: { $0.id == id }) else { throw Failure(description: "no location \(id)") }
+            scene.apply(preset)
+        }
         if let plan = options["--plan"] {
-            try PlanExport.write(PlanLayout(scene, catalog), to: URL(fileURLWithPath: plan))
-            if options["--out"] == nil { return }
+            let title = URL(fileURLWithPath: scenePath).lastPathComponent
+            try PlanExport.write(FloorPlan(scene, catalog, title: title), to: URL(fileURLWithPath: plan))
+            if options["--out"] == nil && options["--still"] == nil { return }
         }
         guard let view = ViewKind(rawValue: options["--view"] ?? "monitor") else {
             throw Failure(description: "--view must be monitor or thirdEye")
@@ -61,10 +66,17 @@ enum Headless {
         guard size.count == 2, size.allSatisfy({ (1...16384).contains($0) }) else {
             throw Failure(description: "--size must be WIDTHxHEIGHT")
         }
-        guard let out = options["--out"] else { throw Failure(description: "--out is required") }
+        guard options["--out"] != nil || options["--still"] != nil else { throw Failure(description: "--out or --still is required") }
         guard let device = MTLCreateSystemDefaultDevice() else { throw Failure(description: "no Metal device") }
-        let image = try Renderer(device: device).renderImage(scene, catalog, view: view, width: size[0], height: size[1])
-        try ImageExport.writePNG(image, to: URL(fileURLWithPath: out))
+        let renderer = try Renderer(device: device)
+        if let out = options["--out"] {
+            let image = try renderer.renderImage(scene, catalog, view: view, width: size[0], height: size[1])
+            try ImageExport.writePNG(image, to: URL(fileURLWithPath: out))
+        }
+        if let still = options["--still"] {
+            let image = try renderer.renderImage(scene, catalog, view: .monitor, width: size[0], height: size[1])
+            try ImageExport.writeStill(image, scene, catalog, to: URL(fileURLWithPath: still))
+        }
     }
 
     /// Search upward from the current directory for data/fixtures.

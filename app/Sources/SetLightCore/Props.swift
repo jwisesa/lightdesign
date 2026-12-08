@@ -23,6 +23,7 @@ public struct LocationPreset: Decodable, Equatable, Sendable, Identifiable {
         public var asset, name: String; public var position: [Double]; public var yawDeg: Double; public var fallbackBoxM: [Double]
     }
     public var id, name, note: String
+    public var iso: Double?   // assumed exposure for the preset's daylight
     public var room: Room; public var windows: [Window]; public var props: [Item]
 }
 
@@ -106,7 +107,8 @@ public extension SceneDocument {
         change(&props![i])
     }
 
-    /// Replaces the room and furniture; camera, lights and character stay.
+    /// Replaces the room and furniture; camera (but for its ISO), lights and character stay.
+    /// Lights outside the new walls or ceiling are pulled inside and re-aimed at the face.
     mutating func apply(_ l: LocationPreset) {
         for p in props ?? [] { forget(.prop(p.id)) }
         room = l.room
@@ -116,6 +118,22 @@ public extension SceneDocument {
             $0.position.count == 2 ? PropInstance(asset: $0.asset, position: SIMD3($0.position[0], 0, $0.position[1]), yawDeg: $0.yawDeg) : nil
         }
         location = l.id
+        if let iso = l.iso { camera.iso = iso }
+        keepLightsInside()
+    }
+
+    private mutating func keepLightsInside() {
+        let margin = 0.2   // assumed clearance for the head
+        let x = max(0, room.width / 2 - margin), z = max(0, room.depth / 2 - margin), top = max(0, room.height - margin)
+        // eye level of the mannequin proportion: near enough for characters, which need the catalog
+        let face = character.position + SIMD3(0, character.heightM * 0.935, 0)
+        for i in lights.indices {
+            let p = lights[i].position
+            let q = SIMD3(min(max(p.x, -x), x), min(p.y, top), min(max(p.z, -z), z))
+            guard q != p else { continue }
+            let a = ViewMath.angles(from: q, to: face)
+            (lights[i].position, lights[i].yawDeg, lights[i].tiltDeg) = (q, a.yaw, a.pitch)
+        }
     }
 
     /// Drops the hidden flag and custom name of a removed object.

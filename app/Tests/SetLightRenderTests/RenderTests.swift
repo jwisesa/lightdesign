@@ -1,3 +1,4 @@
+import ImageIO
 import CoreGraphics
 import Foundation
 import Metal
@@ -187,6 +188,23 @@ private let W = 640, H = 360
             print("\(view.rawValue) bounce converged \(settle) frames after the drag")
             #expect(r.bounceConverged && settle <= 10)
         }
+        // exports, each under 500 ms
+        let out = FileManager.default.temporaryDirectory.appendingPathComponent("export-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: out) }
+        func timed(_ name: String, _ work: () throws -> Void) rethrows {
+            let t = Date()
+            try work()
+            let ms = Date().timeIntervalSince(t) * 1000
+            print("\(name) export \(ms) ms")
+            #if !DEBUG
+            #expect(ms < 500)
+            #endif
+        }
+        try timed("still") {
+            try ImageExport.writeStill(r.renderImage(s, c, view: .monitor, width: 1920, height: 1080), s, c, to: out.appendingPathComponent("s.png"))
+        }
+        try timed("pdf") { try PlanExport.write(FloorPlan(s, c), to: out.appendingPathComponent("p.pdf")) }
+        try timed("svg") { try PlanExport.write(FloorPlan(s, c), to: out.appendingPathComponent("p.svg")) }
     }
 }
 
@@ -315,7 +333,6 @@ extension RenderTests {
         let c = dataCatalog
         for preset in c.locations {
             var s = try location(preset.id, c)
-            if preset.id != "studio-cyc" { s.camera.tStop = 5.6 }   // daylight is brighter than the default lamps
             s.camera.focalMm = 25
             s.orbit = OrbitState(target: [0, 0.8, 0], azimuthDeg: 20, elevationDeg: 40, distanceM: s.room.width * 1.7)
             r.gizmos = Gizmos(camera: false, lights: [])
@@ -324,6 +341,20 @@ extension RenderTests {
                                          to: renders.appendingPathComponent("loc_\(preset.id)_\(view.rawValue).png"))
             }
         }
+    }
+
+    @Test func stillHasSlateAndMetadata() throws {
+        let r = try makeRenderer()
+        let c = dataCatalog
+        let s = SceneFile.defaultScene(c)
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("still-\(UUID().uuidString).png")
+        defer { try? FileManager.default.removeItem(at: url) }
+        try ImageExport.writeStill(r.renderImage(s, c, view: .monitor, width: 1920, height: 1080), s, c, to: url)
+        let source = try #require(CGImageSourceCreateWithURL(url as CFURL, nil))
+        let p = try #require(CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any])
+        #expect(p[kCGImagePropertyPixelWidth] as? Int == 1920 && p[kCGImagePropertyPixelHeight] as? Int == 1200)
+        let png = try #require(p[kCGImagePropertyPNGDictionary] as? [CFString: Any])
+        #expect((png[kCGImagePropertyPNGDescription] as? String)?.contains("\"tStop\":2.8") == true)
     }
 
     @Test func darkWindowIsNoWindow() throws {

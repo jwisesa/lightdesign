@@ -1,6 +1,6 @@
 [
- {"id": "bedroom", "name": "Bedroom",
-  "note": "Room size, reflectances and window are assumed typical values, not a measured location.",
+ {"id": "bedroom", "name": "Bedroom", "iso": 100,
+  "note": "Room size, reflectances and window are assumed typical values, not a measured location. ISO is an assumed starting exposure.",
   "room": {"width": 4.0, "depth": 3.6, "height": 2.6, "hasCeiling": true, "wallAlbedo": 0.6, "floorAlbedo": 0.25, "ceilingAlbedo": 0.8},
   "windows": [{"wall": 0, "centerM": 0.2, "sillM": 0.9, "widthM": 1.0, "heightM": 1.5}],
   "props": [
@@ -10,8 +10,8 @@
    {"asset": "painted_wooden_cabinet", "name": "Wooden cabinet", "position": [-1.0, -1.47], "yawDeg": 0, "fallbackBoxM": [1.19, 1.18, 0.62]},
    {"asset": "ArmChair_01", "name": "Armchair", "position": [-1.3, -0.35], "yawDeg": 60, "fallbackBoxM": [0.85, 1.07, 0.77]}
   ]},
- {"id": "dining-living", "name": "Dining and living room",
-  "note": "Room size, reflectances and window are assumed typical values, not a measured location.",
+ {"id": "dining-living", "name": "Dining and living room", "iso": 160,
+  "note": "Room size, reflectances and window are assumed typical values, not a measured location. ISO is an assumed starting exposure.",
   "room": {"width": 7.0, "depth": 4.5, "height": 2.7, "hasCeiling": true, "wallAlbedo": 0.6, "floorAlbedo": 0.3, "ceilingAlbedo": 0.8},
   "windows": [{"wall": 1, "centerM": -0.4, "sillM": 0.8, "widthM": 2.0, "heightM": 1.4}],
   "props": [
@@ -24,8 +24,8 @@
    {"asset": "CoffeeTable_01", "name": "Coffee table", "position": [-1.75, -0.85], "yawDeg": 0, "fallbackBoxM": [1.54, 0.52, 0.97]},
    {"asset": "Shelf_01", "name": "Shelf", "position": [0.0, -2.11], "yawDeg": 0, "fallbackBoxM": [1.0, 2.08, 0.26]}
   ]},
- {"id": "office", "name": "Office",
-  "note": "Room size, reflectances and window are assumed typical values, not a measured location.",
+ {"id": "office", "name": "Office", "iso": 100,
+  "note": "Room size, reflectances and window are assumed typical values, not a measured location. ISO is an assumed starting exposure.",
   "room": {"width": 5.0, "depth": 4.0, "height": 2.8, "hasCeiling": true, "wallAlbedo": 0.65, "floorAlbedo": 0.2, "ceilingAlbedo": 0.8},
   "windows": [{"wall": 0, "centerM": 0.4, "sillM": 0.9, "widthM": 1.5, "heightM": 1.2}],
   "props": [
@@ -35,8 +35,8 @@
    {"asset": "steel_frame_shelves_01", "name": "Steel shelves", "position": [-0.8, -1.74], "yawDeg": 0, "fallbackBoxM": [1.1, 2.14, 0.5]},
    {"asset": "drawer_cabinet", "name": "Drawer cabinet", "position": [-2.25, -0.9], "yawDeg": 90, "fallbackBoxM": [1.14, 1.88, 0.49]}
   ]},
- {"id": "studio-cyc", "name": "Studio with cyc",
-  "note": "Assumed size and white paint (0.85) on all walls and floor. Cove radius 0.6 m assumed. Bounce treats the room as a plain box.",
+ {"id": "studio-cyc", "name": "Studio with cyc", "iso": 800,
+  "note": "Assumed size and white paint (0.85) on all walls and floor. Cove radius 0.6 m assumed. Bounce treats the room as a plain box. ISO is an assumed starting exposure.",
   "room": {"width": 10.0, "depth": 8.0, "height": 5.0, "hasCeiling": false, "wallAlbedo": 0.85, "floorAlbedo": 0.85, "ceilingAlbedo": 0.8, "cyc": [2, 0]},
   "windows": [],
   "props": [

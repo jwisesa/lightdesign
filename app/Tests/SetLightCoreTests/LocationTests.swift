@@ -105,9 +105,11 @@ private func scene(_ id: String) throws -> SceneDocument {
     let size2 = CGSize(width: 800, height: 600)
     #expect(Picking.pick(CGPoint(x: 400, y: 300), size: size2, cyc, catalog) == .prop(cyc.props![0].id))
 
-    // applying another preset keeps camera, lights and character
+    // applying another preset keeps camera (but for its ISO), lights and character
     let before = cyc
     cyc.apply(try #require(catalog.locations.first { $0.id == "bedroom" }))
-    #expect(cyc.camera == before.camera && cyc.lights == before.lights && cyc.character == before.character)
+    var expected = before.camera
+    expected.iso = 100
+    #expect(cyc.camera == expected && cyc.lights == before.lights && cyc.character == before.character)
     #expect(cyc.room.cyc == nil && cyc.location == "bedroom")
 }

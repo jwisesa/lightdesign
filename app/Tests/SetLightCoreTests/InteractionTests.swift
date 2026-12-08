@@ -167,14 +167,4 @@ private func screen(_ p: SIMD3<Double>, _ o: OrbitState) throws -> CGPoint {
         #expect(h.cancel() == a)
         #expect(h.undo.isEmpty && h.redo == [b])
     }
-
-    @Test func planIsToScaleAndNamesEachLightOnce() throws {
-        var (s, id) = scene()
-        _ = s.duplicateLight(id)
-        let plan = PlanLayout(s, catalog)
-        let wall = try #require(plan.lines.first { $0.style == .wall })
-        #expect(abs((wall.points[1].x - wall.points[0].x) / plan.pointsPerMetre - 6) < 1e-9)
-        for name in ["Key ·", "Key 2 ·"] { #expect(plan.labels.filter { $0.text.hasPrefix(name) }.count == 1) }
-        #expect(plan.labels.contains { $0.text.hasSuffix("MISSING") })
-    }
 }

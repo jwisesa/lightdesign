@@ -54,6 +54,10 @@ struct ContentView: View {
                     }
                     .help("\(model.catalog.issues.count) catalog issues")
                 }
+                Button { model.exportPlan() } label: { Label("Export Floor Plan", systemImage: "map") }
+                    .help("Export floor plan and light schedule (⇧⌘E)")
+                Button { model.exportStill() } label: { Label("Export Still", systemImage: "camera") }
+                    .help("Export still with slate (⌥⌘E)").disabled(model.device == nil)
                 Button { model.undo() } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
                     .help("Undo (⌘Z)").disabled(!model.canUndo)
                 Button { model.undo(redo: true) } label: { Label("Redo", systemImage: "arrow.uturn.forward") }
