@@ -349,9 +349,21 @@ public enum Gizmo {
 
     private static func wrap(_ deg: Double) -> Double { deg - 360 * (deg / 360).rounded() }
 
+    /// Where a ring's knob sits: on the ring, in the direction the light or camera points.
+    public static func knob(_ i: Int, _ s: Selection, _ doc: SceneDocument, length: Double) -> SIMD3<Double>? {
+        let aim: (yaw: Double, tilt: Double)
+        switch s {
+        case .camera: aim = (doc.camera.yawDeg, doc.camera.pitchDeg)
+        case .light(let id): guard let l = doc.lights.first(where: { $0.id == id }) else { return nil }; aim = (l.yawDeg, l.tiltDeg)
+        default: return nil
+        }
+        guard let o = origin(s, doc), i < 2 else { return nil }
+        return o + ViewMath.forward(yawDeg: aim.yaw, tiltDeg: i == 0 ? 0 : aim.tilt) * (length * 0.8)
+    }
+
     /// The document after dragging `h` from one ray to another, computed from the document at drag start.
     public static func drag(_ h: GizmoHandle, _ s: Selection, from a: Ray, to b: Ray, start: SceneDocument, snap on: Bool,
-                            catalog: Catalog = Catalog()) -> SceneDocument {
+                            radius: Double = 1, catalog: Catalog = Catalog()) -> SceneDocument {
         guard let o = origin(s, start) else { return start }
         let d = direction(h, s, start)
         var doc = start
@@ -386,9 +398,16 @@ public enum Gizmo {
                 $0.z = snapped(o.z + p1.z - p0.z, moveStep)
             }
         case .ring(let i):
-            guard let p0 = planeHit(a, point: o, normal: d), let p1 = planeHit(b, point: o, normal: d) else { return start }
-            let u = p0 - o, v = p1 - o
-            let turn = atan2(simd_dot(simd_cross(u, v), d), simd_dot(u, v)) * 180 / .pi
+            let turn: Double
+            if abs(simd_dot(a.direction, d)) < 0.25 {
+                // Ring seen edge on (pan from the front, tilt from the top): drag along it, one radius = one radian.
+                guard let p0 = planeHit(a, point: o, normal: a.direction), let p1 = planeHit(b, point: o, normal: a.direction) else { return start }
+                turn = simd_dot(p1 - p0, simd_normalize(simd_cross(a.direction, d))) / max(radius, 1e-3) * 180 / .pi
+            } else {
+                guard let p0 = planeHit(a, point: o, normal: d), let p1 = planeHit(b, point: o, normal: d) else { return start }
+                let u = p0 - o, v = p1 - o
+                turn = atan2(simd_dot(simd_cross(u, v), d), simd_dot(u, v)) * 180 / .pi
+            }
             func turned(_ value: Double) -> Double {
                 let next = snapped(wrap(value + turn), angleStep)
                 return i == 1 ? min(max(wrap(value + turn), -90), 90).rounded(toStep: on ? angleStep : nil) : next

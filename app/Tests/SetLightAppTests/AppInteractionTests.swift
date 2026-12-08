@@ -151,4 +151,47 @@ final class FakeDrag: NSObject, NSDraggingInfo {
             }
         }
     }
+
+    /// On E, dragging a ring's knob in the third eye pans and tilts lights and camera, also from the top and front views.
+    @Test func ringsPanAndTilt() async throws {
+        let model = makeModel()
+        model.tool = .rotate
+        let w = try await host(ThirdEyeView(model: model), width: 1100, height: 800)
+        defer { w.orderOut(nil) }
+        let eye = try #require(views(w.contentView!).compactMap { $0 as? ViewportView }.first)
+        let size = eye.bounds.size
+        let light = try #require(model.document.lights.first?.id)
+        let home = model.document.orbit
+        for orbit in [home, Navigate.preset(home, .top), Navigate.preset(home, .front)] {
+            model.document.orbit = orbit
+            for selection in [Selection.camera, .light(light)] {
+                model.selection = selection
+                for ring in 0...1 {
+                    let doc = model.document
+                    let m = ViewMath.orbit(doc.orbit, aspect: size.width / size.height)
+                    let o = try #require(Gizmo.origin(selection, doc))
+                    let length = 80 * ViewMath.metresPerPoint(at: o, view: m.view, proj: m.proj, size: size)
+                    let knob = try #require(Gizmo.knob(ring, selection, doc, length: length))
+                    let from = try #require(ViewMath.project(knob, view: m.view, proj: m.proj, size: size))
+                    try await Task.sleep(for: .milliseconds(100))   // handlers follow the selection
+                    func angles() -> [Double] {
+                        let d = model.document
+                        if selection == .camera { return [d.camera.yawDeg, d.camera.pitchDeg] }
+                        return [d.lights[0].yawDeg, d.lights[0].tiltDeg]
+                    }
+                    let before = angles()
+                    eye.onDown?(from, 0, [])
+                    // two directions: along an edge-on ring only one of them moves it
+                    let to = CGPoint(x: from.x + 25, y: from.y + 25)
+                    eye.onDrag?(CGSize(width: 25, height: 25), to, [])
+                    let grabbed = model.activeHandle
+                    _ = eye.onUp?(to)
+                    // knobs can sit on top of each other end on; then the other ring is the one grabbed
+                    guard case .ring(let got) = grabbed else { Issue.record("no ring under the knob \(ring)"); continue }
+                    #expect(angles() != before || got != ring, "ring \(ring) did not turn")
+                    if angles() != before { model.undo() }
+                }
+            }
+        }
+    }
 }

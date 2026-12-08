@@ -50,6 +50,11 @@ struct ThirdEyeView: View {
 
     private var viewControls: some View {
         HStack(spacing: 8) {
+            Picker("Gizmo", selection: $model.tool) {
+                Text("Move (W)").tag(GizmoTool.move)
+                Text("Pan/Tilt (E)").tag(GizmoTool.rotate)
+            }
+            .pickerStyle(.segmented).labelsHidden().fixedSize()
             ForEach(ViewPreset.allCases, id: \.self) { preset in
                 Button(preset.rawValue) { model.document.orbit = Navigate.preset(model.document.orbit, preset) }
             }
@@ -96,9 +101,30 @@ struct ThirdEyeView: View {
         }
     }
 
+    private func ringRadius(_ s: Selection, _ doc: SceneDocument, _ size: CGSize) -> Double {
+        let m = matrices(size)
+        return Gizmo.origin(s, doc).map { 64 * ViewMath.metresPerPoint(at: $0, view: m.view, proj: m.proj, size: size) } ?? 1
+    }
+
+    /// PAN and TILT knobs with their angles, where the light or camera points.
+    private func knobs(_ size: CGSize) -> [(name: String, at: CGPoint, ring: Int)] {
+        guard model.tool == .rotate, let s = model.selection, !model.shown.isHidden(s) else { return [] }
+        let doc = model.shown, length = ringRadius(s, doc, size) / 0.8
+        let angles: (Double, Double)? = switch s {
+        case .camera: (doc.camera.yawDeg, doc.camera.pitchDeg)
+        case .light(let id): doc.lights.first { $0.id == id }.map { ($0.yawDeg, $0.tiltDeg) }
+        default: nil
+        }
+        guard let angles else { return [] }
+        return [("PAN \(num(angles.0, 0))°", 0), ("TILT \(num(angles.1, 0))°", 1)].compactMap { name, ring in
+            Gizmo.knob(ring, s, doc, length: length).flatMap { screen($0, size) }.map { (name, $0, ring) }
+        }
+    }
+
     private func gizmo(_ size: CGSize) -> some View {
         let lines = handleLines(size)
         let active = model.activeHandle
+        let knobs = knobs(size)
         return Canvas { context, _ in
             for (handle, points) in lines where points.count > 1 {
                 let axis: Int = switch handle {
@@ -116,6 +142,11 @@ struct ThirdEyeView: View {
                     if case .axis = handle { context.fill(Path(ellipseIn: tip), with: .color(color)) }
                     if case .scale = handle { context.fill(Path(tip), with: .color(color)) }
                 }
+            }
+            for knob in knobs {
+                let color = active == .ring(knob.ring) ? Color.yellow : knob.ring == 0 ? .green : .red
+                context.fill(Path(ellipseIn: CGRect(x: knob.at.x - 6, y: knob.at.y - 6, width: 12, height: 12)), with: .color(color))
+                context.draw(Text(knob.name).font(.caption.bold()).foregroundStyle(color), at: CGPoint(x: knob.at.x, y: knob.at.y + 14))
             }
         }
         .allowsHitTesting(false)
@@ -256,7 +287,7 @@ struct ThirdEyeView: View {
         switch press.mode {
         case .gizmo(let handle, let selection, let from, let start):
             var next = Gizmo.drag(handle, selection, from: from, to: ray(p, size), start: start,
-                                  snap: model.snapping != flags.contains(.command), catalog: model.catalog)
+                                  snap: model.snapping != flags.contains(.command), radius: ringRadius(selection, start, size), catalog: model.catalog)
             (next.orbit, next.falseColor) = (model.document.orbit, model.document.falseColor)
             model.live = next
         case .orbit:
