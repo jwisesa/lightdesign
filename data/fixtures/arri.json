@@ -552,7 +552,7 @@
   "source_url": "https://www.arri.com/resource/blob/391502/4f26499f05048f435e210b256fddfaf6/omnibar-photometrics-data-data.jpg",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official ARRI Omnibar photometrics graphic, 1 m rows. Size (printed 'L x 44.6 x 40 mm', stored L, 40, 44.6) and weight 1.3 kg without optics from https://www.arri.com/en/lighting/led-linear-lights/omnibar/omnibar-tech-data-downloads."
+  "source_note": "Official ARRI Omnibar photometrics graphic, 1 m rows. Size (printed 'L x 44.6 x 40 mm', stored in that order) and weight 1.3 kg without optics from https://www.arri.com/en/lighting/led-linear-lights/omnibar/omnibar-tech-data-downloads."
  },
  {
   "id": "arri-omnibar-4",
@@ -634,7 +634,7 @@
   "source_url": "https://www.arri.com/resource/blob/391502/4f26499f05048f435e210b256fddfaf6/omnibar-photometrics-data-data.jpg",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "source_note": "Official ARRI Omnibar photometrics graphic, 1 m rows. Size (printed 'L x 44.6 x 40 mm', stored L, 40, 44.6) and weight 2.3 kg without optics from https://www.arri.com/en/lighting/led-linear-lights/omnibar/omnibar-tech-data-downloads."
+  "source_note": "Official ARRI Omnibar photometrics graphic, 1 m rows. Size (printed 'L x 44.6 x 40 mm', stored in that order) and weight 2.3 kg without optics from https://www.arri.com/en/lighting/led-linear-lights/omnibar/omnibar-tech-data-downloads."
  },
  {
   "id": "arri-m8",
