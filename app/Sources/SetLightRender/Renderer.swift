@@ -1,0 +1,383 @@
+import CoreGraphics
+import Foundation
+import Metal
+import MetalKit
+import SetLightCore
+import simd
+
+public enum RendererError: Error { case allocation, gpu(String), export(String) }
+
+private struct FrameUniforms { var view, viewProj: simd_float4x4; var eye, info: SIMD4<Float> }
+struct ItemUniforms { var model, normal: simd_float4x4; var color, info: SIMD4<Float> }
+private struct LightUniforms { var shadowVP: simd_float4x4; var pos, dir, intensity, params, shadow: SIMD4<Float> }
+
+/// A mesh uploaded for drawing.
+struct Draw {
+    var item: DrawItem; var p, n, i: MTLBuffer; var u: ItemUniforms
+    var uv: MTLBuffer? = nil; var albedo: MTLTexture? = nil; var normalMap: MTLTexture? = nil
+}
+
+/// Everything the passes need; tests build it directly.
+struct FrameInput {
+    var items: [DrawItem] = []
+    var draws: [Draw]? = nil   // already uploaded `items`
+    var lights: [RenderLight]
+    var view: simd_float4x4
+    var proj: simd_float4x4
+    var kind: ViewKind
+    var exposure: Float
+    var cocInfinityPx: Float = 0   // blur diameter at infinity; 0 = no depth of field
+    var focusM: Float = 1
+    var falseColor = false
+    var room: Room? = nil             // nil = no bounce
+    var bounceKey: BounceKey? = nil   // nil = recompute every frame
+}
+
+@MainActor
+public final class Renderer {
+    private let device: MTLDevice
+    private let queue: MTLCommandQueue
+    private let scenePipeline: MTLRenderPipelineState
+    private var textures: [URL: MTLTexture] = [:]   // ponytail: never evicted; 4 characters are ~350 MB at worst
+    private let depthState: MTLDepthStencilState
+    private let shadows: ShadowMaps
+    private let post: PostProcess
+    private var targets: [ViewKind: (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture)] = [:]
+    private static let samples = 4
+    let bounce: Bounce
+    // Building and uploading meshes is the main CPU cost; a light drag rebuilds only that light.
+    private struct StaticKey: Equatable { var room: Room; var character: Mannequin; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset] }
+    private var staticDraws: (key: StaticKey, draws: [Draw])?
+    private var lightDraws: [UUID: (light: LightInstance, draws: [Draw])] = [:]
+
+    /// False while bounce light is still iterating: draw again.
+    public var bounceConverged: Bool { bounce.converged }
+
+    /// Indirect lux on a surface at `at` facing `normal`, from the last frame drawn.
+    public func bounceLux(at p: SIMD3<Double>, normal n: SIMD3<Double>) -> Double {
+        let e = Radiosity.gather(p: SIMD3<Float>(p), n: simd_normalize(SIMD3<Float>(n)), patches: bounce.patches, M: bounce.M)
+        return Double(simd_dot(e, [0.2126, 0.7152, 0.0722]))
+    }
+
+    public init(device: MTLDevice) throws {
+        self.device = device
+        guard let queue = device.makeCommandQueue() else { throw RendererError.allocation }
+        self.queue = queue
+        let library = try device.makeLibrary(source: Shaders.source, options: nil)
+        let d = MTLRenderPipelineDescriptor()
+        d.vertexFunction = library.makeFunction(name: "sceneVertex")
+        d.fragmentFunction = library.makeFunction(name: "sceneFragment")
+        d.colorAttachments[0].pixelFormat = .rgba16Float
+        d.depthAttachmentPixelFormat = .depth32Float
+        d.rasterSampleCount = Self.samples
+        scenePipeline = try device.makeRenderPipelineState(descriptor: d)
+        let ds = MTLDepthStencilDescriptor()
+        ds.depthCompareFunction = .lessEqual
+        ds.isDepthWriteEnabled = true
+        guard let depthState = device.makeDepthStencilState(descriptor: ds) else { throw RendererError.allocation }
+        self.depthState = depthState
+        shadows = try ShadowMaps(device: device, library: library)
+        post = PostProcess(device: device, library: library)
+        bounce = try Bounce(device: device, queue: queue, library: library)
+    }
+
+    public func draw(_ s: SceneDocument, _ c: Catalog, view: ViewKind, into: MTLRenderPassDescriptor,
+                     size: CGSize, commandBuffer: MTLCommandBuffer) {
+        let rect = Self.imageRect(s, c, view: view, width: Int(size.width), height: Int(size.height))
+        encode(input(s, c, view: view, rect: rect), rect: rect, into: into, linear: false, commandBuffer: commandBuffer)
+    }
+
+    public func renderImage(_ s: SceneDocument, _ c: Catalog, view: ViewKind, width: Int, height: Int) throws -> CGImage {
+        let rect = Self.imageRect(s, c, view: view, width: width, height: height)
+        return try image(input(s, c, view: view, rect: rect), rect: rect, width: width, height: height)
+    }
+
+    /// HDR after exposure and depth of field, before tone mapping. Row-major, top row first.
+    public func renderLinear(_ s: SceneDocument, _ c: Catalog, view: ViewKind, width: Int, height: Int) throws -> [SIMD4<Float>] {
+        let rect = Self.imageRect(s, c, view: view, width: width, height: height)
+        return try linear(input(s, c, view: view, rect: rect), rect: rect, width: width, height: height)
+    }
+
+    // MARK: Scene -> frame input
+
+    static func sensor(_ s: SceneDocument, _ c: Catalog) -> SensorMode {
+        let body = c.cameras.first { $0.id == s.camera.bodyId } ?? c.cameras.first
+        return body?.modes.first { $0.name == s.camera.sensorMode } ?? body?.modes.first
+            ?? SensorMode(name: "assumed full frame", widthMm: 36, heightMm: 24)
+    }
+
+    /// The monitor is letterboxed to the sensor mode's aspect; the third eye fills the target.
+    static func imageRect(_ s: SceneDocument, _ c: Catalog, view: ViewKind, width: Int, height: Int) -> (x: Int, y: Int, w: Int, h: Int) {
+        let width = max(1, width), height = max(1, height)
+        guard view == .monitor else { return (0, 0, width, height) }
+        let m = sensor(s, c), aspect = m.widthMm / m.heightMm
+        var w = width, h = Int((Double(width) / aspect).rounded())
+        if h > height { h = height; w = Int((Double(height) * aspect).rounded()) }
+        w = max(1, min(w, width)); h = max(1, min(h, height))
+        return ((width - w) / 2, (height - h) / 2, w, h)
+    }
+
+    private func input(_ s: SceneDocument, _ c: Catalog, view: ViewKind, rect: (x: Int, y: Int, w: Int, h: Int)) -> FrameInput {
+        let aspect = Double(rect.w) / Double(rect.h)
+        let key = StaticKey(room: s.room, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters)
+        if staticDraws?.key.fixtures != c.fixtures { lightDraws = [:] }
+        if staticDraws?.key != key { staticDraws = (key, upload(SceneMeshes.build(static: s, c))) }
+        var draws = staticDraws?.draws ?? []
+        var kept: [UUID: (light: LightInstance, draws: [Draw])] = [:]
+        for l in s.lights {
+            let entry = lightDraws[l.id].flatMap { $0.light == l ? $0 : nil } ?? (light: l, draws: upload(SceneMeshes.build(light: l, c)))
+            kept[l.id] = entry
+            draws += entry.draws
+        }
+        lightDraws = kept
+        let lights = Photometry.renderLights(s, c)
+        let room = s.bounce ?? true ? s.room : nil
+        let bounceKey = BounceKey(room: s.room, character: s.character, lights: s.lights, fixtures: c.fixtures,
+                                  characters: c.characters)
+        if view == .thirdEye {
+            let m = ViewMath.orbit(s.orbit, aspect: aspect)
+            // fixed viewing exposure: T4, 1/50 s, ISO 800
+            return FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
+                              exposure: Float(Exposure.scale(tStop: 4, shutterS: 0.02, iso: 800)), room: room, bounceKey: bounceKey)
+        }
+        let mode = Self.sensor(s, c), cam = s.camera
+        let m = ViewMath.camera(cam, sensor: mode, aspect: aspect)
+        let shutter = Exposure.shutterSeconds(angleDeg: cam.shutterAngleDeg, fps: cam.fps)
+        // thin lens: coc(d) = coc(infinity) * |1 - focus/d|
+        let coc = Optics.cocPixels(depthM: 1e7, camera: cam, sensor: mode, imageWidthPx: rect.w)
+        return FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
+                          exposure: Float(Exposure.scale(tStop: cam.tStop, shutterS: shutter, iso: cam.iso)),
+                          cocInfinityPx: coc.isFinite ? Float(coc) : 0, focusM: Float(cam.focusM), falseColor: s.falseColor,
+                          room: room, bounceKey: bounceKey)
+    }
+
+    private func upload(_ items: [DrawItem]) -> [Draw] {
+        items.compactMap { item -> Draw? in
+            let mesh = item.mesh
+            guard !mesh.indices.isEmpty, !mesh.positions.isEmpty,
+                  let p = buffer(mesh.positions),
+                  let n = buffer(mesh.normals.count == mesh.positions.count ? mesh.normals : mesh.positions.map { _ in [0, 1, 0] }),
+                  let i = device.makeBuffer(bytes: mesh.indices, length: mesh.indices.count * 4) else { return nil }
+            let color: SIMD3<Float>, type: Float
+            switch item.material {
+            case .diffuse(let a): color = a; type = 0
+            case .emissive(let nits, let rgb): color = rgb * nits; type = 1
+            case .overlay(let rgb): color = rgb; type = 2
+            }
+            let m = item.transform
+            let normal = abs(m.determinant) > 1e-12 ? m.inverse.transpose : m
+            var d = Draw(item: item, p: p, n: n, i: i, u: ItemUniforms(model: m, normal: normal, color: SIMD4(color, 1), info: [type, 0, 0, 0]))
+            // an unreadable texture leaves the surface plain grey rather than white
+            if let maps = item.maps {
+                if mesh.uvs.count == mesh.positions.count, let albedo = texture(maps.albedo, srgb: true), let uv = buffer(mesh.uvs) {
+                    d.uv = uv
+                    d.albedo = albedo
+                    d.normalMap = maps.normal.flatMap { texture($0, srgb: false) }
+                    d.u.info.z = maps.alpha ? 2 : 1
+                    d.u.info.w = d.normalMap == nil ? 0 : 1
+                } else {
+                    d.u.color = [0.18, 0.18, 0.18, 1]
+                }
+            }
+            return d
+        }
+    }
+
+    private func texture(_ url: URL, srgb: Bool) -> MTLTexture? {
+        if let t = textures[url] { return t }
+        let t = try? MTKTextureLoader(device: device).newTexture(URL: url, options: [
+            .SRGB: srgb, .generateMipmaps: true, .origin: MTKTextureLoader.Origin.topLeft,
+            .textureStorageMode: MTLStorageMode.private.rawValue, .textureUsage: MTLTextureUsage.shaderRead.rawValue,
+        ])
+        textures[url] = t
+        return t
+    }
+
+    private func buffer<T: BitwiseCopyable>(_ v: [T]) -> MTLBuffer? {
+        device.makeBuffer(bytes: v, length: v.count * MemoryLayout<T>.stride)
+    }
+
+    // MARK: Offscreen
+
+    func image(_ input: FrameInput, rect: (x: Int, y: Int, w: Int, h: Int), width: Int, height: Int) throws -> CGImage {
+        let bytes: [UInt8] = try offscreen(input, rect: rect, width: width, height: height, format: .rgba8Unorm, linear: false)
+        guard let provider = CGDataProvider(data: Data(bytes) as CFData),
+              let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let img = CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4,
+                                space: space, bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+                                provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
+        else { throw RendererError.allocation }
+        return img
+    }
+
+    func linear(_ input: FrameInput, rect: (x: Int, y: Int, w: Int, h: Int), width: Int, height: Int) throws -> [SIMD4<Float>] {
+        let half: [SIMD4<Float16>] = try offscreen(input, rect: rect, width: width, height: height, format: .rgba16Float, linear: true)
+        return half.map { SIMD4<Float>(Float($0.x), Float($0.y), Float($0.z), Float($0.w)) }
+    }
+
+    private func offscreen<T>(_ input: FrameInput, rect: (x: Int, y: Int, w: Int, h: Int), width: Int, height: Int,
+                              format: MTLPixelFormat, linear: Bool) throws -> [T] {
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: format, width: width, height: height, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .shared
+        guard let tex = device.makeTexture(descriptor: d), let cb = queue.makeCommandBuffer() else { throw RendererError.allocation }
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = tex
+        encode(input, rect: rect, into: pass, linear: linear, full: true, commandBuffer: cb)
+        cb.commit()
+        cb.waitUntilCompleted()
+        if let e = cb.error { throw RendererError.gpu(e.localizedDescription) }
+        let rowBytes = width * (format == .rgba16Float ? 8 : 4)
+        let count = rowBytes * height / MemoryLayout<T>.stride
+        return [T](unsafeUninitializedCapacity: count) { buf, n in
+            tex.getBytes(buf.baseAddress!, bytesPerRow: rowBytes, from: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0)
+            n = count
+        }
+    }
+
+    // MARK: Passes
+
+    private func sceneTargets(_ kind: ViewKind, _ w: Int, _ h: Int) -> (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture)? {
+        if let t = targets[kind], t.resolve.width == w, t.resolve.height == h { return t }
+        func make(_ format: MTLPixelFormat, samples: Int, usage: MTLTextureUsage, storage: MTLStorageMode) -> MTLTexture? {
+            let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: format, width: w, height: h, mipmapped: false)
+            if samples > 1 { d.textureType = .type2DMultisample; d.sampleCount = samples }
+            d.usage = usage
+            d.storageMode = storage
+            return device.makeTexture(descriptor: d)
+        }
+        guard let msaa = make(.rgba16Float, samples: Self.samples, usage: .renderTarget, storage: .memoryless),
+              let resolve = make(.rgba16Float, samples: 1, usage: [.renderTarget, .shaderRead], storage: .private),
+              let depth = make(.depth32Float, samples: Self.samples, usage: .renderTarget, storage: .memoryless)
+        else { return nil }
+        targets[kind] = (msaa, resolve, depth)
+        return targets[kind]
+    }
+
+    private func encode(_ input: FrameInput, rect: (x: Int, y: Int, w: Int, h: Int), into: MTLRenderPassDescriptor,
+                        linear: Bool, full: Bool = false, commandBuffer cb: MTLCommandBuffer) {
+        guard let t = sceneTargets(input.kind, rect.w, rect.h) else { return }
+
+        let draws = input.draws ?? upload(input.items)
+
+        var slices = 0
+        var lights = input.lights.filter { $0.candela > 0 }.map { l -> LightUniforms in
+            var slice: Float = -1
+            if l.castsShadows && slices < ShadowMaps.maxLights { slice = Float(slices); slices += 1 }
+            let beam = max(1, l.beamDeg) * .pi / 180
+            let panel = l.kind == .panel
+            // penumbra: a quarter of the panel size (approximate); hard sources get a texel or so
+            let filter: Float = panel ? 0.25 * max(l.panelSizeM.x, l.panelSizeM.y) : 0.006
+            return LightUniforms(
+                shadowVP: ShadowMaps.viewProjection(l),
+                pos: SIMD4(l.position, panel ? 1 : 0),
+                dir: SIMD4(simd_normalize(l.direction), cos(min(.pi, 1.5 * beam))),
+                intensity: SIMD4(l.rgb * l.candela, 0),
+                params: [beam / 2, l.panelSizeM.x, l.panelSizeM.y, slice],
+                shadow: [filter, tan(ShadowMaps.halfFov(l)), 0, 0])
+        }
+
+        shadows.reserve(max(1, slices))
+        let lightCount = lights.count
+        if lights.isEmpty {   // the binding must exist even when the count is 0
+            lights = [LightUniforms(shadowVP: matrix_identity_float4x4, pos: .zero, dir: .zero, intensity: .zero, params: .zero, shadow: .zero)]
+        }
+        guard let lightBuffer = device.makeBuffer(bytes: lights, length: lights.count * MemoryLayout<LightUniforms>.stride) else { return }
+
+        var shadowed = false
+        if let room = input.room {
+            shadowed = bounce.update(room: room, key: input.bounceKey, draws: draws, lights: lightBuffer, lightCount: lightCount,
+                                     maps: shadows.texture, full: full) { encodeShadows(lights, draws, $0) }
+        } else {
+            bounce.disable()
+        }
+        // The bounce pass has already finished rendering these maps.
+        if !shadowed, !encodeShadows(lights, draws, cb) { return }
+
+        let third = input.kind == .thirdEye
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = t.msaa
+        pass.colorAttachments[0].resolveTexture = t.resolve
+        pass.colorAttachments[0].loadAction = .clear
+        pass.colorAttachments[0].storeAction = .multisampleResolve
+        // monitor alpha is depth (far); third eye background is a neutral grey
+        pass.colorAttachments[0].clearColor = third ? MTLClearColor(red: 0.018, green: 0.018, blue: 0.018, alpha: 1)
+                                                    : MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1000)
+        pass.depthAttachment.texture = t.depth
+        pass.depthAttachment.loadAction = .clear
+        pass.depthAttachment.clearDepth = 1
+        pass.depthAttachment.storeAction = .dontCare
+        guard let e = cb.makeRenderCommandEncoder(descriptor: pass) else { return }
+        e.setRenderPipelineState(scenePipeline)
+        e.setDepthStencilState(depthState)
+        let inv = input.view.inverse
+        var frame = FrameUniforms(view: input.view, viewProj: input.proj * input.view, eye: inv.columns.3,
+                                  info: [Float(lightCount), third ? 1 : 0, input.exposure, 0])
+        e.setVertexBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
+        e.setFragmentBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
+        e.setFragmentBuffer(lightBuffer, offset: 0, index: 4)
+        e.setFragmentTexture(shadows.texture, index: 0)
+        let indirect = input.room == nil ? nil : bounce.indirect
+        var next = 0   // receivers are packed in draw order
+        for d in draws {
+            var offset: Int?
+            if d.item.receivesBounce { offset = next; next += d.item.mesh.positions.count }
+            guard d.item.views.contains(input.kind) else { continue }
+            var u = d.u
+            if let indirect, let offset, (offset + d.item.mesh.positions.count) * 16 <= indirect.length {
+                u.info.y = 1
+                e.setVertexBuffer(indirect, offset: offset * 16, index: 5)
+            } else {
+                e.setVertexBuffer(d.p, offset: 0, index: 5)   // unread, but must be bound
+            }
+            e.setVertexBuffer(d.p, offset: 0, index: 0)
+            e.setVertexBuffer(d.n, offset: 0, index: 1)
+            e.setVertexBuffer(d.uv ?? d.p, offset: 0, index: 6)   // read only when textured
+            e.setFragmentTexture(d.albedo, index: 1)
+            e.setFragmentTexture(d.normalMap, index: 2)
+            e.setVertexBytes(&u, length: MemoryLayout<ItemUniforms>.stride, index: 3)
+            e.setFragmentBytes(&u, length: MemoryLayout<ItemUniforms>.stride, index: 3)
+            e.drawIndexedPrimitives(type: d.item.mesh.isLines ? .line : .triangle, indexCount: d.item.mesh.indices.count,
+                                    indexType: .uint32, indexBuffer: d.i, indexBufferOffset: 0)
+        }
+        e.endEncoding()
+
+        post.encode(PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)],
+                                 p: [input.exposure, input.cocInfinityPx, input.focusM, 0],
+                                 flags: [third ? 1 : 0, input.falseColor ? 1 : 0, linear ? 1 : 0, 1]),
+                    source: t.resolve, pass: into, commandBuffer: cb)
+    }
+
+    private func encodeShadows(_ lights: [LightUniforms], _ draws: [Draw], _ cb: MTLCommandBuffer) -> Bool {
+        for l in lights where l.params.w >= 0 {
+            let pass = MTLRenderPassDescriptor()
+            pass.depthAttachment.texture = shadows.texture
+            pass.depthAttachment.slice = Int(l.params.w)
+            pass.depthAttachment.loadAction = .clear
+            pass.depthAttachment.clearDepth = 1
+            pass.depthAttachment.storeAction = .store
+            guard let e = cb.makeRenderCommandEncoder(descriptor: pass) else { return false }
+            e.setDepthStencilState(depthState)
+            e.setDepthBias(1, slopeScale: 2, clamp: 0.01)
+            var vp = l.shadowVP
+            e.setVertexBytes(&vp, length: MemoryLayout<simd_float4x4>.stride, index: 2)
+            for d in draws where d.item.castsShadow && !d.item.mesh.isLines {
+                var u = d.u
+                // hair cards cut their shadow by opacity
+                if u.info.z > 1.5, let uv = d.uv {
+                    e.setRenderPipelineState(shadows.cutoutPipeline)
+                    e.setVertexBuffer(uv, offset: 0, index: 6)
+                    e.setFragmentTexture(d.albedo, index: 1)
+                } else {
+                    e.setRenderPipelineState(shadows.pipeline)
+                }
+                e.setVertexBuffer(d.p, offset: 0, index: 0)
+                e.setVertexBytes(&u, length: MemoryLayout<ItemUniforms>.stride, index: 3)
+                e.drawIndexedPrimitives(type: .triangle, indexCount: d.item.mesh.indices.count, indexType: .uint32,
+                                        indexBuffer: d.i, indexBufferOffset: 0)
+            }
+            e.endEncoding()
+        }
+        return true
+    }
+}

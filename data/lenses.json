@@ -1,0 +1,11 @@
+[
+  {
+    "id": "generic-prime-t2",
+    "name": "Generic prime set (T2.0)",
+    "focals_mm": [18, 25, 35, 50, 85, 135],
+    "t_stop": 2.0,
+    "f_stop": null,
+    "close_focus_m": null,
+    "status": "generic"
+  }
+]

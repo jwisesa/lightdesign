@@ -1,0 +1,5965 @@
+[
+ {
+  "id": "godox-mg6kr",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "MG6KR",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-d/MG6KR.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-mg6k",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "MG6K",
+  "kind": "cob",
+  "watts": 4300,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 41000,
+    "distance_m": 5,
+    "modifier": "MGR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   356,
+   378,
+   434
+  ],
+  "mount": "Godox G-mount",
+  "status": "current",
+  "source_url": "https://www.newsshooter.com/2025/05/01/godox-released-knowled-mg6k-brighter-than-6kw-hmi/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "godox-mg4kr",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "MG4KR",
+  "kind": "cob",
+  "watts": 3250,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 225100,
+    "distance_m": 3,
+    "modifier": "MGR20",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   356,
+   386,
+   378
+  ],
+  "mount": "Godox G-mount",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-e/MG4KR.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-mg4k",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "MG4K",
+  "kind": "cob",
+  "watts": 2300,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": null,
+  "photometry": [],
+  "size_mm": [
+   265,
+   339,
+   300
+  ],
+  "mount": "Godox G-mount",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-e/KNOWLED/MG4K.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-mg2400bi",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "MG2400Bi",
+  "kind": "cob",
+  "watts": 2900,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   409,
+   385,
+   356
+  ],
+  "mount": "Godox G-mount",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/MG2400Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-mg1200r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "MG1200R",
+  "kind": "cob",
+  "watts": 1600,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 21300,
+    "distance_m": 3,
+    "modifier": "included 45° reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 56500,
+    "distance_m": 3,
+    "modifier": "GF14 Fresnel",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   400,
+   589,
+   339
+  ],
+  "mount": "Godox G-mount",
+  "status": "current",
+  "source_url": "https://www.newsshooter.com/2024/08/19/godox-knowled-mg1200r-rgb-led-monolight/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "godox-mg1200bi",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "MG1200Bi",
+  "kind": "cob",
+  "watts": 1400,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 86100,
+    "distance_m": 3,
+    "modifier": "Fresnel lens",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   378,
+   579,
+   354
+  ],
+  "mount": "Godox G-mount",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/MG1200Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-m1000r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "M1000R",
+  "kind": "cob",
+  "watts": 1150,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   198,
+   188,
+   369
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/M1000R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-m600r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "M600R",
+  "kind": "cob",
+  "watts": 720,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   317,
+   501,
+   347
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/KNOWLED/M600R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-m600bi-pro",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "M600Bi Pro",
+  "kind": "cob",
+  "watts": 650,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 17000,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 18300,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 19800,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 21400,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 22000,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2040,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 2180,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2350,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2540,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2640,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 762,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 819,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 888,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 956,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 996,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 13300,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 14300,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 15600,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 16800,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 17700,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 4670,
+    "distance_m": 5,
+    "modifier": "BR30 reflector",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 5010,
+    "distance_m": 5,
+    "modifier": "BR30 reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5200,
+    "distance_m": 5,
+    "modifier": "BR30 reflector",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 5890,
+    "distance_m": 5,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6180,
+    "distance_m": 5,
+    "modifier": "BR30 reflector",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2340,
+    "distance_m": 7,
+    "modifier": "BR30 reflector",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 2500,
+    "distance_m": 7,
+    "modifier": "BR30 reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2730,
+    "distance_m": 7,
+    "modifier": "BR30 reflector",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2950,
+    "distance_m": 7,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3080,
+    "distance_m": 7,
+    "modifier": "BR30 reflector",
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   174,
+   298,
+   177
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://stamos.com.gr/en/shop/photo-video/lighting/studio-lights/godox-knowled-m600bi-pro-650w-led-light-2800-6500k-bowens-mount",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "godox-m600bi",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "M600Bi",
+  "kind": "cob",
+  "watts": 730,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 17500,
+    "distance_m": 3,
+    "modifier": "reflector",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 40100,
+    "distance_m": 3,
+    "modifier": "FLS10 Fresnel",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   481,
+   243,
+   153
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/M600Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-m600d",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "M600D",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 15700,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 46400,
+    "distance_m": 3,
+    "modifier": "FLS10 Fresnel",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   243,
+   153,
+   447
+  ],
+  "mount": "Bowens",
+  "status": "discontinued",
+  "source_url": "https://www.cined.com/godox-knowled-m600d-powerful-daylight-cob-light-announced/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "godox-m300r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "M300R",
+  "kind": "cob",
+  "watts": 460,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 101000,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   180,
+   244,
+   156
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-e/KNOWLED/M300R.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-m200d",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "M200D",
+  "kind": "cob",
+  "watts": 230,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   425,
+   232,
+   142
+  ],
+  "mount": "Bowens",
+  "status": "discontinued",
+  "source_url": "https://www.knowled.com/product-b/1452.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-m200bi",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "M200Bi",
+  "kind": "cob",
+  "watts": 230,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   425,
+   232,
+   142
+  ],
+  "mount": "Bowens",
+  "status": "discontinued",
+  "source_url": "https://www.knowled.com/product-b/1452.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-m300d",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "M300D",
+  "kind": "cob",
+  "watts": 330,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   425,
+   232,
+   142
+  ],
+  "mount": "Bowens",
+  "status": "discontinued",
+  "source_url": "https://www.knowled.com/product-b/1452.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-m300bi",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "M300Bi",
+  "kind": "cob",
+  "watts": 360,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   425,
+   232,
+   142
+  ],
+  "mount": "Bowens",
+  "status": "discontinued",
+  "source_url": "https://www.knowled.com/product-b/1452.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ms60bi",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "MS60Bi",
+  "kind": "cob",
+  "watts": 60,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   77,
+   77,
+   91
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/MS60R-MS60Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ms60r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "MS60R",
+  "kind": "cob",
+  "watts": 60,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   77,
+   77,
+   91
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/MS60R-MS60Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-p600r-hard-p4",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "P600R Hard P4",
+  "kind": "panel",
+  "watts": 700,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   431,
+   151,
+   385
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-e/P600R-Hard-P4-P1200R-Hard-P8.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-p1200r-hard-p8",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "P1200R Hard P8",
+  "kind": "panel",
+  "watts": 1400,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   737,
+   151,
+   385
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-e/P600R-Hard-P4-P1200R-Hard-P8.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-p300r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "P300R",
+  "kind": "panel",
+  "watts": 350,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 1490,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 689,
+    "distance_m": 5,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 434,
+    "distance_m": 7,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 302,
+    "distance_m": 9,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1620,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 748,
+    "distance_m": 5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 470,
+    "distance_m": 7,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 327,
+    "distance_m": 9,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   563,
+   498,
+   155
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.knowled.com/product-b/P300R-P600R.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-p600r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "P600R",
+  "kind": "panel",
+  "watts": 700,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 2970,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1360,
+    "distance_m": 5,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 836,
+    "distance_m": 7,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 562,
+    "distance_m": 9,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3230,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1470,
+    "distance_m": 5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 899,
+    "distance_m": 7,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 607,
+    "distance_m": 9,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   776,
+   567,
+   153
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.knowled.com/product-b/P300R-P600R.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-p1200r-hard-pro",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "P1200R Hard Pro",
+  "kind": "panel",
+  "watts": 1300,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   743,
+   386,
+   166
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-e/P1200R-Hard-PRO-P600R-Hard-PRO.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-p600r-hard-pro",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "P600R Hard Pro",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-e/P1200R-Hard-PRO-P600R-Hard-PRO.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-p600r-hard",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "P600R Hard",
+  "kind": "panel",
+  "watts": 700,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   496,
+   570,
+   119
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-a/P600RHard-P1200RHard.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-p1200r-hard",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "P1200R Hard",
+  "kind": "panel",
+  "watts": 1500,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   834,
+   606,
+   170
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-a/P600RHard-P1200RHard.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-p600bi-hard",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "P600Bi Hard",
+  "kind": "panel",
+  "watts": 650,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 93800,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   571,
+   499,
+   121
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-a/P600Bi-Hard.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-pl600-rf",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "PL600 RF",
+  "kind": "other",
+  "watts": 730,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   311,
+   312,
+   469
+  ],
+  "mount": "Flat Bowens",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-e/PL600RF-PL1200RF.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-pl1200-rf",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "PL1200 RF",
+  "kind": "other",
+  "watts": 1300,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   312,
+   391,
+   559
+  ],
+  "mount": "Flat Bowens",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-e/PL600RF-PL1200RF.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-am800r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "AM800R",
+  "kind": "mat",
+  "watts": 800,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.knowled.com/product-e/AM800R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-am1600r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "AM1600R",
+  "kind": "mat",
+  "watts": 1800,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.knowled.com/product-e/KNOWLED/AM1600R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-f100r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "F100R",
+  "kind": "mat",
+  "watts": 130,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   344,
+   636
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/F100R-F200R-F200SR-F400R-F800R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-f200r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "F200R",
+  "kind": "mat",
+  "watts": 250,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   637,
+   637
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/F100R-F200R-F200SR-F400R-F800R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-f200sr",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "F200SR",
+  "kind": "mat",
+  "watts": 250,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   344,
+   1220
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/F100R-F200R-F200SR-F400R-F800R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-f400r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "F400R",
+  "kind": "mat",
+  "watts": 460,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   637,
+   1221
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/F100R-F200R-F200SR-F400R-F800R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-f800r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "F800R",
+  "kind": "mat",
+  "watts": 900,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   1221,
+   1221
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/F100R-F200R-F200SR-F400R-F800R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-f200bi",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "F200Bi",
+  "kind": "mat",
+  "watts": 210,
+  "cct": [
+   2700,
+   8500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 6680,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 7340,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 8070,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 8300,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 8160,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 7700,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1910,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 2100,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2300,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2370,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2340,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2210,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 915,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 1000,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1100,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 1130,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1110,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1050,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   650,
+   631,
+   29
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-c/2564.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-f400bi",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "F400Bi",
+  "kind": "mat",
+  "watts": 410,
+  "cct": [
+   2700,
+   8500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 11500,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 12600,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 14200,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 14700,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 14300,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 13800,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 3550,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 3920,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4440,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 4610,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4520,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 4330,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1760,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 1940,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2190,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2280,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2230,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2130,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1209,
+   627,
+   23
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-c/2564.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-f600bi",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "F600Bi",
+  "kind": "mat",
+  "watts": 670,
+  "cct": [
+   2700,
+   8500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 16300,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 17400,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 19200,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 19900,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 19700,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 18800,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 5640,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 6020,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 6620,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 6830,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6740,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 6440,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2670,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 2860,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3130,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 3240,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3200,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 3050,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1060,
+    "distance_m": 5,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 1130,
+    "distance_m": 5,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1240,
+    "distance_m": 5,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 1280,
+    "distance_m": 5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1270,
+    "distance_m": 5,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1210,
+    "distance_m": 5,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1210,
+   1210,
+   24
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-c/2564.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-tp2r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "TP2R",
+  "kind": "tube",
+  "watts": 26,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   47,
+   47,
+   600
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-c/TP2R-TP4R-TP8R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-tp4r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "TP4R",
+  "kind": "tube",
+  "watts": 47,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   47,
+   47,
+   1200
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-c/TP2R-TP4R-TP8R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-tp8r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "TP8R",
+  "kind": "tube",
+  "watts": 83,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   47,
+   47,
+   2300
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-c/TP2R-TP4R-TP8R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-c7r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "C7R",
+  "kind": "bulb",
+  "watts": 10,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 360,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   },
+   {
+    "lux": 101,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   73,
+   73,
+   136
+  ],
+  "mount": "E26/E27",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/C7R-C10R.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-c10r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "C10R",
+  "kind": "bulb",
+  "watts": 12,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 470,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   },
+   {
+    "lux": 130,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   73,
+   73,
+   136
+  ],
+  "mount": "E26/E27",
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/C7R-C10R.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-c5r",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "C5R",
+  "kind": "other",
+  "watts": 5,
+  "cct": [
+   2500,
+   8500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 2000,
+    "distance_m": 0.3,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 760,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 200,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   106,
+   68,
+   18
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-a/C5R.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-at200bi",
+  "brand": "Godox",
+  "line": "Knowled",
+  "model": "AT200Bi",
+  "kind": "other",
+  "watts": 210,
+  "cct": [
+   2700,
+   8500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 1720,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 1860,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2160,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2230,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2210,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2150,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2050,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 549,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 599,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 692,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 712,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 704,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 685,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 654,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 267,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 290,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 343,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 353,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 349,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 339,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 325,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   280,
+   267,
+   1226
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.knowled.com/product-b/AT200Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-ml150-rf",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML150 RF",
+  "kind": "cob",
+  "watts": 165,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   91,
+   115,
+   91
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/ML150RF.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl200-rf",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL200 RF",
+  "kind": "cob",
+  "watts": 230,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   230,
+   260,
+   304
+  ],
+  "mount": "Flat Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/SL200RF-SL300RF.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl300-rf",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL300 RF",
+  "kind": "cob",
+  "watts": 330,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   230,
+   279,
+   332
+  ],
+  "mount": "Flat Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/SL200RF-SL300RF.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ml40bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML40Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   97,
+   46,
+   91
+  ],
+  "mount": "Godox mount",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LED/ML40Bi-ML40R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ml40r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML40R",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   97,
+   46,
+   91
+  ],
+  "mount": "Godox mount",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LED/ML40Bi-ML40R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-fl15bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "FL15Bi",
+  "kind": "other",
+  "watts": 15,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 25600,
+    "distance_m": 0.5,
+    "modifier": "zoom lens, spot",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   45,
+   36,
+   145
+  ],
+  "mount": "1/4\" thread / clip",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LED/FL15Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-rs100bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "RS100Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": "Godox S-mount",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LED/RS100Bi-RS100R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-rs100r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "RS100R",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": "Godox S-mount",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LED/RS100Bi-RS100R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ml80bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML80Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 29600,
+    "distance_m": 1,
+    "modifier": "ML-Z zoom reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   96,
+   91,
+   74
+  ],
+  "mount": "Godox mount",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LED/ML80Bi-ML150Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-ml150bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML150Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 61054,
+    "distance_m": 1,
+    "modifier": "ML-Z zoom reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   91,
+   115,
+   91
+  ],
+  "mount": "Godox mount",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LED/ML80Bi-ML150Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-ml100r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML100R",
+  "kind": "cob",
+  "watts": 110,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   122,
+   46,
+   110
+  ],
+  "mount": "Godox mount",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LED/ML100R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ml100bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML100Bi",
+  "kind": "cob",
+  "watts": 110,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   122,
+   110,
+   46
+  ],
+  "mount": "Godox mount",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/LED/ML100Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ml60ii-bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML60II Bi",
+  "kind": "cob",
+  "watts": 70,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   88,
+   92,
+   111
+  ],
+  "mount": "Godox mount",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/ML60IIBi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-rs60bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "RS60Bi",
+  "kind": "cob",
+  "watts": 60,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   77,
+   77,
+   91
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/RS60Bi-RS60R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-rs60r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "RS60R",
+  "kind": "cob",
+  "watts": 60,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   77,
+   77,
+   91
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/RS60Bi-RS60R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl150iii",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL150III",
+  "kind": "cob",
+  "watts": 160,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 73600,
+    "distance_m": 1,
+    "modifier": "reflector",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   340,
+   200,
+   160
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.co.za/product/godox-sl150iii/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "godox-sl150iiibi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL150IIIBi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/SLIII.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl200iii",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL200III",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/SLIII.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl200iiibi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL200IIIBi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/SLIII.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl300iii",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL300III",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/SLIII.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl300iiibi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL300IIIBi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/SLIII.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl60iid",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL60IID",
+  "kind": "cob",
+  "watts": 70,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 18600,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   140,
+   236,
+   215
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/SL60II.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-sl60iibi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL60IIBi",
+  "kind": "cob",
+  "watts": 75,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 25100,
+    "distance_m": 1,
+    "modifier": "standard reflector",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   140,
+   236,
+   215
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/SL60II.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-sl100d",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL100D",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/SL100D-SL100Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl100bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL100Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/SL100D-SL100Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl150r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL150R",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/LED-SL150R/SL300R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl300r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL300R",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/LED-SL150R/SL300R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sz300r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SZ300R",
+  "kind": "cob",
+  "watts": 330,
+  "cct": [
+   2500,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   354,
+   201,
+   378
+  ],
+  "mount": "U-bracket (yoke)",
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-a/SZ300R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-vl150ii",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "VL150II",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/VLII.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-vl200ii",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "VL200II",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/VLII.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-vl300ii",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "VL300II",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/VLII.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ul150ii",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "UL150II",
+  "kind": "cob",
+  "watts": 160,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   317,
+   218,
+   170
+  ],
+  "mount": "Bowens",
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-a/UL150II-UL150IIBi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ul150iibi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "UL150IIBi",
+  "kind": "cob",
+  "watts": 155,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   317,
+   218,
+   170
+  ],
+  "mount": "Bowens",
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-a/UL150II-UL150IIBi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sl60",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SL60",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/SL60.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-vl150",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "VL150",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/VL300-VL200-VL150.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-vl200",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "VL200",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/VL300-VL200-VL150.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-vl300",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "VL300",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/VL300-VL200-VL150.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sz150r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SZ150R",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/SZ150R-2.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sz200bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "SZ200Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/SZ200Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ml60bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML60Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/ML60Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ml60",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML60",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/ML60.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ml30",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML30",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/ML30-ML30Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ml30bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ML30Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/ML30-ML30Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ul150",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "UL150",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/UL150.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ul60",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "UL60",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/UL60-UL60Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ul60bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "UL60Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/UL60-UL60Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-s60",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "S60",
+  "kind": "fresnel",
+  "watts": 60,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   264,
+   107,
+   100
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/S60-S60Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-s60bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "S60Bi",
+  "kind": "fresnel",
+  "watts": 77,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 3010,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 2800,
+    "beam_deg": 55
+   },
+   {
+    "lux": 3710,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 55
+   },
+   {
+    "lux": 4310,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 4300,
+    "beam_deg": 55
+   },
+   {
+    "lux": 4340,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 4290,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 6500,
+    "beam_deg": 55
+   },
+   {
+    "lux": 761,
+    "distance_m": 2,
+    "modifier": "flood",
+    "cct": 2800,
+    "beam_deg": 55
+   },
+   {
+    "lux": 950,
+    "distance_m": 2,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 55
+   },
+   {
+    "lux": 1100,
+    "distance_m": 2,
+    "modifier": "flood",
+    "cct": 4300,
+    "beam_deg": 55
+   },
+   {
+    "lux": 1110,
+    "distance_m": 2,
+    "modifier": "flood",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 1100,
+    "distance_m": 2,
+    "modifier": "flood",
+    "cct": 6500,
+    "beam_deg": 55
+   },
+   {
+    "lux": 352,
+    "distance_m": 3,
+    "modifier": "flood",
+    "cct": 2800,
+    "beam_deg": 55
+   },
+   {
+    "lux": 436,
+    "distance_m": 3,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 55
+   },
+   {
+    "lux": 505,
+    "distance_m": 3,
+    "modifier": "flood",
+    "cct": 4300,
+    "beam_deg": 55
+   },
+   {
+    "lux": 509,
+    "distance_m": 3,
+    "modifier": "flood",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 504,
+    "distance_m": 3,
+    "modifier": "flood",
+    "cct": 6500,
+    "beam_deg": 55
+   },
+   {
+    "lux": 22400,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 2800,
+    "beam_deg": 6
+   },
+   {
+    "lux": 28000,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 6
+   },
+   {
+    "lux": 32700,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 4300,
+    "beam_deg": 6
+   },
+   {
+    "lux": 32900,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 5600,
+    "beam_deg": 6
+   },
+   {
+    "lux": 33200,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 6500,
+    "beam_deg": 6
+   },
+   {
+    "lux": 5920,
+    "distance_m": 2,
+    "modifier": "spot",
+    "cct": 2800,
+    "beam_deg": 6
+   },
+   {
+    "lux": 7430,
+    "distance_m": 2,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 6
+   },
+   {
+    "lux": 8690,
+    "distance_m": 2,
+    "modifier": "spot",
+    "cct": 4300,
+    "beam_deg": 6
+   },
+   {
+    "lux": 8770,
+    "distance_m": 2,
+    "modifier": "spot",
+    "cct": 5600,
+    "beam_deg": 6
+   },
+   {
+    "lux": 8690,
+    "distance_m": 2,
+    "modifier": "spot",
+    "cct": 6500,
+    "beam_deg": 6
+   },
+   {
+    "lux": 2740,
+    "distance_m": 3,
+    "modifier": "spot",
+    "cct": 2800,
+    "beam_deg": 6
+   },
+   {
+    "lux": 3410,
+    "distance_m": 3,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 6
+   },
+   {
+    "lux": 3970,
+    "distance_m": 3,
+    "modifier": "spot",
+    "cct": 4300,
+    "beam_deg": 6
+   },
+   {
+    "lux": 4000,
+    "distance_m": 3,
+    "modifier": "spot",
+    "cct": 5600,
+    "beam_deg": 6
+   },
+   {
+    "lux": 3960,
+    "distance_m": 3,
+    "modifier": "spot",
+    "cct": 6500,
+    "beam_deg": 6
+   }
+  ],
+  "size_mm": [
+   264,
+   107,
+   100
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/S60-S60Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-s30",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "S30",
+  "kind": "fresnel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/S30.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-le200r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LE200R",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 6710,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-le300r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LE300R",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 9020,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-le600r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LE600R",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 11900,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/LE200R-LE300R-LE600R.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-le200d",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LE200D",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LITEMONS/LE200D.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-le200bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LE200Bi",
+  "kind": "cob",
+  "watts": 220,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   158,
+   239,
+   262
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/LE200Bi-LE300Bi-LE600Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-le300bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LE300Bi",
+  "kind": "cob",
+  "watts": 315,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   158,
+   239,
+   262
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/LE200Bi-LE300Bi-LE600Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-le600bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LE600Bi",
+  "kind": "cob",
+  "watts": 610,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   272,
+   282,
+   397
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/LE200Bi-LE300Bi-LE600Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-la600bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LA600Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 212500,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Flat Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/LA600R-LA600Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-la600r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LA600R",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": "Flat Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/LA600R-LA600Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-la150r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LA150R",
+  "kind": "cob",
+  "watts": 165,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   231,
+   156,
+   238
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-la200r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LA200R",
+  "kind": "cob",
+  "watts": 220,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   231,
+   156,
+   238
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-la300r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LA300R",
+  "kind": "cob",
+  "watts": 330,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   231,
+   156,
+   238
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-la300bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LA300Bi",
+  "kind": "cob",
+  "watts": 330,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   231,
+   156,
+   238
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-la150d",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LA150D",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.godox.com/product-d/LA.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-la200d",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LA200D",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.godox.com/product-d/LA.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-la150bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LA150Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.godox.com/product-d/LA.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-la200bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LA200Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.godox.com/product-d/LA.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lc30d",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LC30D",
+  "kind": "cob",
+  "watts": 33,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   76,
+   76,
+   92
+  ],
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-b/LC30D-LC30Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lc30bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LC30Bi",
+  "kind": "cob",
+  "watts": 38,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   76,
+   76,
+   92
+  ],
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-b/LC30D-LC30Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-sr20r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "SR20R",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 1510,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   290,
+   40,
+   220
+  ],
+  "mount": "1/4\" thread",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/SR20R.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-lp800bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LP800Bi",
+  "kind": "panel",
+  "watts": 85,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   343,
+   66,
+   622
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/LP800Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-c30bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "C30Bi",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   133,
+   78,
+   26
+  ],
+  "mount": "1/4\" thread",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/C30Bi-C30R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-c30r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "C30R",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   133,
+   78,
+   26
+  ],
+  "mount": "1/4\" thread",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LITEMONS/C30Bi-C30R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lp400r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LP400R",
+  "kind": "panel",
+  "watts": 36,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   229,
+   201,
+   70
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/LP-Series.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lp400bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LP400Bi",
+  "kind": "panel",
+  "watts": 36,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   229,
+   201,
+   70
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/LP-Series.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lp600r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LP600R",
+  "kind": "panel",
+  "watts": 60,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   264,
+   201,
+   70
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/LP-Series.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lp600bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LP600Bi",
+  "kind": "panel",
+  "watts": 60,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   264,
+   201,
+   70
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/LP-Series.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lp1200r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LP1200R",
+  "kind": "panel",
+  "watts": 120,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   422,
+   360,
+   48
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/LP-Series.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lp1200bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LP1200Bi",
+  "kind": "panel",
+  "watts": 120,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   422,
+   360,
+   48
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/LP-Series.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led6r",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LED6R",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LED6R-LED6Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led6bi",
+  "brand": "Godox",
+  "line": "Litemons",
+  "model": "LED6Bi",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LED6R-LED6Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-f7-300r",
+  "brand": "Godox",
+  "line": "Godox Broadcast",
+  "model": "F7-300R",
+  "kind": "fresnel",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/F7-300R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-f7-120d",
+  "brand": "Godox",
+  "line": "Godox Broadcast",
+  "model": "F7-120D",
+  "kind": "fresnel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LED-F7-120.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-f7-120bi",
+  "brand": "Godox",
+  "line": "Godox Broadcast",
+  "model": "F7-120Bi",
+  "kind": "fresnel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LED-F7-120.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-dl330bi",
+  "brand": "Godox",
+  "line": "Godox Broadcast",
+  "model": "DL330Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/DL330Bi-DL625Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-dl625bi",
+  "brand": "Godox",
+  "line": "Godox Broadcast",
+  "model": "DL625Bi",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/DL330Bi-DL625Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-op200r",
+  "brand": "Godox",
+  "line": "Godox Broadcast",
+  "model": "OP200R",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/OP200R-OP200Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-op200bi",
+  "brand": "Godox",
+  "line": "Godox Broadcast",
+  "model": "OP200Bi",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/OP200R-OP200Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-p120d",
+  "brand": "Godox",
+  "line": "Godox Broadcast",
+  "model": "P120D",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LED-P120D-P120Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-p120bi",
+  "brand": "Godox",
+  "line": "Godox Broadcast",
+  "model": "P120Bi",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LED-P120D-P120Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-p200bi",
+  "brand": "Godox",
+  "line": "Godox Broadcast",
+  "model": "P200Bi",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/P200Bi.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-tl180",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "TL180",
+  "kind": "tube",
+  "watts": 55,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 776,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 672,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 687,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 729,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 895,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 253,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 234,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 240,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 254,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 312,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 145,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 125,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 128,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 136,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 167,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   51,
+   51,
+   1800
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/TL180.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-tl120",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "TL120",
+  "kind": "tube",
+  "watts": 30,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 659,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 610,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 666,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 685,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 769,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 202,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 187,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 205,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 210,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 234,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 101,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 93.3,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 102,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 104,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 117,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   48,
+   48,
+   1170
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-c/TL120.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-tl30",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "TL30",
+  "kind": "tube",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/TL30.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-tl60",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "TL60",
+  "kind": "tube",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/TL60.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lc500r-air",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LC500R Air",
+  "kind": "tube",
+  "watts": null,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 2630,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   77,
+   82,
+   770
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LED/LC500RAir-LR150Air.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-lr150-air",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LR150 Air",
+  "kind": "other",
+  "watts": null,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 1760,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   470,
+   90,
+   635
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LED/LC500RAir-LR150Air.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-lc1000bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LC1000Bi",
+  "kind": "tube",
+  "watts": 100,
+  "cct": [
+   2500,
+   8500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   56,
+   558,
+   48
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/LED/LC1000Bi-LC1000R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lc1000r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LC1000R",
+  "kind": "tube",
+  "watts": 100,
+  "cct": [
+   2500,
+   8500
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   56,
+   558,
+   48
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-b/LED/LC1000Bi-LC1000R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lc500-mini",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LC500 mini",
+  "kind": "tube",
+  "watts": 20,
+  "cct": [
+   2500,
+   8500
+  ],
+  "rgb": null,
+  "photometry": [],
+  "size_mm": [
+   43,
+   44,
+   457
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/LED-LC500mini.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lc500r-mini",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LC500R mini",
+  "kind": "tube",
+  "watts": 20,
+  "cct": [
+   2500,
+   8500
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   43,
+   44,
+   457
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/LED-LC500mini.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lc500r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LC500R",
+  "kind": "tube",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LC500R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lc500",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LC500",
+  "kind": "tube",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LC500.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-litewafer-up150r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LiteWafer UP150R",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 20400,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   354,
+   24,
+   680
+  ],
+  "mount": "V-mount battery plate",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/UP150R.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-fl100r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "FL100R",
+  "kind": "mat",
+  "watts": null,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   344,
+   636
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-fl200r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "FL200R",
+  "kind": "mat",
+  "watts": null,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   637,
+   637
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-fl200sr",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "FL200SR",
+  "kind": "mat",
+  "watts": null,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   344,
+   1220
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-p260c-pro",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "P260C Pro",
+  "kind": "panel",
+  "watts": 45,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   328,
+   323,
+   42
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/P260CPro.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-fh50bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "FH50Bi",
+  "kind": "panel",
+  "watts": 62,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   317,
+   311,
+   34
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/FH50Bi-FH50R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-fh50r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "FH50R",
+  "kind": "panel",
+  "watts": 62,
+  "cct": [
+   2500,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   317,
+   311,
+   34
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/FH50Bi-FH50R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ldx50bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LDX50Bi",
+  "kind": "panel",
+  "watts": 65,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   357,
+   305,
+   75
+  ],
+  "mount": "U-bracket (yoke)",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/2524.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ldx50r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LDX50R",
+  "kind": "panel",
+  "watts": 63,
+  "cct": [
+   2500,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   357,
+   305,
+   75
+  ],
+  "mount": "U-bracket (yoke)",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/2524.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ldx100bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LDX100Bi",
+  "kind": "panel",
+  "watts": 120,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   417,
+   468,
+   63
+  ],
+  "mount": "U-bracket (yoke)",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/2524.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ldx100r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LDX100R",
+  "kind": "panel",
+  "watts": 118,
+  "cct": [
+   2500,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   417,
+   468,
+   63
+  ],
+  "mount": "U-bracket (yoke)",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/2524.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led170ii",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LED170II",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LED170II-LED308II.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led308ii",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LED308II",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LED170II-LED308II.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led1000bi-ii",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LED1000Bi II",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LED1000BiII-LED1000DII.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led1000d-ii",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LED1000D II",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LED1000BiII-LED1000DII.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ledp260",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LEDP260",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LEDP260.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ledp120",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LEDP120",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LEDP120.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-fl60",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "FL60",
+  "kind": "mat",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-fl100",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "FL100",
+  "kind": "mat",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-fl150s",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "FL150S",
+  "kind": "mat",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-fl150r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "FL150R",
+  "kind": "mat",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ldp8d",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LDP8D",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/2387.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ldp8bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LDP8Bi",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/2387.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ldp18d",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LDP18D",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/2387.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ldp18bi",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LDP18Bi",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/2387.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ld75r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LD75R",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ld150r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LD150R",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ld150rs",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LD150Rs",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led500l",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LED500L",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/LED500L-LED500LR.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led500lr",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LED500LR",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/LED500L-LED500LR.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led36",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LED36",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led64",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LED64",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led126",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LED126",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-led170",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LED170",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-es30",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ES30",
+  "kind": "panel",
+  "watts": 35,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 1190,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 1510,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2280,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 1550,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1330,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 315,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 399,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 602,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 408,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 350,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 87.1,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 110,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 167,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 113,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 96.9,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   233,
+   233,
+   42
+  ],
+  "mount": "desk pole / stand",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/ES30.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "godox-es45",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "ES45",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/ES45-20.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-wt25d",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "WT25D",
+  "kind": "tube",
+  "watts": 24,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   57,
+   52,
+   250
+  ],
+  "mount": "1/4\" threads",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-wt40d",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "WT40D",
+  "kind": "tube",
+  "watts": 54,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   57,
+   52,
+   380
+  ],
+  "mount": "1/4\" threads",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-wt60d",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "WT60D",
+  "kind": "tube",
+  "watts": 70,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   57,
+   52,
+   640
+  ],
+  "mount": "1/4\" threads",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-wt25r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "WT25R",
+  "kind": "tube",
+  "watts": 20,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   57,
+   53,
+   250
+  ],
+  "mount": "1/4\" threads",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-wt40r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "WT40R",
+  "kind": "tube",
+  "watts": 55,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   57,
+   53,
+   380
+  ],
+  "mount": "1/4\" threads",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-wt60r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "WT60R",
+  "kind": "tube",
+  "watts": 77,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   57,
+   53,
+   640
+  ],
+  "mount": "1/4\" threads",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lt1",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LT1",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   37,
+   27,
+   48
+  ],
+  "mount": "hot shoe / magnetic",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-e/LT1.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ma5r",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "MA5R",
+  "kind": "other",
+  "watts": 5,
+  "cct": [
+   1800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   107,
+   68,
+   13
+  ],
+  "mount": "magnetic",
+  "status": "current",
+  "source_url": "https://www.godox.com/product-a/MA5R.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-r1",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "R1",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/R1.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-m1",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "M1",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/M1.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ledm32",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LEDM32",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LEDM32.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ledm150",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LEDM150",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LEDM150.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-cl10",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "CL10",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/CL10.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lr120",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LR120",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LR120-LR150.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lr150",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LR150",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LR120-LR150.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lr160",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LR160",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LR160.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-lr180",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "LR180",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/LR180.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-wl4b",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "WL4B",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/WL4B.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-wl8p",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "WL8P",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/WL8P.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ring72",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "RING72",
+  "kind": "other",
+  "watts": null,
+  "cct": null,
+  "rgb": null,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/RING72-5.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "godox-ring48",
+  "brand": "Godox",
+  "line": "Godox",
+  "model": "RING48",
+  "kind": "other",
+  "watts": null,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.godox.com/product-d/Ring48-15.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ }
+]

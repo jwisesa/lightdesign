@@ -1,0 +1,3015 @@
+[
+ {
+  "id": "arri-alexa-35",
+  "brand": "ARRI",
+  "model": "ALEXA 35",
+  "mount": "LPL",
+  "modes": [
+   {
+    "name": "4.6K 3:2 Open Gate",
+    "sensor_w_mm": 27.99,
+    "sensor_h_mm": 19.22,
+    "px_w": 4608,
+    "px_h": 3164
+   },
+   {
+    "name": "4.6K 16:9",
+    "sensor_w_mm": 28.0,
+    "sensor_h_mm": 15.7,
+    "px_w": 4608,
+    "px_h": 2592
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 17,
+  "log_curve": "LogC4",
+  "status": "current",
+  "source_url": "https://arri.com/en/camera-systems/live-cameras/alexa-35-live/alexa-35-live",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "arri-alexa-265",
+  "brand": "ARRI",
+  "model": "ALEXA 265",
+  "mount": "LPL",
+  "modes": [
+   {
+    "name": "6.5K Open Gate",
+    "sensor_w_mm": 54.12,
+    "sensor_h_mm": 25.58,
+    "px_w": 6560,
+    "px_h": 3100
+   },
+   {
+    "name": "5.1K 1.65:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 5120,
+    "px_h": 3100
+   },
+   {
+    "name": "4.5K LF 3:2",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4448,
+    "px_h": 3096
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 15,
+  "log_curve": "LogC4",
+  "status": "current",
+  "source_url": "https://www.arri.com/en/cine-systems/cine-cameras/alexa-265",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "arri-alexa-mini-lf",
+  "brand": "ARRI",
+  "model": "ALEXA Mini LF",
+  "mount": "LPL",
+  "modes": [
+   {
+    "name": "LF Open Gate",
+    "sensor_w_mm": 36.7,
+    "sensor_h_mm": 25.54,
+    "px_w": 4448,
+    "px_h": 3096
+   },
+   {
+    "name": "LF 16:9 UHD",
+    "sensor_w_mm": 31.68,
+    "sensor_h_mm": 17.82,
+    "px_w": 3840,
+    "px_h": 2160
+   },
+   {
+    "name": "LF 2.39:1",
+    "sensor_w_mm": 36.7,
+    "sensor_h_mm": 15.31,
+    "px_w": 4448,
+    "px_h": 1856
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "LogC3",
+  "status": null,
+  "source_url": "https://www.arri.com/en/learn-help/learn-help-camera-system/frequently-asked-questions/alexa-mini-lf-faq",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "arri-alexa-lf",
+  "brand": "ARRI",
+  "model": "ALEXA LF",
+  "mount": "LPL",
+  "modes": [
+   {
+    "name": "LF Open Gate",
+    "sensor_w_mm": 36.7,
+    "sensor_h_mm": 25.54,
+    "px_w": 4448,
+    "px_h": 3096
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "LogC3",
+  "status": null,
+  "source_url": "https://www.arri.com/en/learn-help/learn-help-camera-system/frequently-asked-questions/alexa-lf-faq",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "arri-alexa-mini",
+  "brand": "ARRI",
+  "model": "ALEXA Mini",
+  "mount": "PL",
+  "modes": [
+   {
+    "name": "Open Gate",
+    "sensor_w_mm": 28.25,
+    "sensor_h_mm": 18.17,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "LogC3",
+  "status": "discontinued",
+  "source_url": "https://www.arri.com/en/camera-systems/cameras/legacy-camera-systems/alexa-mini",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "arri-amira",
+  "brand": "ARRI",
+  "model": "AMIRA",
+  "mount": "PL",
+  "modes": [
+   {
+    "name": "AMIRA page sensor area",
+    "sensor_w_mm": 26.4,
+    "sensor_h_mm": 14.85,
+    "px_w": 3200,
+    "px_h": 1800
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "LogC3",
+  "status": null,
+  "source_url": "https://www.arri.com/en/camera-systems/cameras/amira",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "arri-alexa-sxt-w",
+  "brand": "ARRI",
+  "model": "ALEXA SXT W",
+  "mount": "PL",
+  "modes": [
+   {
+    "name": "Open Gate",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 3424,
+    "px_h": 2202
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "LogC3",
+  "status": "discontinued",
+  "source_url": "https://www.arri.com/en/camera-systems/cameras/legacy-camera-systems/alexa-sxt-w",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "arri-alexa-65",
+  "brand": "ARRI",
+  "model": "ALEXA 65",
+  "mount": "XPL",
+  "modes": [
+   {
+    "name": "Open Gate",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6560,
+    "px_h": 3100
+   }
+  ],
+  "base_iso": [
+   800
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": "LogC3",
+  "status": null,
+  "source_url": "https://www.arrirental.com/en/cameras/digital-65-mm-cameras/alexa-65",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "red-v-raptor-x-8k-vv",
+  "brand": "RED",
+  "model": "V-RAPTOR [X] 8K VV",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "8K 17:9",
+    "sensor_w_mm": 40.96,
+    "sensor_h_mm": 21.6,
+    "px_w": 8192,
+    "px_h": 4320
+   },
+   {
+    "name": "7K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 7168,
+    "px_h": 3780
+   },
+   {
+    "name": "6K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6144,
+    "px_h": 3240
+   },
+   {
+    "name": "5K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 5120,
+    "px_h": 2700
+   },
+   {
+    "name": "4K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   },
+   {
+    "name": "2K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 2048,
+    "px_h": 1080
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 17,
+  "log_curve": "Log3G10",
+  "status": "current",
+  "source_url": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+[X]+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "red-v-raptor-8k-s35",
+  "brand": "RED",
+  "model": "V-RAPTOR 8K S35",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "8K 17:9",
+    "sensor_w_mm": 26.21,
+    "sensor_h_mm": 13.82,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 17,
+  "log_curve": "Log3G10",
+  "status": null,
+  "source_url": "https://docs.red.com/955-0215/955-0215_V1.4_Rev-B%20RED%20PS,%20V-RAPTOR%208K%20S35%20Operation%20Guide/Content/C_TechSpecs/Specs_V-RAPTOR.htm",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "red-komodo-x",
+  "brand": "RED",
+  "model": "KOMODO-X",
+  "mount": "RF / Z",
+  "modes": [
+   {
+    "name": "6K 17:9",
+    "sensor_w_mm": 27.03,
+    "sensor_h_mm": 14.26,
+    "px_w": 6144,
+    "px_h": 3240
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 16.5,
+  "log_curve": "Log3G10",
+  "status": "current",
+  "source_url": "https://docs.red.com/955-0219/955-0219_V2.0%20Rev-B%20RED%20PS,%20KOMODO-X%20Operation%20Guide%20HTML/Content/C_TechSpecs/Specs_KOMODO-X.htm",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "red-komodo-6k",
+  "brand": "RED",
+  "model": "KOMODO 6K",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "6K 17:9",
+    "sensor_w_mm": 27.03,
+    "sensor_h_mm": 14.26,
+    "px_w": 6144,
+    "px_h": 3240
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 16,
+  "log_curve": "Log3G10",
+  "status": null,
+  "source_url": "https://docs.red.com/955-0190_v1.3/955-0190_v1.3_REV-1.1_1_RED_PS_KOMODO_Operation_Guide/Content/A_TechSpecs/Specs_KOMODO_6K.htm",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "red-dsmc2-monstro-8k-vv",
+  "brand": "RED",
+  "model": "DSMC2 MONSTRO 8K VV",
+  "mount": "DSMC2 interchangeable",
+  "modes": [
+   {
+    "name": "8K 17:9",
+    "sensor_w_mm": 40.96,
+    "sensor_h_mm": 21.6,
+    "px_w": 8192,
+    "px_h": 4320
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 17,
+  "log_curve": "Log3G10",
+  "status": "discontinued",
+  "source_url": "https://docs.red.com/955-0170/DSMC2MONSTROOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "red-dsmc2-helium-8k-s35",
+  "brand": "RED",
+  "model": "DSMC2 HELIUM 8K S35",
+  "mount": "DSMC2 interchangeable",
+  "modes": [
+   {
+    "name": "8K 17:9",
+    "sensor_w_mm": 29.9,
+    "sensor_h_mm": 15.77,
+    "px_w": 8192,
+    "px_h": 4320
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 16.5,
+  "log_curve": "Log3G10",
+  "status": "discontinued",
+  "source_url": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "red-dsmc2-gemini-5k-s35",
+  "brand": "RED",
+  "model": "DSMC2 GEMINI 5K S35",
+  "mount": "DSMC2 interchangeable",
+  "modes": [
+   {
+    "name": "5K Full Height",
+    "sensor_w_mm": 30.72,
+    "sensor_h_mm": 18.0,
+    "px_w": 5120,
+    "px_h": 3000
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 16.5,
+  "log_curve": "Log3G10",
+  "status": "discontinued",
+  "source_url": "https://docs.red.com/955-0172_v7.0/DSMC2GEMINIOperationGuide/Content/A_TechSpecs/Specs_DSMC2_GEMINI.htm",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "red-dsmc2-dragon-x-6k-s35",
+  "brand": "RED",
+  "model": "DSMC2 DRAGON-X 6K S35",
+  "mount": "DSMC2 interchangeable",
+  "modes": [
+   {
+    "name": "6K",
+    "sensor_w_mm": 30.7,
+    "sensor_h_mm": 15.8,
+    "px_w": 6144,
+    "px_h": 3160
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 16.5,
+  "log_curve": "Log3G10",
+  "status": "discontinued",
+  "source_url": "https://docs.red.com/955-0181_v7.4/DSMC2_DRAGONX_7_4/Content/A_TechSpecs/Specs_DSMC2_DRAGONX_6K.htm",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "sony-venice-2-8-6k",
+  "brand": "Sony",
+  "model": "VENICE 2 8.6K",
+  "mount": "PL / E",
+  "modes": [
+   {
+    "name": "8.6K 3:2",
+    "sensor_w_mm": 35.9,
+    "sensor_h_mm": 24.0,
+    "px_w": 8640,
+    "px_h": 5760
+   }
+  ],
+  "base_iso": [
+   800,
+   3200
+  ],
+  "dynamic_range_stops": 16,
+  "log_curve": "S-Log3",
+  "status": "current",
+  "source_url": "https://www.bhphotovideo.com/explora/video/hands-on-review/understanding-the-sony-venice-2",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-venice-2-6k",
+  "brand": "Sony",
+  "model": "VENICE 2 6K",
+  "mount": "PL / E",
+  "modes": [],
+  "base_iso": [
+   500,
+   2500
+  ],
+  "dynamic_range_stops": null,
+  "log_curve": "S-Log3",
+  "status": null,
+  "source_url": "https://www.bhphotovideo.com/explora/video/hands-on-review/understanding-the-sony-venice-2",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-venice-original-6k",
+  "brand": "Sony",
+  "model": "VENICE (original 6K)",
+  "mount": "PL / E",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "S-Log3",
+  "status": null,
+  "source_url": null,
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "sony-burano",
+  "brand": "Sony",
+  "model": "BURANO",
+  "mount": "PL / E",
+  "modes": [
+   {
+    "name": "8.6K 3:2",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 8640,
+    "px_h": 5760
+   }
+  ],
+  "base_iso": [
+   800,
+   3200
+  ],
+  "dynamic_range_stops": 16,
+  "log_curve": "S-Log3",
+  "status": "current",
+  "source_url": "https://www.newsshooter.com/2023/09/12/sony-burano-8k-variable-electronic-nd-af-ibis-for-25000-usd/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-fx9",
+  "brand": "Sony",
+  "model": "FX9",
+  "mount": "E",
+  "modes": [
+   {
+    "name": "FF 6K",
+    "sensor_w_mm": 35.7,
+    "sensor_h_mm": 18.8,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": [
+   800,
+   4000
+  ],
+  "dynamic_range_stops": 15,
+  "log_curve": "S-Log3",
+  "status": null,
+  "source_url": "https://www.bhphotovideo.com/explora/video/tips-and-solutions/sony-fx6-fx3-fx9-differences",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-fx6",
+  "brand": "Sony",
+  "model": "FX6",
+  "mount": "E",
+  "modes": [
+   {
+    "name": "Full frame",
+    "sensor_w_mm": 35.6,
+    "sensor_h_mm": 23.8,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": [
+   800,
+   12800
+  ],
+  "dynamic_range_stops": 15,
+  "log_curve": "S-Log3",
+  "status": "current",
+  "source_url": "https://en.wikipedia.org/wiki/Sony_FX6",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-fx3",
+  "brand": "Sony",
+  "model": "FX3",
+  "mount": "E",
+  "modes": [
+   {
+    "name": "Full frame",
+    "sensor_w_mm": 35.6,
+    "sensor_h_mm": 23.8,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": [
+   800,
+   12800
+  ],
+  "dynamic_range_stops": 15,
+  "log_curve": "S-Log3",
+  "status": "current",
+  "source_url": "https://www.dpreview.com/products/sony/slrs/sony_fx3/specifications",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-fx30",
+  "brand": "Sony",
+  "model": "FX30",
+  "mount": "E",
+  "modes": [
+   {
+    "name": "APS-C",
+    "sensor_w_mm": 23.3,
+    "sensor_h_mm": 15.5,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": [
+   800,
+   2500
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": "S-Log3",
+  "status": "current",
+  "source_url": "https://en.wikipedia.org/wiki/Sony_FX30",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-fx2",
+  "brand": "Sony",
+  "model": "FX2",
+  "mount": "E",
+  "modes": [],
+  "base_iso": [
+   800,
+   4000
+  ],
+  "dynamic_range_stops": 15,
+  "log_curve": "S-Log3",
+  "status": "current",
+  "source_url": "https://en.pronews.com/news/20250528231511380.html",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-pxw-fs7-ii",
+  "brand": "Sony",
+  "model": "PXW-FS7 II",
+  "mount": "E",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "S-Log3",
+  "status": null,
+  "source_url": null,
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "sony-pmw-f55",
+  "brand": "Sony",
+  "model": "PMW-F55",
+  "mount": "FZ",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "S-Log3",
+  "status": null,
+  "source_url": null,
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "sony-a1-ii",
+  "brand": "Sony",
+  "model": "a1 II",
+  "mount": "E",
+  "modes": [
+   {
+    "name": "Sensor (stills)",
+    "sensor_w_mm": 35.9,
+    "sensor_h_mm": 24.0,
+    "px_w": 8640,
+    "px_h": 5760
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 15,
+  "log_curve": "S-Log3",
+  "status": "current",
+  "source_url": "https://www.bhphotovideo.com/c/product/1861705-REG/sony_a1_ii_mirrorless_camera.html/overview",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-a9-iii",
+  "brand": "Sony",
+  "model": "a9 III",
+  "mount": "E",
+  "modes": [
+   {
+    "name": "Sensor (stills)",
+    "sensor_w_mm": 35.6,
+    "sensor_h_mm": 23.8,
+    "px_w": 6000,
+    "px_h": 4000
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "S-Log3",
+  "status": "current",
+  "source_url": "https://www.bhphotovideo.com/c/compare/Sony_A1+II_vs_Sony_A9+III_vs_Sony_A7R+V/BHitems/1861705-REG_1794764-REG_1731389-REG",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-a7s-iii",
+  "brand": "Sony",
+  "model": "a7S III",
+  "mount": "E",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 35.6,
+    "sensor_h_mm": 23.8,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 15,
+  "log_curve": "S-Log3",
+  "status": null,
+  "source_url": "http://sonyglobal.akamaized.net/is/content/gwtvid/pdf/2020/ILCE-7SM3/brochure-ilce7sm3.pdf",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-a7r-v",
+  "brand": "Sony",
+  "model": "a7R V",
+  "mount": "E",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 35.8,
+    "sensor_h_mm": 23.8,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "S-Log3",
+  "status": null,
+  "source_url": "https://pxlmag.com/db/camera-compare/Sony-Alpha-A7R-V-vs-Sony-Alpha-A7S-III",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-a7-iv",
+  "brand": "Sony",
+  "model": "a7 IV",
+  "mount": "E",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": 15,
+  "log_curve": "S-Log3",
+  "status": null,
+  "source_url": "https://ts2.tech/en/sony-a1-ii-vs-a7r-v-vs-a7-iv-flagship-face-off/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-a7-v",
+  "brand": "Sony",
+  "model": "a7 V",
+  "mount": "E",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 36,
+    "sensor_h_mm": 24,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "S-Log3",
+  "status": "current",
+  "source_url": "https://www.techradar.com/cameras/sony-a7-v-review",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "sony-zv-e1",
+  "brand": "Sony",
+  "model": "ZV-E1",
+  "mount": "E",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "S-Log3",
+  "status": null,
+  "source_url": null,
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "canon-eos-c400",
+  "brand": "Canon",
+  "model": "EOS C400",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "6K Full Frame",
+    "sensor_w_mm": 36.0,
+    "sensor_h_mm": 19.0,
+    "px_w": 6000,
+    "px_h": 3164
+   },
+   {
+    "name": "Super 35 crop",
+    "sensor_w_mm": 26.2,
+    "sensor_h_mm": 13.8,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": [
+   800,
+   3200,
+   12800
+  ],
+  "dynamic_range_stops": 16,
+  "log_curve": "Canon Log 2 / 3",
+  "status": "current",
+  "source_url": "https://www.newsshooter.com/2024/09/09/canon-eos-c80-6k-full-frame-sdi/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "canon-eos-c80",
+  "brand": "Canon",
+  "model": "EOS C80",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "6K Full Frame",
+    "sensor_w_mm": 36.0,
+    "sensor_h_mm": 19.0,
+    "px_w": 6000,
+    "px_h": 3164
+   },
+   {
+    "name": "Super 35 crop",
+    "sensor_w_mm": 26.2,
+    "sensor_h_mm": 13.8,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": [
+   800,
+   3200,
+   12800
+  ],
+  "dynamic_range_stops": 16,
+  "log_curve": "Canon Log 2 / 3",
+  "status": "current",
+  "source_url": "https://www.newsshooter.com/2024/09/09/canon-eos-c80-6k-full-frame-sdi/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "canon-eos-c50",
+  "brand": "Canon",
+  "model": "EOS C50",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "Full Frame 3:2",
+    "sensor_w_mm": 35.9,
+    "sensor_h_mm": 23.9,
+    "px_w": 6960,
+    "px_h": 4640
+   }
+  ],
+  "base_iso": [
+   800
+  ],
+  "dynamic_range_stops": 15,
+  "log_curve": "Canon Log 2 / 3",
+  "status": "current",
+  "source_url": "https://www.canon-europe.com/video-cameras/eos-c50/specifications/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "canon-eos-c70",
+  "brand": "Canon",
+  "model": "EOS C70",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "Super 35 4K",
+    "sensor_w_mm": 26.2,
+    "sensor_h_mm": 13.8,
+    "px_w": 4096,
+    "px_h": 2160
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 16,
+  "log_curve": "Canon Log 2 / 3",
+  "status": null,
+  "source_url": "https://wolfcrow.com/canon-eos-c70-vs-canon-eos-c200/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "canon-eos-c300-mark-iii",
+  "brand": "Canon",
+  "model": "EOS C300 Mark III",
+  "mount": "EF / PL",
+  "modes": [
+   {
+    "name": "4K 17:9",
+    "sensor_w_mm": 26.2,
+    "sensor_h_mm": 13.8,
+    "px_w": null,
+    "px_h": null
+   },
+   {
+    "name": "UHD",
+    "sensor_w_mm": 24.6,
+    "sensor_h_mm": 13.8,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 16,
+  "log_curve": "Canon Log 2 / 3",
+  "status": null,
+  "source_url": "https://www.canon-europe.com/video-cameras/eos-c300-mark-iii/specifications/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "canon-eos-c500-mark-ii",
+  "brand": "Canon",
+  "model": "EOS C500 Mark II",
+  "mount": "EF / PL",
+  "modes": [
+   {
+    "name": "5.9K Full Frame",
+    "sensor_w_mm": 38.1,
+    "sensor_h_mm": 20.1,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": [
+   800
+  ],
+  "dynamic_range_stops": 15,
+  "log_curve": "Canon Log 2 / 3",
+  "status": null,
+  "source_url": "https://downloads.canon.com/cinemaeos/C500_Mark_II_Datasheet_web.pdf",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "canon-eos-c700-ff",
+  "brand": "Canon",
+  "model": "EOS C700 FF",
+  "mount": "EF / PL",
+  "modes": [
+   {
+    "name": "DCI 4K/2K capture",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 5952,
+    "px_h": 3140
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "Canon Log 2 / 3",
+  "status": null,
+  "source_url": "https://downloads.canon.com/nw/camera/products/cinema-eos/c700-ff/specifications/canon-cinema-eos-c700-ff-recording-format-specifications-chart.pdf",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "canon-eos-c200",
+  "brand": "Canon",
+  "model": "EOS C200",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "Super 35",
+    "sensor_w_mm": 24.6,
+    "sensor_h_mm": 13.8,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "Canon Log / Log 3",
+  "status": null,
+  "source_url": "https://en.wikipedia.org/wiki/Canon_EOS_C200",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "canon-eos-r5-c",
+  "brand": "Canon",
+  "model": "EOS R5 C",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "8K video area",
+    "sensor_w_mm": 36.0,
+    "sensor_h_mm": 19.0,
+    "px_w": 8192,
+    "px_h": 4320
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "Canon Log 3",
+  "status": null,
+  "source_url": "https://www.canon.co.uk/cameras/eos-r5c/specifications/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "canon-eos-r5-mark-ii",
+  "brand": "Canon",
+  "model": "EOS R5 Mark II",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 36.0,
+    "sensor_h_mm": 24.0,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "Canon Log 2 / 3",
+  "status": "current",
+  "source_url": "https://www.canon-europe.com/cameras/eos-r5-mark-ii/specifications/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "canon-eos-r5",
+  "brand": "Canon",
+  "model": "EOS R5",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 36.0,
+    "sensor_h_mm": 24.0,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "Canon Log",
+  "status": null,
+  "source_url": "https://support.usa.canon.com/kb/s/article/ART178111",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "canon-eos-r6-mark-iii",
+  "brand": "Canon",
+  "model": "EOS R6 Mark III",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 35.9,
+    "sensor_h_mm": 23.9,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": null,
+  "status": "current",
+  "source_url": "https://www.canon.co.uk/cameras/eos-r6-mark-iii/specifications/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "canon-eos-r6-mark-ii",
+  "brand": "Canon",
+  "model": "EOS R6 Mark II",
+  "mount": "RF",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 36.0,
+    "sensor_h_mm": 24.0,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "Canon Log 3",
+  "status": null,
+  "source_url": "https://in.canon/media/document/2023/03/29/ccc555a92c5d44bdb4b5125fc396cba1_EOS+R6+Mark+II.pdf",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "canon-eos-r1",
+  "brand": "Canon",
+  "model": "EOS R1",
+  "mount": "RF",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": null,
+  "status": null,
+  "source_url": null,
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "canon-eos-r3",
+  "brand": "Canon",
+  "model": "EOS R3",
+  "mount": "RF",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": null,
+  "status": null,
+  "source_url": null,
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "blackmagic-pyxis-6k",
+  "brand": "Blackmagic",
+  "model": "PYXIS 6K",
+  "mount": "L",
+  "modes": [
+   {
+    "name": "6K 3:2 Open Gate",
+    "sensor_w_mm": 36,
+    "sensor_h_mm": 24,
+    "px_w": 6048,
+    "px_h": 4032
+   },
+   {
+    "name": "6:5 Anamorphic",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4832,
+    "px_h": 4032
+   },
+   {
+    "name": "6K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6048,
+    "px_h": 3200
+   },
+   {
+    "name": "6K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6048,
+    "px_h": 2520
+   },
+   {
+    "name": "S35 4:3",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 3072
+   },
+   {
+    "name": "4K DCI",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   },
+   {
+    "name": "S16 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 2112,
+    "px_h": 1184
+   },
+   {
+    "name": "HD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 1920,
+    "px_h": 1080
+   }
+  ],
+  "base_iso": [
+   400,
+   3200
+  ],
+  "dynamic_range_stops": 13,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": "current",
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-pyxis-12k",
+  "brand": "Blackmagic",
+  "model": "PYXIS 12K",
+  "mount": "L",
+  "modes": [
+   {
+    "name": "12K 3:2 Open Gate",
+    "sensor_w_mm": 35.64,
+    "sensor_h_mm": 23.32,
+    "px_w": 12288,
+    "px_h": 8040
+   },
+   {
+    "name": "12K 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 12288,
+    "px_h": 6912
+   },
+   {
+    "name": "12K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 12288,
+    "px_h": 6480
+   },
+   {
+    "name": "12K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 12288,
+    "px_h": 5112
+   },
+   {
+    "name": "6:5",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 9648,
+    "px_h": 8040
+   },
+   {
+    "name": "9K S35 3:2",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 9408,
+    "px_h": 6264
+   }
+  ],
+  "base_iso": [
+   800
+  ],
+  "dynamic_range_stops": 16,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": "current",
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-pyxis-6k-ef",
+  "brand": "Blackmagic",
+  "model": "PYXIS 6K EF",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "6K 3:2 Open Gate",
+    "sensor_w_mm": 36,
+    "sensor_h_mm": 24,
+    "px_w": 6048,
+    "px_h": 4032
+   },
+   {
+    "name": "6:5 Anamorphic",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4832,
+    "px_h": 4032
+   },
+   {
+    "name": "6K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6048,
+    "px_h": 3200
+   },
+   {
+    "name": "6K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6048,
+    "px_h": 2520
+   },
+   {
+    "name": "S35 4:3",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 3072
+   },
+   {
+    "name": "4K DCI",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   },
+   {
+    "name": "S16 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 2112,
+    "px_h": 1184
+   },
+   {
+    "name": "HD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 1920,
+    "px_h": 1080
+   }
+  ],
+  "base_iso": [
+   400,
+   3200
+  ],
+  "dynamic_range_stops": 13,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": "current",
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-pyxis-12k-ef",
+  "brand": "Blackmagic",
+  "model": "PYXIS 12K EF",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "12K 3:2 Open Gate",
+    "sensor_w_mm": 35.64,
+    "sensor_h_mm": 23.32,
+    "px_w": 12288,
+    "px_h": 8040
+   },
+   {
+    "name": "12K 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 12288,
+    "px_h": 6912
+   },
+   {
+    "name": "12K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 12288,
+    "px_h": 6480
+   },
+   {
+    "name": "12K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 12288,
+    "px_h": 5112
+   },
+   {
+    "name": "6:5",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 9648,
+    "px_h": 8040
+   },
+   {
+    "name": "9K S35 3:2",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 9408,
+    "px_h": 6264
+   }
+  ],
+  "base_iso": [
+   800
+  ],
+  "dynamic_range_stops": 16,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": "current",
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-pyxis-6k-pl",
+  "brand": "Blackmagic",
+  "model": "PYXIS 6K PL",
+  "mount": "PL",
+  "modes": [
+   {
+    "name": "6K 3:2 Open Gate",
+    "sensor_w_mm": 36,
+    "sensor_h_mm": 24,
+    "px_w": 6048,
+    "px_h": 4032
+   },
+   {
+    "name": "6:5 Anamorphic",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4832,
+    "px_h": 4032
+   },
+   {
+    "name": "6K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6048,
+    "px_h": 3200
+   },
+   {
+    "name": "6K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6048,
+    "px_h": 2520
+   },
+   {
+    "name": "S35 4:3",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 3072
+   },
+   {
+    "name": "4K DCI",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   },
+   {
+    "name": "S16 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 2112,
+    "px_h": 1184
+   },
+   {
+    "name": "HD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 1920,
+    "px_h": 1080
+   }
+  ],
+  "base_iso": [
+   400,
+   3200
+  ],
+  "dynamic_range_stops": 13,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": "current",
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-pyxis-12k-pl",
+  "brand": "Blackmagic",
+  "model": "PYXIS 12K PL",
+  "mount": "PL",
+  "modes": [
+   {
+    "name": "12K 3:2 Open Gate",
+    "sensor_w_mm": 35.64,
+    "sensor_h_mm": 23.32,
+    "px_w": 12288,
+    "px_h": 8040
+   },
+   {
+    "name": "12K 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 12288,
+    "px_h": 6912
+   },
+   {
+    "name": "12K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 12288,
+    "px_h": 6480
+   },
+   {
+    "name": "12K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 12288,
+    "px_h": 5112
+   },
+   {
+    "name": "6:5",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 9648,
+    "px_h": 8040
+   },
+   {
+    "name": "9K S35 3:2",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 9408,
+    "px_h": 6264
+   }
+  ],
+  "base_iso": [
+   800
+  ],
+  "dynamic_range_stops": 16,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": "current",
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-cinema-camera-6k",
+  "brand": "Blackmagic",
+  "model": "Cinema Camera 6K",
+  "mount": "L",
+  "modes": [
+   {
+    "name": "6K 3:2 Open Gate",
+    "sensor_w_mm": 36,
+    "sensor_h_mm": 24,
+    "px_w": 6048,
+    "px_h": 4032
+   },
+   {
+    "name": "6:5 Anamorphic",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4832,
+    "px_h": 4032
+   },
+   {
+    "name": "6K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6048,
+    "px_h": 3200
+   },
+   {
+    "name": "6K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6048,
+    "px_h": 2520
+   },
+   {
+    "name": "S35 4:3",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 3072
+   },
+   {
+    "name": "4K DCI",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   },
+   {
+    "name": "S16 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 2112,
+    "px_h": 1184
+   },
+   {
+    "name": "HD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 1920,
+    "px_h": 1080
+   }
+  ],
+  "base_iso": [
+   400,
+   3200
+  ],
+  "dynamic_range_stops": 13,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": "current",
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagiccinemacamera/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-ursa-cine-12k-lf",
+  "brand": "Blackmagic",
+  "model": "URSA Cine 12K LF",
+  "mount": "PL / EF",
+  "modes": [
+   {
+    "name": "12K Open Gate",
+    "sensor_w_mm": 35.64,
+    "sensor_h_mm": 23.32,
+    "px_w": 12288,
+    "px_h": 8040
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 16,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": "current",
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-ursa-cine-17k-65",
+  "brand": "Blackmagic",
+  "model": "URSA Cine 17K 65",
+  "mount": "PL / LPL",
+  "modes": [
+   {
+    "name": "17K Open Gate",
+    "sensor_w_mm": 50.81,
+    "sensor_h_mm": 23.32,
+    "px_w": 17520,
+    "px_h": 8040
+   },
+   {
+    "name": "17K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 17520,
+    "px_h": 7296
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 16,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": "current",
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-ursa-cine-immersive",
+  "brand": "Blackmagic",
+  "model": "URSA Cine Immersive",
+  "mount": "fixed stereo lens",
+  "modes": [
+   {
+    "name": "Per eye",
+    "sensor_w_mm": 23.66,
+    "sensor_h_mm": 20.88,
+    "px_w": 8160,
+    "px_h": 7200
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 16,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": "current",
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-ursa-mini-pro-12k",
+  "brand": "Blackmagic",
+  "model": "URSA Mini Pro 12K",
+  "mount": "PL",
+  "modes": [
+   {
+    "name": "12K DCI",
+    "sensor_w_mm": 27.03,
+    "sensor_h_mm": 14.25,
+    "px_w": 12288,
+    "px_h": 6480
+   },
+   {
+    "name": "12K 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 11520,
+    "px_h": 6480
+   },
+   {
+    "name": "12K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 12288,
+    "px_h": 5112
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": null,
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicursaminipro/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-ursa-mini-pro-4-6k-g2",
+  "brand": "Blackmagic",
+  "model": "URSA Mini Pro 4.6K G2",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "4.6K",
+    "sensor_w_mm": 25.34,
+    "sensor_h_mm": 14.25,
+    "px_w": 4608,
+    "px_h": 2592
+   },
+   {
+    "name": "4.6K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4608,
+    "px_h": 1920
+   },
+   {
+    "name": "4K 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2304
+   },
+   {
+    "name": "4K DCI",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   },
+   {
+    "name": "UHD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 3840,
+    "px_h": 2160
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 15,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": null,
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicursaminipro/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-pocket-cinema-camera-4k",
+  "brand": "Blackmagic",
+  "model": "Pocket Cinema Camera 4K",
+  "mount": "MFT",
+  "modes": [
+   {
+    "name": "4K DCI",
+    "sensor_w_mm": 18.96,
+    "sensor_h_mm": 10.0,
+    "px_w": 4096,
+    "px_h": 2160
+   },
+   {
+    "name": "4K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 1720
+   },
+   {
+    "name": "UHD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 3840,
+    "px_h": 2160
+   },
+   {
+    "name": "2.8K anamorphic",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 2880,
+    "px_h": 2160
+   },
+   {
+    "name": "2.6K",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 2688,
+    "px_h": 1512
+   },
+   {
+    "name": "HD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 1920,
+    "px_h": 1080
+   }
+  ],
+  "base_iso": [
+   400,
+   3200
+  ],
+  "dynamic_range_stops": 13,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": null,
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-pocket-cinema-camera-6k-g2",
+  "brand": "Blackmagic",
+  "model": "Pocket Cinema Camera 6K G2",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "6K",
+    "sensor_w_mm": 23.1,
+    "sensor_h_mm": 12.99,
+    "px_w": 6144,
+    "px_h": 3456
+   },
+   {
+    "name": "6K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6144,
+    "px_h": 2560
+   },
+   {
+    "name": "5.7K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 5744,
+    "px_h": 3024
+   },
+   {
+    "name": "4K DCI",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   },
+   {
+    "name": "3.7K 6:5",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 3728,
+    "px_h": 3104
+   },
+   {
+    "name": "2.8K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 2880,
+    "px_h": 1512
+   },
+   {
+    "name": "HD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 1920,
+    "px_h": 1080
+   }
+  ],
+  "base_iso": [
+   400,
+   3200
+  ],
+  "dynamic_range_stops": 13,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": null,
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-pocket-cinema-camera-6k-pro",
+  "brand": "Blackmagic",
+  "model": "Pocket Cinema Camera 6K Pro",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "6K",
+    "sensor_w_mm": 23.1,
+    "sensor_h_mm": 12.99,
+    "px_w": 6144,
+    "px_h": 3456
+   },
+   {
+    "name": "6K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6144,
+    "px_h": 2560
+   },
+   {
+    "name": "5.7K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 5744,
+    "px_h": 3024
+   },
+   {
+    "name": "4K DCI",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   },
+   {
+    "name": "3.7K 6:5",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 3728,
+    "px_h": 3104
+   },
+   {
+    "name": "2.8K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 2880,
+    "px_h": 1512
+   },
+   {
+    "name": "HD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 1920,
+    "px_h": 1080
+   }
+  ],
+  "base_iso": [
+   400,
+   3200
+  ],
+  "dynamic_range_stops": 13,
+  "log_curve": "Blackmagic Film Gen 5",
+  "status": null,
+  "source_url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "blackmagic-micro-studio-camera-4k-g2",
+  "brand": "Blackmagic",
+  "model": "Micro Studio Camera 4K G2",
+  "mount": "MFT",
+  "modes": [
+   {
+    "name": "Four Thirds",
+    "sensor_w_mm": 17.78,
+    "sensor_h_mm": 10.0,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 13,
+  "log_curve": null,
+  "status": null,
+  "source_url": "https://www.blackmagicdesign.com/developer/products/camera/techspecs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-lumix-s1h",
+  "brand": "Panasonic",
+  "model": "LUMIX S1H",
+  "mount": "L",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 35.6,
+    "sensor_h_mm": 23.8,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "V-Log",
+  "status": null,
+  "source_url": "https://www.panasonic.com/my/consumer/camera-camcorder/lumix-s-series/lumix-s-full-frame-camera/dc-s1hga-k.specs.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-lumix-bs1h",
+  "brand": "Panasonic",
+  "model": "LUMIX BS1H",
+  "mount": "L",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "V-Log",
+  "status": null,
+  "source_url": "https://shop.panasonic.com/products/box-camera-24-2mp-full-frame-mos-sensor",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-lumix-s5-ii",
+  "brand": "Panasonic",
+  "model": "LUMIX S5 II",
+  "mount": "L",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 35.6,
+    "sensor_h_mm": 23.8,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "V-Log",
+  "status": "current",
+  "source_url": "https://shop.panasonic.com/products/s5m2-full-frame-mirrorless-camera-20-60mm-f3-5-5-6-lens",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-lumix-s5-iix",
+  "brand": "Panasonic",
+  "model": "LUMIX S5 IIX",
+  "mount": "L",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "V-Log",
+  "status": null,
+  "source_url": null,
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "panasonic-lumix-s1-ii",
+  "brand": "Panasonic",
+  "model": "LUMIX S1 II",
+  "mount": "L",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": 15,
+  "log_curve": "V-Log",
+  "status": "current",
+  "source_url": "https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-s-mirrorless-full-frame-cameras-learn/article/s1ii-videography.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-lumix-s1-iie",
+  "brand": "Panasonic",
+  "model": "LUMIX S1 IIE",
+  "mount": "L",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "V-Log",
+  "status": "current",
+  "source_url": "https://www.panasonic.com/au/consumer/lumix-cameras-video-cameras/lumix-s-series-full-frame-cameras-learn/article/s1iie-videography.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-lumix-s1r-ii",
+  "brand": "Panasonic",
+  "model": "LUMIX S1R II",
+  "mount": "L",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 35.8,
+    "sensor_h_mm": 23.9,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "V-Log",
+  "status": "current",
+  "source_url": "https://www.bhphotovideo.com/c/product/1945160-REG/panasonic_dc_s1rm2body9_lumix_s1r_ii_mirrorless.html",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "panasonic-lumix-s9",
+  "brand": "Panasonic",
+  "model": "LUMIX S9",
+  "mount": "L",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "V-Log",
+  "status": null,
+  "source_url": null,
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "panasonic-lumix-gh7",
+  "brand": "Panasonic",
+  "model": "LUMIX GH7",
+  "mount": "MFT",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 17.3,
+    "sensor_h_mm": 13.0,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 13,
+  "log_curve": "V-Log",
+  "status": "current",
+  "source_url": "https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-mirrorless-cameras/lumix-g-cameras/dc-gh7.specs.html",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-lumix-gh6",
+  "brand": "Panasonic",
+  "model": "LUMIX GH6",
+  "mount": "MFT",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 17.3,
+    "sensor_h_mm": 13.0,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 13,
+  "log_curve": "V-Log",
+  "status": null,
+  "source_url": "https://help.na.panasonic.com/answers/specifications-sheet-for-lumix-g-series-dc-gh6/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-lumix-gh5s",
+  "brand": "Panasonic",
+  "model": "LUMIX GH5S",
+  "mount": "MFT",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": 12,
+  "log_curve": "V-Log L",
+  "status": null,
+  "source_url": "https://help.na.panasonic.com/answers/model-comparison-dc-gh5m2-dc-gh5-dc-gh5s-dc-gh6-dc-bgh1/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-lumix-gh5",
+  "brand": "Panasonic",
+  "model": "LUMIX GH5",
+  "mount": "MFT",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": 12,
+  "log_curve": "V-Log L",
+  "status": null,
+  "source_url": "https://help.na.panasonic.com/answers/model-comparison-dc-gh5m2-dc-gh5-dc-gh5s-dc-gh6-dc-bgh1/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-varicam-35",
+  "brand": "Panasonic",
+  "model": "VariCam 35",
+  "mount": "PL",
+  "modes": [],
+  "base_iso": [
+   800,
+   5000
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": "V-Log",
+  "status": null,
+  "source_url": "https://pro-av.panasonic.net/en/download/brochure/pdf/varicam35.pdf",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-varicam-lt",
+  "brand": "Panasonic",
+  "model": "VariCam LT",
+  "mount": "PL",
+  "modes": [],
+  "base_iso": [
+   800,
+   5000
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": "V-Log",
+  "status": null,
+  "source_url": "https://pro-av.panasonic.net/en/download/brochure/pdf/varicamlt.pdf",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "panasonic-au-eva1",
+  "brand": "Panasonic",
+  "model": "AU-EVA1",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "Super 35",
+    "sensor_w_mm": 24.6,
+    "sensor_h_mm": 12.97,
+    "px_w": 5720,
+    "px_h": 3016
+   }
+  ],
+  "base_iso": [
+   800,
+   2500
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": "V-Log",
+  "status": null,
+  "source_url": "https://na.panasonic.com/ns/240296_au-eva1.pdf",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "nikon-zr",
+  "brand": "Nikon",
+  "model": "ZR",
+  "mount": "Z",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 35.9,
+    "sensor_h_mm": 23.9,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": [
+   800,
+   6400
+  ],
+  "dynamic_range_stops": 15,
+  "log_curve": "Log3G10 / N-Log",
+  "status": "current",
+  "source_url": "https://imaging.nikon.com/imaging/lineup/z_cinema/z_r/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "nikon-z9",
+  "brand": "Nikon",
+  "model": "Z9",
+  "mount": "Z",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 35.9,
+    "sensor_h_mm": 23.9,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "N-Log",
+  "status": "current",
+  "source_url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_9/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "nikon-z8",
+  "brand": "Nikon",
+  "model": "Z8",
+  "mount": "Z",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 35.9,
+    "sensor_h_mm": 23.9,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "N-Log",
+  "status": "current",
+  "source_url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_8/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "nikon-z6iii",
+  "brand": "Nikon",
+  "model": "Z6III",
+  "mount": "Z",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 35.9,
+    "sensor_h_mm": 23.9,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "N-Log",
+  "status": "current",
+  "source_url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z6_3/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "fujifilm-gfx-eterna-55",
+  "brand": "Fujifilm",
+  "model": "GFX ETERNA 55",
+  "mount": "G",
+  "modes": [
+   {
+    "name": "Full sensor",
+    "sensor_w_mm": 43.8,
+    "sensor_h_mm": 32.9,
+    "px_w": null,
+    "px_h": null
+   },
+   {
+    "name": "8K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 8192,
+    "px_h": 4320
+   },
+   {
+    "name": "8K 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 7680,
+    "px_h": 4320
+   },
+   {
+    "name": "8K 2.76:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 8192,
+    "px_h": 2968
+   },
+   {
+    "name": "6.3K 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6382,
+    "px_h": 3590
+   },
+   {
+    "name": "5.8K 2.39:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 5824,
+    "px_h": 2436
+   },
+   {
+    "name": "5.4K 17:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 5440,
+    "px_h": 2868
+   },
+   {
+    "name": "4.8K 3:2",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4776,
+    "px_h": 3184
+   },
+   {
+    "name": "4.8K 16:9",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4776,
+    "px_h": 2688
+   },
+   {
+    "name": "4.6K 1.38:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4664,
+    "px_h": 3380
+   },
+   {
+    "name": "4K 1.195:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4040,
+    "px_h": 3380
+   },
+   {
+    "name": "DCI 4K",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   },
+   {
+    "name": "UHD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 3840,
+    "px_h": 2160
+   },
+   {
+    "name": "4K 4:3",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 3840,
+    "px_h": 2880
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "F-Log2 / F-Log2 C",
+  "status": "current",
+  "source_url": "https://www.fujifilm-x.com/global/products/cameras/gfx-eterna-55/specifications/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "fujifilm-gfx100-ii",
+  "brand": "Fujifilm",
+  "model": "GFX100 II",
+  "mount": "G",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 43.8,
+    "sensor_h_mm": 32.9,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "F-Log2",
+  "status": null,
+  "source_url": "https://www.fujifilm-x.com/en-us/products/cameras/gfx100-ii/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "fujifilm-gfx100s-ii",
+  "brand": "Fujifilm",
+  "model": "GFX100S II",
+  "mount": "G",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 43.8,
+    "sensor_h_mm": 32.9,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 13,
+  "log_curve": "F-Log2",
+  "status": null,
+  "source_url": "https://www.fujifilm-x.com/en-us/products/cameras/gfx100s-ii/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "fujifilm-x-h2s",
+  "brand": "Fujifilm",
+  "model": "X-H2S",
+  "mount": "X",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 23.5,
+    "sensor_h_mm": 15.6,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "F-Log2",
+  "status": null,
+  "source_url": "https://www.fujifilm-x.com/en-us/products/cameras/x-h2s/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "fujifilm-x-h2",
+  "brand": "Fujifilm",
+  "model": "X-H2",
+  "mount": "X",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": 13,
+  "log_curve": "F-Log2",
+  "status": null,
+  "source_url": "https://www.fujifilm-x.com/en-us/products/cameras/x-h2/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "fujifilm-x-t5",
+  "brand": "Fujifilm",
+  "model": "X-T5",
+  "mount": "X",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": 13,
+  "log_curve": "F-Log2",
+  "status": null,
+  "source_url": "https://www.fujifilm-x.com/en-us/products/cameras/x-t5/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "dji-ronin-4d-6k",
+  "brand": "DJI",
+  "model": "Ronin 4D-6K",
+  "mount": "DL",
+  "modes": [],
+  "base_iso": [
+   800,
+   5000
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": "D-Log",
+  "status": null,
+  "source_url": "https://www.dji.com/ronin-4d/specs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "dji-ronin-4d-8k",
+  "brand": "DJI",
+  "model": "Ronin 4D-8K",
+  "mount": "DL",
+  "modes": [],
+  "base_iso": [
+   800,
+   4000
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": "D-Log",
+  "status": null,
+  "source_url": "https://www.dji.com/ronin-4d/specs",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "dji-inspire-3-x9-8k-air",
+  "brand": "DJI",
+  "model": "Inspire 3 (X9-8K Air)",
+  "mount": "DL",
+  "modes": [
+   {
+    "name": "8K video",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 8192,
+    "px_h": 4320
+   }
+  ],
+  "base_iso": [
+   800,
+   4000
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": "D-Log",
+  "status": null,
+  "source_url": "https://www.dji.com/products/comparison-professional-drones",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "dji-osmo-pocket-3",
+  "brand": "DJI",
+  "model": "Osmo Pocket 3",
+  "mount": "fixed",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": null,
+  "log_curve": "D-Log M",
+  "status": null,
+  "source_url": "https://www.dji.com/osmo-pocket-3/faq",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "z-cam-e2-m4-mark-ii",
+  "brand": "Z CAM",
+  "model": "E2-M4 Mark II",
+  "mount": "MFT",
+  "modes": [
+   {
+    "name": "C4K",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   },
+   {
+    "name": "4:3",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 3696,
+    "px_h": 2772
+   },
+   {
+    "name": "HD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 1920,
+    "px_h": 1080
+   }
+  ],
+  "base_iso": [
+   500,
+   2500
+  ],
+  "dynamic_range_stops": 15,
+  "log_curve": "Z-Log2",
+  "status": "current",
+  "source_url": "https://www.z-cam.com/products/professional-cameras/e2-mkii/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "z-cam-e2-s6-mark-ii",
+  "brand": "Z CAM",
+  "model": "E2-S6 Mark II",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "Open Gate",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6244,
+    "px_h": 4168
+   },
+   {
+    "name": "C6K",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6144,
+    "px_h": 3240
+   },
+   {
+    "name": "C4K",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   }
+  ],
+  "base_iso": [
+   400,
+   1250
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": "Z-Log2",
+  "status": "current",
+  "source_url": "https://www.z-cam.com/products/professional-cameras/e2-mkii/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "z-cam-e2-f6-mark-ii",
+  "brand": "Z CAM",
+  "model": "E2-F6 Mark II",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "Open Gate",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6064,
+    "px_h": 4040
+   },
+   {
+    "name": "C6K",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6064,
+    "px_h": 3196
+   },
+   {
+    "name": "C4K",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2160
+   }
+  ],
+  "base_iso": [
+   400,
+   2500
+  ],
+  "dynamic_range_stops": 15,
+  "log_curve": "Z-Log2",
+  "status": "current",
+  "source_url": "https://www.z-cam.com/products/professional-cameras/e2-mkii/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "z-cam-e2-f8-mark-ii",
+  "brand": "Z CAM",
+  "model": "E2-F8 Mark II",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "8K 2.4:1",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 8192,
+    "px_h": 3456
+   },
+   {
+    "name": "8K UHD",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 7680,
+    "px_h": 4320
+   },
+   {
+    "name": "6K DCI",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 6144,
+    "px_h": 3240
+   }
+  ],
+  "base_iso": [
+   400,
+   1250
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": "Z-Log2",
+  "status": "current",
+  "source_url": "https://www.z-cam.com/products/professional-cameras/e2-mkii/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "z-cam-e2",
+  "brand": "Z CAM",
+  "model": "E2",
+  "mount": "MFT",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 19.0,
+    "sensor_h_mm": 13.0,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 13,
+  "log_curve": "Z-Log2",
+  "status": null,
+  "source_url": "https://www.z-cam.com/products/professional-cameras/e2/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "z-cam-e2-f6",
+  "brand": "Z CAM",
+  "model": "E2-F6",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 37.09,
+    "sensor_h_mm": 24.75,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 15,
+  "log_curve": "Z-Log2",
+  "status": null,
+  "source_url": "https://www.z-cam.com/products/professional-cameras/e2-f6",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "z-cam-e2-f8",
+  "brand": "Z CAM",
+  "model": "E2-F8",
+  "mount": "EF",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 35.97,
+    "sensor_h_mm": 23.98,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "Z-Log2",
+  "status": null,
+  "source_url": "https://www.z-cam.com/products/professional-cameras/e2-f8/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "z-cam-e2c",
+  "brand": "Z CAM",
+  "model": "E2C",
+  "mount": "MFT",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 17.56,
+    "sensor_h_mm": 13.11,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": null,
+  "dynamic_range_stops": 11.5,
+  "log_curve": "Z-Log2",
+  "status": null,
+  "source_url": "http://www.z-cam.com/e2c/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "z-cam-e2-s6g",
+  "brand": "Z CAM",
+  "model": "E2-S6G",
+  "mount": "EF",
+  "modes": [],
+  "base_iso": null,
+  "dynamic_range_stops": 14,
+  "log_curve": "Z-Log2",
+  "status": null,
+  "source_url": "https://www.z-cam.com/products/professional-cameras/e2-s6g/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "kinefinity-mavo-edge-8k",
+  "brand": "Kinefinity",
+  "model": "MAVO Edge 8K",
+  "mount": "KineMOUNT",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 36,
+    "sensor_h_mm": 24,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": [
+   640,
+   2560
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": null,
+  "status": null,
+  "source_url": "https://kinefinity.com/products/mavo-edge-8k",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "kinefinity-mavo-edge-6k",
+  "brand": "Kinefinity",
+  "model": "MAVO Edge 6K",
+  "mount": "KineMOUNT",
+  "modes": [],
+  "base_iso": [
+   800,
+   5120
+  ],
+  "dynamic_range_stops": null,
+  "log_curve": null,
+  "status": null,
+  "source_url": "https://kinefinity.com/products/mavo-edge-6k",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "kinefinity-mavo-mark2-lf",
+  "brand": "Kinefinity",
+  "model": "MAVO mark2 LF",
+  "mount": "KineMOUNT",
+  "modes": [
+   {
+    "name": "Sensor",
+    "sensor_w_mm": 36,
+    "sensor_h_mm": 24,
+    "px_w": null,
+    "px_h": null
+   }
+  ],
+  "base_iso": [
+   800,
+   5120
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": null,
+  "status": "discontinued",
+  "source_url": "https://kinefinity.com/products/mavo-mark2",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "kinefinity-mavo-mark2-s35",
+  "brand": "Kinefinity",
+  "model": "MAVO mark2 S35",
+  "mount": "KineMOUNT",
+  "modes": [],
+  "base_iso": [
+   800,
+   3200
+  ],
+  "dynamic_range_stops": 14,
+  "log_curve": null,
+  "status": null,
+  "source_url": "https://kinefinity.com/products/mavo-mark2",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "kinefinity-mavo-lf",
+  "brand": "Kinefinity",
+  "model": "MAVO LF",
+  "mount": "KineMOUNT",
+  "modes": [
+   {
+    "name": "Full Frame",
+    "sensor_w_mm": 36,
+    "sensor_h_mm": 24,
+    "px_w": 6016,
+    "px_h": 3984
+   }
+  ],
+  "base_iso": [
+   800,
+   5120
+  ],
+  "dynamic_range_stops": null,
+  "log_curve": null,
+  "status": null,
+  "source_url": "https://kinefinity.com/shop/mavo_lf_preorder/?lang=en",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "kinefinity-terra-4k",
+  "brand": "Kinefinity",
+  "model": "TERRA 4K",
+  "mount": "KineMOUNT",
+  "modes": [
+   {
+    "name": "Open Gate",
+    "sensor_w_mm": null,
+    "sensor_h_mm": null,
+    "px_w": 4096,
+    "px_h": 2700
+   }
+  ],
+  "base_iso": [
+   800,
+   3200
+  ],
+  "dynamic_range_stops": 13,
+  "log_curve": null,
+  "status": null,
+  "source_url": "https://kinefinity.com/terra/",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ }
+]

@@ -1,0 +1,114 @@
+import MetalKit
+import SetLightCore
+import SwiftUI
+import simd
+
+/// MTKView that redraws only on demand and reports mouse input in top-left-origin points.
+final class ViewportView: MTKView, MTKViewDelegate {
+    var model: AppModel?
+    var kind: ViewKind = .monitor
+    var scene3D: SceneDocument?
+    var onDown: ((CGPoint) -> Void)?
+    var onDrag: ((CGSize, CGPoint, NSEvent.ModifierFlags) -> Void)?
+    var onScroll: ((Double) -> Void)?
+    private var last = CGPoint.zero
+    private lazy var queue = device?.makeCommandQueue()
+
+    override var acceptsFirstResponder: Bool { true }
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    override func becomeFirstResponder() -> Bool {
+        setFocused(true)
+        return true
+    }
+    override func resignFirstResponder() -> Bool {
+        setFocused(false)
+        return true
+    }
+    private func setFocused(_ on: Bool) {
+        // Deferred: responder changes can happen during a SwiftUI view update.
+        let kind = kind
+        Task { [weak model] in
+            if on { model?.focusedView = kind } else if model?.focusedView == kind { model?.focusedView = nil }
+        }
+    }
+
+    private func point(_ event: NSEvent) -> CGPoint {
+        let p = convert(event.locationInWindow, from: nil)
+        return CGPoint(x: p.x, y: isFlipped ? p.y : bounds.height - p.y)
+    }
+    override func mouseDown(with event: NSEvent) {
+        window?.makeFirstResponder(self)
+        last = point(event)
+        onDown?(last)
+    }
+    override func mouseDragged(with event: NSEvent) {
+        let p = point(event)
+        onDrag?(CGSize(width: p.x - last.x, height: p.y - last.y), p, event.modifierFlags)
+        last = p
+    }
+    override func scrollWheel(with event: NSEvent) {
+        guard let onScroll else { return super.scrollWheel(with: event) }
+        onScroll(event.scrollingDeltaY * (event.hasPreciseScrollingDeltas ? 0.005 : 0.08))
+    }
+    override func magnify(with event: NSEvent) { onScroll?(event.magnification) }
+
+    func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) { needsDisplay = true }
+
+    func draw(in view: MTKView) {
+        guard let model, let scene3D, let renderer = model.renderer,
+              let pass = currentRenderPassDescriptor, let drawable = currentDrawable,
+              let buffer = queue?.makeCommandBuffer() else { return }
+        renderer.draw(scene3D, model.catalog, view: kind, into: pass, size: drawableSize, commandBuffer: buffer)
+        buffer.present(drawable)
+        buffer.commit()
+        let converged = renderer.bounceConverged
+        var lux: Double?
+        if kind == .monitor {
+            let face = scene3D.character.facePoint(model.catalog)
+            let toCamera = scene3D.camera.position - face
+            lux = scene3D.bounce ?? true
+                ? renderer.bounceLux(at: face, normal: simd_length(toCamera) > 0 ? toCamera : SIMD3(0, 0, 1)) : 0
+        }
+        // Deferred: needsDisplay set inside draw is dropped, and observed state must not change mid-update.
+        DispatchQueue.main.async { [weak self] in
+            if let lux, self?.model?.bounceLux != lux { self?.model?.bounceLux = lux }
+            if !converged { self?.needsDisplay = true }
+        }
+    }
+}
+
+struct MetalView: NSViewRepresentable {
+    let model: AppModel
+    let kind: ViewKind
+    /// Passed by value so SwiftUI calls `updateNSView` whenever the scene changes.
+    let document: SceneDocument
+    var configure: (ViewportView) -> Void = { _ in }
+
+    func makeNSView(context: Context) -> ViewportView {
+        let view = ViewportView(frame: .zero, device: model.device)
+        view.model = model
+        view.kind = kind
+        view.delegate = view
+        view.colorPixelFormat = .bgra8Unorm
+        view.clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+        view.isPaused = true
+        view.enableSetNeedsDisplay = true
+        model.viewports[kind] = WeakViewport(view: view)
+        return view
+    }
+
+    func updateNSView(_ view: ViewportView, context: Context) {
+        view.scene3D = document
+        configure(view)
+        view.needsDisplay = true
+    }
+}
+
+/// Thin accent line on the viewport that has keyboard focus.
+struct FocusEdge: View {
+    let on: Bool
+    var body: some View {
+        Rectangle().strokeBorder(on ? Color.accentColor : .clear, lineWidth: 1).allowsHitTesting(false)
+    }
+}

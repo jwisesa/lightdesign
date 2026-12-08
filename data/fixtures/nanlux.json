@@ -1,0 +1,2364 @@
+[
+ {
+  "id": "nanlux-evoke-5c",
+  "brand": "Nanlux",
+  "line": "Evoke",
+  "model": "Evoke 5C",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://punklight.com/product-category/nanlux/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlux-evoke-150c",
+  "brand": "Nanlux",
+  "line": "Evoke",
+  "model": "Evoke 150C",
+  "kind": "cob",
+  "watts": 150,
+  "cct": [
+   1000,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 22230,
+    "distance_m": 1,
+    "modifier": "45° reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   200,
+   230,
+   130
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product/nanlux-evoke-150c-led-full-color-spot-light-with-case/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlux-evoke-600c",
+  "brand": "Nanlux",
+  "line": "Evoke",
+  "model": "Evoke 600C",
+  "kind": "cob",
+  "watts": 600,
+  "cct": [
+   1000,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 20820,
+    "distance_m": 3,
+    "modifier": "25° reflector",
+    "cct": 5600,
+    "beam_deg": 25
+   }
+  ],
+  "size_mm": null,
+  "mount": "BE (Bowens compatible)",
+  "status": null,
+  "source_url": "https://punklight.com/product/nanlux-evoke-600c-led-full-color-spot-light-with-trolley-case/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlux-evoke-900c",
+  "brand": "Nanlux",
+  "line": "Evoke",
+  "model": "Evoke 900C",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   1800,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   343,
+   241,
+   211
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://groupe-tsf.com/lighting/nanlux-evoke-range/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlux-evoke-1200",
+  "brand": "Nanlux",
+  "line": "Evoke",
+  "model": "Evoke 1200",
+  "kind": "cob",
+  "watts": 1200,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 18460,
+    "distance_m": 3,
+    "modifier": "45° reflector",
+    "cct": null,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   330,
+   241,
+   210
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://groupe-tsf.com/lighting/nanlux-evoke-range/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlux-evoke-1200b",
+  "brand": "Nanlux",
+  "line": "Evoke",
+  "model": "Evoke 1200B",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   2700,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 61030,
+    "distance_m": 3,
+    "modifier": "reflector (angle not stated)",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   330,
+   241,
+   210
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://groupe-tsf.com/lighting/nanlux-evoke-range/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlux-evoke-2400b",
+  "brand": "Nanlux",
+  "line": "Evoke",
+  "model": "Evoke 2400B",
+  "kind": "cob",
+  "watts": 2400,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   427.3,
+   316.4,
+   265.1
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://groupe-tsf.com/lighting/nanlux-evoke-range/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlux-evoke-5000b",
+  "brand": "Nanlux",
+  "line": "Evoke",
+  "model": "Evoke 5000B",
+  "kind": "cob",
+  "watts": 5000,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   557,
+   462,
+   424
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://groupe-tsf.com/lighting/nanlux-evoke-range/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlux-dyno-650c",
+  "brand": "Nanlux",
+  "line": "Dyno",
+  "model": "Dyno 650C",
+  "kind": "panel",
+  "watts": 650,
+  "cct": [
+   2700,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 2649,
+    "distance_m": 3,
+    "modifier": "none stated (boost mode)",
+    "cct": 5600,
+    "beam_deg": 160
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://punklight.com/product/nanlux-dyno-650c-650w-led-soft-panel/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlux-dyno-1200c",
+  "brand": "Nanlux",
+  "line": "Dyno",
+  "model": "Dyno 1200C",
+  "kind": "panel",
+  "watts": 1200,
+  "cct": [
+   2700,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 5596,
+    "distance_m": 3,
+    "modifier": "none stated (boost mode)",
+    "cct": 5600,
+    "beam_deg": 160
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://punklight.com/product/nanlux-dyno-1200c-1200w-led-soft-panel/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlux-tk-140b",
+  "brand": "Nanlux",
+  "line": "TK",
+  "model": "TK-140B",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlux/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlux-tk-200",
+  "brand": "Nanlux",
+  "line": "TK",
+  "model": "TK-200",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlux/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlux-tk-280b",
+  "brand": "Nanlux",
+  "line": "TK",
+  "model": "TK-280B",
+  "kind": "panel",
+  "watts": 280,
+  "cct": [
+   2700,
+   7500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 5900,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product/nanlux-tk-280b-bi-color-soft-panel/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlux-tk-450",
+  "brand": "Nanlux",
+  "line": "TK",
+  "model": "TK-450",
+  "kind": "panel",
+  "watts": 455,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 12480,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1776,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product/nanlux-tk-450-daylight-soft-panel/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlux-matrix-2500b",
+  "brand": "Nanlux",
+  "line": "Matrix",
+  "model": "Matrix 2500B",
+  "kind": "other",
+  "watts": 2500,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlux/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlux-matrix-2500c",
+  "brand": "Nanlux",
+  "line": "Matrix",
+  "model": "Matrix 2500C",
+  "kind": "other",
+  "watts": 2500,
+  "cct": [
+   1000,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 9570,
+    "distance_m": 3,
+    "modifier": "no Fresnel",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 67900,
+    "distance_m": 3,
+    "modifier": "FL-MT25 Fresnel",
+    "cct": 5600,
+    "beam_deg": 16
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product/nanlux-matrix-2500c-kit/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-forza-60-ii",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 60 II",
+  "kind": "cob",
+  "watts": 60,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 17620,
+    "distance_m": 1,
+    "modifier": "reflector",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 3420,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "FM",
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2023/01/10/nanlite-forza-60-ii-60b-ii-300-ii-300b-ii-500-ii-500b-ii-announced/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-forza-60b-ii",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 60B II",
+  "kind": "cob",
+  "watts": 60,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 14350,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "FM",
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2023/01/10/nanlite-forza-60-ii-60b-ii-300-ii-300b-ii-500-ii-500b-ii-announced/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-forza-60c",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 60C",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.focusnordic.com/brands/nanlite",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-forza-60cr",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 60CR",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.focusnordic.com/brands/nanlite",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-forza-150",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 150",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-forza-150b",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 150B",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-forza-200",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 200",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-forza-300-ii",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 300 II",
+  "kind": "cob",
+  "watts": 300,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 69400,
+    "distance_m": 1,
+    "modifier": "included reflector",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2023/01/10/nanlite-forza-60-ii-60b-ii-300-ii-300b-ii-500-ii-500b-ii-announced/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-forza-300b-ii",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 300B II",
+  "kind": "cob",
+  "watts": 300,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 43480,
+    "distance_m": 1,
+    "modifier": "included reflector",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2023/01/10/nanlite-forza-60-ii-60b-ii-300-ii-300b-ii-500-ii-500b-ii-announced/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-forza-500-ii",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 500 II",
+  "kind": "cob",
+  "watts": 500,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 92310,
+    "distance_m": 1,
+    "modifier": "included reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://nofilmschool.com/nanlite-pavotube-iixr-forza-ii",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-forza-500b-ii",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 500B II",
+  "kind": "cob",
+  "watts": 500,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 67320,
+    "distance_m": 1,
+    "modifier": "included reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://nofilmschool.com/nanlite-pavotube-iixr-forza-ii",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-forza-720",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 720",
+  "kind": "cob",
+  "watts": 800,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 34530,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 7948,
+    "distance_m": 2,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 3777,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 23300,
+    "distance_m": 2,
+    "modifier": "55° reflector",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 10200,
+    "distance_m": 3,
+    "modifier": "55° reflector",
+    "cct": 5600,
+    "beam_deg": 55
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2022/03/30/nanlite-forza-720-720b/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-forza-720b",
+  "brand": "Nanlite",
+  "line": "Forza",
+  "model": "Forza 720B",
+  "kind": "cob",
+  "watts": 800,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 18640,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2700,
+    "beam_deg": 120
+   },
+   {
+    "lux": 61650,
+    "distance_m": 1,
+    "modifier": "55° reflector",
+    "cct": 2700,
+    "beam_deg": 55
+   },
+   {
+    "lux": 20920,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 70151,
+    "distance_m": 1,
+    "modifier": "55° reflector",
+    "cct": 3200,
+    "beam_deg": 55
+   },
+   {
+    "lux": 24770,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 84460,
+    "distance_m": 1,
+    "modifier": "55° reflector",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 24630,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": 120
+   },
+   {
+    "lux": 83250,
+    "distance_m": 1,
+    "modifier": "55° reflector",
+    "cct": 6500,
+    "beam_deg": 55
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2022/03/30/nanlite-forza-720-720b/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-fs-60b",
+  "brand": "Nanlite",
+  "line": "FS",
+  "model": "FS-60B",
+  "kind": "cob",
+  "watts": 70,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 13360,
+    "distance_m": 1,
+    "modifier": "included reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   247,
+   134,
+   87
+  ],
+  "mount": "FM",
+  "status": null,
+  "source_url": "https://www.cined.com/nanlite-fs-60b-launched-compact-bi-color-studio-light-for-content-creators/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-fs-150",
+  "brand": "Nanlite",
+  "line": "FS",
+  "model": "FS-150",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.cined.com/nanlite-fs-60b-launched-compact-bi-color-studio-light-for-content-creators/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-fs-200",
+  "brand": "Nanlite",
+  "line": "FS",
+  "model": "FS-200",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.cined.com/nanlite-fs-60b-launched-compact-bi-color-studio-light-for-content-creators/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-fs-300",
+  "brand": "Nanlite",
+  "line": "FS",
+  "model": "FS-300",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.cined.com/nanlite-fs-60b-launched-compact-bi-color-studio-light-for-content-creators/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-fs-150b",
+  "brand": "Nanlite",
+  "line": "FS",
+  "model": "FS-150B",
+  "kind": "cob",
+  "watts": 175,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 26300,
+    "distance_m": 1,
+    "modifier": "55° reflector",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 7298,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 6126,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2022/12/20/nanlite-fs-150b-fs-200b-review/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-fs-200b",
+  "brand": "Nanlite",
+  "line": "FS",
+  "model": "FS-200B",
+  "kind": "cob",
+  "watts": 220,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 29490,
+    "distance_m": 1,
+    "modifier": "55° reflector",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 8578,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 7845,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2022/12/20/nanlite-fs-150b-fs-200b-review/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-fs-300b",
+  "brand": "Nanlite",
+  "line": "FS",
+  "model": "FS-300B",
+  "kind": "cob",
+  "watts": 350,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 38720,
+    "distance_m": 1,
+    "modifier": "55° reflector",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 11130,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 11150,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.newsshooter.com/2022/12/29/nanlite-fs-300b-review/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-fs-300c",
+  "brand": "Nanlite",
+  "line": "FS",
+  "model": "FS-300C",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/shop/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-fc-60b",
+  "brand": "Nanlite",
+  "line": "FC",
+  "model": "FC-60B",
+  "kind": "cob",
+  "watts": 78,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 12510,
+    "distance_m": 1,
+    "modifier": "45° reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": null,
+  "mount": "FM (Bowens adapter)",
+  "status": "current",
+  "source_url": "https://www.newsshooter.com/2024/05/21/nanlite-announces-the-fc-120b-fc-60b/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-fc-120b",
+  "brand": "Nanlite",
+  "line": "FC",
+  "model": "FC-120B",
+  "kind": "cob",
+  "watts": 145,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 17450,
+    "distance_m": 1,
+    "modifier": "45° reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": null,
+  "mount": "FM (Bowens adapter)",
+  "status": "current",
+  "source_url": "https://www.newsshooter.com/2024/05/21/nanlite-announces-the-fc-120b-fc-60b/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-fc-120c",
+  "brand": "Nanlite",
+  "line": "FC",
+  "model": "FC-120C",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-fc-300b",
+  "brand": "Nanlite",
+  "line": "FC",
+  "model": "FC-300B",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-fc-500b",
+  "brand": "Nanlite",
+  "line": "FC",
+  "model": "FC-500B",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 53300,
+    "distance_m": 1,
+    "modifier": "55° reflector (reviewer measured)",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 41700,
+    "distance_m": 1,
+    "modifier": "55° reflector (reviewer measured)",
+    "cct": 3200,
+    "beam_deg": 55
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2024/08/09/nanlite-fc-500c-review/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-fc-500c",
+  "brand": "Nanlite",
+  "line": "FC",
+  "model": "FC-500C",
+  "kind": "cob",
+  "watts": 520,
+  "cct": [
+   2700,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 57050,
+    "distance_m": 1,
+    "modifier": "55° reflector",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 28770,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 27970,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2024/08/09/nanlite-fc-500c-review/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-fc-720b",
+  "brand": "Nanlite",
+  "line": "FC",
+  "model": "FC-720B",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/shop/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-fc-720c",
+  "brand": "Nanlite",
+  "line": "FC",
+  "model": "FC-720C",
+  "kind": "cob",
+  "watts": 750,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 91100,
+    "distance_m": 1,
+    "modifier": "45° reflector (reviewer measured)",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 47700,
+    "distance_m": 1,
+    "modifier": "bare (reviewer measured)",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.newsshooter.com/2026/03/29/nanlite-fc-720c-review/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-vela-150b",
+  "brand": "Nanlite",
+  "line": "vela",
+  "model": "vela 150b",
+  "kind": "cob",
+  "watts": 150,
+  "cct": [
+   2700,
+   7500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 10300,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 85
+   }
+  ],
+  "size_mm": [
+   160.5,
+   123.4,
+   69
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.cined.com/nanlite-vela-series-launched-compact-150w-and-300w-all-in-one-spotlights/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-vela-150c",
+  "brand": "Nanlite",
+  "line": "vela",
+  "model": "vela 150c",
+  "kind": "cob",
+  "watts": 150,
+  "cct": [
+   2400,
+   12000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 9750,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 60
+   }
+  ],
+  "size_mm": [
+   160.5,
+   123.4,
+   69
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.cined.com/nanlite-vela-series-launched-compact-150w-and-300w-all-in-one-spotlights/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-vela-300b",
+  "brand": "Nanlite",
+  "line": "vela",
+  "model": "vela 300b",
+  "kind": "cob",
+  "watts": 300,
+  "cct": [
+   2700,
+   7500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 25350,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 75
+   },
+   {
+    "lux": 66600,
+    "distance_m": 1,
+    "modifier": "40° reflector",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   293.5,
+   138,
+   123.5
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.cined.com/nanlite-vela-series-launched-compact-150w-and-300w-all-in-one-spotlights/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-vela-300c",
+  "brand": "Nanlite",
+  "line": "vela",
+  "model": "vela 300c",
+  "kind": "cob",
+  "watts": 300,
+  "cct": [
+   2400,
+   12000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 18680,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 75
+   },
+   {
+    "lux": 52200,
+    "distance_m": 1,
+    "modifier": "40° reflector",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   293.5,
+   138,
+   123.5
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://www.cined.com/nanlite-vela-series-launched-compact-150w-and-300w-all-in-one-spotlights/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-alien-150c",
+  "brand": "Nanlite",
+  "line": "Alien",
+  "model": "Alien 150C",
+  "kind": "panel",
+  "watts": 175,
+  "cct": [
+   2700,
+   12000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 13050,
+    "distance_m": 1,
+    "modifier": "not stated",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2024/08/13/nanlite-alien-150c-300c-panel-lights/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-alien-300c",
+  "brand": "Nanlite",
+  "line": "Alien",
+  "model": "Alien 300C",
+  "kind": "panel",
+  "watts": 350,
+  "cct": [
+   2700,
+   12000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 28630,
+    "distance_m": 1,
+    "modifier": "not stated",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2024/08/13/nanlite-alien-150c-300c-panel-lights/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-pavoslim-60b",
+  "brand": "Nanlite",
+  "line": "PavoSlim",
+  "model": "PavoSlim 60B",
+  "kind": "panel",
+  "watts": 72,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 8156,
+    "distance_m": 1,
+    "modifier": "not stated",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/blogs/learn/introducing-nanlite-pavoslim-led-panels-thin-light-bright-fast-and-tough",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "nanlite-pavoslim-60c",
+  "brand": "Nanlite",
+  "line": "PavoSlim",
+  "model": "PavoSlim 60C",
+  "kind": "panel",
+  "watts": 72,
+  "cct": [
+   2700,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 7074,
+    "distance_m": 1,
+    "modifier": "not stated",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/blogs/learn/introducing-nanlite-pavoslim-led-panels-thin-light-bright-fast-and-tough",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "nanlite-pavoslim-60cl",
+  "brand": "Nanlite",
+  "line": "PavoSlim",
+  "model": "PavoSlim 60CL",
+  "kind": "panel",
+  "watts": 72,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/pages/pavoslim",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavoslim-120b",
+  "brand": "Nanlite",
+  "line": "PavoSlim",
+  "model": "PavoSlim 120B",
+  "kind": "panel",
+  "watts": 150,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 17620,
+    "distance_m": 1,
+    "modifier": "not stated",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/blogs/learn/introducing-nanlite-pavoslim-led-panels-thin-light-bright-fast-and-tough",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "nanlite-pavoslim-120c",
+  "brand": "Nanlite",
+  "line": "PavoSlim",
+  "model": "PavoSlim 120C",
+  "kind": "panel",
+  "watts": 150,
+  "cct": [
+   2700,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 12830,
+    "distance_m": 1,
+    "modifier": "not stated",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/blogs/learn/introducing-nanlite-pavoslim-led-panels-thin-light-bright-fast-and-tough",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "nanlite-pavoslim-240b",
+  "brand": "Nanlite",
+  "line": "PavoSlim",
+  "model": "PavoSlim 240B",
+  "kind": "panel",
+  "watts": 260,
+  "cct": [
+   2700,
+   7500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/pages/pavoslim",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavoslim-240c",
+  "brand": "Nanlite",
+  "line": "PavoSlim",
+  "model": "PavoSlim 240C",
+  "kind": "panel",
+  "watts": 260,
+  "cct": [
+   2700,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/pages/pavoslim",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavoslim-240cl",
+  "brand": "Nanlite",
+  "line": "PavoSlim",
+  "model": "PavoSlim 240CL",
+  "kind": "panel",
+  "watts": 260,
+  "cct": [
+   2700,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/pages/pavoslim",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavoslim-360c",
+  "brand": "Nanlite",
+  "line": "PavoSlim",
+  "model": "PavoSlim 360C",
+  "kind": "panel",
+  "watts": 370,
+  "cct": [
+   2400,
+   12000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/pages/pavoslim",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-600csa",
+  "brand": "Nanlite",
+  "line": "SA",
+  "model": "600CSA",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-600dsa",
+  "brand": "Nanlite",
+  "line": "SA",
+  "model": "600DSA",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-1200csa",
+  "brand": "Nanlite",
+  "line": "SA",
+  "model": "1200CSA",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-1200dsa",
+  "brand": "Nanlite",
+  "line": "SA",
+  "model": "1200DSA",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-mixpad-ii-11c-ii",
+  "brand": "Nanlite",
+  "line": "MixPad",
+  "model": "MixPad II 11C II",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-mixpad-ii-27c-ii",
+  "brand": "Nanlite",
+  "line": "MixPad",
+  "model": "MixPad II 27C II",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-mixpanel-60",
+  "brand": "Nanlite",
+  "line": "MixPanel",
+  "model": "MixPanel 60",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://nanlite.com/product?model=fs",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-mixpanel-150",
+  "brand": "Nanlite",
+  "line": "MixPanel",
+  "model": "MixPanel 150",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://nanlite.com/product?model=fs",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-compac-100",
+  "brand": "Nanlite",
+  "line": "Compac",
+  "model": "Compac 100",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://nanlite.com/product?model=fs",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-compac-100b",
+  "brand": "Nanlite",
+  "line": "Compac",
+  "model": "Compac 100B",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://nanlite.com/product?model=fs",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-compac-68",
+  "brand": "Nanlite",
+  "line": "Compac",
+  "model": "Compac 68",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://nanlite.com/product?model=fs",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-lumipad-11",
+  "brand": "Nanlite",
+  "line": "LumiPad",
+  "model": "LumiPad 11",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-lumipad-25",
+  "brand": "Nanlite",
+  "line": "LumiPad",
+  "model": "LumiPad 25",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-miro-30c",
+  "brand": "Nanlite",
+  "line": "miro",
+  "model": "miro 30c",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-miro-60c",
+  "brand": "Nanlite",
+  "line": "miro",
+  "model": "miro 60c",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-halo16",
+  "brand": "Nanlite",
+  "line": "Halo",
+  "model": "Halo16",
+  "kind": "other",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-halo18",
+  "brand": "Nanlite",
+  "line": "Halo",
+  "model": "Halo18",
+  "kind": "other",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-halo19",
+  "brand": "Nanlite",
+  "line": "Halo",
+  "model": "Halo19",
+  "kind": "other",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavotube-ii-6c",
+  "brand": "Nanlite",
+  "line": "PavoTube II",
+  "model": "PavoTube II 6C",
+  "kind": "tube",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavotube-ii-15c",
+  "brand": "Nanlite",
+  "line": "PavoTube II",
+  "model": "PavoTube II 15C",
+  "kind": "tube",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/shop/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavotube-ii-30c",
+  "brand": "Nanlite",
+  "line": "PavoTube II",
+  "model": "PavoTube II 30C",
+  "kind": "tube",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/shop/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavotube-ii-6xr",
+  "brand": "Nanlite",
+  "line": "PavoTube II XR",
+  "model": "PavoTube II 6XR",
+  "kind": "tube",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.bhphotovideo.com/c/product/1886511-REG/nanlite_pt6xr_pavotube_ii_6xr_rgb.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavotube-ii-15xr",
+  "brand": "Nanlite",
+  "line": "PavoTube II XR",
+  "model": "PavoTube II 15XR",
+  "kind": "tube",
+  "watts": null,
+  "cct": [
+   2700,
+   12000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 377,
+    "distance_m": 1,
+    "modifier": "none",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://nofilmschool.com/nanlite-pavotube-iixr-forza-ii",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "nanlite-pavotube-ii-30xr",
+  "brand": "Nanlite",
+  "line": "PavoTube II XR",
+  "model": "PavoTube II 30XR",
+  "kind": "tube",
+  "watts": null,
+  "cct": [
+   2700,
+   12000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://nofilmschool.com/nanlite-pavotube-iixr-forza-ii",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavotube-ii-60xr",
+  "brand": "Nanlite",
+  "line": "PavoTube II XR",
+  "model": "PavoTube II 60XR",
+  "kind": "tube",
+  "watts": null,
+  "cct": [
+   2700,
+   12000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://nofilmschool.com/nanlite-pavotube-iixr-forza-ii",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavotube-t8-7x",
+  "brand": "Nanlite",
+  "line": "PavoTube",
+  "model": "PavoTube T8-7X",
+  "kind": "tube",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pavobulb-10c",
+  "brand": "Nanlite",
+  "line": "PavoBulb",
+  "model": "PavoBulb 10C",
+  "kind": "bulb",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-litolite-5c",
+  "brand": "Nanlite",
+  "line": "LitoLite",
+  "model": "LitoLite 5C",
+  "kind": "other",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://punklight.com/product-category/nanlite/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-lumo-phone-ring-light",
+  "brand": "Nanlite",
+  "line": "Creator",
+  "model": "lumo Phone Ring Light",
+  "kind": "other",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/shop/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-pico-pocket-led-light",
+  "brand": "Nanlite",
+  "line": "Creator",
+  "model": "pico Pocket LED Light",
+  "kind": "other",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/shop/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-wand-handheld-light",
+  "brand": "Nanlite",
+  "line": "Creator",
+  "model": "wand Handheld Light",
+  "kind": "other",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://nanliteus.com/shop/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "nanlite-mixwand-18",
+  "brand": "Nanlite",
+  "line": "MixWand",
+  "model": "MixWand 18",
+  "kind": "tube",
+  "watts": null,
+  "cct": [
+   null,
+   null
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.prweb.com/releases/introducing-nanlite-a-brilliant-new-led-brand-is-born-812369059.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ }
+]

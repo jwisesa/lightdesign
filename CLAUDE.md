@@ -18,7 +18,7 @@ Run it: `python3 -m http.server 8000` in this folder, open http://localhost:8000
 - Optional artifact features (`claude.use('db')`, `'downloads'`, `'user'`) are guarded; the page must work with them absent (plain browser).
 
 ## Roadmap
-1. Stands, C-stands, grip visuals
+1. ~~Stands, C-stands, grip visuals~~ (done: assumed sizes)
 2. Import GLB/glTF/OBJ sets and props; real people/vehicle models
 3. Kino Flo, Astera, Rotolight fixtures from datasheets
 4. Per-angle IES lookup shader (asymmetric beams)

@@ -1,0 +1,414 @@
+import SetLightCore
+import SwiftUI
+import simd
+
+/// Label, editable number, unit, stepper. Values are clamped to `range`.
+struct NumberRow: View {
+    let title: String
+    @Binding var value: Double
+    var unit = ""
+    var range: ClosedRange<Double> = -100...100
+    var step = 0.1
+    var digits = 2
+
+    var body: some View {
+        let clamped = Binding(get: { value }, set: { value = min(max($0, range.lowerBound), range.upperBound) })
+        LabeledContent(title) {
+            HStack(spacing: 4) {
+                TextField(title, value: clamped, format: .number.precision(.fractionLength(0...digits)))
+                    .labelsHidden()
+                    .multilineTextAlignment(.trailing)
+                    .monospacedDigit()
+                    .frame(width: 64)
+                Text(unit).foregroundStyle(.secondary).frame(width: 24, alignment: .leading)
+                Stepper(title, value: clamped, step: step).labelsHidden()
+            }
+        }
+    }
+}
+
+private struct SourceRows: View {
+    let url: String?
+    let accessed: String?
+    let confidence: String?
+
+    var body: some View {
+        LabeledContent("Confidence", value: confidence ?? "unknown")
+        LabeledContent("Accessed", value: accessed ?? "unknown")
+        LabeledContent("Source") {
+            if let url, let link = URL(string: url), link.scheme == "https" || link.scheme == "http" {
+                Link(link.host() ?? url, destination: link).help(url)
+            } else {
+                Text("unknown")
+            }
+        }
+    }
+}
+
+struct InspectorView: View {
+    @Bindable var model: AppModel
+
+    var body: some View {
+        Form {
+            switch model.selection {
+            case .camera: CameraSections(model: model)
+            case .character: character
+            case .room: room
+            case .light(let id):
+                if let light = model.selectedLight {
+                    LightSections(model: model, light: binding(for: light)).id(id)
+                }
+            case nil:
+                Text("No selection").foregroundStyle(.secondary)
+            }
+        }
+        .formStyle(.grouped)
+        .controlSize(.small)
+    }
+
+    /// Looks the light up by id, so a deleted light can never be an out-of-range index.
+    private func binding(for light: LightInstance) -> Binding<LightInstance> {
+        Binding(
+            get: { model.document.lights.first { $0.id == light.id } ?? light },
+            set: { new in model.updateLight(light.id) { $0 = new } })
+    }
+
+    @ViewBuilder private var character: some View {
+        Section("Character") {
+            let asset = model.document.character.asset(model.catalog)
+            Picker("Model", selection: $model.document.character.characterId) {
+                Text("Mannequin").tag(String?.none)
+                ForEach(model.catalog.characters) { Text($0.name).tag(String?.some($0.id)) }
+                if let id = model.document.character.characterId, asset == nil {
+                    Text("\(id) (files missing)").tag(String?.some(id))
+                }
+            }
+            if let asset {
+                Picker("Pose", selection: Binding(get: { model.document.character.pose ?? "standing" },
+                                                  set: { model.document.character.pose = $0 })) {
+                    Text("Standing").tag("standing")
+                    Text("Seated").tag("seated")
+                }
+                NumberRow(title: "Height scale", value: Binding(get: { model.document.character.heightScale ?? 1 },
+                                                                set: { model.document.character.heightScale = $0 }),
+                          range: 0.5...1.5, step: 0.01)
+                LabeledContent("Standing height") {
+                    Text("\(num(asset.heightM * (model.document.character.heightScale ?? 1))) m").monospacedDigit()
+                }
+                .help("Includes hair and shoes")
+                LabeledContent("Source") {
+                    Text("Microsoft Rocketbox, \(asset.license)").help(asset.source)
+                }
+            } else {
+                NumberRow(title: "Height", value: $model.document.character.heightM, unit: "m", range: 0.5...2.5, step: 0.01)
+                NumberRow(title: "Albedo", value: $model.document.character.albedo, range: 0.02...0.95, step: 0.01)
+                    .help("Assumed skin and wardrobe average")
+            }
+            NumberRow(title: "Facing", value: $model.document.character.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1)
+        }
+        Section("Position") {
+            NumberRow(title: "X", value: $model.document.character.position.x, unit: "m")
+            NumberRow(title: "Z", value: $model.document.character.position.z, unit: "m")
+        }
+    }
+
+    @ViewBuilder private var room: some View {
+        Section("Room") {
+            NumberRow(title: "Width", value: $model.document.room.width, unit: "m", range: 1...50)
+            NumberRow(title: "Depth", value: $model.document.room.depth, unit: "m", range: 1...50)
+            NumberRow(title: "Height", value: $model.document.room.height, unit: "m", range: 1...20)
+            Toggle("Ceiling", isOn: $model.document.room.hasCeiling)
+            Toggle("Bounce", isOn: Binding(get: { model.document.bounce ?? true }, set: { model.document.bounce = $0 }))
+                .help("Diffuse light reflected by floor, walls and ceiling")
+        }
+        Section("Reflectance (assumed)") {
+            NumberRow(title: "Walls", value: $model.document.room.wallAlbedo, range: 0...0.95, step: 0.05)
+            NumberRow(title: "Floor", value: $model.document.room.floorAlbedo, range: 0...0.95, step: 0.05)
+            NumberRow(title: "Ceiling", value: $model.document.room.ceilingAlbedo, range: 0...0.95, step: 0.05)
+        }
+    }
+}
+
+private struct CameraSections: View {
+    @Bindable var model: AppModel
+    @State private var choosingBody = false
+
+    /// Third-stop T-stop markings.
+    private static let stops = [0.95, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16, 18, 20, 22]
+    private static let aspects = [1.33, 1.66, 1.78, 1.85, 2.0, 2.39]
+
+    private var rig: Binding<CameraRig> { $model.document.camera }
+
+    var body: some View {
+        let body = model.body
+        Section("Camera") {
+            LabeledContent("Body") {
+                Button(body.map { "\($0.brand) \($0.model)" } ?? "Choose…") { choosingBody = true }
+                    .popover(isPresented: $choosingBody, arrowEdge: .leading) {
+                        CameraPicker(model: model) { choosingBody = false }
+                    }
+            }
+            if let body {
+                Picker("Sensor mode", selection: rig.sensorMode) {
+                    ForEach(body.modes, id: \.name) { Text($0.name).tag($0.name) }
+                }
+                if let s = model.sensor {
+                    LabeledContent("Sensor") { Text("\(num(s.widthMm)) × \(num(s.heightMm)) mm").monospacedDigit() }
+                }
+                if !body.unusableModes.isEmpty {
+                    LabeledContent("Hidden modes", value: "\(body.unusableModes.count)")
+                        .help("No sensor size published: \(body.unusableModes.joined(separator: ", "))")
+                }
+            }
+        }
+        Section("Lens") {
+            Picker("Series", selection: Binding(get: { model.document.camera.lensId }, set: setLens)) {
+                ForEach(model.catalog.lenses) { Text("\($0.name) (\($0.status))").tag($0.id) }
+            }
+            if let lens = model.lens {
+                Picker("Focal length", selection: rig.focalMm) {
+                    ForEach(lens.focalsMm, id: \.self) { Text("\(num($0, 0)) mm").tag($0) }
+                }
+            }
+            LabeledContent("T-stop") {
+                HStack(spacing: 4) {
+                    Text("T\(model.document.camera.tStop.formatted())").monospacedDigit()
+                    Stepper("T-stop") { stepStop(1) } onDecrement: { stepStop(-1) }.labelsHidden()
+                }
+            }
+            NumberRow(title: "Focus", value: rig.focusM, unit: "m", range: (model.lens?.closeFocusM ?? 0.1)...1000, step: 0.05)
+            Button("Focus on Character") { model.focusOnCharacter() }
+        }
+        Section("Exposure") {
+            NumberRow(title: "Shutter angle", value: rig.shutterAngleDeg, unit: "°", range: 1...360, step: 1, digits: 1)
+            NumberRow(title: "Frame rate", value: rig.fps, unit: "fps", range: 1...1000, step: 1, digits: 3)
+            NumberRow(title: "ISO", value: rig.iso, range: 25...102_400, step: 100, digits: 0)
+            Picker("Frame lines", selection: rig.frameLineAspect) {
+                Text("None").tag(Double?.none)
+                ForEach(Self.aspects, id: \.self) { Text("\(num($0)):1").tag(Double?.some($0)) }
+                if let a = model.document.camera.frameLineAspect, !Self.aspects.contains(a) {
+                    Text("\(num(a)):1").tag(Double?.some(a))
+                }
+            }
+        }
+        Section("Position") {
+            NumberRow(title: "X", value: rig.position.x, unit: "m")
+            NumberRow(title: "Lens height", value: rig.position.y, unit: "m", range: 0...20)
+            NumberRow(title: "Z", value: rig.position.z, unit: "m")
+            NumberRow(title: "Pan", value: rig.yawDeg, unit: "°", range: -180...180, step: 1, digits: 1)
+            NumberRow(title: "Tilt", value: rig.pitchDeg, unit: "°", range: -90...90, step: 1, digits: 1)
+            NumberRow(title: "Roll", value: rig.rollDeg, unit: "°", range: -180...180, step: 1, digits: 1)
+            Button("Aim at Character") { model.aimCameraAtCharacter() }
+        }
+        if let body {
+            Section("Body data") {
+                LabeledContent("Mount", value: body.mount ?? "unknown")
+                LabeledContent("Base ISO", value: body.baseIso.map { $0.map { num($0, 0) }.joined(separator: " / ") } ?? "unknown")
+                LabeledContent("Dynamic range", value: body.dynamicRangeStops.map { "\(num($0, 1)) stops" } ?? "unknown")
+                LabeledContent("Log", value: body.logCurve ?? "unknown")
+                SourceRows(url: body.sourceUrl, accessed: body.accessed, confidence: body.confidence)
+            }
+        }
+    }
+
+    private func setLens(_ id: String) {
+        guard let lens = model.catalog.lenses.first(where: { $0.id == id }) else { return }
+        var camera = model.document.camera
+        camera.lensId = id
+        if !lens.focalsMm.contains(camera.focalMm) {
+            camera.focalMm = lens.focalsMm.min { abs($0 - camera.focalMm) < abs($1 - camera.focalMm) } ?? camera.focalMm
+        }
+        camera.tStop = max(camera.tStop, lens.tStop)
+        model.document.camera = camera
+    }
+
+    private func stepStop(_ direction: Int) {
+        let now = model.document.camera.tStop
+        let widest = model.lens?.tStop ?? 0
+        let next = direction > 0 ? Self.stops.first { $0 > now + 0.001 } : Self.stops.last { $0 < now - 0.001 }
+        if let next { model.document.camera.tStop = max(next, widest) }
+    }
+}
+
+/// ~100 bodies: searchable list instead of a menu.
+private struct CameraPicker: View {
+    let model: AppModel
+    let done: () -> Void
+    @State private var query = ""
+    @State private var picked: String?
+    @FocusState private var searching: Bool
+
+    var body: some View {
+        let hits = model.catalog.cameras.filter { matches(query, "\($0.brand) \($0.model) \($0.mount ?? "")") }
+        let brands = Dictionary(grouping: hits, by: \.brand).sorted { $0.key < $1.key }
+        VStack(spacing: 0) {
+            TextField("Search \(model.catalog.cameras.count) cameras", text: $query)
+                .textFieldStyle(.roundedBorder)
+                .focused($searching)
+                .padding(8)
+                .onSubmit { choose(picked ?? brands.first?.value.first?.id) }
+            ScrollViewReader { proxy in
+                List(selection: $picked) {
+                    ForEach(brands, id: \.key) { brand, cameras in
+                        Section(brand) {
+                            ForEach(cameras) { camera in
+                                HStack {
+                                    Text(camera.model)
+                                    if camera.id == model.document.camera.bodyId { Image(systemName: "checkmark") }
+                                    Spacer()
+                                    Text(camera.confidence ?? "unknown").font(.caption).foregroundStyle(.secondary)
+                                }
+                                .tag(camera.id)
+                            }
+                        }
+                    }
+                }
+                .contextMenu(forSelectionType: String.self) { _ in } primaryAction: { choose($0.first) }
+                .onKeyPress(.return) {
+                    choose(picked)
+                    return .handled
+                }
+                .onAppear { proxy.scrollTo(model.document.camera.bodyId, anchor: .center) }
+            }
+        }
+        .frame(width: 320, height: 420)
+        .onAppear { searching = true }
+        .onChange(of: query) { picked = nil }
+    }
+
+    private func choose(_ id: String?) {
+        guard let id else { return }
+        model.setBody(id)
+        done()
+    }
+}
+
+private struct LightSections: View {
+    let model: AppModel
+    @Binding var light: LightInstance
+
+    var body: some View {
+        let fixture = model.fixture(light.fixtureId)
+        let resolved = fixture.map { Photometry.resolve($0, light) }
+        let basis = resolved?.basis ?? .missing
+
+        Section("Light") {
+            TextField("Name", text: $light.name)
+            LabeledContent("Fixture") {
+                Text(fixture.map { "\($0.brand) \($0.model)" } ?? "Not in catalog: \(light.fixtureId)")
+            }
+            LabeledContent("Photometry") { Badge(basis: basis) }
+            if let resolved {
+                LabeledContent("Intensity") {
+                    Text("\(num(resolved.candela, 0)) \(Text("cd").foregroundStyle(.secondary))").monospacedDigit()
+                }
+                .help(basis.explanation)
+            }
+            if let fixture {
+                if light.candelaOverride != nil || isMissing(fixture) { assumedCandela }
+                SourceRows(url: fixture.sourceUrl, accessed: fixture.accessed, confidence: fixture.confidence)
+            }
+        }
+        Section("Output") {
+            LabeledContent("Dimmer") {
+                HStack {
+                    Slider(value: $light.dimmer, in: 0...1) { Text("Dimmer") }.labelsHidden()
+                    Text("\(num(light.dimmer * 100, 0)) %").monospacedDigit().frame(width: 44, alignment: .trailing)
+                }
+            }
+            if let fixture {
+                cct(fixture)
+                beam(resolved?.beamDeg ?? 0)
+                if FixtureKind(kindString: fixture.kind) == .panel { panelSize(fixture) }
+            }
+            Toggle("Casts shadows", isOn: $light.castsShadows)
+                .help("Up to 8 lights are shadowed")
+        }
+        Section("Rigging") {
+            Picker("Stand", selection: $light.stand) {
+                Text("C-stand").tag(StandKind.cStand)
+                Text("Combo stand").tag(StandKind.comboStand)
+                Text("None").tag(StandKind.none)
+            }
+            NumberRow(title: "X", value: $light.position.x, unit: "m")
+            NumberRow(title: "Head height", value: $light.position.y, unit: "m", range: 0...20)
+            NumberRow(title: "Z", value: $light.position.z, unit: "m")
+            NumberRow(title: "Pan", value: $light.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1)
+            NumberRow(title: "Tilt", value: $light.tiltDeg, unit: "°", range: -90...90, step: 5, digits: 1)
+            LabeledContent("Throw to face") {
+                Text("\(num(simd_distance(light.position, model.facePoint))) \(Text("m").foregroundStyle(.secondary))")
+                    .monospacedDigit()
+            }
+            Button("Aim at Character") { model.aimSelectedLight() }
+        }
+        Section {
+            Button("Delete Light", role: .destructive) { model.deleteSelectedLight() }
+        }
+    }
+
+    private func isMissing(_ f: FixtureSpec) -> Bool {
+        var plain = light
+        plain.candelaOverride = nil
+        return Photometry.resolve(f, plain).basis == .missing
+    }
+
+    private var assumedCandela: some View {
+        LabeledContent("Assumed candela") {
+            HStack(spacing: 4) {
+                TextField("Assumed candela", value: Binding(
+                    get: { light.candelaOverride },
+                    set: { light.candelaOverride = $0.flatMap { $0 > 0 ? min($0, 100_000_000) : nil } }
+                ), format: .number, prompt: Text("none"))
+                    .labelsHidden()
+                    .multilineTextAlignment(.trailing)
+                    .monospacedDigit()
+                Text("cd").foregroundStyle(.secondary)
+            }
+        }
+        .foregroundStyle(Theme.assumed)
+        .help("Your own value. Always labelled ASSUMED.")
+    }
+
+    @ViewBuilder private func cct(_ f: FixtureSpec) -> some View {
+        let ends = f.cct ?? []
+        let low = ends.first.flatMap { $0 }, high = ends.count > 1 ? ends[1] : nil
+        let lower = low ?? 1000
+        let range = lower...max(high ?? 20_000, lower)
+        let note = "Fixture range: \(low.map { num($0, 0) } ?? "unknown") to \(high.map { num($0, 0) } ?? "unknown") K"
+        Toggle("Set CCT", isOn: Binding(
+            get: { light.cctK != nil },
+            set: { light.cctK = $0 ? min(max(5600, range.lowerBound), range.upperBound) : nil }))
+            .help(note + ". Off uses the fixture default.")
+        if light.cctK != nil {
+            NumberRow(title: "CCT", value: Binding(get: { light.cctK ?? 5600 }, set: { light.cctK = $0 }),
+                      unit: "K", range: range, step: 100, digits: 0)
+                .help(note)
+        }
+    }
+
+    @ViewBuilder private func beam(_ resolved: Double) -> some View {
+        Toggle("Override beam", isOn: Binding(
+            get: { light.beamDegOverride != nil },
+            set: { light.beamDegOverride = $0 ? (resolved > 0 ? resolved : 40) : nil }))
+        if light.beamDegOverride != nil {
+            NumberRow(title: "Beam", value: Binding(get: { light.beamDegOverride ?? 40 }, set: { light.beamDegOverride = $0 }),
+                      unit: "°", range: 1...170, step: 1, digits: 1)
+        } else {
+            LabeledContent("Beam") {
+                Text("\(num(resolved, 0))°").monospacedDigit()
+            }
+            .help("Full angle at 50% intensity")
+        }
+    }
+
+    private func panelSize(_ f: FixtureSpec) -> some View {
+        let size = (f.sizeMm ?? []).prefix(2).compactMap { $0 }
+        return LabeledContent("Panel size") {
+            if size.count == 2 {
+                Text("\(num(size[0], 0)) × \(num(size[1], 0)) mm").monospacedDigit()
+            } else {
+                Text("300 × 300 mm assumed").foregroundStyle(Theme.assumed)
+            }
+        }
+    }
+}

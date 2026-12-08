@@ -1,0 +1,131 @@
+import Metal
+import SetLightCore
+import simd
+
+/// What the indirect light depends on. Camera, orbit and exposure are absent on purpose.
+struct BounceKey: Equatable {
+    var room: Room
+    var character: Mannequin
+    var lights: [LightInstance]
+    var fixtures: [FixtureSpec]
+    var characters: [CharacterAsset] = []
+}
+
+private struct GPUPatch { var center, normal, du, dv: SIMD4<Float> }   // center.w: area
+
+/// Owns the patches, form factors, exitance and the two kernels.
+@MainActor
+final class Bounce {
+    private static let perFrame = 8, total = 100
+    private let device: MTLDevice
+    private let queue: MTLCommandQueue
+    private let direct, gather: MTLComputePipelineState
+
+    private(set) var patches: [Radiosity.Patch] = []
+    private(set) var M: [SIMD3<Float>] = []
+    private(set) var indirect: MTLBuffer?   // one float3 per receiver vertex, receivers in draw order
+    private(set) var converged = true
+    private var geometry: (room: Room, F: [Float])?   // albedos cleared
+    private var patchBuffer: MTLBuffer?
+    private(set) var Ed: [SIMD3<Float>] = []
+    private var key: BounceKey?
+    private var iterations = 0
+
+    init(device: MTLDevice, queue: MTLCommandQueue, library: MTLLibrary) throws {
+        self.device = device
+        self.queue = queue
+        func pipeline(_ name: String) throws -> MTLComputePipelineState {
+            guard let f = library.makeFunction(name: name) else { throw RendererError.allocation }
+            return try device.makeComputePipelineState(function: f)
+        }
+        direct = try pipeline("patchDirect")
+        gather = try pipeline("gatherIndirect")
+    }
+
+    func disable() { converged = true }
+
+    /// Brings `indirect` up to date. `encodeShadows` fills `maps` and returns false on failure.
+    /// A nil `key` always recomputes. `full` solves to convergence (stills); otherwise 8 iterations per call.
+    /// Returns true if the shadow maps were rendered.
+    @discardableResult
+    func update(room: Room, key newKey: BounceKey?, draws: [Draw], lights: MTLBuffer, lightCount: Int,
+                maps: MTLTexture, full: Bool, encodeShadows: (MTLCommandBuffer) -> Bool) -> Bool {
+        let dirty = newKey == nil || newKey != key || indirect == nil
+        if !dirty && converged { return false }
+
+        var cold = M.isEmpty
+        if dirty {
+            var shape = room
+            (shape.floorAlbedo, shape.wallAlbedo, shape.ceilingAlbedo) = (0, 0, 0)
+            let new = Radiosity.patches(room: room)
+            if geometry?.room != shape {
+                geometry = (shape, Radiosity.formFactors(new, h: Radiosity.patchSize(room: room), closed: room.hasCeiling))
+                cold = true
+            }
+            patches = new
+            let gpu = new.map { GPUPatch(center: SIMD4($0.center, $0.area), normal: SIMD4($0.normal, 0), du: SIMD4($0.du, 0), dv: SIMD4($0.dv, 0)) }
+            patchBuffer = device.makeBuffer(bytes: gpu, length: gpu.count * MemoryLayout<GPUPatch>.stride)
+        }
+        guard let F = geometry?.F, let patchBuffer else { return false }
+        let n = patches.count
+        var shadowed = false
+
+        if dirty {
+            guard let out = device.makeBuffer(length: n * 16), let cb = queue.makeCommandBuffer(),
+                  encodeShadows(cb), let e = cb.makeComputeCommandEncoder() else { return false }
+            var count = UInt32(lightCount)
+            e.setBuffer(patchBuffer, offset: 0, index: 0)
+            e.setBuffer(out, offset: 0, index: 1)
+            e.setBytes(&count, length: 4, index: 2)
+            e.setBuffer(lights, offset: 0, index: 4)
+            e.setTexture(maps, index: 0)
+            dispatch(e, direct, n)
+            e.endEncoding()
+            cb.commit()
+            cb.waitUntilCompleted()
+            guard cb.error == nil else { return false }
+            Ed = Array(UnsafeBufferPointer(start: out.contents().bindMemory(to: SIMD3<Float>.self, capacity: n), count: n))
+            iterations = 0
+            shadowed = true
+        }
+
+        let budget = full || cold ? Self.total - iterations : min(Self.perFrame, Self.total - iterations)
+        let s = Radiosity.solve(F: F, rho: patches.map(\.rho), Ed: Ed, warm: cold ? nil : M, maxIter: budget)
+        M = s.M
+        iterations += s.iterations
+        converged = s.converged || iterations >= Self.total
+
+        // A fresh buffer each time: frames still in flight keep reading the old one.
+        let receivers = draws.filter { $0.item.receivesBounce }
+        let vertices = receivers.reduce(0) { $0 + $1.item.mesh.positions.count }
+        guard let out = device.makeBuffer(length: max(1, vertices) * 16), let cb = queue.makeCommandBuffer(),
+              let e = cb.makeComputeCommandEncoder() else { return shadowed }
+        var count = UInt32(n), offset = 0
+        e.setBuffer(patchBuffer, offset: 0, index: 0)
+        e.setBytes(&count, length: 4, index: 2)
+        e.setBuffer(M.withUnsafeBytes { device.makeBuffer(bytes: $0.baseAddress!, length: $0.count) }, offset: 0, index: 6)
+        for d in receivers {
+            var u = d.u
+            e.setBuffer(d.p, offset: 0, index: 3)
+            e.setBuffer(d.n, offset: 0, index: 4)
+            e.setBytes(&u, length: MemoryLayout<ItemUniforms>.stride, index: 5)
+            e.setBuffer(out, offset: offset * 16, index: 1)
+            dispatch(e, gather, d.item.mesh.positions.count)
+            offset += d.item.mesh.positions.count
+        }
+        e.endEncoding()
+        cb.commit()
+        cb.waitUntilCompleted()
+        if cb.error == nil {
+            indirect = out
+            key = newKey
+        }
+        return shadowed
+    }
+
+    private func dispatch(_ e: MTLComputeCommandEncoder, _ p: MTLComputePipelineState, _ count: Int) {
+        e.setComputePipelineState(p)
+        e.dispatchThreads(MTLSize(width: count, height: 1, depth: 1),
+                          threadsPerThreadgroup: MTLSize(width: min(count, p.threadExecutionWidth), height: 1, depth: 1))
+    }
+}

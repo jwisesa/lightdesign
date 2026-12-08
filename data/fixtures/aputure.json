@@ -1,0 +1,5300 @@
+[
+ {
+  "id": "aputure-storm-80c",
+  "brand": "Aputure",
+  "line": "STORM",
+  "model": "STORM 80c",
+  "kind": "cob",
+  "watts": 80,
+  "cct": [
+   1800,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 6502,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 60
+   },
+   {
+    "lux": 6607,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 60
+   },
+   {
+    "lux": 19850,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 35
+   },
+   {
+    "lux": 19443,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": 35
+   },
+   {
+    "lux": 1183,
+    "distance_m": 1,
+    "modifier": "Mini Lantern Diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1203,
+    "distance_m": 1,
+    "modifier": "Mini Lantern Diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   101,
+   104,
+   147
+  ],
+  "mount": "Mini ProLock Bowens",
+  "status": "current",
+  "source_url": "https://aputure.com/products/storm-80c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-storm-400x",
+  "brand": "Aputure",
+  "line": "STORM",
+  "model": "STORM 400x",
+  "kind": "cob",
+  "watts": 400,
+  "cct": [
+   2500,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 27100,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 57
+   },
+   {
+    "lux": 25600,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 57
+   },
+   {
+    "lux": 64600,
+    "distance_m": 1,
+    "modifier": "35° reflector",
+    "cct": 5600,
+    "beam_deg": 35
+   },
+   {
+    "lux": 61600,
+    "distance_m": 1,
+    "modifier": "35° reflector",
+    "cct": 3200,
+    "beam_deg": 35
+   },
+   {
+    "lux": 236700,
+    "distance_m": 1,
+    "modifier": "CF7 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 225200,
+    "distance_m": 1,
+    "modifier": "CF7 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 53900,
+    "distance_m": 1,
+    "modifier": "CF7 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 51000,
+    "distance_m": 1,
+    "modifier": "CF7 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   239,
+   253,
+   424
+  ],
+  "mount": "ProLock Bowens",
+  "status": "current",
+  "source_url": "https://aputure.com/products/storm-400x",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-storm-700x",
+  "brand": "Aputure",
+  "line": "STORM",
+  "model": "STORM 700x",
+  "kind": "cob",
+  "watts": 700,
+  "cct": [
+   2500,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 6370,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 58
+   },
+   {
+    "lux": 4870,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 58
+   },
+   {
+    "lux": 18670,
+    "distance_m": 3,
+    "modifier": "35° reflector",
+    "cct": 5600,
+    "beam_deg": 35
+   },
+   {
+    "lux": 14430,
+    "distance_m": 3,
+    "modifier": "35° reflector",
+    "cct": 3200,
+    "beam_deg": 35
+   },
+   {
+    "lux": 27190,
+    "distance_m": 3,
+    "modifier": "25° reflector",
+    "cct": 5600,
+    "beam_deg": 25
+   },
+   {
+    "lux": 20950,
+    "distance_m": 3,
+    "modifier": "25° reflector",
+    "cct": 3200,
+    "beam_deg": 25
+   },
+   {
+    "lux": 56200,
+    "distance_m": 3,
+    "modifier": "CF10 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 43300,
+    "distance_m": 3,
+    "modifier": "CF10 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 11900,
+    "distance_m": 3,
+    "modifier": "CF10 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 9990,
+    "distance_m": 3,
+    "modifier": "CF10 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   274,
+   272,
+   503
+  ],
+  "mount": "ProLock Bowens",
+  "status": "current",
+  "source_url": "https://aputure.com/products/storm-700x",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-storm-1000c",
+  "brand": "Aputure",
+  "line": "STORM",
+  "model": "STORM 1000c",
+  "kind": "cob",
+  "watts": 1000,
+  "cct": [
+   1800,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 6300,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 67
+   },
+   {
+    "lux": 6500,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 67
+   },
+   {
+    "lux": 70000,
+    "distance_m": 3,
+    "modifier": "15° Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 72000,
+    "distance_m": 3,
+    "modifier": "15° Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 31000,
+    "distance_m": 3,
+    "modifier": "30° Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 31000,
+    "distance_m": 3,
+    "modifier": "30° Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 14200,
+    "distance_m": 3,
+    "modifier": "45° Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 14500,
+    "distance_m": 3,
+    "modifier": "45° Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   335,
+   338,
+   557
+  ],
+  "mount": "ProLock Bowens",
+  "status": "current",
+  "source_url": "https://aputure.com/products/storm-1000c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-storm-1200x",
+  "brand": "Aputure",
+  "line": "STORM",
+  "model": "STORM 1200x",
+  "kind": "cob",
+  "watts": 1200,
+  "cct": [
+   2500,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 8490,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 67
+   },
+   {
+    "lux": 8370,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 67
+   },
+   {
+    "lux": 96100,
+    "distance_m": 3,
+    "modifier": "15° reflector",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 94600,
+    "distance_m": 3,
+    "modifier": "15° reflector",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 41800,
+    "distance_m": 3,
+    "modifier": "30° reflector",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 41100,
+    "distance_m": 3,
+    "modifier": "30° reflector",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 22500,
+    "distance_m": 3,
+    "modifier": "45° reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 19500,
+    "distance_m": 3,
+    "modifier": "45° reflector",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
+    "lux": 3230,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 67
+   },
+   {
+    "lux": 3170,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 67
+   },
+   {
+    "lux": 33300,
+    "distance_m": 5,
+    "modifier": "15° reflector",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 30900,
+    "distance_m": 5,
+    "modifier": "15° reflector",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 14100,
+    "distance_m": 5,
+    "modifier": "30° reflector",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 13800,
+    "distance_m": 5,
+    "modifier": "30° reflector",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 7070,
+    "distance_m": 5,
+    "modifier": "45° reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 6910,
+    "distance_m": 5,
+    "modifier": "45° reflector",
+    "cct": 3200,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   334,
+   336,
+   250
+  ],
+  "mount": "ProLock Bowens",
+  "status": "current",
+  "source_url": "https://aputure.com/products/storm-1200x",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-storm-xt52",
+  "brand": "Aputure",
+  "line": "STORM",
+  "model": "STORM XT52",
+  "kind": "cob",
+  "watts": 5600,
+  "cct": [
+   2500,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 22080,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 93
+   },
+   {
+    "lux": 18870,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 93
+   },
+   {
+    "lux": 68400,
+    "distance_m": 3,
+    "modifier": "50° reflector",
+    "cct": 5600,
+    "beam_deg": 50
+   },
+   {
+    "lux": 58380,
+    "distance_m": 3,
+    "modifier": "50° reflector",
+    "cct": 3200,
+    "beam_deg": 50
+   },
+   {
+    "lux": 124400,
+    "distance_m": 3,
+    "modifier": "35° reflector",
+    "cct": 5600,
+    "beam_deg": 35
+   },
+   {
+    "lux": 103500,
+    "distance_m": 3,
+    "modifier": "35° reflector",
+    "cct": 3200,
+    "beam_deg": 35
+   },
+   {
+    "lux": 222000,
+    "distance_m": 3,
+    "modifier": "25° reflector",
+    "cct": 5600,
+    "beam_deg": 25
+   },
+   {
+    "lux": 189500,
+    "distance_m": 3,
+    "modifier": "25° reflector",
+    "cct": 3200,
+    "beam_deg": 25
+   },
+   {
+    "lux": 177500,
+    "distance_m": 3,
+    "modifier": "CF16 Fresnel",
+    "cct": 5600,
+    "beam_deg": 18
+   },
+   {
+    "lux": 151000,
+    "distance_m": 3,
+    "modifier": "CF16 Fresnel",
+    "cct": 3200,
+    "beam_deg": 18
+   }
+  ],
+  "size_mm": [
+   550,
+   353,
+   362
+  ],
+  "mount": "Aputure Mount",
+  "status": "current",
+  "source_url": "https://aputure.com/products/storm-xt52",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-storm-cs32",
+  "brand": "Aputure",
+  "line": "STORM",
+  "model": "STORM CS32",
+  "kind": "cob",
+  "watts": 2600,
+  "cct": [
+   1800,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 15000,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 78
+   },
+   {
+    "lux": 14800,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 78
+   },
+   {
+    "lux": 106000,
+    "distance_m": 3,
+    "modifier": "30° reflector",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 103000,
+    "distance_m": 3,
+    "modifier": "30° reflector",
+    "cct": 3200,
+    "beam_deg": 30
+   }
+  ],
+  "size_mm": [
+   529,
+   772,
+   358
+  ],
+  "mount": "Aputure Mount",
+  "status": "current",
+  "source_url": "https://aputure.com/products/storm-cs32",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-electro-storm-cs15",
+  "brand": "Aputure",
+  "line": "Electro Storm",
+  "model": "Electro Storm CS15",
+  "kind": "cob",
+  "watts": 1585,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 5540,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 62
+   },
+   {
+    "lux": 5040,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 62
+   },
+   {
+    "lux": 16740,
+    "distance_m": 3,
+    "modifier": "50° reflector",
+    "cct": 5600,
+    "beam_deg": 50
+   },
+   {
+    "lux": 15210,
+    "distance_m": 3,
+    "modifier": "50° reflector",
+    "cct": 3200,
+    "beam_deg": 50
+   },
+   {
+    "lux": 32600,
+    "distance_m": 3,
+    "modifier": "35° reflector",
+    "cct": 5600,
+    "beam_deg": 35
+   },
+   {
+    "lux": 28880,
+    "distance_m": 3,
+    "modifier": "35° reflector",
+    "cct": 3200,
+    "beam_deg": 35
+   },
+   {
+    "lux": 94500,
+    "distance_m": 3,
+    "modifier": "20° reflector",
+    "cct": 5600,
+    "beam_deg": 20
+   },
+   {
+    "lux": 85400,
+    "distance_m": 3,
+    "modifier": "20° reflector",
+    "cct": 3200,
+    "beam_deg": 20
+   }
+  ],
+  "size_mm": [
+   457,
+   352,
+   281
+  ],
+  "mount": "Bowens + Aputure Mount",
+  "status": null,
+  "source_url": "https://aputure.com/products/electro-storm-cs15",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-electro-storm-xt26",
+  "brand": "Aputure",
+  "line": "Electro Storm",
+  "model": "Electro Storm XT26",
+  "kind": "cob",
+  "watts": 2600,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 11320,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 62
+   },
+   {
+    "lux": 8010,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 62
+   },
+   {
+    "lux": 33600,
+    "distance_m": 3,
+    "modifier": "50° reflector",
+    "cct": 5600,
+    "beam_deg": 50
+   },
+   {
+    "lux": 23780,
+    "distance_m": 3,
+    "modifier": "50° reflector",
+    "cct": 3200,
+    "beam_deg": 50
+   },
+   {
+    "lux": 65200,
+    "distance_m": 3,
+    "modifier": "35° reflector",
+    "cct": 5600,
+    "beam_deg": 35
+   },
+   {
+    "lux": 46000,
+    "distance_m": 3,
+    "modifier": "35° reflector",
+    "cct": 3200,
+    "beam_deg": 35
+   },
+   {
+    "lux": 193100,
+    "distance_m": 3,
+    "modifier": "20° reflector",
+    "cct": 5600,
+    "beam_deg": 20
+   },
+   {
+    "lux": 136100,
+    "distance_m": 3,
+    "modifier": "20° reflector",
+    "cct": 3200,
+    "beam_deg": 20
+   }
+  ],
+  "size_mm": [
+   457,
+   352,
+   281
+  ],
+  "mount": "Bowens + Aputure Mount",
+  "status": "discontinued",
+  "source_url": "https://aputure.com/products/electro-storm-xt26",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-ls-1200d-pro",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 1200d Pro",
+  "kind": "cob",
+  "watts": 1440,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 6380,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 66
+   },
+   {
+    "lux": 83100,
+    "distance_m": 3,
+    "modifier": "Hyper Reflector narrow",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 22400,
+    "distance_m": 3,
+    "modifier": "Hyper Reflector medium",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 13010,
+    "distance_m": 3,
+    "modifier": "Hyper Reflector wide",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 14470,
+    "distance_m": 3,
+    "modifier": "F10 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 32410,
+    "distance_m": 3,
+    "modifier": "F10 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   332,
+   232,
+   216
+  ],
+  "mount": "Bowens",
+  "status": "discontinued",
+  "source_url": "https://aputure.com/products/ls-1200d-pro",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-ls-600d-pro",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 600d Pro",
+  "kind": "cob",
+  "watts": 720,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 22150,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 98500,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 89200,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 224200,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": 15
+   }
+  ],
+  "size_mm": [
+   308,
+   156,
+   150
+  ],
+  "mount": "Bowens",
+  "status": "discontinued",
+  "source_url": "https://aputure.com/products/ls-600d-pro",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-ls-600d",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 600d",
+  "kind": "cob",
+  "watts": 600,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 22150,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 105
+   },
+   {
+    "lux": 98500,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 89200,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 224200,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   308,
+   156,
+   150
+  ],
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://aputure.com/products/ls-600d",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-ls-600x-pro",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 600x Pro",
+  "kind": "cob",
+  "watts": 600,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 16060,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 11630,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 63900,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 45300,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 55800,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 39800,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 137000,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 98500,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": 15
+   }
+  ],
+  "size_mm": [
+   302,
+   147,
+   149
+  ],
+  "mount": "Bowens",
+  "status": "discontinued",
+  "source_url": "https://aputure.com/products/ls-600x-pro",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-ls-600c-pro",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 600c Pro",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://aputure.com/products/ls-600c-pro",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "aputure-ls-600c-pro-ii",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 600c Pro II",
+  "kind": "cob",
+  "watts": 600,
+  "cct": [
+   2300,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 21610,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 18950,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 91500,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 78700,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
+    "lux": 48400,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 40000,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 97600,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 82800,
+    "distance_m": 1,
+    "modifier": "F10 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   452,
+   267,
+   150
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://aputure.com/products/ls-600c-pro-ii",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-ls-300d-ii",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 300d II",
+  "kind": "cob",
+  "watts": 350,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 11000,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 45000,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 38000,
+    "distance_m": 1,
+    "modifier": "Fresnel 2X flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 80000,
+    "distance_m": 1,
+    "modifier": "Fresnel 2X spot",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   298,
+   216,
+   345
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://aputure.com/products/ls-300d-ii",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-ls-300x",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 300x",
+  "kind": "cob",
+  "watts": 350,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 6300,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5500,
+    "beam_deg": null
+   },
+   {
+    "lux": 5100,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 20500,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5500,
+    "beam_deg": null
+   },
+   {
+    "lux": 16200,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   298,
+   216,
+   345
+  ],
+  "mount": "Bowens",
+  "status": "discontinued",
+  "source_url": "https://aputure.com/products/ls-300x",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-ls-c300d-ii",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS C300d II",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.bhphotovideo.com/c/product/1483695-REG/aputure_lsc300diiakit_light_storm_c300d_mark.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "aputure-ls-c120d-ii",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS C120d II",
+  "kind": "cob",
+  "watts": 120,
+  "cct": [
+   5500,
+   5500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": [
+   300,
+   193,
+   124
+  ],
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.rule.com/product/aputure-light-storm-c120d-ii/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "aputure-ls-60d",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 60d",
+  "kind": "cob",
+  "watts": 60,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 54300,
+    "distance_m": 1,
+    "modifier": "spot (built-in optic)",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 9014,
+    "distance_m": 1,
+    "modifier": "flood (built-in optic)",
+    "cct": 5600,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   280,
+   156,
+   127
+  ],
+  "mount": "LS 60 Mini Mount",
+  "status": "discontinued",
+  "source_url": "https://aputure.com/products/ls-60d",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-ls-60x",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 60x",
+  "kind": "cob",
+  "watts": 60,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 33480,
+    "distance_m": 1,
+    "modifier": "spot (built-in optic)",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 30132,
+    "distance_m": 1,
+    "modifier": "spot (built-in optic)",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 5803,
+    "distance_m": 1,
+    "modifier": "flood (built-in optic)",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 5357,
+    "distance_m": 1,
+    "modifier": "flood (built-in optic)",
+    "cct": 3200,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   280,
+   156,
+   127
+  ],
+  "mount": "LS 60 Mini Mount",
+  "status": "current",
+  "source_url": "https://aputure.com/products/ls-60x",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-ls-mini-20d",
+  "brand": "Aputure",
+  "line": "LS mini",
+  "model": "LS mini 20d",
+  "kind": "fresnel",
+  "watts": 25,
+  "cct": [
+   7500,
+   7500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 10000,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 7500,
+    "beam_deg": 20
+   },
+   {
+    "lux": 1800,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 7500,
+    "beam_deg": 80
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2017/12/19/aputure-ls-mini20d-review/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "aputure-ls-mini-20c",
+  "brand": "Aputure",
+  "line": "LS mini",
+  "model": "LS mini 20c",
+  "kind": "fresnel",
+  "watts": null,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.newsshooter.com/2017/12/19/aputure-ls-mini20d-review/",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "aputure-nova-ii-2x1",
+  "brand": "Aputure",
+  "line": "NOVA",
+  "model": "NOVA II 2x1",
+  "kind": "panel",
+  "watts": 1000,
+  "cct": [
+   1800,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 197300,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 35
+   },
+   {
+    "lux": 194400,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 35
+   },
+   {
+    "lux": 40700,
+    "distance_m": 1,
+    "modifier": "flat diffuser",
+    "cct": 5600,
+    "beam_deg": 95
+   },
+   {
+    "lux": 40100,
+    "distance_m": 1,
+    "modifier": "flat diffuser",
+    "cct": 3200,
+    "beam_deg": 95
+   },
+   {
+    "lux": 38200,
+    "distance_m": 1,
+    "modifier": "dome diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 37600,
+    "distance_m": 1,
+    "modifier": "dome diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   691,
+   388,
+   136
+  ],
+  "mount": "Junior pin yoke",
+  "status": "current",
+  "source_url": "https://aputure.com/products/nova-ii-2x1",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-nova-ii-1x1",
+  "brand": "Aputure",
+  "line": "NOVA",
+  "model": "NOVA II 1x1",
+  "kind": "panel",
+  "watts": 500,
+  "cct": [
+   1800,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 108200,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 35
+   },
+   {
+    "lux": 107100,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 35
+   },
+   {
+    "lux": 20080,
+    "distance_m": 1,
+    "modifier": "flat diffuser",
+    "cct": 5600,
+    "beam_deg": 95
+   },
+   {
+    "lux": 20040,
+    "distance_m": 1,
+    "modifier": "flat diffuser",
+    "cct": 3200,
+    "beam_deg": 95
+   }
+  ],
+  "size_mm": [
+   391,
+   408,
+   143
+  ],
+  "mount": "TVMP combo pin yoke",
+  "status": "current",
+  "source_url": "https://aputure.com/products/nova-ii-1x1",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-nova-9-2x1",
+  "brand": "Aputure",
+  "line": "NOVA",
+  "model": "NOVA 9° 2x1",
+  "kind": "panel",
+  "watts": 650,
+  "cct": [
+   1800,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 29730,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 9
+   },
+   {
+    "lux": 28090,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 9
+   },
+   {
+    "lux": 935,
+    "distance_m": 5,
+    "modifier": "flat diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 879,
+    "distance_m": 5,
+    "modifier": "flat diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2345,
+    "distance_m": 5,
+    "modifier": "dome diffuser heavy frost",
+    "cct": 5600,
+    "beam_deg": 100
+   },
+   {
+    "lux": 2181,
+    "distance_m": 5,
+    "modifier": "dome diffuser heavy frost",
+    "cct": 3200,
+    "beam_deg": 100
+   },
+   {
+    "lux": 2660,
+    "distance_m": 5,
+    "modifier": "dome diffuser light frost",
+    "cct": 5600,
+    "beam_deg": 95
+   },
+   {
+    "lux": 2489,
+    "distance_m": 5,
+    "modifier": "dome diffuser light frost",
+    "cct": 3200,
+    "beam_deg": 95
+   }
+  ],
+  "size_mm": [
+   691,
+   388,
+   136
+  ],
+  "mount": "Junior pin yoke",
+  "status": "current",
+  "source_url": "https://aputure.com/products/nova-9-2x1",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-nova-p300c",
+  "brand": "Aputure",
+  "line": "NOVA",
+  "model": "Nova P300c",
+  "kind": "panel",
+  "watts": 360,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 9000,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 5500,
+    "beam_deg": 120
+   },
+   {
+    "lux": 8200,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 3200,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   562,
+   457,
+   166
+  ],
+  "mount": "baby/junior pin yoke",
+  "status": "discontinued",
+  "source_url": "https://aputure.com/products/nova-p300c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-nova-p600c",
+  "brand": "Aputure",
+  "line": "NOVA",
+  "model": "Nova P600c",
+  "kind": "panel",
+  "watts": 600,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 17520,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 15240,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 3200,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": null,
+  "mount": "Junior pin",
+  "status": "discontinued",
+  "source_url": "https://aputure.com/products/nova-p600c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-infinibar-pb3",
+  "brand": "Aputure",
+  "line": "INFINIBAR",
+  "model": "INFINIBAR PB3",
+  "kind": "tube",
+  "watts": 6.5,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 545,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 512,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 145,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 130,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   304,
+   45,
+   43
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://aputure.com/products/infinibar-pb3",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-infinibar-pb6",
+  "brand": "Aputure",
+  "line": "INFINIBAR",
+  "model": "INFINIBAR PB6",
+  "kind": "tube",
+  "watts": 14,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 1026,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 940,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 317,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 288,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   604,
+   45,
+   43
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://aputure.com/products/infinibar-pb6",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-infinibar-pb12",
+  "brand": "Aputure",
+  "line": "INFINIBAR",
+  "model": "INFINIBAR PB12",
+  "kind": "tube",
+  "watts": 27,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 1600,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1410,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 593,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 542,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   1204,
+   45,
+   43
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://aputure.com/products/infinibar-pb12",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-mc",
+  "brand": "Aputure",
+  "line": "MC",
+  "model": "MC",
+  "kind": "panel",
+  "watts": 5,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 1100,
+    "distance_m": 0.3,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 400,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 100,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   93,
+   61,
+   17
+  ],
+  "mount": "magnet, 1/4\"-20",
+  "status": "current",
+  "source_url": "https://aputure.com/products/mc",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-mc-pro",
+  "brand": "Aputure",
+  "line": "MC",
+  "model": "MC Pro",
+  "kind": "panel",
+  "watts": 5,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 396,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 365,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 98,
+    "distance_m": 1,
+    "modifier": "dome diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 86,
+    "distance_m": 1,
+    "modifier": "dome diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 177,
+    "distance_m": 1,
+    "modifier": "flat diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 157,
+    "distance_m": 1,
+    "modifier": "flat diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 331,
+    "distance_m": 1,
+    "modifier": "30° grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 296,
+    "distance_m": 1,
+    "modifier": "30° grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 74,
+    "distance_m": 1,
+    "modifier": "bubble diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 66,
+    "distance_m": 1,
+    "modifier": "bubble diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   108,
+   70,
+   25
+  ],
+  "mount": "magnet, 1/4\"-20, cold shoe",
+  "status": "current",
+  "source_url": "https://aputure.com/products/mc-pro",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-mt-pro",
+  "brand": "Aputure",
+  "line": "MT",
+  "model": "MT Pro",
+  "kind": "tube",
+  "watts": 7.5,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 159,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 144,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 142,
+    "distance_m": 1,
+    "modifier": "45° grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 129,
+    "distance_m": 1,
+    "modifier": "45° grid",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   300,
+   40,
+   35
+  ],
+  "mount": "magnet, 1/4\"-20",
+  "status": "current",
+  "source_url": "https://aputure.com/products/mt-pro",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-accent-b7c",
+  "brand": "Aputure",
+  "line": "Accent",
+  "model": "Accent B7c",
+  "kind": "bulb",
+  "watts": 7,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 124,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5500,
+    "beam_deg": null
+   },
+   {
+    "lux": 89,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   70,
+   70,
+   118
+  ],
+  "mount": "E26/E27",
+  "status": "current",
+  "source_url": "https://aputure.com/products/accent-b7c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-infinimat-1x2",
+  "brand": "Aputure",
+  "line": "INFINIMAT",
+  "model": "INFINIMAT 1x2",
+  "kind": "mat",
+  "watts": 81,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 3670,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3360,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 401,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 368,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2426,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2215,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 251,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 229,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1907,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1739,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 197,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 179,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1976,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1785,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 197,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 179,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1465,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1336,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 163,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 148,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2559,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2333,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 283,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 258,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2185,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1994,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 258,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 235,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2078,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1874,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 210,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 192,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1621,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1479,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 187,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 170,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   660,
+   340,
+   null
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://aputure.com/products/aputure-infinimat-1x2-with-clear-softbox",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-infinimat-1x4",
+  "brand": "Aputure",
+  "line": "INFINIMAT",
+  "model": "INFINIMAT 1x4",
+  "kind": "mat",
+  "watts": 162,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 5440,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4990,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 794,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 727,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4270,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3890,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 478,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 436,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2696,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2454,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 362,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 329,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3320,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3000,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 412,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 375,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2143,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1947,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 316,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 288,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4340,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3960,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 570,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 518,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3150,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2874,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 490,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 447,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3650,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3320,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 453,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 412,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2775,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2528,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 377,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 344,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1240,
+   340,
+   null
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://aputure.com/products/aputure-infinimat-1x4-with-clear-softbox",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-infinimat-2x4",
+  "brand": "Aputure",
+  "line": "INFINIMAT",
+  "model": "INFINIMAT 2x4",
+  "kind": "mat",
+  "watts": 324,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 10310,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 10318,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1581,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1443,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 8820,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 8070,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1057,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 967,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5100,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4640,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 876,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 797,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7020,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6380,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 864,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 787,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4830,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4390,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 699,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 635,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 9350,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 8490,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1213,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1103,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7310,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6620,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1070,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 971,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7690,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6970,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 988,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 896,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5660,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 5130,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 851,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 773,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1220,
+   635,
+   null
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://aputure.com/products/aputure-infinimat-2x4-with-clear-softbox",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-infinimat-4x4",
+  "brand": "Aputure",
+  "line": "INFINIMAT",
+  "model": "INFINIMAT 4x4",
+  "kind": "mat",
+  "watts": 640,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 22070,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 20380,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3200,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2965,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 17030,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 15630,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2284,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2103,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 10440,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 9600,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1767,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1626,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 14140,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 13000,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1899,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1746,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 8460,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 7810,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1528,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1405,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 18080,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 16660,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2405,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2213,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 11110,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 10240,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2050,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1889,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 14150,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 13000,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1979,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1819,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 8850,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 8140,
+    "distance_m": 1,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1616,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1486,
+    "distance_m": 3,
+    "modifier": "rigid softbox + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1210,
+   1210,
+   null
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://aputure.com/products/aputure-infinimat-4x4-with-clear-softbox",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-infinimat-8x8",
+  "brand": "Aputure",
+  "line": "INFINIMAT",
+  "model": "INFINIMAT 8x8",
+  "kind": "mat",
+  "watts": 1600,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 27790,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 25160,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7301,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6660,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 20550,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 18790,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5300,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4790,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 11380,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 10290,
+    "distance_m": 1,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4090,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3730,
+    "distance_m": 3,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 17260,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 15730,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4530,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4100,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 9600,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 8670,
+    "distance_m": 1,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3450,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3110,
+    "distance_m": 3,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   2390,
+   2390,
+   null
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://aputure.com/products/aputure-infinimat-8x8-with-clear-softbox",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-infinimat-20x20",
+  "brand": "Aputure",
+  "line": "INFINIMAT",
+  "model": "INFINIMAT 20x20",
+  "kind": "mat",
+  "watts": 6400,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 7245,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6814,
+    "distance_m": 5,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3695,
+    "distance_m": 7,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3475,
+    "distance_m": 7,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5062,
+    "distance_m": 5,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4709,
+    "distance_m": 5,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2582,
+    "distance_m": 7,
+    "modifier": "airbag + 1 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2402,
+    "distance_m": 7,
+    "modifier": "airbag + 1 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3381,
+    "distance_m": 5,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2914,
+    "distance_m": 5,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1724,
+    "distance_m": 7,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1486,
+    "distance_m": 7,
+    "modifier": "airbag + 1 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4273,
+    "distance_m": 5,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3996,
+    "distance_m": 5,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2179,
+    "distance_m": 7,
+    "modifier": "airbag + 2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2038,
+    "distance_m": 7,
+    "modifier": "airbag + 2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2819,
+    "distance_m": 5,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2425,
+    "distance_m": 5,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1438,
+    "distance_m": 7,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1237,
+    "distance_m": 7,
+    "modifier": "airbag + 2 stop + grid",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   5800,
+   5800,
+   370
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://aputure.com/products/aputure-infinimat-20x20-with-clear-softbox",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "aputure-amaran-hr672",
+  "brand": "Aputure",
+  "line": "Amaran (legacy)",
+  "model": "Amaran HR672",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://aputure.com/products/hr-672",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "aputure-amaran-al-f7",
+  "brand": "Aputure",
+  "line": "Amaran (legacy)",
+  "model": "Amaran AL-F7",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.bhphotovideo.com/c/product/1400467-REG/aputure_amaran_al_f7_on_camera_led.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "aputure-amaran-al-528s",
+  "brand": "Aputure",
+  "line": "Amaran (legacy)",
+  "model": "Amaran AL-528S",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.bhphotovideo.com/c/product/1146129-REG/aputure_amaran_al_528s_daylight_led.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "aputure-amaran-tri-8",
+  "brand": "Aputure",
+  "line": "Amaran (legacy)",
+  "model": "Amaran Tri-8",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.adorama.com/aputri8ca.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "aputure-ls-1c",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 1c",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.bhphotovideo.com/c/product/1172655-REG/aputure_ls1cv_light_storm_ls_1c.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "aputure-ls-1s",
+  "brand": "Aputure",
+  "line": "Light Storm",
+  "model": "LS 1s",
+  "kind": "panel",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://www.bhphotovideo.com/c/product/1287572-REG/aputure_ls1ss_light_storm_ls_1s.html",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "amaran-ray-60c",
+  "brand": "amaran",
+  "line": "Ray",
+  "model": "Ray 60c",
+  "kind": "cob",
+  "watts": 60,
+  "cct": [
+   1800,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 3910,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": 70
+   }
+  ],
+  "size_mm": [
+   145,
+   115,
+   44
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://amarancreators.com/pages/amaran-ray-60c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-ray-120c",
+  "brand": "amaran",
+  "line": "Ray",
+  "model": "Ray 120c",
+  "kind": "cob",
+  "watts": 120,
+  "cct": [
+   1800,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 6850,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": 70
+   }
+  ],
+  "size_mm": [
+   145,
+   115,
+   51
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://amarancreators.com/pages/amaran-ray-120c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-ray-360c",
+  "brand": "amaran",
+  "line": "Ray",
+  "model": "Ray 360c",
+  "kind": "cob",
+  "watts": 360,
+  "cct": [
+   1800,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 17130,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": 70
+   }
+  ],
+  "size_mm": [
+   258,
+   194,
+   258
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://amarancreators.com/pages/amaran-ray-360c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-ray-660c",
+  "brand": "amaran",
+  "line": "Ray",
+  "model": "Ray 660c",
+  "kind": "cob",
+  "watts": 660,
+  "cct": [
+   1800,
+   20000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 38500,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": 70
+   }
+  ],
+  "size_mm": [
+   299,
+   241,
+   420
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://amarancreators.com/pages/amaran-ray-660c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-halo-60x",
+  "brand": "amaran",
+  "line": "Halo",
+  "model": "Halo 60x",
+  "kind": "cob",
+  "watts": 56,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 3240,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 85
+   },
+   {
+    "lux": 2255,
+    "distance_m": 1,
+    "modifier": "Light Dome 60",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 27520,
+    "distance_m": 1,
+    "modifier": "Mini Reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 28470,
+    "distance_m": 1,
+    "modifier": "Mini Fresnel spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 9140,
+    "distance_m": 1,
+    "modifier": "Mini Fresnel flood",
+    "cct": 5600,
+    "beam_deg": 30
+   }
+  ],
+  "size_mm": [
+   134,
+   120,
+   58
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://help.amarancreators.com/en/amaran-halo-60x-100x/specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-halo-100x",
+  "brand": "amaran",
+  "line": "Halo",
+  "model": "Halo 100x",
+  "kind": "cob",
+  "watts": 84,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 4860,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 85
+   },
+   {
+    "lux": 3290,
+    "distance_m": 1,
+    "modifier": "Light Dome 60",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 38400,
+    "distance_m": 1,
+    "modifier": "Mini Reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 39200,
+    "distance_m": 1,
+    "modifier": "Mini Fresnel spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 13790,
+    "distance_m": 1,
+    "modifier": "Mini Fresnel flood",
+    "cct": 5600,
+    "beam_deg": 30
+   }
+  ],
+  "size_mm": [
+   134,
+   120,
+   58
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://help.amarancreators.com/en/amaran-halo-60x-100x/specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-halo-200x",
+  "brand": "amaran",
+  "line": "Halo",
+  "model": "Halo 200x",
+  "kind": "cob",
+  "watts": 179,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 10530,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 85
+   },
+   {
+    "lux": 9670,
+    "distance_m": 1,
+    "modifier": "Light Dome 90",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 29980,
+    "distance_m": 1,
+    "modifier": "Reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 95600,
+    "distance_m": 1,
+    "modifier": "Fresnel spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 17120,
+    "distance_m": 1,
+    "modifier": "Fresnel flood",
+    "cct": 5600,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   180,
+   141,
+   133
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://help.amarancreators.com/en/amaran-halo-200x-300x-600x/specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-halo-300x",
+  "brand": "amaran",
+  "line": "Halo",
+  "model": "Halo 300x",
+  "kind": "cob",
+  "watts": 276,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 16120,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 85
+   },
+   {
+    "lux": 15890,
+    "distance_m": 1,
+    "modifier": "Light Dome 90",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 52600,
+    "distance_m": 1,
+    "modifier": "Reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 151300,
+    "distance_m": 1,
+    "modifier": "Fresnel spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 27870,
+    "distance_m": 1,
+    "modifier": "Fresnel flood",
+    "cct": 5600,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   220,
+   141,
+   133
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://help.amarancreators.com/en/amaran-halo-200x-300x-600x/specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-halo-600x",
+  "brand": "amaran",
+  "line": "Halo",
+  "model": "Halo 600x",
+  "kind": "cob",
+  "watts": 545,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 32500,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 85
+   },
+   {
+    "lux": 30300,
+    "distance_m": 1,
+    "modifier": "Light Dome 90",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 102100,
+    "distance_m": 1,
+    "modifier": "Reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 259100,
+    "distance_m": 1,
+    "modifier": "Fresnel spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 52700,
+    "distance_m": 1,
+    "modifier": "Fresnel flood",
+    "cct": 5600,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   242,
+   141,
+   133
+  ],
+  "mount": "Bowens",
+  "status": "current",
+  "source_url": "https://help.amarancreators.com/en/amaran-halo-200x-300x-600x/specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-150c",
+  "brand": "amaran",
+  "line": "COB c",
+  "model": "amaran 150c",
+  "kind": "cob",
+  "watts": 150,
+  "cct": [
+   2500,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 5300,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 86
+   },
+   {
+    "lux": 4610,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 86
+   },
+   {
+    "lux": 15610,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 63
+   },
+   {
+    "lux": 13680,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": 63
+   },
+   {
+    "lux": 16580,
+    "distance_m": 1,
+    "modifier": "Fresnel 2X flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 14420,
+    "distance_m": 1,
+    "modifier": "Fresnel 2X flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 33500,
+    "distance_m": 1,
+    "modifier": "Fresnel 2X spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 29120,
+    "distance_m": 1,
+    "modifier": "Fresnel 2X spot",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   250,
+   155,
+   142
+  ],
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-150c-300c/photometrics-technical-specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-300c",
+  "brand": "amaran",
+  "line": "COB c",
+  "model": "amaran 300c",
+  "kind": "cob",
+  "watts": 300,
+  "cct": [
+   2500,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 9370,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 90
+   },
+   {
+    "lux": 7520,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 90
+   },
+   {
+    "lux": 26580,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 65
+   },
+   {
+    "lux": 21390,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": 65
+   },
+   {
+    "lux": 25120,
+    "distance_m": 1,
+    "modifier": "Fresnel 2X flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 20440,
+    "distance_m": 1,
+    "modifier": "Fresnel 2X flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 43600,
+    "distance_m": 1,
+    "modifier": "Fresnel 2X spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 35300,
+    "distance_m": 1,
+    "modifier": "Fresnel 2X spot",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   250,
+   155,
+   142
+  ],
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-150c-300c/photometrics-technical-specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-100x-s",
+  "brand": "amaran",
+  "line": "COB S",
+  "model": "amaran 100x S",
+  "kind": "cob",
+  "watts": 100,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 3640,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 110
+   },
+   {
+    "lux": 3410,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 110
+   },
+   {
+    "lux": 30500,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 18
+   },
+   {
+    "lux": 28180,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": 18
+   }
+  ],
+  "size_mm": [
+   207,
+   115,
+   115
+  ],
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-200x-s",
+  "brand": "amaran",
+  "line": "COB S",
+  "model": "amaran 200x S",
+  "kind": "cob",
+  "watts": 200,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 6400,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 111
+   },
+   {
+    "lux": 5630,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 111
+   },
+   {
+    "lux": 45400,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 26
+   },
+   {
+    "lux": 40200,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": 26
+   }
+  ],
+  "size_mm": [
+   207,
+   115,
+   115
+  ],
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-100d-s",
+  "brand": "amaran",
+  "line": "COB S",
+  "model": "amaran 100d S",
+  "kind": "cob",
+  "watts": 100,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 4060,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 111
+   },
+   {
+    "lux": 34600,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 17
+   }
+  ],
+  "size_mm": [
+   207,
+   115,
+   115
+  ],
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-100ds-200ds/photometrics-technical-specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-200d-s",
+  "brand": "amaran",
+  "line": "COB S",
+  "model": "amaran 200d S",
+  "kind": "cob",
+  "watts": 200,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 7890,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 111
+   },
+   {
+    "lux": 55800,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 26
+   }
+  ],
+  "size_mm": [
+   207,
+   115,
+   115
+  ],
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-100ds-200ds/photometrics-technical-specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-cob-60x-s",
+  "brand": "amaran",
+  "line": "COB S",
+  "model": "amaran COB 60x S",
+  "kind": "cob",
+  "watts": 65,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 2427,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 109
+   },
+   {
+    "lux": 2100,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 109
+   },
+   {
+    "lux": 33300,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 14
+   },
+   {
+    "lux": 28160,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 3200,
+    "beam_deg": 14
+   }
+  ],
+  "size_mm": [
+   117,
+   111,
+   111
+  ],
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-60xs/photometrics-technical-specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-cob-60d-s",
+  "brand": "amaran",
+  "line": "COB S",
+  "model": "amaran COB 60d S",
+  "kind": "cob",
+  "watts": 65,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 2940,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 108
+   },
+   {
+    "lux": 37800,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": 5600,
+    "beam_deg": 14
+   }
+  ],
+  "size_mm": [
+   117,
+   111,
+   111
+  ],
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-60ds/photometrics-technical-specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-100d",
+  "brand": "amaran",
+  "line": "COB (1st gen)",
+  "model": "amaran 100d",
+  "kind": "cob",
+  "watts": 100,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 39500,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.provideocoalition.com/aputures-new-budget-friendly-amaran-leds/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "amaran-amaran-100x",
+  "brand": "amaran",
+  "line": "COB (1st gen)",
+  "model": "amaran 100x",
+  "kind": "cob",
+  "watts": 100,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 34300,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.provideocoalition.com/aputures-new-budget-friendly-amaran-leds/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "amaran-amaran-200d",
+  "brand": "amaran",
+  "line": "COB (1st gen)",
+  "model": "amaran 200d",
+  "kind": "cob",
+  "watts": 200,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 65000,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.provideocoalition.com/aputures-new-budget-friendly-amaran-leds/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "amaran-amaran-200x",
+  "brand": "amaran",
+  "line": "COB (1st gen)",
+  "model": "amaran 200x",
+  "kind": "cob",
+  "watts": 200,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 51600,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Bowens",
+  "status": null,
+  "source_url": "https://www.provideocoalition.com/aputures-new-budget-friendly-amaran-leds/",
+  "accessed": "2026-12-08",
+  "confidence": "third_party"
+ },
+ {
+  "id": "amaran-amaran-cob-60d",
+  "brand": "amaran",
+  "line": "COB (1st gen)",
+  "model": "amaran COB 60d",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://amarancreators.com/sitemap/products/1.xml",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "amaran-amaran-cob-60x",
+  "brand": "amaran",
+  "line": "COB (1st gen)",
+  "model": "amaran COB 60x",
+  "kind": "cob",
+  "watts": null,
+  "cct": null,
+  "rgb": false,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://amarancreators.com/sitemap/products/1.xml",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ },
+ {
+  "id": "amaran-ace-25c",
+  "brand": "amaran",
+  "line": "Ace",
+  "model": "Ace 25c",
+  "kind": "panel",
+  "watts": 32,
+  "cct": [
+   2300,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 5908,
+    "distance_m": 0.5,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": 50
+   }
+  ],
+  "size_mm": [
+   118,
+   77,
+   33
+  ],
+  "mount": "Ace Lock",
+  "status": "current",
+  "source_url": "https://amarancreators.com/pages/amaran-ace-25c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-ace-25x",
+  "brand": "amaran",
+  "line": "Ace",
+  "model": "Ace 25x",
+  "kind": "panel",
+  "watts": 32,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 6320,
+    "distance_m": 0.5,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": 50
+   }
+  ],
+  "size_mm": [
+   118,
+   77,
+   33
+  ],
+  "mount": "Ace Lock",
+  "status": "current",
+  "source_url": "https://amarancreators.com/pages/amaran-ace-25x",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-pano-60c",
+  "brand": "amaran",
+  "line": "Pano",
+  "model": "Pano 60c",
+  "kind": "panel",
+  "watts": 60,
+  "cct": [
+   2300,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 22220,
+    "distance_m": 0.5,
+    "modifier": "unspecified",
+    "cct": null,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   254,
+   155,
+   30
+  ],
+  "mount": "Ace E-Lock",
+  "status": "current",
+  "source_url": "https://amarancreators.com/pages/amaran-pano-60c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-pano-120c",
+  "brand": "amaran",
+  "line": "Pano",
+  "model": "Pano 120c",
+  "kind": "panel",
+  "watts": 120,
+  "cct": [
+   2300,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 13490,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": null,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   356,
+   254,
+   36
+  ],
+  "mount": "Ace E-Lock",
+  "status": "current",
+  "source_url": "https://amarancreators.com/pages/amaran-pano-120c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-verge",
+  "brand": "amaran",
+  "line": "Verge",
+  "model": "Verge",
+  "kind": "panel",
+  "watts": 26,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 3160,
+    "distance_m": 0.5,
+    "modifier": "unspecified",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "Verge Lock",
+  "status": "current",
+  "source_url": "https://amarancreators.com/pages/amaran-verge",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-verge-max",
+  "brand": "amaran",
+  "line": "Verge",
+  "model": "Verge Max",
+  "kind": "panel",
+  "watts": 60,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 7070,
+    "distance_m": 0.5,
+    "modifier": "unspecified",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://amarancreators.com/pages/amaran-verge",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-go",
+  "brand": "amaran",
+  "line": "Go",
+  "model": "Go",
+  "kind": "other",
+  "watts": 2,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 235,
+    "distance_m": 0.5,
+    "modifier": "unspecified",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   90,
+   58,
+   16
+  ],
+  "mount": "MagSafe/Qi2",
+  "status": "current",
+  "source_url": "https://amarancreators.com/pages/amaran-go",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-p60c",
+  "brand": "amaran",
+  "line": "P",
+  "model": "amaran P60c",
+  "kind": "panel",
+  "watts": 60,
+  "cct": [
+   2500,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 5900,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 5200,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 3200,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   271,
+   213,
+   43
+  ],
+  "mount": "1/4\"-20 and 3/8\"-16 tilt support",
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-p60c-p60x/photometrics-and-technical-specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-p60x",
+  "brand": "amaran",
+  "line": "P",
+  "model": "amaran P60x",
+  "kind": "panel",
+  "watts": 60,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 5070,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 4860,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 3200,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   251,
+   174,
+   40
+  ],
+  "mount": "1/4\"-20 and 3/8\"-16 tilt support",
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-p60c-p60x/photometrics-and-technical-specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-f21x",
+  "brand": "amaran",
+  "line": "F flexible",
+  "model": "amaran F21x",
+  "kind": "mat",
+  "watts": 100,
+  "cct": [
+   2500,
+   7500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 3632,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3208,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1944,
+    "distance_m": 1,
+    "modifier": "softbox 1/2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1833,
+    "distance_m": 1,
+    "modifier": "softbox 1/2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "V-mount/Gold-mount battery options",
+  "status": "current",
+  "source_url": "https://help.amarancreators.com/en/amaran-flexible-lights/photometrics-and-technical-specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-f21c",
+  "brand": "amaran",
+  "line": "F flexible",
+  "model": "amaran F21c",
+  "kind": "mat",
+  "watts": 100,
+  "cct": [
+   2500,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 3360,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2890,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2048,
+    "distance_m": 1,
+    "modifier": "softbox 1/2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1754,
+    "distance_m": 1,
+    "modifier": "softbox 1/2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "V-mount/Gold-mount battery options",
+  "status": "current",
+  "source_url": "https://help.amarancreators.com/en/amaran-flexible-lights/photometrics-and-technical-specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-f22x",
+  "brand": "amaran",
+  "line": "F flexible",
+  "model": "amaran F22x",
+  "kind": "mat",
+  "watts": 200,
+  "cct": [
+   2500,
+   7500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 6960,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6050,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4510,
+    "distance_m": 1,
+    "modifier": "softbox 1/2 stop",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3940,
+    "distance_m": 1,
+    "modifier": "softbox 1/2 stop",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "V-mount/Gold-mount battery options",
+  "status": "current",
+  "source_url": "https://help.amarancreators.com/en/amaran-flexible-lights/photometrics-and-technical-specifications",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-f22c",
+  "brand": "amaran",
+  "line": "F flexible",
+  "model": "amaran F22c",
+  "kind": "mat",
+  "watts": 200,
+  "cct": [
+   2500,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 6420,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": "V-mount/Gold-mount battery options",
+  "status": "current",
+  "source_url": "https://amarancreators.com/products/amaran-f22c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-pt1c",
+  "brand": "amaran",
+  "line": "Pixel Tubes",
+  "model": "amaran PT1c",
+  "kind": "tube",
+  "watts": 6,
+  "cct": [
+   2700,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 95,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 180
+   },
+   {
+    "lux": 88,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 180
+   }
+  ],
+  "size_mm": [
+   300,
+   42,
+   42
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-pixel-tubes/photometrics-technical-specifications-amaran-pixel-tube",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-pt2c",
+  "brand": "amaran",
+  "line": "Pixel Tubes",
+  "model": "amaran PT2c",
+  "kind": "tube",
+  "watts": 11.5,
+  "cct": [
+   2700,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 195,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 180
+   },
+   {
+    "lux": 181,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 180
+   }
+  ],
+  "size_mm": [
+   600,
+   42,
+   42
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-pixel-tubes/photometrics-technical-specifications-amaran-pixel-tube",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-pt4c",
+  "brand": "amaran",
+  "line": "Pixel Tubes",
+  "model": "amaran PT4c",
+  "kind": "tube",
+  "watts": 23,
+  "cct": [
+   2700,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 332,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 180
+   },
+   {
+    "lux": 306,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": 180
+   }
+  ],
+  "size_mm": [
+   1200,
+   42,
+   42
+  ],
+  "mount": null,
+  "status": null,
+  "source_url": "https://help.amarancreators.com/en/amaran-pixel-tubes/photometrics-technical-specifications-amaran-pixel-tube",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-t2c",
+  "brand": "amaran",
+  "line": "Tubes",
+  "model": "amaran T2c",
+  "kind": "tube",
+  "watts": 20,
+  "cct": [
+   2500,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 475,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://amarancreators.com/products/amaran-t2c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-t4c",
+  "brand": "amaran",
+  "line": "Tubes",
+  "model": "amaran T4c",
+  "kind": "tube",
+  "watts": 40,
+  "cct": [
+   2500,
+   7500
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 744,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://amarancreators.com/products/amaran-t4c",
+  "accessed": "2026-12-08",
+  "confidence": "datasheet"
+ },
+ {
+  "id": "amaran-amaran-sm5c",
+  "brand": "amaran",
+  "line": "SM",
+  "model": "amaran SM5c",
+  "kind": "other",
+  "watts": 20,
+  "cct": [
+   3200,
+   6500
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": null,
+  "source_url": "https://amarancreators.com/pages/amaran-sm5c",
+  "accessed": "2026-12-08",
+  "confidence": "missing"
+ }
+]

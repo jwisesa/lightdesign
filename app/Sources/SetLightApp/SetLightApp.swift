@@ -1,0 +1,75 @@
+import AppKit
+import SetLightCore
+import SwiftUI
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    var model: AppModel?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // A SwiftPM executable has no app bundle.
+        NSApplication.shared.setActivationPolicy(.regular)
+        NSApplication.shared.appearance = NSAppearance(named: .darkAqua)
+        NSApplication.shared.activate()
+        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            // Local monitors are called on the main thread.
+            let code = event.keyCode, key = event.charactersIgnoringModifiers
+            let flags = event.modifierFlags.intersection([.command, .control, .option, .shift])
+            let handled = MainActor.assumeIsolated { self?.model?.handleKey(code: code, characters: key, flags: flags) ?? false }
+            return handled ? nil : event
+        }
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard let model, model.hasUnsavedChanges else { return .terminateNow }
+        let alert = NSAlert()
+        alert.messageText = "Quit without saving?"
+        alert.informativeText = "Changes to \(model.title) will be lost."
+        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: "Discard Changes").hasDestructiveAction = true
+        return alert.runModal() == .alertSecondButtonReturn ? .terminateNow : .terminateCancel
+    }
+}
+
+struct SetLightApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @State private var model = AppModel(arguments: Array(CommandLine.arguments.dropFirst()))
+
+    var body: some Scene {
+        Window("Set Light", id: "main") {
+            ContentView(model: model)
+                .preferredColorScheme(.dark)
+                .onAppear { delegate.model = model }
+        }
+        .defaultSize(width: 1800, height: 1100)
+        .commands {
+            CommandGroup(replacing: .newItem) {
+                Button("New Scene") { model.request(.new) }.keyboardShortcut("n")
+                Button("Open…") { model.request(.open) }.keyboardShortcut("o")
+            }
+            CommandGroup(replacing: .saveItem) {
+                Button("Save") { model.save() }.keyboardShortcut("s")
+                Button("Save As…") { model.showExporter = true }.keyboardShortcut("s", modifiers: [.command, .shift])
+            }
+            CommandGroup(after: .toolbar) {
+                Button("Focus Monitor") { model.focus(.monitor) }.keyboardShortcut("1")
+                Button("Focus Third Eye") { model.focus(.thirdEye) }.keyboardShortcut("2")
+                Button("Swap Views") { model.swapped.toggle() }.keyboardShortcut("x", modifiers: [.command, .option])
+                // F and ⌫ are handled by the key monitor so they never steal typing from text fields.
+                Button("Toggle False Color (F)") { model.document.falseColor.toggle() }
+                Button("Toggle Inspector") { model.showInspector.toggle() }.keyboardShortcut("i", modifiers: [.command, .option])
+                Divider()
+            }
+            CommandMenu("Scene") {
+                Button("Find Fixture") { model.searchFocusRequest += 1 }.keyboardShortcut("f")
+                Button("Aim Light at Character") { model.aimSelectedLight() }
+                    .keyboardShortcut("a", modifiers: [.command, .shift])
+                    .disabled(model.selectedLight == nil)
+                Button("Delete Light (⌫)") { model.deleteSelectedLight() }.disabled(model.selectedLight == nil)
+            }
+        }
+
+        Settings { SettingsView(model: model) }
+    }
+}

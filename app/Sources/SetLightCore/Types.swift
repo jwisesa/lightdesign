@@ -1,0 +1,310 @@
+import Foundation
+import simd
+
+// MARK: Catalog data (decoded with keyDecodingStrategy = .convertFromSnakeCase)
+
+public struct PhotometryPoint: Codable, Hashable, Sendable {
+    public var lux: Double; public var distanceM: Double
+    public var modifier: String?      // nil, "none", "reflector", "fresnel spot", ...
+    public var cct: Double?; public var beamDeg: Double?
+
+    public init(lux: Double, distanceM: Double, modifier: String? = nil, cct: Double? = nil, beamDeg: Double? = nil) {
+        self.lux = lux
+        self.distanceM = distanceM
+        self.modifier = modifier
+        self.cct = cct
+        self.beamDeg = beamDeg
+    }
+}
+public struct FixtureSpec: Codable, Hashable, Sendable, Identifiable {
+    public var id: String; public var brand: String; public var line: String?; public var model: String
+    public var kind: String           // free text from data; mapped with FixtureKind(kindString:)
+    public var watts: Double?; public var cct: [Double?]?   // [min, max]; data has nulls
+    public var rgb: Bool?; public var photometry: [PhotometryPoint]?
+    public var sizeMm: [Double?]?     // [w, h] or [w, h, d]; data has nulls; unusable -> default + CatalogIssue
+    public var mount: String?; public var status: String?; public var sourceUrl: String?
+    public var accessed: String?; public var confidence: String?
+
+    public init(id: String, brand: String, line: String? = nil, model: String, kind: String, watts: Double? = nil, cct: [Double?]? = nil, rgb: Bool? = nil, photometry: [PhotometryPoint]? = nil, sizeMm: [Double?]? = nil, mount: String? = nil, status: String? = nil, sourceUrl: String? = nil, accessed: String? = nil, confidence: String? = nil) {
+        self.id = id
+        self.brand = brand
+        self.line = line
+        self.model = model
+        self.kind = kind
+        self.watts = watts
+        self.cct = cct
+        self.rgb = rgb
+        self.photometry = photometry
+        self.sizeMm = sizeMm
+        self.mount = mount
+        self.status = status
+        self.sourceUrl = sourceUrl
+        self.accessed = accessed
+        self.confidence = confidence
+    }
+}
+public enum FixtureKind: String, Codable, Sendable { case spot, panel }  // Phase 1 render kinds
+public extension FixtureKind {
+    /// panel/mat/tube/softbox-like strings -> .panel, everything else -> .spot
+    init(kindString: String) {
+        let k = kindString.lowercased()
+        self = ["panel", "mat", "tube", "soft", "flex"].contains { k.contains($0) } ? .panel : .spot
+    }
+}
+// data/cameras.json (read-only). With .convertFromSnakeCase, sensor_w_mm arrives as "sensorWMm".
+public struct SensorMode: Codable, Hashable, Sendable {
+    public var name: String; public var widthMm: Double; public var heightMm: Double
+    public var pxW: Int?; public var pxH: Int?
+    enum CodingKeys: String, CodingKey { case name, widthMm = "sensorWMm", heightMm = "sensorHMm", pxW, pxH }
+
+    public init(name: String, widthMm: Double, heightMm: Double, pxW: Int? = nil, pxH: Int? = nil) {
+        self.name = name
+        self.widthMm = widthMm
+        self.heightMm = heightMm
+        self.pxW = pxW
+        self.pxH = pxH
+    }
+}
+public struct CameraBody: Codable, Hashable, Sendable, Identifiable {
+    public var id: String; public var brand: String; public var model: String; public var mount: String?
+    public var modes: [SensorMode]          // usable modes only (both sensor dimensions present)
+    public var unusableModes: [String]      // dropped mode names; Catalog.load reports each as a CatalogIssue
+    public var baseIso: [Double]?; public var dynamicRangeStops: Double?; public var logCurve: String?
+    public var status: String?; public var sourceUrl: String?; public var accessed: String?; public var confidence: String?
+
+    public init(id: String, brand: String, model: String, mount: String? = nil, modes: [SensorMode], unusableModes: [String], baseIso: [Double]? = nil, dynamicRangeStops: Double? = nil, logCurve: String? = nil, status: String? = nil, sourceUrl: String? = nil, accessed: String? = nil, confidence: String? = nil) {
+        self.id = id
+        self.brand = brand
+        self.model = model
+        self.mount = mount
+        self.modes = modes
+        self.unusableModes = unusableModes
+        self.baseIso = baseIso
+        self.dynamicRangeStops = dynamicRangeStops
+        self.logCurve = logCurve
+        self.status = status
+        self.sourceUrl = sourceUrl
+        self.accessed = accessed
+        self.confidence = confidence
+    }
+}
+public extension CameraBody {
+    init(from decoder: any Decoder) throws {
+        struct RawMode: Decodable { var name: String; var sensorWMm: Double?; var sensorHMm: Double?; var pxW: Int?; var pxH: Int? }
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let raw = try c.decode([RawMode].self, forKey: .modes)
+        self.init(
+            id: try c.decode(String.self, forKey: .id), brand: try c.decode(String.self, forKey: .brand),
+            model: try c.decode(String.self, forKey: .model), mount: try c.decodeIfPresent(String.self, forKey: .mount),
+            modes: raw.compactMap { m in
+                guard let w = m.sensorWMm, let h = m.sensorHMm else { return nil }
+                return SensorMode(name: m.name, widthMm: w, heightMm: h, pxW: m.pxW, pxH: m.pxH)
+            },
+            unusableModes: raw.filter { $0.sensorWMm == nil || $0.sensorHMm == nil }.map(\.name),
+            baseIso: try c.decodeIfPresent([Double].self, forKey: .baseIso),
+            dynamicRangeStops: try c.decodeIfPresent(Double.self, forKey: .dynamicRangeStops),
+            logCurve: try c.decodeIfPresent(String.self, forKey: .logCurve),
+            status: try c.decodeIfPresent(String.self, forKey: .status),
+            sourceUrl: try c.decodeIfPresent(String.self, forKey: .sourceUrl),
+            accessed: try c.decodeIfPresent(String.self, forKey: .accessed),
+            confidence: try c.decodeIfPresent(String.self, forKey: .confidence))
+    }
+}
+public struct LensSeries: Codable, Hashable, Sendable, Identifiable {
+    public var id: String; public var name: String; public var focalsMm: [Double]
+    public var tStop: Double; public var fStop: Double?   // widest
+    public var closeFocusM: Double?; public var status: String
+
+    public init(id: String, name: String, focalsMm: [Double], tStop: Double, fStop: Double? = nil, closeFocusM: Double? = nil, status: String) {
+        self.id = id
+        self.name = name
+        self.focalsMm = focalsMm
+        self.tStop = tStop
+        self.fStop = fStop
+        self.closeFocusM = closeFocusM
+        self.status = status
+    }
+}
+public struct CatalogIssue: Hashable, Sendable { public var file: String; public var message: String }
+
+public struct Catalog: Sendable {
+    public var fixtures: [FixtureSpec]; public var cameras: [CameraBody]; public var lenses: [LensSeries]
+    public var issues: [CatalogIssue]  // shown in the UI, never silently dropped
+    public var characters: [CharacterAsset] = []   // data/characters; empty = mannequin only
+
+    public init(fixtures: [FixtureSpec] = [], cameras: [CameraBody] = [], lenses: [LensSeries] = [], issues: [CatalogIssue] = []) {
+        self.fixtures = fixtures
+        self.cameras = cameras
+        self.lenses = lenses
+        self.issues = issues
+    }
+}
+// MARK: Scene document (file: *.setlight.json). Fields added after v1 must be Optional.
+
+public struct Room: Codable, Equatable, Sendable {
+    public var width = 6.0, depth = 5.0, height = 3.0, hasCeiling = false
+    public var wallAlbedo = 0.6, floorAlbedo = 0.3, ceilingAlbedo = 0.8   // assumed
+
+    public init(width: Double = 6.0, depth: Double = 5.0, height: Double = 3.0, hasCeiling: Bool = false, wallAlbedo: Double = 0.6, floorAlbedo: Double = 0.3, ceilingAlbedo: Double = 0.8) {
+        self.width = width
+        self.depth = depth
+        self.height = height
+        self.hasCeiling = hasCeiling
+        self.wallAlbedo = wallAlbedo
+        self.floorAlbedo = floorAlbedo
+        self.ceilingAlbedo = ceilingAlbedo
+    }
+}
+public struct CameraRig: Codable, Equatable, Sendable {
+    public var bodyId: String; public var sensorMode: String; public var lensId: String
+    public var focalMm = 35.0, position = SIMD3<Double>(0, 1.6, 3.5)   // x, y(up), z
+    public var yawDeg = 0.0, pitchDeg = 0.0, rollDeg = 0.0
+    public var focusM = 3.5, tStop = 2.8, shutterAngleDeg = 180.0, fps = 24.0, iso = 800.0
+    public var frameLineAspect: Double? = 2.39
+
+    public init(bodyId: String, sensorMode: String, lensId: String, focalMm: Double = 35.0, position: SIMD3<Double> = SIMD3<Double>(0, 1.6, 3.5), yawDeg: Double = 0.0, pitchDeg: Double = 0.0, rollDeg: Double = 0.0, focusM: Double = 3.5, tStop: Double = 2.8, shutterAngleDeg: Double = 180.0, fps: Double = 24.0, iso: Double = 800.0, frameLineAspect: Double? = 2.39) {
+        self.bodyId = bodyId
+        self.sensorMode = sensorMode
+        self.lensId = lensId
+        self.focalMm = focalMm
+        self.position = position
+        self.yawDeg = yawDeg
+        self.pitchDeg = pitchDeg
+        self.rollDeg = rollDeg
+        self.focusM = focusM
+        self.tStop = tStop
+        self.shutterAngleDeg = shutterAngleDeg
+        self.fps = fps
+        self.iso = iso
+        self.frameLineAspect = frameLineAspect
+    }
+}
+public struct Mannequin: Codable, Equatable, Sendable {
+    public var heightM = 1.75, yawDeg = 0.0, albedo = 0.35  // albedo: assumed skin/wardrobe average
+    public var position = SIMD3<Double>(0, 0, 0)
+    // Optional so older files load. characterId nil = mannequin (which uses heightM and albedo).
+    public var characterId: String?
+    public var pose: String?            // "standing" (nil) or "seated"
+    public var heightScale: Double?     // character only; nil = 1
+
+    public init(heightM: Double = 1.75, yawDeg: Double = 0.0, albedo: Double = 0.35, position: SIMD3<Double> = SIMD3<Double>(0, 0, 0)) {
+        self.heightM = heightM
+        self.yawDeg = yawDeg
+        self.albedo = albedo
+        self.position = position
+    }
+}
+public enum StandKind: String, Codable, Sendable, CaseIterable { case cStand, comboStand, none }
+
+public struct LightInstance: Codable, Equatable, Sendable, Identifiable {
+    public var id = UUID(); public var fixtureId: String; public var name: String
+    public var position: SIMD3<Double>  // head centre; y = head height above floor
+    public var yawDeg = 0.0, tiltDeg = -20.0, dimmer = 1.0     // dimmer 0...1, linear output
+    public var cctK: Double?, beamDegOverride: Double?          // nil -> fixture default / spot-flood setting
+    public var candelaOverride: Double?                         // user value, always labelled ASSUMED
+    public var stand: StandKind = .cStand, castsShadows = true
+
+    public init(id: UUID = UUID(), fixtureId: String, name: String, position: SIMD3<Double>, yawDeg: Double = 0.0, tiltDeg: Double = -20.0, dimmer: Double = 1.0, cctK: Double? = nil, beamDegOverride: Double? = nil, candelaOverride: Double? = nil, stand: StandKind = .cStand, castsShadows: Bool = true) {
+        self.id = id
+        self.fixtureId = fixtureId
+        self.name = name
+        self.position = position
+        self.yawDeg = yawDeg
+        self.tiltDeg = tiltDeg
+        self.dimmer = dimmer
+        self.cctK = cctK
+        self.beamDegOverride = beamDegOverride
+        self.candelaOverride = candelaOverride
+        self.stand = stand
+        self.castsShadows = castsShadows
+    }
+}
+public struct OrbitState: Codable, Equatable, Sendable {
+    public var target = SIMD3<Double>(0, 1, 0), azimuthDeg = 35.0, elevationDeg = 30.0, distanceM = 12.0
+
+    public init(target: SIMD3<Double> = SIMD3<Double>(0, 1, 0), azimuthDeg: Double = 35.0, elevationDeg: Double = 30.0, distanceM: Double = 12.0) {
+        self.target = target
+        self.azimuthDeg = azimuthDeg
+        self.elevationDeg = elevationDeg
+        self.distanceM = distanceM
+    }
+}
+public struct SceneDocument: Codable, Equatable, Sendable {
+    public static let currentVersion = 1
+    public var schemaVersion = SceneDocument.currentVersion
+    public var room = Room(); public var camera: CameraRig; public var character = Mannequin()
+    public var lights: [LightInstance] = []; public var orbit = OrbitState(); public var falseColor = false
+    public var bounce: Bool?            // room bounce; nil = on, so old files still load
+
+    public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
+        self.schemaVersion = schemaVersion
+        self.room = room
+        self.camera = camera
+        self.character = character
+        self.lights = lights
+        self.orbit = orbit
+        self.falseColor = falseColor
+        self.bounce = bounce
+    }
+}
+// MARK: Derived values for UI and renderer
+
+public enum PhotometryBasis: Equatable, Sendable {
+    case datasheet(PhotometryPoint)     // shown as DATASHEET (+ fixture confidence)
+    case assumed(String)                // reason, shown as ASSUMED
+    case missing                        // shown as MISSING; output 0
+}
+public struct RenderLight: Sendable {
+    public var id: UUID; public var kind: FixtureKind
+    public var position: SIMD3<Float>; public var direction: SIMD3<Float>  // unit, beam axis
+    public var candela: Float; public var beamDeg: Float                   // on-axis, after dimmer
+    public var rgb: SIMD3<Float>; public var panelSizeM: SIMD2<Float>      // linear Rec.709 lum 1; panel only
+    public var castsShadows: Bool
+
+    public init(id: UUID, kind: FixtureKind, position: SIMD3<Float>, direction: SIMD3<Float>, candela: Float, beamDeg: Float, rgb: SIMD3<Float>, panelSizeM: SIMD2<Float>, castsShadows: Bool) {
+        self.id = id
+        self.kind = kind
+        self.position = position
+        self.direction = direction
+        self.candela = candela
+        self.beamDeg = beamDeg
+        self.rgb = rgb
+        self.panelSizeM = panelSizeM
+        self.castsShadows = castsShadows
+    }
+}
+public enum ViewKind: String, Codable, Sendable { case monitor, thirdEye }
+
+public struct Mesh: Sendable {
+    public var positions: [SIMD3<Float>]; public var normals: [SIMD3<Float>]; public var indices: [UInt32]
+    public var isLines = false          // gizmos, frustum, cones, grid
+    public var uvs: [SIMD2<Float>] = []   // textured meshes only; v = 0 at the image top
+
+    public init(positions: [SIMD3<Float>], normals: [SIMD3<Float>], indices: [UInt32], isLines: Bool = false) {
+        self.positions = positions
+        self.normals = normals
+        self.indices = indices
+        self.isLines = isLines
+    }
+}
+public enum Material: Sendable {      // emissive: panel faces, fixture lenses; overlay: unlit, third eye
+    case diffuse(albedo: SIMD3<Float>), emissive(nits: Float, rgb: SIMD3<Float>), overlay(rgb: SIMD3<Float>)
+}
+public struct SurfaceMaps: Equatable, Sendable {
+    public var albedo: URL; public var normal: URL?; public var alpha: Bool
+}
+public struct DrawItem {               // not Sendable: built and used on the main actor
+    public var mesh: Mesh; public var transform: simd_float4x4; public var material: Material
+    public var views: Set<ViewKind>; public var castsShadow: Bool   // gizmos: [.thirdEye]; set, stands: both
+    public var receivesBounce: Bool     // room, character
+    public var maps: SurfaceMaps?       // textured albedo; the diffuse albedo then multiplies it
+
+    public init(mesh: Mesh, transform: simd_float4x4, material: Material, views: Set<ViewKind>, castsShadow: Bool, receivesBounce: Bool = false) {
+        self.mesh = mesh
+        self.transform = transform
+        self.material = material
+        self.views = views
+        self.castsShadow = castsShadow
+        self.receivesBounce = receivesBounce
+    }
+}

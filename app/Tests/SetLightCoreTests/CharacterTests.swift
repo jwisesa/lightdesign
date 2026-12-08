@@ -1,0 +1,62 @@
+import Foundation
+import Testing
+import simd
+@testable import SetLightCore
+
+private let dataDir = URL(fileURLWithPath: #filePath)
+    .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    .appending(path: "data", directoryHint: .isDirectory)
+private let haveCharacters = FileManager.default.fileExists(atPath: dataDir.appending(path: "characters").path)
+
+@Suite struct CharacterTests {
+    /// One triangle in the documented format.
+    private func sample() -> Data {
+        var d = Data()
+        for v: UInt32 in [0x4843_4C53, 1, 3, 1, 0, 3] { withUnsafeBytes(of: v) { d.append(contentsOf: $0) } }
+        let floats: [Float] = [0, 0, 0, 1, 0, 0, 0, 1, 0] + [0, 0, 1, 0, 0, 1, 0, 0, 1] + [0, 0, 1, 0, 0, 1]
+        for v in floats { withUnsafeBytes(of: v) { d.append(contentsOf: $0) } }
+        for v: UInt32 in [0, 1, 2] { withUnsafeBytes(of: v) { d.append(contentsOf: $0) } }
+        return d
+    }
+
+    @Test func loaderReadsAndRejects() throws {
+        let g = try #require(CharacterAsset.parse(sample()))
+        #expect(g.count == 1 && g[0].mesh.positions.count == 3 && g[0].mesh.uvs.count == 3)
+        #expect(CharacterAsset.parse(sample().dropLast(1)) == nil)   // truncated
+        var bad = sample()
+        bad[bad.count - 4] = 9                                       // index out of range
+        #expect(CharacterAsset.parse(bad) == nil)
+        // a missing folder falls back to the mannequin
+        var m = Mannequin()
+        m.characterId = "nobody"
+        #expect(SceneMeshes.characterItems(m, Catalog()).count == 1)
+        #expect(m.facePoint(Catalog()) == Mannequin().facePoint(Catalog()))
+    }
+
+    @Test func oldCharacterStillDecodes() throws {
+        let old = #"{"heightM":1.7,"yawDeg":0,"albedo":0.35,"position":[0,0,0]}"#
+        #expect(try JSONDecoder().decode(Mannequin.self, from: Data(old.utf8)).characterId == nil)
+    }
+
+    @Test(.enabled(if: haveCharacters)) func heightsMatchManifest() throws {
+        let c = Catalog.load(dataDir: dataDir)
+        #expect(c.characters.count == 4)
+        for a in c.characters {
+            for pose in ["standing", "seated"] {
+                for scale in [1.0, 0.9] {
+                    var m = Mannequin(position: [1, 0, -1])
+                    (m.characterId, m.pose, m.heightScale) = (a.id, pose, scale)
+                    let items = SceneMeshes.characterItems(m, c)
+                    #expect(items.contains { $0.maps == nil } == (pose == "seated"), "\(a.id): seat only when seated")
+                    let ys = items.filter { $0.maps != nil }.flatMap { $0.mesh.positions.map(\.y) }
+                    let low = Double(try #require(ys.min())), high = Double(try #require(ys.max()))
+                    #expect(abs(low) < 0.005, "\(a.id) \(pose): feet at \(low)")
+                    #expect(abs(high - (a.poses[pose]?.height ?? 0) * scale) < 0.005, "\(a.id) \(pose): top \(high)")
+                    let face = m.facePoint(c).y
+                    #expect(face < high && face > high - 0.2 * scale, "\(a.id) \(pose): face \(face), top \(high)")
+                }
+            }
+            #expect(a.heightM > 1.2 && a.heightM < 2.0)
+        }
+    }
+}

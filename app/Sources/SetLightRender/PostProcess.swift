@@ -1,0 +1,54 @@
+import Metal
+import SetLightCore
+import simd
+
+struct PostUniforms {
+    var rect: SIMD4<Float>
+    var p: SIMD4<Float>
+    var flags: SIMD4<Float>
+}
+
+/// Exposure, depth of field, tone map and false color as one full-screen pass.
+@MainActor
+final class PostProcess {
+    private let device: MTLDevice
+    private let library: MTLLibrary
+    private var pipelines: [UInt: MTLRenderPipelineState] = [:]
+
+    init(device: MTLDevice, library: MTLLibrary) {
+        self.device = device
+        self.library = library
+    }
+
+    private func pipeline(_ format: MTLPixelFormat) -> MTLRenderPipelineState? {
+        if let p = pipelines[format.rawValue] { return p }
+        let d = MTLRenderPipelineDescriptor()
+        d.vertexFunction = library.makeFunction(name: "postVertex")
+        d.fragmentFunction = library.makeFunction(name: "postFragment")
+        d.colorAttachments[0].pixelFormat = format
+        let p = try? device.makeRenderPipelineState(descriptor: d)
+        pipelines[format.rawValue] = p
+        return p
+    }
+
+    /// Draws `source` into the viewport `u.rect` of the pass; the rest keeps the clear color (black bars).
+    func encode(_ u: PostUniforms, source: MTLTexture, pass: MTLRenderPassDescriptor, commandBuffer: MTLCommandBuffer) {
+        guard let target = pass.colorAttachments[0].texture, let p = pipeline(target.pixelFormat),
+              let copy = pass.copy() as? MTLRenderPassDescriptor else { return }
+        copy.colorAttachments[0].loadAction = .clear
+        copy.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+        copy.colorAttachments[0].storeAction = .store
+        copy.depthAttachment = nil
+        copy.stencilAttachment = nil
+        guard let e = commandBuffer.makeRenderCommandEncoder(descriptor: copy) else { return }
+        var u = u
+        if [.bgra8Unorm_srgb, .rgba8Unorm_srgb].contains(target.pixelFormat) { u.flags.w = 0 }
+        e.setRenderPipelineState(p)
+        e.setViewport(MTLViewport(originX: Double(u.rect.x), originY: Double(u.rect.y),
+                                  width: Double(u.rect.z), height: Double(u.rect.w), znear: 0, zfar: 1))
+        e.setFragmentBytes(&u, length: MemoryLayout<PostUniforms>.stride, index: 0)
+        e.setFragmentTexture(source, index: 0)
+        e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+        e.endEncoding()
+    }
+}
