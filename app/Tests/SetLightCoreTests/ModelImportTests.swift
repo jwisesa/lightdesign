@@ -10,9 +10,9 @@ private func folder() throws -> URL {
 }
 
 /// One triangle, 200 x 100 units, on a node moved 10 units along x.
-private func triangle(accessorCount: Int = 3, index: UInt16 = 2, children: String = "[]", uri: String? = nil) -> (json: String, bin: Data) {
+private func triangle(accessorCount: Int = 3, index: UInt16 = 2, children: String = "[]", uri: String? = nil, x: Float = 200) -> (json: String, bin: Data) {
     var bin = Data()
-    for v: Float in [0, 0, 0, 200, 0, 0, 0, 100, 0] { withUnsafeBytes(of: v) { bin.append(contentsOf: $0) } }
+    for v: Float in [0, 0, 0, x, 0, 0, 0, 100, 0] { withUnsafeBytes(of: v) { bin.append(contentsOf: $0) } }
     for i: UInt16 in [0, 1, index, 0] { withUnsafeBytes(of: i) { bin.append(contentsOf: $0) } }
     let source = uri.map { "\"uri\":\"\($0)\"," } ?? ""
     return ("""
@@ -82,7 +82,7 @@ private func glb(_ t: (json: String, bin: Data)) -> Data {
         ("index.glb", glb(triangle(index: 60000))), ("cycle.glb", glb(triangle(children: "[0]"))),
         ("node.glb", glb(triangle(children: "[7]"))), ("escape.gltf", Data(triangle(uri: "../../etc/hosts").json.utf8)),
         ("empty.glb", Data()), ("empty.obj", Data()), ("junk.gltf", Data("{".utf8)), ("faces.obj", Data("v 0 0 0\nf 1 2 99999999\n".utf8)),
-        ("junk.usdz", Data(repeating: 7, count: 4000)), ("model.fbx", Data("x".utf8)),
+        ("junk.usdz", Data(repeating: 7, count: 4000)), ("model.fbx", Data("x".utf8)), ("nan.glb", glb(triangle(x: .nan))),
     ]
     let good = glb(triangle())
     for n in stride(from: 4, to: good.count, by: 7) { cases.append(("cut\(n).glb", good.prefix(n))) }
