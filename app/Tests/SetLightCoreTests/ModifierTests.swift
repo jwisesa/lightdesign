@@ -50,8 +50,8 @@ import Testing
         let cto = resolve(spot, gels: ["lee-204"], cct: 5600)
         #expect(abs(cto.cctK - 2965) <= 1)
         #expect(cto.candela == 1000 * 0.554)
-        // 5701.3: the data rounds the published shift to -137.1
-        #expect(abs(resolve(spot, gels: ["lee-201"], cct: 3200).cctK - 5700) <= 1.5)
+        // LEE's 3200 -> 5700 K is 1e6/5700 - 1e6/3200 = -137.06 mired; rounded to -137.1 it gave 5701.3 K
+        #expect(abs(resolve(spot, gels: ["lee-201"], cct: 3200).cctK - 5700) <= 1)
     }
 
     @Test func compatibility() throws {
