@@ -507,9 +507,11 @@ final class AppModel {
         view.window?.makeFirstResponder(view)
     }
 
-    /// Unmodified keys. Returns false while text is being edited or a sheet is up.
+    /// Unmodified keys. Returns false while text is being edited, a sheet is up, or another window has the keys:
+    /// an open or save panel, an alert (Esc must reach it) or Settings, where ⌫ would delete the selected light.
     func handleKey(code: UInt16, characters: String?, flags: NSEvent.ModifierFlags) -> Bool {
-        guard let window = NSApp.keyWindow, window.sheetParent == nil, window.attachedSheet == nil,
+        guard let window = NSApp.keyWindow, viewports.values.contains(where: { $0.view?.window === window }),
+              window.sheetParent == nil, window.attachedSheet == nil,
               !(window.firstResponder is NSText) else { return false }
         if code == 53, cancelDrag() { return true }   // Esc, even with a modifier held
         guard flags.subtracting(.shift).isEmpty else { return false }
