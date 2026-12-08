@@ -169,8 +169,8 @@ Room sizes and albedos are ASSUMED typical values; say so in `note`. Each preset
 **Skin:**
 - New `DrawItem.surface: Surface?` (`.matte` default, `.skin`, `.gloss(roughness)`) and `Item.shade: float4` (roughness, F0, wrap on, 0).
 - Skin applies to character materials whose name contains `head` (ASSUMED mask; body textures mix skin and cloth). Bodies get `.gloss(0.6)`.
-- Specular: GGX with Smith G, roughness 0.45 and F0 0.028 (IOR 1.4), both ASSUMED. Diffuse × (1 − F0). Panel sub-emitters widen roughness: `α' = min(1, α + r_src/(2d))`.
-- Subsurface: energy-normalised wrap diffuse `max(0, (N·L + w)/(1 + w))/(1 + w)` per channel, w = (0.20, 0.08, 0.04) (ASSUMED). The shadow factor also uses the wrap.
+- Specular: GGX with Smith G, roughness 0.6 and F0 0.02 for skin (gloss surfaces keep F0 0.028), all ASSUMED. No skin specular on dark texels (painted hair and brows; luminance mask 0.04 to 0.16, ASSUMED). Diffuse × (1 − F0). Panel sub-emitters widen roughness: `α' = min(1, α + r_src/(2d))`.
+- Subsurface: energy-normalised wrap diffuse `max(0, (N·L + w)/(1 + w))/(1 + w)` per channel, w = (0.08, 0.04, 0.02) (ASSUMED). The shadow factor also uses the wrap.
 
 **Files:** `SetLightCore/Types.swift`, `Geometry/SceneMeshes.swift`, `SetLightRender/{Shaders,Renderer,ShadowMaps}.swift`, RenderTests.
 

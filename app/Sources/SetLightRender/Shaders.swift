@@ -133,7 +133,7 @@ enum Shaders {
     static Lit lightSurface(constant Light& l, float3 p, float3 n, float3 v, float4 shade, float3 o, float3 on,
                             depth2d_array<float> maps, float spin) {
         float3 axis = l.dir.xyz;
-        float3 wrap = shade.z > 0.5 ? float3(0.20, 0.08, 0.04) : float3(0);   // ASSUMED subsurface widths
+        float3 wrap = shade.z > 0.5 ? float3(0.08, 0.04, 0.02) : float3(0);   // ASSUMED subsurface widths, kept subtle
         float alpha = shade.x * shade.x;
         float3 diffuse = 0;
         float spec = 0;
@@ -172,7 +172,7 @@ enum Shaders {
             if (alpha > 0) spec = ggx(n, v, w, alpha, shade.y) * k;
         }
         if (max(diffuse.r, spec) <= 0) return { float3(0), float3(0) };
-        float wrapN = shade.z > 0.5 ? saturate(dot(n, normalize(l.pos.xyz - p)) / 0.20) : 1.0;
+        float wrapN = shade.z > 0.5 ? saturate(dot(n, normalize(l.pos.xyz - p)) / 0.08) : 1.0;
         float s = shadowFactor(l, o, on, maps, spin, wrapN);
         return { l.intensity.xyz * diffuse * s, l.intensity.xyz * spec * s };
     }
@@ -281,6 +281,9 @@ enum Shaders {
             }
             origin = moved;
     #endif
+            // Head textures paint hair, brows and lashes on the skin material: no skin shine on dark texels.
+            // ponytail: luminance mask (ASSUMED thresholds), so very dark skin loses shine too; a per-asset mask map if that matters
+            float shine = it.shade.z > 0.5 && it.info.z > 0.5 ? smoothstep(0.04, 0.16, dot(albedo, float3(0.2126, 0.7152, 0.0722))) : 1.0;
             float spin = fract(52.9829189 * fract(dot(floor(in.position.xy), float2(0.06711056, 0.00583715)))) * 6.2831853;
             Lit sum = { float3(0), float3(0) };
             for (int i = 0; i < int(f.info.x); i++) {
@@ -293,7 +296,7 @@ enum Shaders {
                 sum.diffuse += one.diffuse;
                 sum.specular += one.specular;
             }
-            c = albedo * (1 - it.shade.y) * (sum.diffuse + in.indirect) / M_PI_F + sum.specular;
+            c = albedo * (1 - it.shade.y) * (sum.diffuse + in.indirect) / M_PI_F + sum.specular * shine;
         }
         if (third) {
             // fixed exposure plus a viewing fill so the set stays readable with no lights (not part of the lighting sim)

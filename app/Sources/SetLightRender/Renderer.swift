@@ -231,7 +231,7 @@ public final class Renderer {
             // roughness and F0 are ASSUMED; F0 0.028 is IOR 1.4
             switch item.surface {
             case .matte: break
-            case .skin: d.u.shade = [0.45, 0.028, 1, 0]
+            case .skin: d.u.shade = [0.6, 0.02, 1, 0]
             case .gloss(let roughness): d.u.shade = [roughness, 0.028, 0, 0]
             }
             // an unreadable texture leaves the surface plain grey rather than white
