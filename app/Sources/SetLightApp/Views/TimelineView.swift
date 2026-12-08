@@ -27,9 +27,8 @@ struct Timeline: View {
                 if animation != nil {
                     HStack(spacing: 4) {
                         ReadoutKey("Length")
-                        TextField("Length", value: Binding(get: { shown.durationS }, set: { model.setDuration($0) }),
-                                  format: .number.precision(.fractionLength(0...2)))
-                            .labelsHidden().frame(width: 44).multilineTextAlignment(.trailing)
+                        ScrubField(title: "Length", value: Binding(get: { shown.durationS }, set: { model.setDuration($0) }),
+                                   range: 0.1...600, step: 0.1, width: 44)
                         Text("s").foregroundStyle(.secondary)
                     }
                     .help("Clip length, \(num(shown.fps, 0)) fps, \(shown.frameCount) frames")
@@ -50,6 +49,7 @@ struct Timeline: View {
         .frame(height: 60)
         .background(Theme.panel)
         .overlay(alignment: .top) { Theme.edge.frame(height: 1) }
+        .environment(model)   // for ScrubField's one-drag-one-undo
     }
 
     private func lanes(_ a: SetLightCore.Animation) -> some View {

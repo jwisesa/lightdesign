@@ -21,7 +21,7 @@ struct NumberRow: View {
     }
 }
 
-/// Standard values only; a value from an older file stays selectable.
+/// Standard values only; a value from an older file stays selectable. The number drags through them.
 private struct ValuePicker: View {
     let title: String
     @Binding var value: Double
@@ -29,8 +29,14 @@ private struct ValuePicker: View {
     let label: (Double) -> String
 
     var body: some View {
-        Picker(title, selection: $value) {
-            ForEach(Set(values + [value]).sorted(), id: \.self) { Text(label($0)).tag($0) }
+        LabeledContent(title) {
+            HStack(spacing: 4) {
+                ScrubField(title: title, value: $value, range: 0...1_000_000, step: 1, digits: 3, width: 56, choices: values.sorted())
+                Picker(title, selection: $value) {
+                    ForEach(Set(values + [value]).sorted(), id: \.self) { Text(label($0)).tag($0) }
+                }
+                .labelsHidden()
+            }
         }
     }
 }
@@ -311,9 +317,7 @@ private struct CameraSections: View {
                                }, choose: model.setLens)
             }
             if let lens = model.lens {
-                Picker("Focal length", selection: rig.focalMm) {
-                    ForEach(Set(lens.focalsMm + [model.document.camera.focalMm]).sorted(), id: \.self) { Text("\(num($0, 0)) mm").tag($0) }
-                }
+                ValuePicker(title: "Focal length", value: rig.focalMm, values: lens.focalsMm) { "\(num($0, 0)) mm" }
                 .onChange(of: model.document.camera.focalMm) { _, focal in
                     let widest = lens.widest(atMm: focal)
                     if model.document.camera.tStop < widest { model.document.camera.tStop = widest }
@@ -395,7 +399,8 @@ private struct CameraSections: View {
                 Slider(value: position, in: log(near)...log(far), onEditingChanged: model.editGesture) { Text("Focus") }
                     .labelsHidden()
                     .accessibilityValue("\(num(model.document.camera.focusM)) metres")
-                Text("\(num(model.document.camera.focusM)) m").monospacedDigit().frame(width: 52, alignment: .trailing)
+                ScrubField(title: "Focus distance", value: $model.document.camera.focusM, range: near...1000, step: 0.05, width: 52)
+                Text("m").foregroundStyle(.secondary)
             }
         }
     }
@@ -523,7 +528,9 @@ private struct LightSections: View {
             LabeledContent("Dimmer") {
                 HStack {
                     Slider(value: $light.dimmer, in: 0...1, onEditingChanged: model.editGesture) { Text("Dimmer") }.labelsHidden()
-                    Text("\(num(light.dimmer * 100, 0)) %").monospacedDigit().frame(width: 44, alignment: .trailing)
+                    ScrubField(title: "Dimmer percent", value: Binding(get: { light.dimmer * 100 }, set: { light.dimmer = $0 / 100 }),
+                               range: 0...100, step: 1, digits: 1, width: 48)
+                    Text("%").foregroundStyle(.secondary)
                 }
             }
             if let fixture {

@@ -107,4 +107,48 @@ final class FakeDrag: NSObject, NSDraggingInfo {
         model.undo()
         #expect(model.document == before && !model.canUndo)
     }
+
+    /// Every numeric field is reachable by the mouse (nothing covers it), drags, and is one undo step.
+    @Test func numberFieldsDrag() async throws {
+        let model = makeModel()
+        model.document.recordKey(.camera, at: 0)   // the timeline then has a Length field
+        let light = try #require(model.document.lights.first)
+        let cases: [(Selection, AnyView, Double, [String])] = [
+            (.light(light.id), AnyView(InspectorView(model: model)), 2400, ["Dimmer percent", "X", "Head height", "Z", "Pan", "Tilt"]),
+            (.camera, AnyView(InspectorView(model: model)), 2400, ["Focal length", "T-stop", "Focus distance", "Shutter angle", "Frame rate", "ISO", "Pan", "Roll"]),
+            (.character, AnyView(InspectorView(model: model)), 2400, ["Facing", "X", "Z"]),
+            (.light(light.id), AnyView(LightSchedule(model: model)), 250, ["\(light.name) dimmer percent", "\(light.name) CCT", "\(light.name) head height"]),
+            (.camera, AnyView(Timeline(model: model)), 60, ["Length"]),
+        ]
+        for (selection, view, height, titles) in cases {
+            model.selection = selection
+            let w = try await host(view, width: height == 60 ? 900 : height == 250 ? 700 : 320, height: height)
+            defer { w.orderOut(nil); w.contentView = nil }
+            for title in titles {
+                let field = try #require(views(w.contentView!).compactMap { $0 as? ScrubView }.first { $0.surface?.title == title }, "no field \(title)")
+                let from = field.convert(NSPoint(x: field.bounds.midX, y: field.bounds.midY), to: nil)
+                #expect(w.contentView!.hitTest(from) === field, "\(title) is covered")
+                func event(_ type: NSEvent.EventType, _ dx: Double) -> NSEvent {
+                    NSEvent.mouseEvent(with: type, location: NSPoint(x: from.x + dx, y: from.y), modifierFlags: [], timestamp: 0,
+                                       windowNumber: w.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
+                }
+                func drag(_ direction: Double) async throws {
+                    field.mouseDown(with: event(.leftMouseDown, 0))
+                    for i in 1...5 {
+                        field.mouseDragged(with: event(.leftMouseDragged, direction * Double(i) * 12))
+                        try await Task.sleep(for: .milliseconds(20))
+                    }
+                    field.mouseUp(with: event(.leftMouseUp, direction * 60))
+                }
+                var before = model.document
+                try await drag(-1)
+                if model.document == before { before = model.document; try await drag(1) }   // already at the low end
+                #expect(model.document != before, "\(title) did not change")
+                model.undo()
+                var after = model.document
+                (after.orbit, after.falseColor) = (before.orbit, before.falseColor)
+                #expect(after == before, "\(title) is not one undo step")
+            }
+        }
+    }
 }

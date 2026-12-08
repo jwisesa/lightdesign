@@ -211,7 +211,7 @@ struct LightSchedule: View {
     private func field(_ light: LightInstance, _ title: String, _ i: Int, _ value: Binding<Double>,
                        _ range: ClosedRange<Double>, _ step: Double, _ digits: Int) -> AnyView {
         AnyView(ScrubField(title: "\(light.name) \(title)", value: value, range: range, step: step, digits: digits, width: Self.widths[i])
-            .foregroundStyle(Color.primary))
+            .foregroundStyle(model.selection == .light(light.id) ? Theme.tapeInk : .primary))
     }
 
     private func binding(_ id: UUID, _ value: Double, _ set: @escaping (inout LightInstance, Double) -> Void) -> Binding<Double> {

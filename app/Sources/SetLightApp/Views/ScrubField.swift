@@ -10,18 +10,21 @@ struct ScrubField: View {
     var step: Double
     var digits = 2
     var width = 72.0
+    /// Standard values only: dragging steps through them, typing picks the nearest.
+    var choices: [Double]? = nil
 
     /// For `editGesture`: one drag is one undo step.
     @Environment(AppModel.self) private var model
     @State private var typing = false
-    @State private var lastX: CGFloat?
     @State private var raw = 0.0       // unrounded, so slow fine drags still accumulate
     @FocusState private var focused: Bool
 
     var body: some View {
         Group {
             if typing {
-                TextField(title, value: Binding(get: { value }, set: { set($0) }),
+                TextField(title, value: Binding(get: { value }, set: { v in
+                    set(choices?.min { abs($0 - v) < abs($1 - v) } ?? v)
+                }),
                           format: .number.precision(.fractionLength(0...digits)))
                     .labelsHidden()
                     .textFieldStyle(.roundedBorder)
@@ -38,13 +41,15 @@ struct ScrubField: View {
                     .padding(.vertical, 2)
                     .background(.quaternary, in: RoundedRectangle(cornerRadius: 4))
                     .contentShape(Rectangle())
-                    .pointerStyle(.columnResize)
-                    .gesture(scrub)
+                    .overlay { ScrubSurface(title: title, begin: begin, move: move, end: { model.editGesture(false) }, click: { typing = true }) }
                     .help("Drag to adjust (⇧ fine, ⌥ coarse). Click to type.")
                     .accessibilityElement()
                     .accessibilityLabel(title)
                     .accessibilityValue(value.formatted())
-                    .accessibilityAdjustableAction { set(value + ($0 == .increment ? step : -step)) }
+                    .accessibilityAdjustableAction { direction in
+                        if let choices { raw = index(value) + (direction == .increment ? 1 : -1); pick(choices) }
+                        else { set(value + (direction == .increment ? step : -step)) }
+                    }
                     .accessibilityAction { typing = true }
             }
         }
@@ -52,32 +57,81 @@ struct ScrubField: View {
         .frame(width: width)
     }
 
-    private var scrub: some Gesture {
-        DragGesture(minimumDistance: 0, coordinateSpace: .global)
-            .onChanged { g in
-                guard let last = lastX else {
-                    if abs(g.translation.width) >= 3 {
-                        model.editGesture(true)
-                        lastX = g.location.x
-                        raw = value
-                    }
-                    return
-                }
-                let flags = NSEvent.modifierFlags
-                raw = Scrub.value(raw, points: g.location.x - last, step: step, range: range,
-                                  fine: flags.contains(.shift), coarse: flags.contains(.option))
-                lastX = g.location.x
-                let scale = pow(10, Double(digits))
-                set((raw * scale).rounded() / scale)
-            }
-            .onEnded { _ in
-                if lastX == nil { typing = true } else { model.editGesture(false) }
-                lastX = nil
-            }
+    private func index(_ v: Double) -> Double {
+        Double(choices?.indices.min { abs(choices![$0] - v) < abs(choices![$1] - v) } ?? 0)
+    }
+
+    private func pick(_ choices: [Double]) {
+        set(choices[min(max(Int(raw.rounded()), 0), choices.count - 1)])
+    }
+
+    private func begin() {
+        model.editGesture(true)
+        raw = choices == nil ? value : index(value)
+    }
+
+    private func move(_ points: Double, _ flags: NSEvent.ModifierFlags) {
+        if let choices, !choices.isEmpty {
+            raw = Scrub.value(raw, points: points, step: 0.5, range: 0...Double(choices.count - 1))   // 8 points per value
+            return pick(choices)
+        }
+        raw = Scrub.value(raw, points: points, step: step, range: range,
+                          fine: flags.contains(.shift), coarse: flags.contains(.option))
+        let scale = pow(10, Double(digits))
+        set((raw * scale).rounded() / scale)
     }
 
     private func set(_ v: Double) {
         let next = min(max(v, range.lowerBound), range.upperBound)
         if next != value { value = next }
+    }
+}
+
+/// The mouse side of a ScrubField, in AppKit: rows, forms and scroll views cannot take the drag away,
+/// and a test can drive it (SwiftUI gestures ignore synthetic events).
+struct ScrubSurface: NSViewRepresentable {
+    let title: String
+    let begin: () -> Void
+    let move: (Double, NSEvent.ModifierFlags) -> Void
+    let end: () -> Void
+    let click: () -> Void
+
+    func makeNSView(context: Context) -> ScrubView { ScrubView() }
+    func updateNSView(_ view: ScrubView, context: Context) { view.surface = self }
+}
+
+final class ScrubView: NSView {
+    var surface: ScrubSurface?
+    private var start = 0.0, last = 0.0, dragging = false
+
+    override var mouseDownCanMoveWindow: Bool { false }
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    override func resetCursorRects() { addCursorRect(bounds, cursor: .resizeLeftRight) }
+
+    override func mouseDown(with event: NSEvent) {
+        (start, dragging) = (event.locationInWindow.x, false)
+    }
+    override func mouseDragged(with event: NSEvent) {
+        let x = event.locationInWindow.x
+        if dragging {
+            surface?.move(x - last, event.modifierFlags)
+        } else if abs(x - start) >= 3 {
+            dragging = true
+            surface?.begin()
+        } else {
+            return
+        }
+        last = x
+    }
+    override func mouseUp(with event: NSEvent) {
+        if dragging { finish() } else { surface?.click() }
+    }
+    /// A view removed mid-drag must not leave the undo step held.
+    override func viewWillMove(toWindow window: NSWindow?) {
+        if window == nil, dragging { finish() }
+    }
+    private func finish() {
+        dragging = false
+        surface?.end()
     }
 }

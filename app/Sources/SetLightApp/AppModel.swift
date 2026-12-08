@@ -325,6 +325,7 @@ final class AppModel {
 
     /// One discrete edit, one undo step, never merged with a neighbour.
     func step(_ change: () -> Void) {
+        if interacting { return change() }   // inside a drag: part of that drag's one step
         history.hold(true)
         change()
         history.hold(false)
