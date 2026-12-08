@@ -728,3 +728,29 @@ extension RenderTests {
         }
     }
 }
+
+extension RenderTests {
+    /// A blocker much narrower than the shadow search disc must not leave single pixels of its umbra fully lit.
+    @Test func thinBlockerLeavesNoLitSpeckles() throws {
+        let r = try makeRenderer()
+        let floor = quad([0, 0, 0], [2, 0, 0], [0, 0, -2], albedo: 0.5)
+        let strip = quad([0, 0.1, 0], [0.05, 0, 0], [0, 0, -1], albedo: 0.5)
+        var panel = spot(at: [0, 2, 0], toward: [0, 0, 0], candela: 3000, beam: 90)
+        panel.kind = .panel
+        panel.panelSizeM = [1, 1]
+        let cam = rig(position: [-0.4, 0.8, 1.2], focus: 1.5, tStop: 22, pitch: -33.7)
+        var open = panel
+        open.castsShadows = false
+        let lit = try render(r, [floor, strip], [open], cam, name: "speckle_open")
+        let got = try render(r, [floor, strip], [panel], cam, name: "speckle")
+        let m = ViewMath.camera(cam, sensor: sensor, aspect: Double(W) / Double(H))
+        var worst: Float = 0
+        for k in -200...200 {
+            let q = try #require(ViewMath.project([-0.02, 0, Double(k) * 0.001], view: m.view, proj: m.proj, size: CGSize(width: W, height: H)))
+            let i = Int(q.y) * W + Int(q.x)
+            worst = max(worst, got[i].y / lit[i].y)
+        }
+        print("thin blocker umbra, brightest pixel \(worst) of unshadowed")
+        #expect(worst < 0.5)
+    }
+}

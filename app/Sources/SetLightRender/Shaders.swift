@@ -94,7 +94,13 @@ enum Shaders {
             float z = maps.sample(raw, uv + d, slice);
             if (z < q.z + clamp(dot(grad, d), -limit, limit)) { blockers += linearDepth(z); count += 1; }
         }
-        if (count == 0) return 1;
+        // No disc tap hit: ask the centre, or a thin blocker between the taps leaves single pixels of its shadow fully lit.
+        if (count == 0) {
+            float z = maps.sample(raw, uv, slice);
+            if (z >= q.z) return 1;
+            blockers = linearDepth(z);
+            count = 1;
+        }
         float db = blockers / count, dr = linearDepth(q.z);
         float width = l.shadow.x * max(dr - db, 0.0) / db;      // penumbra on the receiver
         float radius = max(1.0 / 2048.0, 0.5 * width * perUV);
