@@ -25,8 +25,23 @@ public enum SceneFile {
         for i in (scene.props ?? []).indices {
             if let s = scene.props![i].scale { scene.props![i].scale = PropInstance.scaleRange.contains(s) ? s : nil }
         }
+        clamp(&scene)
         migrate(&scene.camera)
         return scene
+    }
+
+    /// A damaged or hand-edited file: numbers that would trap an Int conversion (plan, slate, bounce patches)
+    /// or break the light model are pulled into the inspector's ranges.
+    static func clamp(_ s: inout SceneDocument) {
+        func c(_ v: inout Double, _ r: ClosedRange<Double>) { v = min(max(v, r.lowerBound), r.upperBound) }
+        c(&s.room.width, 1...50); c(&s.room.depth, 1...50); c(&s.room.height, 1...20)
+        c(&s.camera.focalMm, 1...2000)
+        for i in s.lights.indices {
+            c(&s.lights[i].dimmer, 0...1)
+            if let k = s.lights[i].cctK { s.lights[i].cctK = min(max(k, 1000), 40000) }   // Colorimetry's range
+            if let cd = s.lights[i].candelaOverride { s.lights[i].candelaOverride = min(max(cd, 0), 1e8) }
+        }
+        for i in (s.animation?.camera ?? []).indices { c(&s.animation!.camera[i].focalMm, 1...2000) }
     }
 
     /// Camera ids and mode names from the database used before data/desqueeze. Unknown ids are kept as written.

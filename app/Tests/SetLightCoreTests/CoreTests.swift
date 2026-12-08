@@ -149,6 +149,47 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
         #expect(back == scene)
     }
 
+    /// Every field a scene can hold survives a save and a load.
+    @Test func everyFieldRoundTrips() throws {
+        var s = SceneFile.defaultScene(Catalog())
+        s.room.windows = [Window(wall: 1, centerM: 0.5, sillM: 0.9, widthM: 1.2, heightM: 1.4)]
+        (s.room.skyLuminance, s.room.cyc, s.room.hasCeiling) = (2500, [2, 0], true)
+        (s.camera.lensId, s.camera.focalMm, s.camera.tStop, s.camera.rollDeg, s.camera.frameLineAspect) = ("lens", 85, 1.4, 3, nil)
+        (s.character.characterId, s.character.pose, s.character.heightScale) = ("Female_Adult_01", "seated", 1.1)
+        var l = LightInstance(fixtureId: "f", name: "Key", position: [1, 2, 3], cctK: 3200, beamDegOverride: 20, candelaOverride: 100,
+                              stand: .comboStand, castsShadows: false)
+        (l.modifierIds, l.gelIds, l.standId, l.boomArmM) = (["softbox"], ["lee-201"], "combo-1", 1.2)
+        s.lights = [l]
+        s.orbit.ortho = true
+        (s.falseColor, s.bounce) = (true, false)
+        let prop = PropInstance(asset: "file:/tmp/set.glb", position: [1, 0, 1], yawDeg: 30, scale: 0.01)
+        s.props = [prop, PropInstance(asset: "chair", position: [0, 0, 1])]
+        (s.hidden, s.names, s.location) = ([Selection.prop(prop.id).key], [Selection.camera.key: "A cam"], "dining-living")
+        s.slate = Slate(production: "P", scene: "12", shot: "A", take: "3", notes: "dusk")
+        s.grip = [GripInstance(modifierId: "poly-4x4", position: [2, 1, 0], yawDeg: 10, tiltDeg: 5, sizeM: [1.2, 1.2])]
+        s.recordKey(.camera, at: 0)
+        s.camera.position.x += 1
+        s.recordKey(.camera, at: 2)
+        s.recordKey(.character, at: 1)
+        s.animation?.camera[0].ease = .linear
+        #expect(try SceneFile.decode(SceneFile.encode(s)) == s)
+    }
+
+    /// A damaged or hand-edited file must not crash the plan, the slate or the bounce solver.
+    @Test func hostileNumbersAreClamped() throws {
+        var s = SceneFile.defaultScene(Catalog())
+        s.lights = [LightInstance(fixtureId: "f", name: "Key", position: [1, 2, 3], dimmer: 50, cctK: 1e300, candelaOverride: 1e300)]
+        (s.room.width, s.room.depth, s.room.height) = (1e300, -4, 0)
+        s.camera.focalMm = 1e300
+        let back = try SceneFile.decode(SceneFile.encode(s))
+        #expect(back.room.width == 50 && back.room.depth == 1 && back.room.height == 1)
+        #expect(back.lights[0].dimmer == 1 && back.lights[0].cctK == 40000 && back.lights[0].candelaOverride == 1e8)
+        #expect(back.camera.focalMm == 2000)
+        _ = Radiosity.patches(room: back.room)
+        _ = FloorPlan(back, Catalog())
+        _ = SlateInfo(back, Catalog())
+    }
+
     @Test func v1WithOptionalKeysRemovedDecodes() throws {
         var scene = SceneFile.defaultScene(Catalog())
         scene.lights = [LightInstance(fixtureId: "f", name: "Key", position: SIMD3(1, 2, 3), cctK: 3200, candelaOverride: 5000)]
