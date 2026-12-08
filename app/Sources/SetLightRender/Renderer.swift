@@ -54,6 +54,7 @@ public final class Renderer {
     private let queue: MTLCommandQueue
     private let scenePipeline: MTLRenderPipelineState
     private var textures: [URL: MTLTexture] = [:]   // ponytail: never evicted; 4 characters are ~350 MB at worst
+    private var modelTextures: [UUID: MTLTexture] = [:]
     private let depthState: MTLDepthStencilState
     private let shadows: ShadowMaps
     private let post: PostProcess
@@ -268,8 +269,26 @@ public final class Renderer {
                     d.u.color = [0.18, 0.18, 0.18, 1]
                 }
             }
+            if let t = item.image {
+                if mesh.uvs.count == mesh.positions.count, let albedo = texture(t), let uv = buffer(mesh.uvs) {
+                    (d.uv, d.albedo, d.u.info.z) = (uv, albedo, 1)
+                } else {
+                    d.u.color = [0.18, 0.18, 0.18, 1]
+                }
+            }
             return d
         }
+    }
+
+    // ponytail: kept for the renderer's life; a model file edited many times leaves its old textures behind
+    private func texture(_ t: ModelTexture) -> MTLTexture? {
+        if let hit = modelTextures[t.id] { return hit }
+        let made = try? MTKTextureLoader(device: device).newTexture(cgImage: t.image, options: [
+            .SRGB: true, .generateMipmaps: true,
+            .textureStorageMode: MTLStorageMode.private.rawValue, .textureUsage: MTLTextureUsage.shaderRead.rawValue,
+        ])
+        modelTextures[t.id] = made
+        return made
     }
 
     private func texture(_ url: URL, srgb: Bool) -> MTLTexture? {

@@ -813,3 +813,38 @@ extension RenderTests {
         }
     }
 }
+
+extension RenderTests {
+    /// An imported textured quad: left red, right green, top blue, as in the image.
+    @Test func importedTextureShowsUpright() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("tex-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let space = try #require(CGColorSpace(name: CGColorSpace.sRGB))
+        let g = try #require(CGContext(data: nil, width: 64, height: 64, bitsPerComponent: 8, bytesPerRow: 0, space: space,
+                                       bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        // CGContext counts from the bottom
+        for (rgb, rect) in [((1.0, 0.0, 0.0), CGRect(x: 0, y: 0, width: 32, height: 64)), ((0, 1, 0), CGRect(x: 32, y: 0, width: 32, height: 64)),
+                            ((0, 0, 1), CGRect(x: 0, y: 48, width: 64, height: 16))] {
+            g.setFillColor(CGColor(red: rgb.0, green: rgb.1, blue: rgb.2, alpha: 1))
+            g.fill(rect)
+        }
+        try ImageExport.writePNG(try #require(g.makeImage()), to: dir.appendingPathComponent("t.png"))
+        try Data("newmtl m\nmap_Kd t.png\n".utf8).write(to: dir.appendingPathComponent("q.mtl"))
+        try Data("mtllib q.mtl\nv -0.5 0 0\nv 0.5 0 0\nv 0.5 1 0\nv -0.5 1 0\nvt 0 0\nvt 1 0\nvt 1 1\nvt 0 1\nusemtl m\nf 1/1 2/2 3/3 4/4\n".utf8)
+            .write(to: dir.appendingPathComponent("q.obj"))
+        var s = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: ""))
+        _ = try s.importModel(dir.appendingPathComponent("q.obj"), Catalog())
+        let items = SceneMeshes.build(prop: try #require(s.props?.first), Catalog())
+        let cam = rig(position: [0, 0.5, 2], focus: 2, tStop: 22)
+        let key = spot(at: [0, 0.5, 2], toward: [0, 0.5, 0], candela: 400, beam: 90)
+        let got = try render(try makeRenderer(), items, [key], cam, name: "import_texture")
+        let m = ViewMath.camera(cam, sensor: sensor, aspect: Double(W) / Double(H))
+        func at(_ x: Double, _ y: Double) throws -> SIMD4<Float> {
+            let q = try #require(ViewMath.project([x, y, 0], view: m.view, proj: m.proj, size: CGSize(width: W, height: H)))
+            return got[Int(q.y) * W + Int(q.x)]
+        }
+        let left = try at(-0.25, 0.3), right = try at(0.25, 0.3), top = try at(0, 0.9)
+        #expect(left.x > 5 * left.y && right.y > 5 * right.x && top.z > 5 * max(top.x, top.y))
+    }
+}

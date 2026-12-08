@@ -1,4 +1,6 @@
+import CoreGraphics
 import Foundation
+import ImageIO
 import Testing
 import simd
 @testable import SetLightCore
@@ -135,4 +137,70 @@ private func glb(_ t: (json: String, bin: Data)) -> Data {
     let loaded = try SceneFile.decode(SceneFile.encode(s))
     #expect(c.propSize(loaded.props![0]) == SIMD3(repeating: 0.5))
     #expect(SceneMeshes.build(prop: loaded.props![0], c).count == 1)
+}
+
+/// A w x h PNG, left half red, right half green.
+private func png(_ w: Int, _ h: Int) throws -> Data {
+    let space = try #require(CGColorSpace(name: CGColorSpace.sRGB))
+    let c = try #require(CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: space,
+                                   bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+    c.setFillColor(CGColor(red: 1, green: 0, blue: 0, alpha: 1))
+    c.fill(CGRect(x: 0, y: 0, width: w, height: h))
+    c.setFillColor(CGColor(red: 0, green: 1, blue: 0, alpha: 1))
+    c.fill(CGRect(x: w / 2, y: 0, width: w / 2, height: h))
+    let out = NSMutableData()
+    let d = try #require(CGImageDestinationCreateWithData(out, "public.png" as CFString, 1, nil))
+    CGImageDestinationAddImage(d, try #require(c.makeImage()), nil)
+    #expect(CGImageDestinationFinalize(d))
+    return out as Data
+}
+
+/// The triangle with TEXCOORD_0 and a textured material.
+private func textured(image: String, index: Int = 0) -> Data {
+    var t = triangle()
+    for v: Float in [0, 0, 1, 0, 0, 1] { withUnsafeBytes(of: v) { t.bin.append(contentsOf: $0) } }
+    t.json = t.json
+        .replacingOccurrences(of: "\"POSITION\":0", with: "\"POSITION\":0,\"TEXCOORD_0\":2")
+        .replacingOccurrences(of: "[0.5,0.2,0.1,1]", with: "[0.5,0.5,0.5,1],\"baseColorTexture\":{\"index\":\(index)}")
+        .replacingOccurrences(of: "\"type\":\"SCALAR\"}]", with: "\"type\":\"SCALAR\"},{\"bufferView\":2,\"componentType\":5126,\"count\":3,\"type\":\"VEC2\"}],\"textures\":[{\"source\":0}],\"images\":[\(image)]")
+        .replacingOccurrences(of: "\"byteLength\":8}]", with: "\"byteLength\":8},{\"buffer\":0,\"byteOffset\":44,\"byteLength\":24}]")
+        .replacingOccurrences(of: "\"byteLength\":44}]", with: "\"byteLength\":68}]")
+    return glb(t)
+}
+
+@Test func importsBaseColourTexturesWithinLimits() throws {
+    let dir = try folder()
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let image = try png(2048, 512)
+    try image.write(to: dir.appending(path: "wood.png"))
+    func load(_ name: String, _ data: Data) throws -> ImportedModel {
+        try data.write(to: dir.appending(path: name))
+        return try ImportedModel.load(dir.appending(path: name))
+    }
+    for source in ["{\"uri\":\"wood.png\"}", "{\"uri\":\"data:image/png;base64,\(image.base64EncodedString())\"}"] {
+        let part = try load("a.glb", textured(image: source)).parts[0]
+        let t = try #require(part.texture)
+        #expect(t.image.width == 1024 && t.image.height == 256)
+        #expect(part.mesh.uvs.count == part.mesh.positions.count && part.albedo == SIMD3(repeating: 0.5))
+    }
+    // unusable textures: the model still loads, plain grey
+    try Data(repeating: 9, count: 100).write(to: dir.appending(path: "junk.png"))
+    for (source, index) in [("{\"uri\":\"junk.png\"}", 0), ("{\"uri\":\"missing.png\"}", 0), ("{\"uri\":\"../wood.png\"}", 0),
+                            ("{\"uri\":\"/etc/hosts\"}", 0), ("{\"bufferView\":99}", 0), ("{\"bufferView\":0}", 0),
+                            ("{}", 0), ("{\"uri\":\"wood.png\"}", 7), ("{\"uri\":\"wood.png\"}", -1)] {
+        let part = try load("b.glb", textured(image: source, index: index)).parts[0]
+        #expect(part.texture == nil && part.albedo == ImportedModel.grey, "\(source) \(index)")
+    }
+    #expect(ImportedModel.decode(image.prefix(20)) == nil)
+    #expect(ImportedModel.decode(try png(17_000, 1)) == nil)   // over the side limit
+
+    try Data("newmtl w\nKd 0.5 0.5 0.5\nmap_Kd -s 1 1 1 wood.png\nnewmtl bad\nKd 0.2 0.3 0.4\nmap_Kd ../wood.png\n".utf8).write(to: dir.appending(path: "m.mtl"))
+    let obj = "mtllib m.mtl\nv 0 0 0\nv 1 0 0\nv 0 1 0\nvt 0 0\nvt 1 0\nvt 0 1\nusemtl w\nf 1/1 2/2 3/3\nusemtl bad\nf 1/1 3/3 2/2\n"
+    let m = try load("c.obj", Data(obj.utf8))
+    let wood = try #require(m.parts.first { $0.texture != nil })
+    #expect(wood.albedo == SIMD3(repeating: 0.5))
+    // vt (0,0) is the image's bottom-left: v = 1 from the top
+    let corner = try #require(wood.mesh.positions.firstIndex { $0.x < 0 && $0.y == 0 })
+    #expect(wood.mesh.uvs[corner] == SIMD2(0, 1))
+    #expect(m.parts.contains { $0.texture == nil && simd_distance($0.albedo, SIMD3(0.2, 0.3, 0.4)) < 1e-3 })
 }

@@ -210,6 +210,7 @@ public enum SceneMeshes {
             items = model.parts.map {
                 var i = item($0.mesh, .diffuse(albedo: $0.albedo), both, shadow: true)
                 i.transform = place
+                i.image = $0.texture
                 return i
             }
         } else {
