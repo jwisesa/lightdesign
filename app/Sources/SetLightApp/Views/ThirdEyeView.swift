@@ -1,6 +1,7 @@
 import SetLightCore
 import SetLightRender
 import SwiftUI
+import UniformTypeIdentifiers
 import simd
 
 struct ThirdEyeView: View {
@@ -336,7 +337,10 @@ private struct FixtureDrop: DropDelegate {
         }
     }
 
-    private func files(_ info: DropInfo) -> [NSItemProvider] { info.itemProviders(for: [.fileURL]) }
+    // itemProviders(for:) also hands back a plain-text row drag, so ask each provider what it holds.
+    private func files(_ info: DropInfo) -> [NSItemProvider] {
+        info.itemProviders(for: [.fileURL]).filter { $0.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) }
+    }
 
     func dropEntered(info: DropInfo) {
         preview = DropPreview(floor: floor(info.location))
@@ -351,7 +355,9 @@ private struct FixtureDrop: DropDelegate {
 
     func dropUpdated(info: DropInfo) -> DropProposal? {
         preview.floor = floor(info.location)
-        return DropProposal(operation: preview.floor == nil && files(info).isEmpty ? .forbidden : .copy)
+        // A List only allows .move for drags inside the app; proposing .copy there refuses the drop.
+        let isFile = !files(info).isEmpty
+        return DropProposal(operation: isFile ? .copy : preview.floor == nil ? .forbidden : .move)
     }
 
     func dropExited(info: DropInfo) { preview = DropPreview() }
