@@ -1,0 +1,93 @@
+# Set Light (native)
+
+Aplikasi macOS (Swift + Metal) untuk merencanakan pencahayaan dan kamera. Butuh macOS 15 atau lebih baru dan toolchain Swift 6.
+
+## Build dan jalankan
+
+Dari folder `app/`:
+
+```sh
+./make_app.sh
+open build/SetLight.app --args --data "$PWD/../data"
+```
+
+`make_app.sh` menjalankan `swift build -c release`, membungkus hasilnya menjadi `build/SetLight.app`, dan menandatanganinya secara ad-hoc.
+
+Tanpa `--data`, aplikasi mencari folder `data/` yang berisi `fixtures/` mulai dari direktori kerja ke atas. Aplikasi yang dibuka lewat `open` biasanya tidak menemukannya, jadi berikan `--data`. Folder yang sedang dipakai tertulis di Settings.
+
+Tes: `swift test -c release`. Tes render butuh GPU Metal dan menulis gambar ke `app/renders/`.
+
+## Area jendela
+
+- **Sidebar kiri, atas:** isi scene (Camera, Character, Room), preset lokasi, props, grip (frame, flag, board, net, silk), dan lampu.
+- **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers and grip" untuk modifier, gel, dan grip. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture dan grip bisa diseret ke third eye. "Simulated only" menyembunyikan item yang belum disimulasikan.
+- **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini.
+- **Monitor:** gambar dari kamera film. Bisa di dock, float, disembunyikan, atau ditukar dengan third eye.
+- **Light schedule (dock bawah):** dimmer, CCT, tinggi, lux, dan label dasar angka tiap lampu. Ikon mata mematikan atau menyalakan lampu.
+- **Waveform dan readout:** waveform luminance, fokus, depth of field, perkiraan T-stop di wajah, dan lux tiap lampu. Light schedule mengarahkan dome meter ke lampu, readout mengarahkannya ke kamera, jadi angkanya berbeda.
+- **Timeline:** keyframe kamera dan karakter.
+- **Inspector (kanan):** parameter objek yang dipilih, termasuk sumber data dan slate.
+
+## Shortcut
+
+Shortcut tanpa Command tidak berlaku saat sedang mengetik di kolom teks.
+
+| Tombol | Fungsi |
+|---|---|
+| ⌘N / ⌘O | Scene baru / buka |
+| ⌘S / ⇧⌘S | Simpan / simpan sebagai |
+| ⇧⌘I | Import model |
+| ⇧⌘E / ⌥⌘E | Export floor plan / still |
+| ⌘Z / ⇧⌘Z | Undo / redo |
+| ⌘1 / ⌘2 | Fokus ke monitor / third eye |
+| ⌥⌘X | Tukar monitor dan third eye |
+| ⇧⌘M | Tampilkan atau sembunyikan monitor |
+| ⌥⌘I | Inspector |
+| ⌘F | Cari fixture |
+| ⌘D | Duplikat lampu, prop, atau grip |
+| ⇧⌘A | Arahkan lampu ke karakter |
+| Q / W / E / R | Tool Select / Move / Rotate / Scale |
+| ⇧Tab | Snap; tahan ⌘ saat menyeret untuk membaliknya |
+| F / ⇧F atau Home | Frame pilihan / frame semua |
+| X | False color |
+| [ / ] | Putar prop atau grip 15° |
+| K | Rekam key (kamera atau karakter terpilih) |
+| Space | Play / pause bila ada animasi; tahan dan seret di third eye untuk pan |
+| ⌫ | Hapus key di playhead; kalau tidak ada, hapus lampu, prop, atau grip terpilih |
+| Esc | Batalkan seretan gizmo, atau hapus pilihan |
+| 1 / 3 / 7 / 5 | Third eye: depan / samping / atas / ortho |
+| Panah (⇧) | Third eye: geser pilihan 10 cm (1 cm) |
+
+Mouse di third eye: seret atau dua jari untuk orbit; seret kanan, ⇧ tombol tengah, atau ⇧ dua jari untuk pan; roda atau pinch untuk zoom; ⌥-seret gizmo Move untuk menyalin lampu, prop, atau grip; klik kanan untuk menu. Kolom angka bisa diseret (⇧ halus, ⌥ kasar) atau diklik untuk diketik.
+
+## Import dan export
+
+- **Scene:** file JSON. Tidak ada autosave.
+- **Import model:** GLB, glTF, OBJ, USDZ, USD, USDA, USDC, lewat ⇧⌘I atau seret file ke third eye. Batas 200 MB dan 300.000 segitiga. Scene hanya menyimpan path absolut file, jadi file yang dipindah tidak ditemukan. Yang dibaca hanya geometri dan warna dasar; tekstur hanya untuk GLB/glTF dan OBJ+MTL.
+- **Still:** PNG lebar 1920 dengan slate.
+- **Floor plan:** PDF, SVG, atau PNG, dengan light schedule.
+- **Tanpa jendela:** jalankan `.build/release/SetLightApp` dengan `--render scene.json` dan `--out gambar.png`, `--still still.png`, atau `--plan denah.pdf`. Opsi lain: `--view monitor|thirdEye`, `--size 1920x1080`, `--location <id>`, `--frames 0-119` (butuh animasi, `--out` menjadi folder), `--data <folder>`. `--write-default-scene scene.json` menulis scene bawaan.
+
+## Folder data (`data/`)
+
+| Isi | Keterangan |
+|---|---|
+| `fixtures/` | fixture per merek |
+| `modifiers.json`, `stands.json`, `locations.json` | modifier dan grip, stand, preset lokasi |
+| `desqueeze/`, `cameras.json`, `lenses.json` | database kamera dan lensa |
+| `characters/` | karakter hasil konversi, tidak masuk git; tanpa ini dipakai mannequin |
+| `props/` | furnitur Poly Haven (CC0) hasil konversi, tidak masuk git; tanpa ini dipakai kotak pengganti |
+| `fixture_photos/<id>.png` | opsional, foto sendiri untuk thumbnail katalog |
+
+Skrip pengunduh dan konversi ada di `tools_scripts/`; cara menjalankannya tertulis di awal tiap file. Daftar unduhan ada di `data/DOWNLOADS.md`.
+
+## Keterbatasan
+
+- **Akurasi:** targetnya ±1 stop terhadap perhitungan teori. Belum pernah dibandingkan dengan pengukuran light meter di set nyata. Jangan pakai angkanya sebagai pengganti metering.
+- **Label ASSUMED** berarti angkanya asumsi, bukan datasheet atau pengukuran. Alasannya ada di catatan item. MISSING berarti data tidak ada dan tidak dipakai. Angka kamera dan lensa perlu dicek ke spesifikasi pabrik.
+- **UI sebagian besar belum diuji.** Tes otomatis mencakup logika inti dan renderer, bukan interaksi jendela.
+- **Modifier:** belum semua disimulasikan. Antara lain barn door, snoot, gobo, lantern, umbrella, grid tanpa sudut yang diketahui, reflektor perak/emas/cermin, material diffusion lepas (pakai versi frame-nya), dan item yang datanya hanya berlaku untuk fixture tertentu bila dipasang di fixture lain.
+- **Nilai asumsi modifier:** softbox tanpa data T 0,5; grid bersudut tanpa data T 0,9; silk T 0,36 (meminjam LEE 216); net single 0,707 dan double 0,5; UltraBounce dan griffolyn putih 0,8; muslin unbleached 0,5.
+- **Net** hanya meredupkan cahaya langsung. Bounce ruangan dan pandangan kamera yang menembus net tidak diredupkan, dan warna kain tidak dimodelkan.
+- **Bayangan:** maksimal 8 sumber berbayangan.
+- **Performa:** batas 33 ms per frame saat menyeret diuji di M1 Pro, dengan margin tipis; scene yang lebih berat bisa lebih lambat.

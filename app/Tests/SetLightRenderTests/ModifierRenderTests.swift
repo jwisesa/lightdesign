@@ -169,8 +169,8 @@ private let data = root.appending(path: "../data").standardized
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
         let net = try #require(c.modifier("net-double-48x48"))
-        // Second round: a net in place of the frame. ponytail: 3 grips only; 4 grips with a net measured
-        // about 36 ms worst on the M1 Pro, over budget.
+        // Second round: a net in place of the frame. ponytail: 3 grips only; a 4th grip (the net added) measured
+        // over budget (about 36 ms worst, M1 Pro, before netFactor was tightened).
         for (view, netted) in [(ViewKind.monitor, false), (.thirdEye, false), (.monitor, true), (.thirdEye, true)] {
             if netted, s.grip?[2].modifierId != net.id { s.grip?[2].modifierId = net.id; s.grip?[2].sizeM = net.faceM ?? [] }
             func frame() throws {
