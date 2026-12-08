@@ -116,10 +116,13 @@ struct CameraReadout: View {
                 item("Shutter", num(camera.shutterAngleDeg, 1), "°",
                      help: "1/\(num(1 / shutter, 0)) s at \(camera.fps.formatted()) fps")
                 item("ISO", num(camera.iso, 0))
+                ReadoutKey("Lux, dome to camera")
+                    .padding(.top, 4)
+                    .help("Each light at the face with the meter dome toward the camera, as the Face stop reads it. The light schedule instead points the meter at each light, so its numbers differ.")
                 ForEach(s.lights) { light in
                     let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light, model.catalog.modifiers).basis } ?? .missing
                     item(light.name, num(lux[light.id] ?? 0, 0), "lx", spike: Theme.spike(light.id), color: basis.label == "DATASHEET" ? nil : basis.color,
-                         help: "\(basis.explanation). At the face, occlusion not considered.")
+                         help: "\(basis.explanation). At the face, dome to camera, occlusion not considered.")
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

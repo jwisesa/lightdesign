@@ -156,9 +156,9 @@ struct LightSchedule: View {
                 GeometryReader { geo in
                     ScrollView([.horizontal, .vertical]) {
                         VStack(spacing: 0) {
-                            line(["Light", "Dimmer", "CCT", "Height", "Lux at face", "Basis"].map { Text($0.uppercased()).font(Theme.label(11)) })
+                            line(["Light", "Dimmer", "CCT", "Height", "Lux to light", "Basis"].map { Text($0.uppercased()).font(Theme.label(11)) })
                                 .foregroundStyle(.secondary)
-                                .help("Lux at face: meter pointed at that light, occlusion not considered")
+                                .help("Lux to light: at the face, meter dome pointed at that light, occlusion not considered. The monitor readout holds the dome toward the camera, so its numbers differ.")
                             ForEach(rows, id: \.id) { row($0) }
                         }
                         .frame(width: max(geo.size.width, 450))

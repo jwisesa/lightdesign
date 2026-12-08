@@ -26,7 +26,7 @@ public struct FloorPlan: Sendable {
     public var roomCentre = CGPoint.zero
 
     static let rowsPerPage = 25, rowsBesidePlan = 8, rowHeight = 13.0
-    private static let headers = ["Light", "Fixture", "Mount / modifier / gels", "CCT", "Dimmer", "Head height", "To face", "Lux at face", "Basis"]
+    private static let headers = ["Light", "Fixture", "Mount / modifier / gels", "CCT", "Dimmer", "Head height", "To face", "Lux to light", "Basis"]
     private static let columns = [30.0, 135, 350, 478, 530, 580, 645, 700, 757, 812]
 
     static func width(_ s: String, _ size: Double, bold: Bool = false) -> Double {
