@@ -1,0 +1,139 @@
+"""Bake the Poly Haven glTF models (fetch_polyhaven.py) into static meshes for the Swift app.
+
+Run from the repo root (offline, no autoexec):
+  tools/Blender.app/Contents/MacOS/Blender -b --factory-startup --disable-autoexec --offline-mode \
+      --python-exit-code 1 -P tools_scripts/convert_props.py -- data/props_src data/props
+
+Output per prop, in <out>/<id>/: manifest.json, standing.mesh (SLCH, see convert_characters.py),
+diffuse and normal PNGs (<= 1024 px), SOURCE.json.
+WoodenChair_01 is downloaded but not baked: it is 2.27 m tall, both in the glTF and as published.
+ Metres, Y up, front +Z, footprint centred, bottom at y = 0.
+"""
+import hashlib
+import json
+import os
+import shutil
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bpy
+from mathutils import Vector
+
+from convert_characters import convert_texture, write_mesh
+
+LIMIT = 6000
+# Explicit corrections, written into the manifest. Only where the glTF disagrees with the dimensions
+# api.polyhaven.com/info/<id> publishes for the same asset (read 2026-12-08).
+SCALE = {"steel_frame_shelves_01": (0.1, "glTF is 21.4 m tall; published dimension is 2.14 m")}
+NAMES = {"GothicBed_01": "Bed", "ClassicNightstand_01": "Nightstand", "painted_wooden_cabinet": "Wooden cabinet",
+         "ArmChair_01": "Armchair", "dining_table": "Dining table", "dining_chair_02": "Dining chair",
+         "Sofa_01": "Sofa", "CoffeeTable_01": "Coffee table", "Shelf_01": "Shelf", "metal_office_desk": "Office desk",
+         "modern_arm_chair_01": "Modern armchair", "steel_frame_shelves_01": "Steel shelves", "drawer_cabinet": "Drawer cabinet", "metal_stool_01": "Metal stool"}
+
+
+def verify(src, source):
+    """Every downloaded file still matches its md5, and the glTF refers to nothing else."""
+    for key, f in source["files"].items():
+        with open(os.path.join(src, key), "rb") as fh:
+            if hashlib.md5(fh.read()).hexdigest() != f["md5"]:
+                raise RuntimeError(f"{src}/{key}: md5 mismatch")
+    gltf = json.load(open(os.path.join(src, source["id"] + "_1k.gltf")))
+    for entry in gltf.get("buffers", []) + gltf.get("images", []):
+        if entry.get("uri") not in source["files"]:
+            raise RuntimeError(f"{src}: glTF refers to unlisted {entry.get('uri', '')[:80]!r}")
+    return gltf
+
+
+def convert(src_root, out_root, cid):
+    src, out = os.path.join(src_root, cid), os.path.join(out_root, cid)
+    source = json.load(open(os.path.join(src, "SOURCE.json")))
+    gltf = verify(src, source)
+    os.makedirs(out, exist_ok=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(src, cid + "_1k.gltf"))
+    objects = [o for o in bpy.data.objects if o.type == "MESH"]
+
+    def triangles(o):
+        me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+        me.calc_loop_triangles()
+        return len(me.loop_triangles)
+
+    total = sum(triangles(o) for o in objects)
+    ratio = LIMIT / total
+    while total > LIMIT:
+        for o in objects:
+            mod = o.modifiers.get("d") or o.modifiers.new("d", "DECIMATE")
+            mod.ratio, mod.use_collapse_triangulate = ratio, True
+        bpy.context.view_layer.update()
+        if sum(triangles(o) for o in objects) <= LIMIT:
+            break
+        ratio *= 0.9
+        if ratio < 0.001:
+            raise RuntimeError(f"{cid}: cannot reach {LIMIT} triangles")
+
+    names = [m["name"] for m in gltf["materials"]]
+    materials = []
+    for m in gltf["materials"]:
+        def image(ref):
+            return None if ref is None else gltf["images"][gltf["textures"][ref["index"]]["source"]]["uri"]
+        entry = {"name": m["name"], "albedo": None, "normal": None, "alpha": False}
+        for slot, uri in (("albedo", image(m["pbrMetallicRoughness"].get("baseColorTexture"))),
+                          ("normal", image(m.get("normalTexture")))):
+            if uri:
+                entry[slot] = os.path.splitext(os.path.basename(uri))[0] + ".png"
+                convert_texture(os.path.join(src, uri), os.path.join(out, entry[slot]), 1024)
+        if entry["albedo"] is None:
+            raise RuntimeError(f"{cid}: no color texture for {m['name']}")
+        materials.append(entry)
+
+    verts, index, groups = [], {}, {}
+    for oi, o in enumerate(objects):
+        ev = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        me = ev.to_mesh()
+        me.calc_loop_triangles()
+        world = ev.matrix_world
+        nmat = world.to_3x3().inverted().transposed()
+        flip = world.determinant() < 0
+        uvs = me.uv_layers.active.data
+        for tri in me.loop_triangles:
+            mat = names.index(me.materials[tri.material_index].name)
+            out_ix = groups.setdefault(mat, [])
+            corners = list(zip(tri.loops, tri.vertices))
+            for loop, vi in (corners[::-1] if flip else corners):
+                p = world @ me.vertices[vi].co
+                n = (nmat @ Vector(me.corner_normals[loop].vector)).normalized()
+                uv = uvs[loop].uv
+                key = (oi, vi, round(n.x, 3), round(n.y, 3), round(n.z, 3), round(uv.x, 5), round(uv.y, 5))
+                i = index.get(key)
+                if i is None:
+                    i = index[key] = len(verts)
+                    # Blender (x, y, z) -> app (x, z, -y), which is the glTF frame again
+                    verts.append(((p.x, p.z, -p.y), (n.x, n.z, -n.y), (uv.x, 1 - uv.y)))
+                out_ix.append(i)
+        ev.to_mesh_clear()
+
+    lo = [min(v[0][k] for v in verts) for k in range(3)]
+    hi = [max(v[0][k] for v in verts) for k in range(3)]
+    shift = ((lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2)
+    verts = [((v[0][0] - shift[0], v[0][1] - shift[1], v[0][2] - shift[2]), v[1], v[2]) for v in verts]
+    k, note = SCALE.get(cid, (1, None))
+    verts = [(tuple(x * k for x in v[0]), v[1], v[2]) for v in verts]
+    size = [round((hi[i] - lo[i]) * k, 4) for i in range(3)]
+    write_mesh(os.path.join(out, "standing.mesh"), verts, groups)
+    with open(os.path.join(out, "manifest.json"), "w") as f:
+        json.dump({"id": cid, "name": NAMES.get(cid, cid), "source": source["page"], "license": source["license"],
+                   "license_url": source["license_url"], "bbox_m": size, "materials": materials,
+                   **({"scale": k, "scale_note": note} if note else {})}, f, indent=2)
+    shutil.copyfile(os.path.join(src, "SOURCE.json"), os.path.join(out, "SOURCE.json"))
+    count = sum(len(g) for g in groups.values()) // 3
+    print(f"BAKED {cid}: {total} -> {count} tris, bbox w {size[0]} h {size[1]} d {size[2]}")
+    if cid == "GothicBed_01" and not 1.9 <= max(size[0], size[2]) <= 2.4:
+        print(f"FLAG {cid}: bed length {max(size[0], size[2])} m outside 1.9-2.4")
+    if cid == "dining_table" and not 0.70 <= size[1] <= 0.80:
+        print(f"FLAG {cid}: table height {size[1]} m outside 0.70-0.80")
+
+
+args = sys.argv[sys.argv.index("--") + 1:]
+for cid in NAMES:
+    convert(os.path.abspath(args[0]), os.path.abspath(args[1]), cid)

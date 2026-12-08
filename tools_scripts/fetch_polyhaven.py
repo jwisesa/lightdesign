@@ -1,0 +1,77 @@
+"""Download the listed Poly Haven models (CC0 assets) into data/props_src/<id>/. Stdlib only.
+
+  SSL_CERT_FILE=/etc/ssl/cert.pem python3 -I tools_scripts/fetch_polyhaven.py data/props_src   # env only if python.org certs are missing
+
+API terms (https://github.com/Poly-Haven/Public-API/blob/master/ToS.md, read 2026-12-08) permit this use;
+they ask for a User-Agent naming the software. Only the ids below are fetched.
+"""
+import datetime
+import hashlib
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+
+IDS = ["GothicBed_01", "ClassicNightstand_01", "painted_wooden_cabinet", "ArmChair_01",
+       "dining_table", "dining_chair_02", "Sofa_01", "CoffeeTable_01", "Shelf_01",
+       "metal_office_desk", "modern_arm_chair_01", "WoodenChair_01", "steel_frame_shelves_01", "drawer_cabinet",
+       "metal_stool_01"]
+AGENT = "SetLightLite-asset-fetch/1.0"
+HOSTS = {"api.polyhaven.com", "dl.polyhaven.org"}
+LIMIT = 200 * 1024 * 1024
+
+
+def get(url, limit):
+    u = urllib.parse.urlsplit(url)
+    if u.scheme != "https" or u.hostname not in HOSTS:
+        raise SystemExit(f"refusing url {url}")
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=120) as r:
+        if urllib.parse.urlsplit(r.url).hostname not in HOSTS:
+            raise SystemExit(f"refusing redirect to {r.url}")
+        data = r.read(limit + 1)
+    if len(data) > limit:
+        raise SystemExit(f"{url}: larger than expected")
+    return data
+
+
+def safe(key):
+    parts = key.split("/")
+    if os.path.isabs(key) or "\\" in key or any(p in ("", ".", "..") for p in parts):
+        raise SystemExit(f"refusing path {key!r}")
+    return parts
+
+
+def main(out):
+    plan, total = [], 0
+    for asset in IDS:
+        api = f"https://api.polyhaven.com/files/{asset}"
+        main_file = json.loads(get(api, 4 * 1024 * 1024))["gltf"]["1k"]["gltf"]
+        files = {f"{asset}_1k.gltf": main_file, **main_file["include"]}
+        files = {k: {x: v[x] for x in ("url", "md5", "size")} for k, v in files.items()}
+        for key, f in files.items():
+            safe(key)
+            total += int(f["size"])
+        plan.append((asset, api, files))
+    print(f"total {total} bytes ({total / 1e6:.1f} MB), {sum(len(p[2]) for p in plan)} files")
+    if total > LIMIT:
+        raise SystemExit("over 200 MB, aborting")
+    for asset, api, files in plan:
+        folder = os.path.join(out, asset)
+        os.makedirs(folder)   # must be new
+        for key, f in files.items():
+            data = get(f["url"], int(f["size"]))
+            if len(data) != int(f["size"]) or hashlib.md5(data).hexdigest() != f["md5"]:
+                raise SystemExit(f"{asset}/{key}: md5 or size mismatch, not written")
+            path = os.path.join(folder, *safe(key))
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "xb") as fh:
+                fh.write(data)
+        with open(os.path.join(folder, "SOURCE.json"), "x") as fh:
+            json.dump({"id": asset, "page": f"https://polyhaven.com/a/{asset}", "api": api, "files": files,
+                       "license": "CC0-1.0", "license_url": "https://polyhaven.com/license",
+                       "accessed": datetime.date.today().isoformat()}, fh, indent=2)
+        print(f"ok {asset}")
+
+
+main(sys.argv[1])

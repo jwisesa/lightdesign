@@ -3,3 +3,6 @@ data/characters_src/
 data/catalogs/
 data/characters/
 app/renders/
+data/props_src/
+data/props/
+__pycache__/

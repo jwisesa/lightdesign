@@ -56,13 +56,13 @@ def bone_world(arm, name):
     return arm.matrix_world @ arm.pose.bones[name].head
 
 
-def convert_texture(src, dst):
+def convert_texture(src, dst, limit=2048):
     img = bpy.data.images.load(src)
     img.colorspace_settings.name = "Non-Color"   # keep the stored bytes
     img.alpha_mode = "CHANNEL_PACKED"
     w, h = img.size
-    if max(w, h) > 2048:
-        k = 2048 / max(w, h)
+    if max(w, h) > limit:
+        k = limit / max(w, h)
         img.scale(round(w * k), round(h * k))
     img.file_format = "PNG"
     img.filepath_raw = dst
@@ -167,6 +167,7 @@ def convert(src_root, out_root, cid):
                    "license_note": LICENSE, "height_m": standing_height, "materials": materials, "poses": poses}, f, indent=2)
 
 
-args = sys.argv[sys.argv.index("--") + 1:]
-for cid in IDS:
-    convert(os.path.abspath(args[0]), os.path.abspath(args[1]), cid)
+if __name__ == "__main__":   # convert_props.py imports the writers
+    args = sys.argv[sys.argv.index("--") + 1:]
+    for cid in IDS:
+        convert(os.path.abspath(args[0]), os.path.abspath(args[1]), cid)
