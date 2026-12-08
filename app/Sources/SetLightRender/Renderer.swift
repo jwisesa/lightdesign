@@ -32,6 +32,8 @@ struct FrameInput {
     var cocInfinityPx: Float = 0   // blur diameter at infinity; 0 = no depth of field
     var focusM: Float = 1
     var falseColor = false
+    var lens: SIMD4<Float> = [0, 0, 1, 0]   // as PostUniforms; the default is a round, spherical lens
+    var vignette: SIMD4<Float> = .zero      // none
     var room: Room? = nil             // nil = no bounce
     var bounceKey: BounceKey? = nil   // nil = recompute every frame
     var grips: [GripSurface] = []     // boards and frames re-emit the light that reaches them
@@ -65,6 +67,7 @@ public final class Renderer {
     private var propDraws: [UUID: (prop: PropInstance, draws: [Draw])] = [:]
     private var gripDraws: [UUID: (grip: GripInstance, draws: [Draw])] = [:]
     private var gripLight: (key: BounceKey, emitters: [RenderLight])?
+    private var drawnShadows: [Float: simd_float4x4] = [:]   // slice -> matrix, this frame
     private(set) var emitters: [RenderLight] = []        // boards and frames, from the last frame drawn
     private(set) var staticBuilds = 0, propBuilds = 0   // for tests
 
@@ -141,7 +144,7 @@ public final class Renderer {
         return ((width - w) / 2, (height - h) / 2, w, h)
     }
 
-    private func input(_ s: SceneDocument, _ c: Catalog, view: ViewKind, rect: (x: Int, y: Int, w: Int, h: Int)) -> FrameInput {
+    func input(_ s: SceneDocument, _ c: Catalog, view: ViewKind, rect: (x: Int, y: Int, w: Int, h: Int)) -> FrameInput {
         let aspect = Double(rect.w) / Double(rect.h)
         let key = StaticKey(room: s.room, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden)
         if staticDraws?.key.props != c.props { propDraws = [:] }
@@ -199,9 +202,13 @@ public final class Renderer {
         let shutter = Exposure.shutterSeconds(angleDeg: cam.shutterAngleDeg, fps: cam.fps)
         // thin lens: coc(d) = coc(infinity) * |1 - focus/d|
         let coc = Optics.cocPixels(depthM: 1e7, camera: cam, sensor: mode, imageWidthPx: rect.w)
+        let glass = c.lens(cam)
+        let v = Optics.vignette(focalMm: cam.focalMm, picture: mode, cornerStops: glass?.vignetteCornerStops)
         return FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
                           exposure: Float(Exposure.scale(tStop: cam.tStop, shutterS: shutter, iso: cam.iso)),
                           cocInfinityPx: coc.isFinite ? Float(coc) : 0, focusM: Float(cam.focusM), falseColor: s.falseColor,
+                          lens: [Float(glass?.apertureBlades ?? 0), Float((glass?.bladeRotationDeg ?? 0) * .pi / 180), Float(1 / (glass?.squeeze ?? 1)), 0],
+                          vignette: [Float(v.kx), Float(v.ky), Float(v.stops ?? 0), v.stops == nil ? 1 : 2],
                           room: room, bounceKey: bounceKey, grips: grips)
     }
 
@@ -324,6 +331,7 @@ public final class Renderer {
         // size the maps first: growing them later would lose what is already rendered
         let bouncing = input.grips.reduce(0) { sum, g in switch g.effect { case .board, .frame: sum + 2; default: sum } }
         shadows.reserve(max(1, min(ShadowMaps.maxLights, source.filter(\.castsShadows).count + bouncing)))
+        drawnShadows = [:]
         emitters = gripEmitters(input, source, draws)
         var lights = Self.uniforms(source + emitters)
         let lightCount = lights.count
@@ -411,7 +419,8 @@ public final class Renderer {
 
         post.encode(PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)],
                                  p: [input.exposure, input.cocInfinityPx, input.focusM, 0],
-                                 flags: [third ? 1 : 0, input.falseColor ? 1 : 0, linear ? 1 : 0, 1]),
+                                 flags: [third ? 1 : 0, input.falseColor ? 1 : 0, linear ? 1 : 0, 1],
+                                 lens: input.lens, vignette: input.vignette),
                     source: t.resolve, pass: into, commandBuffer: cb)
     }
 
@@ -461,7 +470,9 @@ public final class Renderer {
     }
 
     private func encodeShadows(_ lights: [LightUniforms], _ draws: [Draw], _ cb: MTLCommandBuffer) -> Bool {
-        for l in lights where l.params.w >= 0 {
+        // The grip and bounce passes ask for the same maps several times a frame: draw each slice once.
+        for l in lights where l.params.w >= 0 && drawnShadows[l.params.w] != l.shadowVP {
+            drawnShadows[l.params.w] = l.shadowVP
             let pass = MTLRenderPassDescriptor()
             pass.depthAttachment.texture = shadows.texture
             pass.depthAttachment.slice = Int(l.params.w)

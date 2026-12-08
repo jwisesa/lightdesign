@@ -8,7 +8,7 @@ import simd
         let data = URL(filePath: #filePath).appending(path: "../../../../data").standardized
         let catalog = Catalog.load(dataDir: data)
         #expect(catalog.cameras.count == 66)
-        #expect(catalog.lenses.count == 55)   // 54 series + the generic set
+        #expect(catalog.lenses.count == 56)   // 54 series + the generic set
         let d = JSONDecoder()
         d.keyDecodingStrategy = .convertFromSnakeCase
         for f in ["aputure", "godox", "nanlux"] {
@@ -384,4 +384,15 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
     let again = String(decoding: SceneFile.encode(scene), as: UTF8.self)
     for (a, b) in zip(again.split(separator: "\n"), golden.split(separator: "\n")) where a != b { print("golden differs: \(a) | \(b)") }
     #expect(again == golden)
+}
+
+@Suite struct LensCharacterTests {
+    @Test func anamorphicFOVAndGenericLens() {
+        #expect(abs(Optics.horizontalFOVDeg(focalMm: 50, sensorWidthMm: 24.9, squeeze: 2) - 52.95) <= 0.01)
+        let data = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appending(path: "../../../data").standardized
+        let c = Catalog.load(dataDir: data)
+        let a = c.lenses.first { $0.id == "generic-anamorphic-2x" }
+        #expect(a?.squeeze == 2 && a?.focalsMm == [40, 50, 75, 100] && a?.tStop == 2.8 && a?.status == "generic")
+        #expect(c.lenses.first == LensSeries.generic && c.lenses.filter { $0.id == LensSeries.generic.id }.count == 1)
+    }
 }

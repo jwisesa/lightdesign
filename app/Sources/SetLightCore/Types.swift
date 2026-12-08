@@ -93,6 +93,9 @@ public struct LensSeries: Hashable, Sendable, Identifiable {
     public var imageCircleMm: Double?                     // nil = unknown, no coverage check
     public var format: String?; public var kind: String?; public var note: String?; public var sourceUrl: String?
     public var focalsAssumed = false, tStopAssumed = false
+    public var apertureBlades: Int?                       // nil = round
+    public var bladeRotationDeg: Double?
+    public var vignetteCornerStops: Double?               // wide open, negative; nil = natural cos⁴ falloff (ASSUMED thin lens)
 
     public init(id: String, name: String, focalsMm: [Double], tStop: Double, fStop: Double? = nil, closeFocusM: Double? = nil, status: String,
                 brand: String = "Generic", squeeze: Double = 1, imageCircleMm: Double? = nil, format: String? = nil, kind: String? = nil,

@@ -7,5 +7,15 @@
     "f_stop": null,
     "close_focus_m": null,
     "status": "generic"
+  },
+  {
+    "id": "generic-anamorphic-2x",
+    "name": "Generic anamorphic 2x primes (T2.8)",
+    "focals_mm": [40, 50, 75, 100],
+    "t_stop": 2.8,
+    "f_stop": null,
+    "close_focus_m": null,
+    "anamorphic_squeeze": 2.0,
+    "status": "generic"
   }
 ]

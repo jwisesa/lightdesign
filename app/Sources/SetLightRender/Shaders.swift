@@ -303,12 +303,15 @@ enum Shaders {
         return { float4(c, depth), mask };
     }
 
-    struct Post { float4 rect; float4 p; float4 flags; };
+    struct Post { float4 rect; float4 p; float4 flags; float4 lens; float4 vignette; };
     // rect: viewport origin xy, size zw (px). p: exposure k, coc at infinity px (diameter), focus m. flags: thirdEye, falseColor, linearOut, encodeSRGB
+    // lens: blades (0 = round), rotation rad, bokeh width/height (1/squeeze). vignette: kx, ky, corner stops, mode (0 off, 1 cos4, 2 stops)
 
     vertex float4 postVertex(uint vid [[vertex_id]]) {
         return float4(float2((vid << 1) & 2, vid & 2) * 2 - 1, 0, 1);
     }
+
+    constant bool shapedIris [[function_constant(0)]];   // blades or squeeze; off keeps the plain round loop
 
     static float cocRadius(float depth, constant Post& u) {
         return min(32.0, 0.5 * u.p.y * abs(1 - u.p.z / max(depth, 0.01)));
@@ -329,10 +332,14 @@ enum Shaders {
         float reach = radius + 0.5;
         for (int i = 0; i < count; i++) {
             float r = sqrt((i + 0.5) / count) * reach, a = i * 2.39996323 + spin;
-            float4 t = tex.sample(s, px + r * float2(cos(a), sin(a)));
+            float4 t = tex.sample(s, px + r * float2(shapedIris ? cos(a) * u.lens.z : cos(a), sin(a)));
             float other = cocRadius(t.a, u);
             if (t.a > centre.a) other = min(other, radius);   // farther samples spread no wider than the centre
             else other = min(other, 32.0);
+            if (shapedIris && u.lens.x > 2) {   // inside the n-gon of the iris; the half turn undoes the mirroring of a gather
+                float side = 2 * M_PI_F / u.lens.x, from = a + M_PI_F - u.lens.y;
+                other *= cos(side / 2) / cos(from - side * floor(from / side) - side / 2);
+            }
             float w = clamp(other + 0.5 - r, 0.0, 1.0);
             sum += t.rgb * w;
             total += w;
@@ -374,6 +381,11 @@ enum Shaders {
             out = mix(toneMap(t.rgb), saturate(t.rgb), saturate(t.a));
         } else {
             float3 c = depthOfField(tex, px, u) * u.p.x;
+            if (u.vignette.w > 0.5) {
+                float2 q = px / u.rect.zw * 2 - 1;
+                float t = dot(q * q, u.vignette.xy);
+                c *= u.vignette.w > 1.5 ? exp2(u.vignette.z * t) : 1 / ((1 + t) * (1 + t));
+            }
             if (u.flags.z > 0.5) return float4(c, 1);
             out = u.flags.y > 0.5 ? srgbDecode(falseColor(dot(c, float3(0.2126, 0.7152, 0.0722)))) : toneMap(c);
         }

@@ -49,6 +49,20 @@ private struct RawLens: Decodable {
     }
 }
 
+/// An entry of data/lenses.json: our own generic series.
+private struct GenericLens: Decodable {
+    var id: String; var name: String; var focalsMm: [Double]; var tStop: Double
+    var fStop: Double?; var closeFocusM: Double?; var status: String
+    var anamorphicSqueeze: Double?; var apertureBlades: Int?; var bladeRotationDeg: Double?; var vignetteCornerStops: Double?
+
+    var series: LensSeries {
+        var s = LensSeries(id: id, name: name, focalsMm: focalsMm, tStop: tStop, fStop: fStop, closeFocusM: closeFocusM, status: status,
+                           squeeze: anamorphicSqueeze.flatMap { $0 > 0 ? $0 : nil } ?? 1, focalsAssumed: true, tStopAssumed: true)
+        (s.apertureBlades, s.bladeRotationDeg, s.vignetteCornerStops) = (apertureBlades, bladeRotationDeg, vignetteCornerStops)
+        return s
+    }
+}
+
 public extension LensSeries {
     /// Not from any database. Also what scene files written before the lens database refer to.
     static let generic = LensSeries(id: "generic-prime-t2", name: "Generic spherical primes", focalsMm: [18, 25, 35, 50, 85, 135],
@@ -85,7 +99,6 @@ public extension Catalog {
     }
 
     /// The desqueezed picture: the sensor with its width multiplied by the lens squeeze. Drives FOV and monitor aspect.
-    /// ponytail: depth-of-field blur stays circular; real anamorphic bokeh is oval.
     func imageSensor(_ rig: CameraRig) -> SensorMode {
         var s = sensor(rig)
         s.widthMm *= lens(rig)?.squeeze ?? 1
@@ -129,7 +142,10 @@ public extension Catalog {
         }
 
         let lensFile = "desqueeze/lenses.json"
-        let lenses = [LensSeries.generic]
+        let genericFile = "lenses.json"
+        let generic = FileManager.default.fileExists(atPath: dataDir.appending(path: genericFile).path)
+            ? readArray(GenericLens.self, dataDir.appending(path: genericFile), file: genericFile, &issues).map(\.series) : []
+        let lenses = [LensSeries.generic] + generic.filter { $0.id != LensSeries.generic.id }
             + readArray(RawLens.self, dataDir.appending(path: lensFile), file: lensFile, &issues).map(\.series)
         let characters = CharacterAsset.load(dir: dataDir.appending(path: "characters"), &issues)
         var catalog = Catalog(fixtures: fixtures, cameras: cameras, lenses: lenses, issues: issues)

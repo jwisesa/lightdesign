@@ -1,9 +1,17 @@
 import Foundation
 
 public enum Optics {
-    /// hFOV = 2·atan(sensorWidth / 2f)
-    public static func horizontalFOVDeg(focalMm: Double, sensorWidthMm: Double) -> Double {
-        2 * atan(sensorWidthMm / (2 * focalMm)) * 180 / .pi
+    /// hFOV = 2·atan(squeeze·sensorWidth / 2f)
+    public static func horizontalFOVDeg(focalMm: Double, sensorWidthMm: Double, squeeze: Double = 1) -> Double {
+        2 * atan(squeeze * sensorWidthMm / (2 * focalMm)) * 180 / .pi
+    }
+
+    /// Falloff for the picture's x and y in -1...1: light × 1/(1+t)² (cos⁴) or × 2^(stops·t), t = kx·x² + ky·y².
+    /// `picture` is the desqueezed sensor.
+    public static func vignette(focalMm: Double, picture: SensorMode, cornerStops: Double?) -> (kx: Double, ky: Double, stops: Double?) {
+        let w = picture.widthMm / 2, h = picture.heightMm / 2
+        if let stops = cornerStops { return (w * w / (w * w + h * h), h * h / (w * w + h * h), stops) }
+        return (pow(w / focalMm, 2), pow(h / focalMm, 2), nil)
     }
 
     /// Thin-lens hyperfocal DOF. Far is infinite when the hyperfocal distance is at or inside the focus distance.

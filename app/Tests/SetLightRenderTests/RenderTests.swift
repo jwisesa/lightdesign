@@ -558,3 +558,91 @@ extension RenderTests {
         }
     }
 }
+
+extension RenderTests {
+    /// Linear luminance of a wall of emissive quads 4 m away through a scene camera (the real lens path).
+    private func lensShot(_ r: Renderer, _ lens: LensSeries, focal: Double, focus: Double, highlight: SIMD2<Int>?) throws -> (px: [SIMD4<Float>], w: Int, h: Int) {
+        let body = SensorMode(name: "ff", widthMm: 36, heightMm: 24)
+        var c = Catalog(cameras: [CameraBody(id: "ff", brand: "T", model: "T", modes: [body], unusableModes: [])])
+        c.lenses = [lens]
+        let cam = CameraRig(bodyId: "ff", sensorMode: "ff", lensId: lens.id, focalMm: focal, position: [0, 0, 0],
+                            focusM: focus, tStop: 2, shutterAngleDeg: 180, fps: 25, iso: 800)
+        let picture = c.imageSensor(cam), aspect = picture.widthMm / picture.heightMm
+        // same pixels per sensor millimetre at any squeeze
+        let w = Int(600 * lens.squeeze), h = Int((Double(w) / aspect).rounded())
+        func wall(_ half: Float, nits: Float, at p: SIMD3<Float>) -> DrawItem {
+            var q = quad(p, [half, 0, 0], [0, half, 0], albedo: 0)
+            q.material = .emissive(nits: nits, rgb: [1, 1, 1])
+            return q
+        }
+        let m = ViewMath.camera(cam, sensor: picture, aspect: aspect)
+        // a highlight 3 px across, moved whole pixels from the centre
+        let metresPerPx = Float(4 * picture.widthMm / focal) / Float(w)
+        let items = highlight.map { o in
+            [wall(20, nits: 0, at: [0, 0, -4]),
+             wall(1.5 * metresPerPx, nits: 2000, at: [Float(o.x) * metresPerPx, -Float(o.y) * metresPerPx, -3.999])]
+        } ?? [wall(20, nits: 100, at: [0, 0, -4])]
+        var input = FrameInput(items: items, lights: [], view: m.view, proj: m.proj, kind: .monitor, exposure: 0.01)
+        // the lens settings exactly as a scene would produce them
+        var s = SceneDocument(camera: cam)
+        s.lights = []
+        let real = r.input(s, c, view: .monitor, rect: (0, 0, w, h))
+        (input.lens, input.vignette) = (real.lens, real.vignette)
+        if highlight != nil {
+            input.cocInfinityPx = real.cocInfinityPx
+            input.focusM = real.focusM
+            input.vignette = .zero
+        }
+        return (try r.linear(input, rect: (0, 0, w, h), width: w, height: h), w, h)
+    }
+
+    @Test func irisShapeAndAnamorphicBokeh() throws {
+        let r = try makeRenderer()
+        for (blades, squeeze) in [(nil, 1.0), (6, 1.0), (nil, 2.0)] as [(Int?, Double)] {
+            var lens = LensSeries(id: "l", name: "l", focalsMm: [50], tStop: 2, status: "test", squeeze: squeeze)
+            lens.apertureBlades = blades
+            // focused near, so the point 4 m away spreads to a disc some 50 px across.
+            // The gather samples a point sparsely, with a per-pixel spin: average 25 positions to measure the shape, not the noise.
+            var spot: [Float] = [], w = 0
+            for i in -2...2 {
+                for j in -2...2 {
+                    let o = SIMD2(i * 7, j * 7)
+                    let shot = try lensShot(r, lens, focal: 100, focus: 1.2, highlight: o)
+                    w = shot.w
+                    if spot.isEmpty { spot = [Float](repeating: 0, count: shot.px.count) }
+                    for y in 40..<(shot.h - 40) { for x in 40..<(shot.w - 40) { spot[y * w + x] += shot.px[(y + o.y) * w + x + o.x].y } }
+                }
+            }
+            // half of the plateau marks the edge
+            let floor = 0.2 * spot.max()!
+            let inside = spot.filter { $0 > floor }.sorted()
+            let half = 0.5 * inside[inside.count / 2]
+            let lit = spot.indices.filter { spot[$0] > half }.map { SIMD2(Double($0 % w), Double($0 / w)) }
+            let centre = lit.reduce(SIMD2<Double>.zero, +) / Double(lit.count)
+            // radius along each direction = farthest lit pixel in a 6 degree sector
+            var radius = [Double](repeating: 0, count: 60)
+            for p in lit {
+                let d = p - centre
+                let k = Int((atan2(d.y, d.x) + .pi) / (2 * .pi) * 60) % 60
+                radius[k] = max(radius[k], simd_length(d))
+            }
+            let ratio = radius.max()! / radius.min()!
+            let xs = lit.map(\.x), ys = lit.map(\.y)
+            let tall = (ys.max()! - ys.min()! + 1) / (xs.max()! - xs.min()! + 1)
+            print("bokeh blades \(blades ?? 0) squeeze \(squeeze): max/min radius \(ratio), height/width \(tall), radius \(radius.max()!) px")
+            if squeeze == 2 { #expect(abs(tall - 2) <= 0.2) }
+            else { #expect(abs(ratio - (blades == nil ? 1 : 1.155)) <= 0.05) }
+        }
+    }
+
+    @Test func vignetteCornerFalloff() throws {
+        for stops in [nil, -1.5] as [Double?] {
+            var lens = LensSeries(id: "l", name: "l", focalsMm: [35], tStop: 2, status: "test")
+            lens.vignetteCornerStops = stops
+            let shot = try lensShot(makeRenderer(), lens, focal: 35, focus: 4, highlight: nil)
+            let corner = log2(shot.px[0].y / shot.px[(shot.h / 2) * shot.w + shot.w / 2].y)
+            print("vignette corner \(corner) stops (\(stops ?? -0.93))")
+            #expect(abs(Double(corner) - (stops ?? -0.93)) <= 0.1)
+        }
+    }
+}
