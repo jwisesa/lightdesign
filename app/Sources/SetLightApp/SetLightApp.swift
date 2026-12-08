@@ -18,7 +18,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return handled ? nil : event
         }
         NSEvent.addLocalMonitorForEvents(matching: .keyUp) { [weak self] event in
-            if event.keyCode == 49 { MainActor.assumeIsolated { self?.model?.spaceDown = false } }
+            if event.keyCode == 49 { MainActor.assumeIsolated { self?.model?.spaceReleased() } }
             return event
         }
     }
@@ -82,6 +82,11 @@ struct SetLightApp: App {
                     .disabled(!model.canDuplicate)
                 Button("Frame Selection (F)") { model.frameSelected() }
                 Button("Frame All (⇧F)") { model.frameAll() }
+                Divider()
+                Button("Play or Pause (Space)") { model.togglePlay() }.disabled(model.document.animation == nil)
+                Button("Record Key (K)") { _ = model.recordKey() }
+                    .disabled(model.selection != .camera && model.selection != .character)
+                Divider()
                 Button("Delete (⌫)") { model.deleteSelected() }.disabled(!model.canDuplicate)
             }
         }

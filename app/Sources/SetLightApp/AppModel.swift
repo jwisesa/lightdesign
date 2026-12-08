@@ -51,6 +51,11 @@ final class AppModel {
     var activeHandle: GizmoHandle?
     @ObservationIgnored var press: Press?
     @ObservationIgnored var spaceDown = false
+    @ObservationIgnored var spacePanned = false   // Space was held to pan, so releasing it does not play
+    /// View state, never saved: where the timeline is.
+    private(set) var playhead = 0.0
+    private(set) var playing = false
+    @ObservationIgnored private var playback: Task<Void, Never>?
     @ObservationIgnored var thirdEyeSize = CGSize(width: 16, height: 9)
     var focusedView: ViewKind?
     @ObservationIgnored var viewports: [ViewKind: WeakViewport] = [:]
@@ -97,9 +102,10 @@ final class AppModel {
 
     var title: String { fileURL?.lastPathComponent ?? "Untitled" }
 
-    /// View-only state (orbit, false color) does not count as an edit.
+    /// View-only state (orbit, false color, the playhead's pose) does not count as an edit.
     var hasUnsavedChanges: Bool {
-        var a = document, b = savedDocument
+        // keyed poses compare at time 0, wherever the playhead has put them
+        var a = document.sample(at: 0), b = savedDocument.sample(at: 0)
         a.orbit = b.orbit
         a.falseColor = b.falseColor
         return a != b
@@ -119,6 +125,8 @@ final class AppModel {
     }
 
     private func replace(with scene: SceneDocument, url: URL?) {
+        pause()
+        playhead = 0
         restoring = true
         document = scene
         restoring = false
@@ -126,6 +134,7 @@ final class AppModel {
         savedDocument = scene
         fileURL = url
         selection = .camera
+        seek(0)
     }
 
     func open(_ url: URL) {
@@ -155,6 +164,75 @@ final class AppModel {
     func didExport(to url: URL) {
         fileURL = url
         savedDocument = document
+    }
+
+    // MARK: Animation
+
+    /// Moves the playhead and poses the camera and character there. Never an undo step.
+    func seek(_ t: Double) {
+        guard let a = document.animation else { playhead = 0; return }
+        playhead = a.snapped(t)
+        let posed = document.sample(at: playhead)
+        guard posed != document else { return }
+        restoring = true
+        document = posed
+        restoring = false
+    }
+
+    func pause() {
+        playback?.cancel()
+        playback = nil
+        playing = false
+    }
+
+    /// Plays in real time from the playhead, or from the start when it sits at the end. Slow frames are skipped.
+    func togglePlay() {
+        if playing { return pause() }
+        guard let a = document.animation else { return }
+        let from = playhead >= a.durationS - 0.5 / a.fps ? 0 : playhead
+        let began = ContinuousClock.now
+        playing = true
+        playback = Task { [weak self] in
+            while !Task.isCancelled, let self, let a = self.document.animation {
+                let passed = ContinuousClock.now - began
+                let t = from + Double(passed.components.seconds) + Double(passed.components.attoseconds) * 1e-18
+                self.seek(t)
+                if t >= a.durationS { break }
+                try? await Task.sleep(for: .seconds(1 / a.fps))
+            }
+            if !Task.isCancelled { self?.playing = false }
+        }
+    }
+
+    /// K: a key for the selected camera or character at the playhead.
+    func recordKey() -> Bool {
+        guard let s = selection, s == .camera || s == .character else { return false }
+        pause()
+        step { document.recordKey(s, at: playhead) }
+        return true
+    }
+
+    /// Not shorter than the last key.
+    func setDuration(_ seconds: Double) {
+        guard var a = document.animation, seconds.isFinite else { return }
+        pause()
+        a.durationS = max(seconds, a.camera.last?.t ?? 0, a.character.last?.t ?? 0)
+        step { document.animation = a.sanitised }
+        seek(playhead)
+    }
+
+    private var cameraKeyAtPlayhead: Int? {
+        document.animation?.camera.firstIndex { abs($0.t - playhead) < 1e-6 }
+    }
+    var easeAtPlayhead: Ease? { cameraKeyAtPlayhead.flatMap { document.animation?.camera[$0].ease } }
+    func setEase(_ ease: Ease) {
+        guard let i = cameraKeyAtPlayhead else { return }
+        step { document.animation?.camera[i].ease = ease }
+    }
+
+    func spaceReleased() {
+        if spaceDown && !spacePanned { togglePlay() }
+        (spaceDown, spacePanned) = (false, false)
     }
 
     // MARK: Undo
@@ -423,8 +501,14 @@ final class AppModel {
             return true
         case 48 where shift: snapping.toggle(); return true   // shift-Tab
         case 115: frameAll(); return true                     // Home
-        case 49 where inThirdEye: spaceDown = true; return true   // held for panning
+        case 49 where inThirdEye || document.animation != nil: spaceDown = true; return true   // tap plays, hold pans
         case 51, 117:
+            if let s = selection, document.hasKey(s, at: playhead) {   // the key under the playhead
+                pause()
+                step { document.deleteKey(s, at: playhead) }
+                if document.animation == nil { playhead = 0 }
+                return true
+            }
             guard canDuplicate else { return false }
             deleteSelected()
             return true
@@ -440,6 +524,7 @@ final class AppModel {
             } else {
                 return false
             }
+        case "k": return recordKey()
         case "q": tool = .select
         case "w": tool = .move
         case "e": tool = .rotate

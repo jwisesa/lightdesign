@@ -26,6 +26,7 @@ struct ThirdEyeView: View {
                     view.onZoom = { model.document.orbit = Navigate.zoom(model.document.orbit, by: $0, at: $1, size: size) }
                 }
                 .accessibilityLabel("Third eye. Arrow keys move the selection.")
+                cameraPath(size)
                 labels(size)
                 gizmo(size)
                 dropMarker(size)
@@ -34,7 +35,7 @@ struct ThirdEyeView: View {
                 Placement.floorPoint(ray($0, size), room: model.document.room)
             })
             .overlay(alignment: .bottomLeading) {
-                Text("Drag or two-finger orbit · right, ⇧ middle, Space-drag or ⇧ two-finger pan · wheel or pinch zoom · F frame · ⇧F all · [ ] turn prop or grip · 1/3/7/5 views")
+                Text("Drag or two-finger orbit · right, ⇧ middle, Space-drag or ⇧ two-finger pan · wheel or pinch zoom · F frame · ⇧F all · [ ] turn prop or grip · K key · Space play · 1/3/7/5 views")
                     .font(.caption).foregroundStyle(.secondary).padding(6).allowsHitTesting(false)
             }
             .overlay(alignment: .topTrailing) { viewControls }
@@ -115,6 +116,20 @@ struct ThirdEyeView: View {
         .allowsHitTesting(false)
     }
 
+    /// The keyed camera move, with a dot per key.
+    private func cameraPath(_ size: CGSize) -> some View {
+        let path = model.document.isHidden(.camera) ? (line: [], keys: []) : model.document.cameraPath()
+        return Canvas { context, _ in
+            var line = Path()
+            line.addLines(path.line.compactMap { screen($0, size) })
+            context.stroke(line, with: .color(Theme.tape.opacity(0.8)), lineWidth: 1.5)
+            for p in path.keys.compactMap({ screen($0, size) }) {
+                context.fill(Path(ellipseIn: CGRect(x: p.x - 3.5, y: p.y - 3.5, width: 7, height: 7)), with: .color(Theme.tape))
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
     private func labels(_ size: CGSize) -> some View {
         let s = model.document
         return ZStack(alignment: .topLeading) {
@@ -177,7 +192,9 @@ struct ThirdEyeView: View {
 
     private func down(_ p: CGPoint, _ button: Int, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
         var mode = Press.Mode.pending
+        model.pause()
         let space = model.spaceDown
+        if space { model.spacePanned = true }
         var duplicate = false
         if button == 0, !space, let selection = model.selection, let handle = Gizmo.hit(p, handles: handleLines(size)) {
             model.editGesture(true)
