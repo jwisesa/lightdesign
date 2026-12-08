@@ -37,46 +37,138 @@ public enum Photometry {
         return min(hi, max(lo, defaultCct))
     }
 
+    /// Everything about a light once its fixture, modifiers and gels are applied.
+    public struct Resolved: Sendable {
+        public var candela, beamDeg: Double
+        public var basis: PhotometryBasis
+        public var steps: [String] = []          // what the modifiers did, for hover help
+        public var kind: FixtureKind
+        public var panelSizeM: SIMD2<Float>
+        public var exponent = 0.0                // cos^n from a grid; 0 = the kind's own profile
+        public var cctK: Double
+    }
+
     /// Candela = lux·d² from the usable point with the closest CCT. Never invents photometry.
-    public static func resolve(_ f: FixtureSpec, _ l: LightInstance) -> (candela: Double, beamDeg: Double, basis: PhotometryBasis) {
-        let kind = FixtureKind(kindString: f.kind)
+    /// A datasheet row measured with a modifier wins; anything derived is ASSUMED and listed in `steps`.
+    public static func resolve(_ f: FixtureSpec, _ l: LightInstance, _ modifiers: [Modifier] = []) -> Resolved {
+        var kind = FixtureKind(kindString: f.kind)
+        var size = panelSize(f, kind)
+        let source = cct(l, f)
+        let chain = (l.modifierIds ?? []).compactMap { id in modifiers.first { $0.id == id } }
+        let gels = (l.gelIds ?? []).compactMap { id in modifiers.first { $0.id == id && $0.type == "gel" } }
+        func gap(_ p: PhotometryPoint) -> Double { p.cct.map { abs($0 - source) } ?? .infinity }
+        func face(_ m: Modifier) {
+            guard m.type == "softbox" else { return }
+            kind = .panel
+            if let s = m.faceM { size = SIMD2(Float(s[0]), Float(s[1])) }
+        }
+
+        var steps: [String] = []
+        var derived = false
+        var covered = 0
+        var point: PhotometryPoint?
+        var beam: Double?
+        // the outermost modifier with a measured row covers everything inside it
+        for (i, m) in chain.enumerated().reversed() {
+            if let p = m.rows(f).min(by: { gap($0) < gap($1) }) {
+                point = p
+                covered = i + 1
+                chain[0...i].forEach(face)
+                beam = p.beamDeg ?? m.beamDegByFixture?[f.id] ?? m.beamDeg
+                steps.append("\(m.name): datasheet row, \(Int(p.lux)) lx at \(p.distanceM) m")
+                break
+            }
+        }
+        if point == nil {
+            point = (f.photometry ?? []).filter {
+                usableModifiers.contains(($0.modifier ?? "").lowercased()) && $0.lux > 0 && $0.distanceM > 0
+            }.min { gap($0) < gap($1) }
+            beam = point?.beamDeg
+        }
         let beamFallback = beamDefault(kind)
-        let want = cct(l, f)
-        let usable = (f.photometry ?? []).filter {
-            usableModifiers.contains(($0.modifier ?? "").lowercased()) && $0.lux > 0 && $0.distanceM > 0
+        var candela = point.map { $0.lux * $0.distanceM * $0.distanceM } ?? 0
+        var beamDeg = l.beamDegOverride ?? beam ?? beamFallback
+        var exponent = 0.0
+
+        for m in chain.dropFirst(covered) {
+            if m.type == "softbox", let t = m.transmission, m.faceM != nil {
+                let flux = kind == .panel ? .pi * candela : spotFlux(candela: candela, beamDeg: beamDeg)
+                candela = t * flux / .pi
+                face(m)
+                beamDeg = beamDefault(.panel)
+                derived = true
+                steps.append("\(m.name): T \(t) of \(Int(flux)) lm, spread over the face (derived)")
+            } else if m.type == "grid", let t = m.transmission, let g = m.gridDeg, g > 0, g < 180 {
+                candela *= t
+                // a grid wider than a spot's own beam only costs light
+                if kind == .panel || g < beamDeg {
+                    exponent = log(0.5) / log(cos(g / 2 * .pi / 180))
+                    beamDeg = g
+                }
+                derived = true
+                steps.append("\(m.name): on-axis x \(t), cos^n \(Int(g)) deg (derived)")
+            } else {
+                derived = true
+                steps.append("\(m.name): not yet simulated")
+            }
         }
-        func gap(_ p: PhotometryPoint) -> Double { p.cct.map { abs($0 - want) } ?? .infinity }
-        guard let p = usable.min(by: { gap($0) < gap($1) }) else {
-            if let o = l.candelaOverride { return (o, l.beamDegOverride ?? beamFallback, .assumed("user-entered candela")) }
-            return (0, l.beamDegOverride ?? beamFallback, .missing)
+        var colour = source
+        for g in gels {
+            guard let y = g.transmission else {
+                steps.append("\(g.name): no published transmission, ignored")
+                derived = true
+                continue
+            }
+            candela *= y
+            if let shift = g.miredShift { colour = 1e6 / max(1e6 / colour + shift, 1) }
+            derived = true
+            steps.append("\(g.name): x \(y)" + (g.miredShift.map { ", \($0) mired" } ?? "") + " (\(g.confidenceLabel.lowercased()))")
         }
-        let candela = l.candelaOverride ?? p.lux * p.distanceM * p.distanceM
-        let beam = l.beamDegOverride ?? p.beamDeg ?? beamFallback
+
         let basis: PhotometryBasis
-        if l.candelaOverride != nil {
+        if let o = l.candelaOverride {
+            candela = o
             basis = .assumed("user-entered candela")
-        } else if l.beamDegOverride == nil && p.beamDeg == nil {
+        } else if point == nil {
+            basis = .missing
+        } else if derived {
+            basis = .assumed(steps.joined(separator: "; "))
+        } else if kind == .spot && l.beamDegOverride == nil && beam == nil {
+            basis = .assumed("beam angle not in datasheet")
+        } else if chain.isEmpty && l.beamDegOverride == nil && beam == nil {
             basis = .assumed("beam angle not in datasheet")
         } else {
-            basis = .datasheet(p)
+            basis = .datasheet(point!)
         }
-        return (candela, beam, basis)
+        return Resolved(candela: candela, beamDeg: beamDeg, basis: basis, steps: steps, kind: kind,
+                        panelSizeM: size, exponent: exponent, cctK: colour)
+    }
+
+    /// Lumens of the spot model, 2π·I0·∫₀^1.5β exp(−ln2(θ/(β/2))²) sinθ dθ (Simpson).
+    static func spotFlux(candela: Double, beamDeg: Double) -> Double {
+        let half = max(beamDeg, 1e-3) * .pi / 360, top = min(.pi, 3 * half), n = 2000, h = top / Double(n)
+        func f(_ t: Double) -> Double { exp(-log(2.0) * pow(t / half, 2)) * sin(t) }
+        var sum = f(0) + f(top)
+        for i in 1..<n { sum += Double(i % 2 == 1 ? 4 : 2) * f(Double(i) * h) }
+        return 2 * .pi * candela * sum * h / 3
     }
 
     public static func renderLights(_ s: SceneDocument, _ c: Catalog) -> [RenderLight] {
         s.visibleLights.map { l -> RenderLight in
             let f = c.fixtures.first { $0.id == l.fixtureId }
-            let kind = FixtureKind(kindString: f?.kind ?? "")
-            let r: (candela: Double, beamDeg: Double, basis: PhotometryBasis) = f.map { resolve($0, l) }
-                ?? (l.candelaOverride ?? 0, l.beamDegOverride ?? beamDefault(kind), .missing)
-            let rgb = Colorimetry.rgb(cctK: cct(l, f))
+            let r = f.map { resolve($0, l, c.modifiers) }
+                ?? Resolved(candela: l.candelaOverride ?? 0, beamDeg: l.beamDegOverride ?? beamDefault(.spot), basis: .missing,
+                            kind: .spot, panelSizeM: .zero, cctK: cct(l, nil))
+            let rgb = Colorimetry.rgb(cctK: r.cctK)
             let dir = ViewMath.forward(yawDeg: l.yawDeg, tiltDeg: l.tiltDeg)
-            return RenderLight(
-                id: l.id, kind: kind,
+            var out = RenderLight(
+                id: l.id, kind: r.kind,
                 position: ViewMath.f3(l.position), direction: ViewMath.f3(dir),
                 candela: Float(r.candela * min(1, max(0, l.dimmer))), beamDeg: Float(r.beamDeg),
                 rgb: SIMD3(Float(rgb.x), Float(rgb.y), Float(rgb.z)),
-                panelSizeM: panelSize(f, kind), castsShadows: l.castsShadows)
+                panelSizeM: r.panelSizeM, castsShadows: l.castsShadows)
+            out.exponent = Float(r.exponent)
+            return out
         } + windowLights(s)   // after the lights, so they take shadow slots last
     }
 
@@ -99,14 +191,16 @@ public enum Photometry {
             guard d > 1e-9, rl.candela > 0 else { return (rl.id, 0) }
             let fromLight = v / d
             let cosAxis = simd_dot(SIMD3<Double>(Double(rl.direction.x), Double(rl.direction.y), Double(rl.direction.z)), fromLight)
-            let profile: Double
+            var profile: Double
             switch rl.kind {
+            case .spot where rl.exponent > 0:
+                profile = pow(max(0, cosAxis), Double(rl.exponent))
             case .spot:
                 let beam = max(Double(rl.beamDeg), 1e-6)
                 let theta = acos(min(1, max(-1, cosAxis))) * 180 / .pi
                 profile = theta > 1.5 * beam ? 0 : exp(-log(2.0) * pow(theta / (beam / 2), 2))
             case .panel:
-                profile = max(0, cosAxis)
+                profile = pow(max(0, cosAxis), rl.exponent > 0 ? Double(rl.exponent) : 1)
             }
             let cosSurface = max(0, simd_dot(n, -fromLight))
             return (rl.id, Double(rl.candela) * profile * cosSurface / (d * d))

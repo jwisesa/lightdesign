@@ -133,6 +133,7 @@ public extension SceneDocument {
             let a = ViewMath.angles(from: c, to: face)
             (camera.position, camera.yawDeg, camera.pitchDeg) = (c, a.yaw, a.pitch)
         }
+        for i in (grip ?? []).indices { grip![i].position = inside(grip![i].position) }
         for i in lights.indices {
             let q = inside(lights[i].position)
             guard q != lights[i].position else { continue }

@@ -5,7 +5,7 @@ import simd
 // Selection, picking, gizmo and navigation maths for the third eye. No UI types.
 
 public enum Selection: Hashable, Sendable {
-    case camera, character, room, light(UUID), prop(UUID)
+    case camera, character, room, light(UUID), prop(UUID), grip(UUID)
 
     public var isProp: Bool { if case .prop = self { true } else { false } }
 
@@ -15,7 +15,7 @@ public enum Selection: Hashable, Sendable {
         case .camera: "camera"
         case .character: "character"
         case .room: "room"
-        case .light(let id), .prop(let id): id.uuidString
+        case .light(let id), .prop(let id), .grip(let id): id.uuidString
         }
     }
 }
@@ -37,6 +37,7 @@ public extension SceneDocument {
         case .character: names?[s.key] ?? "Character"
         case .room: names?[s.key] ?? "Room"
         case .prop: names?[s.key] ?? "Prop"
+        case .grip: names?[s.key] ?? "Grip"
         }
     }
 
@@ -189,11 +190,13 @@ public enum Picking {
             doc.lights.first { $0.id == id }.map { SceneMeshes.build(light: $0, c).filter { !$0.isGizmo }.map(\.mesh) } ?? []
         case .room: []
         case .prop(let id): doc.prop(id).map { [SceneMeshes.propBox($0, c)] } ?? []   // oriented bounding box
+        case .grip(let id): doc.gripItem(id).map { SceneMeshes.build(grip: $0, c).map(\.mesh) } ?? []
         }
     }
 
     private static func objects(_ doc: SceneDocument) -> [Selection] {
-        ([.camera, .character] + doc.lights.map { Selection.light($0.id) } + (doc.props ?? []).map { Selection.prop($0.id) }).filter { !doc.isHidden($0) }
+        ([.camera, .character] + doc.lights.map { Selection.light($0.id) } + (doc.props ?? []).map { Selection.prop($0.id) }
+            + (doc.grip ?? []).map { Selection.grip($0.id) }).filter { !doc.isHidden($0) }
     }
 
     /// Möller–Trumbore, both sides. Distance along the ray, or nil.
@@ -284,15 +287,16 @@ public enum Gizmo {
         case .light(let id): doc.lights.first { $0.id == id }?.position
         case .room: .zero
         case .prop(let id): doc.prop(id)?.position
+        case .grip(let id): doc.gripItem(id)?.position
         }
     }
 
     /// Lights and camera never scale; the room never moves or turns.
     public static func handles(_ tool: GizmoTool, _ s: Selection) -> [GizmoHandle] {
         switch (tool, s) {
-        case (.move, .camera), (.move, .character), (.move, .light): [.axis(0), .axis(1), .axis(2), .floor]
+        case (.move, .camera), (.move, .character), (.move, .light), (.move, .grip): [.axis(0), .axis(1), .axis(2), .floor]
         case (.rotate, .camera): [.ring(0), .ring(1), .ring(2)]
-        case (.rotate, .light): [.ring(0), .ring(1)]
+        case (.rotate, .light), (.rotate, .grip): [.ring(0), .ring(1)]
         case (.rotate, .character), (.rotate, .prop): [.ring(0)]
         case (.move, .prop): [.axis(0), .axis(2), .floor]
         case (.scale, .character): [.scale(1)]
@@ -316,6 +320,7 @@ public enum Gizmo {
             if s == .character || s.isProp { return unit(1) }   // character and prop yaw is a plain turn about +Y
             var yaw = doc.camera.yawDeg, tilt = doc.camera.pitchDeg
             if case .light(let id) = s, let l = doc.lights.first(where: { $0.id == id }) { (yaw, tilt) = (l.yawDeg, l.tiltDeg) }
+            if case .grip(let id) = s, let g = doc.gripItem(id) { (yaw, tilt) = (g.yawDeg, g.tiltDeg) }
             let a = yaw * .pi / 180
             switch i {
             case 0: return -unit(1)                                // aim yaw 0 is -Z, positive turns to +X
@@ -362,6 +367,9 @@ public enum Gizmo {
                 p.y = max(0, p.y)
                 if let i = doc.lights.firstIndex(where: { $0.id == id }) { doc.lights[i].position = p }
             case .room: break
+            case .grip(let id):
+                p.y = max(0, p.y)
+                doc.updateGrip(id) { $0.position = p }
             case .prop(let id):
                 doc.updateProp(id) { $0.position = p; $0.position = catalog.clamped($0, in: start.room) }
             }
@@ -398,6 +406,11 @@ public enum Gizmo {
                 }
             case .room: break
             case .prop(let id): doc.updateProp(id) { $0.yawDeg = turned(start.prop(id)?.yawDeg ?? 0) }
+            case .grip(let id):
+                if let g = start.gripItem(id) {
+                    if i == 0 { doc.updateGrip(id) { $0.yawDeg = turned(g.yawDeg) } }
+                    if i == 1 { doc.updateGrip(id) { $0.tiltDeg = turned(g.tiltDeg) } }
+                }
             }
         case .scale(let i):
             guard let t0 = axisParameter(a, origin: o, axis: d), let t1 = axisParameter(b, origin: o, axis: d) else { return start }

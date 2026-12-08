@@ -62,6 +62,8 @@ struct InspectorView: View {
                 }
             case .prop:
                 if let p = model.selectedProp { propSections(p).id(p.id) }
+            case .grip:
+                if let g = model.selectedGrip { gripSections(g).id(g.id) }
             case nil:
                 Text("No selection").foregroundStyle(.secondary)
             }
@@ -144,6 +146,45 @@ struct InspectorView: View {
         }
         Section {
             Button("Delete Prop", role: .destructive) { model.deleteSelected() }
+        }
+    }
+
+    private func gripField(_ g: GripInstance, _ path: WritableKeyPath<GripInstance, Double>) -> Binding<Double> {
+        Binding(get: { model.document.gripItem(g.id)?[keyPath: path] ?? g[keyPath: path] },
+                set: { v in model.document.updateGrip(g.id) { $0[keyPath: path] = v } })
+    }
+
+    @ViewBuilder private func gripSections(_ g: GripInstance) -> some View {
+        let m = model.catalog.modifier(g.modifierId)
+        TapeSection("Grip") {
+            LabeledContent("Item", value: model.catalog.gripName(g))
+            LabeledContent("Size w × h") { Text("\(num(g.size.x)) × \(num(g.size.y)) m").monospacedDigit() }
+            if let m {
+                LabeledContent("Confidence") { ConfidenceBadge(modifier: m) }
+                switch m.gripEffect {
+                case .flag: Text("Blocks direct light.").foregroundStyle(.secondary)
+                case .board(let r):
+                    Text("Reflects \(num(r)) of the direct light on its front, diffusely. Does not absorb room bounce.").foregroundStyle(.secondary)
+                case .frame(let t):
+                    Text("Passes \(num(t)) of the direct light, fully diffused.").foregroundStyle(.secondary)
+                case .inert(let why):
+                    Label("No effect on light: \(why)", systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
+                }
+                if let note = m.note { Text(note).font(.caption).foregroundStyle(.secondary) }
+                SourceRows(url: m.sourceUrl, accessed: m.accessed, confidence: m.confidence)
+            } else {
+                Text("'\(g.modifierId)' is not in the catalog").foregroundStyle(Theme.missing)
+            }
+        }
+        TapeSection("Position") {
+            NumberRow(title: "X", value: gripField(g, \.position.x), unit: "m")
+            NumberRow(title: "Centre height", value: gripField(g, \.position.y), unit: "m", range: 0...20)
+            NumberRow(title: "Z", value: gripField(g, \.position.z), unit: "m")
+            NumberRow(title: "Turn", value: gripField(g, \.yawDeg), unit: "°", range: -180...180, step: 5, digits: 1)
+            NumberRow(title: "Tilt", value: gripField(g, \.tiltDeg), unit: "°", range: -90...90, step: 5, digits: 1)
+        }
+        Section {
+            Button("Delete", role: .destructive) { model.deleteSelected() }
         }
     }
 
@@ -415,7 +456,7 @@ private struct LightSections: View {
 
     var body: some View {
         let fixture = model.fixture(light.fixtureId)
-        let resolved = fixture.map { Photometry.resolve($0, light) }
+        let resolved = fixture.map { Photometry.resolve($0, light, model.catalog.modifiers) }
         let basis = resolved?.basis ?? .missing
 
         TapeSection("Light") {
@@ -432,7 +473,7 @@ private struct LightSections: View {
                 LabeledContent("Intensity") {
                     Text("\(num(resolved.candela, 0)) \(Text("cd").foregroundStyle(.secondary))").monospacedDigit()
                 }
-                .help(basis.explanation)
+                .help(resolved.steps.isEmpty ? basis.explanation : resolved.steps.joined(separator: "\n"))
             }
             if let fixture {
                 if light.candelaOverride != nil || isMissing(fixture) { assumedCandela }
@@ -449,11 +490,15 @@ private struct LightSections: View {
             if let fixture {
                 cct(fixture)
                 beam(resolved?.beamDeg ?? 0)
-                if FixtureKind(kindString: fixture.kind) == .panel { panelSize(fixture) }
+                if let resolved, !resolved.steps.isEmpty {
+                    LabeledContent("Resulting CCT") { Text("\(num(resolved.cctK, 0)) K").monospacedDigit() }
+                }
+                if FixtureKind(kindString: fixture.kind) == .panel, resolved?.steps.isEmpty != false { panelSize(fixture) }
             }
             Toggle("Casts shadows", isOn: $light.castsShadows)
                 .help("Up to 8 lights are shadowed")
         }
+        if let fixture { modifierSection(fixture, resolved?.steps ?? []) }
         TapeSection("Rigging") {
             Picker("Stand", selection: $light.stand) {
                 Text("C-stand").tag(StandKind.cStand)
@@ -476,10 +521,47 @@ private struct LightSections: View {
         }
     }
 
+    /// Only what fits this mount and can be simulated is offered; the rest is in the catalog, marked.
+    private func modifierSection(_ f: FixtureSpec, _ steps: [String]) -> some View {
+        let on = (light.modifierIds ?? []) + (light.gelIds ?? [])
+        let offered = model.catalog.modifiers.filter {
+            guard $0.isForLight, $0.fits(f), !on.contains($0.id) else { return false }
+            if case .notSimulated = $0.support(f) { return false }
+            return true
+        }
+        return TapeSection("Modifiers and gels") {
+            ForEach(on, id: \.self) { id in
+                let m = model.catalog.modifier(id)
+                HStack {
+                    Text(m?.name ?? id).lineLimit(1).help(m?.note ?? "")
+                    Spacer()
+                    if let m { ConfidenceBadge(modifier: m) } else { Text("MISSING").foregroundStyle(Theme.missing) }
+                    Button {
+                        light.modifierIds?.removeAll { $0 == id }
+                        light.gelIds?.removeAll { $0 == id }
+                        if light.modifierIds?.isEmpty == true { light.modifierIds = nil }
+                        if light.gelIds?.isEmpty == true { light.gelIds = nil }
+                    } label: { Image(systemName: "minus.circle") }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel("Remove \(m?.name ?? id)")
+                }
+            }
+            ForEach(steps, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
+            LabeledContent("Add") {
+                SearchDropDown(title: "\(offered.count) fit", prompt: "Search modifiers and gels", selected: "",
+                               items: offered.map {
+                                   DropItem(id: $0.id, group: $0.type.capitalized, name: $0.name, detail: $0.confidenceLabel)
+                               }) { id in
+                    if let m = model.catalog.modifier(id) { model.toggleModifier(m) }
+                }
+            }
+        }
+    }
+
     private func isMissing(_ f: FixtureSpec) -> Bool {
         var plain = light
         plain.candelaOverride = nil
-        return Photometry.resolve(f, plain).basis == .missing
+        return Photometry.resolve(f, plain, model.catalog.modifiers).basis == .missing
     }
 
     private var assumedCandela: some View {

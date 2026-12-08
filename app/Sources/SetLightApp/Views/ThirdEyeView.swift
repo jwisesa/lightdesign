@@ -34,7 +34,7 @@ struct ThirdEyeView: View {
                 Placement.floorPoint(ray($0, size), room: model.document.room)
             })
             .overlay(alignment: .bottomLeading) {
-                Text("Drag or two-finger orbit · right, ⇧ middle, Space-drag or ⇧ two-finger pan · wheel or pinch zoom · F frame · ⇧F all · [ ] turn prop · 1/3/7/5 views")
+                Text("Drag or two-finger orbit · right, ⇧ middle, Space-drag or ⇧ two-finger pan · wheel or pinch zoom · F frame · ⇧F all · [ ] turn prop or grip · 1/3/7/5 views")
                     .font(.caption).foregroundStyle(.secondary).padding(6).allowsHitTesting(false)
             }
             .overlay(alignment: .topTrailing) { viewControls }
@@ -123,6 +123,10 @@ struct ThirdEyeView: View {
                 label("\(light.name)  \(num(light.position.y)) m", at: light.position, size,
                       selected: model.selection == .light(light.id), spike: Theme.spike(light.id))
             }
+            ForEach(s.visibleGrips) { g in
+                label("\(s.names?[Selection.grip(g.id).key] ?? model.catalog.gripName(g))  \(num(g.position.y)) m", at: g.position, size,
+                      selected: model.selection == .grip(g.id), spike: nil)
+            }
             if !s.isHidden(.camera) {
                 label("\(s.name(of: .camera))  \(num(s.camera.position.y)) m", at: s.camera.position, size,
                       selected: model.selection == .camera, spike: nil)
@@ -150,7 +154,7 @@ struct ThirdEyeView: View {
     /// Footprint, riser to head height and name where a dragged fixture would land.
     private func dropMarker(_ size: CGSize) -> some View {
         Canvas { context, _ in
-            guard let at = drop.floor, let name = drop.fixture?.model else { return }
+            guard let at = drop.floor, let name = drop.name else { return }
             var ring = Path()
             ring.addLines((0..<32).compactMap { i -> CGPoint? in
                 let a = Double(i) / 32 * 2 * .pi
@@ -178,7 +182,7 @@ struct ThirdEyeView: View {
         if button == 0, !space, let selection = model.selection, let handle = Gizmo.hit(p, handles: handleLines(size)) {
             model.editGesture(true)
             switch selection {
-            case .light, .prop: duplicate = flags.contains(.option) && model.tool == .move
+            case .light, .prop, .grip: duplicate = flags.contains(.option) && model.tool == .move
             default: break
             }
             model.activeHandle = handle
@@ -214,6 +218,14 @@ struct ThirdEyeView: View {
             let origin = Gizmo.origin(.light(id), model.document)
             model.updateLight(copy) { if let origin { $0.position = origin } }
             press.mode = .gizmo(handle, .light(copy), from: from, start: model.document)
+            press.duplicate = false
+            model.press = press
+        }
+        if press.duplicate, moved, case .gizmo(let handle, .grip(let id), let from, _) = press.mode,
+           let copy = model.document.duplicateGrip(id) {
+            model.selection = .grip(copy)
+            if let origin = Gizmo.origin(.grip(id), model.document) { model.document.updateGrip(copy) { $0.position = origin } }
+            press.mode = .gizmo(handle, .grip(copy), from: from, start: model.document)
             press.duplicate = false
             model.press = press
         }
@@ -277,29 +289,42 @@ struct ThirdEyeView: View {
 }
 
 private struct DropPreview {
-    var fixture: FixtureSpec?
+    var name: String?
     var floor: SIMD3<Double>?
 }
 
-/// A catalog row dragged onto the third eye. The payload is the fixture id as text; other text is ignored.
+/// A catalog row dragged onto the third eye. The payload is a fixture id, or "mod:" and a grip id; other text is ignored.
 private struct FixtureDrop: DropDelegate {
     let model: AppModel
     @Binding var preview: DropPreview
     let floor: (CGPoint) -> SIMD3<Double>?
 
-    private func fixture(_ info: DropInfo, _ done: @escaping @MainActor (FixtureSpec) -> Void) {
+    private enum Item { case fixture(FixtureSpec), grip(Modifier) }
+
+    private func item(_ info: DropInfo, _ done: @escaping @MainActor (Item) -> Void) {
         guard let provider = info.itemProviders(for: [.plainText]).first else { return }
         let model = model
         _ = provider.loadObject(ofClass: NSString.self) { text, _ in
             guard let id = text as? String else { return }
-            Task { @MainActor in if let f = model.fixture(id) { done(f) } }
+            Task { @MainActor in
+                if id.hasPrefix("mod:") {
+                    if let m = model.catalog.modifier(String(id.dropFirst(4))), m.isGrip { done(.grip(m)) }
+                } else if let f = model.fixture(id) {
+                    done(.fixture(f))
+                }
+            }
         }
     }
 
     func dropEntered(info: DropInfo) {
         preview = DropPreview(floor: floor(info.location))
         let preview = $preview
-        fixture(info) { preview.wrappedValue.fixture = $0 }
+        item(info) {
+            switch $0 {
+            case .fixture(let f): preview.wrappedValue.name = f.model
+            case .grip(let m): preview.wrappedValue.name = m.name
+            }
+        }
     }
 
     func dropUpdated(info: DropInfo) -> DropProposal? {
@@ -313,7 +338,12 @@ private struct FixtureDrop: DropDelegate {
         preview = DropPreview()
         guard let at = floor(info.location) else { return false }
         let model = model
-        fixture(info) { model.placeLight($0, at: at) }
+        item(info) {
+            switch $0 {
+            case .fixture(let f): model.placeLight(f, at: at)
+            case .grip(let m): model.addGrip(m, at: at)
+            }
+        }
         return true
     }
 }

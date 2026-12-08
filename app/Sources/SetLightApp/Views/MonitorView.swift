@@ -119,7 +119,7 @@ struct MonitorView: View {
                     item("Face", stop, help: "Incident T-stop from \(num(total, 0)) lx, dome to camera, C = 250 (assumed). Direct light ignores occlusion; bounce is included.")
                     item("Bounce", num(bounce, 0), "lx", help: "Room bounce at the face, dome to camera.")
                     ForEach(s.lights) { light in
-                        let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light).basis } ?? .missing
+                        let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light, model.catalog.modifiers).basis } ?? .missing
                         item(light.name, num(lux[light.id] ?? 0, 0), "lx", spike: Theme.spike(light.id), color: basis.label == "DATASHEET" ? nil : basis.color,
                              help: "\(basis.explanation). At the face, occlusion not considered.")
                     }

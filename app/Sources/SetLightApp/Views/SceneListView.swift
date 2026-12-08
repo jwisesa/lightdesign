@@ -36,6 +36,18 @@ struct SceneListView: View {
                     }
                     .help("Inserts at the room centre")
                 }
+                TapeSection("Grip") {
+                    if (model.document.grip ?? []).isEmpty {
+                        Text("Frames, flags, boards: Modifiers catalog").foregroundStyle(.secondary)
+                    }
+                    ForEach(model.document.grip ?? []) { g in
+                        row(.grip(g.id), "rectangle.portrait")
+                    }
+                    if model.document.shadowOverflow(model.catalog) > 0 {
+                        Label("\(model.document.shadowOverflow(model.catalog)) emitters without shadows (8 max)", systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(Theme.assumed)
+                    }
+                }
                 Section {
                     if model.document.lights.isEmpty {
                         Text("Add from the catalog below").foregroundStyle(.secondary)
@@ -57,7 +69,7 @@ struct SceneListView: View {
                 if let item = items.first {
                     Button("Rename") { model.renaming = item }
                     switch item {
-                    case .light, .prop:
+                    case .light, .prop, .grip:
                         Button("Duplicate") { model.selection = item; model.duplicateSelected() }
                         Button("Delete") { model.selection = item; model.deleteSelected() }
                     default: EmptyView()
@@ -67,7 +79,7 @@ struct SceneListView: View {
             } primaryAction: { model.renaming = $0.first }
             .frame(minHeight: 140, idealHeight: 260)
 
-            FixtureCatalogView(model: model)
+            CatalogPane(model: model)
                 .frame(minHeight: 200, idealHeight: 600, maxHeight: .infinity)
         }
     }
@@ -88,6 +100,9 @@ private struct OutlinerRow: View {
     private var title: String {
         if case .prop(let id) = item, model.document.names?[item.key] == nil, let p = model.document.prop(id) {
             return model.catalog.propName(p.asset)
+        }
+        if case .grip(let id) = item, model.document.names?[item.key] == nil, let g = model.document.gripItem(id) {
+            return model.catalog.gripName(g)
         }
         return model.document.name(of: item)
     }
@@ -113,7 +128,7 @@ private struct OutlinerRow: View {
             }
             Spacer()
             if case .light(let id) = item, let light = model.document.lights.first(where: { $0.id == id }) {
-                let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light).basis } ?? .missing
+                let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light, model.catalog.modifiers).basis } ?? .missing
                 Text("\(num(light.position.y)) m").foregroundStyle(.secondary).monospacedDigit()
                 if case .datasheet = basis {} else { Badge(basis: basis) }
             }
@@ -130,6 +145,25 @@ private struct OutlinerRow: View {
         guard model.renaming == item else { return }   // cancelled or already committed
         model.rename(item, to: draft)
         model.renaming = nil
+    }
+}
+
+/// Fixtures or modifiers.
+private struct CatalogPane: View {
+    let model: AppModel
+    @State private var modifiers = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Picker("Catalog", selection: $modifiers) {
+                Text("Fixtures").tag(false)
+                Text("Modifiers and grip").tag(true)
+            }
+            .pickerStyle(.segmented).labelsHidden().padding([.horizontal, .top], 8)
+            if modifiers { ModifierCatalogView(model: model) } else { FixtureCatalogView(model: model) }
+        }
+        .background(Theme.ground)
+        .onChange(of: model.searchFocusRequest) { modifiers = false }
     }
 }
 

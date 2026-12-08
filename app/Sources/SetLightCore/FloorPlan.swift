@@ -47,7 +47,9 @@ public struct FloorPlan: Sendable {
 
         rows = lights.map { l in
             let f = c.fixtures.first { $0.id == l.fixtureId }
-            let basis = f.map { Photometry.resolve($0, l).basis } ?? .missing
+            let resolved = f.map { Photometry.resolve($0, l, c.modifiers) }
+            let basis = resolved?.basis ?? .missing
+            let attached = ((l.modifierIds ?? []) + (l.gelIds ?? [])).map { c.modifier($0)?.name ?? $0 }
             // incident reading with the meter pointed at that light; no occlusion
             var one = doc
             one.lights = [l]
@@ -58,8 +60,8 @@ public struct FloorPlan: Sendable {
             case .assumed: "ASSUMED"
             case .missing: "MISSING"
             }
-            return Row(name: l.name, fixture: f.map { "\($0.brand) \($0.model)" } ?? l.fixtureId, modifiers: "",
-                       cct: "\(Int(Photometry.cct(l, f).rounded())) K", dimmer: String(format: "%.1f%%", l.dimmer * 100),
+            return Row(name: l.name, fixture: f.map { "\($0.brand) \($0.model)" } ?? l.fixtureId, modifiers: ([f?.mount].compactMap { $0 } + attached).joined(separator: " · "),
+                       cct: "\(Int((resolved?.cctK ?? Photometry.cct(l, f)).rounded())) K", dimmer: String(format: "%.1f%%", l.dimmer * 100),
                        height: metres(l.position.y), distance: metres(simd_distance(l.position, face)),
                        lux: word == "MISSING" && l.candelaOverride == nil ? "—" : "\(Int(lux.rounded()))", basis: word)
         }
@@ -154,7 +156,24 @@ public struct FloorPlan: Sendable {
             page.append(shape(box(p.position, s.x, s.z, p.yawDeg), stroke: 0.6, fill: 0.94, width: 0.75))
         }
 
+        // frames, flags and boards seen from above: a line along their width, a tick on the front face
+        for g in doc.visibleGrips {
+            let b = g.basis, w = g.size.x / 2, o = g.position
+            let ends = [at(o - b.u * w), at(o + b.u * w)]
+            let flat = SIMD3(b.normal.x, 0, b.normal.z)
+            let front = simd_length(flat) > 1e-6 ? simd_normalize(flat) : SIMD3(0, 0, -1)
+            let tick = line([at(o), at(o + front * (7 / k))], 0, 0.75)
+            let symbol: [PlanPrimitive] = switch c.modifier(g.modifierId)?.gripEffect {
+            case .flag: [line(ends, 0, 4)]
+            case .board(let r): [line(ends, r < 0.1 ? 0 : 0.55, 3), tick]
+            case .frame: [line(ends, 0, 3), line(ends, 1, 1.4), tick]
+            default: [line(ends, 0.4, 1.2, dashed: true)]
+            }
+            page.append(.group(id: "grip-\(g.id.uuidString)", symbol))
+        }
+
         // symbols first, so every label can avoid all of them
+        for g in doc.visibleGrips { block(at(g.position), 6) }
         for l in lights { block(at(l.position), 8) }
         if !doc.isHidden(.camera) { block(at(doc.camera.position), 9) }
         if !doc.isHidden(.character) { block(at(doc.character.position), 9) }
@@ -173,8 +192,9 @@ public struct FloorPlan: Sendable {
         var dimensions: [(CGPoint, String)] = []
         for l in lights {
             let f = c.fixtures.first { $0.id == l.fixtureId }
-            let panel = FixtureKind(kindString: f?.kind ?? "") == .panel
-            let beam = f.map { Photometry.resolve($0, l).beamDeg } ?? l.beamDegOverride ?? 40
+            let resolved = f.map { Photometry.resolve($0, l, c.modifiers) }
+            let panel = resolved?.kind == .panel
+            let beam = resolved?.beamDeg ?? l.beamDegOverride ?? 40
             let p = l.position, o = at(p)
             var g: [PlanPrimitive] = []
             if l.stand != .none {   // footprint diameters assumed: C-stand 0.9 m, combo 1.2 m
@@ -219,6 +239,9 @@ public struct FloorPlan: Sendable {
         if !cameraText.isEmpty { labels += label(cameraText, near: at(doc.camera.position), gap: 12) }
         if !doc.isHidden(.character) { labels += label([doc.name(of: .character)], near: at(doc.character.position), gap: 11) }
         for (p, text) in dimensions { labels += label([text], near: p, gap: 3, size: 7, grey: 0.3) }
+        for g in doc.visibleGrips {
+            labels += label([doc.names?[Selection.grip(g.id).key] ?? c.gripName(g)], near: at(g.position), gap: 8, size: 7, grey: 0.2)
+        }
         for p in doc.visibleProps {
             let name = doc.names?[Selection.prop(p.id).key] ?? c.propName(p.asset)
             // two lines when the name is wider than the footprint

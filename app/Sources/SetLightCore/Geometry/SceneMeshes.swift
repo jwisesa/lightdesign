@@ -12,6 +12,7 @@ public enum SceneMeshes {
 
     public static func build(_ s: SceneDocument, _ c: Catalog) -> [DrawItem] {
         build(static: s, c) + s.visibleProps.flatMap { build(prop: $0, c) } + s.visibleLights.flatMap { build(light: $0, c) }
+            + s.visibleGrips.flatMap { build(grip: $0, c) }
     }
 
     /// Everything that does not depend on a light: room, character, camera gizmos, grid.
@@ -49,20 +50,34 @@ public enum SceneMeshes {
         let kind = FixtureKind(kindString: fixture?.kind ?? "spot")
         let p = f3(l.position)
         let f = lightForward(yawDeg: l.yawDeg, tiltDeg: l.tiltDeg)
-        let rgb = f3(Colorimetry.rgb(cctK: Photometry.cct(l, fixture)))
-
-        if l.stand != .none {
-            let m = standMesh(l.stand, headHeightM: l.position.y).transformed(by: Prim.translation(V3(p.x, 0, p.z)))
-            add(m, .diffuse(albedo: V3(repeating: 0.2)), both, shadow: true)
-        }
+        let resolved = fixture.map { Photometry.resolve($0, l, c.modifiers) }
+        let rgb = f3(Colorimetry.rgb(cctK: resolved?.cctK ?? Photometry.cct(l, nil)))
 
         // Heads. They do not cast shadows: a head at the light origin would occlude its own light.
         // lens glow is a visual cue, not photometry; dark when the fixture has no output
-        let on = fixture.map { Photometry.resolve($0, l).candela > 0 } ?? false
+        let on = (resolved?.candela ?? 0) > 0
         let lens = Material.emissive(nits: on && l.dimmer > 0 ? 60 : 0, rgb: rgb)
         let yaw = Float(l.yawDeg) * .pi / 180
         let right = V3(cos(yaw), 0, sin(yaw))
-        let place = Prim.affine(x: right, y: simd_cross(right, f), z: f, origin: p)
+        let attached = (l.modifierIds ?? []).compactMap(c.modifier)
+        // a softbox face sits at the light origin, so the head moves back behind it
+        let setBack = softboxDepth(attached)
+        let place = Prim.affine(x: right, y: simd_cross(right, f), z: f, origin: p - f * setBack)
+        let headFront = FixtureShape.size(fixture).m.z / 2
+        if l.stand != .none {   // under the head, which a softbox pushes back
+            let top = p - f * setBack
+            let m = standMesh(l.stand, headHeightM: Double(max(top.y, 0.2))).transformed(by: Prim.translation(V3(top.x, 0, top.z)))
+            add(m, .diffuse(albedo: V3(repeating: 0.2)), both, shadow: true)
+        }
+        for part in modifierParts(attached, headRadius: min(FixtureShape.size(fixture).m.x, FixtureShape.size(fixture).m.y) * 0.5,
+                                  headFront: headFront) {
+            let mat: Material = switch part.role {
+            case .body: .diffuse(albedo: V3(repeating: 0.06))
+            case .metal: .diffuse(albedo: V3(repeating: 0.3))
+            case .face: lens
+            }
+            add(part.mesh.transformed(by: Prim.affine(x: right, y: simd_cross(right, f), z: f, origin: p)), mat, both, shadow: false)
+        }
         for part in FixtureShape.parts(fixture) {
             let mat: Material = switch part.role {
             case .body: .diffuse(albedo: V3(repeating: 0.12))
@@ -73,7 +88,7 @@ public enum SceneMeshes {
         }
 
         // Beam gizmo to the 50% angle, third eye only.
-        let beam = Float(beamDeg(l, fixture, kind: kind))
+        let beam = Float(beamDeg(l, fixture, kind: resolved?.kind ?? kind, modifiers: c.modifiers))
         if beam > 0 {
             add(Prim.lines(coneSegments(origin: p, forward: f, halfAngleDeg: beam / 2, length: 3)),
                 .overlay(rgb: rgb), eye, shadow: false)
@@ -288,10 +303,10 @@ public enum SceneMeshes {
     }
 
     /// 50% beam angle: override, then the photometry resolve, then the kind default (spot 40, panel 110).
-    static func beamDeg(_ l: LightInstance, _ f: FixtureSpec?, kind: FixtureKind) -> Double {
+    static func beamDeg(_ l: LightInstance, _ f: FixtureSpec?, kind: FixtureKind, modifiers: [Modifier] = []) -> Double {
         if let o = l.beamDegOverride { return o }
         if let f {
-            let b = Photometry.resolve(f, l).beamDeg
+            let b = Photometry.resolve(f, l, modifiers).beamDeg
             if b > 0 { return b }
         }
         return kind == .panel ? 110 : 40

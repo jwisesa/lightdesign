@@ -6,7 +6,7 @@ enum Shaders {
 
     struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; };   // info: lightCount, thirdEye, exposure
     struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay
-    struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };
+    struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };   // shadow.z: cos^n exponent, 0 = default
     // pos.w: 1 = panel. dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: filter radius m, tan(half fov)
 
     struct VOut { float4 position [[position]]; float3 world; float3 normal; float3 indirect; float2 uv; };
@@ -92,7 +92,8 @@ enum Shaders {
                 float3 d = sp - p;
                 float d2 = max(dot(d, d), 0.01);
                 float3 w = d * rsqrt(max(dot(d, d), 1e-8));
-                e += max(dot(n, w), 0.0) * max(dot(axis, -w), 0.0) / d2;
+                float ca = max(dot(axis, -w), 0.0);
+                e += max(dot(n, w), 0.0) * (l.shadow.z > 0 ? pow(ca, l.shadow.z) : ca) / d2;
             }
             e /= 16;
         } else {
@@ -100,9 +101,13 @@ enum Shaders {
             float d2 = max(dot(d, d), 0.01);
             float3 w = normalize(d);
             float cosT = dot(axis, -w);
-            if (cosT < l.dir.w) return 0;
-            float t = acos(clamp(cosT, -1.0, 1.0)) / l.params.x;
-            e = exp(-0.69314718 * t * t) * max(dot(n, w), 0.0) / d2;
+            if (l.shadow.z > 0) {
+                e = pow(max(cosT, 0.0), l.shadow.z) * max(dot(n, w), 0.0) / d2;
+            } else {
+                if (cosT < l.dir.w) return 0;
+                float t = acos(clamp(cosT, -1.0, 1.0)) / l.params.x;
+                e = exp(-0.69314718 * t * t) * max(dot(n, w), 0.0) / d2;
+            }
         }
         if (e <= 0) return 0;
         return l.intensity.xyz * e * shadowFactor(l, p, n, maps);

@@ -123,6 +123,7 @@ public struct Catalog: Sendable {
     public var characters: [CharacterAsset] = []   // data/characters; empty = mannequin only
     public var props: [PropAsset] = []             // data/props; missing = fallback boxes
     public var locations: [LocationPreset] = []    // data/locations.json
+    public var modifiers: [Modifier] = []          // data/modifiers.json
 
     public init(fixtures: [FixtureSpec] = [], cameras: [CameraBody] = [], lenses: [LensSeries] = [], issues: [CatalogIssue] = []) {
         self.fixtures = fixtures
@@ -198,6 +199,8 @@ public struct LightInstance: Codable, Equatable, Sendable, Identifiable {
     public var cctK: Double?, beamDegOverride: Double?          // nil -> fixture default / spot-flood setting
     public var candelaOverride: Double?                         // user value, always labelled ASSUMED
     public var stand: StandKind = .cStand, castsShadows = true
+    public var modifierIds: [String]?                           // head outward
+    public var gelIds: [String]?
 
     public init(id: UUID = UUID(), fixtureId: String, name: String, position: SIMD3<Double>, yawDeg: Double = 0.0, tiltDeg: Double = -20.0, dimmer: Double = 1.0, cctK: Double? = nil, beamDegOverride: Double? = nil, candelaOverride: Double? = nil, stand: StandKind = .cStand, castsShadows: Bool = true) {
         self.id = id
@@ -236,6 +239,7 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var props: [PropInstance]?
     public var location: String?        // LocationPreset id last applied
     public var slate: Slate?            // production/scene/shot/take for exported stills
+    public var grip: [GripInstance]?    // frames, flags, boards
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion
@@ -261,6 +265,7 @@ public struct RenderLight: Sendable {
     public var candela: Float; public var beamDeg: Float                   // on-axis, after dimmer
     public var rgb: SIMD3<Float>; public var panelSizeM: SIMD2<Float>      // linear Rec.709 lum 1; panel only
     public var castsShadows: Bool
+    public var exponent: Float = 0      // grid: cos^n profile; 0 = the kind's own
 
     public init(id: UUID, kind: FixtureKind, position: SIMD3<Float>, direction: SIMD3<Float>, candela: Float, beamDeg: Float, rgb: SIMD3<Float>, panelSizeM: SIMD2<Float>, castsShadows: Bool) {
         self.id = id

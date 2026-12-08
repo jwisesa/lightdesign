@@ -11,9 +11,10 @@ struct BounceKey: Equatable {
     var characters: [CharacterAsset] = []
     var props: [PropInstance] = []
     var hidden: [String]? = nil
+    var grips: [GripInstance] = []
 }
 
-private struct GPUPatch { var center, normal, du, dv: SIMD4<Float> }   // center.w: area
+struct GPUPatch { var center, normal, du, dv: SIMD4<Float> }   // center.w: area
 
 /// Owns the patches, form factors, exitance and the two kernels.
 @MainActor
@@ -46,6 +47,28 @@ final class Bounce {
 
     func disable() { converged = true }
 
+    /// Lux (rgb) on each patch from `lights`, with the surfaces' own shading function and shadow maps.
+    /// `encodeShadows` runs first in the same command buffer. Waits for the result.
+    func directLux(_ gpu: [GPUPatch], lights: MTLBuffer, lightCount: Int, maps: MTLTexture,
+                   encodeShadows: (MTLCommandBuffer) -> Bool) -> [SIMD3<Float>]? {
+        let n = gpu.count
+        guard n > 0, let patches = device.makeBuffer(bytes: gpu, length: n * MemoryLayout<GPUPatch>.stride),
+              let out = device.makeBuffer(length: n * 16), let cb = queue.makeCommandBuffer(),
+              encodeShadows(cb), let e = cb.makeComputeCommandEncoder() else { return nil }
+        var count = UInt32(lightCount)
+        e.setBuffer(patches, offset: 0, index: 0)
+        e.setBuffer(out, offset: 0, index: 1)
+        e.setBytes(&count, length: 4, index: 2)
+        e.setBuffer(lights, offset: 0, index: 4)
+        e.setTexture(maps, index: 0)
+        dispatch(e, direct, n)
+        e.endEncoding()
+        cb.commit()
+        cb.waitUntilCompleted()
+        guard cb.error == nil else { return nil }
+        return Array(UnsafeBufferPointer(start: out.contents().bindMemory(to: SIMD3<Float>.self, capacity: n), count: n))
+    }
+
     /// Brings `indirect` up to date. `encodeShadows` fills `maps` and returns false on failure.
     /// A nil `key` always recomputes. `full` solves to convergence (stills); otherwise 8 iterations per call.
     /// Returns true if the shadow maps were rendered.
@@ -74,20 +97,9 @@ final class Bounce {
         var shadowed = false
 
         if dirty {
-            guard let out = device.makeBuffer(length: n * 16), let cb = queue.makeCommandBuffer(),
-                  encodeShadows(cb), let e = cb.makeComputeCommandEncoder() else { return false }
-            var count = UInt32(lightCount)
-            e.setBuffer(patchBuffer, offset: 0, index: 0)
-            e.setBuffer(out, offset: 0, index: 1)
-            e.setBytes(&count, length: 4, index: 2)
-            e.setBuffer(lights, offset: 0, index: 4)
-            e.setTexture(maps, index: 0)
-            dispatch(e, direct, n)
-            e.endEncoding()
-            cb.commit()
-            cb.waitUntilCompleted()
-            guard cb.error == nil else { return false }
-            Ed = Array(UnsafeBufferPointer(start: out.contents().bindMemory(to: SIMD3<Float>.self, capacity: n), count: n))
+            let gpu = patches.map { GPUPatch(center: SIMD4($0.center, $0.area), normal: SIMD4($0.normal, 0), du: SIMD4($0.du, 0), dv: SIMD4($0.dv, 0)) }
+            guard let e = directLux(gpu, lights: lights, lightCount: lightCount, maps: maps, encodeShadows: encodeShadows) else { return false }
+            Ed = e
             iterations = 0
             shadowed = true
         }

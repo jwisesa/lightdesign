@@ -1,0 +1,220 @@
+import Foundation
+import simd
+
+/// One entry of data/modifiers.json. A null in the data stays nil and is never filled in.
+public struct Modifier: Decodable, Hashable, Sendable, Identifiable {
+    public var id, name, type, category: String
+    public var fits: [String]?          // nil = "any"; otherwise mount substrings
+    public var faceM: [Double]?
+    public var transmission, gridDeg, beamDeg, miredShift, reflectance: Double?
+    public var datasheetNames: [String]
+    public var fixtureIds: [String]?
+    public var beamDegByFixture: [String: Double]?
+    public var frameOnly: Bool?
+    public var brand, sourceUrl, accessed, note: String?
+    public var confidence: String       // datasheet, third_party, assumed
+
+    private enum Keys: String, CodingKey {
+        case id, name, type, category, fits, faceM, transmission, gridDeg, beamDeg, miredShift, reflectance
+        case datasheetNames, fixtureIds, beamDegByFixture, frameOnly, brand, sourceUrl, accessed, note, confidence
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: Keys.self)
+        func opt<T: Decodable>(_ k: Keys) throws -> T? { try c.decodeIfPresent(T.self, forKey: k) }
+        id = try c.decode(String.self, forKey: .id)
+        name = try c.decode(String.self, forKey: .name)
+        type = try c.decode(String.self, forKey: .type)
+        category = try opt(.category) ?? type
+        if (try? c.decode(String.self, forKey: .fits)) == "any" { fits = nil } else { fits = try opt(.fits) ?? [] }
+        faceM = try opt(.faceM)
+        if let f = faceM, f.count != 2 || !f.allSatisfy({ $0 > 0 && $0 < 20 }) { faceM = nil }
+        transmission = try opt(.transmission); gridDeg = try opt(.gridDeg); beamDeg = try opt(.beamDeg)
+        miredShift = try opt(.miredShift); reflectance = try opt(.reflectance)
+        datasheetNames = try opt(.datasheetNames) ?? []
+        fixtureIds = try opt(.fixtureIds); beamDegByFixture = try opt(.beamDegByFixture); frameOnly = try opt(.frameOnly)
+        brand = try opt(.brand); sourceUrl = try opt(.sourceUrl); accessed = try opt(.accessed); note = try opt(.note)
+        confidence = try opt(.confidence) ?? "assumed"
+    }
+}
+
+public extension Modifier {
+    /// A free-standing frame, flag or board that can be placed on the set.
+    var isGrip: Bool { ["frame", "flag", "board"].contains(type) && fits == nil && faceM != nil }
+    /// Goes on a light (head or gel holder).
+    var isForLight: Bool { !["frame", "board"].contains(type) && !isGrip && frameOnly != true }
+
+    func fits(_ f: FixtureSpec) -> Bool {
+        guard let fits else { return true }
+        if fixtureIds?.contains(f.id) == true { return true }
+        let mount = f.mount?.lowercased() ?? ""
+        return fits.contains { mount.contains($0.lowercased()) }
+    }
+
+    /// Photometry rows of `f` measured with this modifier.
+    func rows(_ f: FixtureSpec) -> [PhotometryPoint] {
+        let names = Set(datasheetNames.map { $0.lowercased() })
+        return (f.photometry ?? []).filter { names.contains(($0.modifier ?? "").lowercased()) && $0.lux > 0 && $0.distanceM > 0 }
+    }
+
+    enum Support: Equatable, Sendable { case datasheet, derived, notSimulated(String) }
+
+    /// What the renderer can honestly do with this on a given fixture.
+    func support(_ f: FixtureSpec) -> Support {
+        if !rows(f).isEmpty { return .datasheet }
+        switch type {
+        case "gel": return transmission == nil ? .notSimulated("no published transmission") : .derived
+        case "softbox": return faceM != nil && transmission != nil ? .derived : .notSimulated("no datasheet row and no face size and transmission")
+        case "grid": return gridDeg != nil && transmission != nil ? .derived : .notSimulated("no datasheet row and no grid angle and transmission")
+        default: return .notSimulated("\(type) without a datasheet row is not yet simulated")
+        }
+    }
+
+    enum GripEffect: Equatable, Sendable {
+        case flag                   // blocks light
+        case board(Double)          // reflectance
+        case frame(Double)          // transmission, diffusing
+        case inert(String)          // drawn only; the reason
+    }
+
+    var gripEffect: GripEffect {
+        switch type {
+        case "board": reflectance.map { .board($0) } ?? .inert("no reflectance value")
+        case "flag": category == "flag" ? .flag : .inert("\(category) is not yet simulated")
+        case "frame":
+            if category == "net" { .inert("nets are not yet simulated") }
+            else if let t = transmission, t > 0 { .frame(t) }
+            else { .inert("no transmission value") }
+        default: .inert("not a frame, flag or board")
+        }
+    }
+
+    var confidenceLabel: String { confidence.replacingOccurrences(of: "_", with: " ").uppercased() }
+}
+
+/// A frame, flag or board standing on the set. `yawDeg` and `tiltDeg` aim its front face, like a light.
+public struct GripInstance: Codable, Equatable, Sendable, Identifiable {
+    public var id = UUID(); public var modifierId: String
+    public var position: SIMD3<Double>; public var yawDeg, tiltDeg: Double
+    public var sizeM: [Double]
+    public init(id: UUID = UUID(), modifierId: String, position: SIMD3<Double>, yawDeg: Double = 0, tiltDeg: Double = 0, sizeM: [Double]) {
+        (self.id, self.modifierId, self.position, self.yawDeg, self.tiltDeg, self.sizeM) = (id, modifierId, position, yawDeg, tiltDeg, sizeM)
+    }
+    public var size: SIMD2<Double> {
+        sizeM.count == 2 && sizeM.allSatisfy({ $0 > 0 }) ? SIMD2(sizeM[0], sizeM[1]) : SIMD2(1, 1)
+    }
+    /// Front normal, width axis, height axis.
+    public var basis: (normal: SIMD3<Double>, u: SIMD3<Double>, v: SIMD3<Double>) {
+        let n = ViewMath.forward(yawDeg: yawDeg, tiltDeg: tiltDeg), a = yawDeg * .pi / 180
+        let u = SIMD3(cos(a), 0, sin(a))
+        return (n, u, simd_cross(u, n))
+    }
+}
+
+/// A grip as the renderer needs it.
+public struct GripSurface: Sendable {
+    public var id: UUID
+    public var centre, normal, du, dv: SIMD3<Float>   // du, dv: full width and height
+    public var effect: Modifier.GripEffect
+    public init(id: UUID, centre: SIMD3<Float>, normal: SIMD3<Float>, du: SIMD3<Float>, dv: SIMD3<Float>, effect: Modifier.GripEffect) {
+        (self.id, self.centre, self.normal, self.du, self.dv, self.effect) = (id, centre, normal, du, dv, effect)
+    }
+
+    /// The panel a board or frame becomes once `eLux` (rgb) falls on the face looking along `from`.
+    /// A board re-emits ρ·E·A/π on that side, a frame T·E·A/π on the far side.
+    public func emitter(eLux: SIMD3<Float>, from side: Float) -> RenderLight? {
+        let k: Float, out: Float
+        switch effect {
+        case .board(let r): guard side > 0 else { return nil }; (k, out) = (Float(r), side)
+        case .frame(let t): (k, out) = (Float(t), -side)
+        default: return nil
+        }
+        let lum = simd_dot(eLux, [0.2126, 0.7152, 0.0722])
+        guard lum > 1e-3 else { return nil }
+        let area = simd_length(du) * simd_length(dv)
+        return RenderLight(id: id, kind: .panel, position: centre + normal * (0.01 * out), direction: normal * out,
+                           candela: k * lum * area / .pi, beamDeg: 110, rgb: eLux / lum,
+                           panelSizeM: SIMD2(simd_length(du), simd_length(dv)), castsShadows: true)
+    }
+}
+
+public extension Catalog {
+    func modifier(_ id: String) -> Modifier? { modifiers.first { $0.id == id } }
+    func gripName(_ g: GripInstance) -> String { modifier(g.modifierId)?.name ?? g.modifierId }
+}
+
+public extension SceneDocument {
+    var visibleGrips: [GripInstance] { (grip ?? []).filter { !isHidden(.grip($0.id)) } }
+    func gripItem(_ id: UUID) -> GripInstance? { grip?.first { $0.id == id } }
+
+    mutating func updateGrip(_ id: UUID, _ change: (inout GripInstance) -> Void) {
+        guard let i = grip?.firstIndex(where: { $0.id == id }) else { return }
+        change(&grip![i])
+    }
+
+    /// Over the floor point, facing `target`. Returns nil for a modifier that cannot be placed.
+    mutating func addGrip(_ m: Modifier, at floor: SIMD3<Double>, facing target: SIMD3<Double>) -> UUID? {
+        guard m.isGrip, let f = m.faceM else { return nil }
+        let p = SIMD3(floor.x, max(f[1] / 2 + 0.2, 1.4), floor.z)   // assumed starting height
+        let g = GripInstance(modifierId: m.id, position: p, yawDeg: ViewMath.angles(from: p, to: target).yaw, sizeM: f)
+        grip = (grip ?? []) + [g]
+        return g.id
+    }
+
+    mutating func duplicateGrip(_ id: UUID) -> UUID? {
+        guard let i = grip?.firstIndex(where: { $0.id == id }) else { return nil }
+        var copy = grip![i]
+        copy.id = UUID()
+        copy.position.x += 0.3
+        grip!.insert(copy, at: i + 1)
+        if let name = names?[Selection.grip(id).key] { names?[Selection.grip(copy.id).key] = name }
+        if isHidden(.grip(id)) { toggleHidden(.grip(copy.id)) }
+        return copy.id
+    }
+
+    mutating func deleteGrip(_ id: UUID) {
+        if isHidden(.grip(id)) { toggleHidden(.grip(id)) }
+        names?[Selection.grip(id).key] = nil
+        if names?.isEmpty == true { names = nil }
+        grip?.removeAll { $0.id == id }
+        if grip?.isEmpty == true { grip = nil }
+    }
+
+    func gripSurfaces(_ c: Catalog) -> [GripSurface] {
+        visibleGrips.map { g in
+            let b = g.basis, s = g.size
+            return GripSurface(id: g.id, centre: ViewMath.f3(g.position), normal: ViewMath.f3(b.normal),
+                               du: ViewMath.f3(b.u * s.x), dv: ViewMath.f3(b.v * s.y),
+                               effect: c.modifier(g.modifierId)?.gripEffect ?? .inert("not in the catalog"))
+        }
+    }
+
+    /// More than 8 shadowed emitters (lights, windows, boards, frames): the rest render without shadows.
+    func shadowOverflow(_ c: Catalog) -> Int {
+        let direct = Photometry.renderLights(self, c).filter { $0.castsShadows && $0.candela > 0 }.count
+        let bouncing = gripSurfaces(c).filter { switch $0.effect { case .board, .frame: true; default: false } }.count
+        return max(0, direct + bouncing - 8)
+    }
+}
+
+public extension LightInstance {
+    /// Put a modifier or gel on, or take it off. One front attachment and one grid at a time; gels stack.
+    mutating func toggle(_ m: Modifier, in c: Catalog) {
+        if m.type == "gel" {
+            var g = gelIds ?? []
+            if let i = g.firstIndex(of: m.id) { g.remove(at: i) } else { g.append(m.id) }
+            gelIds = g.isEmpty ? nil : g
+            return
+        }
+        var list = modifierIds ?? []
+        if let i = list.firstIndex(of: m.id) {
+            list.remove(at: i)
+        } else {
+            let grid = m.type == "grid"
+            list.removeAll { (c.modifier($0)?.type == "grid") == grid }
+            // head outward: the grid is always last
+            if grid { list.append(m.id) } else { list.insert(m.id, at: 0) }
+        }
+        modifierIds = list.isEmpty ? nil : list
+    }
+}

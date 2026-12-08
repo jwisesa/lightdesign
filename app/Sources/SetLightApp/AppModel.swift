@@ -182,6 +182,7 @@ final class AppModel {
     private func dropStaleSelection() {
         if case .light = selection, selectedLight == nil { selection = .camera }
         if case .prop = selection, selectedProp == nil { selection = .camera }
+        if case .grip = selection, selectedGrip == nil { selection = .camera }
     }
 
     /// One discrete edit, one undo step, never merged with a neighbour.
@@ -206,8 +207,8 @@ final class AppModel {
         return true
     }
 
-    /// Lights and props can be copied and removed.
-    var canDuplicate: Bool { selectedLight != nil || selectedProp != nil }
+    /// Lights, props and grips can be copied and removed.
+    var canDuplicate: Bool { selectedLight != nil || selectedProp != nil || selectedGrip != nil }
 
     func duplicateSelected() {
         step {
@@ -218,9 +219,29 @@ final class AppModel {
                     document.updateProp(copy) { $0.position = catalog.clamped($0, in: document.room) }
                     selection = .prop(copy)
                 }
+            case .grip(let id): if let copy = document.duplicateGrip(id) { selection = .grip(copy) }
             default: break
             }
         }
+    }
+
+    // MARK: Modifiers and grip
+
+    var selectedGrip: GripInstance? {
+        guard case .grip(let id) = selection else { return nil }
+        return document.gripItem(id)
+    }
+
+    /// Facing the character; without a drop point, a step to its camera-right. One undo step.
+    func addGrip(_ m: Modifier, at floor: SIMD3<Double>? = nil) {
+        let spot = floor ?? document.character.position + SIMD3(1.3 + 0.2 * Double(document.grip?.count ?? 0), 0, 0.4)
+        let target = facePoint
+        step { if let id = document.addGrip(m, at: spot, facing: target) { selection = .grip(id) } }
+    }
+
+    func toggleModifier(_ m: Modifier) {
+        guard case .light(let id) = selection else { return }
+        step { updateLight(id) { $0.toggle(m, in: catalog) } }
     }
 
     // MARK: Location and props
@@ -353,6 +374,7 @@ final class AppModel {
         switch selection {
         case .light(let id): step { document.deleteLight(id) }
         case .prop(let id): step { document.deleteProp(id) }
+        case .grip(let id): step { document.deleteGrip(id) }
         default: return
         }
         selection = .camera
@@ -410,8 +432,14 @@ final class AppModel {
         }
         switch characters?.lowercased() {
         case "[", "]":
-            guard let prop = selectedProp else { return false }
-            updateProp(prop.id) { $0.yawDeg = ($0.yawDeg + (characters == "[" ? -15 : 15)).remainder(dividingBy: 360) }
+            let turn = characters == "[" ? -15.0 : 15
+            if let prop = selectedProp {
+                updateProp(prop.id) { $0.yawDeg = ($0.yawDeg + turn).remainder(dividingBy: 360) }
+            } else if let g = selectedGrip {
+                document.updateGrip(g.id) { $0.yawDeg = ($0.yawDeg + turn).remainder(dividingBy: 360) }
+            } else {
+                return false
+            }
         case "q": tool = .select
         case "w": tool = .move
         case "e": tool = .rotate
@@ -432,6 +460,7 @@ final class AppModel {
             case .character: document.character.position += delta
             case .light(let id): updateLight(id) { $0.position += delta }
             case .prop(let id): updateProp(id) { $0.position += delta }
+            case .grip(let id): document.updateGrip(id) { $0.position += delta }
             case .room, nil: return false
             }
         }

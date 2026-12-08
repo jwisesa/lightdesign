@@ -25,7 +25,9 @@ public struct SlateInfo: Encodable, Sendable {
         lens = c.lens(rig).map { $0.name } ?? rig.lensId
         (focalMm, tStop, shutterAngleDeg, fps, iso, focusM) = (rig.focalMm, rig.tStop, rig.shutterAngleDeg, rig.fps, rig.iso, rig.focusM)
         lights = doc.visibleLights.map { l in
-            Light(name: l.name, cct: Int(Photometry.cct(l, c.fixtures.first { $0.id == l.fixtureId }).rounded()))
+            let f = c.fixtures.first { $0.id == l.fixtureId }
+            let k = f.map { Photometry.resolve($0, l, c.modifiers).cctK } ?? Photometry.cct(l, f)
+            return Light(name: l.name, cct: Int(k.rounded()))
         }
     }
 
