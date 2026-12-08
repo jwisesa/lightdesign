@@ -32,7 +32,9 @@ struct ThirdEyeView: View {
                 labels(size)
                 gizmo(size)
                 dropMarker(size)
+                meterMarker(size)
             }
+            .overlay(alignment: .bottomTrailing) { if model.meterOn { MeterPanel(model: model).padding(.trailing, 8).padding(.bottom, 28) } }
             .onDrop(of: [.fileURL, .plainText], delegate: FixtureDrop(model: model, preview: $drop) {
                 Placement.floorPoint(ray($0, size), room: model.document.room)
             })
@@ -63,6 +65,8 @@ struct ThirdEyeView: View {
                 .toggleStyle(.checkbox)
             Button("From Camera") { model.document.orbit = Navigate.fromCamera(model.document.orbit, model.document.camera) }
                 .help("Move this view to the film camera")
+            Toggle("Light meter", isOn: $model.meterOn)
+                .toggleStyle(.checkbox)
             Toggle("All cones", isOn: $allGizmos)
                 .toggleStyle(.checkbox)
                 .help("Off: beam cone or camera frustum for the selection only")
@@ -146,7 +150,7 @@ struct ThirdEyeView: View {
             for knob in knobs {
                 let color = active == .ring(knob.ring) ? Color.yellow : knob.ring == 0 ? .green : .red
                 context.fill(Path(ellipseIn: CGRect(x: knob.at.x - 6, y: knob.at.y - 6, width: 12, height: 12)), with: .color(color))
-                context.draw(Text(knob.name).font(.caption.bold()).foregroundStyle(color), at: CGPoint(x: knob.at.x, y: knob.at.y + 14))
+                context.draw(Text(knob.name).font(.caption.bold()).foregroundStyle(color), at: CGPoint(x: knob.at.x, y: knob.at.y + (knob.ring == 0 ? -14 : 14)))
             }
         }
         .allowsHitTesting(false)
@@ -224,12 +228,25 @@ struct ThirdEyeView: View {
         .allowsHitTesting(false)
     }
 
+    @ViewBuilder private func meterMarker(_ size: CGSize) -> some View {
+        if model.meterOn, let at = screen(model.meterPoint ?? model.shown.character.facePoint(model.catalog), size) {
+            Image(systemName: "scope").font(.title2).foregroundStyle(.yellow)
+                .position(x: at.x, y: at.y).allowsHitTesting(false)
+        }
+    }
+
     // MARK: Mouse
 
     private func down(_ p: CGPoint, _ button: Int, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
         model.commitLive()   // a scroll orbit still pending
         var mode = Press.Mode.pending
         model.pause()
+        if model.placingMeter, button == 0 {
+            model.placingMeter = false
+            if let hit = Picking.point(p, size: size, model.document, model.catalog) { model.meterPoint = hit }
+            model.press = Press(mode: .done, start: p, button: button)
+            return
+        }
         let space = model.spaceDown
         if space { model.spacePanned = true }
         var duplicate = false

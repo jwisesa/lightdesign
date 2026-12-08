@@ -271,8 +271,6 @@ private struct CameraSections: View {
     @Bindable var model: AppModel
 
     /// Third-stop T-stop markings.
-    private static let stops = [0.95, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16, 18, 20, 22]
-    private static let isos: [Double] = [100, 125, 160, 200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6400, 8000, 10_000, 12_800, 16_000, 20_000, 25_600]
     private static let angles = [11.25, 22.5, 45, 72, 90, 120, 144, 172.8, 180, 270, 360]
     private static let rates = [23.976, 24, 25, 29.97, 30, 48, 50, 59.94, 60, 96, 100, 120]
     private static let aspects = [1.33, 1.66, 1.78, 1.85, 2.0, 2.39]
@@ -340,7 +338,7 @@ private struct CameraSections: View {
         TapeSection("Exposure") {
             ValuePicker(title: "Shutter angle", value: rig.shutterAngleDeg, values: Self.angles) { "\($0.formatted())°" }
             ValuePicker(title: "Frame rate", value: rig.fps, values: Self.rates) { "\($0.formatted()) fps" }
-            ValuePicker(title: "ISO", value: rig.iso, values: Self.isos) { num($0, 0) }
+            ValuePicker(title: "ISO", value: rig.iso, values: Exposure.isos) { num($0, 0) }
             Picker("Frame lines", selection: rig.frameLineAspect) {
                 Text("None").tag(Double?.none)
                 ForEach(Self.aspects, id: \.self) { Text("\(num($0)):1").tag(Double?.some($0)) }
@@ -385,7 +383,7 @@ private struct CameraSections: View {
 
     private var stopChoices: [Double] {
         let widest = model.lens?.widest(atMm: model.document.camera.focalMm) ?? 0
-        return (Self.stops.filter { $0 >= widest } + [widest]).filter { $0 > 0 }
+        return (Exposure.tStops.filter { $0 >= widest } + [widest]).filter { $0 > 0 }
     }
 
     /// Logarithmic, so close focus gets most of the travel.
@@ -511,6 +509,17 @@ private struct LightSections: View {
             TextField("Name", text: $light.name).textFieldStyle(.roundedBorder)
             LabeledContent("Fixture") {
                 Text(fixture.map { "\($0.brand) \($0.model)" } ?? "Not in catalog: \(light.fixtureId)")
+            }
+            LabeledContent("Swap fixture") {
+                SearchDropDown(title: "Choose…", prompt: "Search \(model.catalog.fixtures.count) fixtures", selected: light.fixtureId,
+                               items: model.catalog.fixtures.map { DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: $0.kind) }) { id in
+                    if let f = model.fixture(id) { model.swapFixture(f) }
+                }
+                .help("Another fixture here: position, aim, name and dimmer stay")
+            }
+            if let note = model.swapNote, note.light == light.id {
+                Label("Removed, does not fit: \(note.dropped.joined(separator: ", "))", systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(Theme.assumed)
             }
             LabeledContent("Photometry") { Badge(basis: basis) }
             if let resolved {

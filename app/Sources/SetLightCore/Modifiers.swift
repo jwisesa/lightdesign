@@ -225,3 +225,36 @@ public extension LightInstance {
         modifierIds = list.isEmpty ? nil : list
     }
 }
+
+public extension LightInstance {
+    /// Another fixture on the same head: position, aim, name, dimmer and stand stay; CCT is brought into range.
+    /// Returns what had to go, in words, so the UI can say so.
+    mutating func swap(to f: FixtureSpec, in c: Catalog) -> [String] {
+        var dropped: [String] = []
+        let old = c.fixtures.first { $0.id == fixtureId }
+        fixtureId = f.id
+        func fitting(_ ids: [String]?) -> [String]? {
+            let kept = (ids ?? []).filter { id in
+                guard let m = c.modifier(id) else { return true }   // unknown to the catalog: leave it, as loading does
+                var ok = m.isForLight && m.fits(f)
+                if case .notSimulated = m.support(f), m.type != "gel" { ok = false }
+                if !ok { dropped.append(m.name) }
+                return ok
+            }
+            return kept.isEmpty ? nil : kept
+        }
+        modifierIds = fitting(modifierIds)
+        gelIds = fitting(gelIds)
+        if let k = cctK {
+            let range = Photometry.cctRange(f)
+            cctK = min(max(k, range.lowerBound), range.upperBound)
+            if cctK != k { dropped.append("CCT \(Int(k)) K (now \(Int(cctK!)) K)") }
+        }
+        if candelaOverride != nil { candelaOverride = nil; dropped.append("assumed candela") }
+        if beamDegOverride != nil, old.map({ FixtureKind(kindString: $0.kind) }) != FixtureKind(kindString: f.kind) {
+            beamDegOverride = nil
+            dropped.append("beam override")
+        }
+        return dropped
+    }
+}

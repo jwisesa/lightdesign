@@ -585,6 +585,56 @@ final class AppModel {
         selection = .camera
     }
 
+    /// What the last swap had to remove, shown in the inspector of that light.
+    var swapNote: (light: UUID, dropped: [String])?
+
+    /// The selected light becomes another fixture. One undo step.
+    func swapFixture(_ f: FixtureSpec) {
+        guard let light = selectedLight, light.fixtureId != f.id else { return }
+        var dropped: [String] = []
+        step { updateLight(light.id) { dropped = $0.swap(to: f, in: catalog) } }
+        swapNote = dropped.isEmpty ? nil : (light.id, dropped)
+    }
+
+    // MARK: Light meter (view state, not saved with the scene)
+
+    enum MeterAim: Hashable { case camera, up, light(UUID) }
+    var meterOn = false
+    var meterPoint: SIMD3<Double>?   // nil = the character's face
+    var meterAim = MeterAim.camera
+    var placingMeter = false
+
+    struct MeterReading {
+        var point: SIMD3<Double>
+        var lights: [(name: String, lux: Double)]
+        var bounce = 0.0, total = 0.0
+    }
+
+    /// Incident meter: direct (no occlusion) from every source, plus estimated room bounce and sky.
+    func meterReading() -> MeterReading {
+        let doc = shown, point = meterPoint ?? doc.character.facePoint(catalog)
+        var toward = doc.camera.position - point
+        if meterAim == .up { toward = SIMD3(0, 1, 0) }
+        if case .light(let id) = meterAim, let l = doc.lights.first(where: { $0.id == id }) { toward = l.position - point }
+        let normal = simd_length(toward) > 0 ? simd_normalize(toward) : SIMD3(0, 0, 1)
+        let direct = Photometry.illuminance(at: point, normal: normal, doc, catalog)
+        let bounce = doc.bounce ?? true ? renderer?.bounceLux(at: point, normal: normal) ?? 0 : 0
+        let sky = doc.room.outdoor?.skyFill(normal) ?? 0
+        let own = doc.lights.compactMap { l in direct.first { $0.0 == l.id }.map { (name: l.name, lux: $0.1) } }
+        return MeterReading(point: point, lights: own, bounce: bounce, total: direct.reduce(bounce + sky) { $0 + $1.1 })
+    }
+
+    var shutterSeconds: Double { Exposure.shutterSeconds(angleDeg: document.camera.shutterAngleDeg, fps: document.camera.fps) }
+
+    /// Middle grey: the marked T-stop (not wider than the lens) or ISO that puts 18% grey there at this reading.
+    func middleGrey(lux: Double) -> (tStop: Double, iso: Double)? {
+        guard lux > 0 else { return nil }
+        let widest = lens?.widest(atMm: document.camera.focalMm) ?? 0
+        let t = Exposure.incidentTStop(lux: lux, shutterS: shutterSeconds, iso: document.camera.iso)
+        let iso = Exposure.middleGreyISO(lux: lux, tStop: document.camera.tStop, shutterS: shutterSeconds)
+        return (Exposure.nearest(t, in: Exposure.tStops.filter { $0 >= widest }), Exposure.nearest(iso, in: Exposure.isos))
+    }
+
     static func aim(_ light: inout LightInstance, at target: SIMD3<Double>) {
         let a = ViewMath.angles(from: light.position, to: target)
         light.yawDeg = a.yaw

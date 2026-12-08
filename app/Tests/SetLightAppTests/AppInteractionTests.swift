@@ -194,4 +194,47 @@ final class FakeDrag: NSObject, NSDraggingInfo {
             }
         }
     }
+
+    @Test func swapFixtureKeepsTheRigAndReportsWhatWentIsOneStep() throws {
+        let model = makeModel()
+        let id = try #require(model.document.lights.first?.id)
+        model.selection = .light(id)
+        let old = try #require(model.selectedLight.flatMap { model.fixture($0.fixtureId) })
+        // a fixture and a modifier that fits the old one but not the new one
+        let pair = try #require(model.catalog.modifiers.lazy.compactMap { m -> (Modifier, FixtureSpec)? in
+            guard m.isForLight, m.type != "gel", m.fits(old), m.support(old) == .datasheet || m.support(old) == .derived else { return nil }
+            return model.catalog.fixtures.first { !m.fits($0) }.map { (m, $0) }
+        }.first)
+        model.updateLight(id) { $0.modifierIds = [pair.0.id]; $0.candelaOverride = 100 }
+        model.step {}   // end the coalescing window
+        let before = try #require(model.selectedLight)
+        model.swapFixture(pair.1)
+        let after = try #require(model.selectedLight)
+        #expect(after.fixtureId == pair.1.id && after.modifierIds == nil && after.candelaOverride == nil)
+        #expect(after.position == before.position && after.yawDeg == before.yawDeg && after.tiltDeg == before.tiltDeg)
+        #expect(after.name == before.name && after.dimmer == before.dimmer)
+        #expect(model.swapNote?.dropped.contains(pair.0.name) == true)
+        model.undo()
+        #expect(model.selectedLight == before)
+    }
+
+    @Test func meterReadsAndMiddleGreyApplies() throws {
+        let model = makeModel()
+        let r = model.meterReading()
+        #expect(r.total > 0 && r.point == model.facePoint)
+        let shutter = model.shutterSeconds, c = model.document.camera
+        // at the metered stop an 18% grey leaves the camera at 0.18
+        let t = Exposure.incidentTStop(lux: r.total, shutterS: shutter, iso: c.iso)
+        #expect(abs(Exposure.scale(tStop: t, shutterS: shutter, iso: c.iso) * 0.18 * r.total / .pi - 0.18) < 1e-9)
+        let iso = Exposure.middleGreyISO(lux: r.total, tStop: c.tStop, shutterS: shutter)
+        #expect(abs(Exposure.incidentTStop(lux: r.total, shutterS: shutter, iso: iso) - c.tStop) < 1e-9)
+        let grey = try #require(model.middleGrey(lux: r.total))
+        #expect(Exposure.tStops.contains(grey.tStop) && Exposure.isos.contains(grey.iso))
+        let size = CGSize(width: 1100, height: 800)
+        let m = ViewMath.orbit(model.document.orbit, aspect: size.width / size.height)
+        let floor = SIMD3<Double>(1.5, 0, 1.5)
+        let at = try #require(ViewMath.project(floor, view: m.view, proj: m.proj, size: size))
+        let hit = try #require(Picking.point(at, size: size, model.document, model.catalog))
+        #expect(simd_distance(hit, floor) < 0.05)
+    }
 }

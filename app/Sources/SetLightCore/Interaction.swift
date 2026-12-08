@@ -232,6 +232,23 @@ public enum Picking {
         return best?.0
     }
 
+    /// The surface point under `p`: the nearest object or room floor, wall or ceiling behind it.
+    public static func point(_ p: CGPoint, size: CGSize, _ doc: SceneDocument, _ c: Catalog) -> SIMD3<Double>? {
+        let m = ViewMath.orbit(doc.orbit, aspect: size.width / max(size.height, 1))
+        let ray = ViewMath.ray(p, view: m.view, proj: m.proj, size: size)
+        var best = Double.infinity
+        for s in objects(doc) where s != .camera {
+            for mesh in meshes(s, doc, c) where !mesh.isLines {
+                for i in stride(from: 0, to: mesh.indices.count - 2, by: 3) {
+                    let v = (0..<3).map { SIMD3<Double>(mesh.positions[Int(mesh.indices[i + $0])]) }
+                    if let t = hit(ray, v[0], v[1], v[2]) { best = min(best, t) }
+                }
+            }
+        }
+        if best.isFinite { return ray.origin + ray.direction * best }
+        return Placement.floorPoint(ray, room: doc.room)
+    }
+
     public static func bounds(_ s: Selection, _ doc: SceneDocument, _ c: Catalog) -> Bounds? {
         if s == .room {
             let r = doc.room

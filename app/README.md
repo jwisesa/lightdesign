@@ -20,8 +20,8 @@ Tes: `swift test -c release`. Tes render butuh GPU Metal dan menulis gambar ke `
 ## Area jendela
 
 - **Sidebar kiri, atas:** isi scene (Camera, Character, Room), preset lokasi, props, grip (frame, flag, board, net, silk), dan lampu.
-- **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers and grip" untuk modifier, gel, dan grip. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture dan grip bisa diseret ke third eye. "Simulated only" menyembunyikan item yang belum disimulasikan.
-- **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini.
+- **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers" untuk modifier, gel, dan grip; "People, props" untuk karakter dan furnitur. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture, grip, karakter, dan prop bisa diseret ke third eye. "Simulated only" menyembunyikan item yang belum disimulasikan.
+- **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini. E: pan dan tilt lampu atau kamera. "Light meter": lux, foot-candle, T-stop di wajah atau titik yang diklik, dan tombol middle grey (C = 250, ASSUMED). "Swap fixture" di inspector mengganti jenis lampu.
 - **Monitor:** gambar dari kamera film. Bisa di dock, float, disembunyikan, atau ditukar dengan third eye.
 - **Light schedule (dock bawah):** dimmer, CCT, tinggi, lux, dan label dasar angka tiap lampu. Ikon mata mematikan atau menyalakan lampu.
 - **Waveform dan readout:** waveform luminance, fokus, depth of field, perkiraan T-stop di wajah, dan lux tiap lampu. Light schedule mengarahkan dome meter ke lampu, readout mengarahkannya ke kamera, jadi angkanya berbeda.
@@ -90,5 +90,6 @@ Skrip pengunduh dan konversi ada di `tools_scripts/`; cara menjalankannya tertul
 - **Nilai asumsi modifier:** softbox tanpa data T 0,5; grid bersudut tanpa data T 0,9; silk T 0,36 (meminjam LEE 216); net single 0,707 dan double 0,5; UltraBounce dan griffolyn putih 0,8; muslin unbleached 0,5.
 - **Net** hanya meredupkan cahaya langsung. Bounce ruangan dan pandangan kamera yang menembus net tidak diredupkan, dan warna kain tidak dimodelkan.
 - **Bayangan:** maksimal 8 sumber berbayangan.
+- **Saat menyeret:** bounce ruangan dan cahaya board memakai hasil terakhir, dihitung ulang setelah dilepas; panel samping diperbarui setelah dilepas.
 - **Performa:** batas 33 ms per frame saat menyeret diuji di M1 Pro; scene yang lebih berat bisa lebih lambat.
 - **Resolusi saat bergerak:** selama lampu, prop, grip, atau matahari diseret (dan saat playback), scene dirender pada 75% resolusi lalu diperbesar, jadi tepi dan bayangan sedikit lebih lembut. Frame pertama setelah berhenti kembali ke resolusi penuh. Still dan export selalu resolusi penuh.

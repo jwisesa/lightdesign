@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 swift build -c release
 A=build/SetLight.app
 mkdir -p "$A/Contents/MacOS"
+rm -f "$A/Contents/MacOS/SetLightApp"   # a new file: overwriting in place would crash a running copy
 cp .build/release/SetLightApp "$A/Contents/MacOS/SetLightApp"
 cat > "$A/Contents/Info.plist" <<P
 <?xml version="1.0" encoding="UTF-8"?>
