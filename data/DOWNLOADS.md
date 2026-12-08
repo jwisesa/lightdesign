@@ -7,6 +7,14 @@
 | NANLITE_Catalogue_202605_EN.pdf | https://cdn-aliyun.nanlite.com/release/1784539206097-287704-112412124152153530517-202605_NANLITE%E4%BA%A7%E5%93%81%E5%86%8C_A4_%E8%8B%B1%E6%96%87%E9%98%85%E8%AF%BB%E7%89%88_%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf | 37729875 | 2026-12-08 |
 | NANLUX_Catalogue_202608_EN.pdf | https://cdn-aliyun.nanlux.com/release/1788754151513-770031-113388364096412-20260807_NANLUX%E4%BA%A7%E5%93%81%E5%86%8C%EF%BC%88202608-1%EF%BC%89_A4_%E8%8B%B1%E6%96%87-%E3%80%90%E4%B8%8D%E5%8F%AF%E7%BC%96%E8%BE%91RGB%E3%80%91%E9%98%85%E8%AF%BB%E7%89%88-%E5%8E%8B%E7%BC%A9.pdf | 41417182 | 2026-12-08 |
 | Aputure_LS_C300d_II_Product_Manual_EN.pdf | https://docs.aputure.com/hubfs/Knowledge%20Base/Aputure/LS%20300d%20II/All%20files/LS-C300d-II_Product_Manual_EN.pdf | 3222496 | 2026-12-08 |
+| arri-m-series-tech-specs-poster-data.pdf | https://www.arri.com/resource/blob/66428/82215f110b6ff75f7b335efd4f7d7bb9/arri-m-series-tech-specs-poster-data.pdf | 880735 | 2026-12-09 |
+| arri-d-series-overview-poster-feb2023-data.pdf | https://www.arri.com/resource/blob/324514/88bf4800bc0e0e7c16c9a25130d06eff/arri-d-series-overview-poster-feb2023-data.pdf | 531355 | 2026-12-09 |
+| arri-emeai-product-catalog-2024-en-v1-0-data.pdf | https://www.arri.com/resource/blob/250174/3c2bf609493eb7f69ae32039e2880efb/arri-emeai-product-catalog-2024-en-v1-0-data.pdf | 11762095 | 2026-12-09 |
+| arri-true-blue-t-series-overview-poster-en-data.pdf | https://www.arri.com/resource/blob/188694/692617161e46dc658c9fb44e7ec6ab2b/arri-true-blue-t-series-overview-poster-en-data.pdf | 438988 | 2026-12-09 |
+| arri-st-st-theater-overview-poster-en-march2023-data.pdf | https://www.arri.com/resource/blob/324506/eae2dda37eb5ebe5fe859f553d37c2d4/arri-st-st-theater-overview-poster-en-march2023-data.pdf | 480274 | 2026-12-09 |
+| arrilite-plus-overview-poster-en-data.pdf | https://www.arri.com/resource/blob/188696/993588d692e352bc1ae2da3210e4c003/arrilite-plus-overview-poster-en-data.pdf | 268675 | 2026-12-09 |
+| 80-0024378-arri-skypanel-technical-specifications-poster-en-data.pdf | https://www.arri.com/resource/blob/83696/264ddcb2768afdc3c19957873574acd0/80-0024378-arri-skypanel-technical-specifications-poster-en-data.pdf | 504336 | 2026-12-09 |
+| arri-skypanel-photometrics-overview-data.pdf | https://www.arri.com/resource/blob/241788/02c92695933016dd0c957f4c24c5e743/arri-skypanel-photometrics-overview-data.pdf | 1179127 | 2026-12-09 |
 
 # Poly Haven models (data/props_src/ and data/props/, gitignored)
 

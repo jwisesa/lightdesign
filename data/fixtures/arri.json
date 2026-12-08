@@ -188,7 +188,22 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 241,
+    "distance_m": 5,
+    "modifier": "Standard Diffusion",
+    "cct": 3200,
+    "beam_deg": 105
+   },
+   {
+    "lux": 282,
+    "distance_m": 5,
+    "modifier": "Standard Diffusion",
+    "cct": 5600,
+    "beam_deg": 105
+   }
+  ],
   "size_mm": [
    426,
    507,
@@ -196,10 +211,10 @@
   ],
   "mount": "16/28 mm combo pin",
   "status": "current",
-  "source_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/tech-data-downloads",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Official ARRI web page (no page number). No lux figure on the page; beam 105 deg. Watts is maximum. Size HxWxL excl. pin (manual yoke)."
+  "source_url": "https://www.arri.com/resource/blob/83696/264ddcb2768afdc3c19957873574acd0/80-0024378-arri-skypanel-technical-specifications-poster-en-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI SkyPanel technical data poster (Feb 2025), p.1; matches Generation 2 in https://www.arri.com/resource/blob/241788/02c92695933016dd0c957f4c24c5e743/arri-skypanel-photometrics-overview-data.pdf p.6. Poster beam 105 deg. CRI avg >95. Watts is maximum. Size from https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/tech-data-downloads (2026-12-08), HxWxL excl. pin."
  },
  {
   "id": "arri-skypanel-s120-c",
@@ -213,7 +228,22 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 604,
+    "distance_m": 5,
+    "modifier": "Standard Diffusion",
+    "cct": 3200,
+    "beam_deg": 105
+   },
+   {
+    "lux": 560,
+    "distance_m": 5,
+    "modifier": "Standard Diffusion",
+    "cct": 5600,
+    "beam_deg": 105
+   }
+  ],
   "size_mm": [
    473,
    1467,
@@ -221,10 +251,10 @@
   ],
   "mount": "28 mm junior pin",
   "status": "current",
-  "source_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/tech-data-downloads",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Official ARRI web page (no page number). No lux figure on the page; beam 105 deg. Watts is maximum. Size HxWxL excl. pin (manual yoke)."
+  "source_url": "https://www.arri.com/resource/blob/83696/264ddcb2768afdc3c19957873574acd0/80-0024378-arri-skypanel-technical-specifications-poster-en-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI SkyPanel technical data poster (Feb 2025), p.1; matches Generation 2 in https://www.arri.com/resource/blob/241788/02c92695933016dd0c957f4c24c5e743/arri-skypanel-photometrics-overview-data.pdf p.6. Poster beam 105 deg. CRI avg >95. Watts is maximum. Size from https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/tech-data-downloads (2026-12-08), HxWxL excl. pin."
  },
  {
   "id": "arri-skypanel-s360-c",
@@ -238,7 +268,22 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2116,
+    "distance_m": 5,
+    "modifier": "Standard Diffusion",
+    "cct": 3200,
+    "beam_deg": 105
+   },
+   {
+    "lux": 2320,
+    "distance_m": 5,
+    "modifier": "Standard Diffusion",
+    "cct": 5600,
+    "beam_deg": 105
+   }
+  ],
   "size_mm": [
    1122,
    1594,
@@ -246,10 +291,10 @@
   ],
   "mount": "28 mm junior pin",
   "status": "current",
-  "source_url": "https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/tech-data-downloads",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Official ARRI web page (no page number). No lux figure on the page; beam 105 deg. Watts is maximum. Size HxWxL excl. pin (manual yoke)."
+  "source_url": "https://www.arri.com/resource/blob/83696/264ddcb2768afdc3c19957873574acd0/80-0024378-arri-skypanel-technical-specifications-poster-en-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI SkyPanel technical data poster (Feb 2025), p.1; matches Generation 2 in https://www.arri.com/resource/blob/241788/02c92695933016dd0c957f4c24c5e743/arri-skypanel-photometrics-overview-data.pdf p.6. Poster beam 105 deg. CRI avg >95. Watts is maximum. Size from https://www.arri.com/en/lighting/led-panel-lights/skypanel-classic/tech-data-downloads (2026-12-08), HxWxL excl. pin."
  },
  {
   "id": "arri-l5-c-plus",
@@ -363,5 +408,884 @@
   "accessed": "2026-12-08",
   "confidence": "missing",
   "source_note": "Official ARRI web page (no page number). No lux figure on the page. Size without optics."
+ },
+ {
+  "id": "arri-m8",
+  "brand": "ARRI",
+  "line": "M-Series",
+  "model": "M8",
+  "kind": "open face",
+  "watts": 800,
+  "cct": [
+   6000,
+   6000
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 16200,
+    "distance_m": 5,
+    "modifier": "spot",
+    "cct": 6000,
+    "beam_deg": 15
+   },
+   {
+    "lux": 3020,
+    "distance_m": 5,
+    "modifier": "medium",
+    "cct": 6000,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1600,
+    "distance_m": 5,
+    "modifier": "flood",
+    "cct": 6000,
+    "beam_deg": 60
+   }
+  ],
+  "size_mm": [
+   350,
+   476,
+   319
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/66428/82215f110b6ff75f7b335efd4f7d7bb9/arri-m-series-tech-specs-poster-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/daylight/m-series/m8 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 8.4 kg. Daylight HMI; watts is the highest lamp rating listed."
+ },
+ {
+  "id": "arri-m18",
+  "brand": "ARRI",
+  "line": "M-Series",
+  "model": "M18",
+  "kind": "open face",
+  "watts": 1800,
+  "cct": [
+   6000,
+   6000
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 22950,
+    "distance_m": 7,
+    "modifier": "spot",
+    "cct": 6000,
+    "beam_deg": 15
+   },
+   {
+    "lux": 4325,
+    "distance_m": 7,
+    "modifier": "medium",
+    "cct": 6000,
+    "beam_deg": 40
+   },
+   {
+    "lux": 2245,
+    "distance_m": 7,
+    "modifier": "flood",
+    "cct": 6000,
+    "beam_deg": 58
+   }
+  ],
+  "size_mm": [
+   388,
+   543,
+   412
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/66428/82215f110b6ff75f7b335efd4f7d7bb9/arri-m-series-tech-specs-poster-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/daylight/m-series/m18 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 11.5 kg. Daylight HMI; watts is the highest lamp rating listed."
+ },
+ {
+  "id": "arri-m40",
+  "brand": "ARRI",
+  "line": "M-Series",
+  "model": "M40",
+  "kind": "open face",
+  "watts": 4000,
+  "cct": [
+   6000,
+   6000
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 40300,
+    "distance_m": 7,
+    "modifier": "spot",
+    "cct": 6000,
+    "beam_deg": 18
+   },
+   {
+    "lux": 13500,
+    "distance_m": 7,
+    "modifier": "medium",
+    "cct": 6000,
+    "beam_deg": 30
+   },
+   {
+    "lux": 5000,
+    "distance_m": 7,
+    "modifier": "flood",
+    "cct": 6000,
+    "beam_deg": 52
+   }
+  ],
+  "size_mm": [
+   505,
+   724,
+   524
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/66428/82215f110b6ff75f7b335efd4f7d7bb9/arri-m-series-tech-specs-poster-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/daylight/m-series/m40 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 20 kg. Daylight HMI; watts is the highest lamp rating listed."
+ },
+ {
+  "id": "arri-m90",
+  "brand": "ARRI",
+  "line": "M-Series",
+  "model": "M90",
+  "kind": "open face",
+  "watts": 9000,
+  "cct": [
+   6000,
+   6000
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 51000,
+    "distance_m": 10,
+    "modifier": "spot",
+    "cct": 6000,
+    "beam_deg": 15
+   },
+   {
+    "lux": 14450,
+    "distance_m": 10,
+    "modifier": "medium",
+    "cct": 6000,
+    "beam_deg": 30
+   },
+   {
+    "lux": 7590,
+    "distance_m": 10,
+    "modifier": "flood",
+    "cct": 6000,
+    "beam_deg": 49
+   }
+  ],
+  "size_mm": [
+   713,
+   832,
+   720
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/66428/82215f110b6ff75f7b335efd4f7d7bb9/arri-m-series-tech-specs-poster-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/daylight/m-series/m90 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 40 kg. Daylight HMI; watts is the highest lamp rating listed."
+ },
+ {
+  "id": "arri-arrimax-18-12",
+  "brand": "ARRI",
+  "line": "M-Series",
+  "model": "ARRIMAX 18/12",
+  "kind": "open face",
+  "watts": 18000,
+  "cct": [
+   5600,
+   5600
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 55300,
+    "distance_m": 15,
+    "modifier": "spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 5700,
+    "distance_m": 15,
+    "modifier": "flood",
+    "cct": 5600,
+    "beam_deg": 50
+   }
+  ],
+  "size_mm": [
+   784,
+   1051,
+   942
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/66428/82215f110b6ff75f7b335efd4f7d7bb9/arri-m-series-tech-specs-poster-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/daylight/m-series/arrimax-18-12 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 70 kg. Daylight HMI; watts is the highest lamp rating listed."
+ },
+ {
+  "id": "arri-true-blue-d5",
+  "brand": "ARRI",
+  "line": "True Blue D",
+  "model": "True Blue D5",
+  "kind": "fresnel",
+  "watts": 575,
+  "cct": [
+   6000,
+   6000
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 6561,
+    "distance_m": 7,
+    "modifier": "spot",
+    "cct": 6000,
+    "beam_deg": 6
+   },
+   {
+    "lux": 1414,
+    "distance_m": 7,
+    "modifier": "medium",
+    "cct": 6000,
+    "beam_deg": 30
+   },
+   {
+    "lux": 591,
+    "distance_m": 7,
+    "modifier": "flood",
+    "cct": 6000,
+    "beam_deg": 56
+   }
+  ],
+  "size_mm": [
+   327,
+   378,
+   223
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/324514/88bf4800bc0e0e7c16c9a25130d06eff/arri-d-series-overview-poster-feb2023-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/daylight/true-blue-d/d5 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 5.9 kg."
+ },
+ {
+  "id": "arri-true-blue-d12",
+  "brand": "ARRI",
+  "line": "True Blue D",
+  "model": "True Blue D12",
+  "kind": "fresnel",
+  "watts": 1200,
+  "cct": [
+   6000,
+   6000
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 7315,
+    "distance_m": 9,
+    "modifier": "spot",
+    "cct": 6000,
+    "beam_deg": 7.5
+   },
+   {
+    "lux": 1701,
+    "distance_m": 9,
+    "modifier": "medium",
+    "cct": 6000,
+    "beam_deg": 30
+   },
+   {
+    "lux": 864,
+    "distance_m": 9,
+    "modifier": "flood",
+    "cct": 6000,
+    "beam_deg": 50
+   }
+  ],
+  "size_mm": [
+   361,
+   578,
+   345
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/324514/88bf4800bc0e0e7c16c9a25130d06eff/arri-d-series-overview-poster-feb2023-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/daylight/true-blue-d/d12 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 9.4 kg."
+ },
+ {
+  "id": "arri-true-blue-d25",
+  "brand": "ARRI",
+  "line": "True Blue D",
+  "model": "True Blue D25",
+  "kind": "fresnel",
+  "watts": 2500,
+  "cct": [
+   6000,
+   6000
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 11269,
+    "distance_m": 12,
+    "modifier": "spot",
+    "cct": 6000,
+    "beam_deg": 6
+   },
+   {
+    "lux": 1924,
+    "distance_m": 12,
+    "modifier": "medium",
+    "cct": 6000,
+    "beam_deg": 30
+   },
+   {
+    "lux": 852,
+    "distance_m": 12,
+    "modifier": "flood",
+    "cct": 6000,
+    "beam_deg": 59
+   }
+  ],
+  "size_mm": [
+   475,
+   671,
+   400
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/324514/88bf4800bc0e0e7c16c9a25130d06eff/arri-d-series-overview-poster-feb2023-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/daylight/true-blue-d/d25 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 15.5 kg."
+ },
+ {
+  "id": "arri-true-blue-d40",
+  "brand": "ARRI",
+  "line": "True Blue D",
+  "model": "True Blue D40",
+  "kind": "fresnel",
+  "watts": 4000,
+  "cct": [
+   6000,
+   6000
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 7717,
+    "distance_m": 16,
+    "modifier": "spot",
+    "cct": 6000,
+    "beam_deg": 6.5
+   },
+   {
+    "lux": 1766,
+    "distance_m": 16,
+    "modifier": "medium",
+    "cct": 6000,
+    "beam_deg": 30
+   },
+   {
+    "lux": 760,
+    "distance_m": 16,
+    "modifier": "flood",
+    "cct": 6000,
+    "beam_deg": 61
+   }
+  ],
+  "size_mm": [
+   544,
+   752,
+   403
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/324514/88bf4800bc0e0e7c16c9a25130d06eff/arri-d-series-overview-poster-feb2023-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/daylight/true-blue-d/d40 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 18 kg."
+ },
+ {
+  "id": "arri-true-blue-t1",
+  "brand": "ARRI",
+  "line": "True Blue T",
+  "model": "True Blue T1",
+  "kind": "fresnel",
+  "watts": 1000,
+  "cct": [
+   3200,
+   3200
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 5836,
+    "distance_m": 5,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 7.7
+   },
+   {
+    "lux": 1436,
+    "distance_m": 5,
+    "modifier": "medium",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 680,
+    "distance_m": 5,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 53
+   }
+  ],
+  "size_mm": [
+   321,
+   358,
+   223
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/188694/692617161e46dc658c9fb44e7ec6ab2b/arri-true-blue-t-series-overview-poster-en-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-t/t1 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 4.8 kg. Manual version."
+ },
+ {
+  "id": "arri-true-blue-t2",
+  "brand": "ARRI",
+  "line": "True Blue T",
+  "model": "True Blue T2",
+  "kind": "fresnel",
+  "watts": 2000,
+  "cct": [
+   3200,
+   3200
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 7776,
+    "distance_m": 5,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 12.7
+   },
+   {
+    "lux": 3084,
+    "distance_m": 5,
+    "modifier": "medium",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 1300,
+    "distance_m": 5,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 60
+   }
+  ],
+  "size_mm": [
+   374,
+   416,
+   325
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/188694/692617161e46dc658c9fb44e7ec6ab2b/arri-true-blue-t-series-overview-poster-en-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-t/t2 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 7.1 kg. Manual version."
+ },
+ {
+  "id": "arri-true-blue-t5",
+  "brand": "ARRI",
+  "line": "True Blue T",
+  "model": "True Blue T5",
+  "kind": "fresnel",
+  "watts": 5000,
+  "cct": [
+   3200,
+   3200
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 14920,
+    "distance_m": 5,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 15.5
+   },
+   {
+    "lux": 7984,
+    "distance_m": 5,
+    "modifier": "medium",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 4632,
+    "distance_m": 5,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 50.6
+   }
+  ],
+  "size_mm": [
+   464,
+   540,
+   390
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/188694/692617161e46dc658c9fb44e7ec6ab2b/arri-true-blue-t-series-overview-poster-en-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-t/t5 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 12 kg. Manual version."
+ },
+ {
+  "id": "arri-true-blue-st1",
+  "brand": "ARRI",
+  "line": "True Blue ST",
+  "model": "True Blue ST1",
+  "kind": "fresnel",
+  "watts": 1000,
+  "cct": [
+   3200,
+   3200
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 5988,
+    "distance_m": 5,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 8.4
+   },
+   {
+    "lux": 1560,
+    "distance_m": 5,
+    "modifier": "medium",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 732,
+    "distance_m": 5,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 53
+   }
+  ],
+  "size_mm": [
+   374,
+   416,
+   326
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/324506/eae2dda37eb5ebe5fe859f553d37c2d4/arri-st-st-theater-overview-poster-en-march2023-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-st/true-blue-st1 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 6.5 kg. Manual version; watts is the highest lamp rating listed."
+ },
+ {
+  "id": "arri-true-blue-st2-3",
+  "brand": "ARRI",
+  "line": "True Blue ST",
+  "model": "True Blue ST2/3",
+  "kind": "fresnel",
+  "watts": 3000,
+  "cct": [
+   3200,
+   3200
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 14924,
+    "distance_m": 5,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 9.4
+   },
+   {
+    "lux": 3324,
+    "distance_m": 5,
+    "modifier": "medium",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 1636,
+    "distance_m": 5,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 55.1
+   }
+  ],
+  "size_mm": [
+   464,
+   540,
+   390
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/324506/eae2dda37eb5ebe5fe859f553d37c2d4/arri-st-st-theater-overview-poster-en-march2023-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-st/true-blue-st2-3 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 10.5 kg. Manual version; watts is the highest lamp rating listed."
+ },
+ {
+  "id": "arri-true-blue-st5",
+  "brand": "ARRI",
+  "line": "True Blue ST",
+  "model": "True Blue ST5",
+  "kind": "fresnel",
+  "watts": 5000,
+  "cct": [
+   3200,
+   3200
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 9394,
+    "distance_m": 7,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 13.2
+   },
+   {
+    "lux": 3582,
+    "distance_m": 7,
+    "modifier": "medium",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 1892,
+    "distance_m": 7,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 57.5
+   }
+  ],
+  "size_mm": [
+   545,
+   619,
+   403
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/324506/eae2dda37eb5ebe5fe859f553d37c2d4/arri-st-st-theater-overview-poster-en-march2023-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-st/true-blue-st5 (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 13.5 kg. Manual version; watts is the highest lamp rating listed."
+ },
+ {
+  "id": "arri-true-blue-st1-2-theatre",
+  "brand": "ARRI",
+  "line": "True Blue ST",
+  "model": "True Blue ST1/2 Theater",
+  "kind": "fresnel",
+  "watts": 2000,
+  "cct": [
+   3200,
+   3200
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 4940,
+    "distance_m": 5,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 11
+   },
+   {
+    "lux": 1590,
+    "distance_m": 5,
+    "modifier": "medium",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 749,
+    "distance_m": 5,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 55
+   }
+  ],
+  "size_mm": [
+   374,
+   416,
+   314
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/324506/eae2dda37eb5ebe5fe859f553d37c2d4/arri-st-st-theater-overview-poster-en-march2023-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-st-theatre/true-blue-st1-2-theatre (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 8 kg. Manual version; watts is the highest lamp rating listed."
+ },
+ {
+  "id": "arri-true-blue-st5-theatre",
+  "brand": "ARRI",
+  "line": "True Blue ST",
+  "model": "True Blue ST5 Theater",
+  "kind": "fresnel",
+  "watts": 5000,
+  "cct": [
+   3200,
+   3200
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 10332,
+    "distance_m": 7,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 12
+   },
+   {
+    "lux": 3888,
+    "distance_m": 7,
+    "modifier": "medium",
+    "cct": 3200,
+    "beam_deg": 29
+   },
+   {
+    "lux": 1510,
+    "distance_m": 7,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 61
+   }
+  ],
+  "size_mm": [
+   541,
+   620,
+   440
+  ],
+  "mount": "28 mm spigot",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/324506/eae2dda37eb5ebe5fe859f553d37c2d4/arri-st-st-theater-overview-poster-en-march2023-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/tungsten/true-blue-st-theatre/true-blue-st5-theatre (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 22 kg. Manual version; watts is the highest lamp rating listed."
+ },
+ {
+  "id": "arri-arrilite-750-plus",
+  "brand": "ARRI",
+  "line": "ARRILITE Plus",
+  "model": "ARRILITE 750 Plus",
+  "kind": "open face",
+  "watts": 750,
+  "cct": [
+   3200,
+   3200
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 1881,
+    "distance_m": 4,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 18
+   },
+   {
+    "lux": 494,
+    "distance_m": 4,
+    "modifier": "medium",
+    "cct": 3200,
+    "beam_deg": 30
+   },
+   {
+    "lux": 269,
+    "distance_m": 4,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 66
+   }
+  ],
+  "size_mm": [
+   230,
+   230,
+   233
+  ],
+  "mount": "16 mm socket",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/188696/993588d692e352bc1ae2da3210e4c003/arrilite-plus-overview-poster-en-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arrilite-plus/arrilite-750-plus (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 2.2 kg."
+ },
+ {
+  "id": "arri-arrilite-2000-plus",
+  "brand": "ARRI",
+  "line": "ARRILITE Plus",
+  "model": "ARRILITE 2000 Plus",
+  "kind": "open face",
+  "watts": 2000,
+  "cct": [
+   3200,
+   3200
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 3715,
+    "distance_m": 6,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": 20
+   },
+   {
+    "lux": 764,
+    "distance_m": 6,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": 53
+   }
+  ],
+  "size_mm": [
+   355,
+   376,
+   241
+  ],
+  "mount": "16 mm socket",
+  "status": "current",
+  "source_url": "https://www.arri.com/resource/blob/188696/993588d692e352bc1ae2da3210e4c003/arrilite-plus-overview-poster-en-data.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official ARRI technical data poster, p.1. CCT (also applied to the lux rows) from https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arrilite-plus/arrilite-2000-plus (2026-12-09); the poster does not print a CCT for the lux table. Size W x H x L incl. flange. Weight approx. 3.8 kg."
  }
 ]
