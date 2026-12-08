@@ -80,7 +80,14 @@ final class Bounce {
     /// Returns true if the shadow maps were rendered.
     @discardableResult
     func update(room: Room, key newKey: BounceKey?, draws: [Draw], lights: MTLBuffer, lightCount: Int,
-                maps: MTLTexture, full: Bool, encodeShadows: (MTLCommandBuffer) -> Bool) -> Bool {
+                maps: MTLTexture, full: Bool, hold: Bool = false, encodeShadows: (MTLCommandBuffer) -> Bool) -> Bool {
+        // Hold the last solution while dragging, as long as it still lines up: same room shell, same vertices.
+        let vertexCount = draws.reduce(0) { $0 + ($1.item.receivesBounce ? $1.item.mesh.positions.count : 0) }
+        if hold, let indirect, indirect.length == max(1, vertexCount) * 16,
+           key?.room.width == room.width, key?.room.depth == room.depth, key?.room.height == room.height {
+            converged = true
+            return false
+        }
         let dirty = newKey == nil || newKey != key || indirect == nil
         if !dirty && converged { return false }
 

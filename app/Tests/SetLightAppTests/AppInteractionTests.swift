@@ -83,4 +83,28 @@ final class FakeDrag: NSObject, NSDraggingInfo {
         model.undo()
         #expect(model.document.character.position == before)
     }
+
+    /// The third eye's own mouse handlers: nothing reaches the document until release, then one undo step.
+    @Test func gizmoDragCommitsOnReleaseAsOneStep() async throws {
+        let model = makeModel()
+        let id = try #require(model.document.lights.first?.id)
+        model.selection = .light(id)
+        let w = try await host(ThirdEyeView(model: model), width: 1100, height: 800)
+        defer { w.orderOut(nil) }
+        let eye = try #require(views(w.contentView!).compactMap { $0 as? ViewportView }.first)
+        let size = eye.bounds.size
+        let before = model.document
+        let m = ViewMath.orbit(before.orbit, aspect: size.width / size.height)
+        let o = before.lights[0].position
+        let length = 80 * ViewMath.metresPerPoint(at: o, view: m.view, proj: m.proj, size: size)
+        let tip = try #require(ViewMath.project(o + SIMD3(length, 0, 0), view: m.view, proj: m.proj, size: size))
+        eye.onDown?(tip, 0, [])
+        for i in 1...5 { eye.onDrag?(CGSize(width: 8, height: 0), CGPoint(x: tip.x + Double(i) * 8, y: tip.y), []) }
+        #expect(model.document == before && model.interacting)
+        #expect(model.shown.lights[0].position != o)
+        _ = eye.onUp?(CGPoint(x: tip.x + 40, y: tip.y))
+        #expect(model.live == nil && !model.interacting && model.document.lights[0].position != o)
+        model.undo()
+        #expect(model.document == before && !model.canUndo)
+    }
 }

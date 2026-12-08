@@ -13,7 +13,7 @@ struct MonitorView: View {
         let warning = model.catalog.coverageWarning(model.document.camera)
         ZStack {
                 Theme.viewportSurround
-                MetalView(model: model, kind: .monitor, document: model.document, hidden: model.monitorHidden)
+                MetalView(model: model, kind: .monitor, document: model.shown, interacting: model.interacting, hidden: model.monitorHidden)
                     .overlay { guides(imageAspect: aspect) }
                     .aspectRatio(aspect, contentMode: .fit)
                     .accessibilityLabel("Camera monitor")

@@ -51,6 +51,9 @@ public struct Gizmos: Equatable, Sendable {
 @MainActor
 public final class Renderer {
     public var gizmos = Gizmos.all
+    /// Set while the user drags: keep the last bounce and board light instead of solving them again each frame
+    /// (both wait for the GPU on the main thread). The first frame with this off brings them up to date.
+    public var deferBounce = false
     private let device: MTLDevice
     private let queue: MTLCommandQueue
     private let scenePipelines: [MTLRenderPipelineState]   // without and with nets
@@ -414,7 +417,7 @@ public final class Renderer {
         bounce.nets = netBuffer
         netCount = nets.count
         bounce.hasNets = netCount > 0
-        emitters = gripEmitters(input, source, draws)
+        emitters = gripEmitters(input, source, draws, full: full)
         var lights = Self.uniforms(source + emitters, nets: netCount)
         let lightCount = lights.count
         if lights.isEmpty {   // the binding must exist even when the count is 0
@@ -425,7 +428,7 @@ public final class Renderer {
         var shadowed = false
         if let room = input.room {
             shadowed = bounce.update(room: room, key: input.bounceKey, draws: draws, lights: lightBuffer, lightCount: lightCount,
-                                     maps: shadows.texture, full: full) { encodeShadows(lights, draws, $0) }
+                                     maps: shadows.texture, full: full, hold: deferBounce && !full) { encodeShadows(lights, draws, $0) }
         } else {
             bounce.disable()
         }
@@ -532,10 +535,11 @@ public final class Renderer {
 
     /// What the boards and frames re-emit, from the direct light on 2x2 points of each face.
     /// Solved in this frame, twice when there are several, so a book light (board through frame) works.
-    private func gripEmitters(_ input: FrameInput, _ source: [RenderLight], _ draws: [Draw]) -> [RenderLight] {
+    private func gripEmitters(_ input: FrameInput, _ source: [RenderLight], _ draws: [Draw], full: Bool) -> [RenderLight] {
         let active = input.grips.filter { switch $0.effect { case .board, .frame: true; default: false } }
         guard !active.isEmpty, !source.isEmpty else { gripLight = nil; return [] }
         if let key = input.bounceKey, let cached = gripLight, cached.key == key { return cached.emitters }
+        if deferBounce, !full, let cached = gripLight { return cached.emitters }
         // both faces of every grip; samples sit 2 mm off the face so a grip never shadows its own input
         let sides: [(grip: GripSurface, side: Float)] = active.flatMap { [($0, Float(1)), ($0, Float(-1))] }
         let patches = sides.map { g, side in

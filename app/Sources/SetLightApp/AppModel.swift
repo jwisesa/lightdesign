@@ -27,9 +27,26 @@ final class AppModel {
     let rendererError: String?
 
     var document: SceneDocument {
-        didSet { if !restoring { history.record(oldValue, document, at: Date.timeIntervalSinceReferenceDate) } }
+        didSet {
+            if !restoring {
+                history.record(oldValue, document, at: Date.timeIntervalSinceReferenceDate)
+                updateUndoState()
+            }
+        }
     }
-    private var history = UndoHistory()
+    /// A viewport drag in progress. Only the two viewports read it (`shown`), so the sidebar, inspector,
+    /// schedule and toolbar are not rebuilt on every mouse event. Committed to `document` on release.
+    var live: SceneDocument?
+    var liveOrbit: OrbitState?
+    var shown: SceneDocument {
+        var s = live ?? document
+        if let liveOrbit { s.orbit = liveOrbit }
+        return s
+    }
+    /// A drag is held (viewport, slider or number field): bounce light waits for the release.
+    private(set) var interacting = false
+    @ObservationIgnored private var orbitCommit: Task<Void, Never>?
+    @ObservationIgnored private var history = UndoHistory()
     @ObservationIgnored private var restoring = false
     private var savedDocument: SceneDocument
     private(set) var fileURL: URL?
@@ -141,6 +158,8 @@ final class AppModel {
         document = scene
         restoring = false
         history = UndoHistory()
+        updateUndoState()
+        (live, liveOrbit) = (nil, nil)
         savedDocument = scene
         fileURL = url
         selection = .camera
@@ -251,10 +270,37 @@ final class AppModel {
     // MARK: Undo
 
     /// A drag in progress: all its changes become one undo step.
-    func editGesture(_ active: Bool) { history.hold(active) }
+    func editGesture(_ active: Bool) {
+        history.hold(active)
+        interacting = active
+        updateUndoState()
+    }
 
-    var canUndo: Bool { !history.undo.isEmpty }
-    var canRedo: Bool { !history.redo.isEmpty }
+    // stored, and written only on change: the toolbar must not rebuild on every edit
+    private(set) var canUndo = false
+    private(set) var canRedo = false
+    private func updateUndoState() {
+        if canUndo != !history.undo.isEmpty { canUndo.toggle() }
+        if canRedo != !history.redo.isEmpty { canRedo.toggle() }
+    }
+
+    /// Puts the dragged scene and view into the document.
+    func commitLive() {
+        orbitCommit?.cancel()
+        if let next = live { live = nil; document = next }
+        if let o = liveOrbit { liveOrbit = nil; document.orbit = o }
+    }
+
+    /// Orbit, pan and zoom. Scrolling has no end event, so it commits after a pause.
+    func navigate(_ orbit: OrbitState, held: Bool) {
+        liveOrbit = orbit
+        orbitCommit?.cancel()
+        guard !held else { return }
+        orbitCommit = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(200))
+            if !Task.isCancelled { self?.commitLive() }
+        }
+    }
 
     /// While text is being edited, ⌘Z belongs to the field editor.
     func undo(redo: Bool = false) {
@@ -267,6 +313,7 @@ final class AppModel {
         restoring = true
         document = next
         restoring = false
+        updateUndoState()
         dropStaleSelection()
     }
 
@@ -281,6 +328,7 @@ final class AppModel {
         history.hold(true)
         change()
         history.hold(false)
+        updateUndoState()
     }
 
     /// Esc during a gizmo drag: back to the start, with no undo entry.
@@ -288,6 +336,9 @@ final class AppModel {
         guard case .gizmo = press?.mode else { return false }
         press?.mode = .done
         activeHandle = nil
+        live = nil
+        interacting = false
+        defer { updateUndoState() }
         if var before = history.cancel() {
             (before.orbit, before.falseColor) = (document.orbit, document.falseColor)
             restoring = true

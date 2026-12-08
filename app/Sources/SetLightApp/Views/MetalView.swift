@@ -10,6 +10,7 @@ final class ViewportView: MTKView, MTKViewDelegate {
     var kind: ViewKind = .monitor
     var scene3D: SceneDocument?
     var gizmos = Gizmos.all
+    var interacting = false
     /// Mouse input for the third eye: button 0 left, 1 right, 2 other.
     var onDown: ((CGPoint, Int, NSEvent.ModifierFlags) -> Void)?
     var onDrag: ((CGSize, CGPoint, NSEvent.ModifierFlags) -> Void)?
@@ -79,6 +80,7 @@ final class ViewportView: MTKView, MTKViewDelegate {
               let pass = currentRenderPassDescriptor, let drawable = currentDrawable,
               let buffer = queue?.makeCommandBuffer() else { return }
         renderer.gizmos = gizmos
+        renderer.deferBounce = interacting
         renderer.draw(scene3D, model.catalog, view: kind, into: pass, size: drawableSize, commandBuffer: buffer)
         buffer.present(drawable)
         buffer.commit()
@@ -104,6 +106,7 @@ struct MetalView: NSViewRepresentable {
     let kind: ViewKind
     /// Passed by value so SwiftUI calls `updateNSView` whenever the scene changes.
     let document: SceneDocument
+    var interacting = false
     var gizmos = Gizmos.all
     /// Hidden keeps the view and its state but neither draws nor takes events.
     var hidden = false
@@ -125,6 +128,7 @@ struct MetalView: NSViewRepresentable {
     func updateNSView(_ view: ViewportView, context: Context) {
         view.scene3D = document
         view.gizmos = gizmos
+        view.interacting = interacting
         configure(view)
         view.isHidden = hidden
         view.needsDisplay = true

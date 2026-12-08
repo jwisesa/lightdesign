@@ -20,12 +20,12 @@ struct ThirdEyeView: View {
             let size = geo.size
             let compact = size.width < 600   // in the dock or floating: picture only
             ZStack(alignment: .topLeading) {
-                MetalView(model: model, kind: .thirdEye, document: model.document, gizmos: gizmos) { view in
+                MetalView(model: model, kind: .thirdEye, document: model.shown, interacting: model.interacting, gizmos: gizmos) { view in
                     view.onDown = { down($0, $1, $2, size) }
                     view.onDrag = { dragged($0, $1, $2, size) }
                     view.onUp = { up($0, size) }
                     view.onScroll = { scroll($0, precise: $1, $2, $3, size) }
-                    view.onZoom = { model.document.orbit = Navigate.zoom(model.document.orbit, by: $0, at: $1, size: size) }
+                    view.onZoom = { model.navigate(Navigate.zoom(model.shown.orbit, by: $0, at: $1, size: size), held: false) }
                 }
                 .accessibilityLabel("Third eye. Arrow keys move the selection.")
                 cameraPath(size)
@@ -70,7 +70,7 @@ struct ThirdEyeView: View {
     }
 
     private func matrices(_ size: CGSize) -> (view: simd_float4x4, proj: simd_float4x4) {
-        ViewMath.orbit(model.document.orbit, aspect: size.width / max(size.height, 1))
+        ViewMath.orbit(model.shown.orbit, aspect: size.width / max(size.height, 1))
     }
 
     private func screen(_ p: SIMD3<Double>, _ size: CGSize) -> CGPoint? {
@@ -85,13 +85,14 @@ struct ThirdEyeView: View {
 
     /// Screen polylines of the current tool's handles, about 80 pt long at any distance.
     private func handleLines(_ size: CGSize) -> [(GizmoHandle, [CGPoint])] {
-        guard let selection = model.selection, !model.document.isHidden(selection),
-              let origin = Gizmo.origin(selection, model.document) else { return [] }
+        let doc = model.shown
+        guard let selection = model.selection, !doc.isHidden(selection),
+              let origin = Gizmo.origin(selection, doc) else { return [] }
         let m = matrices(size)
         let length = 80 * ViewMath.metresPerPoint(at: origin, view: m.view, proj: m.proj, size: size)
         if model.tool == .scale, selection.isProp, model.selectedProp?.isImport != true { return [] }   // furniture is real size
         return Gizmo.handles(model.tool, selection).map { handle in
-            (handle, Gizmo.outline(handle, selection, model.document, length: length).compactMap { screen($0, size) })
+            (handle, Gizmo.outline(handle, selection, doc, length: length).compactMap { screen($0, size) })
         }
     }
 
@@ -122,7 +123,7 @@ struct ThirdEyeView: View {
 
     /// The keyed camera move, with a dot per key.
     private func cameraPath(_ size: CGSize) -> some View {
-        let path = model.document.isHidden(.camera) ? (line: [], keys: []) : model.document.cameraPath()
+        let path = model.shown.isHidden(.camera) ? (line: [], keys: []) : model.shown.cameraPath()
         return Canvas { context, _ in
             var line = Path()
             line.addLines(path.line.compactMap { screen($0, size) })
@@ -135,7 +136,7 @@ struct ThirdEyeView: View {
     }
 
     private func labels(_ size: CGSize) -> some View {
-        let s = model.document
+        let s = model.shown
         return ZStack(alignment: .topLeading) {
             Color.clear
             ForEach(s.visibleLights) { light in
@@ -195,6 +196,7 @@ struct ThirdEyeView: View {
     // MARK: Mouse
 
     private func down(_ p: CGPoint, _ button: Int, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
+        model.commitLive()   // a scroll orbit still pending
         var mode = Press.Mode.pending
         model.pause()
         let space = model.spaceDown
@@ -256,11 +258,11 @@ struct ThirdEyeView: View {
             var next = Gizmo.drag(handle, selection, from: from, to: ray(p, size), start: start,
                                   snap: model.snapping != flags.contains(.command), catalog: model.catalog)
             (next.orbit, next.falseColor) = (model.document.orbit, model.document.falseColor)
-            model.document = next
+            model.live = next
         case .orbit:
-            model.document.orbit = Navigate.orbit(model.document.orbit, dx: delta.width, dy: delta.height)
+            model.navigate(Navigate.orbit(model.shown.orbit, dx: delta.width, dy: delta.height), held: true)
         case .pan:
-            model.document.orbit = Navigate.pan(model.document.orbit, dx: delta.width, dy: delta.height, size: size)
+            model.navigate(Navigate.pan(model.shown.orbit, dx: delta.width, dy: delta.height, size: size), held: true)
         case .pending, .done: break
         }
     }
@@ -268,9 +270,11 @@ struct ThirdEyeView: View {
     private func up(_ p: CGPoint, _ size: CGSize) -> NSMenu? {
         guard let press = model.press else { return nil }
         model.press = nil
+        model.commitLive()
         let clicked = hypot(p.x - press.start.x, p.y - press.start.y) <= 3
         switch press.mode {
         case .gizmo:
+            model.commitLive()   // while the gesture is still held: one undo step
             model.editGesture(false)
             model.activeHandle = nil
         case .pending where press.button == 0:
@@ -298,14 +302,15 @@ struct ThirdEyeView: View {
 
     /// Trackpad two-finger scroll orbits (shift pans); a wheel zooms at the cursor.
     private func scroll(_ delta: CGSize, precise: Bool, _ p: CGPoint, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
-        let orbit = model.document.orbit
-        if !precise {
-            model.document.orbit = Navigate.zoom(orbit, by: (delta.height + delta.width) * 0.08, at: p, size: size)
+        let orbit = model.shown.orbit
+        let next = if !precise {
+            Navigate.zoom(orbit, by: (delta.height + delta.width) * 0.08, at: p, size: size)
         } else if flags.contains(.shift) {
-            model.document.orbit = Navigate.pan(orbit, dx: delta.width, dy: delta.height, size: size)
+            Navigate.pan(orbit, dx: delta.width, dy: delta.height, size: size)
         } else {
-            model.document.orbit = Navigate.orbit(orbit, dx: delta.width, dy: delta.height)
+            Navigate.orbit(orbit, dx: delta.width, dy: delta.height)
         }
+        model.navigate(next, held: false)
     }
 }
 

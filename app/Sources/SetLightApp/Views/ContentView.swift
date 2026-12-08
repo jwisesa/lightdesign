@@ -33,7 +33,7 @@ struct ContentView: View {
             }
         }
         .navigationTitle(model.title)
-        .navigationSubtitle(model.hasUnsavedChanges ? "Edited" : "")
+        .modifier(EditedSubtitle(model: model))
         .toolbar {
             ToolbarItemGroup {
                 Picker("Tool", selection: $model.tool) {
@@ -57,8 +57,7 @@ struct ContentView: View {
                     .help("Undo (⌘Z)").disabled(!model.canUndo)
                 Button { model.undo(redo: true) } label: { Label("Redo", systemImage: "arrow.uturn.forward") }
                     .help("Redo (⇧⌘Z)").disabled(!model.canRedo)
-                Toggle(isOn: $model.document.falseColor) { Label("False Color", systemImage: "circle.lefthalf.filled") }
-                    .help("False color (X)")
+                FalseColorToggle(model: model)
                 Button { model.swapped.toggle() } label: { Label("Swap Views", systemImage: "arrow.up.arrow.down") }
                     .help("Swap monitor and third eye (⌥⌘X)")
                 Button { model.showInspector.toggle() } label: { Label("Inspector", systemImage: "sidebar.right") }
@@ -71,7 +70,7 @@ struct ContentView: View {
             case .failure(let error): model.errorMessage = error.localizedDescription
             }
         }
-        .fileExporter(isPresented: $model.showExporter, document: SceneJSON(data: SceneFile.encode(model.document)),
+        .fileExporter(isPresented: $model.showExporter, document: SceneJSON(data: model.showExporter ? SceneFile.encode(model.document) : Data()),
                       contentType: .json, defaultFilename: exportName) { result in
             switch result {
             case .success(let url): model.didExport(to: url)
@@ -87,6 +86,20 @@ struct ContentView: View {
             get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } }
         )) {} message: { Text(model.errorMessage ?? "") }
         .sheet(isPresented: $model.showIssues) { IssuesView(issues: model.catalog.issues) }
+    }
+}
+
+// Their own bodies, so that editing the document does not rebuild the whole window and toolbar.
+private struct EditedSubtitle: ViewModifier {
+    let model: AppModel
+    func body(content: Content) -> some View { content.navigationSubtitle(model.hasUnsavedChanges ? "Edited" : "") }
+}
+
+private struct FalseColorToggle: View {
+    @Bindable var model: AppModel
+    var body: some View {
+        Toggle(isOn: $model.document.falseColor) { Label("False Color", systemImage: "circle.lefthalf.filled") }
+            .help("False color (X)")
     }
 }
 
