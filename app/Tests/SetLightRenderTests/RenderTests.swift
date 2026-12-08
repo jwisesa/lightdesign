@@ -188,6 +188,24 @@ private let W = 640, H = 360
             print("\(view.rawValue) bounce converged \(settle) frames after the drag")
             #expect(r.bounceConverged && settle <= 10)
         }
+        // soft sources: the widest PCSS searches, GGX over 16 sub-emitters on the skin, a light moving
+        if let panel = c.fixtures.first(where: { $0.id == "aputure-nova-ii-1x1" }) {
+            for i in s.lights.indices { s.lights[i].fixtureId = panel.id }
+            let start = Date()
+            for _ in 0..<30 {
+                s.lights[0].position.x -= 0.02
+                let cb = try #require(queue.makeCommandBuffer())
+                r.draw(s, c, view: .monitor, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+                cb.commit()
+                cb.waitUntilCompleted()
+                #expect(cb.error == nil)
+            }
+            let ms = Date().timeIntervalSince(start) * 1000 / 30
+            print("4 soft panels, moving one: \(ms) ms/frame wall")
+            #if !DEBUG
+            #expect(ms <= 33)
+            #endif
+        }
         // exports, each under 500 ms
         let out = FileManager.default.temporaryDirectory.appendingPathComponent("export-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: out) }
@@ -424,6 +442,119 @@ extension RenderTests {
                 #expect(worst <= 33)
                 #endif
             }
+        }
+    }
+}
+
+/// Smooth-normal icosphere, subdivision 1: 80 flat triangles.
+private func icosphere(_ c: SIMD3<Float>, radius: Float, albedo: Float) -> DrawItem {
+    let t = Float((1 + 5.0.squareRoot()) / 2)
+    var v: [SIMD3<Float>] = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
+                             [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map { simd_normalize($0) }
+    let faces: [(Int, Int, Int)] = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2),
+                                    (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5),
+                                    (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
+    var mid: [Int: Int] = [:], idx: [UInt32] = []
+    func m(_ a: Int, _ b: Int) -> Int {
+        let key = min(a, b) * 100 + max(a, b)
+        if let i = mid[key] { return i }
+        v.append(simd_normalize(v[a] + v[b])); mid[key] = v.count - 1
+        return v.count - 1
+    }
+    for (a, b, d) in faces {
+        let ab = m(a, b), bd = m(b, d), da = m(d, a)
+        idx += [a, ab, da, b, bd, ab, d, da, bd, ab, bd, da].map { UInt32($0) }
+    }
+    return DrawItem(mesh: Mesh(positions: v.map { c + $0 * radius }, normals: v, indices: idx),
+                    transform: matrix_identity_float4x4, material: .diffuse(albedo: SIMD3(repeating: albedo)),
+                    views: [.monitor, .thirdEye], castsShadow: true)
+}
+
+extension RenderTests {
+    @Test func shadowTerminator() throws {
+        let r = try makeRenderer()
+        let ball = icosphere([0, 1, 0], radius: 0.5, albedo: 0.5)
+        #expect(ball.mesh.indices.count == 240)
+        let from = SIMD3<Float>(0, 1, 0) + 2 * SIMD3<Float>(sin(70 * .pi / 180), 0, cos(70 * .pi / 180))
+        let cam = rig(position: [0, 1, 5], focus: 4.5, tStop: 22, focal: 85)
+        // the unshadowed render is the analytic smooth Lambert
+        let ref = try render(r, [ball], [spot(at: from, toward: [0, 1, 0], candela: 4000, beam: 30, shadows: false)], cam, name: "terminator_reference")
+        let got = try render(r, [ball], [spot(at: from, toward: [0, 1, 0], candela: 4000, beam: 30)], cam, name: "terminator_after")
+        let peak = ref.map(\.y).max()!
+        var sum: Float = 0, n = 0
+        for i in ref.indices where ref[i].y > 0.05 * peak && ref[i].y < 0.4 * peak {
+            sum += abs(got[i].y - ref[i].y); n += 1
+        }
+        let error = sum / Float(n) / peak
+        print("terminator mean error \(error * 100)% of peak over \(n) px")
+        #expect(n > 500)
+        #expect(error < 0.03)
+    }
+}
+
+extension RenderTests {
+    /// 10-90% width in metres of the shadow an edge at x = 0, 1 m up, casts on the floor from a source 2 m up.
+    private func penumbra(_ r: Renderer, _ light: RenderLight, name: String) throws -> Double {
+        let floor = quad([0, 0, 0], [2, 0, 0], [0, 0, -2], albedo: 0.5)
+        let blocker = quad([-1, 1, 0], [1, 0, 0], [0, 0, -1], albedo: 0.5)
+        let cam = rig(position: [0, 0.8, 1.2], focus: 1.44, tStop: 8, pitch: -33.7, focal: 50)
+        var open = light
+        open.castsShadows = false
+        let lit = try render(r, [floor, blocker], [open], cam, name: "\(name)_open")
+        let got = try render(r, [floor, blocker], [light], cam, name: name)
+        let m = ViewMath.camera(cam, sensor: sensor, aspect: Double(W) / Double(H))
+        func visibility(_ x: Double) -> Double {
+            var sum = 0.0, n = 0.0
+            for k in -10...10 {   // average along the edge to cancel the tap noise
+                guard let q = ViewMath.project([x, 0, Double(k) * 0.01], view: m.view, proj: m.proj, size: CGSize(width: W, height: H)) else { continue }
+                let i = Int(q.y) * W + Int(q.x)
+                sum += Double(got[i].y / lit[i].y); n += 1
+            }
+            return sum / n
+        }
+        func crossing(_ f: Double) -> Double {
+            var x = -0.3
+            while x < 0.3, visibility(x) < f { x += 0.002 }
+            return x
+        }
+        return crossing(0.9) - crossing(0.1)
+    }
+
+    @Test func softShadowWidth() throws {
+        let r = try makeRenderer()
+        var panel = spot(at: [0, 2, 0], toward: [0, 0, 0], candela: 3000, beam: 90)
+        panel.kind = .panel
+        panel.panelSizeM = [0.3, 0.3]
+        let wide = try penumbra(r, panel, name: "penumbra_panel")
+        let narrow = try penumbra(r, spot(at: [0, 2, 0], toward: [0, 0, 0], candela: 3000, beam: 90), name: "penumbra_spot")
+        print("penumbra 10-90%: panel \(wide) m (0.24), spot \(narrow) m (0.08)")
+        #expect(abs(wide - 0.24) <= 0.25 * 0.24)
+        #expect(abs(narrow - 0.08) <= 0.25 * 0.08)
+    }
+
+    @Test func skinSpecularAndWrap() throws {
+        #expect(try #require(MTLCreateSystemDefaultDevice()).supportsShaderBarycentricCoordinates)
+        let r = try makeRenderer()
+        func card(_ surface: Surface, lightAt: SIMD3<Float>) throws -> Float {
+            var q = quad([0, 1, 0], [0.5, 0, 0], [0, 0.5, 0], albedo: 0.35)
+            q.surface = surface
+            let light = spot(at: lightAt, toward: [0, 1, 0], candela: 4000, shadows: false)
+            let px = try render(r, [q], [light], rig(position: [0, 1, 1.5], focus: 1.5), name: "skin_card")
+            return px[(H / 2) * W + W / 2].y
+        }
+        // coaxial: specular over its own diffuse, wrap off (the wrap itself dims normal incidence by 1/(1 + w))
+        let diffuse = try card(.matte, lightAt: [0, 1, 1.5]) * (1 - 0.028)
+        let ratio = (try card(.gloss(roughness: 0.45), lightAt: [0, 1, 1.5]) - diffuse) / diffuse
+        let at60: SIMD3<Float> = [2 * sin(.pi / 3), 1, 2 * cos(.pi / 3)]
+        let skin = try card(.skin, lightAt: at60), lambert = try card(.matte, lightAt: at60)
+        print("specular/diffuse \(ratio) (0.498); at 60 deg skin/Lambert \(skin / lambert)")
+        #expect(abs(ratio - 0.498) <= 0.05 * 0.498)
+        #expect(abs(skin / lambert - 1) <= 0.03)
+        // wrap term under uniform light: 2 pi integral over cos(theta) in [-1, 1] equals Lambert's pi
+        for w in [0.20, 0.08, 0.04] {
+            let steps = 20000, h = 2.0 / Double(steps)
+            let sum = (0..<steps).reduce(0.0) { $0 + Surface.wrapped(-1 + (Double($1) + 0.5) * h, w) * h }
+            #expect(abs(2 * .pi * sum - .pi) <= 0.01 * .pi)
         }
     }
 }

@@ -79,16 +79,17 @@ public enum SceneMeshes {
         for part in modifierParts(attached, headRadius: min(FixtureShape.size(fixture).m.x, FixtureShape.size(fixture).m.y) * 0.5,
                                   headFront: headFront) {
             let mat: Material = switch part.role {
-            case .body: .diffuse(albedo: V3(repeating: 0.06))
-            case .metal: .diffuse(albedo: V3(repeating: 0.3))
+            case .body: .diffuse(albedo: V3(repeating: 0.04))
+            case .metal: .diffuse(albedo: V3(repeating: 0.1))
             case .face: lens
             }
             add(part.mesh.transformed(by: Prim.affine(x: right, y: simd_cross(right, f), z: f, origin: p)), mat, both, shadow: false)
         }
         for part in FixtureShape.parts(fixture) {
             let mat: Material = switch part.role {
-            case .body: .diffuse(albedo: V3(repeating: 0.12))
-            case .metal: .diffuse(albedo: V3(repeating: 0.3))
+            // black powder coat and dark metal (ASSUMED albedos)
+            case .body: .diffuse(albedo: V3(repeating: 0.04))
+            case .metal: .diffuse(albedo: V3(repeating: 0.1))
             case .face: lens
             }
             add(part.mesh.transformed(by: place), mat, both, shadow: false)
@@ -225,6 +226,8 @@ public enum SceneMeshes {
             var i = item(g.mesh.transformed(by: place), .diffuse(albedo: V3(repeating: 1)), both, shadow: true, bounce: true)
             i.maps = SurfaceMaps(albedo: a.folder.appending(path: mat.albedo), normal: mat.normal.map { a.folder.appending(path: $0) },
                                  alpha: mat.alpha)
+            // ASSUMED mask: "head" materials are skin; body textures mix skin and cloth. Hair cards stay matte.
+            i.surface = mat.name.contains("head") ? .skin : mat.alpha ? .matte : .gloss(roughness: 0.6)
             return i
         }
         if let h = a.poses[pose]?.seatHeight.map({ Float($0) * s }), h > 0 {

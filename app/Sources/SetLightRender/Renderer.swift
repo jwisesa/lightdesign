@@ -10,7 +10,7 @@ public enum RendererError: Error { case allocation, gpu(String), export(String) 
 private struct FrameUniforms { var view, viewProj: simd_float4x4; var eye, info: SIMD4<Float> }
 /// Indirect lux on +x, -x, +y, -y, +z, -z.
 struct AmbientCube { var px, nx, py, ny, pz, nz: SIMD4<Float> }
-struct ItemUniforms { var model, normal: simd_float4x4; var color, info: SIMD4<Float>; var cube = AmbientCube(px: .zero, nx: .zero, py: .zero, ny: .zero, pz: .zero, nz: .zero) }
+struct ItemUniforms { var model, normal: simd_float4x4; var color, info: SIMD4<Float>; var shade: SIMD4<Float> = .zero; var cube = AmbientCube(px: .zero, nx: .zero, py: .zero, ny: .zero, pz: .zero, nz: .zero) }
 private struct LightUniforms { var shadowVP: simd_float4x4; var pos, dir, intensity, params, shadow: SIMD4<Float> }
 
 /// A mesh uploaded for drawing.
@@ -87,7 +87,7 @@ public final class Renderer {
         self.device = device
         guard let queue = device.makeCommandQueue() else { throw RendererError.allocation }
         self.queue = queue
-        let library = try device.makeLibrary(source: Shaders.source, options: nil)
+        let library = try Self.library(device)
         let d = MTLRenderPipelineDescriptor()
         d.vertexFunction = library.makeFunction(name: "sceneVertex")
         d.fragmentFunction = library.makeFunction(name: "sceneFragment")
@@ -103,6 +103,12 @@ public final class Renderer {
         shadows = try ShadowMaps(device: device, library: library)
         post = PostProcess(device: device, library: library)
         bounce = try Bounce(device: device, queue: queue, library: library)
+    }
+
+    static func library(_ device: MTLDevice) throws -> MTLLibrary {
+        let o = MTLCompileOptions()
+        if device.supportsShaderBarycentricCoordinates { o.preprocessorMacros = ["HAS_BARYCENTRIC": NSNumber(value: 1)] }
+        return try device.makeLibrary(source: Shaders.source, options: o)
     }
 
     public func draw(_ s: SceneDocument, _ c: Catalog, view: ViewKind, into: MTLRenderPassDescriptor,
@@ -215,6 +221,12 @@ public final class Renderer {
             let m = item.transform
             let normal = abs(m.determinant) > 1e-12 ? m.inverse.transpose : m
             var d = Draw(item: item, p: p, n: n, i: i, u: ItemUniforms(model: m, normal: normal, color: SIMD4(color, 1), info: [type, 0, 0, 0]))
+            // roughness and F0 are ASSUMED; F0 0.028 is IOR 1.4
+            switch item.surface {
+            case .matte: break
+            case .skin: d.u.shade = [0.45, 0.028, 1, 0]
+            case .gloss(let roughness): d.u.shade = [roughness, 0.028, 0, 0]
+            }
             // an unreadable texture leaves the surface plain grey rather than white
             if let maps = item.maps {
                 if mesh.uvs.count == mesh.positions.count, let albedo = texture(maps.albedo, srgb: true), let uv = buffer(mesh.uvs) {
@@ -387,6 +399,9 @@ public final class Renderer {
             e.setVertexBuffer(d.uv ?? d.p, offset: 0, index: 6)   // read only when textured
             e.setFragmentTexture(d.albedo, index: 1)
             e.setFragmentTexture(d.normalMap, index: 2)
+            e.setFragmentBuffer(d.i, offset: 0, index: 7)
+            e.setFragmentBuffer(d.p, offset: 0, index: 8)
+            e.setFragmentBuffer(d.n, offset: 0, index: 9)
             e.setVertexBytes(&u, length: MemoryLayout<ItemUniforms>.stride, index: 3)
             e.setFragmentBytes(&u, length: MemoryLayout<ItemUniforms>.stride, index: 3)
             e.drawIndexedPrimitives(type: d.item.mesh.isLines ? .line : .triangle, indexCount: d.item.mesh.indices.count,
@@ -407,15 +422,16 @@ public final class Renderer {
             if l.castsShadows && slices < ShadowMaps.maxLights { slice = Float(slices); slices += 1 }
             let beam = max(1, l.beamDeg) * .pi / 180
             let panel = l.kind == .panel
-            // penumbra: a quarter of the panel size (approximate); hard sources get a texel or so
-            let filter: Float = panel ? 0.25 * max(l.panelSizeM.x, l.panelSizeM.y) : 0.006
+            // source size for the penumbra: panel or softbox face; spot reflector opening 0.10 m (ASSUMED)
+            // ponytail: one number for both axes, so a strip softens as much across as along
+            let size: Float = panel ? max(l.panelSizeM.x, l.panelSizeM.y) : 0.10
             return LightUniforms(
                 shadowVP: ShadowMaps.viewProjection(l),
                 pos: SIMD4(l.position, panel ? 1 : 0),
                 dir: SIMD4(simd_normalize(l.direction), cos(min(.pi, 1.5 * beam))),
                 intensity: SIMD4(l.rgb * l.candela, 0),
                 params: [beam / 2, l.panelSizeM.x, l.panelSizeM.y, slice],
-                shadow: [filter, tan(ShadowMaps.halfFov(l)), l.exponent, 0])
+                shadow: [size, tan(ShadowMaps.halfFov(l)), l.exponent, 0])
         }
     }
 

@@ -302,12 +302,21 @@ public enum Material: Sendable {      // emissive: panel faces, fixture lenses; 
 public struct SurfaceMaps: Equatable, Sendable {
     public var albedo: URL; public var normal: URL?; public var alpha: Bool
 }
+/// How a diffuse material reflects. matte: Lambert.
+public enum Surface: Equatable, Sendable {
+    case matte, skin, gloss(roughness: Float)
+
+    /// Energy-normalised wrap diffuse; CPU twin of the term in the shader.
+    public static func wrapped(_ nDotL: Double, _ w: Double) -> Double { max(0, (nDotL + w) / (1 + w)) / (1 + w) }
+}
+
 public struct DrawItem {               // not Sendable: built and used on the main actor
     public var isGizmo = false      // beam cone or frustum: the third eye can hide it
     public var mesh: Mesh; public var transform: simd_float4x4; public var material: Material
     public var views: Set<ViewKind>; public var castsShadow: Bool   // gizmos: [.thirdEye]; set, stands: both
     public var receivesBounce: Bool     // room, character
     public var maps: SurfaceMaps?       // textured albedo; the diffuse albedo then multiplies it
+    public var surface: Surface = .matte
     public var cubeCentre: SIMD3<Float>?   // props: where the ambient bounce cube is gathered
 
     public init(mesh: Mesh, transform: simd_float4x4, material: Material, views: Set<ViewKind>, castsShadow: Bool, receivesBounce: Bool = false) {

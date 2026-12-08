@@ -5,9 +5,9 @@ enum Shaders {
     using namespace metal;
 
     struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; };   // info: lightCount, thirdEye, exposure
-    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay
+    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on
     struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };   // shadow.z: cos^n exponent, 0 = default
-    // pos.w: 1 = panel. dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: filter radius m, tan(half fov)
+    // pos.w: 1 = panel. dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: source size m, tan(half fov)
 
     struct VOut { float4 position [[position]]; float3 world; float3 normal; float3 indirect; float2 uv; };
     // Item.info: y 1 per-vertex bounce / 2 ambient cube, z 1 textured / 2 textured with opacity, w has normal map
@@ -58,59 +58,127 @@ enum Shaders {
         return normalize(t * k * m.x - down * k * m.y + n * m.z);
     }
 
-    static float shadowFactor(constant Light& l, float3 p, float3 n, depth2d_array<float> maps) {
+    static float2 shadowUV(float3 ndc) { return float2(ndc.x, -ndc.y) * 0.5 + 0.5; }
+    static float linearDepth(float z) { return 0.25 * 60.0 / (60.0 - z * (60.0 - 0.25)); }   // near and far of ShadowMaps
+
+    // PCSS. spin rotates the taps per pixel. wrapN: N·L over the wrap width for skin, else 1.
+    static float shadowFactor(constant Light& l, float3 p, float3 n, depth2d_array<float> maps, float spin, float wrapN) {
         int slice = int(l.params.w);
         if (slice < 0) return 1;
         float dist = length(l.pos.xyz - p);
         // normal offset of about two texels against acne
-        float4 c = l.shadowVP * float4(p + n * (0.005 + dist * l.shadow.y * 4.0 / 2048.0), 1);
+        float3 o = p + n * (0.005 + dist * l.shadow.y * 4.0 / 2048.0);
+        float4 c = l.shadowVP * float4(o, 1);
         if (c.w <= 0) return 1;
         float3 q = c.xyz / c.w;
-        float2 uv = float2(q.x, -q.y) * 0.5 + 0.5;
+        float2 uv = shadowUV(q);
         if (any(uv < 0) || any(uv > 1) || q.z > 1) return 1;
-        constexpr sampler s(coord::normalized, filter::linear, address::clamp_to_edge, compare_func::less_equal);
-        float radius = max(1.0 / 2048.0, l.shadow.x / (2.0 * l.shadow.y * c.w));
-        int taps = l.pos.w > 0.5 ? 24 : 8;
-        float sum = 0;
-        for (int i = 0; i < taps; i++) {
-            float r = sqrt((i + 0.5) / taps) * radius, a = i * 2.39996323;
-            sum += maps.sample_compare(s, uv + r * float2(cos(a), sin(a)), slice, q.z);
+        // Receiver-plane bias: depth is affine in uv over a plane, so wide taps do not shadow their own surface.
+        float3 t1 = normalize(cross(n, abs(n.y) > 0.9 ? float3(1, 0, 0) : float3(0, 1, 0))), t2 = cross(n, t1);
+        float4 c1 = l.shadowVP * float4(o + t1 * 0.01, 1), c2 = l.shadowVP * float4(o + t2 * 0.01, 1);
+        float3 d1 = c1.xyz / c1.w - q, d2 = c2.xyz / c2.w - q;
+        float2 u1 = float2(d1.x, -d1.y) * 0.5, u2 = float2(d2.x, -d2.y) * 0.5;
+        float det = u1.x * u2.y - u1.y * u2.x;
+        float2 grad = abs(det) > 1e-12 ? float2(d1.z * u2.y - d2.z * u1.y, d2.z * u1.x - d1.z * u2.x) / det : float2(0);
+        // clamped, so the bias cannot unshadow distant blockers
+        float limit = 0.05 * 0.25 / max(c.w * c.w, 0.01);   // 5 cm in depth
+
+        constexpr sampler raw(coord::normalized, filter::nearest, address::clamp_to_edge);
+        constexpr sampler cmp(coord::normalized, filter::linear, address::clamp_to_edge, compare_func::less_equal);
+        float perUV = 1.0 / (2.0 * l.shadow.y * c.w);   // metres at the receiver -> uv
+        float search = max(2.0 / 2048.0, l.shadow.x * perUV);
+        float blockers = 0, count = 0;
+        for (int i = 0; i < 16; i++) {
+            float r = sqrt((i + 0.5) / 16) * search, a = i * 2.39996323 + spin;
+            float2 d = r * float2(cos(a), sin(a));
+            float z = maps.sample(raw, uv + d, slice);
+            if (z < q.z + clamp(dot(grad, d), -limit, limit)) { blockers += linearDepth(z); count += 1; }
         }
-        return sum / taps;
+        if (count == 0) return 1;
+        float db = blockers / count, dr = linearDepth(q.z);
+        float width = l.shadow.x * max(dr - db, 0.0) / db;      // penumbra on the receiver
+        float radius = max(1.0 / 2048.0, 0.5 * width * perUV);
+        float sum = 0;
+        // every search tap blocked and the filter well inside the searched disc: umbra, skip the filter
+        // 32 taps from an 8-texel radius up; small penumbrae need fewer (frame budget)
+        int taps = count == 16 && radius < 0.7 * search ? 0 : int(clamp(radius * radius * 2048 * 2048 * 0.5, 6.0, 32.0));
+        for (int i = 0; i < taps; i++) {
+            float r = sqrt((i + 0.5) / taps) * radius, a = i * 2.39996323 + spin;
+            float2 d = r * float2(cos(a), sin(a));
+            sum += maps.sample_compare(cmp, uv + d, slice, q.z + clamp(dot(grad, d), -limit, limit));
+        }
+        float lit = taps > 0 ? sum / taps : 0.0;
+        // Skin past the terminator is shadowed by itself (blocker within 3 cm, ASSUMED); the wrap lets that through.
+        if (wrapN < 1 && dr - db < 0.03) lit = mix(1.0, lit, smoothstep(0.0, 1.0, wrapN));
+        return lit;
     }
 
-    static float3 illuminance(constant Light& l, float3 p, float3 n, depth2d_array<float> maps) {
+    // diffuse: irradiance (wrapped per channel for skin). specular: radiance.
+    struct Lit { float3 diffuse; float3 specular; };
+
+    // GGX with Smith G and Schlick Fresnel, times N·L.
+    static float ggx(float3 n, float3 v, float3 w, float alpha, float f0) {
+        float nl = dot(n, w), nv = max(dot(n, v), 1e-3);
+        if (nl <= 0) return 0;
+        float3 h = normalize(v + w);
+        float a2 = alpha * alpha, nh = saturate(dot(n, h));
+        float k = nh * nh * (a2 - 1) + 1;
+        float D = a2 / (M_PI_F * k * k);
+        float g1l = 2 * nl / (nl + sqrt(a2 + (1 - a2) * nl * nl)), g1v = 2 * nv / (nv + sqrt(a2 + (1 - a2) * nv * nv));
+        float F = f0 + (1 - f0) * pow(1 - saturate(dot(v, h)), 5.0);
+        return D * F * g1l * g1v / (4 * nv);
+    }
+
+    // shade: roughness, F0, wrap on. o: where the shadow is looked up.
+    static Lit lightSurface(constant Light& l, float3 p, float3 n, float3 v, float4 shade, float3 o, float3 on,
+                            depth2d_array<float> maps, float spin) {
         float3 axis = l.dir.xyz;
-        float e = 0;
+        float3 wrap = shade.z > 0.5 ? float3(0.20, 0.08, 0.04) : float3(0);   // ASSUMED subsurface widths
+        float alpha = shade.x * shade.x;
+        float3 diffuse = 0;
+        float spec = 0;
         if (l.pos.w > 0.5) {
             // Lambertian rectangle as 4x4 point emitters
             float3 up = abs(axis.y) > 0.99 ? float3(0, 0, 1) : float3(0, 1, 0);
             float3 right = normalize(cross(axis, up));
             up = cross(right, axis);
+            float source = max(l.params.y, l.params.z) / 8;   // radius of one sub-emitter
             for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) {
                 float3 sp = l.pos.xyz + right * ((i + 0.5) / 4 - 0.5) * l.params.y + up * ((j + 0.5) / 4 - 0.5) * l.params.z;
                 float3 d = sp - p;
                 float d2 = max(dot(d, d), 0.01);
                 float3 w = d * rsqrt(max(dot(d, d), 1e-8));
                 float ca = max(dot(axis, -w), 0.0);
-                e += max(dot(n, w), 0.0) * (l.shadow.z > 0 ? pow(ca, l.shadow.z) : ca) / d2;
+                float k = (l.shadow.z > 0 ? pow(ca, l.shadow.z) : ca) / d2;
+                diffuse += max((dot(n, w) + wrap) / (1 + wrap), 0.0) / (1 + wrap) * k;
+                if (alpha > 0) spec += ggx(n, v, w, min(1.0, alpha + source / (2 * sqrt(d2))), shade.y) * k;
             }
-            e /= 16;
+            diffuse /= 16;
+            spec /= 16;
         } else {
             float3 d = l.pos.xyz - p;
             float d2 = max(dot(d, d), 0.01);
             float3 w = normalize(d);
             float cosT = dot(axis, -w);
+            float k;
             if (l.shadow.z > 0) {
-                e = pow(max(cosT, 0.0), l.shadow.z) * max(dot(n, w), 0.0) / d2;
+                k = pow(max(cosT, 0.0), l.shadow.z) / d2;
             } else {
-                if (cosT < l.dir.w) return 0;
+                if (cosT < l.dir.w) return { float3(0), float3(0) };
                 float t = acos(clamp(cosT, -1.0, 1.0)) / l.params.x;
-                e = exp(-0.69314718 * t * t) * max(dot(n, w), 0.0) / d2;
+                k = exp(-0.69314718 * t * t) / d2;
             }
+            diffuse = max((dot(n, w) + wrap) / (1 + wrap), 0.0) / (1 + wrap) * k;
+            if (alpha > 0) spec = ggx(n, v, w, alpha, shade.y) * k;
         }
-        if (e <= 0) return 0;
-        return l.intensity.xyz * e * shadowFactor(l, p, n, maps);
+        if (max(diffuse.r, spec) <= 0) return { float3(0), float3(0) };
+        float wrapN = shade.z > 0.5 ? saturate(dot(n, normalize(l.pos.xyz - p)) / 0.20) : 1.0;
+        float s = shadowFactor(l, o, on, maps, spin, wrapN);
+        return { l.intensity.xyz * diffuse * s, l.intensity.xyz * spec * s };
+    }
+
+    static float3 illuminance(constant Light& l, float3 p, float3 n, depth2d_array<float> maps) {
+        return lightSurface(l, p, n, n, float4(0), p, n, maps, 0).diffuse;
     }
 
     struct Patch { float4 center; float4 normal; float4 du; float4 dv; };   // center.w: area
@@ -165,7 +233,13 @@ enum Shaders {
 
     fragment FOut sceneFragment(VOut in [[stage_in]], constant Frame& f [[buffer(2)]], constant Item& it [[buffer(3)]],
                                 constant Light* lights [[buffer(4)]], depth2d_array<float> maps [[texture(0)]],
-                                texture2d<float> albedoMap [[texture(1)]], texture2d<float> normalMap [[texture(2)]]) {
+                                texture2d<float> albedoMap [[texture(1)]], texture2d<float> normalMap [[texture(2)]],
+                                const device uint* indices [[buffer(7)]], const device float3* positions [[buffer(8)]],
+                                const device float3* normals [[buffer(9)]], uint prim [[primitive_id]]
+    #ifdef HAS_BARYCENTRIC
+                                , float3 bary [[barycentric_coord]]
+    #endif
+                                ) {
         bool third = f.info.y > 0.5;
         float depth = -(f.view * float4(in.world, 1)).z;
         depth = abs(depth);
@@ -174,6 +248,7 @@ enum Shaders {
         float3 n = normalize(in.normal);
         float3 v = normalize(f.eye.xyz - in.world);
         float3 albedo = it.color.rgb;
+        float3 smoothN = n;
         if (it.info.z > 0.5) {
             float4 t = albedoMap.sample(surfaceSampler, in.uv);
             albedo *= t.rgb;
@@ -182,7 +257,7 @@ enum Shaders {
                 mask = (1u << uint(clamp(t.a * 4 + dither, 0.0, 4.0))) - 1;
             }
             // two-sided: hair cards, and the inside of collars and cuffs
-            if (dot(n, v) < (it.info.z > 1.5 ? 0.0 : -0.05)) n = -n;
+            if (dot(n, v) < (it.info.z > 1.5 ? 0.0 : -0.05)) { n = -n; smoothN = n; }
             if (it.info.w > 0.5) n = mappedNormal(n, in.world, in.uv, normalMap.sample(surfaceSampler, in.uv).xyz * 2 - 1);
         } else if (dot(n, v) < -0.05) {
             // Winding-independent back-face removal, so walls between the eye and the set disappear.
@@ -192,9 +267,33 @@ enum Shaders {
         if (it.info.x > 0.5) {
             c = it.color.rgb;
         } else {
-            float3 e = 0;
-            for (int i = 0; i < int(f.info.x); i++) e += illuminance(lights[i], in.world, n, maps);
-            c = albedo * (e + in.indirect) / M_PI_F;
+            // Hanika, "Hacking the shadow terminator" (Ray Tracing Gems II): look the shadow up from the
+            // smooth surface the vertex normals describe, not from the flat triangle. Only ever outwards.
+            float3 origin = in.world;
+    #ifdef HAS_BARYCENTRIC
+            float side = dot(smoothN, (it.normal * float4(normals[indices[3 * prim]], 0)).xyz) < 0 ? -1.0 : 1.0;
+            float3 moved = 0;
+            for (int k = 0; k < 3; k++) {
+                uint i = indices[3 * prim + k];
+                float3 vp = (it.model * float4(positions[i], 1)).xyz;
+                float3 vn = side * normalize((it.normal * float4(normals[i], 0)).xyz);
+                moved += bary[k] * (in.world - min(dot(in.world - vp, vn), 0.0) * vn);
+            }
+            origin = moved;
+    #endif
+            float spin = fract(52.9829189 * fract(dot(floor(in.position.xy), float2(0.06711056, 0.00583715)))) * 6.2831853;
+            Lit sum = { float3(0), float3(0) };
+            for (int i = 0; i < int(f.info.x); i++) {
+                float3 from = origin;
+    #ifndef HAS_BARYCENTRIC
+                float texel = 2 * lights[i].shadow.y * length(lights[i].pos.xyz - in.world) / 2048;
+                from += smoothN * texel * (1 + 3 * (1 - saturate(dot(smoothN, normalize(lights[i].pos.xyz - in.world)))));
+    #endif
+                Lit one = lightSurface(lights[i], in.world, n, v, it.shade, from, n, maps, spin);
+                sum.diffuse += one.diffuse;
+                sum.specular += one.specular;
+            }
+            c = albedo * (1 - it.shade.y) * (sum.diffuse + in.indirect) / M_PI_F + sum.specular;
         }
         if (third) {
             // fixed exposure plus a viewing fill so the set stays readable with no lights (not part of the lighting sim)
