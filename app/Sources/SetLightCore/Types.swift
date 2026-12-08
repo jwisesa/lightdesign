@@ -51,71 +51,52 @@ public extension FixtureKind {
         self = ["panel", "mat", "tube", "soft", "flex"].contains { k.contains($0) } ? .panel : .spot
     }
 }
-// data/cameras.json (read-only). With .convertFromSnakeCase, sensor_w_mm arrives as "sensorWMm".
+// data/desqueeze/cameras.json and lenses.json (read-only); mapped from their schema in Catalog.swift.
 public struct SensorMode: Codable, Hashable, Sendable {
     public var name: String; public var widthMm: Double; public var heightMm: Double
     public var pxW: Int?; public var pxH: Int?
-    enum CodingKeys: String, CodingKey { case name, widthMm = "sensorWMm", heightMm = "sensorHMm", pxW, pxH }
+    public var sourceUrl: String?
+    public var flagged: Bool?          // the database's "d" flag; its meaning is not documented there
 
-    public init(name: String, widthMm: Double, heightMm: Double, pxW: Int? = nil, pxH: Int? = nil) {
+    public init(name: String, widthMm: Double, heightMm: Double, pxW: Int? = nil, pxH: Int? = nil, sourceUrl: String? = nil, flagged: Bool? = nil) {
         self.name = name
         self.widthMm = widthMm
         self.heightMm = heightMm
         self.pxW = pxW
         self.pxH = pxH
+        self.sourceUrl = sourceUrl
+        self.flagged = flagged
     }
+    public var diagonalMm: Double { (widthMm * widthMm + heightMm * heightMm).squareRoot() }
 }
-public struct CameraBody: Codable, Hashable, Sendable, Identifiable {
-    public var id: String; public var brand: String; public var model: String; public var mount: String?
+public struct CameraBody: Hashable, Sendable, Identifiable {
+    public var id: String; public var brand: String; public var model: String
     public var modes: [SensorMode]          // usable modes only (both sensor dimensions present)
     public var unusableModes: [String]      // dropped mode names; Catalog.load reports each as a CatalogIssue
-    public var baseIso: [Double]?; public var dynamicRangeStops: Double?; public var logCurve: String?
-    public var status: String?; public var sourceUrl: String?; public var accessed: String?; public var confidence: String?
+    public var baseIso: [Double]?           // not in the current database
 
-    public init(id: String, brand: String, model: String, mount: String? = nil, modes: [SensorMode], unusableModes: [String], baseIso: [Double]? = nil, dynamicRangeStops: Double? = nil, logCurve: String? = nil, status: String? = nil, sourceUrl: String? = nil, accessed: String? = nil, confidence: String? = nil) {
+    public init(id: String, brand: String, model: String, modes: [SensorMode], unusableModes: [String] = [], baseIso: [Double]? = nil) {
         self.id = id
         self.brand = brand
         self.model = model
-        self.mount = mount
         self.modes = modes
         self.unusableModes = unusableModes
         self.baseIso = baseIso
-        self.dynamicRangeStops = dynamicRangeStops
-        self.logCurve = logCurve
-        self.status = status
-        self.sourceUrl = sourceUrl
-        self.accessed = accessed
-        self.confidence = confidence
     }
 }
-public extension CameraBody {
-    init(from decoder: any Decoder) throws {
-        struct RawMode: Decodable { var name: String; var sensorWMm: Double?; var sensorHMm: Double?; var pxW: Int?; var pxH: Int? }
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        let raw = try c.decode([RawMode].self, forKey: .modes)
-        self.init(
-            id: try c.decode(String.self, forKey: .id), brand: try c.decode(String.self, forKey: .brand),
-            model: try c.decode(String.self, forKey: .model), mount: try c.decodeIfPresent(String.self, forKey: .mount),
-            modes: raw.compactMap { m in
-                guard let w = m.sensorWMm, let h = m.sensorHMm else { return nil }
-                return SensorMode(name: m.name, widthMm: w, heightMm: h, pxW: m.pxW, pxH: m.pxH)
-            },
-            unusableModes: raw.filter { $0.sensorWMm == nil || $0.sensorHMm == nil }.map(\.name),
-            baseIso: try c.decodeIfPresent([Double].self, forKey: .baseIso),
-            dynamicRangeStops: try c.decodeIfPresent(Double.self, forKey: .dynamicRangeStops),
-            logCurve: try c.decodeIfPresent(String.self, forKey: .logCurve),
-            status: try c.decodeIfPresent(String.self, forKey: .status),
-            sourceUrl: try c.decodeIfPresent(String.self, forKey: .sourceUrl),
-            accessed: try c.decodeIfPresent(String.self, forKey: .accessed),
-            confidence: try c.decodeIfPresent(String.self, forKey: .confidence))
-    }
-}
-public struct LensSeries: Codable, Hashable, Sendable, Identifiable {
+public struct LensSeries: Hashable, Sendable, Identifiable {
     public var id: String; public var name: String; public var focalsMm: [Double]
     public var tStop: Double; public var fStop: Double?   // widest
     public var closeFocusM: Double?; public var status: String
+    public var brand = "Generic"
+    public var squeeze = 1.0
+    public var imageCircleMm: Double?                     // nil = unknown, no coverage check
+    public var format: String?; public var kind: String?; public var note: String?; public var sourceUrl: String?
+    public var focalsAssumed = false, tStopAssumed = false
 
-    public init(id: String, name: String, focalsMm: [Double], tStop: Double, fStop: Double? = nil, closeFocusM: Double? = nil, status: String) {
+    public init(id: String, name: String, focalsMm: [Double], tStop: Double, fStop: Double? = nil, closeFocusM: Double? = nil, status: String,
+                brand: String = "Generic", squeeze: Double = 1, imageCircleMm: Double? = nil, format: String? = nil, kind: String? = nil,
+                note: String? = nil, sourceUrl: String? = nil, focalsAssumed: Bool = false, tStopAssumed: Bool = false) {
         self.id = id
         self.name = name
         self.focalsMm = focalsMm
@@ -123,6 +104,15 @@ public struct LensSeries: Codable, Hashable, Sendable, Identifiable {
         self.fStop = fStop
         self.closeFocusM = closeFocusM
         self.status = status
+        self.brand = brand
+        self.squeeze = squeeze
+        self.imageCircleMm = imageCircleMm
+        self.format = format
+        self.kind = kind
+        self.note = note
+        self.sourceUrl = sourceUrl
+        self.focalsAssumed = focalsAssumed
+        self.tStopAssumed = tStopAssumed
     }
 }
 public struct CatalogIssue: Hashable, Sendable { public var file: String; public var message: String }

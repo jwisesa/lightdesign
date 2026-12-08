@@ -274,7 +274,7 @@ extension RenderTests {
         s.camera.position = SIMD3<Double>(Double(p.x), Double(p.y), Double(p.z) - 1.2)
         (s.camera.yawDeg, s.camera.pitchDeg) = ViewMath.angles(from: s.camera.position, to: SIMD3<Double>(p))
         s.camera.focusM = 1.2
-        let m = ViewMath.camera(s.camera, sensor: Renderer.sensor(s, c), aspect: Renderer.sensor(s, c).widthMm / Renderer.sensor(s, c).heightMm)
+        let m = ViewMath.camera(s.camera, sensor: c.imageSensor(s.camera), aspect: c.imageSensor(s.camera).widthMm / c.imageSensor(s.camera).heightMm)
         let rect = Renderer.imageRect(s, c, view: .monitor, width: W, height: H)
         let q = try #require(ViewMath.project(SIMD3<Double>(p), view: m.view, proj: m.proj, size: CGSize(width: rect.w, height: rect.h)))
         let index = (Int(q.y) + rect.y) * W + Int(q.x) + rect.x

@@ -18,9 +18,8 @@ public enum SceneMeshes {
     public static func build(static s: SceneDocument, _ c: Catalog) -> [DrawItem] {
         var items = roomParts(s.room).map { item($0.0, .diffuse(albedo: V3(repeating: $0.1)), both, shadow: false, bounce: true) }
         items += characterItems(s.character, c)
-        if let body = c.cameras.first(where: { $0.id == s.camera.bodyId }),
-           let mode = body.modes.first(where: { $0.name == s.camera.sensorMode }) {
-            let g = cameraGizmos(s.camera, sensor: mode)
+        if c.body(s.camera) != nil {
+            let g = cameraGizmos(s.camera, sensor: c.imageSensor(s.camera))
             items.append(item(g.body, .diffuse(albedo: V3(repeating: 0.08)), eye, shadow: false))
             var frustum = item(g.frustum, .overlay(rgb: V3(repeating: 0.8)), eye, shadow: false)
             frustum.isGizmo = true

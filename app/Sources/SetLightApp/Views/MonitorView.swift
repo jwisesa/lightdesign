@@ -8,8 +8,9 @@ struct MonitorView: View {
     @AppStorage("showSafeArea") private var showSafeArea = true
 
     var body: some View {
-        let sensor = model.sensor
-        let aspect = sensor.map { $0.widthMm / $0.heightMm } ?? 16.0 / 9.0
+        let picture = model.catalog.imageSensor(model.document.camera)
+        let aspect = picture.widthMm / picture.heightMm
+        let warning = model.catalog.coverageWarning(model.document.camera)
         VStack(spacing: 0) {
             ZStack {
                 Theme.viewportSurround
@@ -17,6 +18,13 @@ struct MonitorView: View {
                     .overlay { guides(imageAspect: aspect) }
                     .aspectRatio(aspect, contentMode: .fit)
                     .accessibilityLabel("Camera monitor")
+                if let warning {
+                    Label(warning, systemImage: "exclamationmark.triangle.fill")
+                        .font(.callout).foregroundStyle(Theme.assumed)
+                        .padding(6).background(.black.opacity(0.75))
+                        .frame(maxHeight: .infinity, alignment: .top)
+                        .allowsHitTesting(false)
+                }
                 if let message = model.rendererError {
                     Text(message).foregroundStyle(Theme.missing).padding()
                 }
@@ -28,7 +36,15 @@ struct MonitorView: View {
 
     private func guides(imageAspect: Double) -> some View {
         let frameAspect = model.document.camera.frameLineAspect
+        let camera = model.document.camera
+        let sensor = model.catalog.sensor(camera)
+        let circle = model.catalog.coverageWarning(camera) == nil ? nil : model.lens?.imageCircleMm
         return Canvas { context, size in
+            if let circle {   // edge of the lens image circle on the desqueezed picture
+                let w = size.width * circle / sensor.widthMm, h = size.height * circle / sensor.heightMm
+                context.stroke(Path(ellipseIn: CGRect(x: (size.width - w) / 2, y: (size.height - h) / 2, width: w, height: h)),
+                               with: .color(Theme.assumed), style: StrokeStyle(lineWidth: 1, dash: [6, 4]))
+            }
             var frame = CGRect(origin: .zero, size: size)
             if let a = frameAspect, a > 0 {
                 let w = min(size.width, size.height * a), h = w / a
@@ -43,6 +59,7 @@ struct MonitorView: View {
                                style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
             }
         }
+        .clipped()
         .allowsHitTesting(false)
     }
 
@@ -57,7 +74,7 @@ struct MonitorView: View {
         if let sensor = model.sensor {
             let ratio = model.lens.flatMap { lens in lens.fStop.map { $0 / lens.tStop } }
             let fStop = camera.tStop * (ratio ?? 1)
-            let coc = hypot(sensor.widthMm, sensor.heightMm) / 1500
+            let coc = sensor.diagonalMm / 1500
             let d = Optics.dof(focalMm: camera.focalMm, fStop: fStop, focusM: camera.focusM, cocMm: coc)
             near = num(d.nearM)
             far = num(d.farM)
@@ -78,11 +95,14 @@ struct MonitorView: View {
             ScrollView(.horizontal) {
                 HStack(spacing: 14) {
                     item("Body", model.body.map { "\($0.brand) \($0.model)" } ?? "unknown",
-                         help: "Confidence: \(model.body?.confidence ?? "unknown")")
+                         help: "From data/desqueeze/cameras.json")
                     item("Mode", model.sensor?.name ?? "unknown")
-                    item("Lens", model.lens?.name ?? "unknown", help: "Status: \(model.lens?.status ?? "unknown")")
+                    item("Lens", model.lens.map { "\($0.brand) \($0.name)" } ?? "unknown", help: model.lens?.note ?? "")
+                    if let squeeze = model.lens?.squeeze, squeeze != 1 {
+                        item("Squeeze", "\(squeeze.formatted())x", help: "Monitor shows the desqueezed picture")
+                    }
                     item("Focal", num(camera.focalMm, 0), "mm")
-                    item("T", camera.tStop.formatted())
+                    item("T", camera.tStop.formatted(), help: model.lens?.tStopAssumed ?? false ? "Widest T-stop of this series is ASSUMED" : "")
                     item("Shutter", num(camera.shutterAngleDeg, 1), "°",
                          help: "1/\(num(1 / shutter, 0)) s at \(camera.fps.formatted()) fps")
                     item("ISO", num(camera.iso, 0))

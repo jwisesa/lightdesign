@@ -43,13 +43,7 @@ private struct SourceRows: View {
     var body: some View {
         LabeledContent("Confidence", value: confidence ?? "unknown")
         LabeledContent("Accessed", value: accessed ?? "unknown")
-        LabeledContent("Source") {
-            if let url, let link = URL(string: url), link.scheme == "https" || link.scheme == "http" {
-                Link(link.host() ?? url, destination: link).help(url)
-            } else {
-                Text("unknown")
-            }
-        }
+        SourceLink(url: url)
     }
 }
 
@@ -140,7 +134,6 @@ struct InspectorView: View {
 
 private struct CameraSections: View {
     @Bindable var model: AppModel
-    @State private var choosingBody = false
 
     /// Third-stop T-stop markings.
     private static let stops = [0.95, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16, 18, 20, 22]
@@ -155,32 +148,52 @@ private struct CameraSections: View {
         let body = model.body
         Section("Camera") {
             LabeledContent("Body") {
-                Button(body.map { "\($0.brand) \($0.model)" } ?? "Choose…") { choosingBody = true }
-                    .popover(isPresented: $choosingBody, arrowEdge: .leading) {
-                        CameraPicker(model: model) { choosingBody = false }
-                    }
+                SearchDropDown(title: body.map { "\($0.brand) \($0.model)" } ?? "Choose…", prompt: "Search \(model.catalog.cameras.count) cameras",
+                               selected: model.document.camera.bodyId,
+                               items: model.catalog.cameras.map {
+                                   DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: "\($0.modes.count) modes")
+                               }, choose: model.setBody)
             }
             if let body {
                 Picker("Sensor mode", selection: rig.sensorMode) {
                     ForEach(body.modes, id: \.name) { Text($0.name).tag($0.name) }
                 }
-                if let s = model.sensor {
-                    LabeledContent("Sensor") { Text("\(num(s.widthMm)) × \(num(s.heightMm)) mm").monospacedDigit() }
+                let s = model.catalog.sensor(model.document.camera)
+                LabeledContent("Sensor") { Text("\(num(s.widthMm)) × \(num(s.heightMm)) mm").monospacedDigit() }
+                if let w = s.pxW, let h = s.pxH {
+                    LabeledContent("Resolution") { Text("\(w) × \(h)").monospacedDigit() }
                 }
-                if !body.unusableModes.isEmpty {
-                    LabeledContent("Hidden modes", value: "\(body.unusableModes.count)")
-                        .help("No sensor size published: \(body.unusableModes.joined(separator: ", "))")
+                if s.flagged == true {
+                    LabeledContent("Database flag", value: "d")
+                        .help("This mode carries the database's d flag, which is not explained there. Check the source.")
                 }
+                SourceLink(url: s.sourceUrl)
+            } else {
+                Text("Camera '\(model.document.camera.bodyId)' is not in the database").foregroundStyle(Theme.missing)
             }
         }
         Section("Lens") {
-            Picker("Series", selection: Binding(get: { model.document.camera.lensId }, set: setLens)) {
-                ForEach(model.catalog.lenses) { Text("\($0.name) (\($0.status))").tag($0.id) }
+            LabeledContent("Series") {
+                SearchDropDown(title: model.lens.map { "\($0.brand) \($0.name)" } ?? "Choose…", prompt: "Search \(model.catalog.lenses.count) lens series",
+                               selected: model.document.camera.lensId,
+                               items: model.catalog.lenses.map {
+                                   DropItem(id: $0.id, group: $0.brand, name: $0.name,
+                                            detail: "\($0.squeeze == 1 ? "" : "\($0.squeeze.formatted())x · ")\($0.imageCircleMm.map { "\(num($0, 1)) mm" } ?? "circle unknown")")
+                               }, choose: model.setLens)
             }
             if let lens = model.lens {
                 Picker("Focal length", selection: rig.focalMm) {
-                    ForEach(lens.focalsMm, id: \.self) { Text("\(num($0, 0)) mm").tag($0) }
+                    ForEach(Set(lens.focalsMm + [model.document.camera.focalMm]).sorted(), id: \.self) { Text("\(num($0, 0)) mm").tag($0) }
                 }
+                if lens.focalsAssumed { assumed("Focal lengths ASSUMED: generic set") }
+                if lens.tStopAssumed { assumed("Widest T\(lens.tStop.formatted()) ASSUMED") }
+                LabeledContent("Squeeze", value: "\(lens.squeeze.formatted())x")
+                LabeledContent("Image circle", value: lens.imageCircleMm.map { "\(num($0, 1)) mm" } ?? "unknown")
+                    .help(lens.note ?? "")
+                if let warning = model.catalog.coverageWarning(model.document.camera) {
+                    Label(warning, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
+                }
+                SourceLink(url: lens.sourceUrl)
             }
             ValuePicker(title: "T-stop", value: rig.tStop, values: stopChoices) { "T\($0.formatted())" }
             focusSlider
@@ -207,26 +220,11 @@ private struct CameraSections: View {
             NumberRow(title: "Roll", value: rig.rollDeg, unit: "°", range: -180...180, step: 1, digits: 1)
             Button("Aim at Character") { model.aimCameraAtCharacter() }
         }
-        if let body {
-            Section("Body data") {
-                LabeledContent("Mount", value: body.mount ?? "unknown")
-                LabeledContent("Base ISO", value: body.baseIso.map { $0.map { num($0, 0) }.joined(separator: " / ") } ?? "unknown")
-                LabeledContent("Dynamic range", value: body.dynamicRangeStops.map { "\(num($0, 1)) stops" } ?? "unknown")
-                LabeledContent("Log", value: body.logCurve ?? "unknown")
-                SourceRows(url: body.sourceUrl, accessed: body.accessed, confidence: body.confidence)
-            }
-        }
     }
 
-    private func setLens(_ id: String) {
-        guard let lens = model.catalog.lenses.first(where: { $0.id == id }) else { return }
-        var camera = model.document.camera
-        camera.lensId = id
-        if !lens.focalsMm.contains(camera.focalMm) {
-            camera.focalMm = lens.focalsMm.min { abs($0 - camera.focalMm) < abs($1 - camera.focalMm) } ?? camera.focalMm
-        }
-        camera.tStop = max(camera.tStop, lens.tStop)
-        model.document.camera = camera
+    private func assumed(_ text: String) -> some View {
+        Text(text).foregroundStyle(Theme.assumed)
+            .help("The lens database does not state this; it is a placeholder, not a datasheet value")
     }
 
     private var stopChoices: [Double] {
@@ -251,56 +249,91 @@ private struct CameraSections: View {
     }
 }
 
-/// ~100 bodies: searchable list instead of a menu.
-private struct CameraPicker: View {
-    let model: AppModel
-    let done: () -> Void
+struct DropItem: Identifiable {
+    let id: String, group: String, name: String, detail: String
+}
+
+/// A drop-down with a search field: items grouped (by brand) in a popover.
+private struct SearchDropDown: View {
+    let title: String
+    let prompt: String
+    let selected: String
+    let items: [DropItem]
+    let choose: (String) -> Void
+    @State private var open = false
     @State private var query = ""
     @State private var picked: String?
     @FocusState private var searching: Bool
 
     var body: some View {
-        let hits = model.catalog.cameras.filter { matches(query, "\($0.brand) \($0.model) \($0.mount ?? "")") }
-        let brands = Dictionary(grouping: hits, by: \.brand).sorted { $0.key < $1.key }
-        VStack(spacing: 0) {
-            TextField("Search \(model.catalog.cameras.count) cameras", text: $query)
+        Button {
+            (query, picked, open) = ("", nil, true)
+        } label: {
+            HStack(spacing: 4) {
+                Text(title).lineLimit(1).truncationMode(.middle)
+                Image(systemName: "chevron.up.chevron.down").font(.caption2)
+            }
+        }
+        .help(title)
+        .popover(isPresented: $open, arrowEdge: .leading) { list }
+    }
+
+    private var list: some View {
+        let hits = items.filter { matches(query, "\($0.group) \($0.name) \($0.detail)") }
+        let groups = Dictionary(grouping: hits, by: \.group).sorted { $0.key.localizedStandardCompare($1.key) == .orderedAscending }
+        return VStack(spacing: 0) {
+            TextField(prompt, text: $query)
                 .textFieldStyle(.roundedBorder)
                 .focused($searching)
                 .padding(8)
-                .onSubmit { choose(picked ?? brands.first?.value.first?.id) }
+                .onSubmit { pick(picked ?? groups.first?.value.first?.id) }
             ScrollViewReader { proxy in
                 List(selection: $picked) {
-                    ForEach(brands, id: \.key) { brand, cameras in
-                        Section(brand) {
-                            ForEach(cameras) { camera in
+                    ForEach(groups, id: \.key) { group, rows in
+                        Section(group) {
+                            ForEach(rows) { item in
                                 HStack {
-                                    Text(camera.model)
-                                    if camera.id == model.document.camera.bodyId { Image(systemName: "checkmark") }
+                                    Text(item.name).lineLimit(1).help(item.name)
+                                    if item.id == selected { Image(systemName: "checkmark") }
                                     Spacer()
-                                    Text(camera.confidence ?? "unknown").font(.caption).foregroundStyle(.secondary)
+                                    Text(item.detail).font(.caption).foregroundStyle(.secondary)
                                 }
-                                .tag(camera.id)
+                                .tag(item.id)
                             }
                         }
                     }
                 }
-                .contextMenu(forSelectionType: String.self) { _ in } primaryAction: { choose($0.first) }
+                .contextMenu(forSelectionType: String.self) { _ in } primaryAction: { pick($0.first) }
                 .onKeyPress(.return) {
-                    choose(picked)
+                    pick(picked)
                     return .handled
                 }
-                .onAppear { proxy.scrollTo(model.document.camera.bodyId, anchor: .center) }
+                .onAppear { proxy.scrollTo(selected, anchor: .center) }
             }
         }
-        .frame(width: 320, height: 420)
+        .frame(width: 380, height: 420)
         .onAppear { searching = true }
         .onChange(of: query) { picked = nil }
     }
 
-    private func choose(_ id: String?) {
+    private func pick(_ id: String?) {
         guard let id else { return }
-        model.setBody(id)
-        done()
+        choose(id)
+        open = false
+    }
+}
+
+private struct SourceLink: View {
+    let url: String?
+
+    var body: some View {
+        LabeledContent("Source") {
+            if let url, let link = URL(string: url), link.scheme == "https" || link.scheme == "http" {
+                Link(link.host() ?? url, destination: link).help(url)
+            } else {
+                Text("unknown")
+            }
+        }
     }
 }
 

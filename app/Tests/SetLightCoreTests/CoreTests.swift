@@ -4,26 +4,15 @@ import simd
 @testable import SetLightCore
 
 @Suite struct CoreTests {
-    @Test func cameraDropsModesWithoutSensorSize() throws {
-        let json = #"{"id":"x","brand":"b","model":"m","base_iso":null,"modes":[{"name":"ok","sensor_w_mm":36,"sensor_h_mm":24,"px_w":null},{"name":"bad","sensor_w_mm":null,"sensor_h_mm":24}]}"#
-        let d = JSONDecoder()
-        d.keyDecodingStrategy = .convertFromSnakeCase
-        let body = try d.decode(CameraBody.self, from: Data(json.utf8))
-        #expect(body.modes.map(\.widthMm) == [36])
-        #expect(body.unusableModes == ["bad"])
-    }
-
     @Test func realDataDecodes() throws {
         let data = URL(filePath: #filePath).appending(path: "../../../../data").standardized
+        let catalog = Catalog.load(dataDir: data)
+        #expect(catalog.cameras.count == 66)
+        #expect(catalog.lenses.count == 55)   // 54 series + the generic set
         let d = JSONDecoder()
         d.keyDecodingStrategy = .convertFromSnakeCase
-        func load<T: Decodable>(_ p: String) throws -> [T] {
-            try d.decode([T].self, from: Data(contentsOf: data.appending(path: p)))
-        }
-        let cameras: [CameraBody] = try load("cameras.json")
-        #expect(!cameras.isEmpty)
         for f in ["aputure", "godox", "nanlux"] {
-            let fixtures: [FixtureSpec] = try load("fixtures/\(f).json")
+            let fixtures = try d.decode([FixtureSpec].self, from: Data(contentsOf: data.appending(path: "fixtures/\(f).json")))
             #expect(!fixtures.isEmpty)
         }
     }
@@ -42,8 +31,10 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
     let dir = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
     let fx = dir.appending(path: "fixtures")
     try FileManager.default.createDirectory(at: fx, withIntermediateDirectories: true)
-    try Data(cameras.utf8).write(to: dir.appending(path: "cameras.json"))
-    try Data(lenses.utf8).write(to: dir.appending(path: "lenses.json"))
+    let db = dir.appending(path: "desqueeze")
+    try FileManager.default.createDirectory(at: db, withIntermediateDirectories: true)
+    try Data(cameras.utf8).write(to: db.appending(path: "cameras.json"))
+    try Data(lenses.utf8).write(to: db.appending(path: "lenses.json"))
     for (name, text) in fixtures { try Data(text.utf8).write(to: fx.appending(path: name)) }
     return dir
 }
@@ -139,12 +130,12 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
     }
 
     @Test func cameraWithNoUsableModeIsDroppedWithIssue() throws {
-        let cams = #"[{"id":"c1","brand":"B","model":"M","modes":[{"name":"x","sensor_w_mm":null,"sensor_h_mm":null}]}]"#
+        let cams = #"[{"id":"c1","brand":"B","name":"M","modes":[{"name":"x","sw":null,"sh":null}]}]"#
         let dir = try tempDataDir(cameras: cams, fixtures: ["f.json": "[]"])
         defer { try? FileManager.default.removeItem(at: dir) }
         let catalog = Catalog.load(dataDir: dir)
         #expect(catalog.cameras.isEmpty)
-        #expect(catalog.issues.count == 1)
+        #expect(catalog.issues.count == 2)   // the mode, then the body
     }
 }
 
@@ -253,4 +244,48 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
     h.record(b, c, at: 5)
     h.hold(false)
     #expect(h.undo == [a])
+}
+
+@Suite struct DesqueezeTests {
+    static let data = URL(filePath: #filePath).appending(path: "../../../../data").standardized
+
+    @Test func namesStateFocalsAndStopsOrNothing() {
+        #expect(LensName.parse("Remus 1.5x (45/65/85/100mm)").focalsMm == [45, 65, 85, 100])
+        #expect(LensName.parse("Remus 35mm T1.6 1.5x") == (focalsMm: [35], tStop: 1.6))
+        #expect(LensName.parse("1.8x FF (50mm T2.1, 85mm T2.8)") == (focalsMm: [50, 85], tStop: 2.1))
+        #expect(LensName.parse("Jupiter 28-85mm T3.2 FF zoom") == (focalsMm: [28, 35, 50, 85], tStop: 3.2))
+        #expect(LensName.parse("Premista zooms (19-45, 28-100, 80-250)").focalsMm?.last == 250)
+        for name in ["Type EZ-1 / EZ-2 (FF rear group)", "Optimo Ultra 12x (S35 config)", "Hawk V-Lite Vintage74 2x", "S4/i"] {
+            #expect(LensName.parse(name) == (focalsMm: nil, tStop: nil), "\(name)")
+        }
+    }
+
+    @Test func squeezeWidensThePictureAndCoverageWarns() {
+        let c = Catalog.load(dataDir: Self.data)
+        var rig = CameraRig(bodyId: "arri-alexa-mini-lf", sensorMode: "4.5K LF 3:2 Open Gate", lensId: "cooke-anamorphic-i-s35")
+        #expect(c.sensor(rig).widthMm == 36.7)
+        #expect(c.imageSensor(rig).widthMm == 73.4)
+        let tanSqueezed = tan(Optics.horizontalFOVDeg(focalMm: 50, sensorWidthMm: c.imageSensor(rig).widthMm) * .pi / 360)
+        #expect(abs(tanSqueezed - 2 * 36.7 / 100) < 1e-12)
+        #expect(c.coverageWarning(rig) != nil)            // 31.1 mm circle, 44.7 mm diagonal
+        rig.lensId = "arri-signature-prime"               // 46.3 mm
+        #expect(c.coverageWarning(rig) == nil)
+        rig.lensId = LensSeries.generic.id
+        #expect(c.coverageWarning(rig) == nil)
+        #expect(c.imageSensor(rig).widthMm == 36.7)
+    }
+
+    @Test func oldCameraAndLensIdsStillResolve() throws {
+        let c = Catalog.load(dataDir: Self.data)
+        for (old, new) in LegacyCameras.table {
+            let body = try #require(c.cameras.first { $0.id == new.id }, "\(old)")
+            for mode in new.modes.values { #expect(body.modes.contains { $0.name == mode }, "\(old) \(mode)") }
+        }
+        var scene = SceneFile.defaultScene(c)
+        (scene.camera.bodyId, scene.camera.sensorMode, scene.camera.lensId) = ("arri-alexa-35", "4.6K 16:9", "generic-prime-t2")
+        let back = try SceneFile.decode(SceneFile.encode(scene))
+        #expect(back.camera.bodyId == "arri-alexa35")
+        #expect(c.sensor(back.camera).name == "4.6K 16:9")
+        #expect(c.lens(back.camera) != nil)
+    }
 }

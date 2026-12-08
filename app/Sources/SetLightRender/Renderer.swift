@@ -109,17 +109,11 @@ public final class Renderer {
 
     // MARK: Scene -> frame input
 
-    static func sensor(_ s: SceneDocument, _ c: Catalog) -> SensorMode {
-        let body = c.cameras.first { $0.id == s.camera.bodyId } ?? c.cameras.first
-        return body?.modes.first { $0.name == s.camera.sensorMode } ?? body?.modes.first
-            ?? SensorMode(name: "assumed full frame", widthMm: 36, heightMm: 24)
-    }
-
-    /// The monitor is letterboxed to the sensor mode's aspect; the third eye fills the target.
+    /// The monitor is letterboxed to the desqueezed sensor aspect; the third eye fills the target.
     static func imageRect(_ s: SceneDocument, _ c: Catalog, view: ViewKind, width: Int, height: Int) -> (x: Int, y: Int, w: Int, h: Int) {
         let width = max(1, width), height = max(1, height)
         guard view == .monitor else { return (0, 0, width, height) }
-        let m = sensor(s, c), aspect = m.widthMm / m.heightMm
+        let m = c.imageSensor(s.camera), aspect = m.widthMm / m.heightMm
         var w = width, h = Int((Double(width) / aspect).rounded())
         if h > height { h = height; w = Int((Double(height) * aspect).rounded()) }
         w = max(1, min(w, width)); h = max(1, min(h, height))
@@ -150,7 +144,7 @@ public final class Renderer {
             return FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
                               exposure: Float(Exposure.scale(tStop: 4, shutterS: 0.02, iso: 800)), room: room, bounceKey: bounceKey)
         }
-        let mode = Self.sensor(s, c), cam = s.camera
+        let mode = c.imageSensor(s.camera), cam = s.camera
         let m = ViewMath.camera(cam, sensor: mode, aspect: aspect)
         let shutter = Exposure.shutterSeconds(angleDeg: cam.shutterAngleDeg, fps: cam.fps)
         // thin lens: coc(d) = coc(infinity) * |1 - focus/d|

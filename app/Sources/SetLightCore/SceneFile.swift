@@ -15,10 +15,19 @@ public enum SceneFile {
         guard version <= SceneDocument.currentVersion else {
             throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "schema \(version) is newer than \(SceneDocument.currentVersion)"))
         }
-        return SceneDocument(
+        var scene = SceneDocument(
             schemaVersion: version, room: loose.room ?? Room(), camera: loose.camera,
             character: loose.character ?? Mannequin(), lights: loose.lights ?? [],
             orbit: loose.orbit ?? OrbitState(), falseColor: loose.falseColor ?? false, bounce: loose.bounce)
+        migrate(&scene.camera)
+        return scene
+    }
+
+    /// Camera ids and mode names from the database used before data/desqueeze. Unknown ids are kept as written.
+    static func migrate(_ rig: inout CameraRig) {
+        guard let old = LegacyCameras.table[rig.bodyId] else { return }
+        rig.bodyId = old.id
+        rig.sensorMode = old.modes[rig.sensorMode] ?? rig.sensorMode
     }
 
     /// A medium close-up inside the room: soft panel key camera left, hard back light camera right.

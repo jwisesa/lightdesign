@@ -119,7 +119,11 @@ final class AppModel {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         do {
-            replace(with: try SceneFile.decode(Data(contentsOf: url)), url: url)
+            let scene = try SceneFile.decode(Data(contentsOf: url))
+            replace(with: scene, url: url)
+            if !catalog.cameras.isEmpty, catalog.body(scene.camera) == nil {
+                errorMessage = "Camera '\(scene.camera.bodyId)' is not in the camera database. The view uses another sensor until you choose a camera."
+            }
         } catch {
             errorMessage = "Could not open \(url.lastPathComponent): \(error.localizedDescription)"
         }
@@ -164,9 +168,9 @@ final class AppModel {
 
     // MARK: Lookups
 
-    var body: CameraBody? { catalog.cameras.first { $0.id == document.camera.bodyId } }
+    var body: CameraBody? { catalog.body(document.camera) }
     var sensor: SensorMode? { body?.modes.first { $0.name == document.camera.sensorMode } ?? body?.modes.first }
-    var lens: LensSeries? { catalog.lenses.first { $0.id == document.camera.lensId } }
+    var lens: LensSeries? { catalog.lens(document.camera) }
     func fixture(_ id: String) -> FixtureSpec? { catalog.fixtures.first { $0.id == id } }
     var selectedLight: LightInstance? {
         guard case .light(let id) = selection else { return nil }
@@ -183,6 +187,17 @@ final class AppModel {
         if !body.modes.contains(where: { $0.name == document.camera.sensorMode }) {
             document.camera.sensorMode = body.modes.first?.name ?? ""
         }
+    }
+
+    func setLens(_ id: String) {
+        guard let lens = catalog.lenses.first(where: { $0.id == id }) else { return }
+        var camera = document.camera
+        camera.lensId = id
+        if !lens.focalsMm.contains(camera.focalMm) {
+            camera.focalMm = lens.focalsMm.min { abs($0 - camera.focalMm) < abs($1 - camera.focalMm) } ?? camera.focalMm
+        }
+        camera.tStop = max(camera.tStop, lens.tStop)
+        document.camera = camera
     }
 
     func updateLight(_ id: UUID, _ change: (inout LightInstance) -> Void) {

@@ -21,20 +21,101 @@ private struct FixtureObject: Decodable {
     let fixtures: [Lossy<FixtureSpec>]
 }
 
+private struct RawCamera: Decodable {
+    struct Mode: Decodable { var name: String; var w: Int?; var h: Int?; var sw: Double?; var sh: Double?; var d: Int?; var src: String? }
+    var id: String; var brand: String; var name: String; var modes: [Mode]
+
+    var body: CameraBody {
+        func usable(_ m: Mode) -> Bool { (m.sw ?? 0) > 0 && (m.sh ?? 0) > 0 }
+        return CameraBody(id: id, brand: brand, model: name,
+                          modes: modes.filter(usable).map {
+                              SensorMode(name: $0.name, widthMm: $0.sw!, heightMm: $0.sh!, pxW: $0.w, pxH: $0.h,
+                                         sourceUrl: $0.src, flagged: $0.d.map { $0 != 0 })
+                          },
+                          unusableModes: modes.filter { !usable($0) }.map(\.name))
+    }
+}
+
+private struct RawLens: Decodable {
+    var id: String; var brand: String; var name: String
+    var squeeze: Double?; var ic: Double?; var fmt: String?; var kind: String?; var note: String?; var src: String?
+
+    var series: LensSeries {
+        let parsed = LensName.parse(name)
+        return LensSeries(id: id, name: name, focalsMm: parsed.focalsMm ?? LensSeries.generic.focalsMm,
+                          tStop: parsed.tStop ?? LensSeries.generic.tStop, status: "database", brand: brand,
+                          squeeze: squeeze.flatMap { $0 > 0 ? $0 : nil } ?? 1, imageCircleMm: ic, format: fmt, kind: kind,
+                          note: note, sourceUrl: src, focalsAssumed: parsed.focalsMm == nil, tStopAssumed: parsed.tStop == nil)
+    }
+}
+
+public extension LensSeries {
+    /// Not from any database. Also what scene files written before the lens database refer to.
+    static let generic = LensSeries(id: "generic-prime-t2", name: "Generic spherical primes", focalsMm: [18, 25, 35, 50, 85, 135],
+                                    tStop: 2, status: "generic", focalsAssumed: true, tStopAssumed: true)
+}
+
+/// Focal lengths and T-stop where a series name states them; nil where it does not.
+public enum LensName {
+    public static func parse(_ name: String) -> (focalsMm: [Double]?, tStop: Double?) {
+        var focals: Set<Double> = []
+        // Zoom ranges "28-85mm", "(19-45, 28-100)": both ends, plus common values inside the range.
+        for m in name.matches(of: /(?:^|[ (])(\d{2,3})-(\d{2,3})(?:mm)?(?=[ ,)]|$)/) {
+            guard let a = Double(m.1), let b = Double(m.2), a < b else { continue }
+            focals.formUnion([a, b] + [18, 25, 35, 50, 85, 135, 180].filter { $0 > a && $0 < b })
+        }
+        // Primes "35mm", "50/70mm".
+        for m in name.matches(of: /(?:^|[ (])(\d{2,3}(?:\/\d{2,3})*)mm/) {
+            focals.formUnion(m.1.split(separator: "/").compactMap { Double($0) })
+        }
+        let stops = name.matches(of: /(?:^|[ (])T(\d(?:\.\d+)?)/).compactMap { Double($0.1) }
+        return (focals.isEmpty ? nil : focals.sorted(), stops.min())
+    }
+}
+
+public extension Catalog {
+    func body(_ rig: CameraRig) -> CameraBody? { cameras.first { $0.id == rig.bodyId } }
+    func lens(_ rig: CameraRig) -> LensSeries? { lenses.first { $0.id == rig.lensId } }
+
+    /// The physical sensor area in use. Falls back to full frame, assumed.
+    func sensor(_ rig: CameraRig) -> SensorMode {
+        let body = body(rig) ?? cameras.first
+        return body?.modes.first { $0.name == rig.sensorMode } ?? body?.modes.first
+            ?? SensorMode(name: "assumed full frame", widthMm: 36, heightMm: 24)
+    }
+
+    /// The desqueezed picture: the sensor with its width multiplied by the lens squeeze. Drives FOV and monitor aspect.
+    /// ponytail: depth-of-field blur stays circular; real anamorphic bokeh is oval.
+    func imageSensor(_ rig: CameraRig) -> SensorMode {
+        var s = sensor(rig)
+        s.widthMm *= lens(rig)?.squeeze ?? 1
+        return s
+    }
+
+    /// Non-nil when the lens image circle does not reach the sensor corners.
+    func coverageWarning(_ rig: CameraRig) -> String? {
+        let diagonal = sensor(rig).diagonalMm
+        guard let circle = lens(rig)?.imageCircleMm, circle < diagonal - 0.1 else { return nil }
+        return String(format: "Vignetting: image circle %.1f mm is smaller than the %.1f mm sensor diagonal", circle, diagonal)
+    }
+}
+
 public extension Catalog {
     /// Never throws; bad files/entries become `issues`.
     static func load(dataDir: URL) -> Catalog {
         var issues: [CatalogIssue] = []
 
         var cameras: [CameraBody] = []
-        for body in readArray(CameraBody.self, dataDir.appending(path: "cameras.json"), file: "cameras.json", &issues) {
-            if body.modes.isEmpty {
-                issues.append(CatalogIssue(file: "cameras.json", message: "\(body.model): no usable sensor mode, body dropped"))
-                continue
-            }
-            cameras.append(body)
+        let cameraFile = "desqueeze/cameras.json"
+        for raw in readArray(RawCamera.self, dataDir.appending(path: cameraFile), file: cameraFile, &issues) {
+            let body = raw.body
             for name in body.unusableModes {
-                issues.append(CatalogIssue(file: "cameras.json", message: "\(body.model): mode '\(name)' has no sensor size, dropped"))
+                issues.append(CatalogIssue(file: cameraFile, message: "\(body.model): mode '\(name)' has no sensor size, dropped"))
+            }
+            if body.modes.isEmpty {
+                issues.append(CatalogIssue(file: cameraFile, message: "\(body.model): no usable sensor mode, body dropped"))
+            } else {
+                cameras.append(body)
             }
         }
 
@@ -47,7 +128,9 @@ public extension Catalog {
             fixtures += readFixtures(fixtureDir.appending(path: name), file: "fixtures/\(name)", &issues)
         }
 
-        let lenses = readArray(LensSeries.self, dataDir.appending(path: "lenses.json"), file: "lenses.json", &issues)
+        let lensFile = "desqueeze/lenses.json"
+        let lenses = [LensSeries.generic]
+            + readArray(RawLens.self, dataDir.appending(path: lensFile), file: lensFile, &issues).map(\.series)
         let characters = CharacterAsset.load(dir: dataDir.appending(path: "characters"), &issues)
         var catalog = Catalog(fixtures: fixtures, cameras: cameras, lenses: lenses, issues: issues)
         catalog.characters = characters
