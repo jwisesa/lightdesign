@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set Light Lite</title>
+<meta name="claude:search" content="A previsualization tool for film lighting and camera planning. Place a camera, actor, real fixtures, flags and bounce boards on an overhead plan and watch a live 3D camera monitor with depth of field, false color and waveform. Looks like a lighting designer or virtual production previz app, similar to KaveLight.">
+<style>
+:root{--bg:#d8d6d1;--pn:#e8e6e2;--ink:#1c1e20;--mut:#5d6165;--line:#b9b6af;--acc:#c4301d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17181a;--pn:#222427;--ink:#e9e7e2;--mut:#9b9fa4;--line:#3a3d42;--acc:#ff6b4e}}
+:root[data-theme=dark]{--bg:#17181a;--pn:#222427;--ink:#e9e7e2;--mut:#9b9fa4;--line:#3a3d42;--acc:#ff6b4e}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:14px 14px 0;max-width:1100px;margin:auto}
+h1{font:700 22px/1.1 "Arial Narrow","Helvetica Neue",ui-sans-serif,sans-serif;letter-spacing:.2px;margin:0}
+header p{margin:4px 0 0;color:var(--mut);font-size:13px}
+main{display:grid;gap:14px;padding:14px;max-width:1100px;margin:auto;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.col{display:grid;gap:14px;align-content:start}
+section{background:var(--pn);border:1px solid var(--line);border-radius:6px;padding:12px}
+h2{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;font-weight:700}
+#frame{position:relative;background:#000;width:100%;border-radius:3px;overflow:hidden;box-shadow:0 0 0 5px #0b0b0c,0 0 0 6px var(--line)}
+#mon{width:100%;height:100%;display:block}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wf{position:absolute;right:6px;bottom:6px;width:34%;background:rgba(0,0,0,.62);border:1px solid #555}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.seg{display:flex}
+button,select{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);padding:6px 10px;border-radius:0;cursor:pointer;min-height:34px}
+.seg button+button{border-left:0}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+select{background:var(--pn)}
+#ro{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mut);margin-top:8px}
+#ro b{color:var(--ink)}
+.ex{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.ex label{display:grid;gap:2px;font-size:12px;color:var(--mut)}
+#plan{width:100%;aspect-ratio:8/7;display:block;touch-action:none;background:var(--bg);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:104px 1fr 62px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.row span{color:var(--mut)}.row output{text-align:right;font-variant-numeric:tabular-nums}
+.row input{accent-color:var(--acc);width:100%}
+.row select{grid-column:2/4}
+.del{border-color:var(--acc);color:var(--acc);margin-top:6px}
+.bar input:not([type=file]){font:inherit;color:var(--ink);background:var(--pn);border:1px solid var(--line);padding:6px 8px;min-height:34px;flex:1;min-width:120px}
+small{color:var(--mut);display:block;margin-top:8px;font-size:12px}
+</style></head>
+<body>
+<header><h1>Set Light Lite</h1><p>Drag the camera, actor and lights on the plan. The monitor shows what the lens sees.</p></header>
+<main>
+<div class="col">
+<section><h2>Camera monitor</h2>
+<div id="frame"><canvas id="mon"></canvas><canvas id="ov"></canvas><canvas id="wf" width="256" height="96"></canvas></div>
+<div class="bar"><div class="seg"><button id="bFc" aria-pressed="false">False color</button><button id="bWf" aria-pressed="true">Waveform</button><button id="bDof" aria-pressed="true">Depth of field</button></div><div class="seg"><button id="bTh" aria-pressed="true">Thirds</button><button id="bCt" aria-pressed="false">Center</button><button id="bSf" aria-pressed="false">Safe</button><button id="bHd" aria-pressed="false">HUD</button></div><select id="fl" aria-label="Frame line"><option value="0">Frame line: off</option><option value="1.33">1.33:1</option><option value="1.85">1.85:1</option><option value="2">2:1</option><option value="2.39">2.39:1</option></select><select id="lk" aria-label="Look"><option value="1">Look: filmic</option><option value="0">Look: neutral (measure)</option></select></div>
+<div id="ro"></div>
+<div class="ex" id="ex"></div>
+<small>Planning estimates with generic fixtures. Always verify on set.</small></section>
+</div>
+<div class="col">
+<section><h2>Overhead plan</h2><canvas id="plan"></canvas>
+<div class="bar" id="add"></div></section>
+<section id="panel"></section><section id="setup"></section><section id="files"></section>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const T=THREE,$=q=>document.querySelector(q),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const st={cam:{id:'cam',x:1.1,z:3.2,h:1.5,f:35,sensor:36.7,asp:1.78,body:0,lens:1,aimH:1.5,aimX:0,foc:null},actor:{id:'actor',x:0,z:0},lights:[],flags:[],props:[],room:{w:6,d:5,h:3,wall:1,floor:0,ceil:0},sel:'cam',fc:false,wf:true,g:{th:true},fl:0,dof:true,look:1,bounce:8,ex:{t:5.6,iso:800,den:48,nd:0}};
+/* Approximate reference data. Verify against manufacturer specs. w = sensor width mm, dr = stops, ic = image circle mm */
+const CAMS=[{n:'ARRI ALEXA 35',w:27.99,iso:800,dr:17},{n:'ARRI ALEXA Mini LF',w:36.7,iso:800,dr:14.5},{n:'Sony VENICE 2 (8.6K)',w:36.2,iso:800,dr:16},{n:'Sony FX6',w:35.6,iso:800,dr:14},{n:'RED V-RAPTOR 8K VV',w:40.96,iso:800,dr:17},{n:'RED KOMODO 6K',w:27.03,iso:800,dr:16},{n:'Blackmagic URSA Mini Pro 12K',w:27.03,iso:800,dr:14},{n:'Super 35 (generic)',w:24.9,iso:800,dr:13}];
+const LENS=[{n:'Cooke S4/i (S35)',f:[18,25,32,40,50,75,100,135],t:2,ic:33},{n:'ARRI Signature Prime',f:[18,25,35,47,58,75,95],t:1.8,ic:46.5},{n:'Zeiss CP.3',f:[25,35,50,85,100],t:2.1,ic:43.3},{n:'Sigma Cine FF High Speed',f:[20,24,35,50,85,105],t:1.5,ic:46},{n:'Angénieux Optimo 24-290 zoom',z:[24,290],t:2.8,ic:31.4}];
+const TS=[1.4,1.5,1.8,2,2.1,2.8,4,5.6,8,11,16];
+/* W watts, lm lumens per watt, be beam efficiency, a0-a1 beam range (full angle), kr color range */
+const PRE={t650:{name:'Tungsten Fresnel 650W',type:'spot',K:3200,W:650,lm:22,be:.45,a0:12,a1:52,soft:.25},t2k:{name:'Tungsten Fresnel 2K',type:'spot',K:3200,W:2000,lm:22,be:.45,a0:10,a1:50,soft:.25},hmi12:{name:'HMI Fresnel 1.2K',type:'spot',K:5600,W:1200,lm:85,be:.45,a0:10,a1:55,soft:.25},hmi4:{name:'HMI Fresnel 4K',type:'spot',K:5600,W:4000,lm:90,be:.45,a0:8,a1:55,soft:.25},cob:{name:'LED COB 600W + reflector',type:'spot',K:5600,W:600,lm:90,be:.6,a0:55,a1:55,soft:.35},ledbi:{name:'LED soft panel 200W bi-color',type:'spot',K:4300,W:200,lm:90,be:.8,a0:110,a1:110,soft:1,kr:[2700,6500]},kino:{name:'Kino Flo 4ft 4-bank',type:'spot',K:5600,W:220,lm:75,be:.7,a0:120,a1:120,soft:1,kr:[3200,5600]},prac:{name:'Practical bulb 60W',type:'point',K:2700,W:60,lm:14,be:1,a0:0,a1:0,soft:1},
+custom:{name:'Custom fixture (load IES)',type:'spot',K:5600,W:100,lux:10000,a0:60,a1:60,soft:.3,kr:[2000,10000],n:'Placeholder values until you load an IES file.'},
+aps600:{name:'Aputure LS 600d Pro + Hyper Reflector',type:'spot',K:5600,W:600,lux:98500,a0:55,a1:55,soft:.3,n:'Manufacturer lux at 1 m, 5600K, with the 55° reflector.'},
+aps600f:{name:'Aputure LS 600d Pro + F10 Fresnel',type:'spot',K:5600,W:600,lux:[224200,89200],a0:15,a1:45,soft:.2,n:'Manufacturer lux at 1 m: 224,200 at 15° spot, 89,200 at 45° flood.'},
+aps300:{name:'Aputure LS 300d II + Hyper Reflector',type:'spot',K:5600,W:300,lux:45000,a0:55,a1:55,soft:.3,n:'Manufacturer lux at 1 m, 5600K. Beam angle assumed.'},
+aps300f:{name:'Aputure LS 300d II + Fresnel 2X',type:'spot',K:5600,W:300,lux:[80000,38000],a0:15,a1:45,soft:.2,n:'Manufacturer lux at 1 m, spot and flood. Beam range assumed.'},
+aps600c:{name:'Aputure LS 600c Pro II + Hyper Reflector',type:'spot',K:5600,W:600,lux:91500,a0:45,a1:45,soft:.3,kr:[2500,7500],n:'Manufacturer lux at 1 m, 5600K. Output shifts slightly with color temperature.'},
+am150c:{name:'amaran 150c + Hyper Reflector',type:'spot',K:5600,W:150,lux:15610,a0:63,a1:63,soft:.3,kr:[2500,7500],n:'Manufacturer lux at 1 m, 5600K (13,680 at 3200K).'},
+am300c:{name:'amaran 300c + Hyper Reflector',type:'spot',K:5600,W:300,lux:26580,a0:65,a1:65,soft:.3,kr:[2500,7500],n:'Manufacturer lux at 1 m, 5600K.'},
+am200xs:{name:'amaran 200x S + Hyper Reflector',type:'spot',K:5600,W:200,lux:45400,a0:26,a1:26,soft:.3,kr:[2700,6500],n:'Manufacturer lux at 1 m, 5600K (40,200 at 3200K).'},
+am100xs:{name:'amaran 100x S + Hyper Reflector',type:'spot',K:5600,W:100,lux:30500,a0:18,a1:18,soft:.3,kr:[2700,6500],n:'Manufacturer lux at 1 m, 5600K (28,180 at 3200K).'},
+gdm600d:{name:'Godox Knowled M600D + reflector',type:'spot',K:5600,W:740,lux:164000,a0:55,a1:55,soft:.3,n:'Godox lists 164,000 lux at 1 m, but some retailers list lower figures. Beam angle assumed. Verify.'},
+gdm600bi:{name:'Godox Knowled M600Bi + reflector',type:'spot',K:5600,W:730,lux:198000,a0:55,a1:55,soft:.3,kr:[2800,6500],n:'Godox lists 198,000 lux at 1 m. Beam angle and color range assumed. Verify.'},
+nf60:{name:'Nanlite Forza 60 II + reflector',type:'spot',K:5600,W:60,lux:17620,a0:55,a1:55,soft:.3,n:'Manufacturer lux at 1 m. Beam angle assumed.'},
+nf300:{name:'Nanlite Forza 300 II + reflector',type:'spot',K:5600,W:300,lux:69400,a0:55,a1:55,soft:.3,n:'Manufacturer lux at 1 m with the 55° reflector.'},
+nf300b:{name:'Nanlite Forza 300B II + reflector',type:'spot',K:5600,W:300,lux:43480,a0:55,a1:55,soft:.3,kr:[2700,6500],n:'Manufacturer lux at 1 m, 5600K (34,260 at 3200K) with the 55° reflector.'},
+skp60:{name:'ARRI SkyPanel S60-C',type:'spot',K:5600,W:0,lux:11100,a0:115,a1:115,soft:1,kr:[2800,10000],n:'ARRI lists 11,100 lux at 1 m, 5600K, with standard diffusion.'},
+skp30:{name:'ARRI SkyPanel S30-C',type:'spot',K:5600,W:0,lux:5409,a0:115,a1:115,soft:1,kr:[2800,10000],n:'ARRI lists 5,409 lux at 1 m, 5600K. Beam angle assumed.'},
+skp120:{name:'ARRI SkyPanel S120-C',type:'spot',K:5600,W:0,lux:11196,a0:115,a1:115,soft:1,kr:[2800,10000],n:'Derived from the listed 1,244 lux at 3 m, 5600K. Beam angle assumed.'},
+skp360:{name:'ARRI SkyPanel S360-C',type:'spot',K:5600,W:0,lux:58000,a0:115,a1:115,soft:1,kr:[2800,10000],n:'Derived from the listed 6,444 lux at 3 m, 5600K. Beam angle assumed.'},
+gem2h:{name:'Litepanels Gemini 2x1 Hard',type:'spot',K:5600,W:500,lux:207000,a0:20,a1:20,soft:.2,kr:[2700,10000],n:'Claimed 207,000 lux at 1 m, 5600K, 20° native beam.'},
+gem2s:{name:'Litepanels Gemini 2x1 Soft',type:'spot',K:5600,W:325,lux:9713,a0:110,a1:110,soft:1,kr:[2700,10000],n:'Listed 9,713 lux at 1 m at 6000K (8,154 at 2700K).'},
+nova2:{name:'Aputure NOVA II 2x1 (bare)',type:'spot',K:5600,W:1000,lux:197300,a0:35,a1:35,soft:.3,kr:[1800,20000],n:'Aputure lists 197,300 lux at 1 m, 5600K, native 35° beam.'},
+nova2d:{name:'Aputure NOVA II 2x1 + flat diffuser',type:'spot',K:5600,W:1000,lux:40700,a0:95,a1:95,soft:.8,kr:[1800,20000],n:'Aputure data sheet, 5600K, 95° with the flat diffuser. Column mapping assumed.'},
+nv600:{name:'Aputure Nova P600c',type:'spot',K:5600,W:600,lux:17520,a0:100,a1:100,soft:.8,kr:[2700,6500],n:'Aputure lists 17,520 lux at 1 m, 5600K. Beam angle assumed.'},
+nv300:{name:'Aputure Nova P300c',type:'spot',K:5600,W:300,lux:9000,a0:100,a1:100,soft:.8,kr:[2700,6500],n:'Aputure lists 9,000 lux at 1 m, 5500K. Beam angle assumed.'},
+infb:{name:'Aputure INFINIBAR PB12',type:'spot',K:5600,W:27,lux:600,a0:120,a1:120,soft:1,kr:[2000,10000],n:'Approximate peak of the listed 1 m values. 120° half-peak beam.'},
+t300:{name:'Tungsten Fresnel 300W',type:'spot',K:3200,W:300,lm:22,be:.45,a0:10,a1:55,soft:.25},
+t1k:{name:'Tungsten Fresnel 1K',type:'spot',K:3200,W:1000,lm:22,be:.45,a0:10,a1:50,soft:.25},
+t5k:{name:'Tungsten Fresnel 5K',type:'spot',K:3200,W:5000,lm:22,be:.45,a0:8,a1:45,soft:.25},
+open:{name:'Open-face 800W',type:'spot',K:3200,W:800,lm:22,be:.5,a0:20,a1:70,soft:.15},
+hmi25:{name:'HMI Fresnel 2.5K',type:'spot',K:5600,W:2500,lm:85,be:.45,a0:8,a1:55,soft:.25},
+hmi6:{name:'HMI Fresnel 6K',type:'spot',K:5600,W:6000,lm:90,be:.45,a0:8,a1:55,soft:.25},
+lantern:{name:'Chinese lantern 500W',type:'point',K:3200,W:500,lm:20,be:.8,a0:0,a1:0,soft:1},
+window:{name:'Window daylight (overcast)',type:'spot',K:6500,W:0,lux:3000,a0:120,a1:120,soft:1,kr:[5000,7500],n:'Rough estimate of overcast daylight through a window, about 3,000 lux at 1 m. Adjust with the dimmer.'}};
+/* T transmission, m mired shift, s softness added, cap max beam angle */
+const MODS=[{n:'No modifier',T:1},{n:'Full CTB (to daylight)',T:.25,m:-131},{n:'Half CTB',T:.5,m:-68},{n:'Full CTO (to tungsten)',T:.55,m:159},{n:'Half CTO',T:.7,m:81},{n:'ND 0.6 (2 stops)',T:.25},{n:'Opal / 216 diffusion',T:.5,s:.35},{n:'4x4 silk',T:.45,s:.6},{n:'Softbox with grid',T:.5,s:.9,cap:90},{n:'Egg crate grid 40°',T:.8,cap:40},{n:'Snoot',T:.9,cap:15}];
+const SHOT=[['Extreme close-up',.25,1.62],['Close-up',.45,1.6],['Medium close-up',.75,1.5],['Medium shot',1.1,1.4],['Cowboy',1.5,1.25],['Full shot',2.1,1.0],['Wide',4.5,1.0]];
+const fdist=()=>{const c=st.cam,A=st.actor,T=ct(),dx=T.x-c.x,dy=c.aimH-c.h,dz=T.z-c.z,l=Math.hypot(dx,dy,dz)||1;return c.foc||Math.max(.3,((A.x-c.x)*dx+(1.55-c.h)*dy+(A.z-c.z)*dz)/l)};
+const ct=()=>{const c=st.cam,A=st.actor,dx=A.x-c.x,dz=A.z-c.z,l=Math.hypot(dx,dz)||1;return{x:A.x-dz/l*c.aimX,z:A.z+dx/l*c.aimX}};
+function shot(i){const c=st.cam,s=SHOT[i],B=CAMS[c.body],hf=2*Math.atan(B.w/(2*c.f)),vf=2*Math.atan(Math.tan(hf/2)/c.asp),d=s[1]/(2*Math.tan(vf/2)),A=st.actor,dx=c.x-A.x,dz=c.z-A.z,l=Math.hypot(dx,dz)||1,h=Math.sqrt(Math.max(.04,d*d-Math.pow(c.h-s[2],2)));c.x=cl(A.x+dx/l*h,-3.8,3.8);c.z=cl(A.z+dz/l*h,-3.3,3.3);c.aimH=s[2];c.aimX=0;c.foc=null}
+const dofTxt=()=>{const c=st.cam,B=CAMS[c.body],A=st.actor,dist=Math.hypot(A.x-c.x,1.55-c.h,A.z-c.z),s=fdist()*1000,f=c.f,N=st.ex.t,cc=Math.hypot(B.w,B.w/c.asp)/1500,H=f*f/(N*cc)+f,nr=s*(H-f)/(H+s-2*f),fr=s<H?s*(H-f)/(H-s):Infinity,m=v=>(v/1000).toFixed(2);return 'Focus '+m(s)+' m · depth of field '+m(nr)+' to '+(isFinite(fr)?m(fr)+' m':'infinity')+' · horizontal view '+(2*Math.atan(B.w/(2*f))*180/Math.PI).toFixed(0)+'°'};
+const vg=()=>{const c=st.cam,L=LENS[c.lens],d=Math.hypot(CAMS[c.body].w,CAMS[c.body].w/c.asp);return d>L.ic?'<b>vignetting likely</b> (image circle ~'+L.ic+' mm, frame '+d.toFixed(1)+' mm)':'covers frame ('+d.toFixed(1)+' of ~'+L.ic+' mm)'};
+let nid=1,dirty=1;
+function kel(K){const t=K/100,r=t<=66?255:329.7*Math.pow(t-60,-.1332),g=t<=66?99.47*Math.log(t)-161.1:288.1*Math.pow(t-60,-.0755),b=t>=66?255:t<=19?0:138.5*Math.log(t-10)-305;const a=[r,g,b].map(v=>cl(v,0,255)/255),m=Math.max(...a);return a.map(v=>v/m)}
+/* scene */
+const scene=new T.Scene(),ren=new T.WebGLRenderer({canvas:$('#mon')});
+ren.physicallyCorrectLights=true;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;
+const mat=(r,g,b)=>new T.MeshStandardMaterial({color:new T.Color().setRGB(r,g,b),roughness:1,metalness:0});
+const box=(w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;scene.add(o);return o};
+const WALLS=[{n:'White paint',c:[.75,.74,.72]},{n:'Warm gray',c:[.5,.47,.43]},{n:'Dark gray',c:[.14,.14,.15]},{n:'Brick',c:[.35,.15,.1]},{n:'Blue-gray',c:[.18,.24,.32]},{n:'Black duvetyne',c:[.02,.02,.02]},{n:'Green screen',c:[.06,.35,.1]}],FLOORS=[{n:'Wood',c:[.3,.24,.18]},{n:'Concrete',c:[.3,.3,.3]},{n:'Dark carpet',c:[.07,.07,.08]},{n:'Light tile',c:[.65,.63,.6]},{n:'Black stage floor',c:[.03,.03,.03]}],roomM=[];
+function buildRoom(){roomM.forEach(m=>{scene.remove(m);m.geometry.dispose()});roomM.length=0;const R=st.room,W=R.w,D=R.d,H=R.h,wm=mat(...WALLS[R.wall].c),add=(w,h,d,x,y,z,m)=>roomM.push(box(w,h,d,x,y,z,m));add(W,.1,D,0,-.05,0,mat(...FLOORS[R.floor].c));add(W,H,.1,0,H/2,-D/2-.05,wm);add(.1,H,D,-W/2-.05,H/2,0,wm);add(.1,H,D,W/2+.05,H/2,0,wm);if(R.ceil)add(W+.2,.1,D+.2,0,H+.05,0,mat(.7,.7,.7))}
+const bx=(g,w,h,d,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o)},cy=(g,r,h,x,y,z,m)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,h,16),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o)};
+const PROPS={table:{n:'Table',w:1,d:.6,b:g=>{bx(g,1,.05,.6,0,.75,0,mat(.25,.17,.1));for(const a of[-.45,.45])for(const c of[-.25,.25])bx(g,.05,.73,.05,a,.365,c,mat(.2,.14,.08))}},chair:{n:'Chair',w:.45,d:.45,b:g=>{const m=mat(.2,.14,.1);bx(g,.45,.05,.45,0,.45,0,m);bx(g,.45,.5,.05,0,.7,-.2,m);for(const a of[-.2,.2])for(const c of[-.2,.2])bx(g,.04,.43,.04,a,.215,c,m)}},sofa:{n:'Sofa',w:1.9,d:.9,b:g=>{const m=mat(.18,.2,.25);bx(g,1.9,.4,.9,0,.2,0,m);bx(g,1.9,.5,.2,0,.65,-.35,m);bx(g,.2,.3,.7,-.85,.55,.1,m);bx(g,.2,.3,.7,.85,.55,.1,m)}},shelf:{n:'Shelf unit',w:.6,d:.3,b:g=>bx(g,.6,2,.3,0,1,0,mat(.2,.2,.22))},counter:{n:'Counter',w:2,d:.6,b:g=>bx(g,2,.9,.6,0,.45,0,mat(.35,.35,.33))},plant:{n:'Plant',w:.5,d:.5,b:g=>{cy(g,.18,.4,0,.2,0,mat(.35,.2,.15));cy(g,.25,.9,0,.85,0,mat(.08,.25,.08))}},person:{n:'Extra person',w:.5,d:.5,b:g=>{cy(g,.22,1.1,0,.75,0,mat(.3,.12,.1));const o=new T.Mesh(new T.SphereGeometry(.11,16,12),mat(.36,.25,.2));o.position.y=1.62;o.castShadow=true;g.add(o)}},car:{n:'Sedan',w:4.4,d:1.8,b:g=>{const m=mat(.12,.15,.2);bx(g,4.4,.6,1.8,0,.55,0,m);bx(g,2.2,.55,1.6,-.2,1.1,0,m);for(const x of[-1.4,1.4])for(const z of[-.85,.85]){const o=new T.Mesh(new T.CylinderGeometry(.33,.33,.25,16),mat(.03,.03,.03));o.rotation.x=Math.PI/2;o.position.set(x,.33,z);o.castShadow=true;g.add(o)}}}};
+function mkProp(t,x,z,yaw){const P=PROPS[t],g=new T.Group();P.b(g);const p={id:'p'+nid++,name:P.n,t,x,z,yaw:yaw||0,w:P.w,d:P.d,r:Math.min(.6,Math.min(P.w,P.d)/2),g};scene.add(g);st.props.push(p);return p}
+const LOC=[{n:'Living room',r:{w:6,d:5,h:3,wall:1,floor:0,ceil:0},p:[['sofa',0,-2,0],['table',-2.1,-1.9,0],['shelf',2.6,-2.3,0],['plant',2.5,1.5,0]]},{n:'Office',r:{w:5,d:4,h:3,wall:0,floor:3,ceil:0},p:[['table',0,-1.2,0],['chair',0,-.6,180],['shelf',-2.2,-1.7,0],['plant',2.1,-1.7,0]]},{n:'Warehouse',r:{w:7,d:6,h:5,wall:2,floor:1,ceil:0},p:[['shelf',-3.3,-2,90],['shelf',-3.3,-1,90],['shelf',-3.3,0,90],['counter',2.5,-2.7,0]]},{n:'Street with car',r:{w:7,d:6,h:5,wall:4,floor:4,ceil:0},p:[['car',1.5,-1.8,20],['plant',-3,-2.6,0]]},{n:'Empty stage',r:{w:7,d:6,h:4,wall:5,floor:4,ceil:0},p:[]}];
+function loadLoc(i){const L=LOC[i];st.props.forEach(p=>scene.remove(p.g));st.props=[];st.room={...L.r};st.bounce=Math.round(WALLS[L.r.wall].c[1]*30);buildRoom();L.p.forEach(a=>mkProp(...a));st.sel='cam';dirty=1}
+buildRoom();
+
+mkProp('table',-2.1,-1.9,0);mkProp('shelf',2.5,-2.3,0);
+const actor=new T.Group(),body=new T.Mesh(new T.CylinderGeometry(.2,.24,1.1,20),mat(.1,.12,.16)),head=new T.Mesh(new T.SphereGeometry(.12,24,16),mat(.36,.25,.2));
+body.position.y=.75;head.position.y=1.6;body.castShadow=head.castShadow=body.receiveShadow=head.receiveShadow=true;
+const legs=new T.Mesh(new T.CylinderGeometry(.15,.15,.2,16),mat(.05,.05,.06));legs.position.y=.1;const skin=mat(.36,.25,.2),neck=new T.Mesh(new T.CylinderGeometry(.05,.06,.14,12),skin),sh=new T.Mesh(new T.CylinderGeometry(.2,.2,.1,20),mat(.1,.12,.16));neck.position.y=1.37;sh.position.y=1.28;sh.scale.set(1.15,1,.7);neck.castShadow=sh.castShadow=true;head.position.y=1.5;actor.add(body,head,legs,neck,sh);scene.add(actor);
+const amb=new T.AmbientLight(0xffffff,8);scene.add(amb);
+const cam=new T.PerspectiveCamera(30,1.78,.05,60);
+/* render pipeline */
+let rt;function mkRT(w,h){if(rt)rt.dispose();rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,format:T.RGBAFormat,minFilter:T.LinearFilter,magFilter:T.LinearFilter});rt.depthTexture=new T.DepthTexture(w,h);rt.depthTexture.type=T.UnsignedIntType;rt.depthTexture.minFilter=rt.depthTexture.magFilter=T.NearestFilter;qm.uniforms.t.value=rt.texture;qm.uniforms.dp.value=rt.depthTexture;qm.uniforms.rs.value.set(w,h)}
+const SW=128,SH=72,small=new T.WebGLRenderTarget(SW,SH,{minFilter:T.LinearFilter,magFilter:T.LinearFilter}),buf=new Uint8Array(SW*SH*4);
+const qm=new T.ShaderMaterial({uniforms:{t:{value:null},dp:{value:null},rs:{value:new T.Vector2(8,8)},ex:{value:1},fc:{value:0},lo:{value:5},on:{value:0},fm:{value:3},fl:{value:.035},nn:{value:2.8},sw:{value:.0367},nr:{value:.05},fr:{value:60},lk:{value:0},gn:{value:0},vn:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
+fragmentShader:`uniform sampler2D t,dp;uniform float ex,fc,lo,on,fm,fl,nn,sw,nr,fr,lk,gn,vn;uniform vec2 rs;varying vec2 u;
+float lin(vec2 q){float z=texture2D(dp,q).x*2.-1.;return 2.*nr*fr/(fr+nr-z*(fr-nr));}
+float cc(float D){return min(fl*fl/(nn*max(fm-fl,.01))*abs(D-fm)/D/sw*rs.x,40.);}
+void main(){vec3 c=texture2D(t,u).rgb;if(on>.5){float r0=cc(lin(u))*.5;if(r0>.3){vec3 a=c;float ws=1.;for(int i=0;i<40;i++){float fi=float(i)+.5;float rr=sqrt(fi/40.)*r0;float th=fi*2.39996;vec2 q=u+vec2(cos(th),sin(th))*rr/rs;float w=clamp(cc(lin(q))*.5-rr+1.,0.,1.);a+=texture2D(t,q).rgb*w;ws+=w;}c=a/ws;}}c*=ex;float l=dot(c,vec3(.2126,.7152,.0722));if(vn>0.){float q=length(u-.5)*1.414;c*=1.-vn*q*q;}
+if(lk>.5){vec3 gl=vec3(0.);for(int i=0;i<12;i++){float a=float(i)*.5236;vec2 d=vec2(cos(a),sin(a));gl+=max(texture2D(t,u+d*18./rs).rgb*ex-1.,0.)+max(texture2D(t,u+d*40./rs).rgb*ex-1.,0.);}c+=gl/24.*.35;}
+vec3 o=pow(clamp(c,0.,1.),vec3(1./2.4));if(lk>.5){vec3 x=c*.6;o=pow(clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.),vec3(1./2.4));}
+float rn=fract(sin(dot(u*rs,vec2(12.9898,78.233)))*43758.5453)-.5;o+=rn*gn*(1.-.5*o);
+if(fc>.5){float s=log2(max(l,1e-5)/.18);vec3 g=vec3(pow(clamp(l,0.,1.),1./2.4))*.85;o=g;
+if(s<-lo)o=vec3(.38,.12,.6);else if(s<-lo+1.)o=vec3(.1,.3,.85);
+if(abs(s)<.35)o=vec3(.2,.7,.25);if(s>.75&&s<1.35)o=vec3(.95,.52,.7);if(s>2.05&&s<2.4)o=vec3(.95,.85,.15);if(s>=2.4)o=vec3(.9,.08,.06);}
+gl_FragColor=vec4(o,1.);}`});
+const qs=new T.Scene();qs.add(new T.Mesh(new T.PlaneGeometry(2,2),qm));const qc=new T.OrthographicCamera(-1,1,1,-1,0,1);
+function size(){const f=$('#frame');f.style.aspectRatio=st.cam.asp;const w=Math.min(Math.round(f.clientWidth*devicePixelRatio)||480,960),h=Math.round(w/st.cam.asp);ren.setSize(w,h,false);mkRT(w,h);cam.aspect=st.cam.asp;dirty=1}
+new ResizeObserver(size).observe($('#frame'));
+function parseIES(txt){const L=txt.split(/\r?\n/),i=L.findIndex(s=>/^TILT=/i.test(s));if(i<0)throw 0;const inc=/INCLUDE/i.test(L[i]),t=L.slice(i+1).join(' ').split(/[\s,]+/).filter(Boolean).map(Number);let p=0;if(inc){p=1;p+=1+2*t[p]}
+ const nL=t[p],lum=t[p+1],mul=t[p+2],nV=t[p+3],nH=t[p+4];p+=13;const va=t.slice(p,p+nV);p+=nV+nH;const pl=[];for(let h=0;h<nH;h++){pl.push(t.slice(p,p+nV));p+=nV}
+ const pr=va.map((_,v)=>pl.reduce((s,a)=>s+a[v],0)/nH);let k=0;pr.forEach((c,j)=>{if(c>pr[k])k=j});const pk=pr[k];
+ const edge=f=>{for(let j=k+1;j<va.length;j++)if(pr[j]<=pk*f){const ca=pr[j-1],cb=pr[j];return va[j-1]+(va[j]-va[j-1])*(ca-pk*f)/((ca-cb)||1)}return va[va.length-1]};
+ const bm=2*(edge(.5)-va[k]),fd=2*(edge(.1)-va[k]);if(!isFinite(pk*mul*bm*fd))throw 0;return{peak:pk*mul,beam:cl(bm,5,170),field:cl(Math.max(fd,bm),5,175),lm:lum,n:nL,k:1}}
+function iesUI(p,l){const d=document.createElement('label'),s=document.createElement('span'),i=document.createElement('input'),m=document.createElement('small');s.textContent='IES file';d.className='row';i.type='file';i.accept='.ies,.IES,text/plain';i.style.gridColumn='2/4';
+ i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const r=parseIES(await f.text());if(r.peak<=0)throw 0;l.ies={...r,name:f.name};l.name=f.name.replace(/\.ies$/i,'');panel();dirty=1}catch(e){m.textContent='Could not read that IES file.'}};
+ d.append(s,i);p.append(d,m);
+ if(l.ies){const q=document.createElement('small'),b=document.createElement('button');q.textContent=l.ies.name+': peak '+Math.round(l.ies.peak*l.ies.k).toLocaleString()+' cd ('+Math.round(l.ies.peak*l.ies.k).toLocaleString()+' lux at 1 m), beam '+Math.round(l.ies.beam)+'\u00b0, field '+Math.round(l.ies.field)+'\u00b0. Check the peak against the datasheet.';p.append(q);sl(p,'IES scale',.1,10,.05,l.ies.k,v=>l.ies.k=v,v=>'\u00d7'+v.toFixed(2));b.textContent='Remove IES';b.onclick=()=>{l.ies=null;panel();dirty=1};p.append(b)}}
+/* lights */
+function mk(p,x,z,dim){const F=PRE[p],l={id:nid++,key:p,...F,x,z,h:F.type==='point'?1.1:2.4,dim,K0:F.K,ang0:F.type==='point'?0:Math.round(F.a0+(F.a1-F.a0)*.4),mod:0,soft0:F.soft};
+ l.o=l.type==='point'?new T.PointLight(0xffffff,1,0,2):new T.SpotLight(0xffffff,1,0,.3,.3,2);
+ l.o.castShadow=true;l.o.shadow.mapSize.set(1024,1024);l.o.shadow.bias=-.0005;scene.add(l.o);if(l.o.target)scene.add(l.o.target);st.lights.push(l);return l}
+mk('t2k',-1.7,2,18);mk('ledbi',2.1,2.3,70);
+const PF=[['Flag 18×24 in',.45,.6],['Flag 24×36 in',.6,.9],['Flag 4×4 ft',1.2,1.2],['Flag 4×8 ft',1.2,2.4],['Bounce 4×4 foamcore',1.2,1.2,.8],['Bounce 4×8 foamcore',1.2,2.4,.8]];
+function mkF(s){const r=s[3]||0,f={id:'f'+nid++,name:s[0],w:s[1],hh:s[2],x:r?1.6:-1,z:r?.6:1,h:r?1:1.6,yaw:0,rho:r};f.m=box(s[1],s[2],.02,0,0,0,r?mat(r,r,r):mat(.01,.01,.01));if(r){f.o=new T.SpotLight(0xffffff,0,0,Math.PI*.45,1,2);scene.add(f.o,f.o.target)}st.flags.push(f);return f}
+function render(){
+ const c=st.cam,e=st.ex,B=CAMS[c.body];c.sensor=B.w;for(const p of st.props){p.g.position.set(p.x,0,p.z);p.g.rotation.y=-p.yaw*Math.PI/180}for(const f of st.flags){if(f.rho)f.yaw=-Math.atan2(st.actor.x-f.x,st.actor.z-f.z)*180/Math.PI;f.m.position.set(f.x,f.h,f.z);f.m.rotation.y=-f.yaw*Math.PI/180}actor.position.set(st.actor.x,0,st.actor.z);amb.intensity=st.bounce;
+ const hf=2*Math.atan(c.sensor/(2*c.f));cam.fov=2*Math.atan(Math.tan(hf/2)/c.asp)*180/Math.PI;cam.position.set(c.x,c.h,c.z);const T2=ct();cam.lookAt(T2.x,c.aimH,T2.z);cam.updateProjectionMatrix();
+ for(const l of st.lights){const o=l.o,M=MODS[l.mod],pt=l.type==='point';l.angle=pt?0:Math.min(l.ies?l.ies.field:l.ang0,M.cap||180);l.K=Math.round(1e6/(1e6/l.K0+(M.m||0)));l.soft=Math.min(1,l.soft0+(M.s||0));const om=pt?4*Math.PI:2*Math.PI*(1-Math.cos(l.angle*Math.PI/360)),k=kel(l.K);o.position.set(l.x,l.h,l.z);o.color.setRGB(k[0],k[1],k[2]);o.intensity=(l.ies?l.ies.peak*l.ies.k:l.lux?(Array.isArray(l.lux)?l.lux[0]*Math.pow(l.lux[1]/l.lux[0],(l.ang0-l.a0)/(l.a1-l.a0)):l.lux):l.W*l.lm*l.be/om)*M.T*l.dim/100;o.shadow.radius=1+l.soft*7;
+  if(o.target){o.target.position.set(st.actor.x,1.5,st.actor.z);o.target.updateMatrixWorld();o.angle=l.angle*Math.PI/360;o.penumbra=l.ies?Math.max(l.soft,Math.min(1,1-l.ies.beam/l.ies.field)):l.soft}}
+ qm.uniforms.ex.value=Math.PI/117.6*(e.iso/800)*(48/e.den)*Math.pow(2.8/e.t,2)/Math.pow(2,e.nd);
+ for(const f of st.flags){if(!f.rho)continue;const A=st.actor,nx=A.x-f.x,nz=A.z-f.z,nl=Math.hypot(nx,nz)||1;let E=0,cr=0,cg=0,cb=0;for(const l of st.lights){const dx=f.x-l.x,dy=f.h-l.h,dz=f.z-l.z,d=Math.hypot(dx,dy,dz),ax=A.x-l.x,ay=1.5-l.h,az=A.z-l.z,cs=(dx*ax+dy*ay+dz*az)/(d*Math.hypot(ax,ay,az));if(l.type==='spot'&&Math.acos(Math.min(1,cs))>l.angle*Math.PI/360)continue;const w=l.o.intensity/(d*d)*Math.max(0,-(dx*nx+dz*nz)/(d*nl)),k=kel(l.K);E+=w;cr+=k[0]*w;cg+=k[1]*w;cb+=k[2]*w}const m=Math.max(cr,cg,cb)||1,o=f.o;o.position.set(f.x+nx/nl*.05,f.h,f.z+nz/nl*.05);o.target.position.set(A.x,1.5,A.z);o.target.updateMatrixWorld();o.color.setRGB(cr/m,cg/m,cb/m);o.intensity=E*f.rho*f.w*f.hh/Math.PI}
+qm.uniforms.lo.value=B.dr-2.5;{const u2=qm.uniforms;u2.on.value=st.dof?1:0;u2.fm.value=fdist();u2.fl.value=c.f/1000;u2.nn.value=e.t;u2.sw.value=B.w/1000;u2.lk.value=st.look?1:0;u2.gn.value=st.look?.022*Math.sqrt(e.iso/800):0;u2.vn.value=st.look?.35*Math.exp(-e.t/4):0}ren.setRenderTarget(rt);ren.render(scene,cam);
+ qm.uniforms.fc.value=0;const sv=[qm.uniforms.lk.value,qm.uniforms.gn.value,qm.uniforms.vn.value];qm.uniforms.lk.value=qm.uniforms.gn.value=qm.uniforms.vn.value=0;ren.setRenderTarget(small);ren.render(qs,qc);ren.readRenderTargetPixels(small,0,0,SW,SH,buf);qm.uniforms.lk.value=sv[0];qm.uniforms.gn.value=sv[1];qm.uniforms.vn.value=sv[2];
+ qm.uniforms.fc.value=st.fc?1:0;ren.setRenderTarget(null);ren.render(qs,qc);
+ meter();drawPlan();overlay();
+}
+function meter(){
+ const w=$('#wf'),g=w.getContext('2d');g.clearRect(0,0,256,96);
+ if(st.wf){w.style.display='block';g.strokeStyle='rgba(255,255,255,.25)';[.49,.95].forEach(v=>{g.beginPath();g.moveTo(0,96*(1-v));g.lineTo(256,96*(1-v));g.stroke()});
+  g.fillStyle='rgba(235,235,235,.35)';for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){const i=(y*SW+x)*4,L=(.2126*buf[i]+.7152*buf[i+1]+.0722*buf[i+2])/255;g.fillRect(x*2,95*(1-L),2,1.5)}}else w.style.display='none';
+ let s=0,n=0;for(let y=SH/2-5;y<SH/2+5;y++)for(let x=SW/2-5;x<SW/2+5;x++){const i=(y*SW+x)*4;s+=Math.pow((.2126*buf[i]+.7152*buf[i+1]+.0722*buf[i+2])/255,2.4);n++}
+ const st2=Math.log2(Math.max(s/n,1e-5)/.18),e=st.ex;
+ $('#ro').innerHTML=`Center of frame: <b>${st2>=0?'+':''}${st2.toFixed(1)} stops</b> from middle gray. Skin usually sits near +1.<br>T${e.t} · ISO ${e.iso} · 1/${e.den} · ND ${e.nd} stops · ${st.cam.f}mm<br>${CAMS[st.cam.body].n} + ${LENS[st.cam.lens].n}: ${vg()}<br>${dofTxt()}`}
+function overlay(){const f=$('#frame'),o=$('#ov'),W=Math.round(f.clientWidth*devicePixelRatio),H=Math.round(f.clientHeight*devicePixelRatio);if(!W)return;if(o.width!==W||o.height!==H){o.width=W;o.height=H}const g=o.getContext('2d');g.clearRect(0,0,W,H);g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=Math.max(1,devicePixelRatio);const ln=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+if(st.g.th)for(const v of[1/3,2/3]){ln(W*v,0,W*v,H);ln(0,H*v,W,H*v)}
+if(st.g.ct){ln(W*.47,H/2,W*.53,H/2);ln(W/2,H*.45,W/2,H*.55)}
+if(st.g.sf){g.strokeRect(W*.05,H*.05,W*.9,H*.9);g.setLineDash([6,4]);g.strokeRect(W*.1,H*.1,W*.8,H*.8);g.setLineDash([])}
+if(st.g.hd){const c=st.cam,B=CAMS[c.body],e=st.ex,fs=Math.max(11,Math.round(W/46));g.font=fs+'px ui-monospace,Menlo,monospace';g.fillStyle='rgba(255,255,255,.92)';g.textBaseline='top';g.fillText(B.n+'  '+LENS[c.lens].n.split(' (')[0]+' '+Math.round(c.f)+'mm',W*.03,H*.04);g.fillText('T'+e.t+'  ISO '+e.iso+'  1/'+e.den+'  ND '+e.nd,W*.03,H*.04+fs*1.4);g.textBaseline='bottom';g.fillText('FOCUS '+fdist().toFixed(2)+' m',W*.03,H*.96);g.textAlign='right';g.textBaseline='top';g.fillText('STBY',W*.97,H*.04);const tw=g.measureText('STBY').width;g.fillStyle='#e5392a';g.beginPath();g.arc(W*.97-tw-fs*.8,H*.04+fs*.55,fs*.38,0,7);g.fill();g.textAlign='left'}
+if(st.fl){const a=W/H;let w=W,h=H;if(st.fl>a)h=W/st.fl;else w=H*st.fl;g.strokeStyle='rgba(255,200,60,.95)';g.strokeRect((W-w)/2,(H-h)/2,w,h)}}
+/* plan */
+function drawPlan(){
+ const c=$('#plan'),W=Math.round(c.clientWidth*devicePixelRatio);if(!W)return;if(c.width!==W){c.width=W;c.height=Math.round(W*7/8)}
+ const x=c.getContext('2d'),k=c.width/8,X=v=>(v+4)*k,Z=v=>(v+3.5)*k,cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink'),line=cs.getPropertyValue('--line'),acc=cs.getPropertyValue('--acc');
+ x.clearRect(0,0,c.width,c.height);x.strokeStyle=line;x.lineWidth=1;x.globalAlpha=.5;
+ for(let i=-4;i<=4;i++){x.beginPath();x.moveTo(X(i),0);x.lineTo(X(i),c.height);x.stroke()}
+ for(let j=-3;j<=3;j++){x.beginPath();x.moveTo(0,Z(j));x.lineTo(c.width,Z(j));x.stroke()}
+ const hw=st.room.w/2,hd=st.room.d/2;x.globalAlpha=1;x.strokeStyle=ink;x.lineWidth=4;x.beginPath();x.moveTo(X(-hw),Z(hd));x.lineTo(X(-hw),Z(-hd));x.lineTo(X(hw),Z(-hd));x.lineTo(X(hw),Z(hd));x.stroke();
+ x.lineWidth=1.5;
+ const A=st.actor,fan=(o,half,len,col,Tg=A)=>{const a=Math.atan2(Tg.z-o.z,Tg.x-o.x);x.fillStyle=col;x.beginPath();x.moveTo(X(o.x),Z(o.z));x.arc(X(o.x),Z(o.z),len*k,a-half,a+half);x.closePath();x.fill()};
+ for(const l of st.lights){const q=kel(l.K).map(v=>Math.round(v*255)).join(',');fan(l,l.type==='point'?Math.PI:l.angle*Math.PI/360,3.2,`rgba(${q},.2)`)}
+ {const hf=2*Math.atan(st.cam.sensor/(2*st.cam.f));fan(st.cam,hf/2,2.2,'rgba(128,128,128,.28)',ct())}
+ x.fillStyle=ink;x.beginPath();x.arc(X(A.x),Z(A.z),.24*k,0,7);x.fill();x.fillStyle=cs.getPropertyValue('--pn');x.beginPath();x.arc(X(A.x),Z(A.z+.2),.07*k,0,7);x.fill();
+ const ring=id=>{if(st.sel===id){x.strokeStyle=acc;x.lineWidth=3;x.beginPath();x.arc(X(obj(id).x),Z(obj(id).z),.4*k,0,7);x.stroke()}};
+ x.font=`${Math.round(k*.17)}px sans-serif`;x.fillStyle=ink;
+ for(const l of st.lights){const q=kel(l.K).map(v=>Math.round(v*255)).join(',');x.fillStyle=`rgb(${q})`;x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.arc(X(l.x),Z(l.z),.17*k,0,7);x.fill();x.stroke();ring(l.id);x.fillStyle=ink;x.fillText(l.name,X(l.x)+.25*k,Z(l.z)-.2*k)}
+ const C=st.cam;x.save();x.translate(X(C.x),Z(C.z));{const T2=ct();x.rotate(Math.atan2(T2.z-C.z,T2.x-C.x))}x.fillStyle=ink;x.fillRect(-.2*k,-.14*k,.4*k,.28*k);x.fillRect(.2*k,-.08*k,.12*k,.16*k);x.restore();ring('cam');x.fillStyle=ink;x.fillText('Camera',X(C.x)+.25*k,Z(C.z)+.35*k);ring('actor');x.fillText('Actor',X(A.x)+.3*k,Z(A.z)+.1*k);for(const p of st.props){x.save();x.translate(X(p.x),Z(p.z));x.rotate(p.yaw*Math.PI/180);x.strokeStyle=ink;x.lineWidth=1.5;x.strokeRect(-p.w/2*k,-p.d/2*k,p.w*k,p.d*k);x.restore();ring(p.id)}for(const f of st.flags){x.save();x.translate(X(f.x),Z(f.z));x.rotate(f.yaw*Math.PI/180);x.fillStyle=ink;if(f.rho){x.strokeStyle=ink;x.lineWidth=2;x.strokeRect(-f.w/2*k,-.05*k,f.w*k,.1*k)}else x.fillRect(-f.w/2*k,-.05*k,f.w*k,.1*k);x.restore();ring(f.id);x.fillStyle=ink;x.fillText(f.name,X(f.x)+.25*k,Z(f.z)-.2*k)}}
+const obj=id=>id==='cam'?st.cam:id==='actor'?st.actor:st.props.find(f=>f.id===id)||st.flags.find(f=>f.id===id)||st.lights.find(l=>l.id===id);
+let drag=null;const plan=$('#plan'),pt=e=>{const r=plan.getBoundingClientRect();return[(e.clientX-r.left)/r.width*8-4,(e.clientY-r.top)/r.height*7-3.5]};
+plan.onpointerdown=e=>{const[px,pz]=pt(e);let b=null,bd=0;for(const o of [st.cam,st.actor,...st.props,...st.flags,...st.lights]){const d=Math.hypot(o.x-px,o.z-pz)-(o.r||.45);if(d<bd){bd=d;b=o}}if(b){st.sel=b.id;drag=b;plan.setPointerCapture(e.pointerId);panel();dirty=1}};
+plan.onpointermove=e=>{if(!drag)return;const[px,pz]=pt(e);drag.x=cl(px,-3.8,3.8);drag.z=cl(pz,-3.3,3.3);dirty=1};
+plan.onpointerup=plan.onpointercancel=()=>drag=null;
+/* ui */
+function sl(p,label,min,max,step,v,fn,fmt=x=>x){const d=document.createElement('label'),s=document.createElement('span'),o=document.createElement('output'),i=document.createElement('input');s.textContent=label;d.className='row';i.type='range';Object.assign(i,{min,max,step,value:v});const up=()=>o.textContent=fmt(+i.value);up();i.oninput=()=>{fn(+i.value);up();dirty=1};d.append(s,i,o);p.append(d)}
+function pick(p,label,opts,v,fn){const d=document.createElement('label'),s=document.createElement('span'),z=document.createElement('select');s.textContent=label;d.className='row';for(const[a,b]of opts){const o=new Option(b,a);o.selected=String(a)===String(v);z.add(o)}z.onchange=()=>{fn(+z.value);dirty=1};d.append(s,z);p.append(d)}
+function panel(){const p=$('#panel');p.innerHTML='';const h=document.createElement('h2');p.append(h);
+ if(st.sel==='cam'){const c=st.cam;h.textContent='Camera';pick(p,'Camera',CAMS.map((b,i)=>[i,b.n]),c.body,v=>{c.body=v;st.ex.iso=CAMS[v].iso;buildEx();panel()});pick(p,'Lens set',LENS.map((b,i)=>[i,b.n]),c.lens,v=>{c.lens=v;const L=LENS[v];c.f=L.f?L.f.reduce((a,b)=>Math.abs(b-c.f)<Math.abs(a-c.f)?b:a):cl(c.f,L.z[0],L.z[1]);if(st.ex.t<L.t)st.ex.t=L.t;buildEx();panel()});const L=LENS[c.lens];if(L.f)pick(p,'Focal length',L.f.map(v=>[v,v+' mm']),c.f,v=>c.f=v);else sl(p,'Focal length',L.z[0],L.z[1],1,c.f,v=>c.f=v,v=>v+' mm');pick(p,'Shot size',[[-1,'Set a shot size']].concat(SHOT.map((s,i)=>[i,s[0]])),-1,v=>{if(v>=0){shot(v);panel()}});sl(p,'Aim height',.3,2.2,.05,c.aimH,v=>c.aimH=v,v=>v.toFixed(2)+' m');sl(p,'Frame offset',-1.5,1.5,.05,c.aimX,v=>c.aimX=v,v=>(v>0?'+':'')+v.toFixed(2)+' m');sl(p,'Focus',.5,15,.1,Math.min(15,fdist()),v=>c.foc=v,v=>v.toFixed(1)+' m');const fb=document.createElement('button');fb.textContent='Focus on actor';fb.onclick=()=>{c.foc=null;panel();dirty=1};p.append(fb);sl(p,'Height',.3,3,.05,c.h,v=>c.h=v,v=>v.toFixed(2)+' m');
+  pick(p,'Frame',[[1.78,'16:9'],[1.85,'1.85:1'],[2.39,'2.39:1']],c.asp,v=>{c.asp=v;size()})}
+ else if(String(st.sel)[0]==='p'){const f=obj(st.sel);h.textContent=f.name;sl(p,'Rotation',0,360,1,f.yaw,v=>f.yaw=v,v=>v+'°');const b=document.createElement('button');b.className='del';b.textContent='Remove from set';b.onclick=()=>{scene.remove(f.g);st.props=st.props.filter(q=>q!==f);st.sel='cam';panel();dirty=1};p.append(b)}else if(String(st.sel)[0]==='f'){const f=obj(st.sel);h.textContent=f.name;sl(p,'Height',.3,3.5,.05,f.h,v=>f.h=v,v=>v.toFixed(2)+' m');if(!f.rho)sl(p,'Rotation',0,180,1,f.yaw,v=>f.yaw=v,v=>v+'°');const b=document.createElement('button');b.className='del';b.textContent='Delete flag';b.onclick=()=>{scene.remove(f.m);if(f.o)scene.remove(f.o,f.o.target);st.flags=st.flags.filter(q=>q!==f);st.sel='cam';panel();dirty=1};p.append(b);const q=document.createElement('small');q.textContent=f.rho?'White bounce, 80% reflectance, auto-aimed at the actor. Its light is estimated from what reaches the board and treated as a soft source with no shadows.':'Black solid. It blocks light and casts a shadow, with an edge softness that follows the light.';p.append(q)}else if(st.sel==='actor'){h.textContent='Actor';const m=document.createElement('small');m.textContent='Drag the actor on the plan. The camera and every light aim at the face.';p.append(m)}
+ else{const l=obj(st.sel);h.textContent=l.name;sl(p,'Dimmer',0,100,1,l.dim,v=>l.dim=v,v=>v+'%');if(l.kr)sl(p,'Color',l.kr[0],l.kr[1],100,l.K0,v=>l.K0=v,v=>v+' K');pick(p,'Modifier',MODS.map((m,i)=>[i,m.n]),l.mod,v=>{l.mod=v;panel()});if(l.type==='spot')iesUI(p,l);sl(p,'Height',.3,4,.05,l.h,v=>l.h=v,v=>v.toFixed(2)+' m');
+  if(l.a1>l.a0&&!l.ies)sl(p,'Beam focus',l.a0,l.a1,1,l.ang0,v=>l.ang0=v,v=>v+'°');sl(p,'Softness',0,1,.05,l.soft0,v=>l.soft0=v,v=>Math.round(v*100)+'%');const q=document.createElement('small');q.textContent=(l.W?l.W+' W · ':'')+l.K+' K at the lens. '+(l.ies?'Output and beam shape come from the IES file.':l.n||'Output is estimated from wattage, efficacy and beam efficiency. Load an IES file for exact photometrics.');p.append(q);
+  const b=document.createElement('button');b.className='del';b.textContent='Delete light';b.onclick=()=>{scene.remove(l.o);if(l.o.target)scene.remove(l.o.target);st.lights=st.lights.filter(q=>q!==l);st.sel='cam';panel();dirty=1};p.append(b)}}
+const ad=$('#add'),fs=document.createElement('select'),gs=document.createElement('select'),mkb=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};for(const[k,v]of Object.entries(PRE))fs.add(new Option(v.name,k));PF.forEach((f,i)=>gs.add(new Option(f[0],i)));ad.append(fs,mkb('Add light',()=>{const l=mk(fs.value,Math.random()*4-2,2+Math.random(),fs.value==='prac'?100:30);st.sel=l.id;panel();dirty=1}),gs,mkb('Add flag or bounce',()=>{const f=mkF(PF[gs.value]);st.sel=f.id;panel();dirty=1}),mkb('Undo',()=>undo()),mkb('Redo',()=>redo()));
+const ex=$('#ex');const exSel=(label,key,opts)=>{const d=document.createElement('label'),z=document.createElement('select');d.append(label,z);for(const[a,b]of opts){const o=new Option(b,a);o.selected=st.ex[key]==a;z.add(o)}z.onchange=()=>{st.ex[key]=+z.value;dirty=1};ex.append(d)};
+function buildEx(){ex.innerHTML='';exSel('T-stop','t',TS.filter(v=>v>=LENS[st.cam.lens].t).map(v=>[v,'T'+v]));exSel('ISO','iso',[200,400,800,1600,3200,6400,12800].map(v=>[v,v]));exSel('Shutter','den',[24,48,96,200].map(v=>[v,'1/'+v]));exSel('ND','nd',[0,1,2,3,4].map(v=>[v,v?v+' stop'+(v>1?'s':''):'None']));dirty=1}buildEx();
+[['#bTh','th'],['#bCt','ct'],['#bSf','sf'],['#bHd','hd']].forEach(([q,k])=>$(q).onclick=e=>{st.g[k]=!st.g[k];e.target.setAttribute('aria-pressed',!!st.g[k]);dirty=1});$('#fl').onchange=e=>{st.fl=+e.target.value;dirty=1};$('#lk').onchange=e=>{st.look=+e.target.value;dirty=1};
+$('#bDof').onclick=e=>{st.dof=!st.dof;e.target.setAttribute('aria-pressed',st.dof);dirty=1};
+$('#bFc').onclick=e=>{st.fc=!st.fc;e.target.setAttribute('aria-pressed',st.fc);dirty=1};
+$('#bWf').onclick=e=>{st.wf=!st.wf;e.target.setAttribute('aria-pressed',st.wf);dirty=1};
+matchMedia('(prefers-color-scheme:dark)').onchange=()=>dirty=1;addEventListener('resize',()=>dirty=1);
+function setupUI(){const p=$('#setup');p.innerHTML='<h2>Set</h2>';const R=st.room,re=()=>{buildRoom();dirty=1};pick(p,'Location',[[-1,'Choose a preset']].concat(LOC.map((l,i)=>[i,l.n])),-1,v=>{if(v>=0){loadLoc(v);panel();setupUI()}});sl(p,'Width',3,7,.5,R.w,v=>{R.w=v;re()},v=>v+' m');sl(p,'Depth',3,6,.5,R.d,v=>{R.d=v;re()},v=>v+' m');sl(p,'Ceiling height',2.4,5,.1,R.h,v=>{R.h=v;re()},v=>v.toFixed(1)+' m');pick(p,'Walls',WALLS.map((w,i)=>[i,w.n]),R.wall,v=>{R.wall=v;st.bounce=Math.round(WALLS[v].c[1]*30);re();setupUI()});pick(p,'Floor',FLOORS.map((w,i)=>[i,w.n]),R.floor,v=>{R.floor=v;re()});pick(p,'Ceiling',[[0,'Open'],[1,'Closed']],R.ceil,v=>{R.ceil=v;re()});sl(p,'Room bounce',0,60,1,st.bounce,v=>st.bounce=v,v=>v+' lux');const ps=document.createElement('select'),b=document.createElement('button'),d=document.createElement('div');for(const k in PROPS)ps.add(new Option(PROPS[k].n,k));b.textContent='Add to set';b.onclick=()=>{const q=mkProp(ps.value,0,-1+Math.random()*.5,0);st.sel=q.id;panel();dirty=1};d.className='bar';d.append(ps,b);p.append(d)}
+let DB=null,UID=null,DL=null,TM=0;
+function snap(){return{v:1,cam:{x:st.cam.x,z:st.cam.z,h:st.cam.h,f:st.cam.f,asp:st.cam.asp,body:st.cam.body,lens:st.cam.lens,aimH:st.cam.aimH,aimX:st.cam.aimX,foc:st.cam.foc},actor:{x:st.actor.x,z:st.actor.z},room:{...st.room},bounce:st.bounce,ex:{...st.ex},lights:st.lights.map(l=>({k:l.key,x:l.x,z:l.z,h:l.h,dim:l.dim,K0:l.K0,ang0:l.ang0,mod:l.mod,soft0:l.soft0,name:l.name,ies:l.ies?{peak:l.ies.peak,beam:l.ies.beam,field:l.ies.field,k:l.ies.k,name:l.ies.name}:null})),flags:st.flags.map(f=>({n:f.name,w:f.w,hh:f.hh,rho:f.rho,x:f.x,z:f.z,h:f.h,yaw:f.yaw})),props:st.props.map(p=>({t:p.t,x:p.x,z:p.z,yaw:p.yaw})),view:{look:st.look,fc:st.fc,wf:st.wf,g:{...st.g},fl:st.fl,dof:st.dof}}}
+const n=(v,a,b,d)=>{v=+v;return isFinite(v)?cl(v,a,b):d};
+function syncView(){[['#bFc','fc'],['#bWf','wf'],['#bDof','dof']].forEach(([q,k])=>$(q).setAttribute('aria-pressed',!!st[k]));[['#bTh','th'],['#bCt','ct'],['#bSf','sf'],['#bHd','hd']].forEach(([q,k])=>$(q).setAttribute('aria-pressed',!!st.g[k]));$('#fl').value=String(st.fl||0);$('#lk').value=String(st.look)}
+function restore(d){if(!d||d.v!==1||!Array.isArray(d.lights)||!Array.isArray(d.flags)||!Array.isArray(d.props))throw 0;
+ st.lights.forEach(l=>{scene.remove(l.o);if(l.o.target)scene.remove(l.o.target)});st.lights=[];st.flags.forEach(f=>{scene.remove(f.m);if(f.o)scene.remove(f.o,f.o.target)});st.flags=[];st.props.forEach(p=>scene.remove(p.g));st.props=[];
+ const c=d.cam||{},R=d.room||{},E=d.ex||{},V=d.view||{},C=st.cam;
+ Object.assign(C,{x:n(c.x,-4,4,1),z:n(c.z,-4,4,3),h:n(c.h,.2,4,1.5),f:n(c.f,8,300,35),asp:n(c.asp,1,3,1.78),body:CAMS[c.body]?+c.body:0,lens:LENS[c.lens]?+c.lens:0,aimH:n(c.aimH,.2,3,1.5),aimX:n(c.aimX,-2,2,0),foc:c.foc?n(c.foc,.3,30,null):null});
+ st.actor.x=n(d.actor&&d.actor.x,-3,3,0);st.actor.z=n(d.actor&&d.actor.z,-3,3,0);
+ st.room={w:n(R.w,3,7,6),d:n(R.d,3,6,5),h:n(R.h,2.4,5,3),wall:WALLS[R.wall]?+R.wall:1,floor:FLOORS[R.floor]?+R.floor:0,ceil:R.ceil?1:0};
+ st.bounce=n(d.bounce,0,60,8);Object.assign(st.ex,{t:n(E.t,1,32,5.6),iso:n(E.iso,100,25600,800),den:n(E.den,12,1000,48),nd:n(E.nd,0,8,0)});
+ d.lights.slice(0,40).forEach(a=>{if(!PRE[a.k])return;const l=mk(a.k,n(a.x,-4,4,0),n(a.z,-4,4,2),n(a.dim,0,100,30));Object.assign(l,{h:n(a.h,.2,5,2.4),K0:n(a.K0,1000,20000,l.K0),ang0:n(a.ang0,0,175,l.ang0),mod:MODS[a.mod]?+a.mod:0,soft0:n(a.soft0,0,1,l.soft0)});if(typeof a.name==='string')l.name=a.name.slice(0,80);const i=a.ies;if(i&&isFinite(i.peak)&&i.peak>0&&isFinite(i.beam)&&isFinite(i.field))l.ies={peak:+i.peak,beam:n(i.beam,5,170,60),field:n(i.field,5,175,90),k:n(i.k,.1,10,1),name:String(i.name||'IES').slice(0,80)}});
+ d.flags.slice(0,40).forEach(a=>{const f=mkF([String(a.n||'Flag').slice(0,40),n(a.w,.1,3,.6),n(a.hh,.1,3,.9),a.rho?n(a.rho,0,1,.8):0]);Object.assign(f,{x:n(a.x,-4,4,0),z:n(a.z,-4,4,0),h:n(a.h,.2,4,1.6),yaw:n(a.yaw,0,360,0)})});
+ d.props.slice(0,60).forEach(a=>{if(PROPS[a.t])mkProp(a.t,n(a.x,-4,4,0),n(a.z,-4,4,0),n(a.yaw,0,360,0))});
+ st.look=V.look===0?0:1;st.fc=!!V.fc;st.wf=V.wf!==false;st.dof=V.dof!==false;st.g={th:!!(V.g&&V.g.th),ct:!!(V.g&&V.g.ct),sf:!!(V.g&&V.g.sf),hd:!!(V.g&&V.g.hd)};st.fl=[0,1.33,1.85,2,2.39].includes(+V.fl)?+V.fl:0;
+ st.sel='cam';buildRoom();buildEx();syncView();panel();setupUI();size();dirty=1}
+const DEF=JSON.parse(JSON.stringify(snap()));
+const hist=[],fut=[];let last=null,lock=0;
+function commit(){const s=JSON.stringify(snap());if(lock){lock=0;last=s;return}if(s===last)return;if(last!==null){hist.push(last);if(hist.length>60)hist.shift();fut.length=0}last=s}
+function undo(){if(!hist.length)return;clearTimeout(TM);fut.push(JSON.stringify(snap()));lock=1;try{restore(JSON.parse(hist.pop()))}catch(e){lock=0}}
+function redo(){if(!fut.length)return;clearTimeout(TM);hist.push(JSON.stringify(snap()));lock=1;try{restore(JSON.parse(fut.pop()))}catch(e){lock=0}}
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();e.shiftKey?redo():undo()}});
+function loadAuto(){try{const a=localStorage.getItem('sll-auto');if(a)restore(JSON.parse(a))}catch(e){try{localStorage.removeItem('sll-auto')}catch(_){}}}
+const myCol=()=>DB&&UID?DB.collection('data/users/'+UID+'/scenes'):null,slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'scene',loc=()=>{try{return JSON.parse(localStorage.getItem('sll-scenes')||'{}')}catch(e){return{}}};
+async function listScenes(team){try{if(team)return(await DB.collection('scenes').get()).docs.map(d=>({id:d.id,name:d.data().name,data:d.data().data}));const c=myCol();if(c)return(await c.get()).docs.map(d=>({id:d.id,name:d.data().name,data:d.data().data}));const o=loc();return Object.keys(o).map(k=>({id:k,name:o[k].name,data:o[k].data}))}catch(e){return[]}}
+async function filesUI(msg){const p=$('#files');p.innerHTML='<h2>Scenes</h2>';const say=document.createElement('small'),nm=document.createElement('input'),btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b},bar=(...k)=>{const d=document.createElement('div');d.className='bar';d.append(...k);p.append(d)},sel=a=>{const s=document.createElement('select');a.forEach(r=>s.add(new Option(r.name||r.id,r.id)));return s};
+ nm.placeholder='Scene name';nm.maxLength=60;nm.setAttribute('aria-label','Scene name');say.textContent=msg||'';
+ const mine=await listScenes(false),team=DB?await listScenes(true):[],ms=sel(mine),ts=sel(team);
+ const put=async t=>{const name=nm.value.trim()||'Untitled',rec={name,data:snap(),at:Date.now()};try{if(t)await DB.collection('scenes').doc(slug(name)).set(rec);else if(myCol())await myCol().doc(slug(name)).set(rec);else{const o=loc();o[slug(name)]=rec;localStorage.setItem('sll-scenes',JSON.stringify(o))}filesUI('Saved “'+name+'”.')}catch(e){say.textContent='Could not save here.'}};
+ const load=(a,s)=>()=>{const r=a.find(q=>q.id===s.value);if(!r)return;try{restore(r.data);filesUI('Loaded.')}catch(e){say.textContent='That scene could not be loaded.'}};
+ const del=async()=>{if(!ms.value)return;try{if(myCol())await myCol().doc(ms.value).delete();else{const o=loc();delete o[ms.value];localStorage.setItem('sll-scenes',JSON.stringify(o))}filesUI('Deleted.')}catch(e){say.textContent='Could not delete.'}};
+ bar(nm,btn('Save',()=>put(false)));
+ if(mine.length)bar(ms,btn('Load',load(mine,ms)),btn('Delete',del));
+ if(DB){bar(btn('Share to team',()=>put(true)));if(team.length)bar(ts,btn('Load team scene',load(team,ts)))}
+ const imp=document.createElement('input');imp.type='file';imp.accept='.json,application/json';imp.setAttribute('aria-label','Import scene file');imp.onchange=async()=>{try{restore(JSON.parse(await imp.files[0].text()));filesUI('Imported.')}catch(e){say.textContent='That file is not a scene from this tool.'}};
+ bar(btn('New scene',()=>{restore(DEF);filesUI('Started a new scene.')}));
+ if(DL)bar(btn('Export file',async()=>{try{await DL.save({filename:(nm.value.trim()||'scene')+'.json',data:JSON.stringify(snap(),null,1)})}catch(e){if(!e||e.code!=='declined')say.textContent='Could not export.'}}));
+ const il=document.createElement('label');il.className='row';const sp=document.createElement('span');sp.textContent='Import file';il.append(sp,imp);imp.style.gridColumn='2/4';p.append(il,say)}
+(async()=>{try{if(window.claude&&claude.use){DL=await claude.use('downloads');DB=await claude.use('db');const u=await claude.use('user');UID=u&&u.id?await u.id():null}}catch(e){}filesUI()})();
+loadAuto();panel();setupUI();size();(function loop(){if(dirty){dirty=0;try{render()}catch(err){console.error(err)}clearTimeout(TM);TM=setTimeout(()=>{commit();try{localStorage.setItem('sll-auto',JSON.stringify(snap()))}catch(e){}},900)}requestAnimationFrame(loop)})();
+</script>
+</body></html>
