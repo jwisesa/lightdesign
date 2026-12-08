@@ -314,26 +314,17 @@ private struct DropPreview {
     var floor: SIMD3<Double>?
 }
 
-/// A catalog row dragged onto the third eye. The payload is a fixture id, or "mod:" and a grip id; other text is ignored.
+/// A catalog row (payload: see `AppModel.drop`) or a model file dragged onto the third eye.
 private struct FixtureDrop: DropDelegate {
     let model: AppModel
     @Binding var preview: DropPreview
     let floor: (CGPoint) -> SIMD3<Double>?
 
-    private enum Item { case fixture(FixtureSpec), grip(Modifier) }
-
-    private func item(_ info: DropInfo, _ done: @escaping @MainActor (Item) -> Void) {
+    private func item(_ info: DropInfo, _ done: @escaping @MainActor (String) -> Void) {
         guard let provider = info.itemProviders(for: [.plainText]).first else { return }
-        let model = model
         _ = provider.loadObject(ofClass: NSString.self) { text, _ in
             guard let id = text as? String else { return }
-            Task { @MainActor in
-                if id.hasPrefix("mod:") {
-                    if let m = model.catalog.modifier(String(id.dropFirst(4))), m.isGrip { done(.grip(m)) }
-                } else if let f = model.fixture(id) {
-                    done(.fixture(f))
-                }
-            }
+            Task { @MainActor in done(id) }
         }
     }
 
@@ -344,13 +335,8 @@ private struct FixtureDrop: DropDelegate {
 
     func dropEntered(info: DropInfo) {
         preview = DropPreview(floor: floor(info.location))
-        let preview = $preview
-        item(info) {
-            switch $0 {
-            case .fixture(let f): preview.wrappedValue.name = f.model
-            case .grip(let m): preview.wrappedValue.name = m.name
-            }
-        }
+        let preview = $preview, model = model
+        item(info) { preview.wrappedValue.name = model.dropName($0) }
     }
 
     func dropUpdated(info: DropInfo) -> DropProposal? {
@@ -376,12 +362,7 @@ private struct FixtureDrop: DropDelegate {
             return true
         }
         guard let at = floor(info.location) else { return false }
-        item(info) {
-            switch $0 {
-            case .fixture(let f): model.placeLight(f, at: at)
-            case .grip(let m): model.addGrip(m, at: at)
-            }
-        }
+        item(info) { model.drop($0, at: at) }
         return true
     }
 }

@@ -347,9 +347,51 @@ final class AppModel {
         dropStaleSelection()
     }
 
-    /// At the room centre.
-    func addProp(_ asset: String) {
-        step { selection = .prop(document.addProp(asset)) }
+    /// At the room centre, or on the dropped floor point.
+    func addProp(_ asset: String, at floor: SIMD3<Double>? = nil) {
+        step {
+            let id = document.addProp(asset)
+            if let floor { updateProp(id) { $0.position = floor } }
+            selection = .prop(id)
+        }
+    }
+
+    /// The scene has one character: this changes who it is ("" = mannequin) and, for a drop, where. One undo step.
+    func placeCharacter(_ id: String, at floor: SIMD3<Double>? = nil) {
+        step {
+            document.character.characterId = id.isEmpty ? nil : id
+            if let floor { document.character.position = floor }
+            selection = .character
+        }
+    }
+
+    // MARK: Catalog drag and drop
+
+    /// Row payloads: a fixture id, or "mod:", "prop:" or "char:" and an id. Anything else is ignored.
+    func dropName(_ payload: String) -> String? {
+        let (kind, id) = Self.split(payload)
+        switch kind {
+        case "mod": return catalog.modifier(id).flatMap { $0.isGrip ? $0.name : nil }
+        case "prop": return catalog.propIds.contains(id) ? catalog.propName(id) : nil
+        case "char": return id.isEmpty ? "Mannequin" : catalog.characters.first { $0.id == id }?.name
+        default: return fixture(id)?.model
+        }
+    }
+
+    func drop(_ payload: String, at floor: SIMD3<Double>) {
+        guard dropName(payload) != nil else { return }
+        let (kind, id) = Self.split(payload)
+        switch kind {
+        case "mod": if let m = catalog.modifier(id) { addGrip(m, at: floor) }
+        case "prop": addProp(id, at: floor)
+        case "char": placeCharacter(id, at: floor)
+        default: if let f = fixture(id) { placeLight(f, at: floor) }
+        }
+    }
+
+    private static func split(_ payload: String) -> (String, String) {
+        for kind in ["mod", "prop", "char"] where payload.hasPrefix(kind + ":") { return (kind, String(payload.dropFirst(kind.count + 1))) }
+        return ("", payload)
     }
 
     /// File > Import Model, or a file dropped on the third eye. One undo step; a bad file only shows an error.

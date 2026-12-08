@@ -148,22 +148,69 @@ private struct OutlinerRow: View {
     }
 }
 
-/// Fixtures or modifiers.
+/// Fixtures, modifiers, or people and props.
 private struct CatalogPane: View {
     let model: AppModel
-    @State private var modifiers = false
+    @State private var tab = 0
 
     var body: some View {
         VStack(spacing: 0) {
-            Picker("Catalog", selection: $modifiers) {
-                Text("Fixtures").tag(false)
-                Text("Modifiers and grip").tag(true)
+            Picker("Catalog", selection: $tab) {
+                Text("Fixtures").tag(0)
+                Text("Modifiers").tag(1)
+                Text("People, props").tag(2)
             }
             .pickerStyle(.segmented).labelsHidden().padding([.horizontal, .top], 8)
-            if modifiers { ModifierCatalogView(model: model) } else { FixtureCatalogView(model: model) }
+            switch tab {
+            case 1: ModifierCatalogView(model: model)
+            case 2: PeoplePropsView(model: model)
+            default: FixtureCatalogView(model: model)
+            }
         }
         .background(Theme.ground)
-        .onChange(of: model.searchFocusRequest) { modifiers = false }
+        .onChange(of: model.searchFocusRequest) { tab = 0 }
+    }
+}
+
+/// Characters and furniture: drag onto the third eye, double-click or Add.
+struct PeoplePropsView: View {
+    let model: AppModel
+    @State private var picked: String?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            List(selection: $picked) {
+                Section("Character (the scene has one)") {
+                    row("char:", "Mannequin", "figure.stand")
+                    ForEach(model.catalog.characters) { row("char:\($0.id)", $0.name, "figure.stand") }
+                }
+                Section("Props") {
+                    ForEach(model.catalog.propIds, id: \.self) { row("prop:\($0)", model.catalog.propName($0), "chair") }
+                }
+            }
+            .contextMenu(forSelectionType: String.self) { ids in
+                Button("Add to Scene") { add(ids.first) }
+            } primaryAction: { add($0.first) }
+            .scrollContentBackground(.hidden)
+            .onKeyPress(.return) { add(picked); return .handled }
+            HStack {
+                Button("Add", systemImage: "plus") { add(picked) }.disabled(picked == nil)
+                Text("Drag onto the set").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                Spacer()
+            }
+            .controlSize(.small).padding(8)
+        }
+    }
+
+    private func row(_ payload: String, _ name: String, _ icon: String) -> some View {
+        Label(name, systemImage: icon).lineLimit(1).tag(payload)
+            .itemProvider { NSItemProvider(object: payload as NSString) }
+    }
+
+    private func add(_ payload: String?) {
+        guard let payload else { return }
+        if payload.hasPrefix("char:") { model.placeCharacter(String(payload.dropFirst(5))) }
+        else { model.addProp(String(payload.dropFirst(5))) }
     }
 }
 
