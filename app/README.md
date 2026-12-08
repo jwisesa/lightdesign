@@ -90,4 +90,5 @@ Skrip pengunduh dan konversi ada di `tools_scripts/`; cara menjalankannya tertul
 - **Nilai asumsi modifier:** softbox tanpa data T 0,5; grid bersudut tanpa data T 0,9; silk T 0,36 (meminjam LEE 216); net single 0,707 dan double 0,5; UltraBounce dan griffolyn putih 0,8; muslin unbleached 0,5.
 - **Net** hanya meredupkan cahaya langsung. Bounce ruangan dan pandangan kamera yang menembus net tidak diredupkan, dan warna kain tidak dimodelkan.
 - **Bayangan:** maksimal 8 sumber berbayangan.
-- **Performa:** batas 33 ms per frame saat menyeret diuji di M1 Pro, dengan margin tipis; scene yang lebih berat bisa lebih lambat.
+- **Performa:** batas 33 ms per frame saat menyeret diuji di M1 Pro; scene yang lebih berat bisa lebih lambat.
+- **Resolusi saat bergerak:** selama lampu, prop, grip, atau matahari diseret (dan saat playback), scene dirender pada 75% resolusi lalu diperbesar, jadi tepi dan bayangan sedikit lebih lembut. Frame pertama setelah berhenti kembali ke resolusi penuh. Still dan export selalu resolusi penuh.

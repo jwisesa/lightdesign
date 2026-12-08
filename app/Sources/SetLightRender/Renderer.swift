@@ -60,9 +60,17 @@ public final class Renderer {
     private let shadows: ShadowMaps
     private var netCount = 0
     private let post: PostProcess
-    private var targets: [ViewKind: (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture)] = [:]
+    private var targets: [String: (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture)] = [:]   // per view, full and reduced
     private static let samples = 4
-    private var lastMonitor: PostUniforms?   // what the waveform needs to re-read the last monitor frame
+    private var lastMonitor: (u: PostUniforms, source: MTLTexture)?   // what the waveform needs to re-read the last monitor frame
+    /// While the lit scene changes from one frame to the next (a light, prop, grip or the sun dragged, playback), the
+    /// scene pass renders at this scale of the picture and post-processing scales it up. The first frame after the
+    /// change stops is full resolution again: `bounceConverged` stays false until then, so the view redraws by itself.
+    /// Stills and exports are always full resolution. Measured on an M1 Pro: the 1080p monitor scene pass with four
+    /// shadowed lights and soft board emitters is about 28 ms of GPU time at full size.
+    static let movingScale = 0.75
+    private var lastKey: [ViewKind: BounceKey] = [:]
+    private var reduced = false   // the last frame drawn was a reduced moving frame
     public nonisolated static let scopeSize = (width: 192, height: 108)
     let bounce: Bounce
     // Building and uploading meshes is the main CPU cost; a light drag rebuilds only that light.
@@ -77,7 +85,7 @@ public final class Renderer {
     private(set) var staticBuilds = 0, propBuilds = 0   // for tests
 
     /// False while bounce light is still iterating: draw again.
-    public var bounceConverged: Bool { bounce.converged }
+    public var bounceConverged: Bool { bounce.converged && !reduced }
 
     /// Indirect lux on a surface at `at` facing `normal`, from the last frame drawn.
     public func bounceLux(at p: SIMD3<Double>, normal n: SIMD3<Double>) -> Double {
@@ -136,8 +144,7 @@ public final class Renderer {
         d.usage = .renderTarget
         d.storageMode = .shared
         // a new texture each time, so a read still in flight is never overwritten
-        guard let u = lastMonitor, let source = targets[.monitor]?.resolve,
-              let target = device.makeTexture(descriptor: d), let cb = queue.makeCommandBuffer() else { return }
+        guard let (u, source) = lastMonitor, let target = device.makeTexture(descriptor: d), let cb = queue.makeCommandBuffer() else { return }
         nonisolated(unsafe) let read = target   // only the completion handler touches it again
         post.encodeScope(u, source: source, target: target, commandBuffer: cb)
         cb.addCompletedHandler { @Sendable _ in
@@ -366,8 +373,9 @@ public final class Renderer {
 
     // MARK: Passes
 
-    private func sceneTargets(_ kind: ViewKind, _ w: Int, _ h: Int) -> (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture)? {
-        if let t = targets[kind], t.resolve.width == w, t.resolve.height == h { return t }
+    private func sceneTargets(_ kind: ViewKind, _ w: Int, _ h: Int, reduced: Bool) -> (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture)? {
+        let key = kind.rawValue + (reduced ? "-moving" : "")
+        if let t = targets[key], t.resolve.width == w, t.resolve.height == h { return t }
         func make(_ format: MTLPixelFormat, samples: Int, usage: MTLTextureUsage, storage: MTLStorageMode) -> MTLTexture? {
             let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: format, width: w, height: h, mipmapped: false)
             if samples > 1 { d.textureType = .type2DMultisample; d.sampleCount = samples }
@@ -379,13 +387,19 @@ public final class Renderer {
               let resolve = make(.rgba16Float, samples: 1, usage: [.renderTarget, .shaderRead], storage: .private),
               let depth = make(.depth32Float, samples: Self.samples, usage: .renderTarget, storage: .memoryless)
         else { return nil }
-        targets[kind] = (msaa, resolve, depth)
-        return targets[kind]
+        targets[key] = (msaa, resolve, depth)
+        return targets[key]
     }
 
     private func encode(_ input: FrameInput, rect: (x: Int, y: Int, w: Int, h: Int), into: MTLRenderPassDescriptor,
                         linear: Bool, full: Bool = false, commandBuffer cb: MTLCommandBuffer) {
-        guard let t = sceneTargets(input.kind, rect.w, rect.h) else { return }
+        // a frame whose lit scene differs from this view's last one is a moving frame (never a still)
+        let moving = !full && input.bounceKey != nil && lastKey[input.kind].map { $0 != input.bounceKey } == true
+        if !full, let key = input.bounceKey { lastKey[input.kind] = key }
+        reduced = moving
+        let scale = moving ? Self.movingScale : 1
+        guard let t = sceneTargets(input.kind, max(1, Int((Double(rect.w) * scale).rounded())),
+                                   max(1, Int((Double(rect.h) * scale).rounded())), reduced: moving) else { return }
 
         let draws = input.draws ?? upload(input.items)
 
@@ -487,10 +501,10 @@ public final class Renderer {
         e.endEncoding()
 
         let uniforms = PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)],
-                                 p: [input.exposure, input.cocInfinityPx, input.focusM, 0],
+                                 p: [input.exposure, input.cocInfinityPx * Float(scale), input.focusM, moving ? Float(scale) : 0],
                                  flags: [third ? 1 : 0, input.falseColor ? 1 : 0, linear ? 1 : 0, 1],
                                  lens: input.lens, vignette: input.vignette)
-        if input.kind == .monitor { lastMonitor = uniforms }
+        if input.kind == .monitor { lastMonitor = (uniforms, t.resolve) }
         post.encode(uniforms, source: t.resolve, pass: into, commandBuffer: cb)
     }
 

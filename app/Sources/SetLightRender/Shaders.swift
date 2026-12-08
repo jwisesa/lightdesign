@@ -346,7 +346,8 @@ enum Shaders {
     }
 
     struct Post { float4 rect; float4 p; float4 flags; float4 lens; float4 vignette; };
-    // rect: viewport origin xy, size zw (px). p: exposure k, coc at infinity px (diameter), focus m. flags: thirdEye, falseColor, linearOut, encodeSRGB
+    // rect: viewport origin xy, size zw (px). p: exposure k, coc at infinity px (diameter, source px), focus m,
+    // source px per output px (0: same size, read texel for texel; < 1: a reduced moving frame, filtered up). flags: thirdEye, falseColor, linearOut, encodeSRGB
     // lens: blades (0 = round), rotation rad, bokeh width/height (1/squeeze). vignette: kx, ky, corner stops, mode (0 off, 1 cos4, 2 stops)
 
     vertex float4 postVertex(uint vid [[vertex_id]]) {
@@ -363,7 +364,7 @@ enum Shaders {
     // ponytail: a blurred foreground does not spread over a sharp background; add a tile-max CoC pass if that shows.
     static float3 depthOfField(texture2d<float> tex, float2 px, constant Post& u) {
         constexpr sampler s(coord::pixel, filter::linear, address::clamp_to_edge);
-        float4 centre = tex.read(uint2(px));
+        float4 centre = u.p.w > 0 ? tex.sample(s, px) : tex.read(uint2(px));
         float radius = cocRadius(centre.a, u);
         if (radius < 0.5) return centre.rgb;
         int count = int(clamp(M_PI_F * radius * radius * 1.5, 16.0, 220.0));
@@ -432,12 +433,13 @@ enum Shaders {
     fragment float4 postFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]]) {
         float2 px = pos.xy - u.rect.xy;
         float3 out;   // display linear
+        constexpr sampler up(coord::pixel, filter::linear, address::clamp_to_edge);
         if (u.flags.x > 0.5) {
-            float4 t = tex.read(uint2(px));
+            float4 t = u.p.w > 0 ? tex.sample(up, px * u.p.w) : tex.read(uint2(px));
             if (u.flags.z > 0.5) return float4(t.rgb, 1);
             out = mix(toneMap(t.rgb), saturate(t.rgb), saturate(t.a));
         } else {
-            float3 c = depthOfField(tex, px, u) * u.p.x;
+            float3 c = depthOfField(tex, u.p.w > 0 ? px * u.p.w : px, u) * u.p.x;
             if (u.vignette.w > 0.5) {
                 float2 q = px / u.rect.zw * 2 - 1;
                 c *= vignetteGain(q, u);
