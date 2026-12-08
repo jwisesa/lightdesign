@@ -203,12 +203,12 @@ public final class Renderer {
         // thin lens: coc(d) = coc(infinity) * |1 - focus/d|
         let coc = Optics.cocPixels(depthM: 1e7, camera: cam, sensor: mode, imageWidthPx: rect.w)
         let glass = c.lens(cam)
-        let v = Optics.vignette(focalMm: cam.focalMm, picture: mode, cornerStops: glass?.vignetteCornerStops)
+        let v = Optics.vignette(focalMm: cam.focalMm, picture: mode, cornerStops: glass.map(\.vignetteCornerStops) ?? 0)   // unknown lens id: no falloff
         return FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
                           exposure: Float(Exposure.scale(tStop: cam.tStop, shutterS: shutter, iso: cam.iso)),
                           cocInfinityPx: coc.isFinite ? Float(coc) : 0, focusM: Float(cam.focusM), falseColor: s.falseColor,
                           lens: [Float(glass?.apertureBlades ?? 0), Float((glass?.bladeRotationDeg ?? 0) * .pi / 180), Float(1 / (glass?.squeeze ?? 1)), 0],
-                          vignette: [Float(v.kx), Float(v.ky), Float(v.stops ?? 0), v.stops == nil ? 1 : 2],
+                          vignette: [Float(v.kx), Float(v.ky), Float(v.stops ?? 0), v.stops == nil ? 1 : v.stops == 0 ? 0 : 2],
                           room: room, bounceKey: bounceKey, grips: grips)
     }
 

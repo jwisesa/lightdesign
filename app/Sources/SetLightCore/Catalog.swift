@@ -66,7 +66,14 @@ private struct GenericLens: Decodable {
 public extension LensSeries {
     /// Not from any database. Also what scene files written before the lens database refer to.
     static let generic = LensSeries(id: "generic-prime-t2", name: "Generic spherical primes", focalsMm: [18, 25, 35, 50, 85, 135],
-                                    tStop: 2, status: "generic", focalsAssumed: true, tStopAssumed: true)
+                                    tStop: 2, status: "generic", focalsAssumed: true, tStopAssumed: true).withoutSphericalFalloff
+
+    /// PHASE2 F test 4: a spherical catalog lens with no vignette data renders as it did before lens character (0 stops).
+    var withoutSphericalFalloff: LensSeries {
+        var l = self
+        if l.squeeze == 1 && l.vignetteCornerStops == nil { l.vignetteCornerStops = 0 }
+        return l
+    }
 }
 
 /// Focal lengths and T-stop where a series name states them; nil where it does not.
@@ -145,8 +152,8 @@ public extension Catalog {
         let genericFile = "lenses.json"
         let generic = FileManager.default.fileExists(atPath: dataDir.appending(path: genericFile).path)
             ? readArray(GenericLens.self, dataDir.appending(path: genericFile), file: genericFile, &issues).map(\.series) : []
-        let lenses = [LensSeries.generic] + generic.filter { $0.id != LensSeries.generic.id }
-            + readArray(RawLens.self, dataDir.appending(path: lensFile), file: lensFile, &issues).map(\.series)
+        let lenses = [LensSeries.generic] + (generic.filter { $0.id != LensSeries.generic.id }
+            + readArray(RawLens.self, dataDir.appending(path: lensFile), file: lensFile, &issues).map(\.series)).map(\.withoutSphericalFalloff)
         let characters = CharacterAsset.load(dir: dataDir.appending(path: "characters"), &issues)
         var catalog = Catalog(fixtures: fixtures, cameras: cameras, lenses: lenses, issues: issues)
         catalog.characters = characters

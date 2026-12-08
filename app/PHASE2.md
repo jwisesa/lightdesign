@@ -185,7 +185,7 @@ Room sizes and albedos are ASSUMED typical values; say so in `note`. Each preset
 
 ## F. Lens character
 
-**Data:** `LensSeries` gets optional `apertureBlades: Int?` (nil = round), `bladeRotationDeg?`, `anamorphicSqueeze: Double?` (nil = 1), and `vignetteCornerStops: Double?` (wide open; nil = natural cos⁴ falloff, ASSUMED thin lens). Add `generic-anamorphic-2x` (40/50/75/100 mm, T2.8, 2.0×, status "generic") to `data/lenses.json`.
+**Data:** `LensSeries` gets optional `apertureBlades: Int?` (nil = round), `bladeRotationDeg?`, `anamorphicSqueeze: Double?` (nil = 1), and `vignetteCornerStops: Double?` (wide open; nil = natural cos⁴ falloff, ASSUMED thin lens; on load, spherical lenses without data get 0 = none, so test 4 holds. cos⁴ therefore applies to anamorphics without data and to a lens left nil in code, as in test 3). Add `generic-anamorphic-2x` (40/50/75/100 mm, T2.8, 2.0×, status "generic") to `data/lenses.json`.
 
 **Optics:** `hFOV = 2·atan(squeeze·w/2f)`; the desqueezed aspect is squeeze × sensor aspect, applied before frame lines. Horizontal CoC = vertical CoC / squeeze, giving ovals taller than wide (ASSUMED rear-anamorphic behaviour).
 

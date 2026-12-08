@@ -635,6 +635,24 @@ extension RenderTests {
         }
     }
 
+    /// PHASE2 F test 4: real spherical lenses, and a scene naming an unknown one, get no falloff.
+    @Test func sphericalCatalogLensesHaveNoVignette() throws {
+        let data = renders.appendingPathComponent("../../data").standardized
+        var c = Catalog.load(dataDir: data)
+        c.cameras = catalog.cameras
+        let r = try makeRenderer()
+        let spherical = c.lenses.filter { $0.squeeze == 1 }
+        #expect(spherical.count > 1)
+        for id in spherical.map(\.id) + ["gone"] {
+            var cam = rig(position: [0, 1, 2], focus: 2)
+            cam.lensId = id
+            #expect(r.input(SceneDocument(camera: cam), c, view: .monitor, rect: (0, 0, W, H)).vignette.w == 0, "\(id)")
+        }
+        var cam = rig(position: [0, 1, 2], focus: 2)
+        cam.lensId = "generic-anamorphic-2x"
+        #expect(r.input(SceneDocument(camera: cam), c, view: .monitor, rect: (0, 0, W, H)).vignette.w == 1)
+    }
+
     @Test func vignetteCornerFalloff() throws {
         for stops in [nil, -1.5] as [Double?] {
             var lens = LensSeries(id: "l", name: "l", focalsMm: [35], tStop: 2, status: "test")
