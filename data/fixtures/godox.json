@@ -6064,7 +6064,22 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1460,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1670,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    229,
    201,
@@ -6072,9 +6087,9 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-b/LP-Series.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20241009/1728459739449224.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": true,
   "color_source": {
@@ -6086,7 +6101,8 @@
     "url": "https://www.godox.com/Downloads/LITEMONS_LP1200R.pdf",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.16, illuminance/spec table, 100% brightness; filled: photometry.Approximate averages. Other fields previously from https://www.godox.com/product-b/LP-Series.html (2026-12-08)."
  },
  {
   "id": "godox-lp400bi",
@@ -6142,7 +6158,22 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2260,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2430,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    264,
    201,
@@ -6150,9 +6181,9 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-b/LP-Series.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20241009/1728459739449224.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": true,
   "color_source": {
@@ -6164,7 +6195,8 @@
     "url": "https://www.godox.com/Downloads/LITEMONS_LP1200R.pdf",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.17, illuminance/spec table, 100% brightness; filled: photometry.Approximate averages. Other fields previously from https://www.godox.com/product-b/LP-Series.html (2026-12-08)."
  },
  {
   "id": "godox-lp600bi",
@@ -6272,7 +6304,22 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3800,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4370,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    422,
    360,
@@ -6280,11 +6327,12 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-b/LP-Series.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20250113/1736757567994694.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.24, illuminance/spec table, 100% brightness; filled: photometry.Manual covers LP1200Bi; table page has no model heading. Other fields previously from https://www.godox.com/product-b/LP-Series.html (2026-12-08)."
  },
  {
   "id": "godox-led6r",
@@ -6365,15 +6413,45 @@
   "watts": null,
   "cct": null,
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 65300,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 89500,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 13700,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 18700,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/F7-300R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_F7-300R_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.43, illuminance/spec table, 100% brightness; filled: photometry.Average values. Other fields previously from https://www.godox.com/product-d/F7-300R.html (2026-12-08)."
  },
  {
   "id": "godox-f7-120d",
@@ -6422,15 +6500,45 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 9310,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 10500,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 51900,
+    "distance_m": 1,
+    "modifier": "BR30A reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 58900,
+    "distance_m": 1,
+    "modifier": "BR30A reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/DL330Bi-DL625Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_DL330Bi_DL625Bi.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.33, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/DL330Bi-DL625Bi.html (2026-12-08)."
  },
  {
   "id": "godox-dl625bi",
@@ -6441,15 +6549,45 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 14700,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 20600,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 81600,
+    "distance_m": 1,
+    "modifier": "BR30A reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 113000,
+    "distance_m": 1,
+    "modifier": "BR30A reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/DL330Bi-DL625Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_DL330Bi_DL625Bi.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.34, illuminance/spec table, 100% brightness; filled: photometry.DL625Bi table prints values identical to the LE600Bi table. Other fields previously from https://www.godox.com/product-d/DL330Bi-DL625Bi.html (2026-12-08)."
  },
  {
   "id": "godox-op200r",
@@ -6460,13 +6598,28 @@
   "watts": null,
   "cct": null,
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4130,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4520,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/OP200R-OP200Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_OP120R_OP200R_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": null,
   "color_source": {
@@ -6474,7 +6627,8 @@
     "url": "https://www.godox.com/Downloads/Godox_OP120R_OP200R_CN_EN.pdf",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.40, illuminance/spec table, 100% brightness; filled: photometry.5600 K row is on the following page (41). Other fields previously from https://www.godox.com/product-d/OP200R-OP200Bi.html (2026-12-08)."
  },
  {
   "id": "godox-op200bi",
@@ -6485,15 +6639,31 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4810,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5180,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/OP200R-OP200Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_OP120Bi_OP200Bi_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.35, illuminance/spec table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-d/OP200R-OP200Bi.html (2026-12-08)."
  },
  {
   "id": "godox-p120d",
@@ -6542,15 +6712,31 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4470,
+    "distance_m": 1,
+    "modifier": "90\u00b0 barndoor",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4880,
+    "distance_m": 1,
+    "modifier": "90\u00b0 barndoor",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/P200Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_P200Bi_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry.Approximate values. Other fields previously from https://www.godox.com/product-d/P200Bi.html (2026-12-08)."
  },
  {
   "id": "godox-tl180",
@@ -6950,7 +7136,22 @@
    8500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1510,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1680,
+    "distance_m": 1,
+    "modifier": "unspecified",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    56,
    558,
@@ -6958,11 +7159,12 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-b/LED/LC1000Bi-LC1000R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_LC1000Bi.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.10, illuminance/spec table, 100% brightness; filled: photometry.Normal mode, approximate values. Other fields previously from https://www.godox.com/product-b/LED/LC1000Bi-LC1000R.html (2026-12-08)."
  },
  {
   "id": "godox-lc1000r",
