@@ -18,6 +18,44 @@
 | arri-orbiter-data-sheet-en-sep2022-2-data.pdf | https://www.arri.com/resource/blob/294120/1e4261476a297dd1ff2576e9ad8b5c1f/arri-orbiter-data-sheet-en-sep2022-2-data.pdf | 923933 | 2026-12-09 |
 | arri-orbiter-beam-photometrics-data.pdf | https://www.arri.com/resource/blob/306136/cc0136747fad8c9129c6f829de217d73/arri-orbiter-beam-photometrics-data.pdf | 102932 | 2026-12-09 |
 | omnibar-photometrics-data-data.jpg | https://www.arri.com/resource/blob/391502/4f26499f05048f435e210b256fddfaf6/omnibar-photometrics-data-data.jpg | 667833 | 2026-12-09 |
+| godox/1677298928335653.pdf | https://www.godox.com/static/upload/file/20230225/1677298928335653.pdf | 7459224 | 2026-12-09 |
+| godox/1677318074316558.pdf | https://www.godox.com/static/upload/file/20230225/1677318074316558.pdf | 7145692 | 2026-12-09 |
+| godox/1677318920188715.pdf | https://www.godox.com/static/upload/file/20230225/1677318920188715.pdf | 5287166 | 2026-12-09 |
+| godox/1677395219375156.pdf | https://www.godox.com/static/upload/file/20230226/1677395219375156.pdf | 4376975 | 2026-12-09 |
+| godox/1677736142994956.pdf | https://www.godox.com/static/upload/file/20230302/1677736142994956.pdf | 3487620 | 2026-12-09 |
+| godox/1678245336540885.pdf | https://www.godox.com/static/upload/file/20230308/1678245336540885.pdf | 3146780 | 2026-12-09 |
+| godox/1681717515977563.pdf | https://www.godox.com/static/upload/file/20230417/1681717515977563.pdf | 5368454 | 2026-12-09 |
+| godox/1682387081956871.pdf | https://www.godox.com/static/upload/file/20230425/1682387081956871.pdf | 7507068 | 2026-12-09 |
+| godox/1686194985473718.pdf | https://www.godox.com/static/upload/file/20230608/1686194985473718.pdf | 4174991 | 2026-12-09 |
+| godox/1686195030631446.pdf | https://www.godox.com/static/upload/file/20230608/1686195030631446.pdf | 3874423 | 2026-12-09 |
+| godox/1686731582577301.pdf | https://www.godox.com/static/upload/file/20230614/1686731582577301.pdf | 7611061 | 2026-12-09 |
+| godox/1686885710860476.pdf | https://www.godox.com/static/upload/file/20230616/1686885710860476.pdf | 14397845 | 2026-12-09 |
+| godox/1689299183595059.pdf | https://www.godox.com/static/upload/file/20230714/1689299183595059.pdf | 5137558 | 2026-12-09 |
+| godox/1700126849360213.pdf | https://www.godox.com/static/upload/file/20231116/1700126849360213.pdf | 4318627 | 2026-12-09 |
+| godox/1726039351984642.pdf | https://www.godox.com/static/upload/file/20240911/1726039351984642.pdf | 688128 | 2026-12-09 |
+| godox/Godox_ML100R.pdf | https://www.godox.com/Downloads/Godox_ML100R.pdf | 10163256 | 2026-12-09 |
+| godox/Godox_ML100R_Spain.pdf | https://www.godox.com/Downloads/Godox_ML100R_Spain.pdf | 6525368 | 2026-12-09 |
+| godox/Godox_ML150-RF_CN_EN.pdf | https://www.godox.com/Downloads/Godox_ML150-RF_CN_EN.pdf | 6256424 | 2026-12-09 |
+| godox/Godox_ML40Bi_CN_EN.pdf | https://www.godox.com/Downloads/Godox_ML40Bi_CN_EN.pdf | 1862190 | 2026-12-09 |
+| godox/Godox_ML40R_CN_EN.pdf | https://www.godox.com/Downloads/Godox_ML40R_CN_EN.pdf | 1809207 | 2026-12-09 |
+| godox/Godox_RS100Bi_CN_EN.pdf | https://www.godox.com/Downloads/Godox_RS100Bi_CN_EN.pdf | 2979457 | 2026-12-09 |
+| godox/Godox_RS100R_CN_EN.pdf | https://www.godox.com/Downloads/Godox_RS100R_CN_EN.pdf | 3223607 | 2026-12-09 |
+| godox/Godox_RS60Bi.pdf | https://www.godox.com/Downloads/Godox_RS60Bi.pdf | 14201966 | 2026-12-09 |
+| godox/Godox_RS60R.pdf | https://www.godox.com/Downloads/Godox_RS60R.pdf | 16405022 | 2026-12-09 |
+| godox/Godox_SL200RF_SL300RF_CN_EN.pdf | https://www.godox.com/Downloads/Godox_SL200RF_SL300RF_CN_EN.pdf | 3348500 | 2026-12-09 |
+| godox/Godox_SL300R.pdf | https://www.godox.com/Downloads/Godox_SL300R.pdf | 2474328 | 2026-12-09 |
+| godox/KNOWLED_AM800R_CN_EN.pdf | https://www.knowled.com/Downloads/KNOWLED_AM800R_CN_EN.pdf | 7929443 | 2026-12-09 |
+| godox/KNOWLED_M1000R.pdf | https://www.knowled.com/Downloads/KNOWLED_M1000R.pdf | 11024696 | 2026-12-09 |
+| godox/KNOWLED_M200Bi_M300Bi.pdf | https://www.knowled.com/Downloads/KNOWLED_M200Bi_M300Bi.pdf | 9657308 | 2026-12-09 |
+| godox/KNOWLED_M200D_M300D.pdf | https://www.knowled.com/Downloads/KNOWLED_M200D_M300D.pdf | 10217498 | 2026-12-09 |
+| godox/KNOWLED_MG2400Bi_CN_EN.pdf | https://www.knowled.com/Downloads/KNOWLED_MG2400Bi_CN_EN.pdf | 10946770 | 2026-12-09 |
+| godox/KNOWLED_MS60Bi_Spain.pdf | https://www.knowled.com/Downloads/KNOWLED_MS60Bi_Spain.pdf | 17201838 | 2026-12-09 |
+| godox/KNOWLED_MS60R.pdf | https://www.knowled.com/Downloads/KNOWLED_MS60R.pdf | 21176640 | 2026-12-09 |
+| godox/KNOWLED_MS60R_Spain.pdf | https://www.knowled.com/Downloads/KNOWLED_MS60R_Spain.pdf | 18998447 | 2026-12-09 |
+| godox/KNOWLED_P1200R_Hard.pdf | https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard.pdf | 17541724 | 2026-12-09 |
+| godox/KNOWLED_P1200R_Hard_Pro.pdf | https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard_Pro.pdf | 26408151 | 2026-12-09 |
+| godox/KNOWLED_P600R_Hard.pdf | https://www.knowled.com/Downloads/KNOWLED_P600R_Hard.pdf | 6879811 | 2026-12-09 |
+| godox/KNOWLED_P600R_Hard_Pro.pdf | https://www.knowled.com/Downloads/KNOWLED_P600R_Hard_Pro.pdf | 17661385 | 2026-12-09 |
 
 # Poly Haven models (data/props_src/ and data/props/, gitignored)
 

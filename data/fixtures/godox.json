@@ -133,7 +133,36 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 9700,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12000,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 35900,
+    "distance_m": 3,
+    "modifier": "45\u00b0 reflector",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
+    "lux": 44600,
+    "distance_m": 3,
+    "modifier": "45\u00b0 reflector",
+    "cct": 5600,
+    "beam_deg": 45
+   }
+  ],
   "size_mm": [
    409,
    385,
@@ -141,9 +170,10 @@
   ],
   "mount": "Godox G-mount",
   "status": "current",
-  "source_url": "https://www.knowled.com/product-b/MG2400Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.knowled.com/Downloads/KNOWLED_MG2400Bi_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.31, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-b/MG2400Bi.html (2026-12-08)."
  },
  {
   "id": "godox-mg1200r",
@@ -222,7 +252,64 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4220,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4010,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 21200,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 20400,
+    "distance_m": 3,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 31600,
+    "distance_m": 3,
+    "modifier": "BF10 Fresnel spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 30100,
+    "distance_m": 3,
+    "modifier": "BF10 Fresnel spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 18400,
+    "distance_m": 3,
+    "modifier": "BF10 Fresnel flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 17600,
+    "distance_m": 3,
+    "modifier": "BF10 Fresnel flood",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    198,
    188,
@@ -230,9 +317,10 @@
   ],
   "mount": "Bowens",
   "status": "current",
-  "source_url": "https://www.knowled.com/product-b/M1000R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.knowled.com/Downloads/KNOWLED_M1000R.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.63, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.knowled.com/product-b/M1000R.html (2026-12-08)."
  },
  {
   "id": "godox-m600r",
@@ -744,7 +832,22 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1420,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1350,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    77,
    77,
@@ -752,9 +855,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-b/MS60R-MS60Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.knowled.com/Downloads/KNOWLED_MS60R.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.79, illuminance table, 100% brightness; filled: photometry. Printed as approximate; table is identical to the RS60R manual. Other fields previously from https://www.knowled.com/product-b/MS60R-MS60Bi.html (2026-12-08)."
  },
  {
   "id": "godox-p600r-hard-p4",
@@ -996,7 +1100,22 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 116850,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 129200,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    743,
    386,
@@ -1004,9 +1123,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-e/P1200R-Hard-PRO-P600R-Hard-PRO.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard_Pro.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.46, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-e/P1200R-Hard-PRO-P600R-Hard-PRO.html (2026-12-08)."
  },
  {
   "id": "godox-p600r-hard-pro",
@@ -1017,13 +1137,29 @@
   "watts": null,
   "cct": null,
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 78000,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 87500,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-e/P1200R-Hard-PRO-P600R-Hard-PRO.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.knowled.com/Downloads/KNOWLED_P600R_Hard_Pro.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.47, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.knowled.com/product-e/P1200R-Hard-PRO-P600R-Hard-PRO.html (2026-12-08)."
  },
  {
   "id": "godox-p600r-hard",
@@ -1183,13 +1319,29 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 23300,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 25500,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://www.knowled.com/product-e/AM800R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.knowled.com/Downloads/KNOWLED_AM800R_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.45, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.knowled.com/product-e/AM800R.html (2026-12-08)."
  },
  {
   "id": "godox-am1600r",
@@ -2289,7 +2441,50 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4480,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4500,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 12800,
+    "distance_m": 1,
+    "modifier": "ML-Z zoom lens spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12700,
+    "distance_m": 1,
+    "modifier": "ML-Z zoom lens spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 10900,
+    "distance_m": 1,
+    "modifier": "ML-Z zoom lens flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 10900,
+    "distance_m": 1,
+    "modifier": "ML-Z zoom lens flood",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    91,
    115,
@@ -2297,9 +2492,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/ML150RF.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/Downloads/Godox_ML150-RF_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.43, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/ML150RF.html (2026-12-08)."
  },
  {
   "id": "godox-sl200-rf",
@@ -2313,7 +2509,36 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 6260,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7470,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 61300,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 72900,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    230,
    260,
@@ -2321,9 +2546,10 @@
   ],
   "mount": "Flat Bowens",
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/SL200RF-SL300RF.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/Downloads/Godox_SL200RF_SL300RF_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.30, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.godox.com/product-e/SL200RF-SL300RF.html (2026-12-08)."
  },
  {
   "id": "godox-sl300-rf",
@@ -2337,7 +2563,36 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 8500,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 10200,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 74100,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 88800,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    230,
    279,
@@ -2345,9 +2600,10 @@
   ],
   "mount": "Flat Bowens",
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/SL200RF-SL300RF.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/Downloads/Godox_SL200RF_SL300RF_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.32, illuminance table, 100% brightness; filled: photometry. Normal mode. Other fields previously from https://www.godox.com/product-e/SL200RF-SL300RF.html (2026-12-08)."
  },
  {
   "id": "godox-ml40bi",
@@ -2361,7 +2617,36 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 904,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1060,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 22600,
+    "distance_m": 1,
+    "modifier": "ML-L10 lens reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 26400,
+    "distance_m": 1,
+    "modifier": "ML-L10 lens reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    97,
    46,
@@ -2369,9 +2654,10 @@
   ],
   "mount": "Godox mount",
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/LED/ML40Bi-ML40R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/Downloads/Godox_ML40Bi_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.20, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/ML40Bi-ML40R.html (2026-12-08)."
  },
  {
   "id": "godox-ml40r",
@@ -2385,7 +2671,36 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 894,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 781,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 14000,
+    "distance_m": 1,
+    "modifier": "ML-L10 lens reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12300,
+    "distance_m": 1,
+    "modifier": "ML-L10 lens reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    97,
    46,
@@ -2393,9 +2708,10 @@
   ],
   "mount": "Godox mount",
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/LED/ML40Bi-ML40R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/Downloads/Godox_ML40R_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.23, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/ML40Bi-ML40R.html (2026-12-08)."
  },
  {
   "id": "godox-fl15bi",
@@ -2441,7 +2757,36 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3060,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 3510,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 24800,
+    "distance_m": 1,
+    "modifier": "lens reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 28600,
+    "distance_m": 1,
+    "modifier": "lens reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    234,
    78,
@@ -2449,10 +2794,10 @@
   ],
   "mount": "Godox S-mount",
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/LED/RS100Bi-RS100R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.16 (no usable illuminance-at-distance figure there); 28,600 lux headline not split between Bi and R, so not used; filled: cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_url": "https://www.godox.com/Downloads/Godox_RS100Bi_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.31, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/RS100Bi-RS100R.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.16 (no usable illuminance-at-distance figure there); 28,600 lux headline not split between Bi and R, so not used; filled: cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-rs100r",
@@ -2466,7 +2811,36 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3270,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2860,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 17900,
+    "distance_m": 1,
+    "modifier": "lens reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 15900,
+    "distance_m": 1,
+    "modifier": "lens reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    234,
    78,
@@ -2474,10 +2848,10 @@
   ],
   "mount": "Godox S-mount",
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/LED/RS100Bi-RS100R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.16 (no usable illuminance-at-distance figure there); 28,600 lux headline not split between Bi and R, so not used; filled: cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
+  "source_url": "https://www.godox.com/Downloads/Godox_RS100R_CN_EN.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.37, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/RS100Bi-RS100R.html (2026-12-08). Earlier note: Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.16 (no usable illuminance-at-distance figure there); 28,600 lux headline not split between Bi and R, so not used; filled: cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf"
  },
  {
   "id": "godox-ml80bi",
@@ -2555,7 +2929,36 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2480,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2360,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 13600,
+    "distance_m": 1,
+    "modifier": "ML-L15 lens reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12900,
+    "distance_m": 1,
+    "modifier": "ML-L15 lens reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    122,
    46,
@@ -2563,9 +2966,10 @@
   ],
   "mount": "Godox mount",
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/LED/ML100R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/Downloads/Godox_ML100R.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.48, illuminance table, 100% brightness; filled: photometry. Other fields previously from https://www.godox.com/product-e/LED/ML100R.html (2026-12-08)."
  },
  {
   "id": "godox-ml100bi",
@@ -2645,7 +3049,36 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1530,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1820,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 14300,
+    "distance_m": 1,
+    "modifier": "lens reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 17400,
+    "distance_m": 1,
+    "modifier": "lens reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    77,
    77,
@@ -2653,9 +3086,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-b/RS60Bi-RS60R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/Downloads/Godox_RS60Bi.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.55, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-b/RS60Bi-RS60R.html (2026-12-08)."
  },
  {
   "id": "godox-rs60r",
@@ -2666,7 +3100,22 @@
   "watts": 60,
   "cct": null,
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1420,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1350,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    77,
    77,
@@ -2674,9 +3123,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-b/RS60Bi-RS60R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/Downloads/Godox_RS60R.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.63, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-b/RS60Bi-RS60R.html (2026-12-08)."
  },
  {
   "id": "godox-sl150iii",
@@ -2983,13 +3433,43 @@
   "watts": null,
   "cct": null,
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 5290,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 6470,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 34800,
+    "distance_m": 1,
+    "modifier": "reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 43300,
+    "distance_m": 1,
+    "modifier": "reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/LED-SL150R/SL300R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.godox.com/Downloads/Godox_SL300R.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.11, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-d/LED-SL150R/SL300R.html (2026-12-08)."
  },
  {
   "id": "godox-sz300r",
