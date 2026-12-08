@@ -18,13 +18,17 @@ struct MonitorView: View {
                     .overlay { guides(imageAspect: aspect) }
                     .aspectRatio(aspect, contentMode: .fit)
                     .accessibilityLabel("Camera monitor")
-                if let warning {
-                    Label(warning, systemImage: "exclamationmark.triangle.fill")
-                        .font(.callout).foregroundStyle(Theme.assumed)
-                        .padding(6).background(.black.opacity(0.75))
-                        .frame(maxHeight: .infinity, alignment: .top)
-                        .allowsHitTesting(false)
+                ZStack {
+                    if let warning {
+                        Label(warning, systemImage: "exclamationmark.triangle.fill")
+                            .font(.callout).foregroundStyle(Theme.assumed)
+                            .padding(6).background(.black.opacity(0.75))
+                            .transition(.opacity)
+                    }
                 }
+                .animation(.easeOut(duration: 0.15), value: warning)   // opacity only: safe with Reduce Motion
+                .frame(maxHeight: .infinity, alignment: .top)
+                .allowsHitTesting(false)
                 if let message = model.rendererError {
                     Text(message).foregroundStyle(Theme.missing).padding()
                 }
@@ -116,7 +120,7 @@ struct MonitorView: View {
                     item("Bounce", num(bounce, 0), "lx", help: "Room bounce at the face, dome to camera.")
                     ForEach(s.lights) { light in
                         let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light).basis } ?? .missing
-                        item(light.name, num(lux[light.id] ?? 0, 0), "lx", color: basis.label == "DATASHEET" ? nil : basis.color,
+                        item(light.name, num(lux[light.id] ?? 0, 0), "lx", spike: Theme.spike(light.id), color: basis.label == "DATASHEET" ? nil : basis.color,
                              help: "\(basis.explanation). At the face, occlusion not considered.")
                     }
                 }
@@ -128,11 +132,13 @@ struct MonitorView: View {
         .padding(.vertical, 5)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.strip)
+        .overlay(alignment: .top) { Theme.edge.frame(height: 1) }
     }
 
-    private func item(_ label: String, _ value: String, _ unit: String = "", color: Color? = nil, help: String = "") -> some View {
+    private func item(_ label: String, _ value: String, _ unit: String = "", spike: Color? = nil, color: Color? = nil, help: String = "") -> some View {
         HStack(spacing: 4) {
-            Text(label).foregroundStyle(.secondary)
+            if let spike { SpikeMark(color: spike, size: 10) }
+            ReadoutKey(label)
             Text(value).monospacedDigit().foregroundStyle(color ?? .primary)
             if !unit.isEmpty { Text(unit).foregroundStyle(.secondary) }
         }

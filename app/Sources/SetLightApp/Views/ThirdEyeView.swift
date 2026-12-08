@@ -59,6 +59,9 @@ struct ThirdEyeView: View {
                 .help("Off: beam cone or camera frustum for the selection only")
         }
         .controlSize(.small)
+        .padding(3)
+        .background(Theme.ground.opacity(0.92), in: RoundedRectangle(cornerRadius: 6))
+        .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Theme.edge))
         .padding(8)
     }
 
@@ -118,26 +121,27 @@ struct ThirdEyeView: View {
             Color.clear
             ForEach(s.visibleLights) { light in
                 label("\(light.name)  \(num(light.position.y)) m", at: light.position, size,
-                      selected: model.selection == .light(light.id), swatch: cctColor(light.cctK ?? 5600))
+                      selected: model.selection == .light(light.id), spike: Theme.spike(light.id))
             }
             if !s.isHidden(.camera) {
                 label("\(s.name(of: .camera))  \(num(s.camera.position.y)) m", at: s.camera.position, size,
-                      selected: model.selection == .camera, swatch: nil)
+                      selected: model.selection == .camera, spike: nil)
             }
         }
         .allowsHitTesting(false)
     }
 
     @ViewBuilder
-    private func label(_ text: String, at p: SIMD3<Double>, _ size: CGSize, selected: Bool, swatch: Color?) -> some View {
+    private func label(_ text: String, at p: SIMD3<Double>, _ size: CGSize, selected: Bool, spike: Color?) -> some View {
         if let point = screen(p, size) {
             HStack(spacing: 4) {
-                if let swatch { Circle().fill(swatch).frame(width: 6, height: 6) }
+                if let spike { SpikeMark(color: spike, size: 10) }
                 Text(text).font(.caption).monospacedDigit()
             }
             .padding(.horizontal, 4)
             .padding(.vertical, 1)
-            .background(selected ? Color.accentColor : Color.black.opacity(0.6))
+            .foregroundStyle(selected ? Theme.tapeInk : .white)
+            .background(selected ? Theme.tape : .black.opacity(0.82), in: RoundedRectangle(cornerRadius: 3))
             .fixedSize()
             .position(x: point.x, y: point.y - 16)
         }

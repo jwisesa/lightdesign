@@ -12,12 +12,12 @@ struct SceneListView: View {
     var body: some View {
         VSplitView {
             List(selection: $model.selection) {
-                Section("Scene") {
+                TapeSection("Scene") {
                     row(.camera, "video")
                     row(.character, "figure.stand")
                     row(.room, "square.split.bottomrightquarter")
                 }
-                Section("Location") {
+                TapeSection("Location") {
                     Menu(model.catalog.locations.first { $0.id == model.document.location }?.name ?? "Choose preset") {
                         ForEach(model.catalog.locations) { preset in
                             Button(preset.name) { model.applyLocation(preset) }
@@ -25,7 +25,7 @@ struct SceneListView: View {
                     }
                     .help("Replaces the room and furniture; camera, lights and character stay")
                 }
-                Section("Props") {
+                TapeSection("Props") {
                     ForEach(model.document.props ?? []) { prop in
                         row(.prop(prop.id), "chair")
                     }
@@ -36,15 +36,23 @@ struct SceneListView: View {
                     }
                     .help("Inserts at the room centre")
                 }
-                Section("Lights") {
+                Section {
                     if model.document.lights.isEmpty {
                         Text("Add from the catalog below").foregroundStyle(.secondary)
                     }
                     ForEach(model.document.lights) { light in
                         row(.light(light.id), "lightbulb")
                     }
+                } header: {
+                    HStack {
+                        TapeLabel("Lights")
+                        Spacer()
+                        Text("\(model.document.lights.count)").font(Theme.label(12)).foregroundStyle(.secondary).monospacedDigit()
+                    }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Theme.ground)
             .contextMenu(forSelectionType: Selection.self) { items in
                 if let item = items.first {
                     Button("Rename") { model.renaming = item }
@@ -87,7 +95,11 @@ private struct OutlinerRow: View {
     var body: some View {
         let hidden = model.document.isHidden(item)
         HStack {
-            Image(systemName: icon).frame(width: 18)
+            if case .light(let id) = item {
+                SpikeMark(color: Theme.spike(id)).frame(width: 18)
+            } else {
+                Image(systemName: icon).frame(width: 18)
+            }
             if model.renaming == item {
                 TextField("Name", text: $draft)
                     .textFieldStyle(.roundedBorder)
@@ -102,6 +114,7 @@ private struct OutlinerRow: View {
             Spacer()
             if case .light(let id) = item, let light = model.document.lights.first(where: { $0.id == id }) {
                 let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light).basis } ?? .missing
+                Text("\(num(light.position.y)) m").foregroundStyle(.secondary).monospacedDigit()
                 if case .datasheet = basis {} else { Badge(basis: basis) }
             }
             Button { model.toggleHidden(item) } label: {
@@ -133,6 +146,13 @@ struct FixtureCatalogView: View {
         let groups = query.groups(fixtures)
         let shown = groups.reduce(0) { $0 + $1.fixtures.count }
         VStack(spacing: 0) {
+            HStack {
+                TapeLabel("Catalog")
+                Spacer()
+                Text(query.isFiltering ? "\(shown) of \(fixtures.count) fixtures" : "\(fixtures.count) fixtures")
+                    .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+            }
+            .padding([.horizontal, .top], 8)
             TextField("Search fixtures", text: $query.text)
                 .textFieldStyle(.roundedBorder)
                 .focused($searching)
@@ -140,10 +160,6 @@ struct FixtureCatalogView: View {
                 .onSubmit { if let first = groups.first?.fixtures.first { model.addLight(first) } }
                 .onExitCommand { query.text = "" }
             filters
-            Text(query.isFiltering ? "\(shown) of \(fixtures.count) fixtures" : "\(fixtures.count) fixtures")
-                .font(.caption).foregroundStyle(.secondary).monospacedDigit()
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 8).padding(.bottom, 4)
             List(selection: $picked) {
                 ForEach(groups, id: \.title) { title, items in
                     DisclosureGroup(isExpanded: Binding(
@@ -154,7 +170,8 @@ struct FixtureCatalogView: View {
                             row(f).tag(f.id).itemProvider { NSItemProvider(object: f.id as NSString) }
                         }
                     } label: {
-                        Text("\(title)  \(Text("\(items.count)").foregroundStyle(.secondary))").monospacedDigit()
+                        Text("\(title.uppercased())  \(Text("\(items.count)").foregroundStyle(.secondary))")
+                            .font(Theme.label(13)).tracking(Theme.labelTracking).monospacedDigit()
                     }
                 }
             }
@@ -163,6 +180,7 @@ struct FixtureCatalogView: View {
             } primaryAction: { ids in
                 add(ids.first)
             }
+            .scrollContentBackground(.hidden)
             .onKeyPress(.return) {
                 add(picked)
                 return .handled
@@ -188,6 +206,7 @@ struct FixtureCatalogView: View {
             .controlSize(.small)
             .padding(8)
         }
+        .background(Theme.ground)
         .onChange(of: model.searchFocusRequest) { searching = true }
         .onChange(of: query) { picked = nil }
         .onChange(of: query.grouping) { toggled = [] }
@@ -238,9 +257,12 @@ struct FixtureCatalogView: View {
 
     private func row(_ f: FixtureSpec) -> some View {
         let assumed = FixtureShape.size(f).assumed
-        return HStack {
-            FixtureThumbnail(fixture: f, model: model)
-            Text(f.model).lineLimit(1).truncationMode(.middle)
+        return HStack(spacing: 8) {
+            FoamPocket { FixtureThumbnail(fixture: f, model: model) }
+            VStack(alignment: .leading, spacing: 3) {
+                Text(f.model).lineLimit(1).truncationMode(.middle)
+                CCTRangeBar(range: f.cct).frame(width: 64)
+            }
             Spacer()
             if (f.photometry ?? []).isEmpty {
                 Badge(basis: .missing)

@@ -127,10 +127,10 @@ struct MetalView: NSViewRepresentable {
     }
 }
 
-/// Thin accent line on the viewport that has keyboard focus.
+/// Thin tape-white line on the viewport that has keyboard focus.
 struct FocusEdge: View {
     let on: Bool
     var body: some View {
-        Rectangle().strokeBorder(on ? Color.accentColor : .clear, lineWidth: 1).allowsHitTesting(false)
+        Rectangle().strokeBorder(on ? Theme.tape : .clear, lineWidth: 1).allowsHitTesting(false)
     }
 }

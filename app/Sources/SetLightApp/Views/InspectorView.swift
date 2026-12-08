@@ -67,6 +67,8 @@ struct InspectorView: View {
             }
         }
         .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
+        .background(Theme.panel)
         .controlSize(.small)
         .environment(model)
     }
@@ -79,7 +81,7 @@ struct InspectorView: View {
     }
 
     @ViewBuilder private var character: some View {
-        Section("Character") {
+        TapeSection("Character") {
             let asset = model.document.character.asset(model.catalog)
             Picker("Model", selection: $model.document.character.characterId) {
                 Text("Mannequin").tag(String?.none)
@@ -111,7 +113,7 @@ struct InspectorView: View {
             }
             NumberRow(title: "Facing", value: $model.document.character.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1)
         }
-        Section("Position") {
+        TapeSection("Position") {
             NumberRow(title: "X", value: $model.document.character.position.x, unit: "m")
             NumberRow(title: "Z", value: $model.document.character.position.z, unit: "m")
         }
@@ -123,7 +125,7 @@ struct InspectorView: View {
     }
 
     @ViewBuilder private func propSections(_ p: PropInstance) -> some View {
-        Section("Prop") {
+        TapeSection("Prop") {
             LabeledContent("Model", value: model.catalog.propName(p.asset))
             let size = model.catalog.propSize(p.asset)
             LabeledContent("Size w × h × d") { Text("\(num(size.x)) × \(num(size.y)) × \(num(size.z)) m").monospacedDigit() }
@@ -135,7 +137,7 @@ struct InspectorView: View {
                 Text("Model files not downloaded: plain box, size assumed.").foregroundStyle(.secondary)
             }
         }
-        Section("Position") {
+        TapeSection("Position") {
             NumberRow(title: "X", value: field(p, \.position.x), unit: "m")
             NumberRow(title: "Z", value: field(p, \.position.z), unit: "m")
             NumberRow(title: "Turn", value: field(p, \.yawDeg), unit: "°", range: -180...180, step: 15, digits: 1)
@@ -147,12 +149,12 @@ struct InspectorView: View {
 
     @ViewBuilder private var room: some View {
         if let preset = model.catalog.locations.first(where: { $0.id == model.document.location }) {
-            Section("Location (assumed)") {
+            TapeSection("Location (assumed)") {
                 Text(preset.note).foregroundStyle(.secondary)
             }
         }
         if !model.document.room.panes.isEmpty {
-            Section("Windows (assumed overcast sky)") {
+            TapeSection("Windows (assumed overcast sky)") {
                 Toggle("Daylight", isOn: Binding(get: { model.document.room.skyLuminance != nil },
                                                  set: { model.document.room.skyLuminance = $0 ? Photometry.skyLuminance : nil }))
                 if model.document.room.skyLuminance != nil {
@@ -164,11 +166,11 @@ struct InspectorView: View {
             }
         }
         if model.document.room.cyc != nil {
-            Section("Cyc") {
+            TapeSection("Cyc") {
                 Text("The cove is visual only: bounce treats the room as a box.").foregroundStyle(.secondary)
             }
         }
-        Section("Room") {
+        TapeSection("Room") {
             NumberRow(title: "Width", value: $model.document.room.width, unit: "m", range: 1...50)
             NumberRow(title: "Depth", value: $model.document.room.depth, unit: "m", range: 1...50)
             NumberRow(title: "Height", value: $model.document.room.height, unit: "m", range: 1...20)
@@ -176,7 +178,7 @@ struct InspectorView: View {
             Toggle("Bounce", isOn: Binding(get: { model.document.bounce ?? true }, set: { model.document.bounce = $0 }))
                 .help("Diffuse light reflected by floor, walls and ceiling")
         }
-        Section("Reflectance (assumed)") {
+        TapeSection("Reflectance (assumed)") {
             NumberRow(title: "Walls", value: $model.document.room.wallAlbedo, range: 0...0.95, step: 0.05)
             NumberRow(title: "Floor", value: $model.document.room.floorAlbedo, range: 0...0.95, step: 0.05)
             NumberRow(title: "Ceiling", value: $model.document.room.ceilingAlbedo, range: 0...0.95, step: 0.05)
@@ -198,7 +200,7 @@ private struct CameraSections: View {
 
     var body: some View {
         let body = model.body
-        Section("Camera") {
+        TapeSection("Camera") {
             LabeledContent("Body") {
                 SearchDropDown(title: body.map { "\($0.brand) \($0.model)" } ?? "Choose…", prompt: "Search \(model.catalog.cameras.count) cameras",
                                selected: model.document.camera.bodyId,
@@ -224,7 +226,7 @@ private struct CameraSections: View {
                 Text("Camera '\(model.document.camera.bodyId)' is not in the database").foregroundStyle(Theme.missing)
             }
         }
-        Section("Lens") {
+        TapeSection("Lens") {
             LabeledContent("Series") {
                 SearchDropDown(title: model.lens.map { "\($0.brand) \($0.name)" } ?? "Choose…", prompt: "Search \(model.catalog.lenses.count) lens series",
                                selected: model.document.camera.lensId,
@@ -251,7 +253,7 @@ private struct CameraSections: View {
             focusSlider
             Button("Focus on Character") { model.focusOnCharacter() }
         }
-        Section("Exposure") {
+        TapeSection("Exposure") {
             ValuePicker(title: "Shutter angle", value: rig.shutterAngleDeg, values: Self.angles) { "\($0.formatted())°" }
             ValuePicker(title: "Frame rate", value: rig.fps, values: Self.rates) { "\($0.formatted()) fps" }
             ValuePicker(title: "ISO", value: rig.iso, values: Self.isos) { num($0, 0) }
@@ -263,7 +265,7 @@ private struct CameraSections: View {
                 }
             }
         }
-        Section("Position") {
+        TapeSection("Position") {
             NumberRow(title: "X", value: rig.position.x, unit: "m")
             NumberRow(title: "Lens height", value: rig.position.y, unit: "m", range: 0...20)
             NumberRow(title: "Z", value: rig.position.z, unit: "m")
@@ -398,7 +400,11 @@ private struct LightSections: View {
         let resolved = fixture.map { Photometry.resolve($0, light) }
         let basis = resolved?.basis ?? .missing
 
-        Section("Light") {
+        TapeSection("Light") {
+            HStack(spacing: 8) {
+                SpikeMark(color: Theme.spike(light.id), size: 18)
+                Text(light.name.uppercased()).font(Theme.label(24)).lineLimit(1)
+            }
             TextField("Name", text: $light.name).textFieldStyle(.roundedBorder)
             LabeledContent("Fixture") {
                 Text(fixture.map { "\($0.brand) \($0.model)" } ?? "Not in catalog: \(light.fixtureId)")
@@ -415,7 +421,7 @@ private struct LightSections: View {
                 SourceRows(url: fixture.sourceUrl, accessed: fixture.accessed, confidence: fixture.confidence)
             }
         }
-        Section("Output") {
+        TapeSection("Output") {
             LabeledContent("Dimmer") {
                 HStack {
                     Slider(value: $light.dimmer, in: 0...1, onEditingChanged: model.editGesture) { Text("Dimmer") }.labelsHidden()
@@ -430,7 +436,7 @@ private struct LightSections: View {
             Toggle("Casts shadows", isOn: $light.castsShadows)
                 .help("Up to 8 lights are shadowed")
         }
-        Section("Rigging") {
+        TapeSection("Rigging") {
             Picker("Stand", selection: $light.stand) {
                 Text("C-stand").tag(StandKind.cStand)
                 Text("Combo stand").tag(StandKind.comboStand)
