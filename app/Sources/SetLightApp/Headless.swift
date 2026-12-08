@@ -23,7 +23,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -66,10 +66,27 @@ enum Headless {
         guard size.count == 2, size.allSatisfy({ (1...16384).contains($0) }) else {
             throw Failure(description: "--size must be WIDTHxHEIGHT")
         }
+        var frames: ClosedRange<Int>?
+        if let text = options["--frames"] {
+            let ends = text.split(separator: "-", omittingEmptySubsequences: false).map { Int($0) }
+            guard ends.count == 2, let a = ends[0], let b = ends[1], a >= 0, a <= b, b < 100_000 else {
+                throw Failure(description: "--frames must be FIRST-LAST")
+            }
+            guard scene.animation != nil else { throw Failure(description: "--frames needs a scene with animation") }
+            guard options["--out"] != nil else { throw Failure(description: "--frames needs --out <dir>") }
+            frames = a...b
+        }
         guard options["--out"] != nil || options["--still"] != nil else { throw Failure(description: "--out or --still is required") }
         guard let device = MTLCreateSystemDefaultDevice() else { throw Failure(description: "no Metal device") }
         let renderer = try Renderer(device: device)
-        if let out = options["--out"] {
+        if let frames, let out = options["--out"], let fps = scene.animation?.fps {
+            let dir = URL(fileURLWithPath: out, isDirectory: true)
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            for n in frames {
+                let image = try renderer.renderImage(scene.sample(at: Double(n) / fps), catalog, view: view, width: size[0], height: size[1])
+                try ImageExport.writePNG(image, to: dir.appendingPathComponent(String(format: "frame_%04d.png", n)))
+            }
+        } else if let out = options["--out"] {
             let image = try renderer.renderImage(scene, catalog, view: view, width: size[0], height: size[1])
             try ImageExport.writePNG(image, to: URL(fileURLWithPath: out))
         }

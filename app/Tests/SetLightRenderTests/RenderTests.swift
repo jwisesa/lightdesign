@@ -646,3 +646,67 @@ extension RenderTests {
         }
     }
 }
+
+extension RenderTests {
+    private func animatedDefault() -> (SceneDocument, Catalog) {
+        let c = dataCatalog
+        var s = SceneFile.defaultScene(c)
+        let start = s
+        s.recordKey(.camera, at: 0)
+        s.recordKey(.character, at: 0)
+        s.camera.position.x += 0.8
+        s.camera.focalMm = 85
+        s.character.position.x -= 0.5
+        s.character.yawDeg = 40
+        s.recordKey(.camera, at: 5)
+        s.recordKey(.character, at: 5)
+        (s.camera, s.character) = (start.camera, start.character)
+        return (s, c)
+    }
+
+    @Test func firstFrameIsTheStaticFirstKey() throws {
+        let (s, c) = animatedDefault()
+        var still = s
+        still.animation = nil
+        let moving = try makeRenderer().renderLinear(s.sample(at: 0), c, view: .monitor, width: W, height: H)
+        #expect(try makeRenderer().renderLinear(still, c, view: .monitor, width: W, height: H) == moving)
+        #expect(s.sample(at: 2.5).camera.position != s.camera.position)
+    }
+
+    /// Playback: camera and character both move every frame, 4 shadowed lights.
+    @Test func playbackPerformance() throws {
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let r = try Renderer(device: device)
+        let queue = try #require(device.makeCommandQueue())
+        var (s, c) = animatedDefault()
+        let fixture = try #require(s.lights.first?.fixtureId)
+        while s.lights.count < 4 { s.lights.append(LightInstance(fixtureId: fixture, name: "perf", position: [Double(s.lights.count) - 2, 2.2, 1])) }
+        for i in s.lights.indices { s.lights[i].candelaOverride = 5000 }
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1920, height: 1080, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .private
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
+        for view in [ViewKind.monitor, .thirdEye] {
+            func frame(_ t: Double) throws {
+                let cb = try #require(queue.makeCommandBuffer())
+                r.draw(s.sample(at: t), c, view: view, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+                cb.commit()
+                cb.waitUntilCompleted()
+                #expect(cb.error == nil)
+            }
+            try frame(0)
+            var worst = 0.0
+            let start = Date()
+            for n in 1...60 {
+                let t = Date()
+                try frame(Double(n * 2) / 24)
+                worst = max(worst, Date().timeIntervalSince(t) * 1000)
+            }
+            print("\(view.rawValue) playback: \(Date().timeIntervalSince(start) * 1000 / 60) ms/frame, worst \(worst) ms")
+            #if !DEBUG
+            #expect(worst <= 33)
+            #endif
+        }
+    }
+}

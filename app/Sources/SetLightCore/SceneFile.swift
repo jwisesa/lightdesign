@@ -21,6 +21,7 @@ public enum SceneFile {
             orbit: loose.orbit ?? OrbitState(), falseColor: loose.falseColor ?? false, bounce: loose.bounce)
         (scene.hidden, scene.names, scene.props, scene.location) = (loose.hidden, loose.names, loose.props, loose.location)
         (scene.slate, scene.grip) = (loose.slate, loose.grip)
+        scene.animation = loose.animation?.sanitised
         migrate(&scene.camera)
         return scene
     }
@@ -88,6 +89,7 @@ public enum SceneFile {
         var location: String?
         var slate: Slate?
         var grip: [GripInstance]?
+        var animation: Animation?
     }
 }
 
