@@ -111,6 +111,43 @@ private func screen(_ p: SIMD3<Double>, _ o: OrbitState) throws -> CGPoint {
         #expect(hypot(after.x - p.x, after.y - p.y) < 0.5)
     }
 
+    @Test func pointerTable() {
+        typealias V = ViewportInput
+        #expect(V.mode(button: 0) == .empty)
+        #expect(V.mode(button: 0, onObject: true) == .body)
+        #expect(V.mode(button: 0, onHandle: true, onObject: true) == .handle)
+        #expect(V.mode(button: 0, option: true, onHandle: true) == .handle)
+        #expect(V.mode(button: 0, option: true, onObject: true) == .empty)   // click selects, drag orbits
+        #expect(V.mode(button: 2) == .orbit)
+        #expect(V.mode(button: 1) == .pan && V.mode(button: 2, shift: true) == .pan)
+        #expect(V.mode(button: 2, option: true) == .pan && V.mode(button: 0, space: true, onObject: true) == .pan)
+        #expect(V.mode(button: 1, option: true) == .dolly && V.mode(button: 2, control: true) == .dolly)
+        #expect(V.button(0, control: true) == 1 && V.mode(button: 0, control: true, onObject: true) == .pan)
+        #expect(V.swipePans(setting: false, shift: true) && !V.swipePans(setting: true, shift: true))
+    }
+
+    @Test func orbitAndZoomKeepThePivotOnScreen() throws {
+        let pivot = SIMD3<Double>(1.2, 0.4, -0.7)
+        for ortho in [Bool?.none, true] {
+            var o = OrbitState()
+            o.ortho = ortho
+            let before = try screen(pivot, o)
+            let turned = Navigate.orbit(o, dx: 40, dy: -25, pivot: pivot)
+            let after = try screen(pivot, turned)
+            #expect(hypot(after.x - before.x, after.y - before.y) < 0.5 && turned.distanceM == o.distanceM)
+            var z = o
+            for amount in Array(repeating: 0.2, count: 5) + Array(repeating: -0.2, count: 5) {
+                z = Navigate.zoom(z, by: amount, anchor: pivot)
+                let at = try screen(pivot, z)
+                #expect(hypot(at.x - before.x, at.y - before.y) < 0.5)
+            }
+            #expect(abs(z.distanceM - o.distanceM) < 1e-9)
+        }
+        let o = OrbitState(), plain = Navigate.orbit(o, dx: 40, dy: -25, pivot: nil)
+        #expect(abs(plain.azimuthDeg - (o.azimuthDeg - 16)) < 1e-12 && abs(plain.elevationDeg - (o.elevationDeg - 10)) < 1e-12)
+        #expect(plain.target == o.target && plain.distanceM == o.distanceM)
+    }
+
     @Test func clickPicksCharacterAndFloorClears() throws {
         var (s, _) = scene()
         s.lights = []

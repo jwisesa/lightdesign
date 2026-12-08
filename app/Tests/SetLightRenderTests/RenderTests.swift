@@ -127,6 +127,62 @@ private let W = 640, H = 360
         #expect(sharp <= 2)
     }
 
+    /// PHASE3 A5.7 and A5.8.
+    @Test func performanceDepthAndBodyDrag() throws {
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let r = try Renderer(device: device)
+        let queue = try #require(device.makeCommandQueue())
+        let c = Catalog.load(dataDir: renders.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("data"))
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1920, height: 1080, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .private
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
+        let size = CGSize(width: 960, height: 540)
+        func frame(_ s: SceneDocument) throws {
+            let cb = try #require(queue.makeCommandBuffer())
+            r.draw(s, c, view: .thirdEye, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+            cb.commit()
+            cb.waitUntilCompleted()
+            #expect(cb.error == nil)
+        }
+        var empty = SceneFile.defaultScene(c)
+        empty.lights = []
+        empty.toggleHidden(.character)
+        empty.toggleHidden(.camera)
+        empty.orbit = OrbitState(target: SIMD3(0.7, 0, 0.9), azimuthDeg: 35, elevationDeg: 40, distanceM: 4)
+        try frame(empty)
+        let centre = CGPoint(x: 480, y: 270)
+        let m = ViewMath.orbit(empty.orbit, aspect: 16.0 / 9)
+        _ = r.depth(at: centre, size: size)
+        let t = Date()
+        let depth = try #require(r.depth(at: centre, size: size))
+        let readMs = Date().timeIntervalSince(t) * 1000
+        let hit = ViewMath.unproject(centre, depth: depth, view: m.view, proj: m.proj, size: size)
+        let cpu = try #require(Gizmo.planeHit(ViewMath.ray(centre, view: m.view, proj: m.proj, size: size), point: .zero, normal: SIMD3(0, 1, 0)))
+        #expect(simd_distance(hit, cpu) < 0.02, "\(hit) \(cpu)")
+        print("depth readback \(readMs) ms")
+
+        var s = SceneFile.defaultScene(c)
+        s.apply(try #require(c.locations.first { $0.id == "dining-living" }))
+        let fixture = try #require(s.lights.first?.fixtureId ?? c.fixtures.first?.id)
+        while s.lights.count < 4 { s.lights.append(LightInstance(fixtureId: fixture, name: "perf", position: [Double(s.lights.count) - 2, 2.2, 1])) }
+        for i in s.lights.indices { s.lights[i].castsShadows = true; s.lights[i].candelaOverride = 5000 }
+        try frame(s)
+        let head = s.lights[0].position
+        func ray(_ p: SIMD3<Double>) -> Ray { Ray(origin: p + SIMD3(2, 4, 3), direction: SIMD3(-2, -4, -3)) }
+        let start = Date()
+        for i in 1...30 {
+            try frame(Gizmo.drag(.body(head), .light(s.lights[0].id), from: ray(head), to: ray(head + SIMD3(Double(i) * 0.02, 0, 0)), start: s, snap: false, catalog: c))
+        }
+        let ms = Date().timeIntervalSince(start) * 1000 / 30
+        print("dining-living body drag \(ms) ms/frame")
+        #if !DEBUG
+        #expect(readMs <= 2)
+        #expect(ms <= 33)
+        #endif
+    }
+
     @Test func performance() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())
         let r = try Renderer(device: device)

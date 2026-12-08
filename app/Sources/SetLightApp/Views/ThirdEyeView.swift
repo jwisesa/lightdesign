@@ -8,6 +8,8 @@ struct ThirdEyeView: View {
     @Bindable var model: AppModel
     @State private var drop = DropPreview()
     @AppStorage("allGizmos") private var allGizmos = false
+    @AppStorage("swipePans") private var swipePans = false
+    @AppStorage("orbitSpeed") private var orbitSpeed = 1.0
 
     private var gizmos: Gizmos {
         if allGizmos { return .all }
@@ -24,8 +26,11 @@ struct ThirdEyeView: View {
                     view.onDown = { down($0, $1, $2, size) }
                     view.onDrag = { dragged($0, $1, $2, size) }
                     view.onUp = { up($0, size) }
-                    view.onScroll = { scroll($0, precise: $1, $2, $3, size) }
-                    view.onZoom = { model.navigate(Navigate.zoom(model.shown.orbit, by: $0, at: $1, size: size), held: false) }
+                    view.onScroll = { scroll($0, precise: $1, $2, $3, fresh: $4, size) }
+                    view.onZoom = { amount, p, fresh in
+                        model.navigate(Navigate.zoom(model.shown.orbit, by: amount, anchor: scrollAnchor(p, fresh, size)), held: false)
+                    }
+                    view.onHover = { hover($0, size) }
                 }
                 .accessibilityLabel("Third eye. Arrow keys move the selection.")
                 cameraPath(size)
@@ -39,7 +44,7 @@ struct ThirdEyeView: View {
                 Placement.floorPoint(ray($0, size), room: model.document.room)
             })
             .overlay(alignment: .bottomLeading) {
-                Text("Drag or two-finger orbit · right, ⇧ middle, Space-drag or ⇧ two-finger pan · wheel or pinch zoom · F frame · ⇧F all · [ ] turn prop or grip · K key · Space play · 1/3/7/5 views")
+                Text("Drag object to move · drag empty, ⌥, middle or two-finger orbit · right, Space or ⇧ two-finger pan · wheel or pinch zoom · ⌥ right dolly · F frame · ⇧F all · PgUp/Dn height · [ ] turn · K key · 1/3/7/5 views")
                     .font(.caption).foregroundStyle(.secondary).lineLimit(1).padding(6).allowsHitTesting(false)
                     .opacity(compact ? 0 : 1)
             }
@@ -127,16 +132,16 @@ struct ThirdEyeView: View {
 
     private func gizmo(_ size: CGSize) -> some View {
         let lines = handleLines(size)
-        let active = model.activeHandle
+        let active = model.activeHandle, hover = model.hoverHandle
         let knobs = knobs(size)
         return Canvas { context, _ in
             for (handle, points) in lines where points.count > 1 {
                 let axis: Int = switch handle {
                 case .axis(let i), .scale(let i): i
                 case .ring(let i): [1, 0, 2][i]
-                case .floor: 1
+                case .floor, .body: 1
                 }
-                let color = handle == active ? Color.yellow : [Color.red, .green, .blue][axis]
+                let color = handle == active ? Color.yellow : [Color.red, .green, .blue][axis].opacity(handle == hover ? 1 : 0.75)
                 var path = Path()
                 path.addLines(points)
                 if handle == .floor { context.fill(path, with: .color(color.opacity(0.35))) }
@@ -148,7 +153,8 @@ struct ThirdEyeView: View {
                 }
             }
             for knob in knobs {
-                let color = active == .ring(knob.ring) ? Color.yellow : knob.ring == 0 ? .green : .red
+                let color = active == .ring(knob.ring) ? Color.yellow
+                    : (knob.ring == 0 ? Color.green : .red).opacity(hover == .ring(knob.ring) ? 1 : 0.75)
                 context.fill(Path(ellipseIn: CGRect(x: knob.at.x - 6, y: knob.at.y - 6, width: 12, height: 12)), with: .color(color))
                 context.draw(Text(knob.name).font(.caption.bold()).foregroundStyle(color), at: CGPoint(x: knob.at.x, y: knob.at.y + (knob.ring == 0 ? -14 : 14)))
             }
@@ -237,10 +243,27 @@ struct ThirdEyeView: View {
 
     // MARK: Mouse
 
-    private func down(_ p: CGPoint, _ button: Int, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
+    /// What a gesture turns about: the surface drawn under `p`, else the floor there, else the orbit target.
+    private func anchor(_ p: CGPoint, _ size: CGSize) -> SIMD3<Double> {
+        let m = matrices(size), target = model.shown.orbit.target
+        if let d = model.renderer?.depth(at: p, size: size) {
+            return ViewMath.unproject(p, depth: d, view: m.view, proj: m.proj, size: size)
+        }
+        // a floor point out toward the horizon would fling the view (100 m cut-off, ASSUMED)
+        if let hit = Gizmo.planeHit(ray(p, size), point: .zero, normal: SIMD3(0, 1, 0)), simd_distance(hit, target) < 100 { return hit }
+        return target
+    }
+
+    private func draggable(_ p: CGPoint, _ size: CGSize) -> (selection: Selection, point: SIMD3<Double>)? {
+        guard let hit = Picking.hit(p, size: size, model.shown, model.catalog) else { return nil }
+        if case .prop(let id) = hit.selection, model.shown.prop(id)?.locked == true { return nil }
+        return hit
+    }
+
+    private func down(_ p: CGPoint, _ raw: Int, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
         model.commitLive()   // a scroll orbit still pending
-        var mode = Press.Mode.pending
         model.pause()
+        let button = ViewportInput.button(raw, control: flags.contains(.control))
         if model.placingMeter, button == 0 {
             model.placingMeter = false
             if let hit = Picking.point(p, size: size, model.document, model.catalog) { model.meterPoint = hit }
@@ -249,28 +272,45 @@ struct ThirdEyeView: View {
         }
         let space = model.spaceDown
         if space { model.spacePanned = true }
-        var duplicate = false
-        if button == 0, !space, let selection = model.selection, let handle = Gizmo.hit(p, handles: handleLines(size)) {
-            model.editGesture(true)
-            switch selection {
-            case .light, .prop, .grip: duplicate = flags.contains(.option) && model.tool == .move
-            default: break
+        let handle = model.selection == nil ? nil : Gizmo.hit(p, handles: handleLines(size))
+        let grab = raw == 0 && handle == nil ? draggable(p, size) : nil
+        let input = ViewportInput.mode(button: raw, shift: flags.contains(.shift), option: flags.contains(.option),
+                                       control: flags.contains(.control), space: space, onHandle: handle != nil, onObject: grab != nil)
+        var press = Press(mode: .pending, start: p, button: button)
+        switch input {
+        case .handle:
+            if let selection = model.selection, let handle {
+                model.editGesture(true)
+                switch selection {
+                case .light, .prop, .grip: press.duplicate = flags.contains(.option) && model.tool == .move
+                default: break
+                }
+                model.activeHandle = handle
+                press.mode = .gizmo(handle, selection, from: ray(p, size), start: model.document)
             }
-            model.activeHandle = handle
-            mode = .gizmo(handle, selection, from: ray(p, size), start: model.document)
-        } else if button == 1 || (button == 0 && space) {
-            mode = .pan
-        } else if button == 2 {
-            mode = flags.contains(.shift) ? .pan : .orbit
+        case .body: press.grab = grab
+        case .empty: break
+        case .orbit: press.mode = .orbit
+        case .pan: press.mode = .pan
+        case .dolly: press.mode = .dolly
         }
-        model.press = Press(mode: mode, start: p, button: button, duplicate: duplicate)
+        if input != .handle, input != .pan { press.pivot = anchor(p, size) }
+        model.press = press
     }
 
     private func dragged(_ delta: CGSize, _ p: CGPoint, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
         guard var press = model.press else { return }
         let moved = hypot(p.x - press.start.x, p.y - press.start.y) > 3
         if case .pending = press.mode, moved {
-            press.mode = .orbit
+            if let grab = press.grab {   // slide the object itself
+                model.selection = grab.selection
+                model.editGesture(true)
+                model.activeHandle = .body(grab.point)
+                press.mode = .gizmo(.body(grab.point), grab.selection, from: ray(press.start, size), start: model.document)
+                NSCursor.closedHand.set()
+            } else {
+                press.mode = .orbit
+            }
             model.press = press
         }
         // Option-drag on the move gizmo drags a copy.
@@ -308,7 +348,9 @@ struct ThirdEyeView: View {
             (next.orbit, next.falseColor) = (model.document.orbit, model.document.falseColor)
             model.live = next
         case .orbit:
-            model.navigate(Navigate.orbit(model.shown.orbit, dx: delta.width, dy: delta.height), held: true)
+            model.navigate(Navigate.orbit(model.shown.orbit, dx: delta.width * orbitSpeed, dy: delta.height * orbitSpeed, pivot: press.pivot), held: true)
+        case .dolly:   // drag up is in; 1% per point (ASSUMED feel)
+            model.navigate(Navigate.zoom(model.shown.orbit, by: -delta.height * 0.01, anchor: press.pivot ?? model.shown.orbit.target), held: true)
         case .pan:
             model.navigate(Navigate.pan(model.shown.orbit, dx: delta.width, dy: delta.height, size: size), held: true)
         case .pending, .done: break
@@ -325,6 +367,7 @@ struct ThirdEyeView: View {
             model.commitLive()   // while the gesture is still held: one undo step
             model.editGesture(false)
             model.activeHandle = nil
+            NSCursor.arrow.set()
         case .pending where press.button == 0:
             model.selection = Picking.pick(p, size: size, model.document, model.catalog)
         case .pan where press.button == 1 && clicked:
@@ -348,17 +391,42 @@ struct ThirdEyeView: View {
         return menu
     }
 
-    /// Trackpad two-finger scroll orbits (shift pans); a wheel zooms at the cursor.
-    private func scroll(_ delta: CGSize, precise: Bool, _ p: CGPoint, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
+    private func scrollAnchor(_ p: CGPoint, _ fresh: Bool, _ size: CGSize) -> SIMD3<Double> {
+        if !fresh, let a = model.scrollAnchor { return a }
+        let a = anchor(p, size)
+        model.scrollAnchor = a
+        return a
+    }
+
+    /// Trackpad two-finger swipe orbits or pans (the setting; Shift gives the other); a wheel zooms at the pointer.
+    private func scroll(_ delta: CGSize, precise: Bool, _ p: CGPoint, _ flags: NSEvent.ModifierFlags, fresh: Bool, _ size: CGSize) {
         let orbit = model.shown.orbit
         let next = if !precise {
-            Navigate.zoom(orbit, by: (delta.height + delta.width) * 0.08, at: p, size: size)
-        } else if flags.contains(.shift) {
+            Navigate.zoom(orbit, by: (delta.height + delta.width) * 0.08, anchor: scrollAnchor(p, true, size))
+        } else if ViewportInput.swipePans(setting: swipePans, shift: flags.contains(.shift)) {
             Navigate.pan(orbit, dx: delta.width, dy: delta.height, size: size)
         } else {
-            Navigate.orbit(orbit, dx: delta.width, dy: delta.height)
+            Navigate.orbit(orbit, dx: delta.width * orbitSpeed, dy: delta.height * orbitSpeed, pivot: scrollAnchor(p, fresh, size))
         }
         model.navigate(next, held: false)
+    }
+
+    /// Brightens the handle under the pointer; an open hand over what can be dragged.
+    private func hover(_ p: CGPoint?, _ size: CGSize) {
+        guard model.press == nil else { return }
+        guard let p else {
+            if model.hoverHandle != nil { model.hoverHandle = nil }
+            NSCursor.arrow.set()
+            return
+        }
+        let now = ProcessInfo.processInfo.systemUptime
+        if now - model.hoverTime >= 1.0 / 60 {   // pick at most once a frame
+            model.hoverTime = now
+            let handle = model.selection == nil ? nil : Gizmo.hit(p, handles: handleLines(size))
+            if model.hoverHandle != handle { model.hoverHandle = handle }
+            model.hoverObject = handle == nil && draggable(p, size) != nil
+        }
+        (model.hoverObject ? NSCursor.openHand : .arrow).set()
     }
 }
 

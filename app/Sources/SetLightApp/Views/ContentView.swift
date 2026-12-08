@@ -134,9 +134,19 @@ struct SettingsView: View {
     let model: AppModel
     @AppStorage("showFrameLines") private var frameLines = true
     @AppStorage("showSafeArea") private var safeArea = true
+    @AppStorage("swipePans") private var swipePans = false
+    @AppStorage("orbitSpeed") private var orbitSpeed = 1.0
 
     var body: some View {
         Form {
+            Section("Navigation") {
+                Picker("Trackpad swipe", selection: $swipePans) {
+                    Text("Orbit").tag(false)
+                    Text("Pan").tag(true)
+                }
+                .help("Shift while swiping does the other one")
+                Slider(value: $orbitSpeed, in: 0.5...2, step: 0.25) { Text("Orbit speed \(orbitSpeed.formatted())x") }
+            }
             Toggle("Frame lines", isOn: $frameLines)
             Toggle("90% safe area", isOn: $safeArea)
             LabeledContent("Data folder") {

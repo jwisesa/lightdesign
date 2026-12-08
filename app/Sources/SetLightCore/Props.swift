@@ -6,6 +6,7 @@ public struct PropInstance: Codable, Equatable, Sendable, Identifiable {
     public var id = UUID(); public var asset: String
     public var position: SIMD3<Double>; public var yawDeg: Double
     public var scale: Double?   // imported models: metres per file unit; nil = 1
+    public var locked: Bool?    // click selects, drag orbits; nil = movable
     public init(id: UUID = UUID(), asset: String, position: SIMD3<Double>, yawDeg: Double = 0, scale: Double? = nil) {
         (self.id, self.asset, self.position, self.yawDeg, self.scale) = (id, asset, position, yawDeg, scale)
     }

@@ -9,11 +9,13 @@ import simd
 
 /// A mouse press in the third eye, from down to up.
 struct Press {
-    enum Mode { case pending, orbit, pan, gizmo(GizmoHandle, Selection, from: Ray, start: SceneDocument), done }
+    enum Mode { case pending, orbit, pan, dolly, gizmo(GizmoHandle, Selection, from: Ray, start: SceneDocument), done }
     var mode: Mode
     var start: CGPoint
     var button: Int
     var duplicate = false   // option-drag: copy once the pointer really moves
+    var pivot: SIMD3<Double>? = nil   // what was under the pointer at mouse-down: orbit and dolly about it
+    var grab: (selection: Selection, point: SIMD3<Double>)? = nil   // a draggable object under the pointer
 }
 
 enum PendingAction { case new, open }
@@ -76,6 +78,13 @@ final class AppModel {
     var snapping = false
     var renaming: Selection?
     var activeHandle: GizmoHandle?
+    var hoverHandle: GizmoHandle?
+    @ObservationIgnored var hoverTime = 0.0
+    @ObservationIgnored var hoverObject = false
+    @ObservationIgnored var scrollAnchor: SIMD3<Double>?   // of the swipe or pinch in progress
+    @ObservationIgnored var monitorDrag: (start: CGPoint, document: SceneDocument)?
+    @ObservationIgnored var focalScroll = 0.0
+    @ObservationIgnored private var framing: Task<Void, Never>?
     @ObservationIgnored var press: Press?
     @ObservationIgnored var spaceDown = false
     @ObservationIgnored var spacePanned = false   // Space was held to pan, so releasing it does not play
@@ -286,6 +295,7 @@ final class AppModel {
 
     /// Puts the dragged scene and view into the document.
     func commitLive() {
+        framing?.cancel()
         orbitCommit?.cancel()
         if let next = live { live = nil; document = next }
         if let o = liveOrbit { liveOrbit = nil; document.orbit = o }
@@ -293,6 +303,7 @@ final class AppModel {
 
     /// Orbit, pan and zoom. Scrolling has no end event, so it commits after a pause.
     func navigate(_ orbit: OrbitState, held: Bool) {
+        framing?.cancel()
         liveOrbit = orbit
         orbitCommit?.cancel()
         guard !held else { return }
@@ -333,7 +344,7 @@ final class AppModel {
     }
 
     /// Esc during a gizmo drag: back to the start, with no undo entry.
-    private func cancelDrag() -> Bool {
+    func cancelDrag() -> Bool {
         guard case .gizmo = press?.mode else { return false }
         press?.mode = .done
         activeHandle = nil
@@ -477,8 +488,23 @@ final class AppModel {
 
     // MARK: View (never undoable)
 
+    /// 200 ms ease-out, instant with Reduce Motion. Any input stops it where it is.
     private func frame(_ box: Bounds) {
-        document.orbit = Navigate.frame(document.orbit, box, aspect: thirdEyeSize.width / max(thirdEyeSize.height, 1))
+        commitLive()
+        let from = document.orbit
+        let to = Navigate.frame(from, box, aspect: thirdEyeSize.width / max(thirdEyeSize.height, 1))
+        guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { document.orbit = to; return }
+        framing = Task { [weak self] in
+            for i in 1...12 {
+                try? await Task.sleep(for: .seconds(1.0 / 60))
+                guard !Task.isCancelled, let self else { return }
+                let k = 1 - pow(1 - Double(i) / 12, 3)
+                var o = to
+                o.target = from.target + (to.target - from.target) * k
+                o.distanceM = from.distanceM + (to.distanceM - from.distanceM) * k
+                if i < 12 { self.liveOrbit = o } else { self.liveOrbit = nil; self.document.orbit = to }
+            }
+        }
     }
     func frameSelected() {
         if let selection, let box = Picking.bounds(selection, document, catalog) { frame(box) } else { frameAll() }
@@ -704,6 +730,7 @@ final class AppModel {
               window.sheetParent == nil, window.attachedSheet == nil,
               !(window.firstResponder is NSText) else { return false }
         if code == 53, cancelDrag() { return true }   // Esc, even with a modifier held
+        if framing != nil { commitLive(); framing = nil }
         guard flags.subtracting(.shift).isEmpty else { return false }
         let shift = flags.contains(.shift), inThirdEye = focusedView == .thirdEye
         switch code {
@@ -748,20 +775,94 @@ final class AppModel {
         case "7" where inThirdEye: document.orbit = Navigate.preset(document.orbit, .top)
         case "5" where inThirdEye: document.orbit.ortho = document.orbit.ortho == true ? nil : true
         default:
-            // Arrows nudge the selection on the floor while the third eye has focus.
-            let steps: [UInt16: SIMD3<Double>] = [123: [-1, 0, 0], 124: [1, 0, 0], 125: [0, 0, 1], 126: [0, 0, -1]]
-            guard inThirdEye, let direction = steps[code] else { return false }
-            let delta = direction * (shift ? 0.01 : 0.1)
-            switch selection {
-            case .camera: document.camera.position += delta
-            case .character: document.character.position += delta
-            case .light(let id): updateLight(id) { $0.position += delta }
-            case .prop(let id): updateProp(id) { $0.position += delta }
-            case .grip(let id): document.updateGrip(id) { $0.position += delta }
-            case .room, nil: return false
-            }
+            return inThirdEye && nudge(code: code, shift: shift)
         }
         return true
+    }
+
+    /// Arrows move the selection on the floor, relative to the view but along a world axis so values stay round.
+    /// Page Up and Down raise and lower lights, the camera and grips. 10 cm, Shift 1 cm.
+    func nudge(code: UInt16, shift: Bool) -> Bool {
+        let a = shown.orbit.azimuthDeg * .pi / 180
+        let x = -sin(a), z = -cos(a)   // the view direction on the floor
+        let away: SIMD3<Double> = abs(x) > abs(z) ? [x < 0 ? -1 : 1, 0, 0] : [0, 0, z < 0 ? -1 : 1]
+        let right = SIMD3(-away.z, 0, away.x)
+        let direction: SIMD3<Double>
+        switch code {
+        case 123: direction = -right
+        case 124: direction = right
+        case 125: direction = -away
+        case 126: direction = away
+        case 116: direction = [0, 1, 0]    // Page Up
+        case 121: direction = [0, -1, 0]   // Page Down
+        default: return false
+        }
+        let delta = direction * (shift ? 0.01 : 0.1)
+        func moved(_ p: SIMD3<Double>) -> SIMD3<Double> {
+            var q = p + delta
+            if delta.y != 0 { q.y = max(0, q.y) }
+            return q
+        }
+        switch selection {
+        case .camera: document.camera.position = moved(document.camera.position)
+        case .character where delta.y == 0: document.character.position += delta
+        case .light(let id): updateLight(id) { $0.position = moved($0.position) }
+        case .prop(let id) where delta.y == 0: updateProp(id) { $0.position += delta }
+        case .grip(let id): document.updateGrip(id) { $0.position = moved($0.position) }
+        default: return false
+        }
+        return true
+    }
+
+    // MARK: Monitor (film camera) input: edits of the camera, so undoable
+
+    func monitorDown(_ p: CGPoint) {
+        commitLive()
+        pause()
+        editGesture(true)
+        monitorDrag = (p, document)
+    }
+
+    /// Drag pans and tilts 0.1° per point; with Option it dollies along the view axis, 1 cm per point (ASSUMED feel), up is in.
+    func monitorDragged(_ p: CGPoint, option: Bool) {
+        guard let drag = monitorDrag else { return }
+        let dx = p.x - drag.start.x, dy = p.y - drag.start.y
+        var next = drag.document
+        (next.orbit, next.falseColor) = (document.orbit, document.falseColor)
+        let c = drag.document.camera
+        if option {
+            next.camera.position += ViewMath.forward(yawDeg: c.yawDeg, tiltDeg: c.pitchDeg) * (-dy * 0.01)
+            next.camera.position.y = max(0, next.camera.position.y)
+        } else {
+            next.camera.yawDeg = (c.yawDeg + dx * 0.1).remainder(dividingBy: 360)
+            next.camera.pitchDeg = min(max(c.pitchDeg - dy * 0.1, -90), 90)
+        }
+        live = next
+    }
+
+    func monitorUp() {
+        guard monitorDrag != nil else { return }
+        monitorDrag = nil
+        commitLive()
+        editGesture(false)
+    }
+
+    /// Wheel or pinch on the monitor: `amount` in focal steps, whole steps are taken. Zooms move in 1 mm steps.
+    func stepFocal(_ amount: Double) {
+        focalScroll += amount
+        let steps = Int(focalScroll)
+        guard steps != 0, let lens, let low = lens.focalsMm.min(), let high = lens.focalsMm.max() else { return }
+        focalScroll -= Double(steps)
+        var camera = document.camera
+        if lens.isZoom {
+            camera.focalMm = min(max(camera.focalMm.rounded() + Double(steps), low), high)
+        } else {
+            let focals = lens.focalsMm.sorted()
+            let now = focals.indices.min { abs(focals[$0] - camera.focalMm) < abs(focals[$1] - camera.focalMm) } ?? 0
+            camera.focalMm = focals[min(max(now + steps, 0), focals.count - 1)]
+        }
+        camera.tStop = max(camera.tStop, lens.widest(atMm: camera.focalMm))
+        if camera != document.camera { document.camera = camera }
     }
 }
 

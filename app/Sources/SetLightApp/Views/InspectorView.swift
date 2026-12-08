@@ -140,6 +140,9 @@ struct InspectorView: View {
     @ViewBuilder private func propSections(_ p: PropInstance) -> some View {
         TapeSection("Prop") {
             LabeledContent("Model", value: model.catalog.propName(p.asset))
+            Toggle("Locked", isOn: Binding(get: { model.document.prop(p.id)?.locked == true },
+                                           set: { v in model.step { model.updateProp(p.id) { $0.locked = v ? true : nil } } }))
+                .help("Click still selects; dragging it orbits the view")
             let size = model.catalog.propSize(p)
             LabeledContent("Size w × h × d") { Text("\(num(size.x)) × \(num(size.y)) × \(num(size.z)) m").monospacedDigit() }
             if let path = ImportedModel.path(p.asset) {

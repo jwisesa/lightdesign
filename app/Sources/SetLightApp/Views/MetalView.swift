@@ -16,8 +16,11 @@ final class ViewportView: MTKView, MTKViewDelegate {
     var onDrag: ((CGSize, CGPoint, NSEvent.ModifierFlags) -> Void)?
     /// Returns a context menu to show, if any.
     var onUp: ((CGPoint) -> NSMenu?)?
-    var onScroll: ((CGSize, Bool, CGPoint, NSEvent.ModifierFlags) -> Void)?
-    var onZoom: ((Double, CGPoint) -> Void)?
+    /// delta, precise, position, flags, and whether this event starts a gesture (a wheel: every event).
+    var onScroll: ((CGSize, Bool, CGPoint, NSEvent.ModifierFlags, Bool) -> Void)?
+    var onZoom: ((Double, CGPoint, Bool) -> Void)?
+    /// Pointer moving with no button down; nil when it leaves.
+    var onHover: ((CGPoint?) -> Void)?
     private var last = CGPoint.zero
     private lazy var queue = device?.makeCommandQueue()
 
@@ -68,10 +71,18 @@ final class ViewportView: MTKView, MTKViewDelegate {
     override func otherMouseUp(with event: NSEvent) { up(event) }
     override func scrollWheel(with event: NSEvent) {
         guard let onScroll else { return super.scrollWheel(with: event) }
+        guard event.momentumPhase.isEmpty else { return }   // no drift after the fingers lift
         onScroll(CGSize(width: event.scrollingDeltaX, height: event.scrollingDeltaY), event.hasPreciseScrollingDeltas,
-                 point(event), event.modifierFlags)
+                 point(event), event.modifierFlags, event.phase.isEmpty || event.phase.contains(.began))
     }
-    override func magnify(with event: NSEvent) { onZoom?(event.magnification, point(event)) }
+    override func magnify(with event: NSEvent) { onZoom?(event.magnification, point(event), event.phase.contains(.began)) }
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        trackingAreas.forEach(removeTrackingArea)
+        addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseMoved, .mouseEnteredAndExited, .activeInKeyWindow, .inVisibleRect], owner: self))
+    }
+    override func mouseMoved(with event: NSEvent) { onHover?(point(event)) }
+    override func mouseExited(with event: NSEvent) { onHover?(nil) }
 
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) { needsDisplay = true }
 

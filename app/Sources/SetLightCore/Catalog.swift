@@ -97,6 +97,10 @@ private struct GenericLens: Decodable {
 }
 
 public extension LensSeries {
+    /// A focal range in the name ("24-70mm").
+    // ponytail: read from the name, and a series of two zooms spans both; a data flag if that ever matters
+    var isZoom: Bool { name.contains(/\d{2,3}-\d{2,3}/) }
+
     /// Not from any database. Also what scene files written before the lens database refer to.
     static let generic = LensSeries(id: "generic-prime-t2", name: "Generic spherical primes", focalsMm: [18, 25, 35, 50, 85, 135],
                                     tStop: 2, status: "generic", focalsAssumed: true, tStopAssumed: true).withoutSphericalFalloff

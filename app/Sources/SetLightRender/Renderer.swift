@@ -63,7 +63,8 @@ public final class Renderer {
     private let shadows: ShadowMaps
     private var netCount = 0
     private let post: PostProcess
-    private var targets: [String: (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture)] = [:]   // per view, full and reduced
+    private var targets: [String: (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture, resolvedDepth: MTLTexture?)] = [:]   // per view, full and reduced
+    private var lastDepth: MTLTexture?   // third eye, last frame shown
     private static let samples = 4
     private var lastMonitor: (u: PostUniforms, source: MTLTexture)?   // what the waveform needs to re-read the last monitor frame
     /// While the lit scene changes from one frame to the next (a light, prop, grip or the sun dragged, playback), the
@@ -156,6 +157,23 @@ public final class Renderer {
             done(bytes)
         }
         cb.commit()
+    }
+
+    /// Clip depth under `p` (view points, view of `size`) in the last third-eye frame; nil for background.
+    /// One texel, waited for: used once per gesture, not per frame.
+    public func depth(at p: CGPoint, size: CGSize) -> Float? {
+        guard let t = lastDepth, p.x >= 0, p.y >= 0, p.x < size.width, p.y < size.height,
+              let out = device.makeBuffer(length: 4, options: .storageModeShared),
+              let cb = queue.makeCommandBuffer(), let blit = cb.makeBlitCommandEncoder() else { return nil }
+        let at = MTLOrigin(x: min(Int(p.x / size.width * Double(t.width)), t.width - 1),
+                           y: min(Int(p.y / size.height * Double(t.height)), t.height - 1), z: 0)
+        blit.copy(from: t, sourceSlice: 0, sourceLevel: 0, sourceOrigin: at, sourceSize: MTLSize(width: 1, height: 1, depth: 1),
+                  to: out, destinationOffset: 0, destinationBytesPerRow: 4, destinationBytesPerImage: 4)
+        blit.endEncoding()
+        cb.commit()
+        cb.waitUntilCompleted()
+        let d = out.contents().load(as: Float.self)
+        return cb.error == nil && d < 1 ? d : nil
     }
 
     public func draw(_ s: SceneDocument, _ c: Catalog, view: ViewKind, into: MTLRenderPassDescriptor,
@@ -376,7 +394,7 @@ public final class Renderer {
 
     // MARK: Passes
 
-    private func sceneTargets(_ kind: ViewKind, _ w: Int, _ h: Int, reduced: Bool) -> (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture)? {
+    private func sceneTargets(_ kind: ViewKind, _ w: Int, _ h: Int, reduced: Bool) -> (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture, resolvedDepth: MTLTexture?)? {
         let key = kind.rawValue + (reduced ? "-moving" : "")
         if let t = targets[key], t.resolve.width == w, t.resolve.height == h { return t }
         func make(_ format: MTLPixelFormat, samples: Int, usage: MTLTextureUsage, storage: MTLStorageMode) -> MTLTexture? {
@@ -390,7 +408,8 @@ public final class Renderer {
               let resolve = make(.rgba16Float, samples: 1, usage: [.renderTarget, .shaderRead], storage: .private),
               let depth = make(.depth32Float, samples: Self.samples, usage: .renderTarget, storage: .memoryless)
         else { return nil }
-        targets[key] = (msaa, resolve, depth)
+        let resolved = kind == .thirdEye ? make(.depth32Float, samples: 1, usage: .renderTarget, storage: .private) : nil
+        targets[key] = (msaa, resolve, depth, resolved)
         return targets[key]
     }
 
@@ -448,6 +467,11 @@ public final class Renderer {
         pass.depthAttachment.loadAction = .clear
         pass.depthAttachment.clearDepth = 1
         pass.depthAttachment.storeAction = .dontCare
+        if let resolved = t.resolvedDepth, !full {   // kept for `depth(at:)`
+            pass.depthAttachment.resolveTexture = resolved
+            pass.depthAttachment.storeAction = .multisampleResolve
+            lastDepth = resolved
+        }
         guard let e = cb.makeRenderCommandEncoder(descriptor: pass) else { return }
         e.setRenderPipelineState(scenePipelines[netCount > 0 ? 1 : 0])
         e.setDepthStencilState(depthState)

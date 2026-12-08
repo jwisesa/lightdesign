@@ -195,6 +195,103 @@ final class FakeDrag: NSObject, NSDraggingInfo {
         }
     }
 
+    /// Dragging an object slides it; a locked prop and Esc leave it where it was.
+    @Test func bodyDragMovesTheObject() async throws {
+        let model = makeModel()
+        model.tool = .select
+        model.selection = nil
+        let id = try #require(model.document.lights.first?.id)
+        model.updateLight(id) { $0.position.y = 2.4 }
+        model.step {}
+        let w = try await host(ThirdEyeView(model: model), width: 1100, height: 800)
+        defer { w.orderOut(nil) }
+        let eye = try #require(views(w.contentView!).compactMap { $0 as? ViewportView }.first)
+        let size = eye.bounds.size
+        func screen(_ p: SIMD3<Double>) throws -> CGPoint {
+            let m = ViewMath.orbit(model.shown.orbit, aspect: size.width / size.height)
+            return try #require(ViewMath.project(p, view: m.view, proj: m.proj, size: size))
+        }
+        func drag(_ from: CGPoint, _ button: Int = 0, _ flags: NSEvent.ModifierFlags = []) -> CGPoint {
+            let to = CGPoint(x: from.x + 100, y: from.y)
+            eye.onDown?(from, button, flags)
+            eye.onDrag?(CGSize(width: 100, height: 0), to, flags)
+            return to
+        }
+        let before = model.document
+        let head = before.lights[0].position
+        var to = drag(try screen(head))
+        #expect(model.selection == .light(id) && model.document == before && model.interacting)
+        _ = eye.onUp?(to)
+        let moved = model.document.lights[0].position
+        let at = try screen(moved)
+        #expect(hypot(at.x - to.x, at.y - to.y) < 1 && abs(moved.y - head.y) < 1e-9, "\(at) \(to) \(head) \(moved)")
+        model.undo()
+        #expect(model.document == before)
+        // Esc
+        try await Task.sleep(for: .milliseconds(200))
+        model.selection = nil
+        to = drag(try screen(head))
+        _ = model.handleKey(code: 53, characters: nil, flags: [])   // needs a key window; else cancel by hand below
+        if model.interacting { #expect(model.cancelDrag()) }
+        _ = eye.onUp?(to)
+        #expect(model.document == before)
+        // a locked prop orbits
+        model.addProp("table", at: SIMD3(1.5, 0, 1.5))
+        guard case .prop(let prop) = model.selection else { Issue.record("no prop"); return }
+        model.updateProp(prop) { $0.locked = true }
+        model.document.lights = []
+        model.selection = nil
+        try await Task.sleep(for: .milliseconds(200))
+        let placed = try #require(model.document.prop(prop))
+        let box = try #require(Picking.bounds(.prop(prop), model.document, model.catalog))
+        let centre = try screen((box.min + box.max) / 2)
+        #expect(Picking.pick(centre, size: size, model.document, model.catalog) == .prop(prop))
+        let orbit = model.document.orbit
+        to = drag(centre)
+        _ = eye.onUp?(to)
+        #expect(model.document.prop(prop) == placed && model.document.orbit != orbit)
+        // Ctrl-click is a right click: it opens the menu
+        eye.onDown?(centre, 0, .control)
+        #expect(eye.onUp?(centre) != nil)
+    }
+
+    @Test func arrowsFollowTheViewAndMonitorEditsTheCamera() async throws {
+        let model = makeModel()
+        model.document.orbit.azimuthDeg = 100
+        model.selection = .camera
+        var from = model.document.camera.position
+        #expect(model.nudge(code: 126, shift: false))
+        #expect(simd_distance(model.document.camera.position, from + SIMD3(-0.1, 0, 0)) < 1e-12)
+        from = model.document.camera.position
+        #expect(model.nudge(code: 116, shift: true) && abs(model.document.camera.position.y - from.y - 0.01) < 1e-12)
+        model.selection = .character
+        #expect(!model.nudge(code: 116, shift: false))
+
+        let w = try await host(MonitorView(model: model), width: 800, height: 500)
+        defer { w.orderOut(nil) }
+        let monitor = try #require(views(w.contentView!).compactMap { $0 as? ViewportView }.first)
+        model.step {}
+        let before = model.document
+        monitor.onDown?(.zero, 0, [])
+        monitor.onDrag?(.zero, CGPoint(x: 100, y: 50), [])
+        #expect(model.document == before)
+        _ = monitor.onUp?(CGPoint(x: 100, y: 50))
+        #expect(abs(model.document.camera.yawDeg - before.camera.yawDeg - 10) < 1e-9)
+        #expect(abs(model.document.camera.pitchDeg - before.camera.pitchDeg + 5) < 1e-9)
+        model.undo()
+        #expect(model.document == before)
+        let focal = before.camera.focalMm
+        monitor.onScroll?(CGSize(width: 0, height: 1), false, .zero, [], true)
+        if focal < model.lens?.focalsMm.max() ?? focal { #expect(model.document.camera.focalMm > focal) }
+        model.undo()
+        #expect(model.document.camera.focalMm == focal)
+
+        model.frameAll()
+        let start = model.document.orbit
+        try await Task.sleep(for: .seconds(0.6))
+        #expect(model.document.orbit != start && model.liveOrbit == nil)
+    }
+
     @Test func swapFixtureKeepsTheRigAndReportsWhatWentIsOneStep() throws {
         let model = makeModel()
         let id = try #require(model.document.lights.first?.id)

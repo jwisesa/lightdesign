@@ -54,11 +54,26 @@ Shortcut tanpa Command tidak berlaku saat sedang mengetik di kolom teks.
 | K | Rekam key (kamera atau karakter terpilih) |
 | Space | Play / pause bila ada animasi; tahan dan seret di third eye untuk pan |
 | ⌫ | Hapus key di playhead; kalau tidak ada, hapus lampu, prop, atau grip terpilih |
-| Esc | Batalkan seretan gizmo, atau hapus pilihan |
+| Esc | Batalkan seretan gizmo atau objek, atau hapus pilihan |
 | 1 / 3 / 7 / 5 | Third eye: depan / samping / atas / ortho |
-| Panah (⇧) | Third eye: geser pilihan 10 cm (1 cm) |
+| Panah (⇧) | Third eye: geser pilihan 10 cm (1 cm) relatif terhadap arah pandang, dibulatkan ke sumbu dunia |
+| Page Up / Page Down (⇧) | Third eye: naik / turunkan lampu, kamera, atau grip 10 cm (1 cm) |
 
-Mouse di third eye: seret atau dua jari untuk orbit; seret kanan, ⇧ tombol tengah, atau ⇧ dua jari untuk pan; roda atau pinch untuk zoom; ⌥-seret gizmo Move untuk menyalin lampu, prop, atau grip; klik kanan untuk menu. Kolom angka bisa diseret (⇧ halus, ⌥ kasar) atau diklik untuk diketik.
+Mouse dan trackpad di third eye:
+
+| Input | Fungsi |
+|---|---|
+| Klik | Pilih; klik ruang kosong menghapus pilihan |
+| Seret objek | Geser di bidang datar setinggi titik yang dipegang (tool apa pun; ⌘ membalik snap). Prop "Locked" tidak ikut: seretan jadi orbit |
+| Seret handle gizmo | Gerak / putar / skala terbatas; ⌥ pada gizmo Move menyalin lampu, prop, atau grip |
+| Seret ruang kosong, tombol tengah, ⌥-seret kiri | Orbit mengelilingi titik di bawah pointer |
+| Seret kanan, ⇧ atau ⌥ tombol tengah, Space-seret | Pan |
+| ⌥-seret kanan, Ctrl + tombol tengah | Dolly ke titik di bawah pointer (atas = maju) |
+| Klik kanan atau Ctrl-klik | Menu |
+| Roda, pinch | Zoom ke titik di bawah pointer |
+| Geser dua jari (Magic Mouse juga) | Orbit; ⇧ untuk pan. Bisa ditukar di Settings > Navigation, juga kecepatan orbit |
+
+Monitor (kamera film, bisa di-undo): seret untuk pan/tilt (0,1° per poin); ⌥-seret untuk dolly; roda atau pinch untuk ganti focal length (lensa zoom per 1 mm). Kolom angka bisa diseret (⇧ halus, ⌥ kasar) atau diklik untuk diketik.
 
 ## Import dan export
 

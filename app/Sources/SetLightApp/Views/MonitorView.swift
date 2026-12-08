@@ -13,7 +13,16 @@ struct MonitorView: View {
         let warning = model.catalog.coverageWarning(model.document.camera)
         ZStack {
                 Theme.viewportSurround
-                MetalView(model: model, kind: .monitor, document: model.shown, interacting: model.interacting, hidden: model.monitorHidden)
+                MetalView(model: model, kind: .monitor, document: model.shown, interacting: model.interacting, hidden: model.monitorHidden) { view in
+                    view.onDown = { p, button, _ in if button == 0 { model.monitorDown(p) } }
+                    view.onDrag = { _, p, flags in model.monitorDragged(p, option: flags.contains(.option)) }
+                    view.onUp = { _ in model.monitorUp(); return nil }
+                    // one focal step per wheel notch, 20 pt of swipe or 0.15 of pinch (ASSUMED feel)
+                    view.onScroll = { delta, precise, _, _, _ in
+                        model.stepFocal(precise ? delta.height / 20 : Double(delta.height.sign == .minus ? -1 : delta.height == 0 ? 0 : 1))
+                    }
+                    view.onZoom = { amount, _, _ in model.stepFocal(amount / 0.15) }
+                }
                     .overlay { guides(imageAspect: aspect) }
                     .aspectRatio(aspect, contentMode: .fit)
                     .accessibilityLabel("Camera monitor")

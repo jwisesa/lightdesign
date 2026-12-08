@@ -95,6 +95,13 @@ public extension ViewMath {
         return Ray(origin: a, direction: b - a)
     }
 
+    /// World point under `p` at a Metal clip depth (0...1).
+    static func unproject(_ p: CGPoint, depth: Float, view: simd_float4x4, proj: simd_float4x4, size: CGSize) -> SIMD3<Double> {
+        let x = Float(p.x / size.width * 2 - 1), y = Float(1 - p.y / size.height * 2)
+        let v = (proj * view).inverse * SIMD4<Float>(x, y, depth, 1)
+        return SIMD3(Double(v.x / v.w), Double(v.y / v.w), Double(v.z / v.w))
+    }
+
     /// World metres covered by one screen point at `p`.
     static func metresPerPoint(at p: SIMD3<Double>, view: simd_float4x4, proj: simd_float4x4, size: CGSize) -> Double {
         let w = (proj * view * SIMD4(f3(p), 1)).w   // depth for perspective, 1 for orthographic
@@ -120,12 +127,27 @@ public enum Navigate {
         return o
     }
 
-    public static func orbit(_ o: OrbitState, dx: Double, dy: Double) -> OrbitState {
-        var o = o
-        o.azimuthDeg -= dx * 0.4
-        o.elevationDeg = min(max(o.elevationDeg + dy * 0.4, -5), 90)
-        return o
+    /// With a pivot, eye and target turn together about it, so it stays where it is on screen.
+    public static func orbit(_ o: OrbitState, dx: Double, dy: Double, pivot: SIMD3<Double>? = nil) -> OrbitState {
+        var next = o
+        next.azimuthDeg -= dx * 0.4
+        next.elevationDeg = min(max(o.elevationDeg + dy * 0.4, -5), 90)
+        guard let pivot else { return next }
+        let az = o.azimuthDeg * .pi / 180
+        let yaw = simd_quatd(angle: (next.azimuthDeg - o.azimuthDeg) * .pi / 180, axis: SIMD3(0, 1, 0))
+        let pitch = simd_quatd(angle: -(next.elevationDeg - o.elevationDeg) * .pi / 180, axis: SIMD3(cos(az), 0, -sin(az)))
+        next.target = pivot + yaw.act(pitch.act(o.target - pivot))
+        return next
     }
+
+    /// Eye and target move toward `anchor` by the same factor, so it stays where it is on screen. Positive zooms in.
+    public static func zoom(_ o: OrbitState, by amount: Double, anchor: SIMD3<Double>) -> OrbitState {
+        var next = o
+        next.distanceM = min(max(o.distanceM * exp(-amount), minDistanceM), 200)
+        next.target = anchor + (o.target - anchor) * (next.distanceM / o.distanceM)
+        return next
+    }
+    static let minDistanceM = 0.3
 
     /// The scene follows the pointer.
     public static func pan(_ o: OrbitState, dx: Double, dy: Double, size: CGSize) -> OrbitState {
@@ -140,14 +162,10 @@ public enum Navigate {
 
     /// Positive amount zooms in; what is under `p` stays under it.
     public static func zoom(_ o: OrbitState, by amount: Double, at p: CGPoint, size: CGSize) -> OrbitState {
-        var next = o
-        next.distanceM = min(max(o.distanceM * exp(-amount), 1), 200)
         let m = ViewMath.orbit(o, aspect: size.width / max(size.height, 1))
         let forward = -SIMD3(Double(m.view.columns.0.z), Double(m.view.columns.1.z), Double(m.view.columns.2.z))
-        if let hit = Gizmo.planeHit(ViewMath.ray(p, view: m.view, proj: m.proj, size: size), point: o.target, normal: forward) {
-            next.target = hit + (o.target - hit) * (next.distanceM / o.distanceM)
-        }
-        return next
+        let hit = Gizmo.planeHit(ViewMath.ray(p, view: m.view, proj: m.proj, size: size), point: o.target, normal: forward)
+        return zoom(o, by: amount, anchor: hit ?? o.target)
     }
 
     /// Centre the box and fit its bounding sphere.
@@ -213,14 +231,21 @@ public enum Picking {
 
     /// Nearest mesh or icon (camera and light heads, 14 pt) under `p`. The room is never picked: floor and walls clear.
     public static func pick(_ p: CGPoint, size: CGSize, _ doc: SceneDocument, _ c: Catalog) -> Selection? {
+        hit(p, size: size, doc, c)?.selection
+    }
+
+    /// `pick` plus the world point grabbed, on the ray under `p`.
+    public static func hit(_ p: CGPoint, size: CGSize, _ doc: SceneDocument, _ c: Catalog) -> (selection: Selection, point: SIMD3<Double>)? {
         let m = ViewMath.orbit(doc.orbit, aspect: size.width / max(size.height, 1))
         let ray = ViewMath.ray(p, view: m.view, proj: m.proj, size: size)
         var best: (Selection, Double)?
+        var heads: [Selection: Double] = [:]   // depth of each icon under `p`
         func offer(_ s: Selection, _ t: Double) { if t < best?.1 ?? .infinity { best = (s, t) } }
         for s in objects(doc) {
             if let at = Gizmo.origin(s, doc), s != .character, !s.isProp,
                let q = ViewMath.project(at, view: m.view, proj: m.proj, size: size), hypot(q.x - p.x, q.y - p.y) < 14 {
-                offer(s, simd_dot(at - ray.origin, ray.direction))
+                heads[s] = simd_dot(at - ray.origin, ray.direction)
+                offer(s, heads[s]!)
             }
             for mesh in meshes(s, doc, c) where !mesh.isLines {
                 for i in stride(from: 0, to: mesh.indices.count - 2, by: 3) {
@@ -229,7 +254,8 @@ public enum Picking {
                 }
             }
         }
-        return best?.0
+        // grabbed by the icon: take the head's own depth, not the mesh face in front of it
+        return best.map { ($0.0, ray.origin + ray.direction * (heads[$0.0] ?? $0.1)) }
     }
 
     /// The surface point under `p`: the nearest object or room floor, wall or ceiling behind it.
@@ -269,7 +295,28 @@ public enum Picking {
 public enum GizmoTool: String, CaseIterable, Sendable { case select = "Select", move = "Move", rotate = "Rotate", scale = "Scale" }
 
 /// axis and scale: 0 X, 1 Y, 2 Z. ring: 0 pan, 1 tilt, 2 roll. floor: the horizontal plane square.
-public enum GizmoHandle: Hashable, Sendable { case axis(Int), floor, ring(Int), scale(Int) }
+/// body: the object itself, grabbed at that world point; it slides on the horizontal plane through it.
+public enum GizmoHandle: Hashable, Sendable { case axis(Int), floor, ring(Int), scale(Int), body(SIMD3<Double>) }
+
+/// What a mouse press means. `empty` selects on click and orbits on drag; `body` selects or slides the object.
+public enum ViewportInput {
+    public enum Mode: Equatable, Sendable { case handle, body, empty, orbit, pan, dolly }
+
+    /// Ctrl-click is a right click. button: 0 left, 1 right, 2 other.
+    public static func button(_ button: Int, control: Bool) -> Int { button == 0 && control ? 1 : button }
+
+    public static func mode(button raw: Int, shift: Bool = false, option: Bool = false, control: Bool = false, space: Bool = false,
+                            onHandle: Bool = false, onObject: Bool = false) -> Mode {
+        switch button(raw, control: control) {
+        case 0: space ? .pan : onHandle ? .handle : option ? .empty : onObject ? .body : .empty
+        case 1: option ? .dolly : .pan
+        default: control ? .dolly : shift || option ? .pan : .orbit
+        }
+    }
+
+    /// Two-finger swipe: Shift gives the other of the two.
+    public static func swipePans(setting pans: Bool, shift: Bool) -> Bool { pans != shift }
+}
 
 public enum Gizmo {
     public static let moveStep = 0.10, angleStep = 15.0, scaleStep = 0.05
@@ -332,7 +379,7 @@ public enum Gizmo {
     public static func direction(_ h: GizmoHandle, _ s: Selection, _ doc: SceneDocument) -> SIMD3<Double> {
         switch h {
         case .axis(let i), .scale(let i): return unit(i)
-        case .floor: return unit(1)
+        case .floor, .body: return unit(1)
         case .ring(let i):
             if s == .character || s.isProp { return unit(1) }   // character and prop yaw is a plain turn about +Y
             var yaw = doc.camera.yawDeg, tilt = doc.camera.pitchDeg
@@ -352,6 +399,7 @@ public enum Gizmo {
         guard let o = origin(s, doc) else { return [] }
         let d = direction(h, s, doc)
         switch h {
+        case .body: return []
         case .axis, .scale: return [o, o + d * length]
         case .floor:
             return [(0.15, 0.15), (0.4, 0.15), (0.4, 0.4), (0.15, 0.4), (0.15, 0.15)].map { o + SIMD3($0.0, 0, $0.1) * length }
@@ -408,8 +456,9 @@ public enum Gizmo {
         case .axis(let i):
             guard let t0 = axisParameter(a, origin: o, axis: d), let t1 = axisParameter(b, origin: o, axis: d) else { return start }
             setPosition { $0[i] = snapped(o[i] + t1 - t0, moveStep) }
-        case .floor:
-            guard let p0 = planeHit(a, point: o, normal: d), let p1 = planeHit(b, point: o, normal: d) else { return start }
+        case .floor, .body:
+            let through = if case .body(let grab) = h { grab } else { o }
+            guard let p0 = planeHit(a, point: through, normal: d), let p1 = planeHit(b, point: through, normal: d) else { return start }
             setPosition {
                 $0.x = snapped(o.x + p1.x - p0.x, moveStep)
                 $0.z = snapped(o.z + p1.z - p0.z, moveStep)
@@ -475,7 +524,7 @@ public enum Gizmo {
         return doc
     }
 
-    /// The handle within 8 pt of `p`. Handles seen end on (under 10 pt long) are ignored.
+    /// The handle within 10 pt of `p`. Handles seen end on (under 10 pt long) are ignored.
     public static func hit(_ p: CGPoint, handles: [(GizmoHandle, [CGPoint])]) -> GizmoHandle? {
         var best: (GizmoHandle, Double)?
         for (h, line) in handles {
@@ -491,7 +540,7 @@ public enum Gizmo {
                 path.addLines(between: line)
                 if path.contains(p) { distance = 0 }
             }
-            if distance < 8, distance < best?.1 ?? .infinity { best = (h, distance) }
+            if distance < 10, distance < best?.1 ?? .infinity { best = (h, distance) }
         }
         return best?.0
     }
