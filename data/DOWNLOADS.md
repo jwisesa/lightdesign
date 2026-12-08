@@ -90,6 +90,7 @@
 | godox/Godox_P200Bi_EN.pdf | https://www.godox.com/Downloads/Godox_P200Bi_EN.pdf | 1504778 | 2026-12-09 |
 | godox/Godox_P200Bi_Spain.pdf | https://www.godox.com/Downloads/Godox_P200Bi_Spain.pdf | 951651 | 2026-12-09 |
 | godox/Godox_TL60_TL120_TL180.pdf.pdf | https://www.godox.com/Downloads/Godox_TL60_TL120_TL180.pdf.pdf | 4745792 | 2026-12-09 |
+| godox/Godox_LC1000Bi.pdf | https://www.godox.com/Downloads/Godox_LC1000Bi.pdf | 24828030 | 2026-12-09 |
 
 # Poly Haven models (data/props_src/ and data/props/, gitignored)
 
