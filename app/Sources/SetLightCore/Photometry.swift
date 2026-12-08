@@ -29,8 +29,15 @@ public enum Photometry {
 
     static func beamDefault(_ kind: FixtureKind) -> Double { kind == .panel ? 110 : 40 }
 
+    /// What a CCT control accepts for this fixture; an unknown end is 1000 or 20000 K.
+    public static func cctRange(_ f: FixtureSpec?) -> ClosedRange<Double> {
+        let ends = f?.cct ?? []
+        let lower = ends.first.flatMap { $0 } ?? 1000
+        return lower...max((ends.count > 1 ? ends[1] : nil) ?? 20_000, lower)
+    }
+
     /// The light's CCT, else 5600 K clamped to the fixture's range.
-    static func cct(_ l: LightInstance, _ f: FixtureSpec?) -> Double {
+    public static func cct(_ l: LightInstance, _ f: FixtureSpec?) -> Double {
         if let k = l.cctK { return k }
         let range = (f?.cct ?? []).compactMap { $0 }
         guard let lo = range.min(), let hi = range.max() else { return defaultCct }

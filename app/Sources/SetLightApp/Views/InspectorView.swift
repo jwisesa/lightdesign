@@ -634,8 +634,7 @@ private struct LightSections: View {
     @ViewBuilder private func cct(_ f: FixtureSpec) -> some View {
         let ends = f.cct ?? []
         let low = ends.first.flatMap { $0 }, high = ends.count > 1 ? ends[1] : nil
-        let lower = low ?? 1000
-        let range = lower...max(high ?? 20_000, lower)
+        let range = Photometry.cctRange(f)
         let note = "Fixture range: \(low.map { num($0, 0) } ?? "unknown") to \(high.map { num($0, 0) } ?? "unknown") K"
         Toggle("Set CCT", isOn: Binding(
             get: { light.cctK != nil },

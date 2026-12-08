@@ -84,3 +84,12 @@ private final class Ids: NSObject, XMLParserDelegate {
     s.slate = Slate(production: "P", take: "3")
     #expect(try SceneFile.decode(SceneFile.encode(s)) == s)
 }
+
+@Test func scheduleKeepsSwitchedOffLightsForTheApp() {
+    var s = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: ""))
+    s.lights = [LightInstance(fixtureId: "none", name: "A", position: SIMD3(1, 2, 1), candelaOverride: 100)]
+    s.toggleHidden(.light(s.lights[0].id))
+    #expect(FloorPlan.schedule(s, Catalog()).isEmpty)
+    let row = FloorPlan.schedule(s, Catalog(), includeHidden: true)
+    #expect(row.count == 1 && row[0].lux != "0")
+}

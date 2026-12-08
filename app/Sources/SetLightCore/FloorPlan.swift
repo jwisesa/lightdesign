@@ -42,9 +42,10 @@ public struct FloorPlan: Sendable {
         return t + "…"
     }
 
-    /// The light schedule alone, one row per visible light. Also drives the app's table.
-    public static func schedule(_ doc: SceneDocument, _ c: Catalog) -> [Row] {
-        let lights = doc.visibleLights, face = doc.character.facePoint(c)
+    /// The light schedule alone, one row per visible light. Also drives the app's table,
+    /// which lists switched-off lights too so they can be switched back on.
+    public static func schedule(_ doc: SceneDocument, _ c: Catalog, includeHidden: Bool = false) -> [Row] {
+        let lights = includeHidden ? doc.lights : doc.visibleLights, face = doc.character.facePoint(c)
         func metres(_ v: Double) -> String { String(format: "%.2f m", v) }
 
         return lights.map { l in
@@ -55,6 +56,7 @@ public struct FloorPlan: Sendable {
             // incident reading with the meter pointed at that light; no occlusion
             var one = doc
             one.lights = [l]
+            one.hidden = nil
             one.room.skyLuminance = nil
             let lux = Photometry.illuminance(at: face, normal: l.position - face, one, c).first?.1 ?? 0
             let word = switch basis {

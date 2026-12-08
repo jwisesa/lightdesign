@@ -9,6 +9,7 @@ struct ScrubField: View {
     var range: ClosedRange<Double>
     var step: Double
     var digits = 2
+    var width = 72.0
 
     /// For `editGesture`: one drag is one undo step.
     @Environment(AppModel.self) private var model
@@ -48,7 +49,7 @@ struct ScrubField: View {
             }
         }
         .monospacedDigit()
-        .frame(width: 72)
+        .frame(width: width)
     }
 
     private var scrub: some Gesture {

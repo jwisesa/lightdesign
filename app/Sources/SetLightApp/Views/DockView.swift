@@ -139,9 +139,10 @@ private extension View {
 
 struct LightSchedule: View {
     let model: AppModel
+    private static let widths = [58.0, 62, 56, 76, 72]
 
     var body: some View {
-        let rows = FloorPlan.schedule(model.document, model.catalog)
+        let rows = FloorPlan.schedule(model.document, model.catalog, includeHidden: true)
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 TapeLabel("Light schedule")
@@ -156,12 +157,13 @@ struct LightSchedule: View {
                 GeometryReader { geo in
                     ScrollView([.horizontal, .vertical]) {
                         VStack(spacing: 0) {
-                            line(["Light", "Dimmer", "CCT", "Height", "Lux to light", "Basis"].map { Text($0.uppercased()).font(Theme.label(11)) })
+                            line(eye: Color.clear, name: label("Light"),
+                                 cells: ["Dimmer %", "CCT K", "Height m", "Lux to light", "Basis"].map { AnyView(label($0)) })
                                 .foregroundStyle(.secondary)
                                 .help("Lux to light: at the face, meter dome pointed at that light, occlusion not considered. The monitor readout holds the dome toward the camera, so its numbers differ.")
                             ForEach(rows, id: \.id) { row($0) }
                         }
-                        .frame(width: max(geo.size.width, 450))
+                        .frame(width: max(geo.size.width, 500))
                         .frame(minHeight: geo.size.height, alignment: .top)
                     }
                 }
@@ -169,33 +171,58 @@ struct LightSchedule: View {
         }
         .background(Theme.panel)
         .overlay(alignment: .top) { Theme.edge.frame(height: 1) }
+        .environment(model)   // for ScrubField's one-drag-one-undo
     }
 
-    private func row(_ r: FloorPlan.Row) -> some View {
-        let selected = model.selection == .light(r.id)
-        let flag: Color? = selected ? nil : r.basis == "MISSING" ? Theme.missing : r.basis == "ASSUMED" ? Theme.assumed : nil
-        return Button { model.selection = .light(r.id) } label: {
-            line([Text(r.name), Text(r.dimmer), Text(r.cct), Text(r.height), Text(r.lux),
-                  Text(r.basis).font(Theme.label(12)).foregroundStyle(flag ?? (selected ? Theme.tapeInk : .secondary))],
-                 spike: Theme.spike(r.id))
-                .foregroundStyle(selected ? Theme.tapeInk : .primary)
+    private func label(_ s: String) -> some View { Text(s.uppercased()).font(Theme.label(11)) }
+
+    /// The same fields and limits as the inspector; one drag is one undo step.
+    @ViewBuilder private func row(_ r: FloorPlan.Row) -> some View {
+        if let light = model.document.lights.first(where: { $0.id == r.id }) {
+            let selected = model.selection == .light(r.id), on = !model.document.isHidden(.light(r.id))
+            let flag: Color? = selected ? nil : r.basis == "MISSING" ? Theme.missing : r.basis == "ASSUMED" ? Theme.assumed : nil
+            let fixture = model.fixture(light.fixtureId)
+            line(eye: Button { model.toggleHidden(.light(r.id)) } label: { Image(systemName: on ? "eye" : "eye.slash") }
+                    .buttonStyle(.plain)
+                    .help(on ? "Switch off" : "Switch on")
+                    .accessibilityLabel("\(light.name) \(on ? "on" : "off")"),
+                 name: HStack(spacing: 6) {
+                    SpikeMark(color: Theme.spike(r.id), size: 10)
+                    Button(r.name) { model.selection = .light(r.id) }
+                        .buttonStyle(.plain).lineLimit(1)
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                 },
+                 cells: [
+                    field(light, "dimmer percent", 0, binding(light.id, light.dimmer * 100) { $0.dimmer = $1 / 100 }, 0...100, 1, 1),
+                    field(light, "CCT", 1, binding(light.id, Photometry.cct(light, fixture)) { $0.cctK = $1 }, Photometry.cctRange(fixture), 100, 0),
+                    field(light, "head height", 2, binding(light.id, light.position.y) { $0.position.y = $1 }, 0...20, 0.05, 2),
+                    AnyView(Text(on ? r.lux : "off")),
+                    AnyView(Text(r.basis).font(Theme.label(12)).foregroundStyle(flag ?? (selected ? Theme.tapeInk : .secondary))),
+                 ])
+                .foregroundStyle(selected ? Theme.tapeInk : on ? Color.primary : .secondary)
                 .background(selected ? Theme.tape : .clear)
                 .contentShape(Rectangle())
+                .onTapGesture { model.selection = .light(r.id) }
+                .overlay(alignment: .top) { Theme.edge.frame(height: 1) }
+                .help("\(r.fixture) \(r.modifiers)\nCCT is the light's own; with gels it becomes \(r.cct).")
         }
-        .buttonStyle(.plain)
-        .overlay(alignment: .top) { Theme.edge.frame(height: 1) }
-        .help("\(r.fixture) \(r.modifiers)")
-        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    private func line(_ cells: [Text], spike: Color? = nil) -> some View {
+    private func field(_ light: LightInstance, _ title: String, _ i: Int, _ value: Binding<Double>,
+                       _ range: ClosedRange<Double>, _ step: Double, _ digits: Int) -> AnyView {
+        AnyView(ScrubField(title: "\(light.name) \(title)", value: value, range: range, step: step, digits: digits, width: Self.widths[i])
+            .foregroundStyle(Color.primary))
+    }
+
+    private func binding(_ id: UUID, _ value: Double, _ set: @escaping (inout LightInstance, Double) -> Void) -> Binding<Double> {
+        Binding(get: { value }, set: { v in model.updateLight(id) { set(&$0, v) } })
+    }
+
+    private func line(eye: some View, name: some View, cells: [AnyView]) -> some View {
         HStack(spacing: 8) {
-            HStack(spacing: 6) {
-                if let spike { SpikeMark(color: spike, size: 10) }
-                cells[0].lineLimit(1)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            ForEach(Array(zip([52.0, 54, 52, 70, 72], cells.dropFirst()).enumerated()), id: \.offset) { _, cell in
+            eye.frame(width: 18)
+            name.frame(maxWidth: .infinity, alignment: .leading)
+            ForEach(Array(zip(Self.widths, cells).enumerated()), id: \.offset) { _, cell in
                 cell.1.lineLimit(1).frame(width: cell.0, alignment: .trailing)
             }
         }
