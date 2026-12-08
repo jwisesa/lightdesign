@@ -56,6 +56,14 @@
 | godox/KNOWLED_P1200R_Hard_Pro.pdf | https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard_Pro.pdf | 26408151 | 2026-12-09 |
 | godox/KNOWLED_P600R_Hard.pdf | https://www.knowled.com/Downloads/KNOWLED_P600R_Hard.pdf | 6879811 | 2026-12-09 |
 | godox/KNOWLED_P600R_Hard_Pro.pdf | https://www.knowled.com/Downloads/KNOWLED_P600R_Hard_Pro.pdf | 17661385 | 2026-12-09 |
+| godox/1677297571270087.pdf | https://www.godox.com/static/upload/file/20230225/1677297571270087.pdf | 3606693 | 2026-12-09 |
+| godox/1677391097585180.pdf | https://www.godox.com/static/upload/file/20230226/1677391097585180.pdf | 6929539 | 2026-12-09 |
+| godox/1677392316508988.pdf | https://www.godox.com/static/upload/file/20230226/1677392316508988.pdf | 4762395 | 2026-12-09 |
+| godox/1680770091225645.pdf | https://www.godox.com/static/upload/file/20230406/1680770091225645.pdf | 3808050 | 2026-12-09 |
+| godox/1681717484791096.pdf | https://www.godox.com/static/upload/file/20230417/1681717484791096.pdf | 2596864 | 2026-12-09 |
+| godox/1682305108313239.pdf | https://www.godox.com/static/upload/file/20230424/1682305108313239.pdf | 5831373 | 2026-12-09 |
+| godox/1726039226615823.pdf | https://www.godox.com/static/upload/file/20240911/1726039226615823.pdf | 3694338 | 2026-12-09 |
+| godox/Godox_S60Bi-CB.pdf | https://www.godox.com/Downloads/Godox_S60Bi-CB.pdf | 6760401 | 2026-12-09 |
 
 # Poly Haven models (data/props_src/ and data/props/, gitignored)
 

@@ -1173,7 +1173,22 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 63800,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 71700,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    496,
    570,
@@ -1181,9 +1196,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-a/P600RHard-P1200RHard.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.knowled.com/Downloads/KNOWLED_P600R_Hard.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.43, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-a/P600RHard-P1200RHard.html (2026-12-08)."
  },
  {
   "id": "godox-p1200r-hard",
@@ -1197,7 +1213,22 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 123000,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 136000,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    834,
    606,
@@ -1205,9 +1236,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.knowled.com/product-a/P600RHard-P1200RHard.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing"
+  "source_url": "https://www.knowled.com/Downloads/KNOWLED_P1200R_Hard.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.43, illuminance table, 100% brightness; filled: photometry. Printed as approximate. Other fields previously from https://www.knowled.com/product-a/P600RHard-P1200RHard.html (2026-12-08)."
  },
  {
   "id": "godox-p600bi-hard",
