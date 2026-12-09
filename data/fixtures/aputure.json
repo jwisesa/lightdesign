@@ -1595,21 +1595,37 @@
   "line": "LS mini",
   "model": "LS mini 20c",
   "kind": "fresnel",
-  "watts": null,
+  "watts": 30,
   "cct": [
    3200,
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4200,
+    "distance_m": 1,
+    "modifier": "spot 20deg",
+    "cct": 6500,
+    "beam_deg": 20
+   },
+   {
+    "lux": 720,
+    "distance_m": 1,
+    "modifier": "wide 60deg",
+    "cct": 3200,
+    "beam_deg": 60
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://www.newsshooter.com/2017/12/19/aputure-ls-mini20d-review/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/aplsmini20c.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: retailer listings (adorama.com/aplsmini20c.html, bhphotovideo.com product 1383766) reproduce the Aputure photometrics: 20 deg 4200 lux (390 fc) at 1 m (6500K); 60 deg 720 lux (67 fc) at 1 m (3200K); 16000 lux / 2700 lux at 0.5 m not stored. Max 30W. One retailer says CCT 3200-5600K, others 3200-6500K (conflict, not stored). One outlier claims 10000 lux, ignored. Aputure official page not read (not reached)."
  },
  {
   "id": "aputure-nova-ii-2x1",
@@ -3836,18 +3852,34 @@
   "line": "Amaran (legacy)",
   "model": "Amaran HR672",
   "kind": "panel",
-  "watts": null,
+  "watts": 45,
   "cct": null,
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2080,
+    "distance_m": 1,
+    "modifier": "HR672W flood 75deg",
+    "cct": 5500,
+    "beam_deg": 75
+   },
+   {
+    "lux": 6040,
+    "distance_m": 1,
+    "modifier": "HR672S spot 25deg",
+    "cct": 5500,
+    "beam_deg": 25
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://aputure.com/products/hr-672",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/apuhr672.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: retailer listings. HR672W (daylight flood 75 deg) ~2080 lux at 1 m, 7300 lux at 0.5 m (adorama.com/apuhr672.html, rubbermonkey.co.nz); HR672S (spot 25 deg) ~6040 lux at 1 m, 18800 at 0.5 m (bhphotovideo.com product 803563005). Max power listed ~45W (one HR672C listing says 30W). Variant of this stub not specified in the catalog: both rows labelled by variant. CRI 95+. Official Aputure page not found."
  },
  {
   "id": "aputure-amaran-al-f7",
@@ -3855,18 +3887,44 @@
   "line": "Amaran (legacy)",
   "model": "Amaran AL-F7",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 15,
+  "cct": [
+   3200,
+   9500
+  ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1500,
+    "distance_m": 1,
+    "modifier": "bare 45deg",
+    "cct": 5500,
+    "beam_deg": 45
+   },
+   {
+    "lux": 400,
+    "distance_m": 2,
+    "modifier": "bare 45deg",
+    "cct": 5500,
+    "beam_deg": 45
+   },
+   {
+    "lux": 180,
+    "distance_m": 3,
+    "modifier": "bare 45deg",
+    "cct": 5500,
+    "beam_deg": 45
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
   "source_url": "https://www.bhphotovideo.com/c/product/1400467-REG/aputure_amaran_al_f7_on_camera_led.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: B&H / retailer listings: 1500 lux at 1 m (5500K), 45 deg, max 15W, 3200-9500K; 400 lux at 2 m and 180 lux at 3 m from one retailer table (shown as \">=\" there). Not from an Aputure sheet."
  },
  {
   "id": "aputure-amaran-al-528s",
@@ -3874,18 +3932,30 @@
   "line": "Amaran (legacy)",
   "model": "Amaran AL-528S",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 30,
+  "cct": [
+   5500,
+   5500
+  ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4380,
+    "distance_m": 1,
+    "modifier": "bare 25deg",
+    "cct": 5500,
+    "beam_deg": 25
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
   "source_url": "https://www.bhphotovideo.com/c/product/1146129-REG/aputure_amaran_al_528s_daylight_led.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: B&H, Adorama, Digital Camera Warehouse listings agree: 4380 lux at 1 m, 25 deg spot, 5500K, max 30W. No official Aputure sheet reached (manual excerpt garbled)."
  },
  {
   "id": "aputure-amaran-tri-8",
@@ -3893,18 +3963,27 @@
   "line": "Amaran (legacy)",
   "model": "Amaran Tri-8",
   "kind": "panel",
-  "watts": null,
+  "watts": 60,
   "cct": null,
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 24000,
+    "distance_m": 0.5,
+    "modifier": "Tri-8s spot 25deg",
+    "cct": 5500,
+    "beam_deg": 25
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://www.adorama.com/aputri8ca.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.studiodepot.com/aputure-amaran-tri-8s-spot-daylight-led-light-tri8sa.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Studio Depot listing for the Tri-8s (daylight, 25 deg): ~24000 lux at 0.5 m; 60W input per expandore.com/Aputure/Tri-8SSC.htm. Tri-8c beam angle conflicts across sources (25 vs 45 deg): only ~23000 lux at 0.5 m listed on one retailer, not stored. A 1 m figure of ~7000 lux in the same listing is a retailer derivation, not stored."
  },
  {
   "id": "aputure-ls-1c",
@@ -3912,18 +3991,30 @@
   "line": "Light Storm",
   "model": "LS 1c",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 120,
+  "cct": [
+   3200,
+   5500
+  ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 7500,
+    "distance_m": 1,
+    "modifier": "bare 45deg",
+    "cct": null,
+    "beam_deg": 45
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://www.bhphotovideo.com/c/product/1172655-REG/aputure_ls1cv_light_storm_ls_1c.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/APULS1CV.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Adorama / PetaPixel: ~7500 lux at 1 m, 45 deg, 120W max (full power only at ~4200K per RedShark review), 3200-5500K. CCT of the lux figure not stated."
  },
  {
   "id": "aputure-ls-1s",
@@ -3931,18 +4022,30 @@
   "line": "Light Storm",
   "model": "LS 1s",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 120,
+  "cct": [
+   5500,
+   5500
+  ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 10000,
+    "distance_m": 1,
+    "modifier": "bare 25deg",
+    "cct": 5500,
+    "beam_deg": 25
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://www.bhphotovideo.com/c/product/1287572-REG/aputure_ls1ss_light_storm_ls_1s.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/apuls1sv.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Adorama listing: 10000 lux (929 fc) at 1 m, 25 deg, 5500K, 120W. B&H lists 3500 lux (325 fc) at 1.8 m for an LS 1s edition (consistent order of magnitude, not stored)."
  },
  {
   "id": "amaran-ray-60c",
@@ -4970,18 +5073,34 @@
   "line": "COB (1st gen)",
   "model": "amaran COB 60d",
   "kind": "cob",
-  "watts": null,
+  "watts": 77,
   "cct": null,
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3310,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 45100,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector Mini 15deg",
+    "cct": 5600,
+    "beam_deg": 15
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://amarancreators.com/sitemap/products/1.xml",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.aputure.com/products/amaran-cob-60d",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: search extract of aputure.com product page (max power 77W, hyper reflector beam 13.9 deg; page itself returned HTTP 429 when fetched) and Adorama photometrics table: 3310 lux bare, 45100 lux with Hyper Reflector Mini, both at 1 m 5600K; Adorama lists 76W. Sources disagree on lumens/beam, not stored."
  },
  {
   "id": "amaran-amaran-cob-60x",
@@ -4989,18 +5108,27 @@
   "line": "COB (1st gen)",
   "model": "amaran COB 60x",
   "kind": "cob",
-  "watts": null,
+  "watts": 76,
   "cct": null,
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 37775,
+    "distance_m": 1,
+    "modifier": "Hyper Reflector Mini 15deg",
+    "cct": 6700,
+    "beam_deg": 15
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://amarancreators.com/sitemap/products/1.xml",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/apa0225a10.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Adorama listing/table: up to 37775 lux at 1 m with Hyper Reflector Mini (15 deg), at the 6700K row; max 76W. aputure.com page returned HTTP 429. Bare-lamp lux not found."
  },
  {
   "id": "amaran-ace-25c",
@@ -5727,9 +5855,10 @@
   "mount": null,
   "status": null,
   "source_url": "https://amarancreators.com/pages/amaran-sm5c",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "20W max, 3200-6500K, 12V DC per help.aputure.com/en/sm5c-pixel-tape/technical-specs (search extract). Lux missing: it is a pixel LED strip and B&H states it is not rated for light output; no photometric table found. Sources tried: help.aputure.com SM5c pages, B&H."
  }
 ]
