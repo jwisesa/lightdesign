@@ -1350,21 +1350,58 @@
   "line": "Forza",
   "model": "Forza 150",
   "kind": "cob",
-  "watts": null,
+  "watts": 170,
   "cct": [
-   null,
-   null
+   5600,
+   5600
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 6870,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 27960,
+    "distance_m": 1,
+    "modifier": "reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2824,
+    "distance_m": 3,
+    "modifier": "reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 17050,
+    "distance_m": 1,
+    "modifier": "Fresnel flood 45deg",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 69200,
+    "distance_m": 1,
+    "modifier": "Fresnel spot 10deg",
+    "cct": 5600,
+    "beam_deg": 10
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.nanlite.com/product-forza-150",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Figures come from a web-search extract of nanlite.com/product-forza-150 (page is JS-rendered, not read directly; HTTP 403 for newsshooter copy) and agree at 1 m/3 m with a Newsshooter table credited to Nanlite. Nanlite 5600K, 170 W rated. Adorama listing gives 28,247 lux at 3 m (disagrees with 2,824; manufacturer figure used). Not read from the datasheet itself: THIRD_PARTY."
  },
  {
   "id": "nanlite-forza-150b",
@@ -1456,21 +1493,30 @@
   "line": "Forza",
   "model": "Forza 200",
   "kind": "cob",
-  "watts": null,
+  "watts": 200,
   "cct": [
-   null,
-   null
+   5600,
+   5600
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 37540,
+    "distance_m": 1,
+    "modifier": "reflector",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.nanlite.com/product-forza-200",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Single figure (about 37,540 lux at 1 m with standard reflector, 5600K, 200 W) from a web-search extract of nanlite.com/product-forza-200 (JS-rendered, not read directly). THIRD_PARTY; no other distances or modifiers found."
  },
  {
   "id": "nanlite-forza-300-ii",

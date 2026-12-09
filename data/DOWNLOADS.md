@@ -363,3 +363,7 @@ Not obtained (refused, nothing downloaded):
 - https://extensions.blender.org/add-ons/mpfb/ answered HTTP 403; MPFB was taken from the MakeHuman server instead.
 
 Colour pipeline: nothing downloaded; data/color/ is derived from the local read-only colour-science project by tools_scripts/build_color_data.py (no ACES code ported).
+
+# Phase A photometry pass (2026-12-09)
+
+No files downloaded. Pages consulted as text only: arri.com L-series Plus tech-specs (lux/lumens only as images: nothing filled), godox.com TL30 page (no figures), nanliteus.com/shop (no figures), nanlite.com product-forza-150 / -200 (JS-rendered; figures taken from search-result extracts, marked third_party). newsshooter.com answered 403 (skipped); classic-en.nanlite.com timed out; Godox flexible-light manual PDF exceeded the 10 MB fetch limit (not downloaded).
