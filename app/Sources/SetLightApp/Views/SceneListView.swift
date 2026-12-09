@@ -18,7 +18,7 @@ struct SceneListView: View {
                     row(.room, "square.split.bottomrightquarter")
                 }
                 TapeSection("Location") {
-                    Menu(model.catalog.locations.first { $0.id == model.document.location }?.name ?? "Choose preset") {
+                    Menu(model.catalog.locations.first { $0.id == model.panelDocument.location }?.name ?? "Choose preset") {
                         ForEach(model.catalog.locations) { preset in
                             Button(preset.name) { model.applyLocation(preset) }
                         }
@@ -26,7 +26,7 @@ struct SceneListView: View {
                     .help("Replaces the room and furniture; character stays; camera and lights are kept inside the walls")
                 }
                 TapeSection("Props") {
-                    ForEach(model.document.props ?? []) { prop in
+                    ForEach(model.panelDocument.props ?? []) { prop in
                         row(.prop(prop.id), "chair")
                     }
                     ForEach(Array(model.importing.enumerated()), id: \.offset) { Text("\($0.element) · Loading…").foregroundStyle(.secondary) }
@@ -38,29 +38,29 @@ struct SceneListView: View {
                     .help("Inserts at the room centre")
                 }
                 TapeSection("Grip") {
-                    if (model.document.grip ?? []).isEmpty {
+                    if (model.panelDocument.grip ?? []).isEmpty {
                         Text("Frames, flags, boards: Modifiers catalog").foregroundStyle(.secondary)
                     }
-                    ForEach(model.document.grip ?? []) { g in
+                    ForEach(model.panelDocument.grip ?? []) { g in
                         row(.grip(g.id), "rectangle.portrait")
                     }
-                    if model.document.shadowOverflow(model.catalog) > 0 {
-                        Label("\(model.document.shadowOverflow(model.catalog)) emitters without shadows (8 max)", systemImage: "exclamationmark.triangle.fill")
+                    if model.panelDocument.shadowOverflow(model.catalog) > 0 {
+                        Label("\(model.panelDocument.shadowOverflow(model.catalog)) emitters without shadows (8 max)", systemImage: "exclamationmark.triangle.fill")
                             .foregroundStyle(Theme.assumed)
                     }
                 }
                 Section {
-                    if model.document.lights.isEmpty {
+                    if model.panelDocument.lights.isEmpty {
                         Text("Add from the catalog below").foregroundStyle(.secondary)
                     }
-                    ForEach(model.document.lights) { light in
+                    ForEach(model.panelDocument.lights) { light in
                         row(.light(light.id), "lightbulb")
                     }
                 } header: {
                     HStack {
                         TapeLabel("Lights")
                         Spacer()
-                        Text("\(model.document.lights.count)").font(Theme.label(12)).foregroundStyle(.secondary).monospacedDigit()
+                        Text("\(model.panelDocument.lights.count)").font(Theme.label(12)).foregroundStyle(.secondary).monospacedDigit()
                     }
                 }
             }
@@ -104,17 +104,17 @@ private struct OutlinerRow: View {
 
     /// An unnamed prop shows its model name.
     private var title: String {
-        if case .prop(let id) = item, model.document.names?[item.key] == nil, let p = model.document.prop(id) {
+        if case .prop(let id) = item, model.panelDocument.names?[item.key] == nil, let p = model.panelDocument.prop(id) {
             return model.catalog.propName(p.asset) + loading(p)
         }
-        if case .grip(let id) = item, model.document.names?[item.key] == nil, let g = model.document.gripItem(id) {
+        if case .grip(let id) = item, model.panelDocument.names?[item.key] == nil, let g = model.panelDocument.gripItem(id) {
             return model.catalog.gripName(g)
         }
-        return model.document.name(of: item)
+        return model.panelDocument.name(of: item)
     }
 
     var body: some View {
-        let hidden = model.document.isHidden(item)
+        let hidden = model.panelDocument.isHidden(item)
         HStack {
             if case .light(let id) = item {
                 SpikeMark(color: Theme.spike(id)).frame(width: 18)
@@ -133,7 +133,7 @@ private struct OutlinerRow: View {
                 Text(title).foregroundStyle(hidden ? .secondary : .primary).lineLimit(1)
             }
             Spacer()
-            if case .light(let id) = item, let light = model.document.lights.first(where: { $0.id == id }) {
+            if case .light(let id) = item, let light = model.panelDocument.lights.first(where: { $0.id == id }) {
                 let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light, model.catalog.modifiers).basis } ?? .missing
                 Text("\(num(light.position.y)) m").foregroundStyle(.secondary).monospacedDigit()
                 if case .datasheet = basis {} else { Badge(basis: basis) }

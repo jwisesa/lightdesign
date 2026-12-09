@@ -123,7 +123,7 @@ struct Stage: View {
 
     private var aspect: Double {
         if model.swapped { return 16.0 / 9 }
-        let picture = model.catalog.imageSensor(model.document.camera)
+        let picture = model.catalog.imageSensor(model.panelDocument.camera)
         return picture.widthMm / picture.heightMm
     }
 }
@@ -142,7 +142,7 @@ struct LightSchedule: View {
     private static let widths = [58.0, 62, 56, 76, 72]
 
     var body: some View {
-        let rows = FloorPlan.schedule(model.document, model.catalog, includeHidden: true)
+        let rows = FloorPlan.schedule(model.panelDocument, model.catalog, includeHidden: true)
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 TapeLabel("Light schedule")
@@ -178,8 +178,8 @@ struct LightSchedule: View {
 
     /// The same fields and limits as the inspector; one drag is one undo step.
     @ViewBuilder private func row(_ r: FloorPlan.Row) -> some View {
-        if let light = model.document.lights.first(where: { $0.id == r.id }) {
-            let selected = model.selection == .light(r.id), on = !model.document.isHidden(.light(r.id))
+        if let light = model.panelDocument.lights.first(where: { $0.id == r.id }) {
+            let selected = model.selection == .light(r.id), on = !model.panelDocument.isHidden(.light(r.id))
             let flag: Color? = selected ? nil : r.basis == "MISSING" ? Theme.missing : r.basis == "ASSUMED" ? Theme.assumed : nil
             let fixture = model.fixture(light.fixtureId)
             line(eye: Button { model.toggleHidden(.light(r.id)) } label: { Image(systemName: on ? "eye" : "eye.slash") }
@@ -193,9 +193,9 @@ struct LightSchedule: View {
                         .accessibilityAddTraits(selected ? .isSelected : [])
                  },
                  cells: [
-                    field(light, "dimmer percent", 0, binding(light.id, light.dimmer * 100) { $0.dimmer = $1 / 100 }, 0...100, 1, 1),
-                    field(light, "CCT", 1, binding(light.id, Photometry.cct(light, fixture)) { $0.cctK = $1 }, Photometry.cctRange(fixture), 100, 0),
-                    field(light, "head height", 2, binding(light.id, light.position.y) { $0.position.y = $1 }, 0...20, 0.05, 2),
+                    field(light, "dimmer percent", 0, { $0.dimmer * 100 }, { $0.dimmer = $1 / 100 }, 0...100, 1, 1),
+                    field(light, "CCT", 1, { Photometry.cct($0, fixture) }, { $0.cctK = $1 }, Photometry.cctRange(fixture), 100, 0),
+                    field(light, "head height", 2, { $0.position.y }, { $0.position.y = $1 }, 0...20, 0.05, 2),
                     AnyView(Text(on ? r.lux : "off")),
                     AnyView(Text(r.basis).font(Theme.label(12)).foregroundStyle(flag ?? (selected ? Theme.tapeInk : .secondary))),
                  ])
@@ -208,14 +208,12 @@ struct LightSchedule: View {
         }
     }
 
-    private func field(_ light: LightInstance, _ title: String, _ i: Int, _ value: Binding<Double>,
+    private func field(_ light: LightInstance, _ title: String, _ i: Int, _ value: @escaping (LightInstance) -> Double,
+                       _ set: @escaping (inout LightInstance, Double) -> Void,
                        _ range: ClosedRange<Double>, _ step: Double, _ digits: Int) -> AnyView {
-        AnyView(ScrubField(title: "\(light.name) \(title)", value: value, range: range, step: step, digits: digits, width: Self.widths[i])
+        AnyView(ScheduleField(model: model, light: light, title: "\(light.name) \(title)", value: value, set: set,
+                              range: range, step: step, digits: digits, width: Self.widths[i])
             .foregroundStyle(model.selection == .light(light.id) ? Theme.tapeInk : .primary))
-    }
-
-    private func binding(_ id: UUID, _ value: Double, _ set: @escaping (inout LightInstance, Double) -> Void) -> Binding<Double> {
-        Binding(get: { value }, set: { v in model.updateLight(id) { set(&$0, v) } })
     }
 
     private func line(eye: some View, name: some View, cells: [AnyView]) -> some View {
@@ -229,6 +227,25 @@ struct LightSchedule: View {
         .font(.callout).monospacedDigit()
         .padding(.horizontal, 12)
         .frame(height: 26)
+    }
+}
+
+/// Reads the live value in its own body: a drag redraws the numbers, not the whole schedule.
+private struct ScheduleField: View {
+    let model: AppModel
+    let light: LightInstance
+    let title: String
+    let value: (LightInstance) -> Double
+    let set: (inout LightInstance, Double) -> Void
+    let range: ClosedRange<Double>
+    let step: Double
+    let digits: Int
+    let width: Double
+
+    var body: some View {
+        let current = value(model.document.lights.first { $0.id == light.id } ?? light)
+        ScrubField(title: title, value: Binding(get: { current }, set: { v in model.updateLight(light.id) { set(&$0, v) } }),
+                   range: range, step: step, digits: digits, width: width)
     }
 }
 

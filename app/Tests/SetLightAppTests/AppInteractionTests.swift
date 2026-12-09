@@ -315,6 +315,17 @@ final class FakeDrag: NSObject, NSDraggingInfo {
         #expect(model.selectedLight == before)
     }
 
+    /// Panels read a snapshot while a slider or number is held, so they are not rebuilt on every step.
+    @Test func panelsHoldStillDuringADrag() throws {
+        let model = makeModel()
+        let before = model.document
+        model.editGesture(true)
+        model.document.camera.iso += 100
+        #expect(model.panelDocument == before && model.document != before)
+        model.editGesture(false)
+        #expect(model.panelDocument == model.document)
+    }
+
     @Test func meterReadsAndMiddleGreyApplies() throws {
         let model = makeModel()
         let r = model.meterReading()

@@ -80,15 +80,17 @@ struct CameraReadout: View {
     let model: AppModel
 
     var body: some View {
-        let s = model.document
+        let s = model.panelDocument
         let camera = s.camera
         let shutter = Exposure.shutterSeconds(angleDeg: camera.shutterAngleDeg, fps: camera.fps)
 
         // Depth of field. f-stop scales from the lens's widest T/f pair, else equals the T-stop (assumed).
         var near = "—", far = "—"
         var dofHelp = "Needs a sensor mode"
-        if let sensor = model.sensor {
-            let ratio = model.lens.flatMap { lens in lens.fStop.map { $0 / lens.tStop } }
+        let body = model.catalog.body(camera), lens = model.catalog.lens(camera)
+        let sensor = body?.modes.first { $0.name == camera.sensorMode } ?? body?.modes.first
+        if let sensor {
+            let ratio = lens.flatMap { lens in lens.fStop.map { $0 / lens.tStop } }
             let fStop = camera.tStop * (ratio ?? 1)
             let coc = sensor.diagonalMm / 1500
             let d = Optics.dof(focalMm: camera.focalMm, fStop: fStop, focusM: camera.focusM, cocMm: coc)
@@ -98,7 +100,7 @@ struct CameraReadout: View {
         }
 
         // Incident meter at the face, dome toward the camera.
-        let face = model.facePoint
+        let face = s.character.facePoint(model.catalog)
         let toCamera = camera.position - face
         let normal = simd_length(toCamera) > 0 ? simd_normalize(toCamera) : SIMD3(0, 0, 1)
         let readings = Photometry.illuminance(at: face, normal: normal, s, model.catalog)
@@ -120,15 +122,15 @@ struct CameraReadout: View {
                          color: Theme.assumed, help: "ASSUMED sun at the face, dome to camera, occlusion not considered.")
                     item("Sky", num(sky, 0), "lx", color: Theme.assumed, help: "ASSUMED sky fill at the face, dome to camera.")
                 }
-                item("Body", model.body.map { "\($0.brand) \($0.model)" } ?? "unknown",
+                item("Body", body.map { "\($0.brand) \($0.model)" } ?? "unknown",
                      help: "From data/desqueeze/cameras.json")
-                item("Mode", model.sensor?.name ?? "unknown")
-                item("Lens", model.lens.map { "\($0.brand) \($0.name)" } ?? "unknown", help: model.lens?.note ?? "")
-                if let squeeze = model.lens?.squeeze, squeeze != 1 {
+                item("Mode", sensor?.name ?? "unknown")
+                item("Lens", lens.map { "\($0.brand) \($0.name)" } ?? "unknown", help: lens?.note ?? "")
+                if let squeeze = lens?.squeeze, squeeze != 1 {
                     item("Squeeze", "\(squeeze.formatted())x", help: "Monitor shows the desqueezed picture")
                 }
                 item("Focal", num(camera.focalMm, 0), "mm")
-                item("T", camera.tStop.formatted(), help: model.lens?.tStopAssumed ?? false ? "Some or all T-stops of this series are ASSUMED" : "")
+                item("T", camera.tStop.formatted(), help: lens?.tStopAssumed ?? false ? "Some or all T-stops of this series are ASSUMED" : "")
                 item("Shutter", num(camera.shutterAngleDeg, 1), "°",
                      help: "1/\(num(1 / shutter, 0)) s at \(camera.fps.formatted()) fps")
                 item("ISO", num(camera.iso, 0))

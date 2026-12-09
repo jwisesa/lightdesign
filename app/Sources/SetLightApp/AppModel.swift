@@ -47,6 +47,10 @@ final class AppModel {
     }
     /// A drag is held (viewport, slider or number field): bounce light waits for the release.
     private(set) var interacting = false
+    /// The scene as it was when a slider or number drag started. Panels that need not follow the drag read
+    /// `panelDocument`: while this is set they do not observe `document`, so they are not rebuilt per step.
+    private var held: SceneDocument?
+    var panelDocument: SceneDocument { held ?? document }
     @ObservationIgnored private var orbitCommit: Task<Void, Never>?
     @ObservationIgnored private var history = UndoHistory()
     @ObservationIgnored private var restoring = false
@@ -139,9 +143,10 @@ final class AppModel {
     var title: String { fileURL?.lastPathComponent ?? "Untitled" }
 
     /// View-only state (orbit, false color, the playhead's pose) does not count as an edit.
-    var hasUnsavedChanges: Bool {
+    var hasUnsavedChanges: Bool { differsFromSaved(document) }
+    func differsFromSaved(_ scene: SceneDocument) -> Bool {
         // keyed poses compare at time 0, wherever the playhead has put them
-        var a = document.sample(at: 0), b = savedDocument.sample(at: 0)
+        var a = scene.sample(at: 0), b = savedDocument.sample(at: 0)
         a.orbit = b.orbit
         a.falseColor = b.falseColor
         return a != b
@@ -287,6 +292,7 @@ final class AppModel {
     func editGesture(_ active: Bool) {
         history.hold(active)
         interacting = active
+        held = active ? document : nil
         updateUndoState()
     }
 
@@ -355,6 +361,7 @@ final class AppModel {
         activeHandle = nil
         live = nil
         interacting = false
+        held = nil
         defer { updateUndoState() }
         if var before = history.cancel() {
             (before.orbit, before.falseColor) = (document.orbit, document.falseColor)

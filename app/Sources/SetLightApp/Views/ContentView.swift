@@ -92,13 +92,13 @@ struct ContentView: View {
 // Their own bodies, so that editing the document does not rebuild the whole window and toolbar.
 private struct EditedSubtitle: ViewModifier {
     let model: AppModel
-    func body(content: Content) -> some View { content.navigationSubtitle(model.hasUnsavedChanges ? "Edited" : "") }
+    func body(content: Content) -> some View { content.navigationSubtitle(model.differsFromSaved(model.panelDocument) ? "Edited" : "") }
 }
 
 private struct FalseColorToggle: View {
     @Bindable var model: AppModel
     var body: some View {
-        Toggle(isOn: $model.document.falseColor) { Label("False Color", systemImage: "circle.lefthalf.filled") }
+        Toggle(isOn: Binding(get: { model.panelDocument.falseColor }, set: { model.document.falseColor = $0 })) { Label("False Color", systemImage: "circle.lefthalf.filled") }
             .help("False color (X)")
     }
 }

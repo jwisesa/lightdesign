@@ -440,41 +440,15 @@ private struct CameraSections: View {
     private var rig: Binding<CameraRig> { $model.document.camera }
 
     var body: some View {
-        let body = model.body
-        TapeSection("Camera") {
-            LabeledContent("Body") {
-                SearchDropDown(title: body.map { "\($0.brand) \($0.model)" } ?? "Choose…", prompt: "Search \(model.catalog.cameras.count) cameras",
-                               selected: model.document.camera.bodyId,
-                               items: model.catalog.cameras.map {
-                                   DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: "\($0.modes.count) modes")
-                               }, choose: model.setBody)
-            }
-            if let body {
-                Picker("Sensor mode", selection: rig.sensorMode) {
-                    ForEach(body.modes, id: \.name) { Text($0.name).tag($0.name) }
-                }
-                let s = model.catalog.sensor(model.document.camera)
-                LabeledContent("Sensor") { Text("\(num(s.widthMm)) × \(num(s.heightMm)) mm").monospacedDigit() }
-                if let w = s.pxW, let h = s.pxH {
-                    LabeledContent("Resolution") { Text("\(w) × \(h)").monospacedDigit() }
-                }
-                if s.flagged == true {
-                    LabeledContent("Database flag", value: "d")
-                        .help("This mode carries the database's d flag, which is not explained there. Check the source.")
-                }
-                SourceLink(url: s.sourceUrl)
-            } else {
-                Text("Camera '\(model.document.camera.bodyId)' is not in the database").foregroundStyle(Theme.missing)
-            }
-        }
+        CameraBodySection(model: model)
         TapeSection("Lens") {
             LabeledContent("Series") {
                 SearchDropDown(title: model.lens.map { "\($0.brand) \($0.name)" } ?? "Choose…", prompt: "Search \(model.catalog.lenses.count) lens series",
                                selected: model.document.camera.lensId,
-                               items: model.catalog.lenses.map {
+                               items: { model.catalog.lenses.map {
                                    DropItem(id: $0.id, group: $0.brand, name: $0.name,
                                             detail: "\($0.squeeze == 1 ? "" : "\($0.squeeze.formatted())x · ")\($0.imageCircleMm.map { "\(num($0, 1)) mm" } ?? "circle unknown")")
-                               }, choose: model.setLens)
+                               } }, choose: model.setLens)
             }
             if let lens = model.lens {
                 ValuePicker(title: "Focal length", value: rig.focalMm, values: lens.focalsMm) { "\(num($0, 0)) mm" }
@@ -518,24 +492,7 @@ private struct CameraSections: View {
             NumberRow(title: "Roll", value: rig.rollDeg, unit: "°", range: -180...180, step: 1, digits: 1)
             Button("Aim at Character") { model.aimCameraAtCharacter() }
         }
-        TapeSection("Slate") {
-            slateField("Production", \.production)
-            slateField("Scene", \.scene)
-            slateField("Shot", \.shot)
-            slateField("Take", \.take)
-        }
-    }
-
-    /// An empty field is stored as absent, and so is an empty slate.
-    private func slateField(_ title: String, _ path: WritableKeyPath<Slate, String?>) -> some View {
-        TextField(title, text: Binding(
-            get: { model.document.slate?[keyPath: path] ?? "" },
-            set: {
-                var slate = model.document.slate ?? Slate()
-                slate[keyPath: path] = $0.isEmpty ? nil : $0
-                model.document.slate = slate == Slate() ? nil : slate
-            }))
-            .help("Printed on exported stills")
+        SlateSection(model: model)
     }
 
     private func assumed(_ text: String) -> some View {
@@ -570,12 +527,73 @@ struct DropItem: Identifiable {
     let id: String, group: String, name: String, detail: String
 }
 
+// Never dragged: like LightIdentity, these read `panelDocument` and are skipped during a drag.
+private struct CameraBodySection: View {
+    let model: AppModel
+
+    var body: some View {
+        let camera = model.panelDocument.camera
+        let body = model.catalog.body(camera)
+        TapeSection("Camera") {
+            LabeledContent("Body") {
+                SearchDropDown(title: body.map { "\($0.brand) \($0.model)" } ?? "Choose…", prompt: "Search \(model.catalog.cameras.count) cameras",
+                               selected: camera.bodyId,
+                               items: { model.catalog.cameras.map {
+                                   DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: "\($0.modes.count) modes")
+                               } }, choose: model.setBody)
+            }
+            if let body {
+                Picker("Sensor mode", selection: Binding(get: { camera.sensorMode }, set: { model.document.camera.sensorMode = $0 })) {
+                    ForEach(body.modes, id: \.name) { Text($0.name).tag($0.name) }
+                }
+                let s = model.catalog.sensor(camera)
+                LabeledContent("Sensor") { Text("\(num(s.widthMm)) × \(num(s.heightMm)) mm").monospacedDigit() }
+                if let w = s.pxW, let h = s.pxH {
+                    LabeledContent("Resolution") { Text("\(w) × \(h)").monospacedDigit() }
+                }
+                if s.flagged == true {
+                    LabeledContent("Database flag", value: "d")
+                        .help("This mode carries the database's d flag, which is not explained there. Check the source.")
+                }
+                SourceLink(url: s.sourceUrl)
+            } else {
+                Text("Camera '\(camera.bodyId)' is not in the database").foregroundStyle(Theme.missing)
+            }
+        }
+    }
+}
+
+private struct SlateSection: View {
+    let model: AppModel
+
+    var body: some View {
+        TapeSection("Slate") {
+            field("Production", \.production)
+            field("Scene", \.scene)
+            field("Shot", \.shot)
+            field("Take", \.take)
+        }
+    }
+
+    /// An empty field is stored as absent, and so is an empty slate.
+    private func field(_ title: String, _ path: WritableKeyPath<Slate, String?>) -> some View {
+        TextField(title, text: Binding(
+            get: { model.panelDocument.slate?[keyPath: path] ?? "" },
+            set: {
+                var slate = model.document.slate ?? Slate()
+                slate[keyPath: path] = $0.isEmpty ? nil : $0
+                model.document.slate = slate == Slate() ? nil : slate
+            }))
+            .help("Printed on exported stills")
+    }
+}
+
 /// A drop-down with a search field: items grouped (by brand) in a popover.
 private struct SearchDropDown: View {
     let title: String
     let prompt: String
     let selected: String
-    let items: [DropItem]
+    let items: () -> [DropItem]   // built only while the popover is open, not on every drag step
     let choose: (String) -> Void
     @State private var open = false
     @State private var query = ""
@@ -596,7 +614,7 @@ private struct SearchDropDown: View {
     }
 
     private var list: some View {
-        let hits = items.filter { matches(query, "\($0.group) \($0.name) \($0.detail)") }
+        let hits = items().filter { matches(query, "\($0.group) \($0.name) \($0.detail)") }
         let groups = Dictionary(grouping: hits, by: \.group).sorted { $0.key.localizedStandardCompare($1.key) == .orderedAscending }
         return VStack(spacing: 0) {
             TextField(prompt, text: $query)
@@ -663,38 +681,7 @@ private struct LightSections: View {
         let resolved = fixture.map { Photometry.resolve($0, light, model.catalog.modifiers) }
         let basis = resolved?.basis ?? .missing
 
-        TapeSection("Light") {
-            HStack(spacing: 8) {
-                SpikeMark(color: Theme.spike(light.id), size: 18)
-                Text(light.name.uppercased()).font(Theme.label(24)).lineLimit(1)
-            }
-            TextField("Name", text: $light.name).textFieldStyle(.roundedBorder)
-            LabeledContent("Fixture") {
-                Text(fixture.map { "\($0.brand) \($0.model)" } ?? "Not in catalog: \(light.fixtureId)")
-            }
-            LabeledContent("Swap fixture") {
-                SearchDropDown(title: "Choose…", prompt: "Search \(model.catalog.fixtures.count) fixtures", selected: light.fixtureId,
-                               items: model.catalog.fixtures.map { DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: $0.kind) }) { id in
-                    if let f = model.fixture(id) { model.swapFixture(f) }
-                }
-                .help("Another fixture here: position, aim, name and dimmer stay")
-            }
-            if let note = model.swapNote, note.light == light.id {
-                Label("Removed, does not fit: \(note.dropped.joined(separator: ", "))", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(Theme.assumed)
-            }
-            LabeledContent("Photometry") { Badge(basis: basis) }
-            if let resolved {
-                LabeledContent("Intensity") {
-                    Text("\(num(resolved.candela, 0)) \(Text("cd").foregroundStyle(.secondary))").monospacedDigit()
-                }
-                .help(resolved.steps.isEmpty ? basis.explanation : resolved.steps.joined(separator: "\n"))
-            }
-            if let fixture {
-                if light.candelaOverride != nil || isMissing(fixture) { assumedCandela }
-                SourceRows(url: fixture.sourceUrl, accessed: fixture.accessed, confidence: fixture.confidence)
-            }
-        }
+        LightIdentity(model: model, id: light.id)
         TapeSection("Output") {
             LabeledContent("Dimmer") {
                 HStack {
@@ -715,7 +702,7 @@ private struct LightSections: View {
             Toggle("Casts shadows", isOn: $light.castsShadows)
                 .help("Up to 8 lights are shadowed")
         }
-        if let fixture { modifierSection(fixture, resolved?.steps ?? []) }
+        LightModifiers(model: model, id: light.id)
         TapeSection("Rigging") {
             standRows
             NumberRow(title: "X", value: $light.position.x, unit: "m")
@@ -731,43 +718,6 @@ private struct LightSections: View {
         }
         Section {
             Button("Delete Light", role: .destructive) { model.deleteSelected() }
-        }
-    }
-
-    /// Only what fits this mount and can be simulated is offered; the rest is in the catalog, marked.
-    private func modifierSection(_ f: FixtureSpec, _ steps: [String]) -> some View {
-        let on = (light.modifierIds ?? []) + (light.gelIds ?? [])
-        let offered = model.catalog.modifiers.filter {
-            guard $0.isForLight, $0.fits(f), !on.contains($0.id) else { return false }
-            if case .notSimulated = $0.support(f) { return false }
-            return true
-        }
-        return TapeSection("Modifiers and gels") {
-            ForEach(on, id: \.self) { id in
-                let m = model.catalog.modifier(id)
-                HStack {
-                    Text(m?.name ?? id).lineLimit(1).help(m?.note ?? "")
-                    Spacer()
-                    if let m { ConfidenceBadge(modifier: m) } else { Text("MISSING").foregroundStyle(Theme.missing) }
-                    Button {
-                        light.modifierIds?.removeAll { $0 == id }
-                        light.gelIds?.removeAll { $0 == id }
-                        if light.modifierIds?.isEmpty == true { light.modifierIds = nil }
-                        if light.gelIds?.isEmpty == true { light.gelIds = nil }
-                    } label: { Image(systemName: "minus.circle") }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel("Remove \(m?.name ?? id)")
-                }
-            }
-            ForEach(steps, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
-            LabeledContent("Add") {
-                SearchDropDown(title: "\(offered.count) fit", prompt: "Search modifiers and gels", selected: "",
-                               items: offered.map {
-                                   DropItem(id: $0.id, group: $0.type.capitalized, name: $0.name, detail: $0.confidenceLabel)
-                               }) { id in
-                    if let m = model.catalog.modifier(id) { model.toggleModifier(m) }
-                }
-            }
         }
     }
 
@@ -805,26 +755,6 @@ private struct LightSections: View {
             }
             SourceLink(url: stand.sourceUrl)
         }
-    }
-
-    private func isMissing(_ f: FixtureSpec) -> Bool {
-        var plain = light
-        plain.candelaOverride = nil
-        return Photometry.resolve(f, plain, model.catalog.modifiers).basis == .missing
-    }
-
-    private var assumedCandela: some View {
-        LabeledContent("Assumed candela") {
-            HStack(spacing: 4) {
-                // 0 means none. The step grows with the value so both 50 cd and 500 000 cd are reachable.
-                ScrubField(title: "Assumed candela",
-                           value: Binding(get: { light.candelaOverride ?? 0 }, set: { light.candelaOverride = $0 > 0 ? $0 : nil }),
-                           range: 0...100_000_000, step: max(10, (light.candelaOverride ?? 0) * 0.02), digits: 0)
-                Text("cd").foregroundStyle(.secondary)
-            }
-        }
-        .foregroundStyle(Theme.assumed)
-        .help("Your own value. Always labelled ASSUMED.")
     }
 
     /// CCT, plus HSI and G/M tint where the fixture data states them.
@@ -897,6 +827,136 @@ private struct LightSections: View {
                 Text("\(num(size[0], 0)) × \(num(size[1], 0)) mm").monospacedDigit()
             } else {
                 Text("300 × 300 mm assumed").foregroundStyle(Theme.assumed)
+            }
+        }
+    }
+}
+
+// The next two sections hold nothing that is dragged (but for the candela field, which reads the live value
+// itself). Their inputs never change during a drag and they read `panelDocument`, so SwiftUI skips them.
+private struct LightIdentity: View {
+    let model: AppModel
+    let id: UUID
+
+    var body: some View {
+        if let held = model.panelDocument.lights.first(where: { $0.id == id }) { section(held) }
+    }
+
+    @ViewBuilder private func section(_ held: LightInstance) -> some View {
+        let fixture = model.fixture(held.fixtureId)
+        let resolved = fixture.map { Photometry.resolve($0, held, model.catalog.modifiers) }
+        let basis = resolved?.basis ?? .missing
+
+        TapeSection("Light") {
+            HStack(spacing: 8) {
+                SpikeMark(color: Theme.spike(held.id), size: 18)
+                Text(held.name.uppercased()).font(Theme.label(24)).lineLimit(1)
+            }
+            TextField("Name", text: Binding(get: { held.name }, set: { v in model.updateLight(id) { $0.name = v } })).textFieldStyle(.roundedBorder)
+            LabeledContent("Fixture") {
+                Text(fixture.map { "\($0.brand) \($0.model)" } ?? "Not in catalog: \(held.fixtureId)")
+            }
+            LabeledContent("Swap fixture") {
+                SearchDropDown(title: "Choose…", prompt: "Search \(model.catalog.fixtures.count) fixtures", selected: held.fixtureId,
+                               items: { model.catalog.fixtures.map { DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: $0.kind) } }) { id in
+                    if let f = model.fixture(id) { model.swapFixture(f) }
+                }
+                .help("Another fixture here: position, aim, name and dimmer stay")
+            }
+            if let note = model.swapNote, note.light == held.id {
+                Label("Removed, does not fit: \(note.dropped.joined(separator: ", "))", systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(Theme.assumed)
+            }
+            LabeledContent("Photometry") { Badge(basis: basis) }
+            if let resolved {
+                LabeledContent("Intensity") {
+                    Text("\(num(resolved.candela, 0)) \(Text("cd").foregroundStyle(.secondary))").monospacedDigit()
+                }
+                .help(resolved.steps.isEmpty ? basis.explanation : resolved.steps.joined(separator: "\n"))
+            }
+            if let fixture {
+                if held.candelaOverride != nil || isMissing(fixture, held) { assumedCandela }
+                SourceRows(url: fixture.sourceUrl, accessed: fixture.accessed, confidence: fixture.confidence)
+            }
+        }
+    }
+
+    private func isMissing(_ f: FixtureSpec, _ light: LightInstance) -> Bool {
+        var plain = light
+        plain.candelaOverride = nil
+        return Photometry.resolve(f, plain, model.catalog.modifiers).basis == .missing
+    }
+
+    private var assumedCandela: some View {
+        LabeledContent("Assumed candela") {
+            HStack(spacing: 4) {
+                CandelaField(model: model, id: id)
+                Text("cd").foregroundStyle(.secondary)
+            }
+        }
+        .foregroundStyle(Theme.assumed)
+        .help("Your own value. Always labelled ASSUMED.")
+    }
+}
+
+private struct CandelaField: View {
+    let model: AppModel
+    let id: UUID
+
+    var body: some View {
+        let value = model.document.lights.first { $0.id == id }?.candelaOverride ?? 0
+        // 0 means none. The step grows with the value so both 50 cd and 500 000 cd are reachable.
+        ScrubField(title: "Assumed candela",
+                   value: Binding(get: { value }, set: { v in model.updateLight(id) { $0.candelaOverride = v > 0 ? v : nil } }),
+                   range: 0...100_000_000, step: max(10, value * 0.02), digits: 0)
+    }
+}
+
+private struct LightModifiers: View {
+    let model: AppModel
+    let id: UUID
+
+    var body: some View {
+        if let held = model.panelDocument.lights.first(where: { $0.id == id }), let f = model.fixture(held.fixtureId) {
+            modifierSection(held, f, Photometry.resolve(f, held, model.catalog.modifiers).steps)
+        }
+    }
+
+    /// Only what fits this mount and can be simulated is offered; the rest is in the catalog, marked.
+    private func modifierSection(_ held: LightInstance, _ f: FixtureSpec, _ steps: [String]) -> some View {
+        let on = (held.modifierIds ?? []) + (held.gelIds ?? [])
+        let offered = model.catalog.modifiers.filter {
+            guard $0.isForLight, $0.fits(f), !on.contains($0.id) else { return false }
+            if case .notSimulated = $0.support(f) { return false }
+            return true
+        }
+        return TapeSection("Modifiers and gels") {
+            ForEach(on, id: \.self) { id in
+                let m = model.catalog.modifier(id)
+                HStack {
+                    Text(m?.name ?? id).lineLimit(1).help(m?.note ?? "")
+                    Spacer()
+                    if let m { ConfidenceBadge(modifier: m) } else { Text("MISSING").foregroundStyle(Theme.missing) }
+                    Button {
+                        model.updateLight(held.id) { light in
+                            light.modifierIds?.removeAll { $0 == id }
+                            light.gelIds?.removeAll { $0 == id }
+                            if light.modifierIds?.isEmpty == true { light.modifierIds = nil }
+                            if light.gelIds?.isEmpty == true { light.gelIds = nil }
+                        }
+                    } label: { Image(systemName: "minus.circle") }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel("Remove \(m?.name ?? id)")
+                }
+            }
+            ForEach(steps, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
+            LabeledContent("Add") {
+                SearchDropDown(title: "\(offered.count) fit", prompt: "Search modifiers and gels", selected: "",
+                               items: { offered.map {
+                                   DropItem(id: $0.id, group: $0.type.capitalized, name: $0.name, detail: $0.confidenceLabel)
+                               } }) { id in
+                    if let m = model.catalog.modifier(id) { model.toggleModifier(m) }
+                }
             }
         }
     }
