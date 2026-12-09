@@ -13,10 +13,11 @@
   "mount": null,
   "status": "current",
   "source_url": "https://www.knowled.com/product-d/MG6KR.html",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "No MG6KR spec found anywhere; all results are for the bi-colour KNOWLED MG6K (4300W draw, 41000 lux at 5 m with MGR30 reflector, 5600K per ASC/CineD/RedShark), a different product. Not copied. Sources tried: godox.com/product-e/KNOWLED/MG6K.html, ASC, CineD, B&H, Adorama."
  },
  {
   "id": "godox-mg6k",
@@ -7763,9 +7764,9 @@
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LC500R.html",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.35 (no usable illuminance-at-distance figure there); 5800 lux listed without distance; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "source_note": "Power 23W (catalogue p.35); 2500-8500K. Lux missing: Thomann and a B&H answer say 5800 lux at 1 m, B&H spec page says 5800 lux at 1.6 ft (0.5 m): distance conflict, not stored. Local LC500R mini manual is a different product (lux table 0.5/1/2 m). Sources tried: Godox catalogue, B&H, Thomann, tanotis.",
   "hsi": null,
   "gm_tint": null
  },
@@ -9659,18 +9660,30 @@
   "line": "Godox",
   "model": "LED126",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 7.5,
+  "cct": [
+   5500,
+   6500
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2200,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.bhphotovideo.com/c/product/1342007-REG/godox_led126_55_65k_7_5w_led.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: B&H spec (204 fc / 2200 lux at 0.5 m, \"more than\" per Godox manual as quoted in a search extract; manual not opened for this model), <7.5W, 5500-6500K; Japanese distributor sheet kenko-pi.co.jp/pdf/GDX_LED170II_126_202207.pdf lists 2200 lux for LED126."
  },
  {
   "id": "godox-led170",
@@ -9678,18 +9691,30 @@
   "line": "Godox",
   "model": "LED170",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 10,
+  "cct": [
+   5500,
+   6500
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2700,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://godox.com/product-d/LED36-LED64-LED126-LED170.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: search extract of the Godox LED170 manual: >2700 lux at 0.5 m (lower bound), <10W, 6-12V DC. The LED170 II table in the local manual shows the same 2700 lux / 10W, but LED170 itself was not read from a document here. Distributor sheet kenko-pi.co.jp (GDX_LED170II_126_202207.pdf)."
  },
  {
   "id": "godox-es30",
@@ -10284,10 +10309,11 @@
   "mount": "hot shoe / magnetic",
   "status": "current",
   "source_url": "https://www.godox.com/product-e/LT1.html",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Local Godox LT1 manual (Godox_LT1_CN_EN.pdf) states no lux/lumens/watts for output; no other source found. Missing: not published."
  },
  {
   "id": "godox-ma5r",
@@ -10522,9 +10548,9 @@
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/LEDM32.html",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46 (no usable illuminance-at-distance figure there); table gives only \">120\", a lower bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "source_note": "1.4W from the Godox catalogue p.46; no lux/lumens published in the catalogue. Not found elsewhere in this pass. Missing.",
   "hsi": null,
   "gm_tint": null
  },
@@ -10813,7 +10839,7 @@
   "line": "Godox",
   "model": "RING72",
   "kind": "other",
-  "watts": null,
+  "watts": 8,
   "cct": null,
   "rgb": null,
   "photometry": [],
@@ -10821,10 +10847,11 @@
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/RING72-5.html",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "8W, 72 LEDs, 5600K fixed, CRI>=96 per B&H/Godox manual extract. No lux or lumen figure in B&H, Adorama, Galaxus, Godox RING72 manual (OCR of 1677317907152424.pdf). Lux missing: not published."
  },
  {
   "id": "godox-ring48",
@@ -10843,9 +10870,10 @@
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/Ring48-15.html",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "48 LEDs, ~5500-5600K, effective range ~1 m, 2xAA. No lux, lumens or wattage published in B&H/Adorama listings or the Godox RING48 manual (OCR of 1678342948696311.pdf). Missing: not published."
  }
 ]
