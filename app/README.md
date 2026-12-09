@@ -80,10 +80,10 @@ Monitor (kamera film, bisa di-undo): seret untuk pan/tilt (0,1° per poin); ⌥-
 
 - **Scene:** file JSON. Tidak ada autosave.
 - **Import model:** GLB, glTF, OBJ, USDZ, USD, USDA, USDC, PLY (ASCII atau binary little endian), lewat ⇧⌘I atau seret file ke third eye. File maksimal 1 GB. Sampai 500.000 segitiga dipakai apa adanya; 500.000 sampai 5 juta disederhanakan otomatis bila tanpa tekstur, dan ditolak bila bertekstur; di atas 5 juta ditolak. Point cloud dan Gaussian splat ditolak; FBX, LAS, E57, SPZ tidak didukung. Scene hanya menyimpan path absolut file, jadi file yang dipindah tidak ditemukan. Yang dibaca: geometri, warna dasar, tekstur warna dasar (sisi maksimal 4096, total 256 MB di GPU), dan warna per vertex.
-- **Still:** PNG lebar 1920 dengan slate.
+- **Still:** PNG lebar 1920 dengan slate, raster atau path traced.
 - **Floor plan:** PDF, SVG, atau PNG, dengan light schedule, satu baris daya, dan halaman "Equipment and power" (PNG hanya halaman pertama).
 - **Daftar alat:** File > Export Equipment List… (⇧⌘L) menulis CSV (RFC 4180, UTF-8): kamera, lampu, modifier dan gel, stand, grip, expendable, daya per sirkuit, hazer (bila haze dinyalakan), dan art department.
-- **Tanpa jendela:** jalankan `.build/release/SetLightApp` dengan `--render scene.json` dan `--out gambar.png`, `--still still.png`, `--plan denah.pdf`, atau `--equipment alat.csv`. Opsi lain: `--view monitor|thirdEye`, `--size 1920x1080`, `--location <id>`, `--frames 0-119` (butuh animasi, `--out` menjadi folder), `--data <folder>`. `--write-default-scene scene.json` menulis scene bawaan.
+- **Tanpa jendela:** jalankan `.build/release/SetLightApp` dengan `--render scene.json` dan `--out gambar.png`, `--still still.png`, `--plan denah.pdf`, atau `--equipment alat.csv`. Opsi lain: `--realistic <sample>` (bersama `--still`), `--view monitor|thirdEye`, `--size 1920x1080`, `--location <id>`, `--frames 0-119` (butuh animasi, `--out` menjadi folder), `--data <folder>`. `--write-default-scene scene.json` menulis scene bawaan.
 
 ## Daya
 
@@ -104,6 +104,27 @@ Pilih Room, lalu di inspector bagian "Atmosphere" nyalakan "Haze". Preset: Light
 - Hamburan dihitung pada sepertiga resolusi, jadi tepi sorot cahaya lunak sekitar 3 piksel dan bisa tampak berbintik halus. Panel dianggap titik di pusatnya.
 - Terukur di M1 Pro, dining-living dengan matahari, jendela, dan 4 lampu, 1920×1080: pass haze sekitar 3,6 ms GPU.
 - Denah menulis jarak pandang; daftar alat menambah 1 hazer (model tidak ditentukan, dayanya tidak ikut hitungan sirkuit).
+
+## Still realistis (path tracer)
+
+File > Export Still… (⌥⌘E) menanyakan kualitas: "Preview (raster)" seperti biasa, atau "Realistic (path traced)" dengan batas 64, 256 (default), atau 1024 sample. Pilihan Realistic hanya muncul bila GPU mendukung Metal ray tracing. Lembar progres menampilkan pratinjau, jumlah sample, noise, dan waktu, dengan tombol "Stop and Save" dan "Cancel". Slate menulis "Path traced, N samples, firefly clamp". Tanpa jendela: `--render scene.json --still still.png --realistic 256` (keluar dengan kode 2 bila tidak didukung).
+
+- Memakai mesh, material, dan lampu yang sama dengan raster. Bedanya: bayangan area sebenarnya, pantulan sampai 5 kali dengan warna, board dan frame diffusion sebagai permukaan sungguhan, tanpa batas 8 bayangan. Depth of field dari lensa tipis (T-stop dipakai sebagai f-stop, ASSUMED).
+- Tidak ada denoiser, jadi di sample rendah ada butiran, terutama di bayangan dan ruangan yang diterangi jendela. Berhenti di batas sample, atau lebih awal bila noise ≤ 2% (minimal 16 sample). Noise = galat standar relatif rata-rata per tile, persentil ke-95.
+- Pantulan tidak langsung dipotong pada 20× luminans middle grey agar tidak ada titik terang liar (sedikit bias, ASSUMED).
+- Disederhanakan: normal map dan efek wrap kulit tidak dipakai, matahari piringan 0,265°, lampu spot piringan berjari-jari 5 cm (ASSUMED). Haze memakai pass haze raster (satu kali hamburan).
+
+Terukur di M1 Pro (tes otomatis):
+
+| Cek | Hasil |
+|---|---|
+| Kartu abu 18%, 1000 lx | 0,1794 (−0,005 stop); jarak dua kali −2,00 stop |
+| Ruang tertutup ρ 0,5 (teori 314,2 lx) | path tracer 309,3 lx (−1,5%, batas 5 pantulan), radiosity raster 313,8 lx |
+| Wajah scene bawaan, path tracer vs raster | −0,09 stop |
+| Board ρ 0,8, path tracer vs perkiraan raster | −0,05 stop |
+| Dining-living 1920×1080 | sekitar 0,76 detik per sample; 256 sample selesai dalam 194 detik, noise masih 6,6% (target 120 detik belum tercapai; batas gagal 300 detik) |
+
+Angka-angka ini membandingkan dua simulasi dan teori, bukan pengukuran di set nyata.
 
 ## Grip dan grip gear
 
@@ -173,7 +194,8 @@ Pilih Room, lalu di inspector bagian "Sun" nyalakan "From date and place": tangg
 - **Nilai asumsi modifier:** softbox tanpa data T 0,5; grid bersudut tanpa data T 0,9; silk T 0,36 (meminjam LEE 216); net single 0,707 dan double 0,5; UltraBounce dan griffolyn putih 0,8; muslin unbleached 0,5.
 - **Haze:** satu kali hamburan saja, kepadatan ASSUMED, belum dibandingkan dengan foto atau meter di set berasap.
 - **Net** hanya meredupkan cahaya langsung. Bounce ruangan dan pandangan kamera yang menembus net tidak diredupkan, dan warna kain tidak dimodelkan.
-- **Bayangan:** maksimal 8 sumber berbayangan.
+- **Bayangan:** maksimal 8 sumber berbayangan di raster (path tracer tanpa batas).
+- **Path tracer:** lambat (hitungan menit), tanpa denoiser, tanpa kaca; lembar progres dan alurnya belum dicoba di jendela.
 - **Saat menyeret:** bounce ruangan dan cahaya board memakai hasil terakhir, dihitung ulang setelah dilepas; panel samping diperbarui setelah dilepas. Saat slider atau kolom angka diseret, daftar scene, readout kamera, bagian lampu "Light" dan "Modifiers and gels", bagian "Camera" dan "Slate" juga baru diperbarui setelah dilepas.
 - **Performa:** batas 33 ms per frame saat menyeret diuji di M1 Pro; scene yang lebih berat bisa lebih lambat.
 - **Resolusi saat bergerak:** selama lampu, prop, grip, atau matahari diseret (dan saat playback), scene dirender pada 75% resolusi lalu diperbesar, jadi tepi dan bayangan sedikit lebih lembut. Frame pertama setelah berhenti kembali ke resolusi penuh. Still dan export selalu resolusi penuh.

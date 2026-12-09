@@ -1,17 +1,11 @@
 /// MSL source, compiled at runtime. Struct layouts must match the Swift ones in Renderer.swift.
 enum Shaders {
-    static let source = """
-    #include <metal_stdlib>
-    using namespace metal;
-
-    struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; float4 sky; float4 sh[9]; float4 haze; };   // info: lightCount, thirdEye, exposure, open windows. sky: lux on level ground; w 1 = use sh (environment irradiance). haze: sigma 1/m, HG g, ambient cd/m2 per metre, march steps
-    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on, room face
+    /// Shared with the path tracer: Light, Net, Aperture and the functions on them.
+    static let common = """
     struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };   // shadow.z: cos^n exponent, 0 = default. intensity.w: haze sigma (0 for the sun)
     // pos.w: 1 = panel, 2 = sun (intensity is lux; params.y: 1 = through apertures only, params.z: their count). dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: source size m, tan(half fov)
 
     struct Net { float4 centre; float4 n; float4 u; float4 v; };   // centre.w: transmission; u, v: unit axes, w the half size. Count in Light.shadow.w
-    constant bool hasScenery [[function_constant(6)]];   // open windows or environment sky fill; separate for the same reason
-    constant bool hasHaze [[function_constant(7)]];
     constant bool hasNets [[function_constant(5)]];   // a second pipeline, so frames without nets pay nothing
     struct Aperture { float4 origin; float4 u; float4 v; };   // a rectangle on the room box that lets the sun in
     // 1 if the ray from p toward the sun leaves through an aperture. CPU twin: Room.sunlit
@@ -28,6 +22,58 @@ enum Shaders {
         }
         return 0;
     }
+    // I(w) / I0 of a spot or panel at cosT from its axis. Shared by surfaces and haze.
+    static float intensityToward(constant Light& l, float cosT) {
+        if (l.shadow.z > 0) return pow(max(cosT, 0.0), l.shadow.z);
+        if (l.pos.w > 0.5) return max(cosT, 0.0);
+        if (cosT < l.dir.w) return 0;
+        float t = acos(clamp(cosT, -1.0, 1.0)) / l.params.x;
+        return exp(-0.69314718 * t * t);
+    }
+
+    // GGX with Smith G and Schlick Fresnel, times N·L.
+    static float ggx(float3 n, float3 v, float3 w, float alpha, float f0) {
+        float nl = dot(n, w), nv = max(dot(n, v), 1e-3);
+        if (nl <= 0) return 0;
+        float3 h = normalize(v + w);
+        float a2 = alpha * alpha, nh = saturate(dot(n, h));
+        float k = nh * nh * (a2 - 1) + 1;
+        float D = a2 / (M_PI_F * k * k);
+        float g1l = 2 * nl / (nl + sqrt(a2 + (1 - a2) * nl * nl)), g1v = 2 * nv / (nv + sqrt(a2 + (1 - a2) * nv * nv));
+        float F = f0 + (1 - f0) * pow(1 - saturate(dot(v, h)), 5.0);
+        return D * F * g1l * g1v / (4 * nv);
+    }
+
+    // Nets dim without diffusing: no shadow map, just whether the ray to the light crosses the quad.
+    // ponytail: one ray to the light's centre with a linear edge over the source size, not per panel sample
+    static float netFactor(constant Light& l, float3 p, constant Net* nets) {
+        float t = 1;
+        if (!hasNets) return t;
+        int count = int(l.shadow.w);
+        float3 ray = l.pos.w > 1.5 ? -l.dir.xyz * length(l.pos.xyz - p) : l.pos.xyz - p;
+        for (int i = 0; i < count; i++) {
+            float3 n = nets[i].n.xyz, c = nets[i].centre.xyz - p;
+            float s = dot(c, n) / dot(ray, n);
+            if (!(s > 1e-4 && s < 1)) continue;   // also a ray along the net's plane
+            float3 h = ray * s - c;
+            // distance inside each edge, in metres
+            float2 in = float2(nets[i].u.w, nets[i].v.w) - abs(float2(dot(h, nets[i].u.xyz), dot(h, nets[i].v.xyz)));
+            float2 cover = saturate(0.5 + in / max(l.shadow.x * s, 0.002));
+            t *= 1 - (1 - nets[i].centre.w) * cover.x * cover.y;
+        }
+        return t;
+    }
+
+    """
+
+    static let source = "#include <metal_stdlib>\nusing namespace metal;\n" + common + "\n" + rest
+
+    private static let rest = """
+
+    struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; float4 sky; float4 sh[9]; float4 haze; };   // info: lightCount, thirdEye, exposure, open windows. sky: lux on level ground; w 1 = use sh (environment irradiance). haze: sigma 1/m, HG g, ambient cd/m2 per metre, march steps
+    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on, room face
+    constant bool hasScenery [[function_constant(6)]];   // open windows or environment sky fill; separate for the same reason
+    constant bool hasHaze [[function_constant(7)]];
     static float3 shIrradiance(constant float4* sh, float3 n) {
         float3 e = sh[0].rgb * 0.282095 + 0.488603 * (sh[1].rgb * n.y + sh[2].rgb * n.z + sh[3].rgb * n.x)
             + 1.092548 * (sh[4].rgb * n.x * n.y + sh[5].rgb * n.y * n.z + sh[7].rgb * n.x * n.z)
@@ -147,48 +193,6 @@ enum Shaders {
 
     // diffuse: irradiance (wrapped per channel for skin). specular: radiance.
     struct Lit { float3 diffuse; float3 specular; };
-
-    // GGX with Smith G and Schlick Fresnel, times N·L.
-    static float ggx(float3 n, float3 v, float3 w, float alpha, float f0) {
-        float nl = dot(n, w), nv = max(dot(n, v), 1e-3);
-        if (nl <= 0) return 0;
-        float3 h = normalize(v + w);
-        float a2 = alpha * alpha, nh = saturate(dot(n, h));
-        float k = nh * nh * (a2 - 1) + 1;
-        float D = a2 / (M_PI_F * k * k);
-        float g1l = 2 * nl / (nl + sqrt(a2 + (1 - a2) * nl * nl)), g1v = 2 * nv / (nv + sqrt(a2 + (1 - a2) * nv * nv));
-        float F = f0 + (1 - f0) * pow(1 - saturate(dot(v, h)), 5.0);
-        return D * F * g1l * g1v / (4 * nv);
-    }
-
-    // Nets dim without diffusing: no shadow map, just whether the ray to the light crosses the quad.
-    // ponytail: one ray to the light's centre with a linear edge over the source size, not per panel sample
-    static float netFactor(constant Light& l, float3 p, constant Net* nets) {
-        float t = 1;
-        if (!hasNets) return t;
-        int count = int(l.shadow.w);
-        float3 ray = l.pos.w > 1.5 ? -l.dir.xyz * length(l.pos.xyz - p) : l.pos.xyz - p;
-        for (int i = 0; i < count; i++) {
-            float3 n = nets[i].n.xyz, c = nets[i].centre.xyz - p;
-            float s = dot(c, n) / dot(ray, n);
-            if (!(s > 1e-4 && s < 1)) continue;   // also a ray along the net's plane
-            float3 h = ray * s - c;
-            // distance inside each edge, in metres
-            float2 in = float2(nets[i].u.w, nets[i].v.w) - abs(float2(dot(h, nets[i].u.xyz), dot(h, nets[i].v.xyz)));
-            float2 cover = saturate(0.5 + in / max(l.shadow.x * s, 0.002));
-            t *= 1 - (1 - nets[i].centre.w) * cover.x * cover.y;
-        }
-        return t;
-    }
-
-    // I(w) / I0 of a spot or panel at cosT from its axis. Shared by surfaces and haze.
-    static float intensityToward(constant Light& l, float cosT) {
-        if (l.shadow.z > 0) return pow(max(cosT, 0.0), l.shadow.z);
-        if (l.pos.w > 0.5) return max(cosT, 0.0);
-        if (cosT < l.dir.w) return 0;
-        float t = acos(clamp(cosT, -1.0, 1.0)) / l.params.x;
-        return exp(-0.69314718 * t * t);
-    }
 
     // shade: roughness, F0, wrap on. o: where the shadow is looked up.
     static Lit lightSurface(constant Light& l, float3 p, float3 n, float3 v, float4 shade, float3 o, float3 on,

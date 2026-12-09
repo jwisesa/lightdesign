@@ -1,0 +1,319 @@
+/// MSL of the path tracer (PHASE4 F). `Shaders.common` supplies Light, Aperture, ggx, intensityToward and sunGate.
+/// Struct layouts must match the Swift ones in PathTracer.swift.
+enum PathShaders {
+    static let source = "#include <metal_stdlib>\n#include <metal_raytracing>\nusing namespace metal;\nusing namespace metal::raytracing;\n" + Shaders.common + """
+
+    // flags: 1 room face, 2 shadow rays pass (fixture head), 4 emitter already counted as a light
+    // grip.x: 0 none, 1 flag, 2 board, 3 diffusion frame, 4 net; grip.y: reflectance or transmission
+    struct Instance {
+        const device float3* positions; const device float3* normals; const device float2* uvs; const device float3* colors;
+        const device uint* indices; texture2d<float> albedo;
+        float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 grip; uint4 flags;
+    };
+    // lens: tan half fov x, y, aperture radius m, focus m. iris: blades, rotation, width/height, firefly clamp cd/m2.
+    // sky: rgb cd/m2 of a miss, w 1 = the environment lights the set. env: cd/m2 per unit, rotation, present
+    struct Trace { float4x4 camera; float4 lens; float4 iris; float4 sky; float4 env; uint4 size; uint4 counts; };
+    // size: width, height, first row, probe rays. counts: lights, apertures, open windows
+    struct Probe { float4 origin; float4 direction; };
+
+    struct Rng {
+        uint state;
+        float next() {
+            state = state * 747796405u + 2891336453u;
+            uint w = ((state >> ((state >> 28u) + 4u)) ^ state) * 277803737u;
+            return min(float((w >> 22u) ^ w) / 4294967296.0, 0.99999994);
+        }
+    };
+    static uint hash(uint v) { v = (v ^ 61u) ^ (v >> 16); v *= 9u; v ^= v >> 4; v *= 0x27d4eb2du; return v ^ (v >> 15); }
+
+    static void basis(float3 n, thread float3& t, thread float3& b) {
+        t = normalize(cross(n, abs(n.y) > 0.9 ? float3(1, 0, 0) : float3(0, 1, 0)));
+        b = cross(n, t);
+    }
+    constexpr sampler albedoSampler(filter::linear, mip_filter::linear, address::repeat);
+
+    struct Hit {
+        float t; float3 p, ng, n, ns, smooth, albedo; float4 shade; float4 grip; uint flags; float kind; float alpha; bool textured; float shine;
+    };
+
+    static Hit surface(const device Instance* all, uint id, uint prim, float2 bc, float3 origin, float3 dir, float t) {
+        const device Instance& it = all[id];
+        Hit h;
+        uint3 i = uint3(it.indices[3 * prim], it.indices[3 * prim + 1], it.indices[3 * prim + 2]);
+        float3 w = float3(1 - bc.x - bc.y, bc.x, bc.y);
+        float3 v0 = (it.model * float4(it.positions[i.x], 1)).xyz, v1 = (it.model * float4(it.positions[i.y], 1)).xyz,
+               v2 = (it.model * float4(it.positions[i.z], 1)).xyz;
+        float3 n0 = normalize((it.normal * float4(it.normals[i.x], 0)).xyz), n1 = normalize((it.normal * float4(it.normals[i.y], 0)).xyz),
+               n2 = normalize((it.normal * float4(it.normals[i.z], 0)).xyz);
+        h.t = t;
+        h.p = origin + dir * t;
+        h.n = normalize(n0 * w.x + n1 * w.y + n2 * w.z);
+        float3 g = cross(v1 - v0, v2 - v0);
+        h.ng = length_squared(g) > 0 ? normalize(g) : h.n;
+        if (dot(h.ng, h.n) < 0) h.ng = -h.ng;   // the winding is not trusted; the vertex normals are
+        // shadows start on the smooth surface the normals describe (Hanika), as in the raster pass
+        h.smooth = w.x * (h.p - min(dot(h.p - v0, n0), 0.0) * n0) + w.y * (h.p - min(dot(h.p - v1, n1), 0.0) * n1)
+                 + w.z * (h.p - min(dot(h.p - v2, n2), 0.0) * n2);
+        h.albedo = it.color.rgb;
+        if (it.color.w > 1.5) h.albedo *= it.colors[i.x] * w.x + it.colors[i.y] * w.y + it.colors[i.z] * w.z;
+        h.alpha = 1;
+        h.textured = it.info.z > 0.5;
+        if (h.textured) {
+            float2 uv = it.uvs[i.x] * w.x + it.uvs[i.y] * w.y + it.uvs[i.z] * w.z;
+            float4 tex = it.albedo.sample(albedoSampler, uv, level(0));
+            h.albedo *= tex.rgb;
+            if (it.info.z > 1.5) h.alpha = tex.a;
+        }
+        h.shade = it.shade;
+        h.grip = it.grip;
+        h.flags = it.flags.x;
+        h.kind = it.info.x;
+        h.shine = it.shade.z > 0.5 && h.textured ? smoothstep(0.04, 0.16, dot(h.albedo, float3(0.2126, 0.7152, 0.0722))) : 1.0;
+        return h;
+    }
+
+    static bool inAperture(float3 p, constant Aperture* holes, uint count) {
+        for (uint i = 0; i < count; i++) {
+            float3 u = holes[i].u.xyz, v = holes[i].v.xyz, q = p - holes[i].origin.xyz;
+            float x = dot(q, u) / dot(u, u), y = dot(q, v) / dot(v, v);
+            if (abs(dot(q, normalize(cross(u, v)))) < 0.01 && x > 0 && x < 1 && y > 0 && y < 1) return true;
+        }
+        return false;
+    }
+
+    typedef intersector<triangle_data, instancing> Tracer;
+
+    // 0 when something is in the way; nets dim, and fixture heads, window panes and openings let the ray through.
+    static float visibility(float3 origin, float3 dir, float far, instance_acceleration_structure scene,
+                            const device Instance* all, constant Aperture* holes, uint apertures, thread Rng& rng) {
+        Tracer isect;
+        isect.assume_geometry_type(geometry_type::triangle);
+        isect.force_opacity(forced_opacity::opaque);
+        float T = 1, done = 0;
+        for (int k = 0; k < 16; k++) {
+            ray r(origin, dir, done, far);
+            auto hit = isect.intersect(r, scene);
+            if (hit.type == intersection_type::none) return T;
+            const device Instance& it = all[hit.instance_id];
+            if (it.flags.x == 0 && it.grip.x < 0.5 && it.info.z < 1.5) return 0;   // a plain opaque blocker
+            Hit h = surface(all, hit.instance_id, hit.primitive_id, hit.triangle_barycentric_coord, origin, dir, hit.distance);
+            done = hit.distance + 1e-4;
+            if (h.flags & 6) continue;
+            if (h.grip.x > 0.5) {
+                if (dot(dir, h.n) >= 0) continue;           // grip faces count once, from the front
+                if (h.grip.x > 3.5) { T *= h.grip.y; continue; }
+                return 0;
+            }
+            if ((h.flags & 1) && inAperture(h.p, holes, apertures)) continue;
+            if (h.alpha < 1 && rng.next() >= h.alpha) continue;
+            return 0;
+        }
+        return 0;
+    }
+
+    // Next event estimation: every light, once. n: shading normal; f0 and alpha as the raster's surface.
+    static float3 direct(Hit h, float3 n, float3 v, float3 albedo, constant Trace& u, constant Light* lights,
+                         instance_acceleration_structure scene, const device Instance* all, constant Aperture* holes, thread Rng& rng) {
+        float3 sum = 0;
+        float alpha = h.shade.x * h.shade.x;
+        float3 from = h.smooth + h.ng * max(2e-4, 1e-5 * length(h.p));
+        for (uint k = 0; k < u.counts.x; k++) {
+            constant Light& l = lights[k];
+            float3 axis = l.dir.xyz, w, t, b;
+            float3 E;       // irradiance on a surface facing w
+            float far;
+            if (l.pos.w > 1.5) {   // the sun: a cone of 0.265 degrees
+                basis(-axis, t, b);
+                float r = 0.0046251 * sqrt(rng.next()), a = 2 * M_PI_F * rng.next();
+                w = normalize(-axis + (t * cos(a) + b * sin(a)) * r);
+                if (l.params.y > 0.5 && sunGate(h.p, w, int(l.params.z), holes) < 0.5) continue;
+                E = l.intensity.xyz;
+                far = 1000;
+            } else {
+                float3 sp;
+                if (l.pos.w > 0.5) {   // panel: a point on the rectangle
+                    float3 up = abs(axis.y) > 0.99 ? float3(0, 0, 1) : float3(0, 1, 0);
+                    float3 right = normalize(cross(axis, up));
+                    up = cross(right, axis);
+                    sp = l.pos.xyz + right * (rng.next() - 0.5) * l.params.y + up * (rng.next() - 0.5) * l.params.z;
+                } else {               // spot: a disc of 5 cm radius (ASSUMED, the raster's 0.10 m opening)
+                    basis(axis, t, b);
+                    float r = 0.05 * sqrt(rng.next()), a = 2 * M_PI_F * rng.next();
+                    sp = l.pos.xyz + (t * cos(a) + b * sin(a)) * r;
+                }
+                float3 d = sp - h.p;
+                float d2 = dot(d, d), dist = sqrt(d2);
+                w = d / max(dist, 1e-6);
+                float k0 = intensityToward(l, dot(axis, -w)) / max(d2, 0.01);
+                if (k0 <= 0) continue;
+                E = l.intensity.xyz * k0 * exp(-l.intensity.w * dist);
+                far = dist - min(0.25, 0.5 * dist);   // as the shadow maps' near plane: clears the fixture's own stand
+            }
+            float nl = dot(n, w);
+            if (nl <= 0) continue;   // the shadow ray, not the flat facet, decides: no faceted terminator
+            float3 f = albedo * (1 - h.shade.y) * (nl / M_PI_F);
+            if (alpha > 0) f += float3(ggx(n, v, w, alpha, h.shade.y) * h.shine);
+            if (l.params.w >= 0) {   // a light with shadows switched off is not blocked
+                float seen = visibility(from, w, far, scene, all, holes, u.counts.y, rng);
+                if (seen <= 0) continue;
+                E *= seen;
+            }
+            sum += f * E;
+        }
+        return sum;
+    }
+
+    static float3 environment(float3 d, constant Trace& u, texture2d<float> env) {
+        constexpr sampler s(filter::linear, s_address::repeat, t_address::clamp_to_edge);
+        float2 uv = float2(fract(-(atan2(d.x, d.z) + u.env.y) / (2 * M_PI_F)), acos(clamp(d.y, -1.0, 1.0)) / M_PI_F);
+        return env.sample(s, uv, level(0)).rgb * u.env.x;
+    }
+
+    // accum: rgb sum of luminance, w sum of first-hit view depth. stats: sum of squared luminance, samples taken.
+    kernel void pathKernel(uint2 id [[thread_position_in_grid]], constant Trace& u [[buffer(0)]],
+                           instance_acceleration_structure scene [[buffer(1)]], const device Instance* all [[buffer(2)]],
+                           constant Light* lights [[buffer(3)]], constant Aperture* holes [[buffer(4)]],
+                           device float4* accum [[buffer(5)]], device float2* stats [[buffer(6)]],
+                           const device Probe* probes [[buffer(7)]], texture2d<float> env [[texture(0)]]) {
+        uint2 px = uint2(id.x, id.y + u.size.z);
+        uint index = px.y * u.size.x + px.x;
+        Rng rng = { hash(index ^ hash(uint(stats[index].y) * 0x9e3779b9u + 1u)) };
+        rng.next();
+        float3 origin, dir, forward = -u.camera[2].xyz;
+        if (u.size.w > 0) {
+            origin = probes[index].origin.xyz;
+            dir = probes[index].direction.xyz;
+        } else {
+            float2 q = (float2(px) + float2(rng.next(), rng.next())) / float2(u.size.xy) * float2(2, -2) + float2(-1, 1);
+            float3 focus = float3(q.x * u.lens.x, q.y * u.lens.y, -1) * u.lens.w;   // on the focus plane, camera space
+            float2 a;
+            float r1 = rng.next(), r2 = rng.next();
+            if (u.iris.x > 2) {   // inside the blade polygon
+                float side = 2 * M_PI_F / u.iris.x, k = floor(rng.next() * u.iris.x), s = sqrt(r1);
+                float a0 = u.iris.y + side * k, a1 = a0 + side;
+                a = float2(cos(a0), sin(a0)) * s * (1 - r2) + float2(cos(a1), sin(a1)) * s * r2;
+            } else {
+                a = sqrt(r1) * float2(cos(2 * M_PI_F * r2), sin(2 * M_PI_F * r2));
+            }
+            float3 lens = float3(a.x * u.iris.z, a.y, 0) * u.lens.z;
+            origin = (u.camera * float4(lens, 1)).xyz;
+            dir = normalize((u.camera * float4(focus - lens, 0)).xyz);
+        }
+
+        Tracer isect;
+        isect.assume_geometry_type(geometry_type::triangle);
+        isect.force_opacity(forced_opacity::opaque);
+        float3 radiance = 0, through = 1;
+        float depth = 1000, near = 0.05;
+        int bounce = 0;
+        bool first = true;
+        for (int step = 0; step < 24; step++) {
+            ray r(origin, dir, near, INFINITY);
+            auto hit = isect.intersect(r, scene);
+            float3 add = 0;
+            if (hit.type == intersection_type::none) {
+                if (u.env.z > 0.5 && (bounce == 0 || u.sky.w > 0.5)) add = environment(dir, u, env);
+                else add = u.sky.rgb;
+                add *= through;
+                if (bounce > 0) add *= min(1.0, u.iris.w / max(dot(add, float3(0.2126, 0.7152, 0.0722)), 1e-9));
+                radiance += add;
+                break;
+            }
+            Hit h = surface(all, hit.instance_id, hit.primitive_id, hit.triangle_barycentric_coord, origin, dir, hit.distance);
+            // pass-through surfaces keep the path going without counting a bounce
+            bool pass = false;
+            float3 v = -dir;
+            if (h.grip.x > 0.5) {
+                pass = dot(dir, h.n) >= 0;
+                if (!pass && h.grip.x > 3.5) { through *= h.grip.y; pass = true; }
+            } else if (h.flags & 1) {
+                // room faces are one-sided, and have the window openings cut out
+                pass = dot(v, h.n) < -0.05 || inAperture(h.p, holes, u.counts.z);
+            } else if (h.alpha < 1) {
+                pass = rng.next() >= h.alpha;
+            } else if (!h.textured && bounce == 0 && h.kind < 0.5) {
+                pass = dot(v, h.n) < -0.05;   // as the raster: back faces do not hide the set from the camera
+            }
+            if (pass) {
+                near = hit.distance + 1e-4;
+                continue;
+            }
+            if (first) {
+                first = false;
+                depth = min(dot(h.p - u.camera[3].xyz, forward), 1000.0);
+            }
+            if (h.kind > 0.5) {   // emissive; indirect rays skip what is already a light
+                if (bounce == 0 || !(h.flags & 4)) {
+                    add = through * h.albedo;
+                    if (bounce > 0) add *= min(1.0, u.iris.w / max(dot(add, float3(0.2126, 0.7152, 0.0722)), 1e-9));
+                    radiance += add;
+                }
+                break;
+            }
+            float3 n = h.n, ng = h.ng, albedo = h.albedo;
+            if (h.grip.x > 2.5) {
+                // a diffusion frame transmits diffusely: shade its far side with albedo T
+                n = -h.n; ng = n; albedo = float3(h.grip.y); v = n;
+                h.shade = float4(0);
+                h.p -= h.n * 0.004;
+                h.smooth = h.p;
+            } else {
+                if (dot(ng, v) < 0) ng = -ng;
+                if (dot(n, v) < (h.alpha < 1 ? 0.0 : -0.05)) n = -n;
+                if (h.grip.x > 0.5) albedo = float3(h.grip.y);
+            }
+            h.ng = ng;
+            add = through * direct(h, n, v, albedo, u, lights, scene, all, holes, rng);
+            if (bounce > 0) add *= min(1.0, u.iris.w / max(dot(add, float3(0.2126, 0.7152, 0.0722)), 1e-9));
+            radiance += add;
+            if (bounce == 5) break;
+
+            // next direction: cosine, mixed with the GGX half vector on glossy surfaces
+            float alpha = h.shade.x * h.shade.x, ps = alpha > 0 ? 0.25 : 0.0;
+            float3 t, b;
+            basis(n, t, b);
+            float3 w;
+            float r1 = rng.next(), phi = 2 * M_PI_F * rng.next();
+            if (rng.next() < ps) {
+                float c = sqrt((1 - r1) / (1 + (alpha * alpha - 1) * r1)), s = sqrt(max(1 - c * c, 0.0));
+                float3 hv = t * (s * cos(phi)) + b * (s * sin(phi)) + n * c;
+                w = reflect(-v, hv);
+            } else {
+                float s = sqrt(r1);
+                w = t * (s * cos(phi)) + b * (s * sin(phi)) + n * sqrt(max(1 - r1, 0.0));
+            }
+            float nl = dot(n, w);
+            if (nl <= 0 || dot(ng, w) <= 0) break;
+            float pdf = (1 - ps) * nl / M_PI_F;
+            float3 f = albedo * (1 - h.shade.y) * (nl / M_PI_F);
+            if (alpha > 0) {
+                float3 hv = normalize(v + w);
+                float nh = saturate(dot(n, hv)), k = nh * nh * (alpha * alpha - 1) + 1;
+                pdf += ps * alpha * alpha / (M_PI_F * k * k) * nh / max(4 * dot(v, hv), 1e-4);
+                f += float3(ggx(n, v, w, alpha, h.shade.y) * h.shine);
+            }
+            through *= f / max(pdf, 1e-6);
+            bounce++;
+            if (bounce > 3) {
+                float p = clamp(max(through.x, max(through.y, through.z)), 0.05, 1.0);
+                if (rng.next() >= p) break;
+                through /= p;
+            }
+            origin = h.p + ng * max(2e-4, 1e-5 * length(h.p));
+            dir = w;
+            near = 0;
+        }
+        if (!isfinite(radiance.x + radiance.y + radiance.z)) radiance = 0;
+        float y = dot(radiance, float3(0.2126, 0.7152, 0.0722));
+        accum[index] += float4(radiance, depth);
+        stats[index] += float2(y * y, 1);
+    }
+
+    kernel void pathResolve(uint2 id [[thread_position_in_grid]], const device float4* accum [[buffer(0)]],
+                            const device float2* stats [[buffer(1)]], texture2d<float, access::write> out [[texture(0)]]) {
+        uint index = id.y * out.get_width() + id.x;
+        float4 mean = accum[index] / max(stats[index].y, 1.0);
+        out.write(float4(min(mean.rgb, float3(60000)), mean.w), id);
+    }
+    """
+}

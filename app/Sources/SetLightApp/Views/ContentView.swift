@@ -86,6 +86,7 @@ struct ContentView: View {
             get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } }
         )) {} message: { Text(model.errorMessage ?? "") }
         .sheet(isPresented: $model.showIssues) { IssuesView(issues: model.catalog.issues) }
+        .sheet(isPresented: $model.showStillSheet) { StillSheet(model: model) }
     }
 }
 

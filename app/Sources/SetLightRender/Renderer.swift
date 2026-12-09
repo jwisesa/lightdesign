@@ -14,7 +14,7 @@ private struct BackUniforms { var inverse: simd_float4x4; var eye, p: SIMD4<Floa
 /// Indirect lux on +x, -x, +y, -y, +z, -z.
 struct AmbientCube { var px, nx, py, ny, pz, nz: SIMD4<Float> }
 struct ItemUniforms { var model, normal: simd_float4x4; var color, info: SIMD4<Float>; var shade: SIMD4<Float> = .zero; var cube = AmbientCube(px: .zero, nx: .zero, py: .zero, ny: .zero, pz: .zero, nz: .zero) }
-private struct LightUniforms { var shadowVP: simd_float4x4; var pos, dir, intensity, params, shadow: SIMD4<Float> }
+struct LightUniforms { var shadowVP: simd_float4x4; var pos, dir, intensity, params, shadow: SIMD4<Float> }
 
 /// A mesh uploaded for drawing.
 struct Draw {
@@ -75,7 +75,7 @@ public final class Renderer {
     private var fogPipelines: [String: MTLRenderPipelineState] = [:]
     private var fogTargets: [String: MTLTexture] = [:]
     var fogEnabled = true   // the cost test renders with and without
-    private(set) var lastFogMs = 0.0
+    private var lastScene: (frame: FrameUniforms, lights: MTLBuffer, nets: MTLBuffer, holes: MTLBuffer)?
     private let backDepth: MTLDepthStencilState
     private var envTexture: (id: UUID, texture: MTLTexture)?
     private let depthState: MTLDepthStencilState
@@ -355,7 +355,7 @@ public final class Renderer {
         return SIMD3(Float(c.x), Float(c.y), Float(c.z)) * Float(o.skyLux)
     }
 
-    private func upload(_ items: [DrawItem]) -> [Draw] {
+    func upload(_ items: [DrawItem]) -> [Draw] {
         preload(items)
         return items.compactMap { item -> Draw? in
             let mesh = item.mesh
@@ -407,7 +407,7 @@ public final class Renderer {
     func purgeTextures() { (textures, modelTextures) = ([:], [:]) }
     var cachedTextureCount: Int { textures.count + modelTextures.count }
 
-    private func environmentTexture(_ map: EnvironmentMap) -> MTLTexture? {
+    func environmentTexture(_ map: EnvironmentMap) -> MTLTexture? {
         if let t = envTexture, t.id == map.id { return t.texture }
         let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba32Float, width: EnvironmentMap.width, height: EnvironmentMap.height, mipmapped: false)
         d.usage = .shaderRead
@@ -478,6 +478,10 @@ public final class Renderer {
 
     func image(_ input: FrameInput, rect: (x: Int, y: Int, w: Int, h: Int), width: Int, height: Int) throws -> CGImage {
         let bytes: [UInt8] = try offscreen(input, rect: rect, width: width, height: height, format: .rgba8Unorm, linear: false)
+        return try Self.cgImage(bytes, width: width, height: height)
+    }
+
+    static func cgImage(_ bytes: [UInt8], width: Int, height: Int) throws -> CGImage {
         guard let provider = CGDataProvider(data: Data(bytes) as CFData),
               let space = CGColorSpace(name: CGColorSpace.sRGB),
               let img = CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4,
@@ -494,13 +498,20 @@ public final class Renderer {
 
     private func offscreen<T>(_ input: FrameInput, rect: (x: Int, y: Int, w: Int, h: Int), width: Int, height: Int,
                               format: MTLPixelFormat, linear: Bool) throws -> [T] {
+        try readBack(width: width, height: height, format: format) { pass, cb in
+            encode(input, rect: rect, into: pass, linear: linear, full: true, commandBuffer: cb)
+        }
+    }
+
+    private func readBack<T>(width: Int, height: Int, format: MTLPixelFormat,
+                             _ body: (MTLRenderPassDescriptor, MTLCommandBuffer) -> Void) throws -> [T] {
         let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: format, width: width, height: height, mipmapped: false)
         d.usage = .renderTarget
         d.storageMode = .shared
         guard let tex = device.makeTexture(descriptor: d), let cb = queue.makeCommandBuffer() else { throw RendererError.allocation }
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = tex
-        encode(input, rect: rect, into: pass, linear: linear, full: true, commandBuffer: cb)
+        body(pass, cb)
         cb.commit()
         cb.waitUntilCompleted()
         if let e = cb.error { throw RendererError.gpu(e.localizedDescription) }
@@ -509,6 +520,26 @@ public final class Renderer {
         return [T](unsafeUninitializedCapacity: count) { buf, n in
             tex.getBytes(buf.baseAddress!, bytesPerRow: rowBytes, from: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0)
             n = count
+        }
+    }
+
+    // MARK: A finished linear picture (the path tracer's)
+
+    /// `source` (rgb cd/m², a view depth) through haze and post, as bytes of `format`.
+    /// With haze, `input` must have been rendered once by this renderer, which leaves the shadow maps and bounce behind.
+    func present<T>(_ source: MTLTexture, _ input: FrameInput, rect: (x: Int, y: Int, w: Int, h: Int), width: Int, height: Int,
+                    format: MTLPixelFormat) throws -> [T] {
+        try readBack(width: width, height: height, format: format) { pass, cb in
+            var shown = source
+            if let haze = input.haze, let last = lastScene,
+               let low = fogTarget("pt-low", (source.width + 2) / 3, (source.height + 2) / 3), let out = fogTarget("pt", source.width, source.height),
+               encodeFog(haze, input, frame: last.frame, lights: last.lights, nets: last.nets, holes: last.holes,
+                         source: source, low: low, target: out, commandBuffer: cb) {
+                shown = out
+            }
+            post.encode(PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)], p: [input.exposure, 0, input.focusM, 0],
+                                     flags: [0, input.falseColor ? 1 : 0, format == .rgba16Float ? 1 : 0, 1], lens: input.lens, vignette: input.vignette),
+                        source: shown, pass: pass, commandBuffer: cb)
         }
     }
 
@@ -671,6 +702,7 @@ public final class Renderer {
         }
         e.endEncoding()
 
+        lastScene = (frame, lightBuffer, netBuffer, apertureBuffer)
         // Haze goes into a second target that post then reads. The third eye stays clear.
         var shown = t.resolve
         if !third, fogEnabled, let haze = input.haze {
@@ -737,7 +769,7 @@ public final class Renderer {
         return true
     }
 
-    private static func uniforms(_ list: [RenderLight], nets: Int, sigma: Float) -> [LightUniforms] {
+    static func uniforms(_ list: [RenderLight], nets: Int, sigma: Float) -> [LightUniforms] {
         var slices = 0
         return list.map { l in
             var slice: Float = -1

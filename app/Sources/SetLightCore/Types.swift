@@ -346,6 +346,9 @@ public enum Surface: Equatable, Sendable {
 public struct DrawItem {               // not Sendable: built and used on the main actor
     public var isGizmo = false      // beam cone or frustum: the third eye can hide it
     public var isShell = false      // a room face: window openings are cut out of it
+    public var lightId: UUID?       // what this surface emits is already a light: the path tracer does not count it twice
+    public var isHead = false       // fixture and modifier bodies: the path tracer's shadow rays pass
+    public var grip: Modifier.GripEffect?   // a board, flag or frame face, for the path tracer
     public var mesh: Mesh; public var transform: simd_float4x4; public var material: Material
     public var views: Set<ViewKind>; public var castsShadow: Bool   // gizmos: [.thirdEye]; set, stands: both
     public var receivesBounce: Bool     // room, character

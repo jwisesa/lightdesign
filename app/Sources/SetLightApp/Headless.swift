@@ -12,6 +12,9 @@ enum Headless {
         do {
             try execute(arguments)
             return 0
+        } catch let error as PathTracer.Failure {
+            FileHandle.standardError.write(Data("error: --realistic: \(error)\n".utf8))
+            return 2
         } catch {
             FileHandle.standardError.write(Data("error: \(error)\n".utf8))
             return 1
@@ -23,7 +26,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -80,7 +83,15 @@ enum Headless {
             frames = a...b
         }
         guard options["--out"] != nil || options["--still"] != nil else { throw Failure(description: "--out or --still is required") }
+        var realistic: Int?
+        if let text = options["--realistic"] {
+            guard let n = Int(text), (1...65_536).contains(n), options["--still"] != nil else {
+                throw Failure(description: "--realistic needs a sample cap and --still")
+            }
+            realistic = n
+        }
         guard let device = MTLCreateSystemDefaultDevice() else { throw Failure(description: "no Metal device") }
+        if realistic != nil, !PathTracer.isSupported(device) { throw PathTracer.Failure.unsupported }
         let renderer = try Renderer(device: device)
         if let frames, let out = options["--out"], let fps = scene.animation?.fps {
             let dir = URL(fileURLWithPath: out, isDirectory: true)
@@ -94,8 +105,17 @@ enum Headless {
             try ImageExport.writePNG(image, to: URL(fileURLWithPath: out))
         }
         if let still = options["--still"] {
-            let image = try renderer.renderImage(scene, catalog, view: .monitor, width: size[0], height: size[1])
-            try ImageExport.writeStill(image, scene, catalog, to: URL(fileURLWithPath: still))
+            if let cap = realistic {
+                let tracer = try PathTracer(device: device)
+                try tracer.start(scene, catalog, width: size[0], height: size[1])
+                let began = Date()
+                let r = try tracer.run(cap: cap)
+                print(String(format: "path traced %d samples, noise %.1f%%, %.1f s", r.samples, r.noise * 100, Date().timeIntervalSince(began)))
+                try ImageExport.writeStill(tracer.image(), scene, catalog, to: URL(fileURLWithPath: still), samples: r.samples)
+            } else {
+                let image = try renderer.renderImage(scene, catalog, view: .monitor, width: size[0], height: size[1])
+                try ImageExport.writeStill(image, scene, catalog, to: URL(fileURLWithPath: still))
+            }
         }
     }
 

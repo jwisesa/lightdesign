@@ -13,6 +13,8 @@ public enum Photometry {
     public static let skyLuminance = 3000.0
     static let skyCct = 6500.0   // assumed
 
+    static func windowId(_ i: Int) -> UUID { UUID(uuidString: String(format: "00000000-0000-0000-0000-%012d", i))! }
+
     /// One panel per window, I0 = L·A. Basis: assumed overcast sky luminance.
     static func windowLights(_ s: SceneDocument) -> [RenderLight] {
         guard let L = s.room.skyLuminance, L > 0, !s.isHidden(.room) else { return [] }
@@ -20,7 +22,7 @@ public enum Photometry {
         return s.room.panes.enumerated().map { i, w in
             let at = s.room.centre(of: w)
             // a stable id per window slot
-            return RenderLight(id: UUID(uuidString: String(format: "00000000-0000-0000-0000-%012d", i))!, kind: .panel,
+            return RenderLight(id: windowId(i), kind: .panel,
                                position: ViewMath.f3(at.position + at.inward * 0.01), direction: ViewMath.f3(at.inward),
                                candela: Float(L * w.widthM * w.heightM), beamDeg: 110, rgb: SIMD3(Float(c.x), Float(c.y), Float(c.z)),
                                panelSizeM: SIMD2(Float(w.widthM), Float(w.heightM)), castsShadows: true)

@@ -14,8 +14,11 @@ public struct SlateInfo: Encodable, Sendable {
     public var date, body, mode, lens: String
     public var focalMm, tStop, shutterAngleDeg, fps, iso, focusM: Double
     public var lights: [Light]
+    public var render: String?      // "pathTraced" for a realistic still; nil keeps the old JSON
+    public var samples: Int?
 
-    public init(_ doc: SceneDocument, _ c: Catalog, date: Date = Date()) {
+    public init(_ doc: SceneDocument, _ c: Catalog, date: Date = Date(), samples: Int? = nil) {
+        (render, self.samples) = (samples.map { _ in "pathTraced" }, samples)
         let s = doc.slate, rig = doc.camera
         (production, scene, shot, take, notes) = (s?.production, s?.scene, s?.shot, s?.take, s?.notes)
         self.date = date.formatted(.iso8601.year().month().day())
@@ -43,7 +46,7 @@ public struct SlateInfo: Encodable, Sendable {
         func n(_ v: Double) -> String { v.formatted(.number.grouping(.never).precision(.fractionLength(0...2)).locale(Locale(identifier: "en_US_POSIX"))) }
         func or(_ s: String?) -> String { s.flatMap { $0.isEmpty ? nil : $0 } ?? "—" }
         return [
-            "\(or(production))   Scene \(or(scene))   Shot \(or(shot))   Take \(or(take))   \(date)" + (notes.map { "   \($0)" } ?? ""),
+            "\(samples.map { "Path traced, \($0) samples, firefly clamp   " } ?? "")\(or(production))   Scene \(or(scene))   Shot \(or(shot))   Take \(or(take))   \(date)" + (notes.map { "   \($0)" } ?? ""),
             "\(body) · \(mode) · \(lens) · \(n(focalMm)) mm · T\(n(tStop)) · \(n(shutterAngleDeg))° · \(n(fps)) fps · ISO \(n(iso)) · focus \(n(focusM)) m",
             lights.isEmpty ? "No lights" : lights.map { "\($0.name) \($0.colour ?? "\($0.cct) K")" }.joined(separator: "   "),
         ]

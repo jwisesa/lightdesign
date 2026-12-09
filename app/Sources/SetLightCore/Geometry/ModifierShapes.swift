@@ -102,6 +102,7 @@ extension SceneMeshes {
         case .net, .inert: items = []
         default: items = [item(face(1), albedo.front, shadow: shadow), item(face(-1), albedo.back, shadow: shadow)]
         }
+        for i in items.indices { items[i].grip = effect }
         let corners = [p - u - v, p + u - v, p + u + v, p - u + v]
         var frame = (0..<4).map { Prim.cylinder(from: corners[$0], to: corners[($0 + 1) % 4], radius: 0.012) }
         let side = f3(b.u)

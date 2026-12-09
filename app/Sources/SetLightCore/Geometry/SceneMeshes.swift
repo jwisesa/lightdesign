@@ -34,7 +34,11 @@ public enum SceneMeshes {
             }
             if let L = s.room.skyLuminance, L > 0, !s.openWindows {
                 let rgb = f3(Colorimetry.rgb(cctK: s.room.daylight?.cctSky ?? Photometry.skyCct))
-                items += s.room.panes.map { item(windowMesh(s.room, $0), .emissive(nits: Float(L), rgb: rgb), both, shadow: false) }
+                items += s.room.panes.enumerated().map { n, w in
+                    var it = item(windowMesh(s.room, w), .emissive(nits: Float(L), rgb: rgb), both, shadow: false)
+                    it.lightId = Photometry.windowId(n)
+                    return it
+                }
             }
         }
         if c.body(s.camera) != nil, !s.isHidden(.camera) {
@@ -52,7 +56,10 @@ public enum SceneMeshes {
     public static func build(light l: LightInstance, _ c: Catalog) -> [DrawItem] {
         var items: [DrawItem] = []
         func add(_ m: Mesh, _ mat: Material, _ views: Set<ViewKind>, shadow: Bool) {
-            items.append(item(m, mat, views, shadow: shadow))
+            var it = item(m, mat, views, shadow: shadow)
+            it.isHead = !shadow
+            if case .emissive = mat { it.lightId = l.id }
+            items.append(it)
         }
         let fixture = c.fixtures.first { $0.id == l.fixtureId }
         let kind = FixtureKind(kindString: fixture?.kind ?? "spot")
@@ -309,6 +316,7 @@ public enum SceneMeshes {
         var i = item(mesh, b.nits.map { .emissive(nits: Float($0), rgb: white) } ?? .diffuse(albedo: white), both, shadow: b.nits == nil)
         i.transform = placement(p)
         i.image = image?.texture
+        if b.nits != nil, b.lightsSet == true { i.lightId = p.id }
         if b.nits == nil { i.cubeCentre = f3(p.position) + V3(0, (lo + hi) / 2, 0) }
         return i
     }

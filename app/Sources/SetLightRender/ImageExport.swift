@@ -21,8 +21,8 @@ public enum ImageExport {
     }
 
     /// The picture with a slate bar below it, and the same facts as JSON in the PNG Description.
-    public static func writeStill(_ picture: CGImage, _ doc: SceneDocument, _ c: Catalog, to url: URL, date: Date = Date()) throws {
-        let info = SlateInfo(doc, c, date: date)
+    public static func writeStill(_ picture: CGImage, _ doc: SceneDocument, _ c: Catalog, to url: URL, date: Date = Date(), samples: Int? = nil) throws {
+        let info = SlateInfo(doc, c, date: date, samples: samples)
         let w = picture.width, h = picture.height + slateHeight
         guard let space = CGColorSpace(name: CGColorSpace.sRGB),
               let g = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: space,

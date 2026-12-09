@@ -604,15 +604,27 @@ final class AppModel {
 
     private var baseName: String { fileURL.map { ($0.lastPathComponent as NSString).deletingPathExtension } ?? "Untitled" }
 
-    /// Same code path as `--still`, at 1920 wide and the desqueezed aspect, plus the slate bar.
-    func exportStill() {
-        guard let device else { return }
+    var showStillSheet = false
+    func exportStill() { if device != nil { showStillSheet = true } }
+
+    /// 1920 wide at the desqueezed aspect.
+    var stillHeight: Int {
         let picture = catalog.imageSensor(document.camera)
-        let height = Int((1920 * picture.heightMm / picture.widthMm).rounded())
+        return Int((1920 * picture.heightMm / picture.widthMm).rounded())
+    }
+
+    /// Same code path as `--still`, plus the slate bar.
+    func saveRasterStill() {
+        guard let device else { return }
         save(as: "Still.png", types: [.png]) { url in
-            let image = try Renderer(device: device).renderImage(document, catalog, view: .monitor, width: 1920, height: height)
+            let image = try Renderer(device: device).renderImage(document, catalog, view: .monitor, width: 1920, height: stillHeight)
             try ImageExport.writeStill(image, document, catalog, to: url)
         }
+    }
+
+    /// A path-traced picture, slated with the scene it was traced from.
+    func saveStill(_ image: CGImage, _ traced: SceneDocument, samples: Int) {
+        save(as: "Still.png", types: [.png]) { try ImageExport.writeStill(image, traced, catalog, to: $0, samples: samples) }
     }
 
     func exportPlan() {
