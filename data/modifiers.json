@@ -8196,12 +8196,12 @@
   "beamDeg": null,
   "miredShift": null,
   "datasheetNames": [],
-  "source_url": "https://aputure.com/products/light-dome-mini-iii",
+  "source_url": "https://aputure.com/en-US/products/light-dome-mini-iii",
   "accessed": "2026-12-09",
   "status": "current",
-  "confidence": "assumed",
+  "confidence": "datasheet",
   "brand": "Aputure",
-  "note": "Face size from the official product page (Ø58.0 x 32.7 cm built); faceM is diameter x diameter. Transmission and output not published. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
+  "note": "Face size from the official product page (Ø58.0 x 32.7 cm built); faceM is diameter x diameter. Transmission and output not published. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09. Diameter confirmed by Aputure page (58 cm); light loss not published for the shell."
  },
  {
   "id": "aputure-light-dome-iii",
@@ -8220,12 +8220,12 @@
   "beamDeg": null,
   "miredShift": null,
   "datasheetNames": [],
-  "source_url": "https://aputure.com/products/light-dome-iii",
+  "source_url": "https://aputure.com/en-US/products/light-dome-iii",
   "accessed": "2026-12-09",
   "status": "current",
-  "confidence": "assumed",
+  "confidence": "datasheet",
   "brand": "Aputure",
-  "note": "Face size from the official product page (Ø89.0 x 60.0 cm built); faceM is diameter x diameter. Transmission and output not published. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
+  "note": "Face size from the official product page (Ø89.0 x 60.0 cm built); faceM is diameter x diameter. Transmission and output not published. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09. Diameter confirmed by Aputure page (89 cm); light loss not published for the shell."
  },
  {
   "id": "aputure-light-dome-se",
@@ -13166,5 +13166,1153 @@
   "status": "current",
   "confidence": "third_party",
   "note": "Matthews approximate light loss 1.2 stop(s), as printed on a retailer listing (Filmtools; MSE for the double scrim, read from a search extract because the MSE page answered HTTP 429) citing Matthews' black-chamber test, incandescent source, fabric 2/3 of the way to the meter. transmission = 2^-1.2 = 0.435. Overhead fabric measures about 5'8\" for a '6x6'; frame size nominal."
+ },
+ {
+  "id": "butterfly-6x6-matthews",
+  "name": "6x6 ft butterfly/overhead (Matthews), fabric opening",
+  "type": "frame",
+  "category": "butterfly",
+  "fits": "any",
+  "faceM": [
+   1.727,
+   1.727
+  ],
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.bestbuy.com/product/matthews-6x6-silent-grid-cloth-butterfly-overhead-fabric/JJ89LQVW3W",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Fabric about 5.67 ft (5ft 8in) per retailer text for Matthews; nominal 6x6. Frame only, no cloth transmission: pick a cloth entry. Frame outer tube dimensions not published in the pages read."
+ },
+ {
+  "id": "butterfly-8x8-matthews",
+  "name": "8x8 ft butterfly/overhead (Matthews), fabric opening",
+  "type": "frame",
+  "category": "butterfly",
+  "fits": "any",
+  "faceM": [
+   2.337,
+   2.337
+  ],
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.bestbuy.com/product/matthews-6x6-silent-grid-cloth-butterfly-overhead-fabric/JJ89LQVW3W",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Fabric about 7.67 ft (7ft 8in) per retailer text for Matthews; nominal 8x8. Frame only, no cloth transmission: pick a cloth entry. Frame outer tube dimensions not published in the pages read."
+ },
+ {
+  "id": "butterfly-12x12-matthews",
+  "name": "12x12 ft butterfly/overhead (Matthews), fabric opening",
+  "type": "frame",
+  "category": "butterfly",
+  "fits": "any",
+  "faceM": [
+   3.658,
+   3.658
+  ],
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.bestbuy.com/product/matthews-6x6-silent-grid-cloth-butterfly-overhead-fabric/JJ89LQVW3W",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "assumed",
+  "note": "Maker figure not found: Matthews text says only 'slightly smaller than nominal'; nominal 12x12 used (ASSUMED, overstates). Frame only, no cloth transmission: pick a cloth entry. Frame outer tube dimensions not published in the pages read."
+ },
+ {
+  "id": "butterfly-20x20-matthews",
+  "name": "20x20 ft butterfly/overhead (Matthews), fabric opening",
+  "type": "frame",
+  "category": "butterfly",
+  "fits": "any",
+  "faceM": [
+   6.096,
+   6.096
+  ],
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.bestbuy.com/product/matthews-6x6-silent-grid-cloth-butterfly-overhead-fabric/JJ89LQVW3W",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "assumed",
+  "note": "Maker figure not found: Matthews text says only 'slightly smaller than nominal'; nominal 20x20 used (ASSUMED, overstates). Frame only, no cloth transmission: pick a cloth entry. Frame outer tube dimensions not published in the pages read."
+ },
+ {
+  "id": "butterfly-6x6-china-silk-matthews",
+  "name": "6x6 butterfly, Matthews White China Silk",
+  "type": "frame",
+  "category": "butterfly",
+  "fits": "any",
+  "faceM": [
+   1.727,
+   1.727
+  ],
+  "transmission": 0.5,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.filmtools.com/6x6chsiwhcat.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Matthews approximate loss 1.0 stop, Filmtools listing; transmission 2^-1.0. Fabric about 5ft 8in for nominal 6x6. Diffusing."
+ },
+ {
+  "id": "butterfly-6x6-silk-artificial-matthews",
+  "name": "6x6 butterfly, Matthews White Artificial Silk",
+  "type": "frame",
+  "category": "butterfly",
+  "fits": "any",
+  "faceM": [
+   1.727,
+   1.727
+  ],
+  "transmission": 0.33,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.filmtools.com/6x6wharsims3.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Matthews approximate loss 1.6 stop, Filmtools listing; transmission 2^-1.6. Fabric about 5ft 8in for nominal 6x6. Diffusing."
+ },
+ {
+  "id": "butterfly-6x6-gridcloth-matthews",
+  "name": "6x6 butterfly, Matthews Gridcloth",
+  "type": "frame",
+  "category": "butterfly",
+  "fits": "any",
+  "faceM": [
+   1.727,
+   1.727
+  ],
+  "transmission": 0.165,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.filmtools.com/6x6grms30.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Matthews approximate loss 2.6 stop, Filmtools listing; transmission 2^-2.6. Fabric about 5ft 8in for nominal 6x6. Diffusing."
+ },
+ {
+  "id": "scrim-arri-single-3",
+  "name": "ARRI 3\" full single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 3\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.5,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 3 in from dealer product titles. Dealers state about 1 stop (not a maker datasheet). Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-double-3",
+  "name": "ARRI 3\" full double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 3\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.25,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 3 in from dealer product titles. Dealers state twice the single's reduction, about 2 stops; one dealer line says 1 stop for a 6-1/4in Teenie double, so conflicting. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-half-single-3",
+  "name": "ARRI 3\" half single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 3\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 3 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; maker publishes no figure. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-half-double-3",
+  "name": "ARRI 3\" half double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 3\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 3 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; dealers say twice the half single, no maker figure. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-single-5",
+  "name": "ARRI 5\" full single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 5\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.5,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 5 in from dealer product titles. Dealers state about 1 stop (not a maker datasheet). Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-double-5",
+  "name": "ARRI 5\" full double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 5\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.25,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 5 in from dealer product titles. Dealers state twice the single's reduction, about 2 stops; one dealer line says 1 stop for a 6-1/4in Teenie double, so conflicting. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-half-single-5",
+  "name": "ARRI 5\" half single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 5\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 5 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; maker publishes no figure. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-half-double-5",
+  "name": "ARRI 5\" half double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 5\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 5 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; dealers say twice the half single, no maker figure. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-single-6-5-8",
+  "name": "ARRI 6-5/8\" full single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 6-5/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.5,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 6-5/8 in from dealer product titles. Dealers state about 1 stop (not a maker datasheet). Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-double-6-5-8",
+  "name": "ARRI 6-5/8\" full double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 6-5/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.25,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 6-5/8 in from dealer product titles. Dealers state twice the single's reduction, about 2 stops; one dealer line says 1 stop for a 6-1/4in Teenie double, so conflicting. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-half-single-6-5-8",
+  "name": "ARRI 6-5/8\" half single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 6-5/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 6-5/8 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; maker publishes no figure. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-half-double-6-5-8",
+  "name": "ARRI 6-5/8\" half double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 6-5/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 6-5/8 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; dealers say twice the half single, no maker figure. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-single-7-3-4",
+  "name": "ARRI 7-3/4\" full single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 7-3/4\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.5,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 7-3/4 in from dealer product titles. Dealers state about 1 stop (not a maker datasheet). Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-double-7-3-4",
+  "name": "ARRI 7-3/4\" full double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 7-3/4\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.25,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 7-3/4 in from dealer product titles. Dealers state twice the single's reduction, about 2 stops; one dealer line says 1 stop for a 6-1/4in Teenie double, so conflicting. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-half-single-7-3-4",
+  "name": "ARRI 7-3/4\" half single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 7-3/4\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 7-3/4 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; maker publishes no figure. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-half-double-7-3-4",
+  "name": "ARRI 7-3/4\" half double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 7-3/4\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 7-3/4 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; dealers say twice the half single, no maker figure. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-single-9",
+  "name": "ARRI 9\" full single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 9\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.5,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 9 in from dealer product titles. Dealers state about 1 stop (not a maker datasheet). Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-double-9",
+  "name": "ARRI 9\" full double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 9\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.25,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 9 in from dealer product titles. Dealers state twice the single's reduction, about 2 stops; one dealer line says 1 stop for a 6-1/4in Teenie double, so conflicting. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-half-single-9",
+  "name": "ARRI 9\" half single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 9\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 9 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; maker publishes no figure. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-arri-half-double-9",
+  "name": "ARRI 9\" half double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "ARRI fresnel 9\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/ar531352.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 9 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; dealers say twice the half single, no maker figure. Graduated scrims: no listing found.",
+  "brand": "ARRI"
+ },
+ {
+  "id": "scrim-mole-single-3",
+  "name": "Mole-Richardson 3\" full single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 3\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.5,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 3 in from dealer product titles. Dealers state about 1 stop (not a maker datasheet). Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-double-3",
+  "name": "Mole-Richardson 3\" full double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 3\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.25,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 3 in from dealer product titles. Dealers state twice the single's reduction, about 2 stops; one dealer line says 1 stop for a 6-1/4in Teenie double, so conflicting. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-half-single-3",
+  "name": "Mole-Richardson 3\" half single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 3\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 3 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; maker publishes no figure. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-half-double-3",
+  "name": "Mole-Richardson 3\" half double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 3\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 3 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; dealers say twice the half single, no maker figure. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-single-4-7-16",
+  "name": "Mole-Richardson 4-7/16\" full single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 4-7/16\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.5,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 4-7/16 in from dealer product titles. Dealers state about 1 stop (not a maker datasheet). Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-double-4-7-16",
+  "name": "Mole-Richardson 4-7/16\" full double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 4-7/16\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.25,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 4-7/16 in from dealer product titles. Dealers state twice the single's reduction, about 2 stops; one dealer line says 1 stop for a 6-1/4in Teenie double, so conflicting. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-half-single-4-7-16",
+  "name": "Mole-Richardson 4-7/16\" half single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 4-7/16\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 4-7/16 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; maker publishes no figure. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-half-double-4-7-16",
+  "name": "Mole-Richardson 4-7/16\" half double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 4-7/16\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 4-7/16 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; dealers say twice the half single, no maker figure. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-single-5-1-8",
+  "name": "Mole-Richardson 5-1/8\" full single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 5-1/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.5,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 5-1/8 in from dealer product titles. Dealers state about 1 stop (not a maker datasheet). Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-double-5-1-8",
+  "name": "Mole-Richardson 5-1/8\" full double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 5-1/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.25,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 5-1/8 in from dealer product titles. Dealers state twice the single's reduction, about 2 stops; one dealer line says 1 stop for a 6-1/4in Teenie double, so conflicting. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-half-single-5-1-8",
+  "name": "Mole-Richardson 5-1/8\" half single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 5-1/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 5-1/8 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; maker publishes no figure. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-half-double-5-1-8",
+  "name": "Mole-Richardson 5-1/8\" half double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 5-1/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 5-1/8 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; dealers say twice the half single, no maker figure. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-single-6-5-8",
+  "name": "Mole-Richardson 6-5/8\" full single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 6-5/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.5,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 6-5/8 in from dealer product titles. Dealers state about 1 stop (not a maker datasheet). Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-double-6-5-8",
+  "name": "Mole-Richardson 6-5/8\" full double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 6-5/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.25,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 6-5/8 in from dealer product titles. Dealers state twice the single's reduction, about 2 stops; one dealer line says 1 stop for a 6-1/4in Teenie double, so conflicting. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-half-single-6-5-8",
+  "name": "Mole-Richardson 6-5/8\" half single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 6-5/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 6-5/8 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; maker publishes no figure. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-half-double-6-5-8",
+  "name": "Mole-Richardson 6-5/8\" half double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 6-5/8\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 6-5/8 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; dealers say twice the half single, no maker figure. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-single-7-3-16",
+  "name": "Mole-Richardson 7-3/16\" full single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 7-3/16\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.5,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 7-3/16 in from dealer product titles. Dealers state about 1 stop (not a maker datasheet). Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-double-7-3-16",
+  "name": "Mole-Richardson 7-3/16\" full double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 7-3/16\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": 0.25,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 7-3/16 in from dealer product titles. Dealers state twice the single's reduction, about 2 stops; one dealer line says 1 stop for a 6-1/4in Teenie double, so conflicting. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-half-single-7-3-16",
+  "name": "Mole-Richardson 7-3/16\" half single scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 7-3/16\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 7-3/16 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; maker publishes no figure. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "scrim-mole-half-double-7-3-16",
+  "name": "Mole-Richardson 7-3/16\" half double scrim",
+  "type": "grip-less accessory",
+  "category": "scrim",
+  "fits": [
+   "Mole-Richardson fresnel 7-3/16\" scrim holder"
+  ],
+  "faceM": null,
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/l/Photography/Lighting-and-Studio/Light-Modifiers-and-Reflectors/Mole-hyphen-Richardson~Fabric-Scrims?startAt=25",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Diameter 7-3/16 in from dealer product titles. Covers half the lens: no whole-beam transmission exists; dealers say twice the half single, no maker figure. Graduated scrims: no listing found.",
+  "brand": "Mole-Richardson"
+ },
+ {
+  "id": "elinchrom-softlite-70",
+  "name": "Elinchrom Softlite Beauty Dish Reflector 70 cm",
+  "type": "softbox",
+  "category": "beauty_dish",
+  "fits": [
+   "Elinchrom"
+  ],
+  "faceM": [
+   0.7,
+   0.7
+  ],
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.elinchrom.com/discover/educational/the-softlite-white-beauty-dish/",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "datasheet",
+  "note": "70 cm (27.6 in) on Elinchrom's own page; listed 82 deg coverage. No light loss published. Transmission null: no published figure."
+ },
+ {
+  "id": "elinchrom-softlite-44",
+  "name": "Elinchrom Softlite Beauty Dish Reflector 44 cm",
+  "type": "softbox",
+  "category": "beauty_dish",
+  "fits": [
+   "Elinchrom"
+  ],
+  "faceM": [
+   0.44,
+   0.44
+  ],
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.elinchrom.co.uk/wp-content/uploads/2023_09_20_Elinchrom_ProductChart_web.pdf",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "44 cm per Elinchrom UK 2023 product chart (seen via search extract; PDF later 404). Coverage not confirmed. Transmission null: no published figure."
+ },
+ {
+  "id": "profoto-softlight-white",
+  "name": "Profoto Softlight Reflector White",
+  "type": "softbox",
+  "category": "beauty_dish",
+  "fits": [
+   "Profoto"
+  ],
+  "faceM": [
+   0.525,
+   0.525
+  ],
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://profoto.com/de/products/light-shaping-tools/beauty-dishes/softlight-reflector-white/techspecs",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Front diameter 52.5 cm, 65 deg spread, from search extract of Profoto techspecs (page itself unreadable by fetch). Transmission null: no published figure."
+ },
+ {
+  "id": "profoto-beauty-dish-white",
+  "name": "Profoto Beauty Dish White",
+  "type": "softbox",
+  "category": "beauty_dish",
+  "fits": [
+   "Profoto"
+  ],
+  "faceM": [
+   0.6,
+   0.6
+  ],
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://profoto.com/au/products/light-shaping-tools/beauty-dishes/profoto-beauty-dish-white/techspecs",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "60 cm front diameter from search extract of Profoto techspecs (page unreadable by fetch). Transmission null: no published figure."
+ },
+ {
+  "id": "chimera-octa2-beauty-24",
+  "name": "Chimera Octa 2 collapsible beauty dish 24\"",
+  "type": "softbox",
+  "category": "beauty_dish",
+  "fits": [
+   "Chimera"
+  ],
+  "faceM": [
+   0.61,
+   0.61
+  ],
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://chimeralighting.com/cdn/shop/files/Octa_Tech_Bulletin.pdf",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "24 in (61 cm) from search extract of Chimera's tech bulletin (PDF text not readable). Transmission null: no published figure."
+ },
+ {
+  "id": "chimera-octa30-beauty",
+  "name": "Chimera Octa 30 collapsible beauty dish 30\"",
+  "type": "softbox",
+  "category": "beauty_dish",
+  "fits": [
+   "Chimera"
+  ],
+  "faceM": [
+   0.762,
+   0.762
+  ],
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/chimera-octa-30-collapsible-beauty-dish-white/p/cm6015",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "30 in (76 cm) front diameter, retailer listing. Transmission null: no published figure."
+ },
+ {
+  "id": "godox-bdr-w55",
+  "name": "Godox BDR-W55 Beauty Dish",
+  "type": "softbox",
+  "category": "beauty_dish",
+  "fits": [
+   "Bowens"
+  ],
+  "faceM": [
+   0.54,
+   0.54
+  ],
+  "transmission": null,
+  "gridDeg": null,
+  "beamDeg": null,
+  "miredShift": null,
+  "datasheetNames": [],
+  "source_url": "https://www.adorama.com/gobdrw55.html",
+  "accessed": "2026-12-10",
+  "status": "current",
+  "confidence": "third_party",
+  "note": "Retailers list 54 cm (21.3 in); some say 55 cm. godox.com page returned 404. Transmission null: no published figure."
  }
 ]

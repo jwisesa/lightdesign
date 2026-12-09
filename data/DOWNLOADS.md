@@ -392,3 +392,7 @@ Read through the fetch tool; PDFs were kept only in the session's tool-results f
 - https://www.videoexpert.eu/f/docs/studio-panels/Titan-Data-Sheet.pdf (1.3 MB): Rotolight Titan X2 product information March 2020, photometric table, weights.
 - https://kinoflo.com/wp-content/uploads/2022/08/Select-3020-LED-DMX-1.pdf (2.6 MB): Select 30/20 archive page; only kit dimensions, no photometrics readable, nothing added.
 - kinoflo.com/image-l80-led (page text), rotolight.com/pages/titanx2 (page text), godox.com/product-d/LEDP260.html (no non-C variant stated).
+
+# Butterfly, scrim, beauty dish pass (2026-12-10)
+
+tools_scripts/add_butterfly_scrim_dish.py. Read as page text only, nothing stored: aputure.com light-dome-mini-iii and light-dome-iii (datasheet sizes), elinchrom.com Softlite educational page (70 cm). Search extracts only (pages unreadable or blocked): Profoto techspecs, Elinchrom UK product chart (404 on fetch), Chimera tech bulletin PDF (binary, no text), Adorama/Best Buy/B&H retailer text for Matthews butterfly fabric size and Mole/ARRI scrims. Blocked: msegrip.com (429), adorama.com (403), godox.com (404), matthewstudio.com (empty). Not found: stop values for nets (Lee nets are lens filters), Rosco net losses, graduated scrims, dome diffuser sizes, Westcott/Nanlite dishes, reflectance of UltraBounce/muslin/Griffolyn/lame/duvetyne/foamcore (no published number found, assumptions unchanged).
