@@ -371,3 +371,7 @@ No files downloaded. Pages consulted as text only: arri.com L-series Plus tech-s
 # Phase B fixtures (2026-12-09)
 
 No files downloaded. Text of rotolight.com/pages/aeos2 and kinoflo.com/diva-lite-31-led read through the fetch tool; other figures from web-search extracts (marked third_party in each fixture's source_note). Kino Flo IES files exist on the product pages but were not downloaded.
+
+# Phase C photometry pass (2026-12-09): local re-read of already downloaded PDFs
+
+No new downloads. Image-only Godox manuals under data/catalogs/godox/ were rendered and read (macOS Vision OCR + visual check): 1677314352974401 (LED170 II), 1677316501646907 (LED308 II), 1678244813511524 (LED500), 1678342033279771 and 1678342110959840 (LED36/LED64), 1693366956251076 (FL60/100/150), 1677304856186320 (LR160), 1693298889629697 (TL30, no distance), 1692172752179997 (M1), 1692351096160364 and 1678264418578371 (CL10). NANLITE_Catalogue_202605_EN.pdf re-read page by page for the FS series.

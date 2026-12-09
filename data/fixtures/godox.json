@@ -159,14 +159,14 @@
    {
     "lux": 35900,
     "distance_m": 3,
-    "modifier": "45\u00b0 reflector",
+    "modifier": "45° reflector",
     "cct": 3200,
     "beam_deg": 45
    },
    {
     "lux": 44600,
     "distance_m": 3,
-    "modifier": "45\u00b0 reflector",
+    "modifier": "45° reflector",
     "cct": 5600,
     "beam_deg": 45
    }
@@ -7060,14 +7060,14 @@
    {
     "lux": 4470,
     "distance_m": 1,
-    "modifier": "90\u00b0 barndoor",
+    "modifier": "90° barndoor",
     "cct": 3200,
     "beam_deg": null
    },
    {
     "lux": 4880,
     "distance_m": 1,
-    "modifier": "90\u00b0 barndoor",
+    "modifier": "90° barndoor",
     "cct": 5600,
     "beam_deg": null
    }
@@ -7379,9 +7379,9 @@
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/TL30.html",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.30 (no usable illuminance-at-distance figure there); 740 lux listed without distance; filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "source_note": "Godox TL30 manual (1693298889629697.pdf, OCR) lists 100% brightness 740 lux with NO distance, max 8W, 2700-6500K, CRI 97. Lux not stored because the distance is not stated (would be a guess). Sources tried: Godox catalogue p.30, TL30 manual (EN/DE), product page godox.com/product-d/TL30.html (no figures).",
   "hsi": null,
   "gm_tint": null
  },
@@ -8870,18 +8870,27 @@
   "line": "Godox",
   "model": "LED170II",
   "kind": "panel",
-  "watts": null,
+  "watts": 10,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2700,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LED170II-LED308II.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230225/1677314352974401.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Godox LED170/LED126/LED170II manual, p.4 Technical Data (LED170 II column only): Brightness \">2700Lux (0.5m)\" - a lower bound, stored as 2700 lux at 0.5 m; Power \"<10W\" (max), stored as 10; CCT 5500-6500K, CCT of the measurement not stated. DATASHEET (bound). LED170 and LED126 are not in the table (missing)."
  },
  {
   "id": "godox-led308ii",
@@ -8889,18 +8898,44 @@
   "line": "Godox",
   "model": "LED308II",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 21,
+  "cct": [
+   3300,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 860,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4100,
+    "beam_deg": null
+   },
+   {
+    "lux": 430,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3300,
+    "beam_deg": null
+   },
+   {
+    "lux": 430,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LED170II-LED308II.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230225/1677316501646907.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Godox LED308 II series manual p.6 spec table, LED308C II (changeable 3300-5600K) column: 100% illuminance 860 lux (1 m, 4100K), 430 lux (1 m, 3300K), 430 lux (1 m, 5600K); power max 21W. LED308W II and Y II (single colour) list 860 lux at 1 m. DATASHEET."
  },
  {
   "id": "godox-led1000bi-ii",
@@ -9082,18 +9117,30 @@
   "line": "Godox",
   "model": "FL60",
   "kind": "mat",
-  "watts": null,
-  "cct": null,
+  "watts": 60,
+  "cct": [
+   3300,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1800,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230830/1693366956251076.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Godox FL series manual (German) p.5 Technische Daten: FL60 60W, 100% brightness \"< 1800 Lux\" (darkroom, 1 m: upper bound, stored 1800), CCT 3300-5600K +-200K, 30x45 cm. DATASHEET (bound)."
  },
  {
   "id": "godox-fl100",
@@ -9101,18 +9148,30 @@
   "line": "Godox",
   "model": "FL100",
   "kind": "mat",
-  "watts": null,
-  "cct": null,
+  "watts": 100,
+  "cct": [
+   3300,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3300,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230830/1693366956251076.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Godox FL series manual (German) p.5: FL100 100W, \"< 3300 Lux\" at 1 m darkroom (upper bound, stored 3300), 3300-5600K, 40x60 cm. DATASHEET (bound)."
  },
  {
   "id": "godox-fl150s",
@@ -9126,17 +9185,25 @@
    5600
   ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4300,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    600,
    600
   ],
   "mount": null,
   "status": null,
-  "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.26 (no usable illuminance-at-distance figure there); table gives only \"<4300 lux\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "source_url": "https://www.godox.com/static/upload/file/20230830/1693366956251076.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Godox FL series manual (German) p.5: FL150S/FL150R 150W, \"< 4300 Lux\" at 1 m darkroom (upper bound, stored 4300), 3300-5600K, 60x60 cm. DATASHEET (bound).",
   "hsi": null,
   "gm_tint": null
  },
@@ -9152,17 +9219,25 @@
    5600
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4300,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    300,
    1200
   ],
   "mount": null,
   "status": null,
-  "source_url": "https://www.godox.com/product-d/flexible-led-light.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.26 (no usable illuminance-at-distance figure there); table gives only \"<4300 lux\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "source_url": "https://www.godox.com/static/upload/file/20230830/1693366956251076.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Godox FL series manual (German) p.5: FL150S/FL150R share one lux figure \"< 4300 Lux\" at 1 m darkroom (upper bound); 150W; 3300-5600K; FL150R is 30x120 cm. DATASHEET (bound).",
   "hsi": null,
   "gm_tint": null
  },
@@ -9435,18 +9510,44 @@
   "line": "Godox",
   "model": "LED500L",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 32,
+  "cct": [
+   3300,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2900,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1450,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3300,
+    "beam_deg": null
+   },
+   {
+    "lux": 1450,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/LED500L-LED500LR.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230308/1678244813511524.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Godox LED500 series manual p.5 spec table, changeable version (LC) column: 2900 lux (1 m, 4200K), 1450 lux (1 m, 3300K), 1450 lux (1 m, 5600K); power max 32W. White/yellow versions list 2900 lux at 1 m. Table is shared by LED500L and LED500LR (LR has no reflectors; no separate figures). DATASHEET."
  },
  {
   "id": "godox-led500lr",
@@ -9454,18 +9555,44 @@
   "line": "Godox",
   "model": "LED500LR",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 32,
+  "cct": [
+   3300,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2900,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1450,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3300,
+    "beam_deg": null
+   },
+   {
+    "lux": 1450,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/LED500L-LED500LR.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230308/1678244813511524.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Godox LED500 series manual p.5, same shared table as LED500L (changeable version): 2900 lux 1 m 4200K, 1450 lux 1 m at 3300K and 5600K; max 32W. DATASHEET."
  },
  {
   "id": "godox-led36",
@@ -9474,17 +9601,29 @@
   "model": "LED36",
   "kind": "panel",
   "watts": null,
-  "cct": null,
+  "cct": [
+   5500,
+   6500
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 260,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230309/1678342033279771.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Godox LED36/LED64 manual, LED36 table: Brightness \">260Lux (0.5m)\" (lower bound, stored 260); CCT 5500-6500K; power listed \"<1.3W\" (not stored: unclear if consumption). DATASHEET (bound)."
  },
  {
   "id": "godox-led64",
@@ -9495,15 +9634,24 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1000,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/LED36-LED64-LED126-LED170.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230309/1678342110959840.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Godox LED36/LED64 manual (LED64 file), Technical Data: Brightness \">1000Lux (0.5m)\" (lower bound, stored 1000). CCT and wattage not read for this model (missing). DATASHEET (bound)."
  },
  {
   "id": "godox-led126",
@@ -10347,9 +10495,9 @@
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/M1.html",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.46 (no usable illuminance-at-distance figure there); 1700 lux listed without distance; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "source_note": "Godox M1 manual (French, 1692172752179997.pdf) lists \"Max. 1700\" lux with no distance, max 13W, 2500-8500K. Lux not stored: distance unstated. Sources tried: catalogue p.46, manual.",
   "hsi": null,
   "gm_tint": null
  },
@@ -10421,7 +10569,7 @@
   "line": "Godox",
   "model": "CL10",
   "kind": "other",
-  "watts": null,
+  "watts": 10,
   "cct": null,
   "rgb": null,
   "photometry": [],
@@ -10429,10 +10577,11 @@
   "mount": null,
   "status": "current",
   "source_url": "https://www.godox.com/product-d/CL10.html",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Godox CL10 manual (1692351096160364.pdf, Japanese; 1678264418578371.pdf EN): 10W, ~1100 lux (green light only, distance not stated), 120 deg illumination angle. Lux not stored: no distance and colour-specific. Sources tried: both manuals."
  },
  {
   "id": "godox-lr120",
@@ -10516,7 +10665,15 @@
    8000
   ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 400,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    492,
    590,
@@ -10524,10 +10681,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LR160.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.42 (no usable illuminance-at-distance figure there); table gives only \"Below 400\", an upper bound; filled: watts, cct, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "source_url": "https://www.godox.com/static/upload/file/20230225/1677304856186320.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Godox LR160 manual p.6: \"Below 400 (1 meter)\" lux (upper bound, stored 400), approx. 18W, 3300-8000K. DATASHEET (bound).",
   "hsi": null,
   "gm_tint": null
  },
