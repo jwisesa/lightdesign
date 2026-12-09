@@ -33,6 +33,8 @@ public final class PathTracer {
     private let queue: MTLCommandQueue
     private let trace, resolve: MTLComputePipelineState
     private let renderer: Renderer
+    /// The .cube for the LUT view of the traced picture.
+    public var lut: CubeLUT? { get { renderer.lut } set { renderer.lut = newValue } }
     private struct Job {
         var input: FrameInput
         var rect: (x: Int, y: Int, w: Int, h: Int)

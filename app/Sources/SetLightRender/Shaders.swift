@@ -491,7 +491,16 @@ enum Shaders {
         return b.p.z > 0.5 ? float4(c * b.p.w, 0) : float4(c, 1000);
     }
 
-    struct Post { float4 rect; float4 p; float4 flags; float4 lens; float4 vignette; };
+    struct Post {
+        float4 rect; float4 p; float4 flags; float4 lens; float4 vignette;
+        float4 view;                  // x mode (0 scene, 1 log, 2 rec709, 3 lut), y log curve index (LogCurve.gpuIndex), z noise on, w noise seed
+        float4 m0, m1, m2;            // working space (Rec.709) -> camera gamut, rows
+        float4 n0, n1, n2;            // camera gamut -> working space, rows
+        float4 lutMin;                // xyz DOMAIN_MIN, w 3D size (0 = none)
+        float4 lutMax;                // xyz DOMAIN_MAX, w 1D size (0 = none)
+        float4 lut1;                  // 1D input range min, max
+        float4 noise;                 // read sigma / clip, 1 / full-well electrons, clip (scene linear)
+    };
     // rect: viewport origin xy, size zw (px). p: exposure k, coc at infinity px (diameter, source px), focus m,
     // source px per output px (0: same size, read texel for texel; < 1: a reduced moving frame, filtered up). flags: thirdEye, falseColor, linearOut, encodeSRGB
     // lens: blades (0 = round), rotation rad, bokeh width/height (1/squeeze). vignette: kx, ky, corner stops, mode (0 off, 1 cos4, 2 stops)
@@ -566,19 +575,157 @@ enum Shaders {
         return float3(srgbEncode(float3(saturate(y))).x);
     }
 
+    // ---- Camera colour: log curves (ported from ColorCurves.swift, see ColorGPUTests), gamut, .cube, sensor noise ----
+    constant float C4A = 2231.8263090676883, C4B = 0.9071358748778103, C4C = 0.09286412512218964, C4S = 0.1135972086105891, C4T = -0.01805699611991131;
+
+    static float logEnc(float x, int i) {
+        switch (i) {
+        case 1: return x > 0.010591 ? 0.24719 * log10(5.555556 * x + 0.052272) + 0.385537 : 5.367655 * x + 0.092809;
+        case 2: return x >= C4T ? (log2(C4A * x + 64.0) - 6.0) / 14.0 * C4B + C4C : (x - C4T) / C4S;
+        case 3: { float v = x + 0.01; return v < 0 ? v * 15.1927 : 0.224282 * log10(v * 155.975327 + 1.0); }
+        case 4: return x < 0.01 ? 5.6 * x + 0.125 : 0.241514 * log10(x + 0.00873) + 0.598206;
+        case 5: return x >= 0.01125 ? (420.0 + log10((x + 0.01) / 0.19) * 261.5) / 1023.0 : (x * (171.2102946929 - 95.0) / 0.01125 + 95.0) / 1023.0;
+        case 6: { float d = max(x / 0.9, -0.0452664); return (64.0 + 876.0 * (0.529136 * log10(10.1596 * d + 1.0) + 0.0730597)) / 1023.0; }
+        case 7: return x > 0.014 ? 0.36726845 * log10(14.98325 * x + 1.0) + 0.12240537
+                      : x < -0.014 ? -0.36726845 * log10(-14.98325 * x + 1.0) + 0.12783901 : 1.9754798 * x + 0.12512219;
+        case 8: return x >= 0.01 ? 0.08550479 * log2(x + 0.00964052) + 0.69336945
+                      : x >= -0.05641088 ? 47.28711236 * (x + 0.05641088) * (x + 0.05641088) : 0.0;
+        case 9: return x >= 0.00089 ? 0.344676 * log10(0.555556 * x + 0.009468) + 0.790453 : 8.735631 * x + 0.092864;
+        case 10: case 11: return x >= 0.000889 ? 0.245281 * log10(5.555556 * x + 0.064829) + 0.384316 : 8.799461 * x + 0.092864;
+        case 12: return (x < 0.328 ? 650.0 * pow(max(x + 0.0075, 0.0), 1.0 / 3.0) : 150.0 * log(x) + 619.0) / 1023.0;
+        case 13: return x <= 0.0078 ? 6.025 * x + 0.0929 : log10(x * 0.9892 + 0.0108) * 0.256663 + 0.584555;
+        case 14: return x >= -0.008239 ? log10(66.64 * x + 1.0) * 0.296 * 0.907136 + 0.092864 : (x + 0.008239) / 0.017178;
+        case 15: return x < 0.005 ? 8.283605932402494 * x + 0.09246575342465753 : 0.08692876065491224 * log(x + 0.005494072432257808) + 0.5300133392291939;
+        }
+        return x;
+    }
+
+    static float logDec(float y, int i) {
+        switch (i) {
+        case 1: return y > 0.149658 ? (pow(10.0, (y - 0.385537) / 0.24719) - 0.052272) / 5.555556 : (y - 0.092809) / 5.367655;
+        case 2: return y >= 0 ? (exp2(14.0 * (y - C4C) / C4B + 6.0) - 64.0) / C4A : y * C4S + C4T;
+        case 3: return y < 0 ? y / 15.1927 - 0.01 : (pow(10.0, y / 0.224282) - 1.0) / 155.975327 - 0.01;
+        case 4: return y < 0.181 ? (y - 0.125) / 5.6 : pow(10.0, (y - 0.598206) / 0.241514) - 0.00873;
+        case 5: return y >= 171.2102946929 / 1023.0 ? pow(10.0, (y * 1023.0 - 420.0) / 261.5) * 0.19 - 0.01 : (y * 1023.0 - 95.0) * 0.01125 / (171.2102946929 - 95.0);
+        case 6: return 0.9 * (pow(10.0, ((y * 1023.0 - 64.0) / 876.0 - 0.0730597) / 0.529136) - 1.0) / 10.1596;
+        case 7: {
+            float hi = 0.12512219 + 1.9754798 * 0.014, lo = 0.12512219 - 1.9754798 * 0.014;
+            if (y > hi) return (pow(10.0, (y - 0.12240537) / 0.36726845) - 1.0) / 14.98325;
+            if (y < lo) return -(pow(10.0, (0.12783901 - y) / 0.36726845) - 1.0) / 14.98325;
+            return (y - 0.12512219) / 1.9754798;
+        }
+        case 8: {
+            float pt = 47.28711236 * (0.01 + 0.05641088) * (0.01 + 0.05641088);
+            if (y >= pt) return exp2((y - 0.69336945) / 0.08550479) - 0.00964052;
+            return y >= 0 ? sqrt(y / 47.28711236) - 0.05641088 : -0.05641088;
+        }
+        case 9: return y >= 0.100537775223865 ? (pow(10.0, (y - 0.790453) / 0.344676) - 0.009468) / 0.555556 : (y - 0.092864) / 8.735631;
+        case 10: case 11: return y >= 0.100686685370811 ? (pow(10.0, (y - 0.384316) / 0.245281) - 0.064829) / 5.555556 : (y - 0.092864) / 8.799461;
+        case 12: { float c = y * 1023.0; return c < 452.0 ? pow(c / 650.0, 3.0) - 0.0075 : exp((c - 619.0) / 150.0); }
+        case 13: return y <= 6.025 * 0.0078 + 0.0929 ? (y - 0.0929) / 6.025 : (pow(10.0, (y - 0.584555) / 0.256663) - 0.0108) / 0.9892;
+        case 14: return y >= 0 ? (pow(10.0, (y - 0.092864) / 0.296 / 0.907136) - 1.0) / 66.64 : y * 0.017178 - 0.008239;
+        case 15: return y < 8.283605932402494 * 0.005 + 0.09246575342465753 ? (y - 0.09246575342465753) / 8.283605932402494
+                                                                             : exp((y - 0.5300133392291939) / 0.08692876065491224) - 0.005494072432257808;
+        }
+        return y;
+    }
+
+    static float3 logEnc3(float3 x, int i) { return float3(logEnc(x.x, i), logEnc(x.y, i), logEnc(x.z, i)); }
+    static float3 logDec3(float3 y, int i) { return float3(logDec(y.x, i), logDec(y.y, i), logDec(y.z, i)); }
+    static float3 rows3(float4 a, float4 b, float4 c, float3 v) { return float3(dot(a.xyz, v), dot(b.xyz, v), dot(c.xyz, v)); }
+
+    static uint pcg(uint v) {
+        uint s = v * 747796405u + 2891336453u;
+        uint w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u;
+        return (w >> 22u) ^ w;
+    }
+    // Gaussian per channel by Box-Muller from a hash of the pixel; no fixed pattern.
+    static float3 gaussian3(float2 px, float seed) {
+        uint2 q = uint2(px);
+        uint h = pcg(q.x + pcg(q.y + pcg(uint(seed) + 1u)));
+        float3 g;
+        for (int k = 0; k < 3; k++) {
+            uint a = pcg(h + uint(2 * k) * 2654435761u + 1u), b = pcg(a ^ 0x9e3779b9u);
+            float u1 = (float(a >> 8) + 0.5) / 16777216.0, u2 = (float(b >> 8) + 0.5) / 16777216.0;
+            g[k] = sqrt(-2.0 * log(u1)) * cos(6.2831853 * u2);
+        }
+        return g;
+    }
+    // variance = read² + shot, in units of the clip level (NoiseModel.swift)
+    static float3 sensorNoise(float3 x, float2 px, constant Post& u) {
+        float3 s = max(x, 0.0) / u.noise.z;
+        float3 sigma = sqrt(u.noise.x * u.noise.x + s * u.noise.y) * u.noise.z;
+        return x + sigma * gaussian3(px, u.view.w);
+    }
+
+    // tetrahedral interpolation, the branch table of OpenColorIO Lut3DOpCPU (CubeLUT.tetrahedral)
+    static float3 lutTetra(float3 v, constant Post& u, texture3d<float> t3) {
+        int n = int(u.lutMin.w);
+        float3 q = clamp((v - u.lutMin.xyz) / (u.lutMax.xyz - u.lutMin.xyz), 0.0, 1.0) * float(n - 1);
+        int3 i = min(int3(q), int3(n - 2));
+        float3 f = q - float3(i);
+        float3 c0 = t3.read(uint3(i)).rgb, c7 = t3.read(uint3(i + 1)).rgb;
+        #define AT(a, b, g) t3.read(uint3(i + int3(a, b, g))).rgb
+        float3 p, r; float a, b, g;
+        if (f.x >= f.y) {
+            if (f.y >= f.z) { p = AT(1, 0, 0); r = AT(1, 1, 0); a = f.x; b = f.y; g = f.z; }
+            else if (f.x >= f.z) { p = AT(1, 0, 0); r = AT(1, 0, 1); a = f.x; b = f.z; g = f.y; }
+            else { p = AT(0, 0, 1); r = AT(1, 0, 1); a = f.z; b = f.x; g = f.y; }
+        } else {
+            if (f.z >= f.y) { p = AT(0, 0, 1); r = AT(0, 1, 1); a = f.z; b = f.y; g = f.x; }
+            else if (f.z >= f.x) { p = AT(0, 1, 0); r = AT(0, 1, 1); a = f.y; b = f.z; g = f.x; }
+            else { p = AT(0, 1, 0); r = AT(1, 1, 0); a = f.y; b = f.x; g = f.z; }
+        }
+        #undef AT
+        return c0 + a * (p - c0) + b * (r - p) + g * (c7 - r);
+    }
+    static float3 lutApply(float3 v, constant Post& u, texture3d<float> t3, texture1d<float> t1) {
+        int n1 = int(u.lutMax.w);
+        if (n1 > 0) {   // 1D shaper per channel, linear
+            for (int k = 0; k < 3; k++) {
+                float q = clamp((v[k] - u.lut1.x) / (u.lut1.y - u.lut1.x), 0.0, 1.0) * float(n1 - 1);
+                int i = min(int(q), n1 - 2);
+                v[k] = mix(t1.read(uint(i))[k], t1.read(uint(i + 1))[k], q - float(i));
+            }
+        }
+        return int(u.lutMin.w) > 0 ? lutTetra(v, u, t3) : v;
+    }
+
+    // The picture as the camera would record it (modes 1-3): scene linear Rec.709 -> camera gamut -> (noise) -> log code, clipped to 0...1.
+    // Returns the display signal, already encoded; `decoded` is the scene-linear Rec.709 picture for mode 2 (false colour).
+    static float3 recordedSignal(float3 lin, float2 px, constant Post& u, bool noise, texture3d<float> t3, texture1d<float> t1, thread float3& decoded) {
+        int mode = int(u.view.x), ci = int(u.view.y);
+        float3 cam = rows3(u.m0, u.m1, u.m2, lin);
+        if (noise && u.view.z > 0.5) cam = sensorNoise(cam, px, u);
+        float3 code = saturate(logEnc3(cam, ci));
+        decoded = lin;
+        if (mode == 1) return code;
+        if (mode == 3) return saturate(lutApply(code, u, t3, t1));
+        decoded = rows3(u.n0, u.n1, u.n2, logDec3(code, ci));
+        return srgbEncode(toneMap(max(decoded, 0.0)));
+    }
+
     // Small neutral copy of the monitor picture for the waveform: no depth of field, no false colour.
     // rect: size of the small target in zw.
-    fragment float4 scopeFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]]) {
+    fragment float4 scopeFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]],
+                                  texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]]) {
         constexpr sampler s(filter::linear, address::clamp_to_edge);
         float2 uv = pos.xy / u.rect.zw;
         float3 c = tex.sample(s, uv).rgb * u.p.x;
         if (u.vignette.w > 0.5) c *= vignetteGain(uv * 2 - 1, u);
+        if (u.view.x > 0.5) {   // the waveform shows what the monitor shows: log codes, or the LUT output (no noise)
+            float3 decoded;
+            return float4(recordedSignal(c, pos.xy, u, false, lut3, lut1, decoded), 1);
+        }
         return float4(srgbEncode(toneMap(c)), 1);
     }
 
-    fragment float4 postFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]]) {
+    fragment float4 postFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]],
+                                 texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]]) {
         float2 px = pos.xy - u.rect.xy;
         float3 out;   // display linear
+        float3 signal = 0;   // display-encoded, when the colour view made it directly
+        bool direct = false;
         constexpr sampler up(coord::pixel, filter::linear, address::clamp_to_edge);
         if (u.flags.x > 0.5) {
             float4 t = u.p.w > 0 ? tex.sample(up, px * u.p.w) : tex.read(uint2(px));
@@ -591,11 +738,24 @@ enum Shaders {
                 c *= vignetteGain(q, u);
             }
             if (u.flags.z > 0.5) return float4(c, 1);
-            out = u.flags.y > 0.5 ? srgbDecode(falseColor(dot(c, float3(0.2126, 0.7152, 0.0722)))) : toneMap(c);
+            if (u.view.x < 0.5) {   // Scene: the app's own look
+                if (u.view.z > 0.5) c = sensorNoise(c, px, u);
+                out = u.flags.y > 0.5 ? srgbDecode(falseColor(dot(c, float3(0.2126, 0.7152, 0.0722)))) : toneMap(c);
+            } else {
+                float3 decoded;
+                signal = recordedSignal(c, px, u, true, lut3, lut1, decoded);
+                direct = true;
+                if (u.flags.y > 0.5 && u.view.x > 1.5 && u.view.x < 2.5) {   // false colour is defined for Scene and Rec.709 (analytic) only
+                    signal = falseColor(dot(max(decoded, 0.0), float3(0.2126, 0.7152, 0.0722)));
+                }
+                out = signal;   // encoded; converted below
+            }
         }
         if (u.flags.w > 0.5) {
             float dither = fract(52.9829189 * fract(dot(pos.xy, float2(0.06711056, 0.00583715)))) - 0.5;
-            out = srgbEncode(out) + dither / 255;
+            out = (direct ? signal : srgbEncode(out)) + dither / 255;
+        } else if (direct) {
+            out = srgbDecode(signal);   // the target encodes to sRGB itself
         }
         return float4(out, 1);
     }

@@ -26,7 +26,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--lut", "--recording", "--noise"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -90,9 +90,33 @@ enum Headless {
             }
             realistic = n
         }
+        // Camera colour: --view-mode scene|log|rec709|lut, --lut file.cube, --recording curve/gamut (e.g. slog3/sgamut3), --noise on|off
+        var colour = scene.colour ?? ColourSetup()
+        if let m = options["--view-mode"] {
+            guard ColourView(rawValue: m) != nil else { throw Failure(description: "--view-mode must be scene, log, rec709 or lut") }
+            colour.view = m
+        }
+        if let r = options["--recording"] { colour.recording = r }
+        if let n = options["--noise"] {
+            guard ["on", "off"].contains(n) else { throw Failure(description: "--noise must be on or off") }
+            colour.noise = n == "on"
+        }
+        if let l = options["--lut"] { colour.lutPath = l }
+        var cube: CubeLUT?
+        if let path = colour.lutPath, colour.mode == .lut || options["--lut"] != nil {
+            do { cube = try CubeLUT.load(URL(fileURLWithPath: path)) }
+            catch { throw Failure(description: "LUT \(path): \(error)") }
+        }
+        if colour.mode == .lut, cube == nil { throw Failure(description: "--view-mode lut needs --lut file.cube") }
+        if colour != ColourSetup() { scene.colour = colour }
+        if let b = catalog.cameras.first(where: { $0.id == scene.camera.bodyId }), colour.mode != .scene,
+           catalog.colour.effectiveView(colour, body: b.id, lutLoaded: cube != nil) == .scene {
+            FileHandle.standardError.write(Data("note: \(b.brand) \(b.model) cannot show \(colour.mode.label) with this recording (no log data, no formula, UNVERIFIED curve or no LUT); rendering Scene\n".utf8))
+        }
         guard let device = MTLCreateSystemDefaultDevice() else { throw Failure(description: "no Metal device") }
         if realistic != nil, !PathTracer.isSupported(device) { throw PathTracer.Failure.unsupported }
         let renderer = try Renderer(device: device)
+        renderer.lut = cube
         if let frames, let out = options["--out"], let fps = scene.animation?.fps {
             let dir = URL(fileURLWithPath: out, isDirectory: true)
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -107,6 +131,7 @@ enum Headless {
         if let still = options["--still"] {
             if let cap = realistic {
                 let tracer = try PathTracer(device: device)
+                tracer.lut = cube
                 try tracer.start(scene, catalog, width: size[0], height: size[1])
                 let began = Date()
                 let r = try tracer.run(cap: cap)

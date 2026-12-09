@@ -313,9 +313,17 @@ private struct ScheduleField: View {
 struct ScopeColumn: View {
     let model: AppModel
 
+    /// Which encoding the scope shows: scene (display) or the recorded log codes.
+    static func scopeTitle(_ model: AppModel) -> String {
+        let d = model.panelDocument
+        let v = model.catalog.colour.effectiveView(d.colour, body: d.camera.bodyId, lutLoaded: model.lutSummary != nil)
+        guard v != .scene, let p = model.catalog.colour.profile(d.colour?.recording, body: d.camera.bodyId) else { return "Waveform · scene" }
+        return v == .log ? "Waveform · \(p.curveName) codes" : v == .lut ? "Waveform · LUT output" : "Waveform · Rec.709 (scene)"
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            TapeLabel("Waveform").padding(.horizontal, 12).padding(.top, 8)
+            TapeLabel(Self.scopeTitle(model)).padding(.horizontal, 12).padding(.top, 8)
             ZStack {
                 Theme.viewportSurround
                 if model.monitorHidden {

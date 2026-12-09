@@ -16,3 +16,9 @@ Then: PHASE2.md A to G.
 Also requested:
 - Every kind of lighting modifier (data/modifiers.json, then PHASE2.md section C).
 - UI/UX exploration in design/ (distinct, on theme, no generic AI look), then apply the chosen direction.
+
+Camera colour pipeline (done, see README "Warna kamera"):
+- [done] Log curves and gamuts per camera, Log / Rec.709 / LUT views on monitor and Export Still, .cube 1D/3D, simple ISO-dependent noise.
+- [open] Canon Log 2, S-Log2, D-Log M, Z-Log2: no public formula in the source, views disabled.
+- [open] Check native ISO lists (Alexa 35, Venice, FX3 are user-stated; venice2-6k in data/cameras.json lists 500/2500, probably a Venice 1 value) and noise constants against measurements.
+- [open] ACES 2.0 Output Transform (not ported), 10-bit quantisation, UI only checked through headless renders.

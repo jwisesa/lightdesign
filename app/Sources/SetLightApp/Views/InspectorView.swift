@@ -1,5 +1,6 @@
 import SetLightCore
 import SwiftUI
+import UniformTypeIdentifiers
 import simd
 
 /// Label, scrubbable number, unit. Values are clamped to `range`.
@@ -502,6 +503,7 @@ private struct CameraSections: View {
 
     var body: some View {
         CameraBodySection(model: model)
+        CameraColourSection(model: model)
         TapeSection("Lens") {
             LabeledContent("Series") {
                 SearchDropDown(title: model.lens.map { "\($0.brand) \($0.name)" } ?? "Choose…", prompt: "Search \(model.catalog.lenses.count) lens series",
@@ -1026,5 +1028,67 @@ private struct LightModifiers: View {
                 }
             }
         }
+    }
+}
+
+/// Recording profile, monitor view, LUT, noise. Data: data/color (curve and gamut status copied from the colour-science project).
+private struct CameraColourSection: View {
+    let model: AppModel
+
+    var body: some View {
+        let doc = model.panelDocument
+        let id = doc.camera.bodyId
+        let data = model.catalog.colour
+        let profiles = data.profiles(id)
+        TapeSection("Colour") {
+            if profiles.isEmpty {
+                Text("No log data for this camera").foregroundStyle(Theme.missing)
+                    .help("Film cameras and bodies without a recording profile in data/color/camera_log.json: Scene view only.")
+            } else {
+                let current = data.profile(doc.colour?.recording, body: id)
+                Picker("Recording", selection: Binding(get: { current?.id ?? "" }, set: { v in
+                    var c = model.document.colour ?? ColourSetup(); c.recording = v; model.document.colour = c })) {
+                    ForEach(profiles) { Text($0.usable ? $0.title : $0.title + " (no formula)").tag($0.id) }
+                }
+                let view = data.effectiveView(doc.colour, body: id, lutLoaded: model.lutSummary != nil)
+                Picker("View", selection: Binding(get: { doc.colour?.mode ?? .scene }, set: { v in
+                    var c = model.document.colour ?? ColourSetup(); c.view = v == .scene ? nil : v.rawValue; model.document.colour = c })) {
+                    ForEach(ColourView.allCases, id: \.self) { Text($0.label).tag($0) }
+                }
+                if let current {
+                    let tag = current.status == .verified ? "VERIFIED" : current.status.rawValue
+                    Text("\(current.curveName) / \(current.gamut?.name ?? "no gamut"): \(tag)")
+                        .font(.caption).foregroundStyle(current.status == .verified ? Color.secondary : Theme.assumed)
+                        .help(current.curveSource + (current.note.isEmpty ? "" : "\n" + current.note))
+                }
+                if (doc.colour?.mode ?? .scene) != view {
+                    Text(doc.colour?.mode == .rec709 ? "Analytic Rec.709 needs a VERIFIED curve." : doc.colour?.mode == .lut ? "Load a .cube first." : "This profile has no formula.")
+                        .font(.caption).foregroundStyle(Theme.missing)
+                }
+                if view == .log || view == .lut { Text("False colour is off in this view.").font(.caption).foregroundStyle(.secondary) }
+                HStack {
+                    Button("Load LUT…") { pickLUT() }
+                    Button("Clear") { model.clearLUT() }.disabled(model.lutSummary == nil && doc.colour?.lutPath == nil)
+                }
+                if let s = model.lutSummary { Text(s).font(.caption).foregroundStyle(.secondary)
+                    Text("Input assumed to be the camera's log and gamut (.cube convention); output shown as is. Tetrahedral interpolation.")
+                        .font(.caption2).foregroundStyle(.secondary) }
+                if let m = model.lutMessage { Text(m).font(.caption).foregroundStyle(Theme.missing) }
+                Toggle("Sensor noise", isOn: Binding(get: { doc.colour?.noise ?? false }, set: { v in
+                    var c = model.document.colour ?? ColourSetup(); c.noise = v ? true : nil; model.document.colour = c }))
+                if doc.colour?.noise == true, let n = data.noiseModel(body: id, recording: current, ei: doc.camera.iso, sensorWidthMm: model.catalog.sensor(doc.camera).widthMm) {
+                    Text("Native ISO \(Int(n.isoBranch)), \(String(format: "%.1f", n.dynamicRangeStops)) stops. ASSUMED: \(n.assumed.joined(separator: "; "))")
+                        .font(.caption2).foregroundStyle(Theme.assumed)
+                }
+            }
+        }
+        .task(id: doc.colour?.lutPath) { model.syncLUT() }
+    }
+
+    private func pickLUT() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [UTType(filenameExtension: "cube") ?? .data]
+        panel.message = "Choose a .cube LUT (1D or 3D, up to 65 points)"
+        if panel.runModal() == .OK, let url = panel.url { model.loadLUT(url) }
     }
 }

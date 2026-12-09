@@ -77,6 +77,8 @@ final class AppModel {
     var showIssues = false
     var confirmDiscard: PendingAction?
     var errorMessage: String?
+    var lutSummary: String?     // the loaded .cube, for the camera inspector
+    var lutMessage: String?     // why the last .cube was refused
     var searchFocusRequest = 0
     var tool = GizmoTool.move
     var snapping = false
@@ -617,7 +619,9 @@ final class AppModel {
     func saveRasterStill() {
         guard let device else { return }
         save(as: "Still.png", types: [.png]) { url in
-            let image = try Renderer(device: device).renderImage(document, catalog, view: .monitor, width: 1920, height: stillHeight)
+            let still = try Renderer(device: device)
+            still.lut = renderer?.lut   // the monitor's LUT, so the still matches
+            let image = try still.renderImage(document, catalog, view: .monitor, width: 1920, height: stillHeight)
             try ImageExport.writeStill(image, document, catalog, to: url)
         }
     }

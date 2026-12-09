@@ -48,6 +48,7 @@ struct FrameInput {
     var haze: Haze? = nil
     var hazeG = Float(Haze.g)            // tests set 0
     var hazeAmbient: SIMD3<Float>? = nil // outdoor cd/m² all round; nil = the room's mean bounce
+    var colour: ColourFrame? = nil       // camera colour pipeline of the monitor and stills; nil = Scene look, no noise
 }
 
 /// Which third-eye beam cones and camera frustum to draw.
@@ -64,6 +65,14 @@ public final class Renderer {
     /// Set while the user drags: keep the last bounce and board light instead of solving them again each frame
     /// (both wait for the GPU on the main thread). The first frame with this off brings them up to date.
     public var deferBounce = false
+    /// The .cube behind the LUT view (parsed by the caller; nil = none loaded). Uploaded to the GPU on first use after a change.
+    public var lut: CubeLUT? { didSet { lutGPU = nil; lutDirty = true } }
+    private var lutGPU: (t3: MTLTexture, t1: MTLTexture)?
+    private var lutDirty = false
+    private func lutTextures() -> (t3: MTLTexture, t1: MTLTexture)? {
+        if lutDirty { lutGPU = lut.flatMap { LUTTextures.make(device, $0) }; lutDirty = false }
+        return lutGPU
+    }
     private let device: MTLDevice
     private let queue: MTLCommandQueue
     private var scenePipelines: [Int: MTLRenderPipelineState] = [:]   // by nets (1), scenery (2) and haze (4), made on use
@@ -198,7 +207,7 @@ public final class Renderer {
         // a new texture each time, so a read still in flight is never overwritten
         guard let (u, source) = lastMonitor, let target = device.makeTexture(descriptor: d), let cb = queue.makeCommandBuffer() else { return }
         nonisolated(unsafe) let read = target   // only the completion handler touches it again
-        post.encodeScope(u, source: source, target: target, commandBuffer: cb)
+        post.encodeScope(u, source: source, target: target, lut: lutTextures(), commandBuffer: cb)
         cb.addCompletedHandler { @Sendable _ in
             var bytes = [UInt8](repeating: 0, count: w * h * 4)
             read.getBytes(&bytes, bytesPerRow: w * 4, from: MTLRegionMake2D(0, 0, w, h), mipmapLevel: 0)
@@ -323,6 +332,7 @@ public final class Renderer {
             var f = f
             (f.openWindows, f.environment, f.skyFill) = (open, env, fill)
             f.haze = s.haze
+            if view == .monitor { f.colour = ColourFrame.make(s, c, lutLoaded: lut != nil) }
             f.hazeAmbient = s.room.outdoor.map { ViewMath.f3(Haze.outdoorAmbient($0, floorAlbedo: s.room.floorAlbedo)) }
             return f
         }
@@ -537,9 +547,10 @@ public final class Renderer {
                          source: source, low: low, target: out, commandBuffer: cb) {
                 shown = out
             }
-            post.encode(PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)], p: [input.exposure, 0, input.focusM, 0],
-                                     flags: [0, input.falseColor ? 1 : 0, format == .rgba16Float ? 1 : 0, 1], lens: input.lens, vignette: input.vignette),
-                        source: shown, pass: pass, commandBuffer: cb)
+            var u = PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)], p: [input.exposure, 0, input.focusM, 0],
+                                 flags: [0, input.falseColor ? 1 : 0, format == .rgba16Float ? 1 : 0, 1], lens: input.lens, vignette: input.vignette)
+            u.apply(input.colour, lut: lut)
+            post.encode(u, source: shown, pass: pass, lut: lutTextures(), commandBuffer: cb)
         }
     }
 
@@ -714,12 +725,13 @@ public final class Renderer {
             }
         }
 
-        let uniforms = PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)],
+        var uniforms = PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)],
                                  p: [input.exposure, input.cocInfinityPx * Float(scale), input.focusM, moving ? Float(scale) : 0],
                                  flags: [third ? 1 : 0, input.falseColor ? 1 : 0, linear ? 1 : 0, 1],
                                  lens: input.lens, vignette: input.vignette)
+        uniforms.apply(input.colour, lut: lut)
         if input.kind == .monitor { lastMonitor = (uniforms, shown) }
-        post.encode(uniforms, source: shown, pass: into, commandBuffer: cb)
+        post.encode(uniforms, source: shown, pass: into, lut: lutTextures(), commandBuffer: cb)
     }
 
     private func fogTarget(_ key: String, _ w: Int, _ h: Int) -> MTLTexture? {

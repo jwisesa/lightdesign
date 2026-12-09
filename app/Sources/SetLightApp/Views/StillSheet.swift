@@ -64,6 +64,7 @@ struct StillSheet: View {
             status = "Building…"
             try await Task.sleep(for: .milliseconds(50))
             let tracer = try PathTracer(device: device)
+            tracer.lut = model.renderer?.lut
             try tracer.start(document, catalog, width: 1920, height: model.stillHeight)
             let began = Date()
             var shown = Date.distantPast
