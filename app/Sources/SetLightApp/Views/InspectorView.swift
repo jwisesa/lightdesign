@@ -180,6 +180,12 @@ struct InspectorView: View {
                 }
                 if let note = gear.note { Text(note).font(.caption).foregroundStyle(.secondary) }
             }
+            if model.catalog.propCategory(p.asset) == "Practicals" {
+                Text("Not a light: add a fixture for its output.").font(.caption).foregroundStyle(.secondary)
+            }
+            if let lift = p.lift, p.backdrop == nil, !p.isImport {
+                LabeledContent("Above floor") { Text("\(num(lift)) m").monospacedDigit() }.help("Page Up and Down in the third eye")
+            }
             Toggle("Locked", isOn: Binding(get: { model.document.prop(p.id)?.locked == true },
                                            set: { v in model.step { model.updateProp(p.id) { $0.locked = v ? true : nil } } }))
                 .help("Click still selects; dragging it orbits the view")

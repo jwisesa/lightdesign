@@ -321,3 +321,25 @@ does not match them); Sports_Female_01 was rejected (seated pose did not bake).
 | Male_Child_01 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Male_Child_01/Export/Male_Child_01.fbx | 5 | 50838736 | 2026-12-09 |
 | Chef_Female_01 (rejected, not kept) | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Chef_Female_01/Export/Chef_Female_01.fbx | 3 | 25710104 | 2026-12-09 |
 | Sports_Female_01 (rejected, not kept) | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Female_01/Export/Sports_Female_01.fbx | 5 | 50925696 | 2026-12-09 |
+
+# Poly Haven models, third batch: Phase 4 C presets (data/props_src/ and data/props/, gitignored, CC0-1.0)
+
+Same terms, fetcher and md5/size checks as the first batch. classic_laptop (second batch) is not shipped: its bake was
+moved out of data/props (0.65 x 0.54 x 0.49 m is not a laptop).
+
+| Asset | Page | Files | Bytes | Date |
+|---|---|---|---|---|
+| modern_wooden_cabinet | https://polyhaven.com/a/modern_wooden_cabinet | 5 | 2855522 | 2026-12-09 |
+| painted_wooden_cabinet_02 | https://polyhaven.com/a/painted_wooden_cabinet_02 | 5 | 1596230 | 2026-12-09 |
+| painted_wooden_chair_02 | https://polyhaven.com/a/painted_wooden_chair_02 | 5 | 2396396 | 2026-12-09 |
+| drill_press_01 | https://polyhaven.com/a/drill_press_01 | 5 | 4033544 | 2026-12-09 |
+| steel_frame_shelves_02 | https://polyhaven.com/a/steel_frame_shelves_02 | 5 | 540263 | 2026-12-09 |
+| portable_generator | https://polyhaven.com/a/portable_generator | 6 | 3434440 | 2026-12-09 |
+| barrel_stove | https://polyhaven.com/a/barrel_stove | 5 | 2146911 | 2026-12-09 |
+| utility_box_02 | https://polyhaven.com/a/utility_box_02 | 5 | 2029240 | 2026-12-09 |
+| concrete_road_barrier_02 | https://polyhaven.com/a/concrete_road_barrier_02 | 5 | 2928100 | 2026-12-09 |
+| chinese_tea_table | https://polyhaven.com/a/chinese_tea_table | 5 | 1581290 | 2026-12-09 |
+| chinese_armchair | https://polyhaven.com/a/chinese_armchair | 5 | 1703306 | 2026-12-09 |
+| chinese_stool | https://polyhaven.com/a/chinese_stool | 5 | 1793116 | 2026-12-09 |
+| chinese_cabinet | https://polyhaven.com/a/chinese_cabinet | 5 | 2341063 | 2026-12-09 |
+| chinese_console_table | https://polyhaven.com/a/chinese_console_table | 5 | 2792195 | 2026-12-09 |

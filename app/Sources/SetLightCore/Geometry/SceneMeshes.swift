@@ -220,17 +220,18 @@ public enum SceneMeshes {
     public static func build(prop p: PropInstance, _ c: Catalog) -> [DrawItem] {
         let centre = f3(p.position) + V3(0, Float(c.propSize(p).y / 2 + (p.lift ?? 0)), 0)
         var items: [DrawItem]
+        // imports are lifted by modelTransform, the box by propBox
+        let lifted = Prim.translation(V3(0, Float(p.lift ?? 0), 0)) * placement(p)
         if let b = p.backdrop {
             return [backdropItem(p, b)]
         } else if let g = c.gearItem(p.asset) {
             // ASSUMED albedos: wood, black fabric, bare metal
             let albedo: Float = switch g.kind { case .applebox: 0.35; case .sandbag: 0.05; case .track, .tripod: 0.2; case .dolly: 0.1; case .ladder: 0.4 }
-            items = [item(gearMesh(kind: g.kind, size: f3(g.size)).transformed(by: placement(p)), .diffuse(albedo: V3(repeating: albedo)), both, shadow: true)]
+            items = [item(gearMesh(kind: g.kind, size: f3(g.size)).transformed(by: lifted), .diffuse(albedo: V3(repeating: albedo)), both, shadow: true)]
         } else if let a = c.prop(p.asset), let groups = a.groups() {
-            let place = placement(p)
             items = groups.map { g in
                 let mat = a.materials[g.material]
-                var i = item(g.mesh.transformed(by: place), .diffuse(albedo: V3(repeating: 1)), both, shadow: true)
+                var i = item(g.mesh.transformed(by: lifted), .diffuse(albedo: V3(repeating: 1)), both, shadow: true)
                 i.maps = SurfaceMaps(albedo: a.folder.appending(path: mat.albedo), normal: mat.normal.map { a.folder.appending(path: $0) },
                                      alpha: mat.alpha)
                 return i
@@ -315,7 +316,7 @@ public enum SceneMeshes {
     // MARK: Character
 
     /// The textured character (plus a plain seat when seated), else the mannequin.
-    static func characterItems(_ m: Mannequin, _ c: Catalog) -> [DrawItem] {
+    public static func characterItems(_ m: Mannequin, _ c: Catalog) -> [DrawItem] {
         let pose = m.pose ?? "standing"
         guard let a = m.asset(c), let groups = a.groups(pose: pose) else {
             return [item(mannequinMesh(m), .diffuse(albedo: V3(repeating: Float(m.albedo))), both, shadow: true, bounce: true)]

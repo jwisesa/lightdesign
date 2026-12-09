@@ -20,7 +20,7 @@ Tes: `swift test -c release`. Tes render butuh GPU Metal dan menulis gambar ke `
 ## Area jendela
 
 - **Sidebar kiri, atas:** isi scene (Camera, Character, Room), preset lokasi, props, grip (frame, flag, board, net, silk), dan lampu.
-- **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers" untuk modifier, gel, grip, dan "Grip gear" (apple box, sandbag, track, dolly, tripod, tangga); "People, props" untuk karakter dan furnitur. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture, grip, grip gear, karakter, dan prop bisa diseret ke third eye. Baris grip dan grip gear punya thumbnail 3D. "Simulated only" menyembunyikan item yang belum disimulasikan.
+- **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers" untuk modifier, gel, grip, dan "Grip gear" (apple box, sandbag, track, dolly, tripod, tangga); "People, props" untuk karakter dan furnitur, dengan kolom cari, pengelompokan per kategori, dan thumbnail. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture, grip, grip gear, karakter, dan prop bisa diseret ke third eye. Baris grip dan grip gear punya thumbnail 3D. "Simulated only" menyembunyikan item yang belum disimulasikan.
 - **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini. E: pan dan tilt lampu atau kamera. "Light meter": lux, foot-candle, T-stop di wajah atau titik yang diklik, tombol middle grey (C = 250, ASSUMED), dan rasio key:fill (key = sumber langsung terkuat di titik itu). "Swap fixture" di inspector mengganti jenis lampu.
 - **Monitor:** gambar dari kamera film. Bisa di dock, float, disembunyikan, atau ditukar dengan third eye.
 - **Light schedule (dock bawah):** dimmer, CCT, tinggi, lux, watt, ampere, nomor sirkuit, dan label dasar angka tiap lampu. Ikon mata mematikan atau menyalakan lampu.
@@ -58,7 +58,7 @@ Shortcut tanpa Command tidak berlaku saat sedang mengetik di kolom teks.
 | Esc | Batalkan seretan gizmo atau objek, atau hapus pilihan |
 | 1 / 3 / 7 / 5 | Third eye: depan / samping / atas / ortho |
 | Panah (⇧) | Third eye: geser pilihan 10 cm (1 cm) relatif terhadap arah pandang, dibulatkan ke sumbu dunia |
-| Page Up / Page Down (⇧) | Third eye: naik / turunkan lampu, kamera, atau grip 10 cm (1 cm) |
+| Page Up / Page Down (⇧) | Third eye: naik / turunkan lampu, kamera, grip, atau prop 10 cm (1 cm). Prop tertahan di antara lantai dan plafon |
 
 Mouse dan trackpad di third eye:
 
@@ -113,6 +113,10 @@ Dihitung pada output penuh (dimmer diabaikan) dan lampu yang dimatikan tetap dih
 | `fixture_photos/<id>.png` | opsional, foto sendiri untuk thumbnail katalog |
 
 Skrip pengunduh dan konversi ada di `tools_scripts/`; cara menjalankannya tertulis di awal tiap file. Daftar unduhan ada di `data/DOWNLOADS.md`.
+
+## Preset lokasi dan prop
+
+Preset tambahan: Living room, Hotel room, Bar, Garage, Alley at night, Tea house, Barbershop. Beberapa preset juga memindahkan karakter agar tidak berdiri di dalam prop. Prop di plafon, dinding, atau di atas meja (kipas, lampu gantung, TV, cermin, jam) sudah diberi tinggi; ubah dengan Page Up / Page Down. Lampu hias adalah prop biasa, **bukan sumber cahaya**: tambahkan fixture untuk cahayanya. Bar tidak punya jendela dan Alley hanya punya cahaya langit malam 1 lux (ASSUMED), jadi gelap tanpa lampu. Kendaraan hanya Covered car; skuter berupa kotak pengganti. Kit mobil Kenney tidak diunduh.
 
 ## Scan 3D (hasil photogrammetry atau LiDAR)
 

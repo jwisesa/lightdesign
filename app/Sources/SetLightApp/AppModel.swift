@@ -871,7 +871,7 @@ final class AppModel {
     }
 
     /// Arrows move the selection on the floor, relative to the view but along a world axis so values stay round.
-    /// Page Up and Down raise and lower lights, the camera and grips. 10 cm, Shift 1 cm.
+    /// Page Up and Down raise and lower lights, the camera, grips and props. 10 cm, Shift 1 cm.
     func nudge(code: UInt16, shift: Bool) -> Bool {
         let a = shown.orbit.azimuthDeg * .pi / 180
         let x = -sin(a), z = -cos(a)   // the view direction on the floor
@@ -897,7 +897,11 @@ final class AppModel {
         case .camera: document.camera.position = moved(document.camera.position)
         case .character where delta.y == 0: document.character.position += delta
         case .light(let id): updateLight(id) { $0.position = moved($0.position) }
-        case .prop(let id) where delta.y == 0: updateProp(id) { $0.position += delta }
+        case .prop(let id):
+            let room = document.room, catalog = catalog
+            updateProp(id) {
+                if delta.y == 0 { $0.position += delta } else if $0.backdrop == nil { $0.lift = catalog.raised($0, by: delta.y, in: room) }
+            }
         case .grip(let id): document.updateGrip(id) { $0.position = moved($0.position) }
         default: return false
         }

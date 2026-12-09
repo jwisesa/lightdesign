@@ -39,7 +39,9 @@ IDS = ["GothicBed_01", "ClassicNightstand_01", "painted_wooden_cabinet", "ArmCha
        "ornate_mirror_01", "potted_plant_04", "WetFloorSign_01", "wheelchair_01",
        "wooden_ladder", "tool_cart", "korean_fire_extinguisher_01", "old_tyre",
        "wooden_crate_01", "trashbag", "vintage_grandfather_clock_01", "boombox",
-       "scandinavian_masonry_heater", "throw_pillows_01"]
+       "scandinavian_masonry_heater", "throw_pillows_01",
+       "modern_wooden_cabinet", "painted_wooden_cabinet_02", "painted_wooden_chair_02", "drill_press_01", "steel_frame_shelves_02", "portable_generator", "barrel_stove",
+       "utility_box_02", "concrete_road_barrier_02", "chinese_tea_table", "chinese_armchair", "chinese_stool", "chinese_cabinet", "chinese_console_table"]
 AGENT = "SetLightLite-asset-fetch/1.0"
 HOSTS = {"api.polyhaven.com", "dl.polyhaven.org"}
 LIMIT = 200 * 1024 * 1024

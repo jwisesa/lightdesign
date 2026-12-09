@@ -290,7 +290,7 @@ public final class Renderer {
         if view == .thirdEye {
             let m = ViewMath.orbit(s.orbit, aspect: aspect)
             // fixed viewing exposure: T4, 1/50 s, ISO 800; T22, ISO 100 under the sun
-            let sunny = s.room.outdoor != nil
+            let sunny = s.room.outdoor.map { $0.sunLux + $0.skyLux > 1000 } ?? false   // not a night exterior
             let sunInRoom = s.room.daylight != nil   // T8, ISO 400, so the sun patch does not clip
             return complete(FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
                               exposure: Float(Exposure.scale(tStop: sunny ? 22 : sunInRoom ? 8 : 4, shutterS: 0.02, iso: sunny ? 100 : sunInRoom ? 400 : 800)), room: room, bounceKey: bounceKey, grips: grips, sky: sky, apertures: apertures))

@@ -85,6 +85,7 @@ public struct Window: Codable, Equatable, Sendable {
 public struct LocationPreset: Decodable, Equatable, Sendable, Identifiable {
     public struct Item: Decodable, Equatable, Sendable {
         public var asset, name: String; public var position: [Double]; public var yawDeg: Double; public var fallbackBoxM: [Double]
+        public var liftM: Double?   // height above the floor, for ceiling, wall and tabletop items
     }
     public var id, name, note: String
     public var iso, tStop: Double?   // assumed exposure for the preset's daylight
@@ -92,6 +93,7 @@ public struct LocationPreset: Decodable, Equatable, Sendable, Identifiable {
     public var sun: SunSetting?
     public struct Seat: Decodable, Equatable, Sendable { public var position: [Double]; public var yawDeg: Double }
     public var seat: Seat?           // the actor is seated here; position is x, y, z (y < 0 sinks the feet)
+    public var actor: [Double]?      // x, z: where the actor stands, when the room centre is taken
 }
 
 /// Furniture baked by tools_scripts/convert_props.py: data/props/<id>/.
@@ -100,12 +102,14 @@ public struct PropAsset: Equatable, Sendable, Identifiable {
     public var bboxM: SIMD3<Double>
     public var materials: [CharacterAsset.Material]
     public var folder: URL
+    public var category: String?
 
     private struct Manifest: Decodable {
         var id, name, source, license, licenseUrl: String
         var bboxM: [Double]
         var materials: [CharacterAsset.Material]
-        enum CodingKeys: String, CodingKey { case id, name, source, license, licenseUrl = "license_url", bboxM = "bbox_m", materials }
+        var category: String?
+        enum CodingKeys: String, CodingKey { case id, name, source, license, licenseUrl = "license_url", bboxM = "bbox_m", materials, category }
     }
 
     /// Every complete <dir>/<id>/. A missing folder is not an issue: the fallback box is used.
@@ -124,7 +128,7 @@ public struct PropAsset: Equatable, Sendable, Identifiable {
                     continue
                 }
                 out.append(PropAsset(id: m.id, name: m.name, source: m.source, license: m.license, licenseUrl: m.licenseUrl,
-                                     bboxM: SIMD3(m.bboxM[0], m.bboxM[1], m.bboxM[2]), materials: m.materials, folder: folder))
+                                     bboxM: SIMD3(m.bboxM[0], m.bboxM[1], m.bboxM[2]), materials: m.materials, folder: folder, category: m.category))
             } catch {
                 issues.append(CatalogIssue(file: "props/\(name)", message: "bad manifest: \(error)"))
             }
@@ -171,6 +175,23 @@ public extension Catalog {
         Set(props.map(\.id) + locations.flatMap { $0.props.map(\.asset) } + gear.map(\.asset)).sorted { propName($0) < propName($1) }
     }
 
+    /// Catalog section of a prop id.
+    func propCategory(_ asset: String) -> String {
+        if asset.hasPrefix("box:") { return "Built-in box" }
+        guard let a = prop(asset) else { return "Not downloaded (box)" }
+        return a.category ?? "Other"
+    }
+
+    /// The `lift` after Page Up or Down: between the floor and the ceiling. nil on the floor.
+    /// An imported scan is only moved: its lift is an alignment and may be negative.
+    func raised(_ p: PropInstance, by dy: Double, in room: Room) -> Double? {
+        let v = (p.lift ?? 0) + dy
+        if p.isImport { return v }
+        let top = max(0, room.height - propSize(p).y)
+        let held = min(max(v, 0), top)
+        return held < 1e-9 ? nil : held
+    }
+
     /// On the floor, with the turned bounding box inside the room.
     func clamped(_ p: PropInstance, in room: Room) -> SIMD3<Double> {
         // a backdrop may stand outside a window
@@ -205,12 +226,16 @@ public extension SceneDocument {
         room.windows = l.windows.isEmpty ? nil : l.windows
         room.skyLuminance = l.windows.isEmpty ? nil : Photometry.skyLuminance
         props = l.props.compactMap {
-            $0.position.count == 2 ? PropInstance(asset: $0.asset, position: SIMD3($0.position[0], 0, $0.position[1]), yawDeg: $0.yawDeg) : nil
+            guard $0.position.count == 2 else { return nil }
+            var p = PropInstance(asset: $0.asset, position: SIMD3($0.position[0], 0, $0.position[1]), yawDeg: $0.yawDeg)
+            p.lift = $0.liftM
+            return p
         }
         (location, sun) = (l.id, l.sun)
         if let iso = l.iso { camera.iso = iso }
         if let t = l.tStop { camera.tStop = t }
         if character.position.y < 0 { character.position.y = 0 }   // leaving a sunk seat
+        if let a = l.actor, a.count == 2 { character.position = SIMD3(a[0], 0, a[1]) }
         if let s = l.seat, s.position.count == 3 {
             character.position = SIMD3(s.position[0], s.position[1], s.position[2])
             (character.yawDeg, character.pose) = (s.yawDeg, "seated")

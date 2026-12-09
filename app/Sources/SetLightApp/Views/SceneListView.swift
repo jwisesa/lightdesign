@@ -1,4 +1,5 @@
 import SetLightCore
+import SetLightRender
 import SwiftUI
 
 /// Every space-separated term must appear somewhere in the text.
@@ -184,16 +185,39 @@ private struct CatalogPane: View {
 struct PeoplePropsView: View {
     let model: AppModel
     @State private var picked: String?
+    @State private var query = ""
+
+    private static let categories = ["Furniture", "Seating", "Tables", "Storage", "Practicals", "Appliances", "Vehicles", "Street",
+                                     "Workshop", "Other", "Built-in box", "Not downloaded (box)"]
 
     var body: some View {
+        let ids = model.catalog.propIds.filter { !$0.hasPrefix(GearItem.prefix) && matches(query, "\(model.catalog.propName($0)) \(model.catalog.propCategory($0))") }
+        let grouped = Dictionary(grouping: ids) { model.catalog.propCategory($0) }
         VStack(spacing: 0) {
+            TextField("Search people and props", text: $query)
+                .textFieldStyle(.roundedBorder)
+                .padding([.horizontal, .top], 8)
+                .onExitCommand { query = "" }
             List(selection: $picked) {
                 Section("Character (the scene has one)") {
-                    row("char:", "Mannequin", "figure.stand")
-                    ForEach(model.catalog.characters) { row("char:\($0.id)", $0.name, "figure.stand") }
+                    if matches(query, "Mannequin") { Label("Mannequin", systemImage: "figure.stand").modifier(Draggable(payload: "char:")) }
+                    ForEach(model.catalog.characters.filter { matches(query, $0.name) }) { a in
+                        row("char:\(a.id)", a.name) {
+                            var m = Mannequin()
+                            m.characterId = a.id
+                            return SceneMeshes.characterItems(m, model.catalog)
+                        }
+                    }
                 }
-                Section("Props") {
-                    ForEach(model.catalog.propIds.filter { !$0.hasPrefix(GearItem.prefix) }, id: \.self) { row("prop:\($0)", model.catalog.propName($0), "chair") }
+                // sections of a List are lazy, so only rows scrolled into view render a thumbnail
+                ForEach(Self.categories + grouped.keys.filter { !Self.categories.contains($0) }.sorted(), id: \.self) { category in
+                    if let items = grouped[category] {
+                        Section(category) {
+                            ForEach(items, id: \.self) { id in
+                                row("prop:\(id)", model.catalog.propName(id)) { SceneMeshes.build(prop: PropInstance(asset: id, position: .zero), model.catalog) }
+                            }
+                        }
+                    }
                 }
             }
             .contextMenu(forSelectionType: String.self) { ids in
@@ -210,9 +234,19 @@ struct PeoplePropsView: View {
         }
     }
 
-    private func row(_ payload: String, _ name: String, _ icon: String) -> some View {
-        Label(name, systemImage: icon).lineLimit(1).tag(payload)
-            .itemProvider { NSItemProvider(object: payload as NSString) }
+    private struct Draggable: ViewModifier {
+        let payload: String
+        func body(content: Content) -> some View {
+            content.lineLimit(1).tag(payload).itemProvider { NSItemProvider(object: payload as NSString) }
+        }
+    }
+
+    private func row(_ payload: String, _ name: String, items: @escaping @MainActor () -> [DrawItem]) -> some View {
+        HStack(spacing: 8) {
+            FoamPocket { CatalogThumbnail(key: payload, azimuthDeg: 25, model: model, items: items) }
+            Text(name)
+        }
+        .modifier(Draggable(payload: payload))
     }
 
     private func add(_ payload: String?) {

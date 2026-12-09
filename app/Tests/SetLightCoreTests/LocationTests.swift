@@ -17,7 +17,8 @@ private func scene(_ id: String) throws -> SceneDocument {
 
 @Test func presetsLoadWithAndWithoutFiles() throws {
     #expect(catalog.locations.map(\.id) == ["bedroom", "dining-living", "office", "studio-cyc", "outdoor",
-                                              "cafe", "kitchen", "car-interior", "rooftop", "street", "warehouse", "classroom", "corridor"])
+                                              "cafe", "kitchen", "car-interior", "rooftop", "street", "warehouse", "classroom", "corridor",
+                                              "living-room", "hotel-room", "bar", "garage", "alley-night", "tea-house", "barbershop"])
     var bare = catalog
     bare.props = []
     for preset in catalog.locations {
@@ -169,4 +170,34 @@ private func scene(_ id: String) throws -> SceneDocument {
     #expect(try SceneFile.decode(SceneFile.encode(wild)).room.outdoor?.sunLux == 130_000)
     s.apply(try #require(catalog.locations.first { $0.id == "bedroom" }))
     #expect(s.room.outdoor == nil && s.camera.tStop == 2.8)
+}
+
+/// PHASE4 C1, C3: lifted props sit at `lift`, under the ceiling; Page Up and Down stay in the room.
+@Test func liftedPropsAndRaising() throws {
+    var bare = catalog
+    bare.props = []
+    var seen = 0
+    for preset in catalog.locations {
+        let s = try scene(preset.id)
+        for p in s.props ?? [] {
+            guard let lift = p.lift else { continue }
+            seen += 1
+            for c in [catalog, bare] {
+                let items = SceneMeshes.build(prop: p, c)
+                let ys = items.flatMap { $0.mesh.positions.map(\.y) }
+                #expect(abs(Double(try #require(ys.min())) - lift) < 0.001, "\(preset.id) \(p.asset)")
+                #expect(Double(try #require(ys.max())) <= s.room.height + 0.001, "\(preset.id) \(p.asset)")
+            }
+        }
+        #expect(try SceneFile.decode(SceneFile.encode(s)) == s)
+    }
+    #expect(seen > 5)
+    let room = Room(hasCeiling: true)
+    var p = PropInstance(asset: "gear:applebox-full", position: .zero)
+    #expect(catalog.raised(p, by: -0.1, in: room) == nil)
+    #expect(catalog.raised(p, by: 0.1, in: room) == 0.1)
+    #expect(catalog.raised(p, by: 99, in: room) == room.height - catalog.propSize(p).y)
+    p.lift = 0.5   // gear is lifted too
+    let low = SceneMeshes.build(prop: p, catalog)[0].mesh.positions.map(\.y).min()
+    #expect(abs(Double(low ?? 0) - 0.5) < 0.001)
 }

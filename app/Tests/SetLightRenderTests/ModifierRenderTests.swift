@@ -170,6 +170,41 @@ private let data = root.appending(path: "../data").standardized
         }
     }
 
+    /// PHASE4 C4: dragging a light in the busiest new preset.
+    @Test func performanceTeaHouse() throws {
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let r = try Renderer(device: device)
+        let queue = try #require(device.makeCommandQueue())
+        let c = Catalog.load(dataDir: data)
+        var s = try scene(c)
+        s.apply(try #require(c.locations.first { $0.id == "tea-house" }))
+        while s.lights.count < 4 { s.lights.append(LightInstance(fixtureId: "amaran-halo-600x", name: "p", position: [Double(s.lights.count) - 2, 2.2, 1], dimmer: 0.01)) }
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1920, height: 1080, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .private
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
+        func frame() throws {
+            let cb = try #require(queue.makeCommandBuffer())
+            r.draw(s, c, view: .monitor, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+            cb.commit()
+            cb.waitUntilCompleted()
+            #expect(cb.error == nil)
+        }
+        try frame()
+        r.deferBounce = true
+        var times: [Double] = []
+        for i in 0..<30 {
+            s.lights[0].position.x = Double(i % 10) * 0.05
+            let t = Date()
+            try frame()
+            times.append(-t.timeIntervalSinceNow * 1000)
+        }
+        times.sort()
+        print("drag a light, tea-house: median \(times[15]) ms, worst \(times.last!) ms")
+        #expect(times[15] <= 33)
+    }
+
     private func spot(at p: SIMD3<Float>, toward t: SIMD3<Float>, candela: Float = 4000) -> RenderLight {
         RenderLight(id: UUID(), kind: .spot, position: p, direction: simd_normalize(t - p), candela: candela, beamDeg: 60,
                     rgb: [1, 1, 1], panelSizeM: .zero, castsShadows: true)
