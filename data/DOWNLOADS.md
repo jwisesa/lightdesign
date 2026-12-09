@@ -380,3 +380,15 @@ No new downloads. Image-only Godox manuals under data/catalogs/godox/ were rende
 | 2018 Diva-Lite 21 31 41 3110116 Rev B.pdf (read in place) | https://www.lightequip.com/media/7f/59/f7/1670589017/2018 Diva-Lite 21 31  41 3110116 Rev B.pdf | 467.9 KB | 2026-12-09 | Kino Flo spec sheet mirror: Diva-Lite 31 photometrics |
 | 2018 FreeStyle 21 31 3110105 Rev D.pdf (read in place) | https://www.lightequip.com/media/55/b4/5f/1670589203/2018 FreeStyle 21  31 3110105 Rev D.pdf | 407.9 KB | 2026-12-09 | FreeStyle 31 photometrics |
 | 2018 Celeb 250 450 450Q 3110099 Rev D.pdf (read in place) | https://www.lightequip.com/media/a3/76/f6/1670588886/2018 Celeb 250 450 450Q  3110099 Rev D.pdf | 1.6 MB | 2026-12-09 | Celeb 450 photometrics |
+
+# Grip fabrics pass (2026-12-09)
+
+Added by tools_scripts/add_grip_fabrics.py. Read in place, not kept in repo: https://www.rosco.com/sites/default/files/content/resource/2016-09/FilterFacts09.pdf (5.7 MB, p.21 diffusion transmission table, read by OCR + visual check) and https://www.rosco.com/sites/default/files/content/resource/2023-01/Rosco_Diffusion_Comparison.pdf (1.6 MB, photographer's video stills, no transmission table: not used). Retailer pages read as text: filmtools.com (China silk, 1/4 silk, artificial silk, gridcloth, single scrim). Skipped: bhphotovideo.com (403); msegrip.com (429, figure taken from search extract); chimeralighting.net (SSL handshake failure). Chimera Lightbank screens (-1.4/-0.7/-0.3 stops) not added: only seen in search extracts.
+
+# Phase D fixtures (2026-12-09)
+
+Read through the fetch tool; PDFs were kept only in the session's tool-results folder (not in the repo), text extracted with PDFKit:
+- https://www.lightequip.com/media/f5/31/09/1670589327/2018 Image L80 - L40 3110118.pdf (392.7 KB): Kino Flo Image L80/L40 photometrics, power, dimensions.
+- https://www.videoexpert.eu/f/docs/studio-panels/Titan-Data-Sheet.pdf (1.3 MB): Rotolight Titan X2 product information March 2020, photometric table, weights.
+- https://kinoflo.com/wp-content/uploads/2022/08/Select-3020-LED-DMX-1.pdf (2.6 MB): Select 30/20 archive page; only kit dimensions, no photometrics readable, nothing added.
+- kinoflo.com/image-l80-led (page text), rotolight.com/pages/titanx2 (page text), godox.com/product-d/LEDP260.html (no non-C variant stated).

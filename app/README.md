@@ -144,6 +144,12 @@ Angka-angka ini membandingkan dua simulasi dan teori, bukan pengukuran di set ny
 | `props/` | furnitur Poly Haven (CC0) hasil konversi, tidak masuk git; tanpa ini dipakai kotak pengganti |
 | `fixture_photos/<id>.png` | opsional, foto sendiri untuk thumbnail katalog |
 
+### Fixture baru dan bentuk per model (2026-12-09)
+
+Ditambah dari datasheet resmi: Kino Flo Image L80 dan L40 (lux 0,5 sampai 5 m, spec sheet 3110118, discontinued) dan Rotolight Titan X2 (baris "No Diffusion" 3200/4000/5600K pada 1, 3, 5, 7, 9 m; watt dan dimensi luar tidak tertulis, jadi null). Dilewati: Kino Flo Select 20/30 (halaman resmi hanya memuat dimensi kit, bukan fixture, dan tabel fotometri tidak terbaca), Mini Flo (tidak ada datasheet yang ditemukan), Titan X1 (tidak ada datasheet yang dibaca). LEDP120/260: sumber resmi tetap hanya manual varian "C"; tidak ditemukan halaman resmi varian non-C, jadi angka dibiarkan dan catatannya tetap.
+
+Bentuk 3D 15 model populer punya detail sendiri (sirip pendarat, kotak ballast terpisah, lebar yoke, louver) lewat tabel `ModelDetail.byId` di `FixtureShapes.swift`; model lain memakai 8 bentuk generik seperti biasa. Semua proporsi dan ukuran di tabel itu ASSUMED (dinilai dari foto produk) kecuali ukuran yang datang dari `size_mm`.
+
 ### Status fotometri fixture (2026-12-09)
 
 439 fixture: 419 punya angka (363 DATASHEET, 56 third_party dari listing pengecer yang menyalin spesifikasi; tag ada di `source_note`), 20 masih tanpa lux/kandela (MISSING dengan alasan di `source_note`). Sebelum pass ini 66 kosong. Sisa: amaran SM5c (strip pixel, tidak ada angka output); Godox MG6KR, TL30, M1, CL10, LC500R, LT1, LEDM32, RING72, RING48 (tidak ada angka, atau tanpa jarak ukur, atau jarak saling bertentangan); Nanlite FS-150/200/300 (tabel hanya untuk varian B/C yang sudah ada), 600DSA, 1200DSA, Halo19 (hanya watt dan lumen), lumo, pico, wand; Rotolight Anova PRO 3 (batas saling bertentangan). Angka bertanda `<` atau `>` di manual (mis. FL60/100/150, LED170II) disimpan sebagai batas dan ditulis demikian. Transmission modifier: 248 masih null; satu-satunya angka terbit yang tersisa hanya berupa batas ("Y > 85", LEE 252/420/452) sehingga tetap null; sisanya aksesori yang efeknya sudah ada di baris fotometri fixture atau bukan filter. Alasan tiap baris ada di `note` modifiers.json.

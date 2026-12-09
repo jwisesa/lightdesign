@@ -292,5 +292,201 @@
   "source_note": "Kino Flo 2018 spec sheet \"Celeb 250/450/450Q Rev D (3110099)\" p.3 Photometrics (read from the PDF mirror at lightequip.com/media/...; FC and LUX rows, distances 0.5-5 m); CCT, louver/diffusion condition NOT stated on the sheet (stored cct null). Power from the same sheet. DATASHEET. Power 255W, 2500-9900K. Celeb 450Q is a separate product (16800 lux at 0.5 m) and not used.",
   "hsi": null,
   "gm_tint": null
+ },
+ {
+  "id": "kinoflo-image-l80-led-dmx",
+  "brand": "Kino Flo",
+  "line": "Image",
+  "model": "Image L80 LED DMX",
+  "kind": "panel",
+  "watts": 400,
+  "cct": [
+   2500,
+   9900
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 18600,
+    "distance_m": 0.5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 7320,
+    "distance_m": 1,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 3730,
+    "distance_m": 1.5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 2330,
+    "distance_m": 2,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 1480,
+    "distance_m": 2.5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 1060,
+    "distance_m": 3,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 797,
+    "distance_m": 3.5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 632,
+    "distance_m": 4,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 509,
+    "distance_m": 4.5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 417,
+    "distance_m": 5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1372,
+   711,
+   165
+  ],
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.lightequip.com/media/f5/31/09/1670589327/2018 Image L80 - L40 3110118.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Kino Flo 2018 spec sheet \"Image L80 & L40 (3110118)\" (PDF mirror at lightequip.com/media/...): photometrics LUX row, 0.5-5 m; CCT and louver/diffusion condition NOT stated on the sheet (cct null). Yoke model 54 x 28 x 6.5 in (137 x 71 x 16.5 cm), 400 W, 2500-9900K (white mode 2700-6500K) from the same sheet. DATASHEET. Kino Flo's own page lists the line as Discontinued.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "kinoflo-image-l40-led-dmx",
+  "brand": "Kino Flo",
+  "line": "Image",
+  "model": "Image L40 LED DMX",
+  "kind": "panel",
+  "watts": 200,
+  "cct": [
+   2500,
+   9900
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 11200,
+    "distance_m": 0.5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 4220,
+    "distance_m": 1,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 2140,
+    "distance_m": 1.5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 1290,
+    "distance_m": 2,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 852,
+    "distance_m": 2.5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 604,
+    "distance_m": 3,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 457,
+    "distance_m": 3.5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 358,
+    "distance_m": 4,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 290,
+    "distance_m": 4.5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 238,
+    "distance_m": 5,
+    "modifier": "panel, louver/diffusion not stated",
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1372,
+   432,
+   165
+  ],
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://www.lightequip.com/media/f5/31/09/1670589327/2018 Image L80 - L40 3110118.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Kino Flo 2018 spec sheet \"Image L80 & L40 (3110118)\" (PDF mirror at lightequip.com/media/...): photometrics LUX row, 0.5-5 m; CCT and louver/diffusion condition NOT stated on the sheet (cct null). Yoke model 54 x 17 x 6.5 in (137 x 43 x 16.5 cm), 200 W, 2500-9900K from the same sheet. DATASHEET. Kino Flo's own page lists the line as Discontinued.",
+  "hsi": null,
+  "gm_tint": null
  }
 ]

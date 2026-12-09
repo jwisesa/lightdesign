@@ -45,6 +45,35 @@ public enum FormFactor: String, CaseIterable, Sendable {
     }
 }
 
+/// Per-model extras on top of the generic form factor, keyed by fixture id. Everything here is ASSUMED
+/// (proportions judged from product photos, not datasheet drawings) unless a comment says otherwise.
+struct ModelDetail {
+    var sizeMm: SIMD3<Double>? = nil     // only used where size_mm in the data is missing
+    var ballastMm: SIMD3<Double>? = nil  // separate power/ballast box hanging behind the head, on a cable
+    var fins = 0                         // cooling fins (rear of a COB body, back ribs on a panel)
+    var yokeScale: Float = 1             // yoke half width relative to the default
+    var louver = false                   // honeycomb louver over a panel face
+
+    static let byId: [String: ModelDetail] = [
+        "aputure-ls-600d-pro": .init(ballastMm: [330, 170, 120], fins: 6),
+        "aputure-ls-300d-ii": .init(ballastMm: [260, 130, 90], fins: 5),
+        "aputure-ls-300x": .init(ballastMm: [260, 130, 90], fins: 5),
+        "aputure-ls-c120d-ii": .init(fins: 4),
+        "aputure-nova-p300c": .init(fins: 5, yokeScale: 1.05),
+        "aputure-nova-p600c": .init(sizeMm: [900, 480, 170], fins: 7, yokeScale: 1.05),   // size ASSUMED
+        "aputure-storm-1000c": .init(fins: 8, yokeScale: 1.1),
+        "aputure-storm-400x": .init(fins: 6),
+        "nanlite-forza-60b-ii": .init(fins: 4),
+        "nanlite-forza-300b-ii": .init(fins: 6),
+        "nanlite-forza-500b-ii": .init(fins: 7),
+        "arri-skypanel-s60-pro": .init(sizeMm: [620, 290, 130], fins: 4),                  // size ASSUMED
+        "arri-l5-c-plus": .init(sizeMm: [200, 250, 260]),                                  // size ASSUMED
+        "kinoflo-image-l80-led-dmx": .init(yokeScale: 0.6, louver: true),
+        "kinoflo-celeb-450-led-dmx": .init(sizeMm: [1145, 360, 130], yokeScale: 0.6, louver: true),   // depth ASSUMED
+    ]
+    static func of(_ f: FixtureSpec?) -> ModelDetail { f.flatMap { byId[$0.id] } ?? ModelDetail() }
+}
+
 public enum FixtureShape {
     public enum Role: Sendable { case body, metal, face }
 
@@ -62,13 +91,14 @@ public enum FixtureShape {
             default: break
             }
         }
-        let def = form.assumedMm
+        let def = ModelDetail.of(f).sizeMm ?? form.assumedMm
         let m = SIMD3<Float>((0..<3).map { Float((v[$0] ?? def[$0]) / 1000) })
         return (m, zip(["width", "height", "depth"], v).filter { $0.1 == nil }.map(\.0))
     }
 
     public static func parts(_ f: FixtureSpec?) -> [(mesh: Mesh, role: Role)] {
         let form = f.map(FormFactor.init) ?? .cob
+        let det = ModelDetail.of(f)
         let s = size(f).m, w = s.x, h = s.y, d = s.z
         var out: [(mesh: Mesh, role: Role)] = []
         func add(_ m: Mesh, _ r: Role) { out.append((m, r)) }
@@ -85,7 +115,8 @@ public enum FixtureShape {
         }
         func disc(_ r: Float, _ z: Float, _ role: Role) { rod([0, 0, z - 0.002], [0, 0, z], r, role) }
         /// U-shaped yoke: side arms to the pivot, crossbar and spigot underneath.
-        func yoke(halfWidth x: Float, bottom y: Float, z: Float) {
+        func yoke(halfWidth x0: Float, bottom y: Float, z: Float) {
+            let x = x0 * det.yokeScale
             let t = max(0.006, min(w, h) * 0.04)
             for side: Float in [-1, 1] {
                 box([t, -y, t * 2.5], [side * (x - t / 2), y / 2, z], .metal)
@@ -109,6 +140,17 @@ public enum FixtureShape {
             }
         }
 
+        /// Round cooling fins stacked along the rear of a body of radius r.
+        func finStack(radius r: Float, from z0: Float, to z1: Float) {
+            for i in 0..<det.fins { let z = z0 + (z1 - z0) * Float(i) / Float(max(det.fins - 1, 1)); rod([0, 0, z], [0, 0, z + 0.004], r * 1.14, .metal) }
+        }
+        /// Ballast box below and behind the head, joined by a cable.
+        func ballast() {
+            guard let b = det.ballastMm else { return }
+            let bs = V3(Float(b.x), Float(b.y), Float(b.z)) / 1000, at = V3(0, -h / 2 - bs.y / 2 - 0.03, -d / 2 - bs.z / 2 - 0.02)
+            box(bs, at, .body)
+            rod([0, -h / 2 + 0.02, -d * 0.3], [0, at.y + bs.y / 2, at.z], 0.006, .metal)
+        }
         switch form {
         case .cob:
             let r = min(w, h) * 0.34, back = -d / 2, neck = d * 0.18
@@ -118,6 +160,8 @@ public enum FixtureShape {
             let mouth = min(w, h) * 0.5
             cone(r * 0.75, neck, mouth, d / 2, .metal)                              // reflector
             disc(r * 0.6, neck + 0.004, .face)
+            finStack(radius: r, from: back + d * 0.08, to: -d * 0.05)
+            ballast()
             yoke(halfWidth: w / 2, bottom: -h / 2, z: -d * 0.12)
         case .fresnel:
             let r = min(w, h) * 0.38
@@ -133,6 +177,12 @@ public enum FixtureShape {
             add(Prim.quad([-w * 0.45, -h * 0.43, d / 2 + 0.001], [w * 0.45, -h * 0.43, d / 2 + 0.001],
                           [w * 0.45, h * 0.43, d / 2 + 0.001], [-w * 0.45, h * 0.43, d / 2 + 0.001], normal: [0, 0, 1]), .face)
             barnDoors(halfW: w / 2, halfH: h / 2, z: d / 2, length: min(w, h) * 0.35)
+            for i in 0..<det.fins { box([w * 0.8, h * 0.012, d * 0.3], [0, (Float(i) / Float(max(det.fins - 1, 1)) - 0.5) * h * 0.7, -d / 2 - d * 0.15], .metal) }
+            if det.louver {   // honeycomb as a coarse grid of thin slats
+                let z = d / 2 + 0.004
+                for i in 1..<12 { box([w * 0.9, 0.002, 0.008], [0, (Float(i) / 12 - 0.5) * h * 0.86, z], .metal) }
+                for i in 1..<40 { box([0.002, h * 0.86, 0.008], [(Float(i) / 40 - 0.5) * w * 0.9, 0, z], .metal) }
+            }
             yoke(halfWidth: w / 2 + 0.015, bottom: -h / 2 - 0.04, z: 0)
         case .mat:
             let t = max(0.008, min(w, h) * 0.018), x = w / 2 - t, y = h / 2 - t

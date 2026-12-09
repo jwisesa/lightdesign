@@ -9065,7 +9065,7 @@
   "confidence": "datasheet",
   "hsi": null,
   "gm_tint": null,
-  "source_note": "Official Godox manual, PDF p.7; filled: photometry, watts, cct. Figures are for the changeable-CCT version LEDP260C, the only one in the linked manual; 0.5 m. Other fields previously from https://www.godox.com/product-d/LEDP260.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.7; filled: photometry, watts, cct. Figures are for the changeable-CCT version LEDP260C, the only one in the linked manual; 0.5 m. Other fields previously from https://www.godox.com/product-d/LEDP260.html (2026-12-08). Re-checked 2026-12-09: godox.com product page lists only the 'C' manual; no official non-C figures found, so these stay (variant label kept)."
  },
  {
   "id": "godox-ledp120",
@@ -9110,7 +9110,7 @@
   "confidence": "datasheet",
   "hsi": null,
   "gm_tint": null,
-  "source_note": "Official Godox manual, PDF p.10; filled: photometry, watts, cct. Figures are for the changeable-CCT version LEDP120C, the only one in the linked manual; 0.5 m. Other fields previously from https://www.godox.com/product-d/LEDP120.html (2026-12-08)."
+  "source_note": "Official Godox manual, PDF p.10; filled: photometry, watts, cct. Figures are for the changeable-CCT version LEDP120C, the only one in the linked manual; 0.5 m. Other fields previously from https://www.godox.com/product-d/LEDP120.html (2026-12-08). Re-checked 2026-12-09: godox.com product page lists only the 'C' manual; no official non-C figures found, so these stay (variant label kept)."
  },
  {
   "id": "godox-fl60",
