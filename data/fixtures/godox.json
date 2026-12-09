@@ -5649,11 +5649,15 @@
   "source_url": "https://www.godox.com/static/upload/file/20241108/1731038998804170.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "hsi": null,
+  "hsi": true,
   "gm_tint": true,
   "color_source": {
    "gm_tint": {
     "url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
+    "accessed": "2026-12-09"
+   },
+   "hsi": {
+    "url": "https://www.godox.com/static/upload/file/20241108/1731038998804170.pdf",
     "accessed": "2026-12-09"
    }
   },
@@ -5795,11 +5799,15 @@
   "source_url": "https://www.godox.com/static/upload/file/20241108/1731038998804170.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "hsi": null,
+  "hsi": true,
   "gm_tint": true,
   "color_source": {
    "gm_tint": {
     "url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
+    "accessed": "2026-12-09"
+   },
+   "hsi": {
+    "url": "https://www.godox.com/static/upload/file/20241108/1731038998804170.pdf",
     "accessed": "2026-12-09"
    }
   },
@@ -5837,8 +5845,18 @@
   "accessed": "2026-12-08",
   "confidence": "datasheet",
   "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.50; filled: photometry",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": true,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/static/upload/file/20241108/1731038998804170.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/static/upload/file/20241108/1731038998804170.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-la300bi",
@@ -7193,8 +7211,14 @@
   "source_url": "https://www.godox.com/product-b/TL180.html",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_TL60_TL120_TL180.pdf.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-tl120",
@@ -7325,8 +7349,14 @@
   "source_url": "https://www.godox.com/product-c/TL120.html",
   "accessed": "2026-12-08",
   "confidence": "datasheet",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_TL60_TL120_TL180.pdf.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-tl30",
@@ -7408,8 +7438,14 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "source_note": "Official Godox manual, PDF p.34; filled: photometry. 2700K 1 m row omitted: printed lux (285) contradicts the printed fc (35.7) and the 2 m value. The catalogue prints 1500 lux with no distance. Other fields previously from https://www.godox.com/product-d/TL60.html (2026-12-08).",
-  "hsi": null,
-  "gm_tint": null
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_TL60_TL120_TL180.pdf.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-lc500r-air",
@@ -7587,9 +7623,19 @@
   "source_url": "https://www.godox.com/Downloads/Godox_LC1000R.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "hsi": null,
-  "gm_tint": null,
-  "source_note": "Official Godox manual, PDF p.10; filled: photometry. Normal mode (P mode is higher, omitted); approximate values. Other fields previously from https://www.godox.com/product-b/LED/LC1000Bi-LC1000R.html (2026-12-08)."
+  "hsi": true,
+  "gm_tint": true,
+  "source_note": "Official Godox manual, PDF p.10; filled: photometry. Normal mode (P mode is higher, omitted); approximate values. Other fields previously from https://www.godox.com/product-b/LED/LC1000Bi-LC1000R.html (2026-12-08).",
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_LC1000R.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/Downloads/Godox_LC1000R.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-lc500-mini",
@@ -8309,10 +8355,14 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "hsi": true,
-  "gm_tint": null,
+  "gm_tint": true,
   "color_source": {
    "hsi": {
     "url": "https://www.godox.com/product-a/FH50Bi-FH50R.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/static/upload/file/20230815/1692063635759489.pdf",
     "accessed": "2026-12-09"
    }
   },
@@ -8553,10 +8603,14 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "hsi": true,
-  "gm_tint": null,
+  "gm_tint": true,
   "color_source": {
    "hsi": {
     "url": "https://www.godox.com/product-a/2524.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/static/upload/file/20231031/1698744353153692.pdf",
     "accessed": "2026-12-09"
    }
   },
@@ -8797,10 +8851,14 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "hsi": true,
-  "gm_tint": null,
+  "gm_tint": true,
   "color_source": {
    "hsi": {
     "url": "https://www.godox.com/product-a/2524.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/static/upload/file/20231218/1702885121915389.pdf",
     "accessed": "2026-12-09"
    }
   },
@@ -9275,9 +9333,19 @@
   "source_url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "hsi": null,
-  "gm_tint": null,
-  "source_note": "Official Godox manual, PDF p.22; filled: photometry, watts, cct. Spec table 'Max' illuminance at 1 m in a darkroom; CCT of the maximum not stated. LD150Rs column is printed as 'D150RS'. Other fields previously from https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html (2026-12-08)."
+  "hsi": true,
+  "gm_tint": true,
+  "source_note": "Official Godox manual, PDF p.22; filled: photometry, watts, cct. Spec table 'Max' illuminance at 1 m in a darkroom; CCT of the maximum not stated. LD150Rs column is printed as 'D150RS'. Other fields previously from https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html (2026-12-08).",
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-ld150r",
@@ -9306,9 +9374,19 @@
   "source_url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "hsi": null,
-  "gm_tint": null,
-  "source_note": "Official Godox manual, PDF p.22; filled: photometry, watts, cct. Spec table 'Max' illuminance at 1 m in a darkroom; CCT of the maximum not stated. LD150Rs column is printed as 'D150RS'. Other fields previously from https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html (2026-12-08)."
+  "hsi": true,
+  "gm_tint": true,
+  "source_note": "Official Godox manual, PDF p.22; filled: photometry, watts, cct. Spec table 'Max' illuminance at 1 m in a darkroom; CCT of the maximum not stated. LD150Rs column is printed as 'D150RS'. Other fields previously from https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html (2026-12-08).",
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-ld150rs",
@@ -9337,9 +9415,19 @@
   "source_url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "hsi": null,
-  "gm_tint": null,
-  "source_note": "Official Godox manual, PDF p.22; filled: photometry, watts, cct. Spec table 'Max' illuminance at 1 m in a darkroom; CCT of the maximum not stated. LD150Rs column is printed as 'D150RS'. Other fields previously from https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html (2026-12-08)."
+  "hsi": true,
+  "gm_tint": true,
+  "source_note": "Official Godox manual, PDF p.22; filled: photometry, watts, cct. Spec table 'Max' illuminance at 1 m in a darkroom; CCT of the maximum not stated. LD150Rs column is printed as 'D150RS'. Other fields previously from https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html (2026-12-08).",
+  "color_source": {
+   "hsi": {
+    "url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
+    "accessed": "2026-12-09"
+   }
+  }
  },
  {
   "id": "godox-led500l",
@@ -9815,10 +9903,14 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "hsi": true,
-  "gm_tint": null,
+  "gm_tint": true,
   "color_source": {
    "hsi": {
     "url": "https://www.godox.com/product-c/Dive-Light.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/static/upload/file/20230614/1686711724698753.pdf",
     "accessed": "2026-12-09"
    }
   },
@@ -9912,10 +10004,14 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "hsi": true,
-  "gm_tint": null,
+  "gm_tint": true,
   "color_source": {
    "hsi": {
     "url": "https://www.godox.com/product-c/Dive-Light.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/static/upload/file/20230614/1686711724698753.pdf",
     "accessed": "2026-12-09"
    }
   },
@@ -10009,10 +10105,14 @@
   "accessed": "2026-12-09",
   "confidence": "datasheet",
   "hsi": true,
-  "gm_tint": null,
+  "gm_tint": true,
   "color_source": {
    "hsi": {
     "url": "https://www.godox.com/product-c/Dive-Light.html",
+    "accessed": "2026-12-09"
+   },
+   "gm_tint": {
+    "url": "https://www.godox.com/static/upload/file/20230614/1686711724698753.pdf",
     "accessed": "2026-12-09"
    }
   },
@@ -10177,11 +10277,15 @@
   "source_url": "https://www.godox.com/Downloads/Godox_MA5R.pdf",
   "accessed": "2026-12-09",
   "confidence": "datasheet",
-  "hsi": null,
+  "hsi": true,
   "gm_tint": true,
   "color_source": {
    "gm_tint": {
     "url": "https://www.godox.com/product-a/MA5R.html",
+    "accessed": "2026-12-09"
+   },
+   "hsi": {
+    "url": "https://www.godox.com/Downloads/Godox_MA5R.pdf",
     "accessed": "2026-12-09"
    }
   },
