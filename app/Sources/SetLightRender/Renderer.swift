@@ -744,7 +744,11 @@ public final class Renderer {
             bright = post.encodeBright(uniforms, source: shown, key: input.kind.rawValue + (moving ? "-moving" : ""), commandBuffer: cb)
             if bright == nil { uniforms.cat.w = 0 }
         }
-        post.encode(uniforms, source: shown, pass: into, lut: lutTextures(), bright: bright, commandBuffer: cb)
+        var flare: MTLBuffer?
+        if let fx = input.fx, fx.flareOn, let bright {   // no source above the threshold: the buffer says 0 sources and the layer adds nothing
+            flare = post.encodeFlareSources(bright: bright, commandBuffer: cb)
+        }
+        post.encode(uniforms, source: shown, pass: into, lut: lutTextures(), bright: bright, flare: flare, commandBuffer: cb)
     }
 
     private func fogTarget(_ key: String, _ w: Int, _ h: Int) -> MTLTexture? {

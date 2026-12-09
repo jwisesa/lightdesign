@@ -103,7 +103,7 @@ extension LensCharacterRenderTests {
     /// An emissive wall 4 m away, optionally with a 3 px highlight `offset` px from the centre, through the real scene lens path
     /// (character, bokeh, falloff) with `character` on the lens. Exposure is fixed so the numbers compare across shots.
     static func lensShot(_ r: Renderer, character: LensCharacter, squeeze: Double = 1, focal: Double = 100, focus: Double = 1.2, tStop: Double = 2,
-                         offset: SIMD2<Int>? = SIMD2(0, 0), flare: Double = 0) throws -> Shot {
+                         offset: SIMD2<Int>? = SIMD2(0, 0), flare: Double = 0, nits: Float = 2000) throws -> Shot {
         var lens = LensSeries(id: "l", name: "l", focalsMm: [focal], tStop: 2, status: "test", squeeze: squeeze)
         lens.character = character
         var c = Catalog(cameras: [CameraBody(id: "ff", brand: "T", model: "T", modes: [ffSensor], unusableModes: [])])
@@ -120,7 +120,7 @@ extension LensCharacterRenderTests {
         let m = ViewMath.camera(cam, sensor: picture, aspect: aspect)
         let metresPerPx = Float(4 * picture.widthMm / focal) / Float(w)
         let items = offset.map { o in
-            [wall(20, nits: 0, at: [0, 0, -4]), wall(1.5 * metresPerPx, nits: 2000, at: [Float(o.x) * metresPerPx, -Float(o.y) * metresPerPx, -3.999])]
+            [wall(20, nits: 0, at: [0, 0, -4]), wall(1.5 * metresPerPx, nits: nits, at: [Float(o.x) * metresPerPx, -Float(o.y) * metresPerPx, -3.999])]
         } ?? [wall(20, nits: 100, at: [0, 0, -4])]
         var s = SceneDocument(camera: cam)
         s.lights = []
@@ -231,5 +231,25 @@ extension LensCharacterRenderTests {
         #expect(open.radial / open.tangent < 0.75)       // a lens-shaped highlight, thin along the radius
         #expect(abs(down.radial / down.tangent - 1) < 0.1)   // gone 3 stops down
         #expect(abs(middle.radial / middle.tangent - 1) < 0.1)
+    }
+
+    @Test func flareNeedsASourceAndStreaksStayHorizontal() throws {
+        let r = try Renderer(device: try #require(MTLCreateSystemDefaultDevice()))
+        var c = Self.character(blades: 14)
+        (c.bokehModel, c.streak) = (.front, 1)
+        func lum(_ s: Shot, _ x: Int, _ y: Int) -> Float { s.px[y * s.w + x].y }
+        // no source: flare 1 equals flare 0 exactly
+        let dark0 = try Self.lensShot(r, character: c, squeeze: 2, offset: nil, flare: 0), dark1 = try Self.lensShot(r, character: c, squeeze: 2, offset: nil, flare: 1)
+        #expect(dark0.px == dark1.px)
+        // one source: the streak lights the row of the source far from it, not the row above it; flare 0 adds nothing
+        let on = try Self.lensShot(r, character: c, squeeze: 2, focus: 4, offset: SIMD2(-100, 0), flare: 1, nits: 2e6), off = try Self.lensShot(r, character: c, squeeze: 2, focus: 4, offset: SIMD2(-100, 0), flare: 0, nits: 2e6)
+        let x = on.w / 2 + 100, y = on.h / 2
+        let along = lum(on, x, y) - lum(off, x, y), above = lum(on, x, y - 25) - lum(off, x, y - 25)
+        print("streak 200 px from the source: on its row \(along), 25 rows above \(above)")
+        #expect(along > 0 && along > 20 * max(above, 1e-6))
+        // ghosts mirror through the centre: some added light on the far side
+        var far: Float = 0
+        for xx in (on.w / 2 + 20)..<(on.w - 20) { far = max(far, lum(on, xx, y + 20) - lum(off, xx, y + 20)) }
+        #expect(far > 0)
     }
 }

@@ -196,6 +196,16 @@ Inspector kamera, bagian "Colour". Rumusnya diport dari proyek colour-science mi
 - **Batas:** warna per kamera hanya gamut + kurva log; tanpa sensitivitas spektral buatan. Tidak ada kuantisasi 10 bit. ACES 2.0 Output Transform tidak diport (24 KB JavaScript dengan tabel hull, tidak kecil); Rec.709 analytic memakai tone map app.
 - **CLI:** `--view-mode scene|log|rec709|lut`, `--lut file.cube`, `--recording kurva/gamut` (mis. `slog3/sgamut3`), `--noise on|off`. Contoh LUT uji: `app/Tests/luts/`.
 
+## Karakter lensa (bokeh, falloff, flare)
+
+Panel kamera punya bagian **Lens character** (saklar, slider Flare, ringkasan bokeh, baris bukti). Bawaan: aktif untuk lensa yang punya data di `data/lens_character.json`, mati untuk lensa generik. Sumber dan tingkat bukti ada di `app/research/LENS_REFERENCES.md`; setiap angka diberi tag MEASURED / DATASHEET / DESCRIBED / ASSUMED.
+
+- **Fisika (berlaku untuk semua lensa):** bentuk bokeh mengikuti jumlah bilah diafragma (poligon, bilah lurus atau melengkung), anamorphic depan menghasilkan oval dengan rasio sama dengan squeeze (rear: bulat, hybrid: rasio tersendiri), cat-eye di sudut yang hilang setelah diafragma ditutup sekitar 2 stop, falloff alami cos^4 (tidak hilang saat diafragma ditutup), energi cakram bokeh tetap.
+- **Berbasis data:** jumlah bilah, bokeh model, vignette optik, arah streak (biru/netral/amber), breathing (hanya bila ada angka, mis. Tokina 18 mm sekitar 2%), tiap lensa membawa catatan sumber. Distorsi k1 = 0 karena tidak ada angkanya.
+- **ASSUMED:** lensa tanpa data memakai 9 bilah melengkung dan ditandai "uncharacterised"; besar veil, ghost dan panjang streak ditala dengan mata (perkiraan, bukan hasil ukur); aturan kapan bilah mulai terlihat saat bukaan lebar.
+- **Flare:** veiling glare, ghost berbentuk iris dan terpantul lewat titik tengah, streak horizontal (anamorphic saja, panjang naik dengan kecerahan). Maksimal 6 sumber terang, dideteksi dari frame HDR. Slider Flare 0 = mati; tanpa sumber terang tidak ada flare.
+- **Batas:** tidak ada MTF atau peta shading terukur; flare adalah perkiraan; ghost memakai posisi tetap, bukan jejak sinar. CLI: `--lens-character on|off|auto`, `--flare 0..1`, `--blades N`.
+
 ## Keterbatasan
 
 - **Scan:** penyederhanaan memakai pengelompokan vertex, jadi bagian tipis dan tepi tajam melunak; bayangan model di atas 100.000 segitiga memakai versi lebih kasar. Level floor kurang teliti pada mesh yang jarang dan bergelombang. Picking pada scan memakai kotaknya. Saat impor model besar, namanya tampil "Loading…" di daftar scene.

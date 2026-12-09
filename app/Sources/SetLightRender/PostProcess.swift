@@ -45,6 +45,25 @@ final class PostProcess {
         d.usage = .shaderRead
         return device.makeTexture(descriptor: d)
     }()
+    private lazy var dummyFlare: MTLBuffer? = device.makeBuffer(length: 16 * 16, options: .storageModePrivate)
+    private lazy var flareBuffer: MTLBuffer? = device.makeBuffer(length: 16 * 16, options: .storageModePrivate)
+    private lazy var flarePipeline: MTLComputePipelineState? = {
+        guard let f = library.makeFunction(name: "flareSources"), let p = try? device.makeComputePipelineState(function: f),
+              p.maxTotalThreadsPerThreadgroup >= 1024 else { return nil }
+        return p
+    }()
+
+    /// Finds the brightest sources in `bright` (see flareSources). Nil when the GPU cannot run the kernel.
+    func encodeFlareSources(bright: MTLTexture, commandBuffer cb: MTLCommandBuffer) -> MTLBuffer? {
+        guard let p = flarePipeline, let buffer = flareBuffer, let e = cb.makeComputeCommandEncoder() else { return nil }
+        e.setComputePipelineState(p)
+        e.setTexture(bright, index: 0)
+        e.setBuffer(buffer, offset: 0, index: 0)
+        e.dispatchThreadgroups(MTLSize(width: 1, height: 1, depth: 1), threadsPerThreadgroup: MTLSize(width: 1024, height: 1, depth: 1))
+        e.endEncoding()
+        return buffer
+    }
+
     private lazy var brightPipeline: MTLRenderPipelineState? = {
         let d = MTLRenderPipelineDescriptor()
         d.vertexFunction = library.makeFunction(name: "postVertex")
@@ -86,12 +105,12 @@ final class PostProcess {
         self.library = library
     }
 
-    private func pipeline(_ format: MTLPixelFormat, _ u: PostUniforms) -> MTLRenderPipelineState? {
+    private func pipeline(_ format: MTLPixelFormat, _ u: PostUniforms, flare: Bool) -> MTLRenderPipelineState? {
         let fx = u.traits.w > 0.5
         // which parts of the lens character the gather loop needs, compiled in as function constants
-        var features = [fx && u.cat.y > 0, fx && u.bokeh.z != 0, fx && u.cat.w > 0.5, u.lens.x > 2, fx && u.traits.x > 0]
+        var features = [fx && u.cat.y > 0, fx && u.bokeh.z != 0, fx && u.cat.w > 0.5, u.lens.x > 2, fx && u.traits.x > 0, flare]
         let shaped = u.lens.x > 2 || u.lens.z != 1 || fx
-        let key = UInt(format.rawValue) << 8 | (shaped ? 1 : 0) | (fx ? 2 : 0) | features.enumerated().reduce(UInt(0)) { $0 | ($1.element ? 1 << (UInt($1.offset) + 2) : 0) }
+        let key = UInt(format.rawValue) << 9 | (shaped ? 1 : 0) | (fx ? 2 : 0) | features.enumerated().reduce(UInt(0)) { $0 | ($1.element ? 1 << (UInt($1.offset) + 2) : 0) }
         if let p = pipelines[key] { return p }
         let constants = MTLFunctionConstantValues()
         var shapedValue = shaped, fxValue = fx
@@ -139,8 +158,8 @@ final class PostProcess {
 
     /// Draws `source` into the viewport `u.rect` of the pass; the rest keeps the clear color (black bars).
     func encode(_ u: PostUniforms, source: MTLTexture, pass: MTLRenderPassDescriptor, lut: (t3: MTLTexture, t1: MTLTexture)? = nil,
-                bright: MTLTexture? = nil, commandBuffer: MTLCommandBuffer) {
-        guard let target = pass.colorAttachments[0].texture, let p = pipeline(target.pixelFormat, u),
+                bright: MTLTexture? = nil, flare: MTLBuffer? = nil, commandBuffer: MTLCommandBuffer) {
+        guard let target = pass.colorAttachments[0].texture, let p = pipeline(target.pixelFormat, u, flare: flare != nil),
               let copy = pass.copy() as? MTLRenderPassDescriptor else { return }
         copy.colorAttachments[0].loadAction = .clear
         copy.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
@@ -157,6 +176,7 @@ final class PostProcess {
         e.setFragmentTexture(source, index: 0)
         bindLUT(e, lut)
         e.setFragmentTexture(bright ?? dummyBright, index: 3)
+        e.setFragmentBuffer(flare ?? dummyFlare, offset: 0, index: 1)
         e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         e.endEncoding()
     }

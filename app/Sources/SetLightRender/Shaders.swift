@@ -521,7 +521,8 @@ enum Shaders {
     constant bool lensFX [[function_constant(1)]];       // lens character: cat-eye, edge profile, corner softness, CA, distortion
     // Compiled in only when the frame uses them: the gather loop keeps its register count and speed otherwise.
     constant bool featCat [[function_constant(20)]], featEdge [[function_constant(21)]], featExcess [[function_constant(22)]],
-                  featPoly [[function_constant(23)]], featSoft [[function_constant(24)]];
+                  featPoly [[function_constant(23)]], featSoft [[function_constant(24)]], featFlare [[function_constant(25)]];
+    constant float3 kLum = float3(0.2126, 0.7152, 0.0722);
 
     static float cocRadius(float depth, constant Post& u) {
         return min(32.0, 0.5 * u.p.y * abs(1 - u.p.z / max(depth, 0.01)));
@@ -779,6 +780,126 @@ enum Shaders {
         return float4(srgbEncode(toneMap(c)), 1);
     }
 
+    // ---- Flare: the brightest few sources of the frame, found on the GPU in one threadgroup from the bright pyramid ----
+    constant int kFlareSources = 6;
+
+    // out[0].x = number of sources; out[1 + 2k] = (uv x, uv y, 0, luminous flux); out[2 + 2k] = rgb flux.
+    // Flux = sum of the excess (raw scene units) times the area in units of the image width squared, so it does not depend on the resolution.
+    kernel void flareSources(texture2d<float> bright [[texture(0)]], device float4* out [[buffer(0)]],
+                             uint tid [[thread_index_in_threadgroup]], uint lane [[thread_index_in_simdgroup]], uint sid [[simdgroup_index_in_threadgroup]]) {
+        const uint lv = min(2u, bright.get_num_mip_levels() - 1);
+        const uint w = bright.get_width(lv), h = bright.get_height(lv), n = w * h;
+        threadgroup float bestV[32];
+        threadgroup uint bestI[32];
+        threadgroup uint pick[kFlareSources];
+        threadgroup float pickV[kFlareSources];
+        for (int k = 0; k < kFlareSources; k++) {
+            float myV = 0;
+            uint myI = 0xFFFFFFFFu;
+            for (uint i = tid; i < n; i += 1024) {
+                uint2 c = uint2(i % w, i / w);
+                float v = dot(bright.read(c, lv).rgb, kLum);
+                if (v <= myV) continue;
+                bool suppressed = false;   // within 3 cells of a source already taken
+                for (int j = 0; j < k; j++) {
+                    uint pj = pick[j];
+                    suppressed = suppressed || (abs(int(c.x) - int(pj % w)) <= 3 && abs(int(c.y) - int(pj / w)) <= 3);
+                }
+                if (!suppressed) { myV = v; myI = i; }
+            }
+            float sv = simd_max(myV);
+            uint si = simd_min(myV == sv && sv > 0 ? myI : 0xFFFFFFFFu);
+            if (lane == 0) { bestV[sid] = sv; bestI[sid] = si; }
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+            if (tid == 0) {
+                float bv = 0;
+                uint bi = 0xFFFFFFFFu;
+                for (int q = 0; q < 32; q++) {
+                    if (bestV[q] > bv || (bestV[q] == bv && bestV[q] > 0 && bestI[q] < bi)) { bv = bestV[q]; bi = bestI[q]; }
+                }
+                pick[k] = bi;
+                pickV[k] = bv;
+            }
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+        }
+        if (tid != 0) return;
+        float count = 0;
+        float cell = float(1u << (lv + 1)) / (float(bright.get_width(0)) * 2);   // cell side in image widths
+        for (int k = 0; k < kFlareSources; k++) {
+            out[1 + 2 * k] = 0;
+            out[2 + 2 * k] = 0;
+            if (pickV[k] <= 0 || pick[k] == 0xFFFFFFFFu) continue;
+            int cx = int(pick[k] % w), cy = int(pick[k] / w);
+            float3 sum = 0;
+            float2 centre = 0;
+            float weight = 0;
+            for (int dy = -3; dy <= 3; dy++) {
+                for (int dx = -3; dx <= 3; dx++) {
+                    int x = cx + dx, y = cy + dy;
+                    if (x < 0 || y < 0 || x >= int(w) || y >= int(h)) continue;
+                    float3 e = bright.read(uint2(x, y), lv).rgb;
+                    float l = dot(e, kLum);
+                    sum += e;
+                    centre += float2(x + 0.5, y + 0.5) * l;
+                    weight += l;
+                }
+            }
+            centre /= max(weight, 1e-9);
+            float3 flux = sum * cell * cell;
+            out[1 + 2 * k] = float4(centre.x / w, centre.y / h, 0, dot(flux, kLum));
+            out[2 + 2 * k] = float4(flux, 0);
+            count += 1;
+        }
+        out[0] = float4(count, 0, 0, 0);
+    }
+
+    static float3 hueRGB(float h) { return 0.5 + 0.5 * cos(6.2831853 * (h + float3(0, 1.0 / 3, 2.0 / 3))); }
+
+    // Veiling glare, ghosts and anamorphic streaks of the sources. uv in 0...1 of the picture; everything in image widths.
+    // Amounts are fractions of the source's flux, ASSUMED and tuned by eye; positions and shapes follow the optics (ghosts on the
+    // line through the centre, shaped like the iris, oval like the bokeh; streaks horizontal and longer for brighter sources).
+    static float3 flareLayer(float2 uv, constant Post& u, constant float4* src) {
+        const float scales[4] = {-0.45, -1.35, 0.7, -2.4}, radii[4] = {0.035, 0.06, 0.025, 0.09};
+        float aspect = u.rect.z / u.rect.w, pxw = 1.0 / u.rect.z, zx = u.lens.z;
+        float2 q = (uv - 0.5) * float2(1, 1 / aspect);
+        int ghosts = int(u.flare0.y);
+        bool poly = u.lens.x > 2;
+        float side = poly ? 2 * M_PI_F / u.lens.x : 1, cosHalf = cos(side / 2);
+        float3 sc = u.flare2.rgb / max(dot(u.flare2.rgb, kLum), 1e-4);
+        float sat = (max(u.flare2.r, max(u.flare2.g, u.flare2.b)) - min(u.flare2.r, min(u.flare2.g, u.flare2.b))) / max(max(u.flare2.r, max(u.flare2.g, u.flare2.b)), 1e-4);
+        float3 add = 0;
+        for (int j = 0; j < kFlareSources; j++) {
+            float3 F = src[2 + 2 * j].rgb * u.p.x;
+            float lum = dot(F, kLum);
+            if (lum < 1e-3) continue;   // too faint to flare
+            float Fe = lum / (1 + lum / 0.05);   // a very large source (a window) saturates instead of blinding
+            float3 col = F / lum;
+            float2 s = (src[1 + 2 * j].xy - 0.5) * float2(1, 1 / aspect);
+            float2 d = q - s;
+            float r0 = 0.04;
+            add += col * (Fe * 0.03 * u.flare0.x / (2 * M_PI_F * r0 * r0)) / pow(1 + dot(d, d) / (r0 * r0), 1.5);
+            if (u.flare0.w > 0) {
+                float L = clamp(0.04 * u.flare2.w * (1 + 1.5 * log10(max(lum / 1e-3, 1.0))), 0.01, 0.8), t = 0.0025;
+                float3 tint = mix(col, sc, sat);
+                add += tint * (Fe * 0.2 * u.flare0.w * exp(-abs(d.x) / L - d.y * d.y / (t * t)) / (2 * L * t * 1.7724539));
+            }
+            for (int k = 0; k < ghosts; k++) {
+                float2 e = q - s * scales[k];
+                e.x /= zx;
+                float rho = 1;
+                if (poly) {
+                    float from = atan2(e.y, e.x) - u.lens.y;
+                    rho = u.bokeh.y * (u.bokeh.x * cosHalf / cos(from - side * floor(from / side) - side / 2) + 1 - u.bokeh.x);
+                }
+                float R = radii[k];
+                float inside = clamp((R * rho - length(e)) / (1.5 * pxw) + 0.5, 0.0, 1.0);
+                float3 tint = mix(u.flare1.rgb, hueRGB(0.31 * k + 0.05), u.flare1.w);
+                add += col * tint * (Fe * 0.05 * u.flare0.z / (1 + 0.5 * k) * inside / (M_PI_F * R * R * zx));
+            }
+        }
+        return add;
+    }
+
     // Half-size copy of what lies above the threshold cat.z (raw scene units): small bright sources, for the highlight gather and the flare.
     fragment float4 brightFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]]) {
         uint2 q = uint2(pos.xy) * 2, last = uint2(tex.get_width() - 1, tex.get_height() - 1);
@@ -791,7 +912,8 @@ enum Shaders {
     }
 
     fragment float4 postFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]],
-                                 texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]], texture2d<float> bright [[texture(3)]]) {
+                                 texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]], texture2d<float> bright [[texture(3)]],
+                                 constant float4* flareSrc [[buffer(1)]]) {
         float2 px = pos.xy - u.rect.xy;
         float3 out;   // display linear
         float3 signal = 0;   // display-encoded, when the colour view made it directly
@@ -820,6 +942,7 @@ enum Shaders {
                 float2 q = px / u.rect.zw * 2 - 1;
                 c *= vignetteGain(q, u);
             }
+            if (featFlare) c += flareLayer(px / u.rect.zw, u, flareSrc);
             if (u.flags.z > 0.5) return float4(c, 1);
             if (u.view.x < 0.5) {   // Scene: the app's own look
                 if (u.view.z > 0.5) c = sensorNoise(c, px, u);

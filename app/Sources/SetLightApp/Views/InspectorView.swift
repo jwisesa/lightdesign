@@ -534,6 +534,7 @@ private struct CameraSections: View {
             focusSlider
             Button("Focus on Character") { model.focusOnCharacter() }
         }
+        if let lens = model.lens { lensCharacter(lens) }
         TapeSection("Exposure") {
             ValuePicker(title: "Shutter angle", value: rig.shutterAngleDeg, values: Self.angles) { "\($0.formatted())°" }
             ValuePicker(title: "Frame rate", value: rig.fps, values: Self.rates) { "\($0.formatted()) fps" }
@@ -569,6 +570,28 @@ private struct CameraSections: View {
     }
 
     /// Logarithmic, so close focus gets most of the travel.
+    @ViewBuilder private func lensCharacter(_ lens: LensSeries) -> some View {
+        let c = lens.character, setup = model.document.lensSetup ?? LensSetup()
+        let on = setup.enabled ?? c.characterised
+        TapeSection("Lens character") {
+            Toggle("Lens character", isOn: Binding(get: { on }, set: { v in
+                var n = model.document.lensSetup ?? LensSetup(); n.enabled = v; model.document.lensSetup = n }))
+            if !c.characterised { assumed("Uncharacterised lens: off by default; values ASSUMED") }
+            if on {
+                let shape = c.rounded > 0.5 ? "rounded" : "straight"
+                LabeledContent("Bokeh", value: "\(c.blades) blades, \(shape), \(c.bokehModel.rawValue)\(lens.squeeze > 1 ? " (\(c.bokehModel == .rear ? "round" : "oval") discs)" : "")")
+                LabeledContent("Falloff", value: "cos\u{2074} + \(c.opticalVignetteStops ?? lens.vignetteCornerStops != nil ? "optical vignette" : "no optical number")")
+                HStack {
+                    Text("Flare")
+                    Slider(value: Binding(get: { setup.flare ?? LensSetup.defaultFlare }, set: { v in
+                        var n = model.document.lensSetup ?? LensSetup(); n.flare = v; model.document.lensSetup = n }),
+                           in: 0...1, onEditingChanged: model.editGesture) { Text("Flare") }.labelsHidden()
+                }
+            }
+            Text(c.evidenceLine).font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
     private var focusSlider: some View {
         let near = max(model.lens?.closeFocusM ?? 0.3, 0.05), far = 30.0
         let position = Binding(

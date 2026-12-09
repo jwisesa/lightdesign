@@ -22,3 +22,9 @@ Camera colour pipeline (done, see README "Warna kamera"):
 - [open] Canon Log 2, S-Log2, D-Log M, Z-Log2: no public formula in the source, views disabled.
 - [open] Check native ISO lists (Alexa 35, Venice, FX3 are user-stated; venice2-6k in data/cameras.json lists 500/2500, probably a Venice 1 value) and noise constants against measurements.
 - [open] ACES 2.0 Output Transform (not ported), 10-bit quantisation, UI only checked through headless renders.
+
+- [done] Lens character: blade-count bokeh (straight/rounded, oval front/rear/hybrid), cat-eye, cos^4 plus optical
+  vignette, flare (veil, ghosts, anamorphic streaks), per-lens data in `data/lens_character.json` with evidence tags.
+- Lens character, not done: measured MTF/shading maps, per-lens ghost positions from a ray trace, real distortion
+  numbers (k1 = 0 everywhere), more measured blade counts (most are DESCRIBED or ASSUMED), edge profile (onion rings)
+  for aspherical lenses, flare beyond 6 sources, bokeh vertices are softened by the half-res highlight gather.
