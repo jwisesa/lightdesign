@@ -367,3 +367,7 @@ Colour pipeline: nothing downloaded; data/color/ is derived from the local read-
 # Phase A photometry pass (2026-12-09)
 
 No files downloaded. Pages consulted as text only: arri.com L-series Plus tech-specs (lux/lumens only as images: nothing filled), godox.com TL30 page (no figures), nanliteus.com/shop (no figures), nanlite.com product-forza-150 / -200 (JS-rendered; figures taken from search-result extracts, marked third_party). newsshooter.com answered 403 (skipped); classic-en.nanlite.com timed out; Godox flexible-light manual PDF exceeded the 10 MB fetch limit (not downloaded).
+
+# Phase B fixtures (2026-12-09)
+
+No files downloaded. Text of rotolight.com/pages/aeos2 and kinoflo.com/diva-lite-31-led read through the fetch tool; other figures from web-search extracts (marked third_party in each fixture's source_note). Kino Flo IES files exist on the product pages but were not downloaded.

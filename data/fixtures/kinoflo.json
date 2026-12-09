@@ -1,0 +1,83 @@
+[
+ {
+  "id": "kinoflo-diva-lite-31-led",
+  "brand": "Kino Flo",
+  "line": "Diva-Lite",
+  "model": "Diva-Lite 31 LED",
+  "kind": "panel",
+  "watts": 150,
+  "cct": [
+   2500,
+   9900
+  ],
+  "rgb": null,
+  "photometry": [],
+  "size_mm": [
+   950,
+   115,
+   240
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://kinoflo.com/diva-lite-31-led/",
+  "accessed": "2026-12-09",
+  "confidence": "missing",
+  "source_note": "Kino Flo product page read directly 2026-12-09: dial-in 2500-9900K, centre-mount 95 x 11.5 x 24 cm (yoke mount 107 x 11.5 x 30.5 cm), 6.5 kg, 1.25 A at 120 VAC / 6.25 A at 24 VDC; the page prints no wattage. 150 W is the DC rating in the quick-start text seen in a web-search extract (18-36 VDC, 150 W), so DATASHEET-by-extract. Photometry MISSING: Kino Flo publishes it only as IES files (page links 'Diva-Lite 31 LED IES'), not downloaded here. Kino Flo states light levels do not change with the Kelvin setting. TLCI/CRI >96. Frame-less bare lamp of 31 in (the 3-ft class) panel.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "kinoflo-freestyle-31-led",
+  "brand": "Kino Flo",
+  "line": "FreeStyle",
+  "model": "FreeStyle 31 LED",
+  "kind": "panel",
+  "watts": 150,
+  "cct": [
+   2500,
+   9900
+  ],
+  "rgb": null,
+  "photometry": [],
+  "size_mm": [
+   952,
+   64,
+   241
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://kinoflo.com/freestyle-31/",
+  "accessed": "2026-12-09",
+  "confidence": "missing",
+  "source_note": "From a web-search extract of kinoflo.com/freestyle-31 (not read directly): LED panel alone about 37.5 x 2.5 x 9.5 in (952 x 64 x 241 mm), 9 lb panel, 150 W on 24 VDC (18-36 VDC), 1.25 A at 120 VAC, 2500-9900K, TLCI/CRI >96. Photometry MISSING (no lux or foot-candle figure found).",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "kinoflo-celeb-450-led-dmx",
+  "brand": "Kino Flo",
+  "line": "Celeb",
+  "model": "Celeb 450 LED DMX",
+  "kind": "panel",
+  "watts": 255,
+  "cct": [
+   2500,
+   9900
+  ],
+  "rgb": null,
+  "photometry": [],
+  "size_mm": [
+   1145,
+   360,
+   null
+  ],
+  "mount": null,
+  "status": "discontinued",
+  "source_url": "https://kinoflo.com/celeb-450-led-dmx/",
+  "accessed": "2026-12-09",
+  "confidence": "missing",
+  "source_note": "From a web-search extract of kinoflo.com/celeb-450-led-dmx (not read directly): panel 45 x 14 in (1145 x 360 mm; depth not found), 255 W, 2.5 A at 120 VAC, 12 kg centre-mount, 2700-6500K dial-in with extended 2500-9900K. DISCONTINUED since 2023-01-01. Photometry MISSING (no lux figure found).",
+  "hsi": null,
+  "gm_tint": null
+ }
+]

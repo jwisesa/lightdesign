@@ -1,0 +1,190 @@
+[
+ {
+  "id": "rotolight-aeos-2",
+  "brand": "Rotolight",
+  "line": "AEOS",
+  "model": "AEOS 2",
+  "kind": "panel",
+  "watts": 120,
+  "cct": null,
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 11500,
+    "distance_m": 0.9144,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 2940,
+    "distance_m": 1.8288,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 1420,
+    "distance_m": 2.7432,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://rotolight.com/pages/aeos2",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "DATASHEET (official spec table, read directly 2026-12-09): 11,500 'peak output at 3ft (continuous)', 2,940 lux at 6ft, 1,420 lux at 9ft; 120 W power consumption; TLCI 99, CRI 95. Distances converted ft x 0.3048. The page does not state the unit of the 3 ft figure (taken as lux: it is consistent with the 6 ft and 9 ft lux by inverse square), CCT or modifier for the figures, nor CCT range, dimensions or weight (size_mm null on purpose; kind panel is ASSUMED, the unit is a flat disc).",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "rotolight-aeos-2-pro",
+  "brand": "Rotolight",
+  "line": "AEOS",
+  "model": "AEOS 2 PRO",
+  "kind": "panel",
+  "watts": 120,
+  "cct": null,
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 11700,
+    "distance_m": 0.9144,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 2950,
+    "distance_m": 1.8288,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 1430,
+    "distance_m": 2.7432,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://rotolight.com/pages/aeos2pro",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
+  "source_note": "THIRD_PARTY: figures from a web-search extract of rotolight.com/pages/aeos2pro (page not read directly): 11,700 at 3ft, 2,950 at 6ft, 1,430 at 9ft, 120 W. Units, CCT and size as for AEOS 2 (not stated). kind panel ASSUMED.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "rotolight-neo-3",
+  "brand": "Rotolight",
+  "line": "NEO",
+  "model": "NEO 3",
+  "kind": "panel",
+  "watts": 50,
+  "cct": null,
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 5443,
+    "distance_m": 0.9144,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 1463,
+    "distance_m": 1.8288,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 695,
+    "distance_m": 2.7432,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://rotolight.com/pages/neo3",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
+  "source_note": "THIRD_PARTY: web-search extract of rotolight.com/pages/neo3 (not read directly): 5,443 peak at 3ft (unit not printed, consistent with the 6/9 ft lux by inverse square), 1,463 lux at 6ft, 695 lux at 9ft, 50 W. CCT and size not stated; the extract did not give NEO 3 dimensions (a 145 x 50 mm figure belonged to another product and was not used). kind panel ASSUMED.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "rotolight-neo-3-pro",
+  "brand": "Rotolight",
+  "line": "NEO",
+  "model": "NEO 3 PRO",
+  "kind": "panel",
+  "watts": 60,
+  "cct": null,
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 6802,
+    "distance_m": 0.9144,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 1700,
+    "distance_m": 1.8288,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   },
+   {
+    "lux": 756,
+    "distance_m": 2.7432,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://rotolight.com/pages/neo3pro",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
+  "source_note": "THIRD_PARTY: web-search extract of rotolight.com/pages/neo3pro (not read directly): 6,802 at 3ft, 1,700 at 6ft, 756 at 9ft, 60 W. Unit, CCT, size not stated. kind panel ASSUMED.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "rotolight-anova-pro-3",
+  "brand": "Rotolight",
+  "line": "Anova",
+  "model": "Anova PRO 3",
+  "kind": "panel",
+  "watts": 300,
+  "cct": null,
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://rotolight.com/pages/anovapro3",
+  "accessed": "2026-12-09",
+  "confidence": "missing",
+  "source_note": "MISSING photometry on purpose: rotolight.com pages disagree ('over 25,000' at 1 m on one page, 'over 22,000' on another; both are lower bounds, not measurements). 300 W (320 W flash), 50 deg beam, 3.4 kg from a web-search extract (not read directly). size_mm unknown.",
+  "hsi": null,
+  "gm_tint": null
+ }
+]
