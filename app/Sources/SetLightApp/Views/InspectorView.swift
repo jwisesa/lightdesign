@@ -111,7 +111,7 @@ struct InspectorView: View {
             }
             if let asset, asset.materials.contains(where: { $0.skin == true }) {
                 Picker("Skin tone", selection: $model.document.character.skinTone) {
-                    Text("As authored").tag(SkinTone?.none)
+                    Text(asset.skinTone.map { "Default (\($0.rawValue))" } ?? "As authored").tag(SkinTone?.none)
                     ForEach(SkinTone.allCases, id: \.self) { Text($0.rawValue.capitalized).tag(SkinTone?.some($0)) }
                 }
             }

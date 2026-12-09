@@ -333,7 +333,7 @@ public enum SceneMeshes {
         let place = placement(m) * simd_float4x4(diagonal: SIMD4(s, s, s, 1))
         var items = groups.map { g in
             let mat = a.materials[g.material]
-            let tone = mat.skin == true ? m.skinTone?.factor : nil
+            let tone = mat.skin == true ? (m.skinTone ?? a.skinTone)?.factor : nil
             var i = item(g.mesh.transformed(by: place), .diffuse(albedo: tone ?? V3(repeating: 1)), both, shadow: true, bounce: true)
             i.maps = SurfaceMaps(albedo: a.folder.appending(path: mat.albedo), normal: mat.normal.map { a.folder.appending(path: $0) },
                                  alpha: mat.alpha)

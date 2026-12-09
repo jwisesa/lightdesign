@@ -67,7 +67,7 @@ private let haveCharacters = FileManager.default.fileExists(atPath: dataDir.appe
     /// PHASE4 D2, D3: each MakeHuman person's outfits keep the face and height, stay CC0 and within budget.
     @Test(.enabled(if: haveCharacters)) func makeHumanOutfitsAgree() throws {
         let people = Catalog.load(dataDir: dataDir).people.filter { $0[0].id.hasPrefix("MH_") }
-        #expect(people.map(\.count) == [4, 4])
+        #expect(people.map(\.count) == [Int](repeating: 4, count: 8))
         for outfits in people {
             for a in outfits {
                 #expect(a.license == "CC0-1.0" && a.materials.map { $0.skin } == [true, false, false, false, false, false], "\(a.id)")
@@ -83,7 +83,7 @@ private let haveCharacters = FileManager.default.fileExists(atPath: dataDir.appe
 
     @Test(.enabled(if: haveCharacters)) func heightsMatchManifest() throws {
         let c = Catalog.load(dataDir: dataDir)
-        #expect(c.characters.count == 25)   // 17 Rocketbox + 8 MakeHuman outfits
+        #expect(c.characters.count == 49)   // 17 Rocketbox + 8 MakeHuman people x 4 outfits
         for a in c.characters {
             for pose in ["standing", "seated"] {
                 for scale in [1.0, 0.9] {

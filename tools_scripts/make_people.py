@@ -18,6 +18,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import addon_utils
 import bpy
+import numpy as np
 from mathutils import Vector
 
 from convert_characters import ARMS_SEATED, ARMS_STANDING, LEGS_SEATED, aim, bone_world, convert_texture, write_mesh
@@ -27,13 +28,29 @@ LICENSE = ("MakeHuman system assets (body, skin, hair, eyes, clothes), released 
            "Built with MPFB 2, which is a tool only and is not included.")
 LIMIT = 40_000
 # One pair of shoes per person, so that the face stays at one height across outfits.
+WOMEN = {"casual": "female_casualsuit01", "formal": "female_elegantsuit01",
+         "sport": "female_sportsuit01", "summer": "female_casualsuit02"}
+MEN = {"casual": "male_casualsuit04", "formal": "male_elegantsuit01",
+       "jacket": "male_casualsuit05", "work": "male_worksuit01"}
+# Folder key -> person. Race weights, tones and hair darkening are chosen by eye (ASSUMED), not from measurements.
+SEA = {"asian": 0.8, "african": 0.1, "caucasian": 0.1}
+BLACK = 0.45   # multiplies the stored hair and eyebrow texture values
+
+
+def person(name, gender, race, skin, hair, outfits, tone=None, hair_dark=None):
+    return {"person": name, "gender": gender, "race": race, "skin": skin, "hair": hair, "shoes": "shoes04",
+            "outfits": outfits, "tone": tone, "hair_dark": hair_dark}
+
+
 PEOPLE = {
-    "Female": {"person": "MakeHuman woman", "gender": 0.0, "skin": "young_asian_female", "hair": "ponytail01", "shoes": "shoes04",
-               "outfits": {"casual": "female_casualsuit01", "formal": "female_elegantsuit01",
-                           "sport": "female_sportsuit01", "summer": "female_casualsuit02"}},
-    "Male": {"person": "MakeHuman man", "gender": 1.0, "skin": "young_asian_male", "hair": "short02", "shoes": "shoes04",
-             "outfits": {"casual": "male_casualsuit04", "formal": "male_elegantsuit01",
-                         "jacket": "male_casualsuit05", "work": "male_worksuit01"}},
+    "Female": person("East Asian woman", 0.0, {"asian": 1.0}, "young_asian_female", "ponytail01", WOMEN, None, BLACK),
+    "Male": person("East Asian man", 1.0, {"asian": 1.0}, "young_asian_male", "short02", MEN, None, BLACK),
+    "Female_sea": person("Southeast Asian woman", 0.0, SEA, "young_asian_female", "long01", WOMEN, "brown", BLACK),
+    "Male_sea": person("Southeast Asian man", 1.0, SEA, "young_asian_male", "short04", MEN, "brown", BLACK),
+    "Female_african": person("African woman", 0.0, {"african": 1.0}, "young_african_female", "ponytail01", WOMEN, None, BLACK),
+    "Male_african": person("African man", 1.0, {"african": 1.0}, "young_african_male", "afro01", MEN, None, BLACK),
+    "Female_caucasian": person("Caucasian woman", 0.0, {"caucasian": 1.0}, "young_caucasian_female", "long01", WOMEN),
+    "Male_caucasian": person("Caucasian man", 1.0, {"caucasian": 1.0}, "young_caucasian_male", "short01", MEN),
 }
 # game_engine rig: our chain names (convert_characters.py) -> its bone names
 BONES = {"UpperArm": "upperarm", "Forearm": "lowerarm", "Hand": "hand", "Finger2": "middle_01",
@@ -68,6 +85,18 @@ def asset(root, kind, name):
     return path
 
 
+def darken(path, factor):
+    img = bpy.data.images.load(path)
+    img.colorspace_settings.name = "Non-Color"
+    img.alpha_mode = "CHANNEL_PACKED"
+    px = np.empty(len(img.pixels), dtype=np.float32)
+    img.pixels.foreach_get(px)
+    px.reshape(-1, 4)[:, :3] *= factor
+    img.pixels.foreach_set(px)
+    img.save()
+    bpy.data.images.remove(img)
+
+
 def build(root, out_root, sex, spec, outfit, garment):
     from bl_ext.user_default.mpfb.services.humanservice import HumanService
     from bl_ext.user_default.mpfb.services.targetservice import TargetService
@@ -76,7 +105,7 @@ def build(root, out_root, sex, spec, outfit, garment):
         bpy.data.objects.remove(o)
     macro = TargetService.get_default_macro_info_dict()
     macro["gender"] = spec["gender"]
-    macro["race"] = {"asian": 1.0, "caucasian": 0.0, "african": 0.0}
+    macro["race"] = {r: spec["race"].get(r, 0.0) for r in ("asian", "caucasian", "african")}
     body = HumanService.create_human(macro_detail_dict=macro)
     arm = HumanService.add_builtin_rig(body, "game_engine")
 
@@ -102,6 +131,8 @@ def build(root, out_root, sex, spec, outfit, garment):
         entry = {"name": name, "albedo": name + ".png", "normal": None, "alpha": alpha, "skin": is_skin}
         convert_texture(tex["diffuseTexture"], os.path.join(out, entry["albedo"]))
         used.append(tex["diffuseTexture"])
+        if spec["hair_dark"] and name in ("hair", "eyebrows"):
+            darken(os.path.join(out, entry["albedo"]), spec["hair_dark"])
         if "normalmapTexture" in tex:
             entry["normal"] = name + "_normal.png"
             convert_texture(tex["normalmapTexture"], os.path.join(out, entry["normal"]))
@@ -120,6 +151,7 @@ def build(root, out_root, sex, spec, outfit, garment):
 
     with open(os.path.join(out, "manifest.json"), "w") as f:
         json.dump({"id": os.path.basename(out), "name": f"{spec['person']}, {outfit}", "person": spec["person"], "outfit": outfit,
+                   **({"skin_tone": spec["tone"]} if spec["tone"] else {}),
                    "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
                    "license": "CC0-1.0", "license_note": LICENSE, "height_m": poses["standing"]["height"],
                    "materials": materials, "poses": poses}, f, indent=2)

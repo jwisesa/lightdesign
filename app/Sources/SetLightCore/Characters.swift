@@ -16,6 +16,7 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
     public var folder: URL
     public var person: String               // folders sharing it are outfits of one person; default: the id
     public var outfit: String?
+    public var skinTone: SkinTone?          // this person's default; the scene's choice wins
 
     /// Picker section, from the Rocketbox id.
     public var group: String {
@@ -29,8 +30,8 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
         var heightM: Double
         var materials: [Material]
         var poses: [String: Pose]
-        var person, outfit: String?
-        enum CodingKeys: String, CodingKey { case id, name, source, license, heightM = "height_m", materials, poses, person, outfit }
+        var person, outfit, skinTone: String?
+        enum CodingKeys: String, CodingKey { case id, name, source, license, heightM = "height_m", materials, poses, person, outfit, skinTone = "skin_tone" }
     }
 
     /// Every <dir>/<id>/manifest.json whose files all exist. A missing folder is not an issue: the mannequin is used.
@@ -51,7 +52,8 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
                 }
                 out.append(CharacterAsset(id: m.id, name: m.name, source: m.source, license: m.license,
                                           heightM: m.heightM, materials: m.materials, poses: m.poses, folder: folder,
-                                          person: m.person ?? m.id, outfit: m.outfit))
+                                          person: m.person ?? m.id, outfit: m.outfit,
+                                          skinTone: m.skinTone.flatMap(SkinTone.init)))
             } catch {
                 issues.append(CatalogIssue(file: "characters/\(name)", message: "bad manifest: \(error)"))
             }
