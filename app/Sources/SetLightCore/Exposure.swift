@@ -31,4 +31,11 @@ public enum Exposure {
     public static func incidentTStop(lux: Double, shutterS: Double, iso: Double) -> Double {
         (lux * shutterS * iso / calibration).squareRoot()
     }
+
+    /// Lighting ratio (key + fill) : fill. nil when there is no key or no fill to compare.
+    public static func keyFillRatio(total: Double, key: Double) -> Double? {
+        let fill = total - key
+        guard key > 0, fill > total * 1e-3 else { return nil }
+        return total / fill
+    }
 }

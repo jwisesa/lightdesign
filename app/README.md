@@ -21,7 +21,7 @@ Tes: `swift test -c release`. Tes render butuh GPU Metal dan menulis gambar ke `
 
 - **Sidebar kiri, atas:** isi scene (Camera, Character, Room), preset lokasi, props, grip (frame, flag, board, net, silk), dan lampu.
 - **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers" untuk modifier, gel, dan grip; "People, props" untuk karakter dan furnitur. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture, grip, karakter, dan prop bisa diseret ke third eye. "Simulated only" menyembunyikan item yang belum disimulasikan.
-- **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini. E: pan dan tilt lampu atau kamera. "Light meter": lux, foot-candle, T-stop di wajah atau titik yang diklik, dan tombol middle grey (C = 250, ASSUMED). "Swap fixture" di inspector mengganti jenis lampu.
+- **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini. E: pan dan tilt lampu atau kamera. "Light meter": lux, foot-candle, T-stop di wajah atau titik yang diklik, tombol middle grey (C = 250, ASSUMED), dan rasio key:fill (key = sumber langsung terkuat di titik itu). "Swap fixture" di inspector mengganti jenis lampu.
 - **Monitor:** gambar dari kamera film. Bisa di dock, float, disembunyikan, atau ditukar dengan third eye.
 - **Light schedule (dock bawah):** dimmer, CCT, tinggi, lux, dan label dasar angka tiap lampu. Ikon mata mematikan atau menyalakan lampu.
 - **Waveform dan readout:** waveform luminance, fokus, depth of field, perkiraan T-stop di wajah, dan lux tiap lampu. Light schedule mengarahkan dome meter ke lampu, readout mengarahkannya ke kamera, jadi angkanya berbeda.

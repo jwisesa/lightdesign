@@ -707,6 +707,7 @@ final class AppModel {
         var point: SIMD3<Double>
         var lights: [(name: String, lux: Double)]
         var bounce = 0.0, total = 0.0
+        var key: (name: String, lux: Double)?   // the strongest direct source
     }
 
     /// Incident meter: direct (no occlusion) from every source, plus estimated room bounce and sky.
@@ -720,7 +721,10 @@ final class AppModel {
         let bounce = doc.bounce ?? true ? renderer?.bounceLux(at: point, normal: normal) ?? 0 : 0
         let sky = doc.skyFill(normal)
         let own = doc.lights.compactMap { l in direct.first { $0.0 == l.id }.map { (name: l.name, lux: $0.1) } }
-        return MeterReading(point: point, lights: own, bounce: bounce, total: direct.reduce(bounce + sky) { $0 + $1.1 })
+        let key = direct.max { $0.1 < $1.1 }.map { top in
+            (name: doc.lights.first { $0.id == top.0 }?.name ?? "Sun or window", lux: top.1)
+        }
+        return MeterReading(point: point, lights: own, bounce: bounce, total: direct.reduce(bounce + sky) { $0 + $1.1 }, key: key)
     }
 
     var shutterSeconds: Double { Exposure.shutterSeconds(angleDeg: document.camera.shutterAngleDeg, fps: document.camera.fps) }

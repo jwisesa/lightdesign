@@ -32,6 +32,11 @@ struct MeterPanel: View {
                 Text("\(r.lights[i].name): \(num(r.lights[i].lux, 0)) lx").foregroundStyle(.secondary).monospacedDigit().lineLimit(1)
             }
             Text("Bounce: \(num(r.bounce, 0)) lx").foregroundStyle(.secondary).monospacedDigit()
+            if let key = r.key, let ratio = Exposure.keyFillRatio(total: r.total, key: key.lux) {
+                Text("Key:fill \(num(ratio, 1)):1  ·  \(num(log2(ratio), 1)) stops").monospacedDigit()
+                    .help("Key = the strongest direct source here (\(key.name)). Ratio = (key + fill) : fill, where fill is all other light at this point.")
+                Text("Key: \(key.name)").foregroundStyle(.secondary).lineLimit(1)
+            }
             if let grey = model.middleGrey(lux: r.total) {
                 Divider()
                 Text("18% grey at middle grey (now \(stops(r.total))):")

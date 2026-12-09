@@ -445,3 +445,9 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
         #expect(s4.widest(atMm: 50) == 2 && s4.widest(atMm: 300) == 2.8 && s4.tStop == 2)
     }
 }
+
+@Test func keyFillRatioIsKeyPlusFillOverFill() {
+    #expect(Exposure.keyFillRatio(total: 400, key: 300) == 4)
+    #expect(Exposure.keyFillRatio(total: 400, key: 0) == nil)
+    #expect(Exposure.keyFillRatio(total: 400, key: 400) == nil)
+}
