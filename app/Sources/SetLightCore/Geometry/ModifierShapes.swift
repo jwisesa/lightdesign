@@ -5,8 +5,14 @@ import simd
 extension SceneMeshes {
     /// How far the box reaches behind its face; 0 without a softbox of known size.
     static func softboxDepth(_ mods: [Modifier]) -> Float {
-        guard let face = mods.first(where: { $0.type == "softbox" })?.faceM else { return 0 }
-        return Float(0.55 * max(face[0], face[1]))   // assumed proportion
+        guard let m = mods.first(where: { $0.type == "softbox" }), let face = m.faceM else { return 0 }
+        return Float(depthFactor(m.category) * max(face[0], face[1]))
+    }
+
+    /// Box depth over face size. ASSUMED from typical products (rect/strip ~0.55, octa/parabolic ~0.5, umbrella dish ~0.3); not datasheet.
+    static func depthFactor(_ category: String) -> Double {
+        if category.contains("octa") || category.contains("parabolic") { return 0.5 }
+        return category == "umbrella" ? 0.3 : 0.55
     }
 
     static func modifierParts(_ mods: [Modifier], headRadius r: Float, headFront: Float) -> [(mesh: Mesh, role: FixtureShape.Role)] {
@@ -35,11 +41,23 @@ extension SceneMeshes {
             switch m.type {
             case "softbox":
                 let f = face ?? SIMD2(r * 1.6, r * 1.6)
-                let sides = m.category.contains("octa") || m.category.contains("parabolic") ? 8
-                    : m.category == "lantern" || m.category == "umbrella" ? 16 : 4
+                let octa = m.category.contains("octa")
+                let sides = octa ? 8 : m.category.contains("parabolic") ? 16 : 4
                 if m.category == "lantern" {
                     out.append((Prim.sphere(center: V3(0, 0, -f.x), radius: f.x), .face))
+                } else if m.category == "umbrella" {   // paraboloid dish: z = -depth (1 - rho^2)
+                    let rings = (0...5).map { k -> [V3] in
+                        let rho = max(Float(k) / 5, 0.04)
+                        return ring(f.x * rho, f.y * rho, -depth * (1 - rho * rho), 16)
+                    }
+                    for k in 0..<5 { shell(rings[k], rings[k + 1], .body) }
+                    out.append((Prim.revolveFace(ring(f.x * 0.98, f.y * 0.98, 0.002, 16)), .face))
+                    out.append((Prim.cylinder(from: V3(0, 0, -depth), to: V3(0, 0, -depth - f.x * 0.6), radius: 0.006), .metal))
+                    front = 0.004
                 } else {
+                    // an N-gon's size is across the flats; the ring takes the corner radius
+                    let k: Float = octa ? 1 / cos(.pi / 8) : sides == 16 ? 1 / cos(.pi / 16) : 1
+                    let f = octa || sides == 16 ? f * k : f
                     let back = face == nil ? front + f.x : 0.002
                     shell(ring(r, r, face == nil ? front : -depth, sides), ring(f.x, f.y, back, sides), .body)
                     out.append((Prim.revolveFace(ring(f.x * 0.98, f.y * 0.98, back, sides)), .face))

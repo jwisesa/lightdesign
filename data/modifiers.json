@@ -8830,7 +8830,10 @@
    "Bowens",
    "Aputure Mount"
   ],
-  "faceM": null,
+  "faceM": [
+   0.6,
+   0.6
+  ],
   "transmission": null,
   "gridDeg": null,
   "beamDeg": null,
@@ -8841,7 +8844,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented. faceM from the nominal size in the name (face width x height; octa/round = diameter)."
  },
  {
   "id": "amaran-light-dome-90-grid",
@@ -8852,7 +8855,10 @@
    "Bowens",
    "Aputure Mount"
   ],
-  "faceM": null,
+  "faceM": [
+   0.9,
+   0.9
+  ],
   "transmission": null,
   "gridDeg": null,
   "beamDeg": null,
@@ -8863,7 +8869,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented. faceM from the nominal size in the name (face width x height; octa/round = diameter)."
  },
  {
   "id": "amaran-octa-dome-60-grid",
@@ -8874,7 +8880,10 @@
    "Bowens",
    "Aputure Mount"
   ],
-  "faceM": null,
+  "faceM": [
+   0.6,
+   0.6
+  ],
   "transmission": null,
   "gridDeg": null,
   "beamDeg": null,
@@ -8885,7 +8894,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented. faceM from the nominal size in the name (face width x height; octa/round = diameter)."
  },
  {
   "id": "amaran-octa-dome-90-grid",
@@ -8896,7 +8905,10 @@
    "Bowens",
    "Aputure Mount"
   ],
-  "faceM": null,
+  "faceM": [
+   0.9,
+   0.9
+  ],
   "transmission": null,
   "gridDeg": null,
   "beamDeg": null,
@@ -8907,7 +8919,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented. faceM from the nominal size in the name (face width x height; octa/round = diameter)."
  },
  {
   "id": "amaran-octa-dome-30-grid",
@@ -8918,7 +8930,10 @@
    "Bowens",
    "Aputure Mount"
   ],
-  "faceM": null,
+  "faceM": [
+   0.3,
+   0.3
+  ],
   "transmission": null,
   "gridDeg": null,
   "beamDeg": null,
@@ -8929,7 +8944,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented. faceM from the nominal size in the name (face width x height; octa/round = diameter)."
  },
  {
   "id": "amaran-octadome-120-grid",
@@ -8940,7 +8955,10 @@
    "Bowens",
    "Aputure Mount"
   ],
-  "faceM": null,
+  "faceM": [
+   1.2,
+   1.2
+  ],
   "transmission": null,
   "gridDeg": null,
   "beamDeg": null,
@@ -8951,7 +8969,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented. faceM from the nominal size in the name (face width x height; octa/round = diameter)."
  },
  {
   "id": "aputure-grid-light-dome-iii",
@@ -9024,7 +9042,10 @@
   "fits": [
    "Bowens"
   ],
-  "faceM": null,
+  "faceM": [
+   1.5,
+   1.5
+  ],
   "transmission": null,
   "gridDeg": null,
   "beamDeg": null,
@@ -9035,7 +9056,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented. faceM from the nominal size in the name (face width x height; octa/round = diameter)."
  },
  {
   "id": "aputure-infinimat-grid-1x2",
