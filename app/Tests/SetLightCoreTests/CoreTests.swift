@@ -15,6 +15,10 @@ import simd
             let fixtures = try d.decode([FixtureSpec].self, from: Data(contentsOf: data.appending(path: "fixtures/\(f).json")))
             #expect(!fixtures.isEmpty)
         }
+        // fixtures without published photometry stay loadable for old scenes but are not offered
+        #expect(catalog.listed.count < catalog.fixtures.count)
+        #expect(catalog.listed.allSatisfy { !($0.photometry ?? []).isEmpty })
+        #expect(catalog.fixtures.count - catalog.listed.count == catalog.fixtures.filter { ($0.photometry ?? []).isEmpty }.count)
     }
 }
 

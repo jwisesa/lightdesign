@@ -949,8 +949,8 @@ private struct LightIdentity: View {
                 Text(fixture.map { "\($0.brand) \($0.model)" } ?? "Not in catalog: \(held.fixtureId)")
             }
             LabeledContent("Swap fixture") {
-                SearchDropDown(title: "Choose…", prompt: "Search \(model.catalog.fixtures.count) fixtures", selected: held.fixtureId,
-                               items: { model.catalog.fixtures.map { DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: $0.kind) } }) { id in
+                SearchDropDown(title: "Choose…", prompt: "Search \(model.catalog.listed.count) fixtures", selected: held.fixtureId,
+                               items: { model.catalog.listed.map { DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: $0.kind) } }) { id in
                     if let f = model.fixture(id) { model.swapFixture(f) }
                 }
                 .help("Another fixture here: position, aim, name and dimmer stay")

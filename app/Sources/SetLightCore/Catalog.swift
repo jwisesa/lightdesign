@@ -16,6 +16,11 @@ private struct Lossy<T: Decodable>: Decodable {
     }
 }
 
+public extension Catalog {
+    /// What the catalog list offers: fixtures with published photometry. The rest stay in `fixtures`, so scenes that already use one still load.
+    var listed: [FixtureSpec] { fixtures.filter { !($0.photometry ?? []).isEmpty } }
+}
+
 /// Fixture files are either a top-level array or {"fixtures": [...]}.
 private struct FixtureObject: Decodable {
     let fixtures: [Lossy<FixtureSpec>]

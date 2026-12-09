@@ -275,7 +275,7 @@ struct FixtureCatalogView: View {
     @FocusState private var searching: Bool
 
     var body: some View {
-        let fixtures = model.catalog.fixtures
+        let fixtures = model.catalog.listed
         let groups = query.groups(fixtures)
         let shown = groups.reduce(0) { $0 + $1.fixtures.count }
         VStack(spacing: 0) {
@@ -347,8 +347,8 @@ struct FixtureCatalogView: View {
     }
 
     private var filters: some View {
-        let brands = Set(model.catalog.fixtures.map(\.brand)).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
-        let used = Set(model.catalog.fixtures.map { FixtureCategory(kind: $0.kind) })
+        let brands = Set(model.catalog.listed.map(\.brand)).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+        let used = Set(model.catalog.listed.map { FixtureCategory(kind: $0.kind) })
         return VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Picker("Type filter", selection: $query.category) {
