@@ -144,6 +144,10 @@ Angka-angka ini membandingkan dua simulasi dan teori, bukan pengukuran di set ny
 | `props/` | furnitur Poly Haven (CC0) hasil konversi, tidak masuk git; tanpa ini dipakai kotak pengganti |
 | `fixture_photos/<id>.png` | opsional, foto sendiri untuk thumbnail katalog |
 
+### Status fotometri fixture (2026-12-09)
+
+439 fixture: 419 punya angka (363 DATASHEET, 56 third_party dari listing pengecer yang menyalin spesifikasi; tag ada di `source_note`), 20 masih tanpa lux/kandela (MISSING dengan alasan di `source_note`). Sebelum pass ini 66 kosong. Sisa: amaran SM5c (strip pixel, tidak ada angka output); Godox MG6KR, TL30, M1, CL10, LC500R, LT1, LEDM32, RING72, RING48 (tidak ada angka, atau tanpa jarak ukur, atau jarak saling bertentangan); Nanlite FS-150/200/300 (tabel hanya untuk varian B/C yang sudah ada), 600DSA, 1200DSA, Halo19 (hanya watt dan lumen), lumo, pico, wand; Rotolight Anova PRO 3 (batas saling bertentangan). Angka bertanda `<` atau `>` di manual (mis. FL60/100/150, LED170II) disimpan sebagai batas dan ditulis demikian. Transmission modifier: 248 masih null; satu-satunya angka terbit yang tersisa hanya berupa batas ("Y > 85", LEE 252/420/452) sehingga tetap null; sisanya aksesori yang efeknya sudah ada di baris fotometri fixture atau bukan filter. Alasan tiap baris ada di `note` modifiers.json.
+
 Skrip pengunduh dan konversi ada di `tools_scripts/`; cara menjalankannya tertulis di awal tiap file. Daftar unduhan ada di `data/DOWNLOADS.md`.
 
 ## Preset lokasi dan prop

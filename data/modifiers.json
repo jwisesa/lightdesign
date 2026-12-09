@@ -1139,7 +1139,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "275",
-  "transmissionTungsten": null
+  "transmissionTungsten": null,
+  "note": "leefilters.com page checked 2026-12-09: prints no transmission, stop loss or CCT figure (perforated black scrim). Transmission stays null (not published)."
  },
  {
   "id": "lee-272",
@@ -1159,7 +1160,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "272",
-  "transmissionTungsten": null
+  "transmissionTungsten": null,
+  "note": "leefilters.com page checked 2026-12-09 (273): prints no transmission or reflectance figure. Reflective material: transmission not applicable; reflectance not published."
  },
  {
   "id": "lee-273",
@@ -1179,7 +1181,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "273",
-  "transmissionTungsten": null
+  "transmissionTungsten": null,
+  "note": "leefilters.com page checked 2026-12-09 (273): prints no transmission or reflectance figure. Reflective material: transmission not applicable; reflectance not published."
  },
  {
   "id": "lee-271",
@@ -1199,7 +1202,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "271",
-  "transmissionTungsten": null
+  "transmissionTungsten": null,
+  "note": "leefilters.com page checked 2026-12-09 (273): prints no transmission or reflectance figure. Reflective material: transmission not applicable; reflectance not published."
  },
  {
   "id": "lee-216",
@@ -2396,7 +2400,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "nominal size"
+  "note": "nominal size Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "frame-4x4-lee-216",
@@ -2593,7 +2597,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly"
+  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "muslin-4x4",
@@ -2615,7 +2619,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.6,
-  "note": "PHASE2 C assumed value"
+  "note": "PHASE2 C assumed value Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "muslin-unbleached-4x4",
@@ -2637,7 +2641,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.5,
-  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled"
+  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "griff-4x4",
@@ -2659,7 +2663,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled"
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "net-single-4x4",
@@ -2722,7 +2726,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "nominal size"
+  "note": "nominal size Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "frame-6x6-lee-216",
@@ -2919,7 +2923,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly"
+  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "muslin-6x6",
@@ -2941,7 +2945,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.6,
-  "note": "PHASE2 C assumed value"
+  "note": "PHASE2 C assumed value Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "muslin-unbleached-6x6",
@@ -2963,7 +2967,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.5,
-  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled"
+  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "griff-6x6",
@@ -2985,7 +2989,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled"
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "net-single-6x6",
@@ -3048,7 +3052,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "nominal size"
+  "note": "nominal size Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "frame-8x8-lee-216",
@@ -3245,7 +3249,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly"
+  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "muslin-8x8",
@@ -3267,7 +3271,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.6,
-  "note": "PHASE2 C assumed value"
+  "note": "PHASE2 C assumed value Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "muslin-unbleached-8x8",
@@ -3289,7 +3293,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.5,
-  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled"
+  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "griff-8x8",
@@ -3311,7 +3315,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled"
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "net-single-8x8",
@@ -3374,7 +3378,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "nominal size"
+  "note": "nominal size Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "frame-12x12-lee-216",
@@ -3571,7 +3575,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly"
+  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "muslin-12x12",
@@ -3593,7 +3597,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.6,
-  "note": "PHASE2 C assumed value"
+  "note": "PHASE2 C assumed value Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "muslin-unbleached-12x12",
@@ -3615,7 +3619,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.5,
-  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled"
+  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "griff-12x12",
@@ -3637,7 +3641,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled"
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "net-single-12x12",
@@ -3700,7 +3704,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "nominal size"
+  "note": "nominal size Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "frame-20x20-lee-216",
@@ -3897,7 +3901,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly"
+  "note": "ASSUMED reflectance 0.8: matte white fabric, same as the assumed white poly Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "muslin-20x20",
@@ -3919,7 +3923,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.6,
-  "note": "PHASE2 C assumed value"
+  "note": "PHASE2 C assumed value Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "muslin-unbleached-20x20",
@@ -3941,7 +3945,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.5,
-  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled"
+  "note": "ASSUMED reflectance 0.5: darker than the assumed 0.6 for bleached muslin; its warm tint is not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "griff-20x20",
@@ -3963,7 +3967,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled"
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "net-single-20x20",
@@ -4452,7 +4456,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "PHASE2 C assumed value",
+  "note": "PHASE2 C assumed value Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
   "specular": false
  },
  {
@@ -4475,7 +4479,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "PHASE2 C assumed value",
+  "note": "PHASE2 C assumed value Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
   "specular": false
  },
  {
@@ -4498,7 +4502,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "PHASE2 C assumed value",
+  "note": "PHASE2 C assumed value Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
   "specular": false
  },
  {
@@ -4521,7 +4525,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.03,
-  "note": "PHASE2 C assumed value",
+  "note": "PHASE2 C assumed value Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
   "specular": false
  },
  {
@@ -4544,7 +4548,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.03,
-  "note": "PHASE2 C assumed value",
+  "note": "PHASE2 C assumed value Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
   "specular": false
  },
  {
@@ -4567,7 +4571,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.6,
-  "note": "PHASE2 C assumed value",
+  "note": "PHASE2 C assumed value Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
   "specular": false
  },
  {
@@ -4590,7 +4594,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": null,
-  "note": "specular; reflectance unknown",
+  "note": "specular; reflectance unknown Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
   "specular": true
  },
  {
@@ -4613,7 +4617,7 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": null,
-  "note": "specular; reflectance unknown",
+  "note": "specular; reflectance unknown Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
   "specular": true
  },
  {
@@ -4772,7 +4776,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "output unknown; transmission null"
+  "note": "output unknown; transmission null Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "umbrella-silver-bounce-32",
@@ -4796,7 +4800,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "output unknown; transmission null"
+  "note": "output unknown; transmission null Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "umbrella-white-bounce-32",
@@ -4820,7 +4824,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "output unknown; transmission null"
+  "note": "output unknown; transmission null Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "umbrella-white-shoot-through-43",
@@ -4844,7 +4848,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "output unknown; transmission null"
+  "note": "output unknown; transmission null Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "umbrella-silver-bounce-43",
@@ -4868,7 +4872,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "output unknown; transmission null"
+  "note": "output unknown; transmission null Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "umbrella-white-bounce-43",
@@ -4892,7 +4896,7 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "note": "output unknown; transmission null"
+  "note": "output unknown; transmission null Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "barndoors-generic",
@@ -4911,7 +4915,8 @@
   "source_url": null,
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "assumed"
+  "confidence": "assumed",
+  "note": "Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "snoot-generic",
@@ -4930,7 +4935,8 @@
   "source_url": null,
   "accessed": "2026-12-08",
   "status": "current",
-  "confidence": "assumed"
+  "confidence": "assumed",
+  "note": "Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "arri-heavy-diffusion",
@@ -4959,7 +4965,7 @@
   "beamDegByFixture": {
    "arri-skypanel-s60-pro": 114
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "arri-hyper-optic-native-hard",
@@ -4990,7 +4996,7 @@
    "arri-skypanel-x22": 11,
    "arri-skypanel-x23": 11
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "arri-intensifier",
@@ -5019,7 +5025,7 @@
   "beamDegByFixture": {
    "arri-skypanel-s60-pro": 71
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "arri-lite-diffusion",
@@ -5048,7 +5054,7 @@
   "beamDegByFixture": {
    "arri-skypanel-s60-pro": 105
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "arri-standard-diffusion",
@@ -5077,7 +5083,7 @@
   "beamDegByFixture": {
    "arri-skypanel-s60-pro": 103
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-15-hyper-reflector",
@@ -5106,7 +5112,7 @@
   "beamDegByFixture": {
    "aputure-storm-1000c": 15
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-15-reflector",
@@ -5135,7 +5141,7 @@
   "beamDegByFixture": {
    "aputure-storm-1200x": 15
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-20-reflector",
@@ -5166,7 +5172,7 @@
    "aputure-electro-storm-cs15": 20,
    "aputure-electro-storm-xt26": 20
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-25-reflector",
@@ -5198,7 +5204,7 @@
    "aputure-storm-700x": 25,
    "aputure-storm-xt52": 25
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-30-hyper-reflector",
@@ -5227,7 +5233,7 @@
   "beamDegByFixture": {
    "aputure-storm-1000c": 30
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-30-grid",
@@ -5286,7 +5292,7 @@
    "aputure-storm-1200x": 30,
    "aputure-storm-cs32": 30
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-35-reflector",
@@ -5325,7 +5331,7 @@
    "aputure-electro-storm-cs15": 35,
    "aputure-electro-storm-xt26": 35
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-45-hyper-reflector",
@@ -5354,7 +5360,7 @@
   "beamDegByFixture": {
    "aputure-storm-1000c": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-45-grid",
@@ -5410,7 +5416,7 @@
   "beamDegByFixture": {
    "aputure-storm-1200x": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-50-reflector",
@@ -5444,7 +5450,7 @@
    "aputure-electro-storm-cs15": 50,
    "aputure-electro-storm-xt26": 50
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-cf10-fresnel-flood",
@@ -5473,7 +5479,7 @@
   "beamDegByFixture": {
    "aputure-storm-700x": 40
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-cf10-fresnel-spot",
@@ -5502,7 +5508,7 @@
   "beamDegByFixture": {
    "aputure-storm-700x": 15
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-cf16-fresnel",
@@ -5531,7 +5537,7 @@
   "beamDegByFixture": {
    "aputure-storm-xt52": 18
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-cf7-fresnel-flood",
@@ -5560,7 +5566,7 @@
   "beamDegByFixture": {
    "aputure-storm-400x": 40
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-cf7-fresnel-spot",
@@ -5589,7 +5595,7 @@
   "beamDegByFixture": {
    "aputure-storm-400x": 15
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-f10-fresnel-flood",
@@ -5623,7 +5629,7 @@
   "beamDegByFixture": {
    "aputure-ls-600d-pro": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-f10-fresnel-spot",
@@ -5658,7 +5664,7 @@
    "aputure-ls-600d-pro": 15,
    "aputure-ls-600x-pro": 15
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-fresnel-2x-flood",
@@ -5685,7 +5691,7 @@
    "aputure-ls-300d-ii"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-fresnel-2x-spot",
@@ -5712,7 +5718,7 @@
    "aputure-ls-300d-ii"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-hyper-reflector",
@@ -5750,7 +5756,7 @@
    "aputure-ls-600d": 55,
    "aputure-ls-600c-pro-ii": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-hyper-reflector-medium",
@@ -5779,7 +5785,7 @@
   "beamDegByFixture": {
    "aputure-ls-1200d-pro": 30
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-hyper-reflector-narrow",
@@ -5808,7 +5814,7 @@
   "beamDegByFixture": {
    "aputure-ls-1200d-pro": 15
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-hyper-reflector-wide",
@@ -5837,7 +5843,7 @@
   "beamDegByFixture": {
    "aputure-ls-1200d-pro": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-ls-600-hyper-reflector",
@@ -5862,7 +5868,7 @@
    "aputure-ls-600c-pro"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-mini-lantern-diffuser",
@@ -5889,7 +5895,7 @@
    "aputure-storm-80c"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-spotlight-mount-19-deg",
@@ -5918,7 +5924,7 @@
   "beamDegByFixture": {
    "aputure-ls-c120d-ii": 19
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-mount-26-deg",
@@ -5947,7 +5953,7 @@
   "beamDegByFixture": {
    "aputure-ls-c120d-ii": 26
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-mount-36-deg",
@@ -5976,7 +5982,7 @@
   "beamDegByFixture": {
    "aputure-ls-c120d-ii": 36
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-airbag-1-stop",
@@ -6006,7 +6012,7 @@
    "aputure-infinimat-8x8"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-airbag-1-stop-grid",
@@ -6036,7 +6042,7 @@
    "aputure-infinimat-8x8"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-airbag-2-stop",
@@ -6066,7 +6072,7 @@
    "aputure-infinimat-8x8"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-airbag-2-stop-grid",
@@ -6096,7 +6102,7 @@
    "aputure-infinimat-8x8"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-bubble-diffuser",
@@ -6123,7 +6129,7 @@
    "aputure-mc-pro"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-dome-diffuser",
@@ -6152,7 +6158,7 @@
    "aputure-nova-ii-2x1"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-dome-diffuser-heavy-frost",
@@ -6181,7 +6187,7 @@
   "beamDegByFixture": {
    "aputure-nova-9-2x1": 100
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-dome-diffuser-light-frost",
@@ -6210,7 +6216,7 @@
   "beamDegByFixture": {
    "aputure-nova-9-2x1": 95
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-flat-diffuser",
@@ -6245,7 +6251,7 @@
    "aputure-nova-ii-2x1": 95,
    "aputure-nova-ii-1x1": 95
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-flood",
@@ -6272,7 +6278,7 @@
   "beamDegByFixture": {
    "aputure-ls-mini-20d": 80
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-flood-built-in-optic",
@@ -6303,7 +6309,7 @@
    "aputure-ls-60d": 45,
    "aputure-ls-60x": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-reflector",
@@ -6328,7 +6334,7 @@
    "aputure-ls-c300d-ii"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-rigid-softbox-1-stop",
@@ -6356,7 +6362,7 @@
    "aputure-infinimat-4x4"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-rigid-softbox-1-stop-grid",
@@ -6384,7 +6390,7 @@
    "aputure-infinimat-4x4"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-rigid-softbox-2-stop",
@@ -6412,7 +6418,7 @@
    "aputure-infinimat-4x4"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-rigid-softbox-2-stop-grid",
@@ -6440,7 +6446,7 @@
    "aputure-infinimat-4x4"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-spot",
@@ -6467,7 +6473,7 @@
   "beamDegByFixture": {
    "aputure-ls-mini-20d": 20
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spot-built-in-optic",
@@ -6498,7 +6504,7 @@
    "aputure-ls-60d": 15,
    "aputure-ls-60x": 15
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "astera-dome",
@@ -6525,7 +6531,7 @@
   "beamDegByFixture": {
    "astera-lunabulb": 240
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "godox-br30-reflector",
@@ -6560,7 +6566,7 @@
    "godox-pl600-rf"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-br45-reflector",
@@ -6587,7 +6593,7 @@
    "godox-m600r"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-fls10-fresnel",
@@ -6615,7 +6621,7 @@
    "godox-m600d"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-fresnel-lens",
@@ -6642,7 +6648,7 @@
    "godox-mg1200bi"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-gr15-reflector",
@@ -6669,7 +6675,7 @@
    "godox-mg1200r"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-mgr15-reflector",
@@ -6696,7 +6702,7 @@
    "godox-mg4k"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-mgr20",
@@ -6723,7 +6729,7 @@
    "godox-mg4kr"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-mgr30-reflector",
@@ -6751,7 +6757,7 @@
    "godox-mg6k"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-ml-l15-lens-reflector",
@@ -6778,7 +6784,7 @@
    "godox-ml100bi"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-ml-z-zoom-reflector",
@@ -6806,7 +6812,7 @@
    "godox-ml80bi"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-flood",
@@ -6833,7 +6839,7 @@
   "beamDegByFixture": {
    "godox-s60bi": 55
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-reflector",
@@ -6862,7 +6868,7 @@
    "godox-sl150iii"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-spot",
@@ -6889,7 +6895,7 @@
   "beamDegByFixture": {
    "godox-s60bi": 6
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-standard-reflector",
@@ -6920,7 +6926,7 @@
    "godox-sl60iid"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-white-light-passing-board-black-version",
@@ -6945,7 +6951,7 @@
    "godox-lr180"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "godox-zoom-lens-spot",
@@ -6972,7 +6978,7 @@
    "godox-fl15bi"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-40-reflector",
@@ -7003,7 +7009,7 @@
    "nanlite-vela-300b": 40,
    "nanlite-vela-300c": 40
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-55-reflector",
@@ -7032,7 +7038,7 @@
   "beamDegByFixture": {
    "nanlite-forza-720": 55
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-fl-11-fresnel-flood",
@@ -7067,7 +7073,7 @@
    "nanlite-fs-60b"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-fl-11-fresnel-spot",
@@ -7102,7 +7108,7 @@
    "nanlite-fs-60b"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-fl-20g-fresnel-flood",
@@ -7137,7 +7143,7 @@
    "nanlite-fs-300c"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-fl-20g-fresnel-spot",
@@ -7172,7 +7178,7 @@
    "nanlite-fs-300c"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-included-reflector",
@@ -7200,7 +7206,7 @@
    "nanlite-forza-500-ii"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-reflector",
@@ -7227,7 +7233,7 @@
    "nanlite-forza-60-ii"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-softbox-and-lite-diffuser",
@@ -7258,7 +7264,7 @@
    "nanlite-pavoslim-60cl"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "nanlite-softbox-and-standard-diffuser",
@@ -7289,7 +7295,7 @@
    "nanlite-pavoslim-60cl"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "nanlite-standard-reflector",
@@ -7337,7 +7343,7 @@
    "nanlite-fs-60b"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-45-reflector",
@@ -7364,7 +7370,7 @@
   "beamDegByFixture": {
    "nanlux-evoke-1200": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-fl-22e-fresnel",
@@ -7393,7 +7399,7 @@
   "beamDegByFixture": {
    "nanlux-evoke-600c": 50
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-fl-mt25-fresnel",
@@ -7422,7 +7428,7 @@
    "nanlux-matrix-2500b": 48,
    "nanlux-matrix-2500c": 48
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-fresnel-lens",
@@ -7449,7 +7455,7 @@
   "beamDegByFixture": {
    "nanlux-evoke-5c": 35
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-rf-be-25-reflector",
@@ -7478,7 +7484,7 @@
   "beamDegByFixture": {
    "nanlux-evoke-600c": 25
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-rf-be-45-reflector",
@@ -7507,7 +7513,7 @@
   "beamDegByFixture": {
    "nanlux-evoke-600c": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-rf-fe-25-reflector",
@@ -7534,7 +7540,7 @@
   "beamDegByFixture": {
    "nanlux-evoke-150c": 25
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-rf-fe-45-reflector",
@@ -7561,7 +7567,7 @@
   "beamDegByFixture": {
    "nanlux-evoke-150c": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-rf-nl-l-15-reflector",
@@ -7590,7 +7596,7 @@
    "nanlux-evoke-2400b": 15,
    "nanlux-evoke-5000b": 15
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-rf-nl-l-30-reflector",
@@ -7619,7 +7625,7 @@
    "nanlux-evoke-2400b": 30,
    "nanlux-evoke-5000b": 30
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-rf-nl-l-45-reflector",
@@ -7648,7 +7654,7 @@
    "nanlux-evoke-2400b": 45,
    "nanlux-evoke-5000b": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-rf-nl-l-60-reflector",
@@ -7677,7 +7683,7 @@
    "nanlux-evoke-2400b": 60,
    "nanlux-evoke-5000b": 60
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-rf-nlm-26-reflector",
@@ -7706,7 +7712,7 @@
    "nanlux-evoke-900c": 26,
    "nanlux-evoke-1200b": 26
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-rf-nlm-45-reflector",
@@ -7735,7 +7741,7 @@
    "nanlux-evoke-900c": 45,
    "nanlux-evoke-1200b": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-rf-nlm-60-reflector",
@@ -7764,7 +7770,7 @@
    "nanlux-evoke-900c": 60,
    "nanlux-evoke-1200b": 60
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-magnetic-spot-beam-lens",
@@ -7789,7 +7795,7 @@
    "nanlux-evoke-5c"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-fresnel-2x-flood",
@@ -7817,7 +7823,7 @@
    "amaran-amaran-300c"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-fresnel-2x-spot",
@@ -7845,7 +7851,7 @@
    "amaran-amaran-300c"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-fresnel-flood",
@@ -7878,7 +7884,7 @@
    "amaran-halo-300x": 45,
    "amaran-halo-600x": 45
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-fresnel-spot",
@@ -7911,7 +7917,7 @@
    "amaran-halo-300x": 15,
    "amaran-halo-600x": 15
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-hyper-reflector",
@@ -7958,7 +7964,7 @@
    "amaran-amaran-cob-60x-s": 14,
    "amaran-amaran-cob-60d-s": 14
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "light-dome-60",
@@ -8054,7 +8060,7 @@
    "amaran-halo-60x": 30,
    "amaran-halo-100x": 30
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-mini-fresnel-spot",
@@ -8085,7 +8091,7 @@
    "amaran-halo-60x": 15,
    "amaran-halo-100x": 15
   },
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-mini-reflector",
@@ -8113,7 +8119,7 @@
    "amaran-halo-60x"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-reflector",
@@ -8142,7 +8148,7 @@
    "amaran-halo-600x"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-softbox-1-2-stop",
@@ -8171,7 +8177,7 @@
    "amaran-amaran-f22x"
   ],
   "beamDegByFixture": {},
-  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds."
+  "note": "Effect comes from the fixture photometry rows. Empty fits: use fixtureIds. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-light-dome-mini-iii",
@@ -8195,7 +8201,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "Face size from the official product page (Ø58.0 x 32.7 cm built); faceM is diameter x diameter. Transmission and output not published."
+  "note": "Face size from the official product page (Ø58.0 x 32.7 cm built); faceM is diameter x diameter. Transmission and output not published. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-light-dome-iii",
@@ -8219,7 +8225,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "Face size from the official product page (Ø89.0 x 60.0 cm built); faceM is diameter x diameter. Transmission and output not published."
+  "note": "Face size from the official product page (Ø89.0 x 60.0 cm built); faceM is diameter x diameter. Transmission and output not published. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-light-dome-se",
@@ -8243,7 +8249,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "Face size from the official product page (front diffusion Ø82.0 cm, depth 45 cm); faceM is diameter x diameter. Transmission and output not published."
+  "note": "Face size from the official product page (front diffusion Ø82.0 cm, depth 45 cm); faceM is diameter x diameter. Transmission and output not published. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-light-dome-150",
@@ -8387,7 +8393,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-lantern-30",
@@ -8411,7 +8417,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "Face size from the official product page (open Ø30.0 x 39.0 cm); faceM is diameter x diameter. Transmission and output not published."
+  "note": "Face size from the official product page (open Ø30.0 x 39.0 cm); faceM is diameter x diameter. Transmission and output not published. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-lantern-90",
@@ -8435,7 +8441,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-aputure-mount-lantern-120",
@@ -8459,7 +8465,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-aputure-mount-lantern-180",
@@ -8483,7 +8489,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-storm-80c-mini-lantern-diffuser",
@@ -8504,7 +8510,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "aputure-light-box-30x120",
@@ -8552,7 +8558,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-light-box-45x45",
@@ -8600,7 +8606,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-light-box-60x90",
@@ -8648,7 +8654,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-p-light-dome-mini-se-listed-via-its-grid",
@@ -8669,7 +8675,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "amaran-p-octa-dome-30",
@@ -8789,7 +8795,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "amaran-p-lantern-90",
@@ -8813,7 +8819,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "amaran-light-dome-60-grid",
@@ -8835,7 +8841,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-light-dome-90-grid",
@@ -8857,7 +8863,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-octa-dome-60-grid",
@@ -8879,7 +8885,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-octa-dome-90-grid",
@@ -8901,7 +8907,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-octa-dome-30-grid",
@@ -8923,7 +8929,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-octadome-120-grid",
@@ -8945,7 +8951,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-grid-light-dome-iii",
@@ -8966,7 +8972,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-grid-light-dome-mini-iii",
@@ -8987,7 +8993,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-grid-light-dome-se",
@@ -9008,7 +9014,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-grid-light-dome-150",
@@ -9029,7 +9035,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-infinimat-grid-1x2",
@@ -9051,7 +9057,7 @@
   "fixtureIds": [
    "aputure-infinimat-1x2"
   ],
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-infinimat-grid-1x4",
@@ -9073,7 +9079,7 @@
   "fixtureIds": [
    "aputure-infinimat-1x4"
   ],
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-infinimat-grid-20x20",
@@ -9095,7 +9101,7 @@
   "fixtureIds": [
    "aputure-infinimat-20x20"
   ],
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-infinimat-grid-2x4",
@@ -9117,7 +9123,7 @@
   "fixtureIds": [
    "aputure-infinimat-2x4"
   ],
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-infinimat-grid-4x4",
@@ -9139,7 +9145,7 @@
   "fixtureIds": [
    "aputure-infinimat-4x4"
   ],
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-infinimat-grid-8x8",
@@ -9161,7 +9167,7 @@
   "fixtureIds": [
    "aputure-infinimat-8x8"
   ],
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-grid-45-f22",
@@ -9251,7 +9257,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-p-cf7-fresnel",
@@ -9272,7 +9278,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-p-cf10-fresnel",
@@ -9293,7 +9299,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-p-cf12-fresnel",
@@ -9315,7 +9321,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-p-cf16-fresnel-motorized",
@@ -9336,7 +9342,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-p-f14-fresnel-motorized",
@@ -9358,7 +9364,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-p-f10-fresnel",
@@ -9379,7 +9385,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-p-fresnel-2x",
@@ -9400,7 +9406,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-p-fresnel",
@@ -9421,7 +9427,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-p-mini-fresnel",
@@ -9442,7 +9448,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-mount-ii-19",
@@ -9464,7 +9470,7 @@
   "confidence": "datasheet",
   "brand": "Aputure",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-mount-ii-26",
@@ -9486,7 +9492,7 @@
   "confidence": "datasheet",
   "brand": "Aputure",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-mount-ii-36",
@@ -9508,7 +9514,7 @@
   "confidence": "datasheet",
   "brand": "Aputure",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-mount-ii-50",
@@ -9530,7 +9536,7 @@
   "confidence": "datasheet",
   "brand": "Aputure",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-max-19",
@@ -9552,7 +9558,7 @@
   "confidence": "datasheet",
   "brand": "Aputure",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-max-36",
@@ -9574,7 +9580,7 @@
   "confidence": "datasheet",
   "brand": "Aputure",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-max-50",
@@ -9596,7 +9602,7 @@
   "confidence": "datasheet",
   "brand": "Aputure",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-mini-19",
@@ -9618,7 +9624,7 @@
   "confidence": "datasheet",
   "brand": "Aputure",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-spotlight-se-19",
@@ -9640,7 +9646,7 @@
   "confidence": "datasheet",
   "brand": "amaran",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-mini-36",
@@ -9662,7 +9668,7 @@
   "confidence": "datasheet",
   "brand": "Aputure",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-spotlight-se-36",
@@ -9684,7 +9690,7 @@
   "confidence": "datasheet",
   "brand": "amaran",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-spotlight-mini-zoom",
@@ -9706,7 +9712,7 @@
   "confidence": "assumed",
   "brand": "Aputure",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-gobo-set-b",
@@ -9725,7 +9731,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "Accessory for projection attachments; pattern geometry unknown"
+  "note": "Accessory for projection attachments; pattern geometry unknown Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-gobo-set-m",
@@ -9744,7 +9750,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "Accessory for projection attachments; pattern geometry unknown"
+  "note": "Accessory for projection attachments; pattern geometry unknown Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-bd-barn-doors",
@@ -9765,7 +9771,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-bd-cf4-barn-doors",
@@ -9784,7 +9790,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-bd-cf7-barn-doors",
@@ -9803,7 +9809,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-bd-cf10-barn-doors",
@@ -9822,7 +9828,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-bd-cf12-barn-doors",
@@ -9841,7 +9847,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-bd-f10-barn-doors",
@@ -9860,7 +9866,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-bd-nova-2x1-barn-doors",
@@ -9879,7 +9885,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "aputure-bd-nova-1x1-barn-doors",
@@ -9898,7 +9904,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Aputure",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-fresnel-barn-door",
@@ -9917,7 +9923,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-mini-fresnel-barn-door",
@@ -9936,7 +9942,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-pano-60c-barn-doors",
@@ -9955,7 +9961,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "amaran-pano-120c-barn-doors",
@@ -9974,7 +9980,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "amaran",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-40-cm-octa-fm",
@@ -10142,7 +10148,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "nanlite-lantern-120",
@@ -10166,7 +10172,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "nanlite-rectangular-softbox-90x60",
@@ -10335,7 +10341,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "nanlite-umbrella-deep-translucent-165",
@@ -10360,7 +10366,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "nanlite-p-45-deg-reflector",
@@ -10381,7 +10387,7 @@
   "status": "current",
   "confidence": "datasheet",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-p-forza-55-deg-reflector",
@@ -10402,7 +10408,7 @@
   "status": "current",
   "confidence": "datasheet",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-p-rf-fmm-45-reflector",
@@ -10423,7 +10429,7 @@
   "status": "current",
   "confidence": "datasheet",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-p-fl-11",
@@ -10444,7 +10450,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-p-fl-20g",
@@ -10465,7 +10471,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-pj-bm-19",
@@ -10487,7 +10493,7 @@
   "confidence": "datasheet",
   "brand": "Nanlite",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-pj-fmm-19",
@@ -10509,7 +10515,7 @@
   "confidence": "datasheet",
   "brand": "Nanlite",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-pj-bm-36",
@@ -10531,7 +10537,7 @@
   "confidence": "datasheet",
   "brand": "Nanlite",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-pj-fmm-36",
@@ -10553,7 +10559,7 @@
   "confidence": "datasheet",
   "brand": "Nanlite",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-projection-fm-18-36",
@@ -10579,7 +10585,7 @@
    36
   ],
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-projection-bm-25-45",
@@ -10605,7 +10611,7 @@
    45
   ],
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlux-nl-projection-adapter",
@@ -10627,7 +10633,7 @@
   "confidence": "assumed",
   "brand": "Nanlux",
   "gobo": true,
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "nanlite-bd-rf-bm",
@@ -10648,7 +10654,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Nanlite",
-  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches."
+  "note": "From the official product list; faceM/beamDeg (if set) are nominal values read from the product name, not measured. Output unknown unless a fixture row matches. Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "godox-qr-p60t",
@@ -10792,7 +10798,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Godox",
-  "note": "Godox CS series; lantern form and cm size assumed from the model code"
+  "note": "Godox CS series; lantern form and cm size assumed from the model code Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "godox-cs-65t",
@@ -10816,7 +10822,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Godox",
-  "note": "Godox CS series; lantern form and cm size assumed from the model code"
+  "note": "Godox CS series; lantern form and cm size assumed from the model code Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "godox-cs-85t",
@@ -10840,7 +10846,7 @@
   "status": "current",
   "confidence": "assumed",
   "brand": "Godox",
-  "note": "Godox CS series; lantern form and cm size assumed from the model code"
+  "note": "Godox CS series; lantern form and cm size assumed from the model code Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09."
  },
  {
   "id": "astera-barndoor-leofresnel",
@@ -10862,7 +10868,7 @@
   "fixtureIds": [
    "astera-leofresnel"
   ],
-  "note": "Included accessory per product page"
+  "note": "Included accessory per product page Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "astera-barndoor-plutofresnel",
@@ -10884,7 +10890,7 @@
   "fixtureIds": [
    "astera-plutofresnel"
   ],
-  "note": "Included accessory per product page"
+  "note": "Included accessory per product page Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "astera-projectionlens-pluto",
@@ -10911,7 +10917,7 @@
    36
   ],
   "gobo": true,
-  "note": "16-36 deg zoom, 4 shutters, E size gobos per product page"
+  "note": "16-36 deg zoom, 4 shutters, E size gobos per product page Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  },
  {
   "id": "arri-skypanel-s60-barndoors",
@@ -10933,6 +10939,6 @@
   "fixtureIds": [
    "arri-skypanel-s60-pro"
   ],
-  "note": "Listed on the ARRI product page"
+  "note": "Listed on the ARRI product page Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
  }
 ]
