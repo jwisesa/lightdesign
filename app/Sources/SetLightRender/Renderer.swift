@@ -49,6 +49,7 @@ struct FrameInput {
     var hazeG = Float(Haze.g)            // tests set 0
     var hazeAmbient: SIMD3<Float>? = nil // outdoor cd/m² all round; nil = the room's mean bounce
     var colour: ColourFrame? = nil       // camera colour pipeline of the monitor and stills; nil = Scene look, no noise
+    var fx: LensFrame? = nil             // lens character (bokeh shape, cat-eye, falloff, flare); nil = the plain lens
 }
 
 /// Which third-eye beam cones and camera frustum to draw.
@@ -345,18 +346,21 @@ public final class Renderer {
                               exposure: Float(Exposure.scale(tStop: sunny ? 22 : sunInRoom ? 8 : 4, shutterS: 0.02, iso: sunny ? 100 : sunInRoom ? 400 : 800)), room: room, bounceKey: bounceKey, grips: grips, sky: sky, apertures: apertures))
         }
         let mode = c.imageSensor(s.camera), cam = s.camera
-        let m = ViewMath.camera(cam, sensor: mode, aspect: aspect)
+        let glass = c.lens(cam)
+        let fx = glass.flatMap { LensFrame.build(character: $0.character, lens: $0, camera: cam, picture: mode, setup: s.lensSetup, widthPx: rect.w) }
+        var seen = cam
+        if let fx { seen.focalMm = fx.focalMm }   // focus breathing changes the view, not the depth of field
+        let m = ViewMath.camera(seen, sensor: mode, aspect: aspect)
         let shutter = Exposure.shutterSeconds(angleDeg: cam.shutterAngleDeg, fps: cam.fps)
         // thin lens: coc(d) = coc(infinity) * |1 - focus/d|
         let coc = Optics.cocPixels(depthM: 1e7, camera: cam, sensor: mode, imageWidthPx: rect.w)
-        let glass = c.lens(cam)
         let v = Optics.vignette(focalMm: cam.focalMm, picture: mode, cornerStops: glass.map(\.vignetteCornerStops) ?? 0)   // unknown lens id: no falloff
         return complete(FrameInput(draws: draws, lights: lights, view: m.view, proj: m.proj, kind: view,
                           exposure: Float(Exposure.scale(tStop: cam.tStop, shutterS: shutter, iso: cam.iso)),
                           cocInfinityPx: coc.isFinite ? Float(coc) : 0, focusM: Float(cam.focusM), falseColor: s.falseColor,
                           lens: [Float(glass?.apertureBlades ?? 0), Float((glass?.bladeRotationDeg ?? 0) * .pi / 180), Float(1 / (glass?.squeeze ?? 1)), 0],
                           vignette: [Float(v.kx), Float(v.ky), Float(v.stops ?? 0), v.stops == nil ? 1 : v.stops == 0 ? 0 : 2],
-                          room: room, bounceKey: bounceKey, grips: grips, sky: sky, apertures: apertures))
+                          room: room, bounceKey: bounceKey, grips: grips, sky: sky, apertures: apertures, fx: fx))
     }
 
     static func sky(_ r: Room) -> SIMD3<Float> {
@@ -550,6 +554,7 @@ public final class Renderer {
             var u = PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)], p: [input.exposure, 0, input.focusM, 0],
                                  flags: [0, input.falseColor ? 1 : 0, format == .rgba16Float ? 1 : 0, 1], lens: input.lens, vignette: input.vignette)
             u.apply(input.colour, lut: lut)
+            u.apply(input.fx)
             post.encode(u, source: shown, pass: pass, lut: lutTextures(), commandBuffer: cb)
         }
     }
@@ -730,8 +735,16 @@ public final class Renderer {
                                  flags: [third ? 1 : 0, input.falseColor ? 1 : 0, linear ? 1 : 0, 1],
                                  lens: input.lens, vignette: input.vignette)
         uniforms.apply(input.colour, lut: lut)
+        uniforms.apply(input.fx)
         if input.kind == .monitor { lastMonitor = (uniforms, shown) }
-        post.encode(uniforms, source: shown, pass: into, lut: lutTextures(), commandBuffer: cb)
+        var bright: MTLTexture?
+        if input.fx != nil, !third, input.exposure > 0 {   // highlights above 1.5 x clip, gathered separately (see brightFragment)
+            uniforms.cat.z = 1.5 / input.exposure
+            uniforms.cat.w = 1
+            bright = post.encodeBright(uniforms, source: shown, key: input.kind.rawValue + (moving ? "-moving" : ""), commandBuffer: cb)
+            if bright == nil { uniforms.cat.w = 0 }
+        }
+        post.encode(uniforms, source: shown, pass: into, lut: lutTextures(), bright: bright, commandBuffer: cb)
     }
 
     private func fogTarget(_ key: String, _ w: Int, _ h: Int) -> MTLTexture? {

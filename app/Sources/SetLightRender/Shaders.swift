@@ -500,6 +500,14 @@ enum Shaders {
         float4 lutMax;                // xyz DOMAIN_MAX, w 1D size (0 = none)
         float4 lut1;                  // 1D input range min, max
         float4 noise;                 // read sigma / clip, 1 / full-well electrons, clip (scene linear)
+        // Lens character (LensCharacter.swift), only read when the lensFX constant is on:
+        float4 bokeh;                 // polygon weight, area scale (opening area = circle's), edge profile -1 soft ... +1 bright rim, 0
+        float4 cat;                   // pupil scale (widest = 1), cat-eye displacement at the corner, 0, 0
+        float4 fall;                  // natural kx, ky, optical exponent, natural on
+        float4 traits;                // corner blur px, lateral CA px, distortion k1, lens character on
+        float4 flare0;                // veil, ghosts, ghost intensity, streak
+        float4 flare1;                // ghost tint rgb, spread
+        float4 flare2;                // streak rgb, length
     };
     // rect: viewport origin xy, size zw (px). p: exposure k, coc at infinity px (diameter, source px), focus m,
     // source px per output px (0: same size, read texel for texel; < 1: a reduced moving frame, filtered up). flags: thirdEye, falseColor, linearOut, encodeSRGB
@@ -510,19 +518,53 @@ enum Shaders {
     }
 
     constant bool shapedIris [[function_constant(0)]];   // blades or squeeze; off keeps the plain round loop
+    constant bool lensFX [[function_constant(1)]];       // lens character: cat-eye, edge profile, corner softness, CA, distortion
+    // Compiled in only when the frame uses them: the gather loop keeps its register count and speed otherwise.
+    constant bool featCat [[function_constant(20)]], featEdge [[function_constant(21)]], featExcess [[function_constant(22)]],
+                  featPoly [[function_constant(23)]], featSoft [[function_constant(24)]];
 
     static float cocRadius(float depth, constant Post& u) {
         return min(32.0, 0.5 * u.p.y * abs(1 - u.p.z / max(depth, 0.01)));
     }
 
+    // Blur radius at source position p: defocus, and with lens character the softness toward the corners added in quadrature.
+    static float blurRadius(float depth, float2 p, float2 size, constant Post& u) {
+        float r = cocRadius(depth, u);
+        if (featSoft) {
+            float2 n = p / size * 2 - 1;
+            float soft = u.traits.x * (size.x / u.rect.z) * 0.5 * dot(n, n);   // 0 in the centre, traits.x at the corner
+            r = sqrt(r * r + soft * soft);
+        }
+        return r;
+    }
+
     // Gather over the centre pixel's blur disc.
     // ponytail: a blurred foreground does not spread over a sharp background; add a tile-max CoC pass if that shows.
-    static float3 depthOfField(texture2d<float> tex, float2 px, constant Post& u) {
+    static float3 depthOfField(texture2d<float> tex, texture2d<float> bright, float2 px, constant Post& u) {
         constexpr sampler s(coord::pixel, filter::linear, address::clamp_to_edge);
         float4 centre = u.p.w > 0 ? tex.sample(s, px) : tex.read(uint2(px));
-        float radius = cocRadius(centre.a, u);
+        float2 size = float2(tex.get_width(), tex.get_height()), mid = size * 0.5;
+        float radius = blurRadius(centre.a, px, size, u);
         if (radius < 0.5) return centre.rgb;
         int count = int(clamp(M_PI_F * radius * radius * 1.5, 16.0, 220.0));
+        float halfDiag = length(mid), zx = shapedIris ? u.lens.z : 1.0;
+        bool poly = featPoly, cat = featCat, edge = featEdge;
+        float side = poly ? 2 * M_PI_F / u.lens.x : 1, cosHalf = cos(side / 2);
+        // Highlights: what lies above cat.z goes through a mip chain of its own, sampled at the spacing of the gather samples,
+        // so a point source fills its disc without the speckle of 200 random taps. The plain gather sees at most cat.z.
+        constexpr sampler sb(filter::linear, mip_filter::nearest, address::clamp_to_edge);
+        bool excess = featExcess && any(bright.sample(sb, float2(0.5), level(16)).rgb > 0);
+        float lod = excess ? clamp(log2(max(sqrt(M_PI_F * (radius + 0.5) * (radius + 0.5) / count), 1.0) / 2) - 0.25, 0.0, 6.0) : 0;
+        // optical vignetting: the highlight is the pupil cut by two rims displaced along the radial direction. The direction and
+        // distance change little over one disc, so they are taken at this pixel.
+        float2 e = 0; float del = 0, rb = 1;
+        if (cat) {
+            float2 c = px - mid;
+            e = normalize(float2(c.x / zx, c.y) + 1e-6);
+            del = u.cat.y * length(c) / halfDiag / u.cat.x;
+            rb = 1.0 / u.cat.x;
+            cat = del * radius > 0.5;   // under half a pixel of clipping across the disc: none
+        }
         float3 sum = 0;
         float total = 0;
         // per-pixel rotation turns undersampling rings into fine noise
@@ -530,16 +572,28 @@ enum Shaders {
         float reach = radius + 0.5;
         for (int i = 0; i < count; i++) {
             float r = sqrt((i + 0.5) / count) * reach, a = i * 2.39996323 + spin;
-            float4 t = tex.sample(s, px + r * float2(shapedIris ? cos(a) * u.lens.z : cos(a), sin(a)));
-            float other = cocRadius(t.a, u);
+            float2 off = r * float2(cos(a) * zx, sin(a));
+            float4 t = tex.sample(s, px + off);
+            float other = blurRadius(t.a, px + off, size, u);
             if (t.a > centre.a) other = min(other, radius);   // farther samples spread no wider than the centre
             else other = min(other, 32.0);
-            if (shapedIris && u.lens.x > 2) {   // inside the n-gon of the iris; the half turn undoes the mirroring of a gather
-                float side = 2 * M_PI_F / u.lens.x, from = a + M_PI_F - u.lens.y;
-                other *= cos(side / 2) / cos(from - side * floor(from / side) - side / 2);
+            float disc = other;
+            if (poly) {   // inside the iris polygon; the half turn undoes the mirroring of a gather
+                float from = a + M_PI_F - u.lens.y;
+                other *= u.bokeh.y * (u.bokeh.x * cosHalf / cos(from - side * floor(from / side) - side / 2) + 1 - u.bokeh.x);   // x: share of the polygon, y: keeps the opening's area
             }
             float w = clamp(other + 0.5 - r, 0.0, 1.0);
-            sum += t.rgb * w;
+            if (w <= 0) continue;
+            if (cat) {
+                // this pixel against the two rims (radius rb·disc, centres ±del·disc·e), in pixels, to first order in the distance
+                float2 v = -float2(off.x / zx, off.y), m = del * disc * e;
+                float big = rb * disc, r2 = big * big;
+                w *= clamp(min(r2 - dot(v - m, v - m), r2 - dot(v + m, v + m)) / (2 * big + 1e-3) + 0.5, 0.0, 1.0);
+            }
+            if (edge) w *= max(0.05, 1 + u.bokeh.z * (2 * pow(clamp(r / max(other, 1e-3), 0.0, 1.0), 4.0) - 0.5));
+            float3 rgb = t.rgb;
+            if (excess) rgb = min(rgb, u.cat.z) + bright.sample(sb, (px + off) / size, level(lod)).rgb;
+            sum += rgb * w;
             total += w;
         }
         return total > 0 ? sum / total : centre.rgb;
@@ -559,6 +613,11 @@ enum Shaders {
     }
 
     static float vignetteGain(float2 q, constant Post& u) {
+        if (u.vignette.w > 2.5) {   // lens character: natural cos⁴ (fall.xy) times the optical part (vignette.xy, stops z, profile exponent fall.z)
+            float tn = dot(q * q, u.fall.xy), t = dot(q * q, u.vignette.xy);
+            float g = u.fall.w > 0.5 ? 1 / ((1 + tn) * (1 + tn)) : 1.0;
+            return u.vignette.z != 0 ? g * exp2(u.vignette.z * pow(t, 0.5 * u.fall.z)) : g;
+        }
         float t = dot(q * q, u.vignette.xy);
         return u.vignette.w > 1.5 ? exp2(u.vignette.z * t) : 1 / ((1 + t) * (1 + t));
     }
@@ -720,8 +779,19 @@ enum Shaders {
         return float4(srgbEncode(toneMap(c)), 1);
     }
 
+    // Half-size copy of what lies above the threshold cat.z (raw scene units): small bright sources, for the highlight gather and the flare.
+    fragment float4 brightFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]]) {
+        uint2 q = uint2(pos.xy) * 2, last = uint2(tex.get_width() - 1, tex.get_height() - 1);
+        float3 sum = 0;
+        for (uint k = 0; k < 4; k++) {
+            float3 c = tex.read(min(q + uint2(k & 1, k >> 1), last)).rgb;
+            sum += clamp(c - u.cat.z, 0.0, 6e4);
+        }
+        return float4(sum * 0.25, 1);
+    }
+
     fragment float4 postFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]],
-                                 texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]]) {
+                                 texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]], texture2d<float> bright [[texture(3)]]) {
         float2 px = pos.xy - u.rect.xy;
         float3 out;   // display linear
         float3 signal = 0;   // display-encoded, when the colour view made it directly
@@ -732,7 +802,20 @@ enum Shaders {
             if (u.flags.z > 0.5) return float4(t.rgb, 1);
             out = mix(toneMap(t.rgb), saturate(t.rgb), saturate(t.a));
         } else {
-            float3 c = depthOfField(tex, u.p.w > 0 ? px * u.p.w : px, u) * u.p.x;
+            float2 sp = u.p.w > 0 ? px * u.p.w : px;
+            float3 c;
+            if (lensFX && (u.traits.y > 0 || u.traits.z != 0)) {
+                float2 size = float2(tex.get_width(), tex.get_height()), mid = size * 0.5;
+                float halfDiag = length(mid), k = size.x / u.rect.z;
+                float2 n = (sp - mid) / halfDiag;
+                if (u.traits.z != 0) sp = mid + n * (1 + u.traits.z * dot(n, n)) * halfDiag;   // r' = r (1 + k1 r²)
+                float2 shift = n * u.traits.y * k * 0.5 * dot(n, n) ;   // lateral CA: red and blue magnified differently, growing with the radius
+                c = depthOfField(tex, bright, sp, u);
+                if (u.traits.y > 0) { c.r = depthOfField(tex, bright, sp - shift, u).r; c.b = depthOfField(tex, bright, sp + shift, u).b; }
+                c *= u.p.x;
+            } else {
+                c = depthOfField(tex, bright, sp, u) * u.p.x;
+            }
             if (u.vignette.w > 0.5) {
                 float2 q = px / u.rect.zw * 2 - 1;
                 c *= vignetteGain(q, u);

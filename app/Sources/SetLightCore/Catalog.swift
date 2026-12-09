@@ -201,7 +201,13 @@ public extension Catalog {
                 issues.append(CatalogIssue(file: focalFile, message: "unreadable, focal lengths and T-stops stay ASSUMED"))
             }
         }
-        let lenses = [LensSeries.generic] + (generic.filter { $0.id != LensSeries.generic.id } + database).map(\.withoutSphericalFalloff)
+        var lenses = [LensSeries.generic] + (generic.filter { $0.id != LensSeries.generic.id } + database).map(\.withoutSphericalFalloff)
+        let characterFile = "lens_character.json"
+        if FileManager.default.fileExists(atPath: dataDir.appending(path: characterFile).path) {
+            let loaded = LensCharacterFile.load(dataDir.appending(path: characterFile))
+            for p in loaded.problems { issues.append(CatalogIssue(file: characterFile, message: p)) }
+            for i in lenses.indices { if let c = loaded.byId[lenses[i].id] { lenses[i].character = c } }
+        }
         let characters = CharacterAsset.load(dir: dataDir.appending(path: "characters"), &issues)
         var catalog = Catalog(fixtures: fixtures, cameras: cameras, lenses: lenses, issues: issues)
         catalog.characters = characters

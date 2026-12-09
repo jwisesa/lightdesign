@@ -105,6 +105,7 @@ public struct LensSeries: Hashable, Sendable, Identifiable {
     public func widest(atMm focal: Double) -> Double { stopsByFocal[focal] ?? tStop }
     public var apertureBlades: Int?                       // nil = round
     public var bladeRotationDeg: Double?
+    public var character = LensCharacter.generic          // data/lens_character.json; the generic default is ASSUMED and flagged
     public var vignetteCornerStops: Double?               // wide open, negative; nil = natural cos⁴ falloff (ASSUMED thin lens); the catalog sets 0 (none) on spherical lenses without data
 
     public init(id: String, name: String, focalsMm: [Double], tStop: Double, fStop: Double? = nil, closeFocusM: Double? = nil, status: String,
@@ -301,6 +302,7 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var power: PowerSetting?     // mains for the load plan; nil = PowerSetting()
     public var haze: Haze?              // nil = clear air
     public var colour: ColourSetup?     // recording profile, view mode, LUT and noise of the camera; nil = Scene view
+    public var lensSetup: LensSetup?    // lens character on/off and flare amount; nil = automatic (on for characterised lenses)
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion

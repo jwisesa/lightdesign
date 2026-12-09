@@ -1,0 +1,411 @@
+{
+ "_meta": {
+  "about": "Lens character per lens id (app/Sources/SetLightCore/LensCharacter.swift). Source: app/research/LENS_REFERENCES.md (ids S1..S44 in the notes).",
+  "evidence": "evidence[group] is MEASURED, DATASHEET, DESCRIBED or ASSUMED; a missing group is ASSUMED. Numbers that a source only describes in words (flare amounts, corner softness, roundness) are magnitudes chosen here: they are ASSUMED even where the direction is DESCRIBED.",
+  "fields": "blades, rounded 0..1, rotationDeg, wideOpenShape 0..1, bokehModel front|rear|hybrid, ovalRatio, edgeProfile -1..1, catEye, naturalVignette, opticalVignetteStops, vignetteSmoothness, opticalClearStops, veil, ghosts, ghostIntensity, ghostTint rgb, ghostSpread, streak, streakColour rgb, streakLength, cornerSoftness (share of width), lateralCA (share of width), distortionK1, breathing [[focal_mm, pct]]",
+  "not_found": "No distortion, vignette-in-stops or measured cat-eye numbers exist for these lenses: distortionK1 is 0 everywhere, opticalVignetteStops unset.",
+  "accessed": "2026-12-09"
+ },
+ "by_lens_id": {
+  "cooke-s4i": {
+   "family": "Cooke S4/i",
+   "blades": 8,
+   "rounded": 0,
+   "wideOpenShape": 0.8,
+   "veil": 0.3,
+   "ghosts": 1,
+   "ghostIntensity": 0.6,
+   "evidence": {
+    "blades": "DATASHEET",
+    "bokeh": "DESCRIBED"
+   },
+   "note": "Blades: 8 straight (retail listings, search snippet, LENS_REFERENCES S33); octagonal at most stops (review of the older S4, S32 snippet). Wide-open share 0.8, veil, ghosts: ASSUMED. Calibrated shading map exists but is not public."
+  },
+  "cooke-s7i": {
+   "family": "Cooke S7/i",
+   "blades": 9,
+   "rounded": 0.5,
+   "veil": 0.2,
+   "ghosts": 1,
+   "ghostIntensity": 0.5,
+   "evidence": {
+    "blades": "DATASHEET",
+    "bokeh": "DESCRIBED",
+    "veil": "DESCRIBED"
+   },
+   "note": "Blades: 9 linear iris (retail, S33); rounder than the S4/i stopped down, smooth, flare controlled (ShareGrid S5). Roundness 0.5 and flare amounts ASSUMED."
+  },
+  "cooke-panchro-i-classic-s35": {
+   "family": "Cooke Panchro/i Classic S35",
+   "blades": 9,
+   "rounded": 0,
+   "evidence": {
+    "blades": "DATASHEET"
+   },
+   "note": "Blades: 9 linear iris (retail, S33). Nothing else found for the Classic; the Speed Panchro descriptions (cat-eye, strong vignette) are a different lens and are not applied. Everything but the blade count is ASSUMED."
+  },
+  "cooke-panchro-i-classic-ff": {
+   "family": "Cooke Panchro/i Classic FF",
+   "blades": 9,
+   "rounded": 0,
+   "evidence": {
+    "blades": "DATASHEET"
+   },
+   "note": "Blades: 9 linear iris (retail, S33). Nothing else found for the Classic; the Speed Panchro descriptions (cat-eye, strong vignette) are a different lens and are not applied. Everything but the blade count is ASSUMED."
+  },
+  "cooke-anamorphic-i-s35": {
+   "family": "Cooke Anamorphic/i S35",
+   "blades": 11,
+   "rounded": 0,
+   "bokehModel": "front",
+   "streak": 0.5,
+   "streakColour": [
+    0.35,
+    0.55,
+    1.0
+   ],
+   "streakLength": 0.6,
+   "veil": 0.35,
+   "ghosts": 1,
+   "ghostIntensity": 0.6,
+   "cornerSoftness": 0.0012,
+   "evidence": {
+    "blades": "DATASHEET",
+    "bokeh": "DESCRIBED",
+    "streaks": "DESCRIBED",
+    "softness": "DESCRIBED"
+   },
+   "note": "Blades: 11 (retail, S39 snippet). Oval 2:1 (S8, S39). Blue streaks, smaller than the Special Flare set (S8): length 0.6 ASSUMED. Wide corners soften (S8); magnitude ASSUMED."
+  },
+  "cooke-anamorphic-i-ff-plus": {
+   "family": "Cooke Anamorphic/i FF+",
+   "blades": 11,
+   "rounded": 0,
+   "bokehModel": "front",
+   "streak": 0.5,
+   "streakColour": [
+    0.35,
+    0.55,
+    1.0
+   ],
+   "streakLength": 0.6,
+   "veil": 0.35,
+   "ghosts": 1,
+   "ghostIntensity": 0.6,
+   "cornerSoftness": 0.0012,
+   "evidence": {
+    "blades": "DATASHEET",
+    "bokeh": "DESCRIBED",
+    "streaks": "DESCRIBED",
+    "softness": "DESCRIBED"
+   },
+   "note": "Blades: 11 (retail, S39 snippet). Oval 2:1 (S8, S39). Blue streaks, smaller than the Special Flare set (S8): length 0.6 ASSUMED. Wide corners soften (S8); magnitude ASSUMED."
+  },
+  "zeiss-master-prime": {
+   "family": "ARRI/Zeiss Master Prime",
+   "blades": 9,
+   "rounded": 0.8,
+   "catEye": 0.3,
+   "veil": 0.12,
+   "ghosts": 0,
+   "evidence": {
+    "blades": "DATASHEET",
+    "bokeh": "DESCRIBED",
+    "cateye": "DESCRIBED",
+    "veil": "DESCRIBED",
+    "ghosts": "DESCRIBED"
+   },
+   "note": "Blades: at least 9 (ARRI brochure via search snippet, S30). Very even to the edges, barely flares (ShareGrid S7): cat-eye 0.3, veil 0.12 ASSUMED magnitudes. Dual floating elements: breathing none (claim, no number). The natural cos4 term is still applied; the maker gives no falloff figure."
+  },
+  "arri-zeiss-master-anamorphic": {
+   "family": "ARRI/Zeiss Master Anamorphic",
+   "blades": 15,
+   "rounded": 0,
+   "bokehModel": "front",
+   "catEye": 0.3,
+   "streak": 0.4,
+   "streakColour": [
+    0.35,
+    0.55,
+    1.0
+   ],
+   "streakLength": 0.5,
+   "veil": 0.15,
+   "ghosts": 1,
+   "ghostIntensity": 0.4,
+   "evidence": {
+    "blades": "DATASHEET",
+    "bokeh": "DATASHEET",
+    "cateye": "DATASHEET",
+    "streaks": "DESCRIBED",
+    "veil": "DESCRIBED",
+    "ghosts": "DESCRIBED"
+   },
+   "note": "ARRI data sheet (S1): 15 blades, oval highlights lit uniformly, no performance drop at the corners, virtually no breathing. Blue streak only on strong front light, subtle (S9): amounts ASSUMED."
+  },
+  "zeiss-supreme-prime": {
+   "family": "Zeiss Supreme Prime",
+   "veil": 0.7,
+   "ghosts": 0,
+   "cornerSoftness": 0.0012,
+   "evidence": {
+    "veil": "DESCRIBED",
+    "ghosts": "DESCRIBED",
+    "softness": "DESCRIBED"
+   },
+   "note": "Blades NOT FOUND (9 rounded ASSUMED). Milky, contained, resists flare (S14). ShareGrid field score 100 (21-50 mm) and 70 (85 mm) against 200 in the centre has no defined scale: corner softness magnitude ASSUMED."
+  },
+  "zeiss-cp3": {
+   "family": "Zeiss CP.3",
+   "blades": 14,
+   "rounded": 0,
+   "veil": 0.1,
+   "ghosts": 0,
+   "cornerSoftness": 0.0015,
+   "evidence": {
+    "blades": "DATASHEET",
+    "veil": "DESCRIBED",
+    "ghosts": "DESCRIBED",
+    "softness": "DESCRIBED"
+   },
+   "note": "Blades: 14 (one retailer says 15; S38 snippet). Strong flare resistance (S38 snippet); field score 50-140 against 140-200 centre (S15, undefined scale): magnitudes ASSUMED."
+  },
+  "arri-signature-prime": {
+   "family": "ARRI Signature Prime",
+   "rounded": 0.9,
+   "catEye": 0.6,
+   "wideOpenShape": 0,
+   "evidence": {
+    "bokeh": "DESCRIBED",
+    "cateye": "DESCRIBED"
+   },
+   "note": "Blades NOT FOUND. Trimmed (cat-eye) highlights wide open, round and clean by T2.8, smoothest of three lenses compared (S22). Roundness 0.9 and cat-eye 0.6 ASSUMED to fit that."
+  },
+  "leica-thalia": {
+   "family": "Leitz Thalia",
+   "rounded": 0.9,
+   "evidence": {
+    "bokeh": "DESCRIBED"
+   },
+   "note": "Blades NOT FOUND. Round, consistent bokeh (S16); roundness 0.9 ASSUMED. Distortion little to none: 0."
+  },
+  "angenieux-optimo-anamorphic-2x": {
+   "family": "Angenieux Optimo Anamorphic zoom",
+   "bokehModel": "rear",
+   "streak": 0.25,
+   "streakColour": [
+    0.35,
+    0.55,
+    1.0
+   ],
+   "streakLength": 0.5,
+   "veil": 0.25,
+   "evidence": {
+    "bokeh": "DESCRIBED",
+    "streaks": "DESCRIBED"
+   },
+   "note": "Rear anamorphic: round, not oval, discs (S20, S23). Subtle blue-tinted horizontal streaks (S20): amount ASSUMED. Mild pincushion without a number: distortion 0. Blades NOT FOUND."
+  },
+  "fujinon-premista": {
+   "family": "Fujinon Premista",
+   "blades": 13,
+   "rounded": 0,
+   "evidence": {
+    "blades": "DATASHEET"
+   },
+   "note": "Blades: 13 (S34 snippet). Breathing minimal (maker prose, no number). Everything else ASSUMED."
+  },
+  "sigma-cine-ff-high-speed": {
+   "family": "Sigma Cine FF High Speed",
+   "blades": 9,
+   "rounded": 0.7,
+   "ghosts": 2,
+   "ghostIntensity": 1.0,
+   "ghostTint": [
+    0.55,
+    1.0,
+    0.6
+   ],
+   "veil": 0.35,
+   "cornerSoftness": 0.002,
+   "evidence": {
+    "blades": "DATASHEET",
+    "ghosts": "DESCRIBED",
+    "softness": "DESCRIBED"
+   },
+   "note": "Blades: 9, rounded (retail, S33 snippet); rounding amount 0.7 ASSUMED. Green flare/ghosts from the coatings (S11). Field score 50 (20 mm) to 140 against 200 centre (S11, undefined scale): corner softness ASSUMED."
+  },
+  "canon-cn-e-primes": {
+   "family": "Canon CN-E",
+   "blades": 11,
+   "rounded": 0,
+   "lateralCA": 0.0006,
+   "evidence": {
+    "blades": "DESCRIBED",
+    "ca": "DESCRIBED"
+   },
+   "note": "Blades: 11, replacing the original 8 (ShareGrid S19; the research JSON files it under DATASHEET, tagged DESCRIBED here). Significant CA at 35/50/85 mm (S19); the 0.0006 corner shift is ASSUMED."
+  },
+  "tokina-vista": {
+   "family": "Tokina Cinema Vista",
+   "blades": 9,
+   "rounded": 0,
+   "catEye": 1.2,
+   "veil": 0.6,
+   "ghosts": 1,
+   "ghostIntensity": 0.8,
+   "breathing": [
+    [
+     18,
+     2.0
+    ],
+    [
+     50,
+     0.7
+    ]
+   ],
+   "evidence": {
+    "blades": "DESCRIBED",
+    "cateye": "DESCRIBED",
+    "veil": "DESCRIBED",
+    "breathing": "DESCRIBED"
+   },
+   "note": "Blades: 9 on the 29 mm only (S18 snippet). Cat-eye wide open (S18). Soft, diffused flare wide open (S18). Breathing about 2% at 18 mm, under 1% at 50-135 mm (S18, numbers of unknown origin); 0.7 at 50 mm ASSUMED. Little falloff to the 46.7 mm circle: no optical vignette."
+  },
+  "hawk-v-lite-vintage74-2x": {
+   "family": "Hawk V-Lite Vintage '74",
+   "ghosts": 3,
+   "ghostIntensity": 1.5,
+   "ghostSpread": 1.0,
+   "veil": 0.6,
+   "streak": 0.7,
+   "cornerSoftness": 0.003,
+   "evidence": {
+    "ghosts": "DESCRIBED",
+    "veil": "DESCRIBED",
+    "softness": "DESCRIBED"
+   },
+   "note": "Flares easily, rainbow and halo (S10): three ghosts, one hue each. Edges soft wide open (S10). Blades NOT FOUND. Amounts ASSUMED; streak colour ASSUMED blue. Breathing: sources conflict (S10, S41), no number."
+  },
+  "hawk-v-lite-1.3x": {
+   "family": "Hawk V-Lite 1.3x",
+   "bokehModel": "hybrid",
+   "ovalRatio": 2.0,
+   "evidence": {
+    "bokeh": "DESCRIBED"
+   },
+   "note": "Maker claims an oval via iris shaping, but which series is unclear (S41): hybrid, ratio 2.0 ASSUMED. Blades NOT FOUND."
+  },
+  "atlas-orion-2x": {
+   "family": "Atlas Orion 2x",
+   "blades": 14,
+   "rounded": 0,
+   "catEye": 1.2,
+   "streak": 0.8,
+   "streakColour": [
+    0.45,
+    0.4,
+    1.0
+   ],
+   "streakLength": 1.0,
+   "ghosts": 2,
+   "ghostIntensity": 1.0,
+   "ghostTint": [
+    1.0,
+    0.7,
+    0.45
+   ],
+   "veil": 0.5,
+   "breathing": [
+    [
+     0,
+     5.0
+    ]
+   ],
+   "evidence": {
+    "blades": "DATASHEET",
+    "bokeh": "DESCRIBED",
+    "cateye": "DESCRIBED",
+    "streaks": "DESCRIBED",
+    "ghosts": "DESCRIBED",
+    "veil": "DESCRIBED",
+    "breathing": "DESCRIBED"
+   },
+   "note": "Blades: 14 (S6). Oval at any T-stop (S6); 65 mm very cat-eye wide open, better at T4 (S42 snippet). Strong blue/purple streaks with warm orbs (S6); amounts ASSUMED. Breathing 5% is one reviewer's informal figure (S42 snippet). The Silver Edition flares neutral; this is the standard coating. Distortion: reviewers disagree, no number."
+  },
+  "atlas-mercury-1.5x": {
+   "family": "Atlas Mercury 1.5x",
+   "bokehModel": "front",
+   "streak": 0.6,
+   "streakColour": [
+    1.0,
+    0.62,
+    0.25
+   ],
+   "evidence": {
+    "bokeh": "DESCRIBED",
+    "streaks": "DESCRIBED"
+   },
+   "note": "Oval bokeh and golden streaks are the maker's claims (search snippet). Blades NOT FOUND. Amounts ASSUMED."
+  },
+  "laowa-nanomorph-lf-1.5x": {
+   "family": "Laowa Nanomorph LF 1.5x",
+   "bokehModel": "front",
+   "evidence": {
+    "bokeh": "DESCRIBED"
+   },
+   "note": "Oval, constant squeeze, no mumps (maker, snippet). Blue, amber and silver flare variants exist; blue ASSUMED. Blades NOT FOUND."
+  },
+  "laowa-proteus-2x": {
+   "family": "Laowa Proteus 2x",
+   "blades": 10,
+   "rounded": 0,
+   "bokehModel": "front",
+   "evidence": {
+    "blades": "DATASHEET",
+    "bokeh": "DESCRIBED"
+   },
+   "note": "Blades: 10 (S36 snippet). Oval 2x. Amber, blue and silver variants exist; blue ASSUMED."
+  },
+  "sirui-saturn-1.6x": {
+   "family": "Sirui Saturn 1.6x",
+   "blades": 10,
+   "rounded": 0,
+   "bokehModel": "front",
+   "streak": 0.3,
+   "streakColour": [
+    1,
+    1,
+    1
+   ],
+   "evidence": {
+    "blades": "DATASHEET",
+    "bokeh": "DESCRIBED",
+    "streaks": "DESCRIBED"
+   },
+   "note": "Blades: 10 (S37 snippet). Oval; the neutral coating washes out more and flares take the source colour (S37 snippet): neutral streaks, amount ASSUMED."
+  },
+  "sirui-venus-1.6x": {
+   "family": "Sirui Venus 1.6x",
+   "bokehModel": "front",
+   "ghosts": 2,
+   "evidence": {
+    "bokeh": "DESCRIBED",
+    "ghosts": "DESCRIBED"
+   },
+   "note": "Oval, less elongated than the Saturn (S37 snippet); spot flares at 50 mm. Blades NOT FOUND."
+  },
+  "dzofilm-arcana-1.5x": {
+   "family": "DZOFilm Arcana 1.5x",
+   "blades": 14,
+   "rounded": 0,
+   "bokehModel": "hybrid",
+   "ovalRatio": 2.0,
+   "evidence": {
+    "blades": "DATASHEET",
+    "bokeh": "DESCRIBED"
+   },
+   "note": "Blades: 14 and an oval-shaped aperture that imitates a 2x look (S35 snippet): hybrid, ratio 2.0."
+  }
+ }
+}

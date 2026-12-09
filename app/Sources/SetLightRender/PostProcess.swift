@@ -14,6 +14,22 @@ struct PostUniforms {
     var n0: SIMD4<Float> = .zero, n1: SIMD4<Float> = .zero, n2: SIMD4<Float> = .zero
     var lutMin: SIMD4<Float> = .zero, lutMax: SIMD4<Float> = .zero, lut1: SIMD4<Float> = .zero
     var noise: SIMD4<Float> = [0, 0, 1, 0]
+    // Lens character (LensCharacter.swift). The defaults are the legacy polygon: all of the n-gon, same radius.
+    var bokeh: SIMD4<Float> = [1, 1, 0, 0]
+    var cat: SIMD4<Float> = [1, 0, 0, 0]
+    var fall: SIMD4<Float> = .zero
+    var traits: SIMD4<Float> = .zero      // w: lens character on
+    var flare0: SIMD4<Float> = .zero, flare1: SIMD4<Float> = .zero, flare2: SIMD4<Float> = .zero
+}
+
+extension PostUniforms {
+    /// A lens with character replaces the plain iris and vignette settings.
+    mutating func apply(_ f: LensFrame?) {
+        guard let f else { return }
+        (lens, vignette, bokeh, cat, fall) = (f.lens, f.vignette, f.bokeh, f.cat, f.fall)
+        (traits, flare0, flare1, flare2) = (f.traits, f.flare0, f.flare1, f.flare2)
+        traits.w = 1
+    }
 }
 
 /// Exposure, depth of field, vignette, tone map and false color as one full-screen pass.
@@ -23,18 +39,65 @@ final class PostProcess {
     private let library: MTLLibrary
     private var pipelines: [UInt: MTLRenderPipelineState] = [:]
     private lazy var dummyLUT = LUTTextures.make(device, nil)   // bound when no .cube is loaded
+    private var brightTargets: [String: MTLTexture] = [:]
+    private lazy var dummyBright: MTLTexture? = {
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba16Float, width: 1, height: 1, mipmapped: false)
+        d.usage = .shaderRead
+        return device.makeTexture(descriptor: d)
+    }()
+    private lazy var brightPipeline: MTLRenderPipelineState? = {
+        let d = MTLRenderPipelineDescriptor()
+        d.vertexFunction = library.makeFunction(name: "postVertex")
+        d.fragmentFunction = library.makeFunction(name: "brightFragment")
+        d.colorAttachments[0].pixelFormat = .rgba16Float
+        return try? device.makeRenderPipelineState(descriptor: d)
+    }()
+
+    /// Half-size mipmapped copy of what `source` holds above `u.cat.z`. Nil when the pipeline or texture cannot be made.
+    func encodeBright(_ u: PostUniforms, source: MTLTexture, key: String, commandBuffer cb: MTLCommandBuffer) -> MTLTexture? {
+        let w = max(1, (source.width + 1) / 2), h = max(1, (source.height + 1) / 2)
+        var target = brightTargets[key]
+        if target?.width != w || target?.height != h {
+            let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba16Float, width: w, height: h, mipmapped: true)
+            d.usage = [.renderTarget, .shaderRead]
+            d.storageMode = .private
+            target = device.makeTexture(descriptor: d)
+            brightTargets[key] = target
+        }
+        guard let target, let p = brightPipeline else { return nil }
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = target
+        pass.colorAttachments[0].level = 0
+        pass.colorAttachments[0].loadAction = .dontCare
+        pass.colorAttachments[0].storeAction = .store
+        guard let e = cb.makeRenderCommandEncoder(descriptor: pass) else { return nil }
+        var u = u
+        e.setRenderPipelineState(p)
+        e.setFragmentBytes(&u, length: MemoryLayout<PostUniforms>.stride, index: 0)
+        e.setFragmentTexture(source, index: 0)
+        e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+        e.endEncoding()
+        cb.makeBlitCommandEncoder().map { $0.generateMipmaps(for: target); $0.endEncoding() }
+        return target
+    }
 
     init(device: MTLDevice, library: MTLLibrary) {
         self.device = device
         self.library = library
     }
 
-    private func pipeline(_ format: MTLPixelFormat, shaped: Bool) -> MTLRenderPipelineState? {
-        let key = format.rawValue << 1 | (shaped ? 1 : 0)
+    private func pipeline(_ format: MTLPixelFormat, _ u: PostUniforms) -> MTLRenderPipelineState? {
+        let fx = u.traits.w > 0.5
+        // which parts of the lens character the gather loop needs, compiled in as function constants
+        var features = [fx && u.cat.y > 0, fx && u.bokeh.z != 0, fx && u.cat.w > 0.5, u.lens.x > 2, fx && u.traits.x > 0]
+        let shaped = u.lens.x > 2 || u.lens.z != 1 || fx
+        let key = UInt(format.rawValue) << 8 | (shaped ? 1 : 0) | (fx ? 2 : 0) | features.enumerated().reduce(UInt(0)) { $0 | ($1.element ? 1 << (UInt($1.offset) + 2) : 0) }
         if let p = pipelines[key] { return p }
         let constants = MTLFunctionConstantValues()
-        var shaped = shaped
-        constants.setConstantValue(&shaped, type: .bool, index: 0)
+        var shapedValue = shaped, fxValue = fx
+        constants.setConstantValue(&shapedValue, type: .bool, index: 0)
+        constants.setConstantValue(&fxValue, type: .bool, index: 1)
+        for i in features.indices { constants.setConstantValue(&features[i], type: .bool, index: 20 + i) }
         let d = MTLRenderPipelineDescriptor()
         d.vertexFunction = library.makeFunction(name: "postVertex")
         d.fragmentFunction = try? library.makeFunction(name: "postFragment", constantValues: constants)
@@ -75,8 +138,9 @@ final class PostProcess {
     }
 
     /// Draws `source` into the viewport `u.rect` of the pass; the rest keeps the clear color (black bars).
-    func encode(_ u: PostUniforms, source: MTLTexture, pass: MTLRenderPassDescriptor, lut: (t3: MTLTexture, t1: MTLTexture)? = nil, commandBuffer: MTLCommandBuffer) {
-        guard let target = pass.colorAttachments[0].texture, let p = pipeline(target.pixelFormat, shaped: u.lens.x > 2 || u.lens.z != 1),
+    func encode(_ u: PostUniforms, source: MTLTexture, pass: MTLRenderPassDescriptor, lut: (t3: MTLTexture, t1: MTLTexture)? = nil,
+                bright: MTLTexture? = nil, commandBuffer: MTLCommandBuffer) {
+        guard let target = pass.colorAttachments[0].texture, let p = pipeline(target.pixelFormat, u),
               let copy = pass.copy() as? MTLRenderPassDescriptor else { return }
         copy.colorAttachments[0].loadAction = .clear
         copy.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
@@ -92,6 +156,7 @@ final class PostProcess {
         e.setFragmentBytes(&u, length: MemoryLayout<PostUniforms>.stride, index: 0)
         e.setFragmentTexture(source, index: 0)
         bindLUT(e, lut)
+        e.setFragmentTexture(bright ?? dummyBright, index: 3)
         e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         e.endEncoding()
     }

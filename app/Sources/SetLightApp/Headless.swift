@@ -26,7 +26,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--lut", "--recording", "--noise"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -102,6 +102,22 @@ enum Headless {
             colour.noise = n == "on"
         }
         if let l = options["--lut"] { colour.lutPath = l }
+        // Lens character: --lens-character on|off|auto, --flare 0...1, --blades N (comparison renders: straight blades, always shown)
+        var lensSetup = scene.lensSetup ?? LensSetup()
+        if let m = options["--lens-character"] {
+            guard ["on", "off", "auto"].contains(m) else { throw Failure(description: "--lens-character must be on, off or auto") }
+            lensSetup.enabled = m == "auto" ? nil : m == "on"
+        }
+        if let f = options["--flare"] {
+            guard let v = Double(f), (0...1).contains(v) else { throw Failure(description: "--flare must be 0...1") }
+            lensSetup.flare = v
+        }
+        if let b = options["--blades"] {
+            guard let v = Int(b), (3...24).contains(v) else { throw Failure(description: "--blades must be 3...24") }
+            lensSetup.blades = v
+            if options["--lens-character"] == nil { lensSetup.enabled = true }
+        }
+        if lensSetup != LensSetup() { scene.lensSetup = lensSetup }
         var cube: CubeLUT?
         if let path = colour.lutPath, colour.mode == .lut || options["--lut"] != nil {
             do { cube = try CubeLUT.load(URL(fileURLWithPath: path)) }

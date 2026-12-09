@@ -27,6 +27,7 @@ public enum SceneFile {
         scene.power = loose.power
         scene.haze = loose.haze
         scene.colour = loose.colour
+        scene.lensSetup = loose.lensSetup
         for i in (scene.props ?? []).indices {
             if let s = scene.props![i].scale { scene.props![i].scale = PropInstance.scaleRange.contains(s) ? s : nil }
         }
@@ -44,6 +45,11 @@ public enum SceneFile {
         s.room.daylight = nil
         if let k = s.room.cycColor { s.room.cycColor = k.count == 3 ? k.map { min(max($0, 0), 1) } : nil }
         if s.environment != nil { c(&s.environment!.rotationDeg, -360...360) }
+        if var l = s.lensSetup {
+            l.flare = l.flare.map { $0.isFinite ? min(max($0, 0), 1) : LensSetup.defaultFlare }
+            l.blades = l.blades.map { min(max($0, 3), 24) }
+            s.lensSetup = l
+        }
         s.props = s.props?.map { p in
             var p = p
             if let u = p.upAxis, !PropInstance.upAxes.contains(u) { p.upAxis = nil }
@@ -56,7 +62,7 @@ public enum SceneFile {
         }
         for i in (s.props ?? []).indices where s.props![i].backdrop != nil {
             var b = s.props![i].backdrop!
-            c(&b.widthM, 0.1...100); c(&b.heightM, 0.1...100); c(&b.bottomM, -50...50)
+            c(&b.widthM, 0.005...100); c(&b.heightM, 0.005...100)   // 5 mm: a small bright practical; c(&b.bottomM, -50...50)
             if b.nits != nil { c(&b.nits!, 0...100_000) }
             s.props![i].backdrop = b
         }
@@ -156,6 +162,7 @@ public enum SceneFile {
         var power: PowerSetting?
         var haze: Haze?
         var colour: ColourSetup?
+        var lensSetup: LensSetup?
     }
 }
 
