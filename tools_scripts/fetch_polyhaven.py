@@ -22,7 +22,24 @@ IDS = ["GothicBed_01", "ClassicNightstand_01", "painted_wooden_cabinet", "ArmCha
        "fire_hydrant", "metal_trash_can", "utility_box_01", "modular_street_seating", "covered_car",
        "concrete_road_barrier", "steel_frame_shelves_03", "worn_metal_rack", "barrel_03", "plastic_crate_02",
        "hand_truck", "industrial_storage_cart", "rollershutter_door", "cardboard_box_01", "SchoolDesk_01",
-       "SchoolChair_01", "projector_screen", "wooden_display_shelves_01", "side_table_tall_01", "wooden_bookshelf_worn"]
+       "SchoolChair_01", "projector_screen", "wooden_display_shelves_01", "side_table_tall_01", "wooden_bookshelf_worn",
+       "BarberShopChair_01", "ClassicConsole_01", "GothicCommode_01", "GreenChair_01",
+       "Ottoman_01", "Rockingchair_01", "mid_century_lounge_chair", "modern_coffee_table_01",
+       "coffee_table_round_01", "sofa_02", "sofa_03", "chinese_sofa",
+       "painted_wooden_bench", "painted_wooden_sofa", "painted_wooden_table", "painted_wooden_stool",
+       "painted_wooden_nightstand", "painted_wooden_shelves", "side_table_01", "small_wooden_table_01",
+       "vintage_day_bed", "vintage_wooden_drawer_01", "wooden_table_02", "wooden_picnic_table",
+       "round_wooden_table_01", "metal_stool_02", "metal_stool_03", "folding_wooden_stool",
+       "chinese_screen_panels", "hanging_industrial_lamp", "modern_ceiling_lamp_01", "industrial_wall_lamp",
+       "industrial_wall_sconce", "industrial_pipe_lamp", "desk_lamp_arm_01", "vintage_oil_lamp",
+       "lantern_chandelier_01", "chinese_chandelier", "security_light", "street_lamp_02",
+       "mounted_fluorescent_lights", "wooden_lantern_01", "Television_01", "television_02",
+       "ceiling_fan", "vintage_microwave", "classic_laptop", "wall_clock",
+       "standing_chalkboard_01", "hanging_picture_frame_01", "hanging_picture_frame_02", "fancy_picture_frame_01",
+       "ornate_mirror_01", "potted_plant_04", "WetFloorSign_01", "wheelchair_01",
+       "wooden_ladder", "tool_cart", "korean_fire_extinguisher_01", "old_tyre",
+       "wooden_crate_01", "trashbag", "vintage_grandfather_clock_01", "boombox",
+       "scandinavian_masonry_heater", "throw_pillows_01"]
 AGENT = "SetLightLite-asset-fetch/1.0"
 HOSTS = {"api.polyhaven.com", "dl.polyhaven.org"}
 LIMIT = 200 * 1024 * 1024

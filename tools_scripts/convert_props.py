@@ -41,7 +41,29 @@ NAMES = {"GothicBed_01": "Bed", "ClassicNightstand_01": "Nightstand", "painted_w
          "barrel_03": "Barrel", "plastic_crate_02": "Plastic crate", "hand_truck": "Hand truck",
          "industrial_storage_cart": "Storage cart", "rollershutter_door": "Roller shutter", "cardboard_box_01": "Cardboard box",
          "SchoolDesk_01": "School desk", "SchoolChair_01": "School chair", "projector_screen": "Projector screen",
-         "wooden_display_shelves_01": "Display shelves", "side_table_tall_01": "Side table", "wooden_bookshelf_worn": "Bookshelf"}
+         "wooden_display_shelves_01": "Display shelves", "side_table_tall_01": "Side table", "wooden_bookshelf_worn": "Bookshelf",
+         "BarberShopChair_01": "Barber chair", "ClassicConsole_01": "Console table", "GothicCommode_01": "Commode",
+         "GreenChair_01": "Green chair", "Ottoman_01": "Ottoman", "Rockingchair_01": "Rocking chair",
+         "mid_century_lounge_chair": "Lounge chair", "modern_coffee_table_01": "Modern coffee table", "coffee_table_round_01": "Round coffee table",
+         "sofa_02": "Sofa 2", "sofa_03": "Sofa 3", "chinese_sofa": "Chinese sofa",
+         "painted_wooden_bench": "Wooden bench", "painted_wooden_sofa": "Wooden sofa", "painted_wooden_table": "Painted table",
+         "painted_wooden_stool": "Painted stool", "painted_wooden_nightstand": "Painted nightstand", "painted_wooden_shelves": "Painted shelves",
+         "side_table_01": "Side table 2", "small_wooden_table_01": "Small table", "vintage_day_bed": "Day bed",
+         "vintage_wooden_drawer_01": "Vintage drawers", "wooden_table_02": "Wooden table", "wooden_picnic_table": "Picnic table",
+         "round_wooden_table_01": "Large round table", "metal_stool_02": "Metal stool 2", "metal_stool_03": "Metal bar stool",
+         "folding_wooden_stool": "Folding stool", "chinese_screen_panels": "Folding screen", "hanging_industrial_lamp": "Hanging industrial lamp",
+         "modern_ceiling_lamp_01": "Ceiling lamp", "industrial_wall_lamp": "Wall lamp", "industrial_wall_sconce": "Wall sconce",
+         "industrial_pipe_lamp": "Pipe table lamp", "desk_lamp_arm_01": "Desk lamp", "vintage_oil_lamp": "Oil lamp",
+         "lantern_chandelier_01": "Lantern chandelier", "chinese_chandelier": "Chinese chandelier", "security_light": "Security light",
+         "street_lamp_02": "Wall street lamp", "mounted_fluorescent_lights": "Fluorescent fitting", "wooden_lantern_01": "Wooden lantern",
+         "Television_01": "Television (CRT)", "television_02": "Small television", "ceiling_fan": "Ceiling fan",
+         "vintage_microwave": "Microwave", "classic_laptop": "Laptop", "wall_clock": "Wall clock",
+         "standing_chalkboard_01": "Chalkboard", "hanging_picture_frame_01": "Picture frame (portrait)", "hanging_picture_frame_02": "Picture frame (landscape)",
+         "fancy_picture_frame_01": "Fancy picture frame", "ornate_mirror_01": "Mirror", "potted_plant_04": "Potted succulent",
+         "WetFloorSign_01": "Wet floor sign", "wheelchair_01": "Wheelchair", "wooden_ladder": "Step ladder",
+         "tool_cart": "Tool cart", "korean_fire_extinguisher_01": "Fire extinguisher", "old_tyre": "Tyre",
+         "wooden_crate_01": "Wooden crate", "trashbag": "Trash bag", "vintage_grandfather_clock_01": "Grandfather clock",
+         "boombox": "Boombox", "scandinavian_masonry_heater": "Masonry heater", "throw_pillows_01": "Throw pillows"}
 
 
 def verify(src, source):

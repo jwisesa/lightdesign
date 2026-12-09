@@ -155,3 +155,102 @@ Each file's md5 and size were checked; per-file urls and md5s are in data/props_
 | kloofendal_43d_clear_puresky | https://polyhaven.com/a/kloofendal_43d_clear_puresky | 1 | 1184531 | 2026-12-09 |
 | kloofendal_48d_partly_cloudy_puresky | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky | 1 | 1435119 | 2026-12-09 |
 | kloofendal_overcast_puresky | https://polyhaven.com/a/kloofendal_overcast_puresky | 1 | 1174053 | 2026-12-09 |
+
+# Poly Haven models, second batch (data/props_src/ and data/props/, gitignored, CC0-1.0)
+
+Same terms, fetcher and checks as the first batch above; licence page re-read.
+
+| Asset | Page | Files | Bytes | Date |
+|---|---|---|---|---|
+| BarberShopChair_01 | https://polyhaven.com/a/BarberShopChair_01 | 5 | 879179 | 2026-12-09 |
+| ClassicConsole_01 | https://polyhaven.com/a/ClassicConsole_01 | 5 | 740693 | 2026-12-09 |
+| GothicCommode_01 | https://polyhaven.com/a/GothicCommode_01 | 5 | 604161 | 2026-12-09 |
+| GreenChair_01 | https://polyhaven.com/a/GreenChair_01 | 5 | 608044 | 2026-12-09 |
+| Ottoman_01 | https://polyhaven.com/a/Ottoman_01 | 5 | 652112 | 2026-12-09 |
+| Rockingchair_01 | https://polyhaven.com/a/Rockingchair_01 | 5 | 804765 | 2026-12-09 |
+| mid_century_lounge_chair | https://polyhaven.com/a/mid_century_lounge_chair | 5 | 2087019 | 2026-12-09 |
+| modern_coffee_table_01 | https://polyhaven.com/a/modern_coffee_table_01 | 5 | 1331297 | 2026-12-09 |
+| coffee_table_round_01 | https://polyhaven.com/a/coffee_table_round_01 | 5 | 1563153 | 2026-12-09 |
+| sofa_02 | https://polyhaven.com/a/sofa_02 | 5 | 427171 | 2026-12-09 |
+| sofa_03 | https://polyhaven.com/a/sofa_03 | 5 | 668033 | 2026-12-09 |
+| chinese_sofa | https://polyhaven.com/a/chinese_sofa | 5 | 1572057 | 2026-12-09 |
+| painted_wooden_bench | https://polyhaven.com/a/painted_wooden_bench | 5 | 1989639 | 2026-12-09 |
+| painted_wooden_sofa | https://polyhaven.com/a/painted_wooden_sofa | 5 | 2100406 | 2026-12-09 |
+| painted_wooden_table | https://polyhaven.com/a/painted_wooden_table | 5 | 1779493 | 2026-12-09 |
+| painted_wooden_stool | https://polyhaven.com/a/painted_wooden_stool | 5 | 1874833 | 2026-12-09 |
+| painted_wooden_nightstand | https://polyhaven.com/a/painted_wooden_nightstand | 5 | 2151507 | 2026-12-09 |
+| painted_wooden_shelves | https://polyhaven.com/a/painted_wooden_shelves | 5 | 2110690 | 2026-12-09 |
+| side_table_01 | https://polyhaven.com/a/side_table_01 | 5 | 505268 | 2026-12-09 |
+| small_wooden_table_01 | https://polyhaven.com/a/small_wooden_table_01 | 5 | 414763 | 2026-12-09 |
+| vintage_day_bed | https://polyhaven.com/a/vintage_day_bed | 5 | 2425779 | 2026-12-09 |
+| vintage_wooden_drawer_01 | https://polyhaven.com/a/vintage_wooden_drawer_01 | 5 | 2087259 | 2026-12-09 |
+| wooden_table_02 | https://polyhaven.com/a/wooden_table_02 | 5 | 485316 | 2026-12-09 |
+| wooden_picnic_table | https://polyhaven.com/a/wooden_picnic_table | 8 | 4308296 | 2026-12-09 |
+| round_wooden_table_01 | https://polyhaven.com/a/round_wooden_table_01 | 5 | 550374 | 2026-12-09 |
+| metal_stool_02 | https://polyhaven.com/a/metal_stool_02 | 5 | 2540986 | 2026-12-09 |
+| metal_stool_03 | https://polyhaven.com/a/metal_stool_03 | 5 | 2289619 | 2026-12-09 |
+| folding_wooden_stool | https://polyhaven.com/a/folding_wooden_stool | 5 | 2267932 | 2026-12-09 |
+| chinese_screen_panels | https://polyhaven.com/a/chinese_screen_panels | 5 | 1692932 | 2026-12-09 |
+| hanging_industrial_lamp | https://polyhaven.com/a/hanging_industrial_lamp | 7 | 3243654 | 2026-12-09 |
+| modern_ceiling_lamp_01 | https://polyhaven.com/a/modern_ceiling_lamp_01 | 5 | 436065 | 2026-12-09 |
+| industrial_wall_lamp | https://polyhaven.com/a/industrial_wall_lamp | 9 | 3778230 | 2026-12-09 |
+| industrial_wall_sconce | https://polyhaven.com/a/industrial_wall_sconce | 6 | 1841451 | 2026-12-09 |
+| industrial_pipe_lamp | https://polyhaven.com/a/industrial_pipe_lamp | 6 | 2408199 | 2026-12-09 |
+| desk_lamp_arm_01 | https://polyhaven.com/a/desk_lamp_arm_01 | 5 | 2875984 | 2026-12-09 |
+| vintage_oil_lamp | https://polyhaven.com/a/vintage_oil_lamp | 9 | 2070002 | 2026-12-09 |
+| lantern_chandelier_01 | https://polyhaven.com/a/lantern_chandelier_01 | 9 | 1480125 | 2026-12-09 |
+| chinese_chandelier | https://polyhaven.com/a/chinese_chandelier | 5 | 2159286 | 2026-12-09 |
+| security_light | https://polyhaven.com/a/security_light | 5 | 2390412 | 2026-12-09 |
+| street_lamp_02 | https://polyhaven.com/a/street_lamp_02 | 5 | 1870246 | 2026-12-09 |
+| mounted_fluorescent_lights | https://polyhaven.com/a/mounted_fluorescent_lights | 6 | 1864362 | 2026-12-09 |
+| wooden_lantern_01 | https://polyhaven.com/a/wooden_lantern_01 | 8 | 3768780 | 2026-12-09 |
+| Television_01 | https://polyhaven.com/a/Television_01 | 5 | 531294 | 2026-12-09 |
+| television_02 | https://polyhaven.com/a/television_02 | 5 | 1239955 | 2026-12-09 |
+| ceiling_fan | https://polyhaven.com/a/ceiling_fan | 7 | 1872498 | 2026-12-09 |
+| vintage_microwave | https://polyhaven.com/a/vintage_microwave | 5 | 1632959 | 2026-12-09 |
+| classic_laptop | https://polyhaven.com/a/classic_laptop | 5 | 2184059 | 2026-12-09 |
+| wall_clock | https://polyhaven.com/a/wall_clock | 6 | 1564880 | 2026-12-09 |
+| standing_chalkboard_01 | https://polyhaven.com/a/standing_chalkboard_01 | 8 | 2617256 | 2026-12-09 |
+| hanging_picture_frame_01 | https://polyhaven.com/a/hanging_picture_frame_01 | 8 | 397466 | 2026-12-09 |
+| hanging_picture_frame_02 | https://polyhaven.com/a/hanging_picture_frame_02 | 8 | 696031 | 2026-12-09 |
+| fancy_picture_frame_01 | https://polyhaven.com/a/fancy_picture_frame_01 | 8 | 741506 | 2026-12-09 |
+| ornate_mirror_01 | https://polyhaven.com/a/ornate_mirror_01 | 5 | 677241 | 2026-12-09 |
+| potted_plant_04 | https://polyhaven.com/a/potted_plant_04 | 5 | 2122625 | 2026-12-09 |
+| WetFloorSign_01 | https://polyhaven.com/a/WetFloorSign_01 | 5 | 266447 | 2026-12-09 |
+| wheelchair_01 | https://polyhaven.com/a/wheelchair_01 | 5 | 1748394 | 2026-12-09 |
+| wooden_ladder | https://polyhaven.com/a/wooden_ladder | 5 | 2593249 | 2026-12-09 |
+| tool_cart | https://polyhaven.com/a/tool_cart | 5 | 3172460 | 2026-12-09 |
+| korean_fire_extinguisher_01 | https://polyhaven.com/a/korean_fire_extinguisher_01 | 11 | 1618310 | 2026-12-09 |
+| old_tyre | https://polyhaven.com/a/old_tyre | 5 | 2237203 | 2026-12-09 |
+| wooden_crate_01 | https://polyhaven.com/a/wooden_crate_01 | 5 | 2277087 | 2026-12-09 |
+| trashbag | https://polyhaven.com/a/trashbag | 5 | 1699464 | 2026-12-09 |
+| vintage_grandfather_clock_01 | https://polyhaven.com/a/vintage_grandfather_clock_01 | 5 | 2362182 | 2026-12-09 |
+| boombox | https://polyhaven.com/a/boombox | 7 | 3068296 | 2026-12-09 |
+| scandinavian_masonry_heater | https://polyhaven.com/a/scandinavian_masonry_heater | 5 | 2460446 | 2026-12-09 |
+| throw_pillows_01 | https://polyhaven.com/a/throw_pillows_01 | 5 | 1194408 | 2026-12-09 |
+
+# Microsoft Rocketbox avatars (data/characters_src/ and data/characters_extra/, gitignored, MIT)
+
+Licence read at https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md (MIT, Copyright (c) 2020 Microsoft). Fetched with tools_scripts/fetch_rocketbox.py at commit
+0943055db6ec570bcef9f2c8b41c9e5467c808f9; each file checked against its git blob sha1 and size (per-file urls in SOURCE.json). Page column: the FBX url;
+TGA textures sit in the sibling Textures/ folder. Chef_Female_01 was rejected (head textures are named *_color_a, the converter
+does not match them); Sports_Female_01 was rejected (seated pose did not bake).
+
+| Asset | Page | Files | Bytes | Date |
+|---|---|---|---|---|
+| Female_Adult_02 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_02/Export/Female_Adult_02.fbx | 6 | 55106972 | 2026-12-09 |
+| Female_Adult_05 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Adult_05/Export/Female_Adult_05.fbx | 6 | 67703244 | 2026-12-09 |
+| Male_Adult_05 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_05/Export/Male_Adult_05.fbx | 6 | 67645580 | 2026-12-09 |
+| Male_Adult_08 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_08/Export/Male_Adult_08.fbx | 6 | 67617868 | 2026-12-09 |
+| Female_Party_01 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Female_Party_01/Export/Female_Party_01.fbx | 6 | 67792732 | 2026-12-09 |
+| Business_Female_01 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_01/Export/Business_Female_01.fbx | 6 | 67725660 | 2026-12-09 |
+| Business_Male_04 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Male_04/Export/Business_Male_04.fbx | 5 | 50837552 | 2026-12-09 |
+| Medical_Female_01 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Female_01/Export/Medical_Female_01.fbx | 6 | 67692284 | 2026-12-09 |
+| Medical_Male_01 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_01/Export/Medical_Male_01.fbx | 6 | 55078188 | 2026-12-09 |
+| Police_Male_05 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_05/Export/Police_Male_05.fbx | 5 | 50851344 | 2026-12-09 |
+| Delivery_Male_01 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Delivery_Male_01/Export/Delivery_Male_01.fbx | 5 | 50843136 | 2026-12-09 |
+| Sports_Female_02 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Female_02/Export/Sports_Female_02.fbx | 6 | 67709660 | 2026-12-09 |
+| Sports_Male_01 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Male_01/Export/Sports_Male_01.fbx | 5 | 50841328 | 2026-12-09 |
+| Male_Child_01 | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Children/Male_Child_01/Export/Male_Child_01.fbx | 5 | 50838736 | 2026-12-09 |
+| Chef_Female_01 (rejected, not kept) | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Chef_Female_01/Export/Chef_Female_01.fbx | 3 | 25710104 | 2026-12-09 |
+| Sports_Female_01 (rejected, not kept) | https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Sports_Female_01/Export/Sports_Female_01.fbx | 5 | 50925696 | 2026-12-09 |

@@ -169,5 +169,5 @@ def convert(src_root, out_root, cid):
 
 if __name__ == "__main__":   # convert_props.py imports the writers
     args = sys.argv[sys.argv.index("--") + 1:]
-    for cid in IDS:
+    for cid in args[2:] or IDS:   # extra ids: fetch_rocketbox.py
         convert(os.path.abspath(args[0]), os.path.abspath(args[1]), cid)
