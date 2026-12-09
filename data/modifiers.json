@@ -744,7 +744,7 @@
   "brand": "LEE",
   "code": "252",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints transmission \"Y > 85\" and stop \"< 1/4\". A bound is not a value, so transmission stays null.",
   "frameOnly": true
  },
  {
@@ -766,7 +766,7 @@
   "brand": "LEE",
   "code": "253",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null.",
   "frameOnly": true
  },
  {
@@ -920,7 +920,7 @@
   "brand": "LEE",
   "code": "420",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints transmission \"Y > 85\" and stop \"< 1/4\". A bound is not a value, so transmission stays null.",
   "frameOnly": true
  },
  {
@@ -986,7 +986,7 @@
   "brand": "LEE",
   "code": "452",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints transmission \"Y > 85\" and stop \"< 1/4\". A bound is not a value, so transmission stays null.",
   "frameOnly": true
  },
  {
@@ -1030,7 +1030,7 @@
   "brand": "LEE",
   "code": "256",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null.",
   "frameOnly": true
  },
  {
@@ -1052,7 +1052,7 @@
   "brand": "LEE",
   "code": "257",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null.",
   "frameOnly": true
  },
  {
@@ -1074,7 +1074,7 @@
   "brand": "LEE",
   "code": "258",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null.",
   "frameOnly": true
  },
  {

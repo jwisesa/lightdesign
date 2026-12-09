@@ -4007,15 +4007,52 @@
    null
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2744,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2862,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 704,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 731,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 314,
+    "distance_m": 3,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://nanlite.com/product?model=fs",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://nanliteus.com/products/nanlite-compac-100b-adjustable-bicolor-slim-soft-light-studio-led-panel",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Nanlite US product page; filled: photometry. Photometrics table on Nanlite US's official page. 3 m 5600K (392 lux) omitted: inconsistent with the 1 m and 2 m figures. Other fields previously from https://nanlite.com/product?model=fs (2026-12-08)."
  },
  {
   "id": "nanlite-compac-68",

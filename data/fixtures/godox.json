@@ -5525,7 +5525,120 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2438,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 5270,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 5490,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5370,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 5060,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4960,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 4750,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 4640,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 10000,
+    "beam_deg": null
+   },
+   {
+    "lux": 27968,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 54400,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 57100,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 55500,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 52900,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 51400,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 49300,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 48200,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    231,
    156,
@@ -5533,9 +5646,9 @@
   ],
   "mount": "Bowens",
   "status": "current",
-  "source_url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20241108/1731038998804170.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
   "gm_tint": true,
   "color_source": {
@@ -5543,7 +5656,8 @@
     "url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.24; filled: photometry. German edition of the official manual; approximate values. Other fields previously from https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html (2026-12-08)."
  },
  {
   "id": "godox-la200r",
@@ -5557,7 +5671,120 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2646,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 6430,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 6620,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 6520,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 6210,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6060,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 5850,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 5720,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 10000,
+    "beam_deg": null
+   },
+   {
+    "lux": 31066,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 65900,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 68000,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 67300,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 64000,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 62800,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 60600,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 59400,
+    "distance_m": 1,
+    "modifier": "BR30 reflector",
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    231,
    156,
@@ -5565,9 +5792,9 @@
   ],
   "mount": "Bowens",
   "status": "current",
-  "source_url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20241108/1731038998804170.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
   "gm_tint": true,
   "color_source": {
@@ -5575,7 +5802,8 @@
     "url": "https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.25; filled: photometry. German edition of the official manual; approximate values. Other fields previously from https://www.godox.com/product-c/LA150R-LA200R-LA300R-LA300Bi.html (2026-12-08)."
  },
  {
   "id": "godox-la300r",
@@ -6459,18 +6687,37 @@
   "line": "Godox Broadcast",
   "model": "F7-120D",
   "kind": "fresnel",
-  "watts": null,
-  "cct": null,
+  "watts": 120,
+  "cct": [
+   5600,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 71100,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 16200,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LED-F7-120.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20240621/1718951836614773.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.9; filled: photometry, watts, cct. Printed as approximate. Other fields previously from https://www.godox.com/product-d/LED-F7-120.html (2026-12-08)."
  },
  {
   "id": "godox-f7-120bi",
@@ -6478,18 +6725,65 @@
   "line": "Godox Broadcast",
   "model": "F7-120Bi",
   "kind": "fresnel",
-  "watts": null,
-  "cct": null,
+  "watts": 120,
+  "cct": [
+   3200,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 35700,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 41700,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 43100,
+    "distance_m": 1,
+    "modifier": "spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 10300,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 12000,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 12400,
+    "distance_m": 1,
+    "modifier": "flood",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LED-F7-120.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20240411/1712818434435800.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.9-10; filled: photometry, watts, cct. Printed as approximate. Other fields previously from https://www.godox.com/product-d/LED-F7-120.html (2026-12-08)."
  },
  {
   "id": "godox-dl330bi",
@@ -6674,15 +6968,24 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4720,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LED-P120D-P120Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_P120D-P120Bi.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.12; filled: photometry. Printed as approximate. Table does not state barndoor/diffuser condition. Other fields previously from https://www.godox.com/product-d/LED-P120D-P120Bi.html (2026-12-08)."
  },
  {
   "id": "godox-p120bi",
@@ -6693,15 +6996,38 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4260,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4410,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 4610,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LED-P120D-P120Bi.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_P120D-P120Bi.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.12; filled: photometry. Printed as approximate. Table does not state barndoor/diffuser condition. Other fields previously from https://www.godox.com/product-d/LED-P120D-P120Bi.html (2026-12-08)."
  },
  {
   "id": "godox-p200bi",
@@ -7041,7 +7367,36 @@
    6500
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 384,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 408,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 421,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 447,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    48,
    48,
@@ -7049,10 +7404,10 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/TL60.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Godox Continuous Lighting Catalogue (Ver. EN08TH20260727), PDF p.30 (no usable illuminance-at-distance figure there); 1500 lux listed without distance; filled: watts, cct, rgb, size_mm; those fields from https://www.godox.com/Downloads/Godox_Continuous_Lighting_Catalogue_EN.pdf",
+  "source_url": "https://www.godox.com/Downloads/Godox_TL60_TL120_TL180.pdf.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "Official Godox manual, PDF p.34; filled: photometry. 2700K 1 m row omitted: printed lux (285) contradicts the printed fc (35.7) and the 2 m value. The catalogue prints 1500 lux with no distance. Other fields previously from https://www.godox.com/product-d/TL60.html (2026-12-08).",
   "hsi": null,
   "gm_tint": null
  },
@@ -7178,7 +7533,50 @@
    8500
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1050,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1350,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1460,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 1550,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1470,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1400,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    56,
    558,
@@ -7186,11 +7584,12 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-b/LED/LC1000Bi-LC1000R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_LC1000R.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.10; filled: photometry. Normal mode (P mode is higher, omitted); approximate values. Other fields previously from https://www.godox.com/product-b/LED/LC1000Bi-LC1000R.html (2026-12-08)."
  },
  {
   "id": "godox-lc500-mini",
@@ -7204,7 +7603,50 @@
    8500
   ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1160,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1260,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1320,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 1390,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1360,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1270,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    43,
    44,
@@ -7212,11 +7654,12 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-a/LED-LC500mini.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_LC500_mini.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.10; filled: photometry. Average values, 100% brightness. Other fields previously from https://www.godox.com/product-a/LED-LC500mini.html (2026-12-08)."
  },
  {
   "id": "godox-lc500r-mini",
@@ -7371,16 +7814,80 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 909,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 2840,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 3320,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4630,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 4090,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3550,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 3160,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 3270,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 3430,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    344,
    636
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_FL100R_FL200R_FL200SR.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": true,
   "color_source": {
@@ -7392,7 +7899,8 @@
     "url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.52; filled: photometry. Average values. The printed table has internal typos (some fc and 2 m cells disagree with lux); 1 m lux recorded as printed. Other fields previously from https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html (2026-12-08)."
  },
  {
   "id": "godox-fl200r",
@@ -7406,16 +7914,80 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2580,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 4830,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 5630,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7490,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 7050,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6130,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 5460,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 5560,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 5650,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    637,
    637
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_FL100R_FL200R_FL200SR.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": true,
   "color_source": {
@@ -7427,7 +7999,8 @@
     "url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.53; filled: photometry. Average values; one shared table for FL200R and FL200SR. Other fields previously from https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html (2026-12-08)."
  },
  {
   "id": "godox-fl200sr",
@@ -7441,16 +8014,80 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2580,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 4830,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 5630,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 7490,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 7050,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6130,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 5460,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 5560,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 5650,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    344,
    1220
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_FL100R_FL200R_FL200SR.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": true,
   "color_source": {
@@ -7462,7 +8099,8 @@
     "url": "https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.53; filled: photometry. Average values; one shared table for FL200R and FL200SR. Other fields previously from https://www.godox.com/product-e/FL100R-FL200R-FL200SR.html (2026-12-08)."
  },
  {
   "id": "godox-p260c-pro",
@@ -7476,7 +8114,43 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 969,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 985,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1030,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 1070,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1110,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    328,
    323,
@@ -7484,11 +8158,12 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-a/P260CPro.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20240724/1721804356874365.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.29; filled: photometry. Printed as approximate. Other fields previously from https://www.godox.com/product-a/P260CPro.html (2026-12-08)."
  },
  {
   "id": "godox-fh50bi",
@@ -7502,7 +8177,43 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2050,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 2100,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2350,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2350,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2380,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    317,
    311,
@@ -7510,11 +8221,12 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-a/FH50Bi-FH50R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230815/1692063743190084.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.9; filled: photometry. Average values, 100% brightness. Other fields previously from https://www.godox.com/product-a/FH50Bi-FH50R.html (2026-12-08)."
  },
  {
   "id": "godox-fh50r",
@@ -7528,7 +8240,64 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1820,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1940,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2030,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2110,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2250,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2200,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2150,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1960,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    317,
    311,
@@ -7536,9 +8305,9 @@
   ],
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-a/FH50Bi-FH50R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230815/1692063635759489.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": null,
   "color_source": {
@@ -7546,7 +8315,8 @@
     "url": "https://www.godox.com/product-a/FH50Bi-FH50R.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.10; filled: photometry. Average values, 100% brightness. Other fields previously from https://www.godox.com/product-a/FH50Bi-FH50R.html (2026-12-08)."
  },
  {
   "id": "godox-ldx50bi",
@@ -7560,7 +8330,78 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2190,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 2270,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2470,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2430,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2370,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 1950,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 2040,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2240,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2230,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2170,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    357,
    305,
@@ -7568,11 +8409,12 @@
   ],
   "mount": "U-bracket (yoke)",
   "status": "current",
-  "source_url": "https://www.godox.com/product-a/2524.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20231031/1698744408854206.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.13; filled: photometry. Average values; 100% brightness. Other fields previously from https://www.godox.com/product-a/2524.html (2026-12-08)."
  },
  {
   "id": "godox-ldx50r",
@@ -7586,7 +8428,120 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1910,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2200,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2240,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2340,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2410,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2140,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2190,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2230,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 10000,
+    "beam_deg": null
+   },
+   {
+    "lux": 1810,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 2500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2070,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2120,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2230,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2290,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2030,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2080,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2120,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    357,
    305,
@@ -7594,9 +8549,9 @@
   ],
   "mount": "U-bracket (yoke)",
   "status": "current",
-  "source_url": "https://www.godox.com/product-a/2524.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20231031/1698744353153692.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": null,
   "color_source": {
@@ -7604,7 +8559,8 @@
     "url": "https://www.godox.com/product-a/2524.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.14; filled: photometry. Average values; 100% brightness. Other fields previously from https://www.godox.com/product-a/2524.html (2026-12-08)."
  },
  {
   "id": "godox-ldx100bi",
@@ -7618,7 +8574,78 @@
    6500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4060,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 4310,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4670,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 4900,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4540,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 3860,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 4140,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4490,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 4740,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4400,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    417,
    468,
@@ -7626,11 +8653,12 @@
   ],
   "mount": "U-bracket (yoke)",
   "status": "current",
-  "source_url": "https://www.godox.com/product-a/2524.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20231031/1698744381345721.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.13; filled: photometry. Average values; 100% brightness. Other fields previously from https://www.godox.com/product-a/2524.html (2026-12-08)."
  },
  {
   "id": "godox-ldx100r",
@@ -7644,7 +8672,120 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3540,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2500,
+    "beam_deg": null
+   },
+   {
+    "lux": 4090,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4230,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 4620,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4410,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 4300,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 4110,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 3960,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 10000,
+    "beam_deg": null
+   },
+   {
+    "lux": 3460,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 2500,
+    "beam_deg": null
+   },
+   {
+    "lux": 4020,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 4180,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 4540,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 4260,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 4160,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 3980,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 3840,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    417,
    468,
@@ -7652,9 +8793,9 @@
   ],
   "mount": "U-bracket (yoke)",
   "status": "current",
-  "source_url": "https://www.godox.com/product-a/2524.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20231218/1702885121915389.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": null,
   "color_source": {
@@ -7662,7 +8803,8 @@
     "url": "https://www.godox.com/product-a/2524.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.14; filled: photometry. Average values; 100% brightness. Other fields previously from https://www.godox.com/product-a/2524.html (2026-12-08)."
  },
  {
   "id": "godox-led170ii",
@@ -7792,18 +8934,44 @@
   "line": "Godox",
   "model": "LEDP260",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 30,
+  "cct": [
+   3300,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2050,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 3300,
+    "beam_deg": null
+   },
+   {
+    "lux": 2050,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 4500,
+    "beam_deg": null
+   },
+   {
+    "lux": 2200,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LEDP260.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_LEDP260C.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.7; filled: photometry, watts, cct. Figures are for the changeable-CCT version LEDP260C, the only one in the linked manual; 0.5 m. Other fields previously from https://www.godox.com/product-d/LEDP260.html (2026-12-08)."
  },
  {
   "id": "godox-ledp120",
@@ -7811,18 +8979,44 @@
   "line": "Godox",
   "model": "LEDP120",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 12,
+  "cct": [
+   3300,
+   5600
+  ],
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 630,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 3300,
+    "beam_deg": null
+   },
+   {
+    "lux": 580,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 4500,
+    "beam_deg": null
+   },
+   {
+    "lux": 680,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "current",
-  "source_url": "https://www.godox.com/product-d/LEDP120.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230309/1678342208102565.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.10; filled: photometry, watts, cct. Figures are for the changeable-CCT version LEDP120C, the only one in the linked manual; 0.5 m. Other fields previously from https://www.godox.com/product-d/LEDP120.html (2026-12-08)."
  },
  {
   "id": "godox-fl60",
@@ -7923,15 +9117,24 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 760,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/2387.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230524/1684907262262680.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.8; filled: photometry. Only a 0.5 m figure is given; average values, 100% brightness. Other fields previously from https://www.godox.com/product-d/2387.html (2026-12-08)."
  },
  {
   "id": "godox-ldp8bi",
@@ -7942,15 +9145,38 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 840,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 3300,
+    "beam_deg": null
+   },
+   {
+    "lux": 920,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 940,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/2387.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230524/1684907262262680.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.8; filled: photometry. Only a 0.5 m figure is given; average values, 100% brightness. Other fields previously from https://www.godox.com/product-d/2387.html (2026-12-08)."
  },
  {
   "id": "godox-ldp18d",
@@ -7961,15 +9187,24 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1700,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/2387.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230524/1684907210423822.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.8; filled: photometry. Only a 0.5 m figure is given; average values, 100% brightness. Other fields previously from https://www.godox.com/product-d/2387.html (2026-12-08)."
  },
  {
   "id": "godox-ldp18bi",
@@ -7980,15 +9215,38 @@
   "watts": null,
   "cct": null,
   "rgb": null,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1900,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2100,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2000,
+    "distance_m": 0.5,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/2387.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230524/1684907210423822.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.8; filled: photometry. Only a 0.5 m figure is given; average values, 100% brightness. Other fields previously from https://www.godox.com/product-d/2387.html (2026-12-08)."
  },
  {
   "id": "godox-ld75r",
@@ -7996,18 +9254,30 @@
   "line": "Godox",
   "model": "LD75R",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 75,
+  "cct": [
+   2500,
+   8500
+  ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 9320,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": 60
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.22; filled: photometry, watts, cct. Spec table 'Max' illuminance at 1 m in a darkroom; CCT of the maximum not stated. LD150Rs column is printed as 'D150RS'. Other fields previously from https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html (2026-12-08)."
  },
  {
   "id": "godox-ld150r",
@@ -8015,18 +9285,30 @@
   "line": "Godox",
   "model": "LD150R",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 150,
+  "cct": [
+   2500,
+   8500
+  ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 17500,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": 60
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.22; filled: photometry, watts, cct. Spec table 'Max' illuminance at 1 m in a darkroom; CCT of the maximum not stated. LD150Rs column is printed as 'D150RS'. Other fields previously from https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html (2026-12-08)."
  },
  {
   "id": "godox-ld150rs",
@@ -8034,18 +9316,30 @@
   "line": "Godox",
   "model": "LD150Rs",
   "kind": "panel",
-  "watts": null,
-  "cct": null,
+  "watts": 150,
+  "cct": [
+   2500,
+   8500
+  ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 18500,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": 60
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": "discontinued",
-  "source_url": "https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230829/1693297779505470.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.22; filled: photometry, watts, cct. Spec table 'Max' illuminance at 1 m in a darkroom; CCT of the maximum not stated. LD150Rs column is printed as 'D150RS'. Other fields previously from https://www.godox.com/product-d/LD75R-LD150R-LD150Rs.html (2026-12-08)."
  },
  {
   "id": "godox-led500l",
@@ -8340,7 +9634,15 @@
    5600
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 251,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    57,
    52,
@@ -8348,11 +9650,12 @@
   ],
   "mount": "1/4\" threads",
   "status": "current",
-  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230614/1686711759931795.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.8; filled: photometry. Above-water mode (the higher underwater boost is omitted); average values, 100% brightness. Other fields previously from https://www.godox.com/product-c/Dive-Light.html (2026-12-08)."
  },
  {
   "id": "godox-wt40d",
@@ -8366,7 +9669,15 @@
    5600
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 385,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    57,
    52,
@@ -8374,11 +9685,12 @@
   ],
   "mount": "1/4\" threads",
   "status": "current",
-  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230614/1686711759931795.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.8; filled: photometry. Above-water mode (the higher underwater boost is omitted); average values, 100% brightness. Other fields previously from https://www.godox.com/product-c/Dive-Light.html (2026-12-08)."
  },
  {
   "id": "godox-wt60d",
@@ -8392,7 +9704,15 @@
    5600
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 665,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    57,
    52,
@@ -8400,11 +9720,12 @@
   ],
   "mount": "1/4\" threads",
   "status": "current",
-  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230614/1686711759931795.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "Official Godox manual, PDF p.8; filled: photometry. Above-water mode (the higher underwater boost is omitted); average values, 100% brightness. Other fields previously from https://www.godox.com/product-c/Dive-Light.html (2026-12-08)."
  },
  {
   "id": "godox-wt25r",
@@ -8418,7 +9739,71 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": "81.9",
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 135,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 144,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 179,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 214,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 185,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 178,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 156,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 149,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    57,
    53,
@@ -8426,9 +9811,9 @@
   ],
   "mount": "1/4\" threads",
   "status": "current",
-  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230614/1686711724698753.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": null,
   "color_source": {
@@ -8436,7 +9821,8 @@
     "url": "https://www.godox.com/product-c/Dive-Light.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.12; filled: photometry. Above-water mode (the higher underwater boost is omitted); average values, 100% brightness. Other fields previously from https://www.godox.com/product-c/Dive-Light.html (2026-12-08)."
  },
  {
   "id": "godox-wt40r",
@@ -8450,7 +9836,71 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 179,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 214,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 253,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 267,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 325,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 282,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 248,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 233,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 233,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    57,
    53,
@@ -8458,9 +9908,9 @@
   ],
   "mount": "1/4\" threads",
   "status": "current",
-  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230614/1686711724698753.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": null,
   "color_source": {
@@ -8468,7 +9918,8 @@
     "url": "https://www.godox.com/product-c/Dive-Light.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.13; filled: photometry. Above-water mode (the higher underwater boost is omitted); average values, 100% brightness. Other fields previously from https://www.godox.com/product-c/Dive-Light.html (2026-12-08)."
  },
  {
   "id": "godox-wt60r",
@@ -8482,7 +9933,71 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 223,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 269,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 300,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 382,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 406,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 340,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 310,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 7500,
+    "beam_deg": null
+   },
+   {
+    "lux": 305,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 294,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    57,
    53,
@@ -8490,9 +10005,9 @@
   ],
   "mount": "1/4\" threads",
   "status": "current",
-  "source_url": "https://www.godox.com/product-c/Dive-Light.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/static/upload/file/20230614/1686711724698753.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": true,
   "gm_tint": null,
   "color_source": {
@@ -8500,7 +10015,8 @@
     "url": "https://www.godox.com/product-c/Dive-Light.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.13; filled: photometry. Above-water mode (the higher underwater boost is omitted); average values, 100% brightness. Other fields previously from https://www.godox.com/product-c/Dive-Light.html (2026-12-08)."
  },
  {
   "id": "godox-lt1",
@@ -8537,7 +10053,120 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 67,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 111,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 114,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 120,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 132,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 135,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 122,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 114,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 10000,
+    "beam_deg": null
+   },
+   {
+    "lux": 37,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 1800,
+    "beam_deg": null
+   },
+   {
+    "lux": 60,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 2800,
+    "beam_deg": null
+   },
+   {
+    "lux": 62,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 65,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 4300,
+    "beam_deg": null
+   },
+   {
+    "lux": 70,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 72,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 65,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 8500,
+    "beam_deg": null
+   },
+   {
+    "lux": 61,
+    "distance_m": 1,
+    "modifier": "diffuser",
+    "cct": 10000,
+    "beam_deg": null
+   }
+  ],
   "size_mm": [
    107,
    68,
@@ -8545,9 +10174,9 @@
   ],
   "mount": "magnetic",
   "status": "current",
-  "source_url": "https://www.godox.com/product-a/MA5R.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.godox.com/Downloads/Godox_MA5R.pdf",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
   "hsi": null,
   "gm_tint": true,
   "color_source": {
@@ -8555,7 +10184,8 @@
     "url": "https://www.godox.com/product-a/MA5R.html",
     "accessed": "2026-12-09"
    }
-  }
+  },
+  "source_note": "Official Godox manual, PDF p.39-40; filled: photometry. Fill-lamp table (selfie lamp omitted); average values. Other fields previously from https://www.godox.com/product-a/MA5R.html (2026-12-08)."
  },
  {
   "id": "godox-r1",
