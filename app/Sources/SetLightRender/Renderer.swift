@@ -63,7 +63,7 @@ public final class Renderer {
     private let device: MTLDevice
     private let queue: MTLCommandQueue
     private let scenePipelines: [MTLRenderPipelineState]   // by nets (1) and scenery (2)
-    private var textures: [URL: MTLTexture] = [:]   // ponytail: never evicted; 4 characters are ~350 MB at worst
+    private var textures: [URL: MTLTexture] = [:]   // trimmed to what is drawn after each static rebuild
     private var modelTextures: [UUID: MTLTexture] = [:]
     private let backPipeline: MTLRenderPipelineState
     private let backDepth: MTLDepthStencilState
@@ -232,7 +232,8 @@ public final class Renderer {
         let key = StaticKey(open: s.openWindows, room: shell, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden)
         if staticDraws?.key.props != c.props { propDraws = [:] }
         if staticDraws?.key.fixtures != c.fixtures { lightDraws = [:] }
-        if staticDraws?.key != key {
+        let rebuilt = staticDraws?.key != key
+        if rebuilt {
             staticDraws = (key, upload(SceneMeshes.build(static: s, c)))
             staticBuilds += 1
         }
@@ -270,6 +271,11 @@ public final class Renderer {
             draws += entry.draws
         }
         gripDraws = keptGrips
+        // ponytail: switching back reloads from disk; an LRU if that is noticed
+        if rebuilt {
+            let used = Set(draws.compactMap(\.item.maps).flatMap { [$0.albedo, $0.normal].compactMap { $0 } })
+            textures = textures.filter { used.contains($0.key) }
+        }
         let lights = Photometry.renderLights(s, c)
         let room = (s.bounce ?? true) && !s.isHidden(.room) ? s.room : nil
         let bounceKey = BounceKey(room: s.room, character: s.character, lights: s.visibleLights, fixtures: c.fixtures,

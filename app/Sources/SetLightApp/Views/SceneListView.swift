@@ -201,11 +201,21 @@ struct PeoplePropsView: View {
             List(selection: $picked) {
                 Section("Character (the scene has one)") {
                     if matches(query, "Mannequin") { Label("Mannequin", systemImage: "figure.stand").modifier(Draggable(payload: "char:")) }
-                    ForEach(model.catalog.characters.filter { matches(query, $0.name) }) { a in
-                        row("char:\(a.id)", a.name) {
-                            var m = Mannequin()
-                            m.characterId = a.id
-                            return SceneMeshes.characterItems(m, model.catalog)
+                }
+                let people = model.catalog.people.filter { matches(query, "\($0[0].name) \($0[0].person) \($0[0].group)") }
+                ForEach(["Adults", "Professions", "Children"], id: \.self) { group in
+                    let shown = people.filter { $0[0].group == group }
+                    if !shown.isEmpty {
+                        Section("Characters: \(group)") {
+                            ForEach(shown, id: \.[0].id) { outfits in
+                                let a = outfits[0]
+                                let name = a.outfit == nil ? a.name : a.person
+                                row("char:\(a.id)", outfits.count > 1 ? "\(name) (\(outfits.count) outfits)" : name) {
+                                    var m = Mannequin()
+                                    m.characterId = a.id
+                                    return SceneMeshes.characterItems(m, model.catalog)
+                                }
+                            }
                         }
                     }
                 }

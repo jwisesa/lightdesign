@@ -296,11 +296,11 @@ Same terms, fetcher and checks as the first batch above; licence page re-read.
 | scandinavian_masonry_heater | https://polyhaven.com/a/scandinavian_masonry_heater | 5 | 2460446 | 2026-12-09 |
 | throw_pillows_01 | https://polyhaven.com/a/throw_pillows_01 | 5 | 1194408 | 2026-12-09 |
 
-# Microsoft Rocketbox avatars (data/characters_src/ and data/characters_extra/, gitignored, MIT)
+# Microsoft Rocketbox avatars (data/characters_src/, data/characters/ and data/characters_extra/, gitignored, MIT)
 
 Licence read at https://github.com/microsoft/Microsoft-Rocketbox/blob/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md (MIT, Copyright (c) 2020 Microsoft). Fetched with tools_scripts/fetch_rocketbox.py at commit
 0943055db6ec570bcef9f2c8b41c9e5467c808f9; each file checked against its git blob sha1 and size (per-file urls in SOURCE.json). Page column: the FBX url;
-TGA textures sit in the sibling Textures/ folder. Chef_Female_01 was rejected (head textures are named *_color_a, the converter
+TGA textures sit in the sibling Textures/ folder. All but Police_Male_05 were later moved to data/characters/ (Police_Male_05 seated is too tall for the car-interior preset and stays in characters_extra/). Chef_Female_01 was rejected (head textures are named *_color_a, the converter
 does not match them); Sports_Female_01 was rejected (seated pose did not bake).
 
 | Asset | Page | Files | Bytes | Date |

@@ -205,6 +205,20 @@ private let data = root.appending(path: "../data").standardized
         #expect(times[15] <= 33)
     }
 
+    /// PHASE4 D4: going through characters leaves only the textures of the one shown.
+    @Test func characterTexturesAreTrimmed() throws {
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let r = try Renderer(device: device)
+        let c = Catalog.load(dataDir: data)
+        var s = try scene(c)
+        for a in c.characters.prefix(12) {
+            s.character.characterId = a.id
+            _ = try r.renderImage(s, c, view: .monitor, width: 64, height: 36)
+            let own = Set(a.materials.flatMap { [$0.albedo, $0.normal].compactMap { $0 } }).count
+            #expect(r.cachedTextureCount == own, "\(a.id)")
+        }
+    }
+
     private func spot(at p: SIMD3<Float>, toward t: SIMD3<Float>, candela: Float = 4000) -> RenderLight {
         RenderLight(id: UUID(), kind: .spot, position: p, direction: simd_normalize(t - p), candela: candela, beamDeg: 60,
                     rgb: [1, 1, 1], panelSizeM: .zero, castsShadows: true)

@@ -38,9 +38,28 @@ private let haveCharacters = FileManager.default.fileExists(atPath: dataDir.appe
         #expect(try JSONDecoder().decode(Mannequin.self, from: Data(old.utf8)).characterId == nil)
     }
 
+    /// PHASE4 D1: a shared `person` groups into one model; without it a folder is its own person.
+    @Test func outfitsGroupByPerson() throws {
+        let dir = FileManager.default.temporaryDirectory.appending(path: "people-\(UUID().uuidString)", directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        for (id, extra) in [("a", #","person":"Ana","outfit":"casual""#), ("b", #","person":"Ana","outfit":"formal""#), ("c", "")] {
+            let folder = dir.appending(path: "characters/\(id)", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try sample().write(to: folder.appending(path: "s.mesh"))
+            try Data().write(to: folder.appending(path: "t.png"))
+            let skin = id == "c" ? "" : #","skin":true"#
+            let manifest = #"{"id":"\#(id)","name":"\#(id)","source":"x","license":"CC0","height_m":1.7,"materials":[{"name":"body","albedo":"t.png","alpha":false\#(skin)}],"poses":{"standing":{"file":"s.mesh","face":[0,1.6,0],"height":1.7}}\#(extra)}"#
+            try Data(manifest.utf8).write(to: folder.appending(path: "manifest.json"))
+        }
+        let c = Catalog.load(dataDir: dir)
+        #expect(c.people.map { $0.map(\.id) } == [["a", "b"], ["c"]])
+        #expect(c.characters.map(\.person) == ["Ana", "Ana", "c"])
+        #expect(c.characters.map { $0.materials[0].skin } == [true, true, nil])
+    }
+
     @Test(.enabled(if: haveCharacters)) func heightsMatchManifest() throws {
         let c = Catalog.load(dataDir: dataDir)
-        #expect(c.characters.count == 4)
+        #expect(c.characters.count == 17)
         for a in c.characters {
             for pose in ["standing", "seated"] {
                 for scale in [1.0, 0.9] {

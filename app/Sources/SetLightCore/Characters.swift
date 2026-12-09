@@ -4,7 +4,7 @@ import simd
 
 /// Textured characters baked by tools_scripts/convert_characters.py (format documented there).
 public struct CharacterAsset: Equatable, Sendable, Identifiable {
-    public struct Material: Codable, Equatable, Sendable { public var name: String; public var albedo: String; public var normal: String?; public var alpha: Bool }
+    public struct Material: Codable, Equatable, Sendable { public var name: String; public var albedo: String; public var normal: String?; public var alpha: Bool; public var skin: Bool? }   // skin nil: by name
     public struct Pose: Codable, Equatable, Sendable {
         public var file: String; public var face: [Double]; public var seatHeight: Double?; public var height: Double
         enum CodingKeys: String, CodingKey { case file, face, seatHeight = "seat_height", height }
@@ -14,6 +14,13 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
     public var materials: [Material]
     public var poses: [String: Pose]
     public var folder: URL
+    public var person: String               // folders sharing it are outfits of one person; default: the id
+    public var outfit: String?
+
+    /// Picker section, from the Rocketbox id.
+    public var group: String {
+        id.contains("_Child_") ? "Children" : id.contains("_Adult_") || id.contains("_Party_") ? "Adults" : "Professions"
+    }
 
     public struct Group: Sendable { public var material: Int; public var mesh: Mesh }
 
@@ -22,7 +29,8 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
         var heightM: Double
         var materials: [Material]
         var poses: [String: Pose]
-        enum CodingKeys: String, CodingKey { case id, name, source, license, heightM = "height_m", materials, poses }
+        var person, outfit: String?
+        enum CodingKeys: String, CodingKey { case id, name, source, license, heightM = "height_m", materials, poses, person, outfit }
     }
 
     /// Every <dir>/<id>/manifest.json whose files all exist. A missing folder is not an issue: the mannequin is used.
@@ -42,7 +50,8 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
                     continue
                 }
                 out.append(CharacterAsset(id: m.id, name: m.name, source: m.source, license: m.license,
-                                          heightM: m.heightM, materials: m.materials, poses: m.poses, folder: folder))
+                                          heightM: m.heightM, materials: m.materials, poses: m.poses, folder: folder,
+                                          person: m.person ?? m.id, outfit: m.outfit))
             } catch {
                 issues.append(CatalogIssue(file: "characters/\(name)", message: "bad manifest: \(error)"))
             }
@@ -103,6 +112,16 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
             groups.append(Group(material: Int(table[2 * g]), mesh: mesh))
         }
         return at == data.count ? groups : nil
+    }
+}
+
+public extension Catalog {
+    /// One entry per person, each with its outfits, in folder order.
+    var people: [[CharacterAsset]] {
+        var order: [String] = []
+        let by = Dictionary(grouping: characters, by: \.person)
+        for a in characters where !order.contains(a.person) { order.append(a.person) }
+        return order.compactMap { by[$0] }
     }
 }
 

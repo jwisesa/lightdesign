@@ -108,7 +108,7 @@ Dihitung pada output penuh (dimmer diabaikan) dan lampu yang dimatikan tetap dih
 | `modifiers.json`, `stands.json`, `locations.json` | modifier dan grip, stand, preset lokasi |
 | `gear.json` | grip gear: ukuran w, h, d dan status tiap item |
 | `desqueeze/`, `cameras.json`, `lenses.json` | database kamera dan lensa |
-| `characters/` | karakter hasil konversi, tidak masuk git; tanpa ini dipakai mannequin |
+| `characters/` | 17 avatar Microsoft Rocketbox (MIT) hasil konversi, tidak masuk git; tanpa ini dipakai mannequin |
 | `props/` | furnitur Poly Haven (CC0) hasil konversi, tidak masuk git; tanpa ini dipakai kotak pengganti |
 | `fixture_photos/<id>.png` | opsional, foto sendiri untuk thumbnail katalog |
 
@@ -117,6 +117,10 @@ Skrip pengunduh dan konversi ada di `tools_scripts/`; cara menjalankannya tertul
 ## Preset lokasi dan prop
 
 Preset tambahan: Living room, Hotel room, Bar, Garage, Alley at night, Tea house, Barbershop. Beberapa preset juga memindahkan karakter agar tidak berdiri di dalam prop. Prop di plafon, dinding, atau di atas meja (kipas, lampu gantung, TV, cermin, jam) sudah diberi tinggi; ubah dengan Page Up / Page Down. Lampu hias adalah prop biasa, **bukan sumber cahaya**: tambahkan fixture untuk cahayanya. Bar tidak punya jendela dan Alley hanya punya cahaya langit malam 1 lux (ASSUMED), jadi gelap tanpa lampu. Kendaraan hanya Covered car; skuter berupa kotak pengganti. Kit mobil Kenney tidak diunduh.
+
+## Karakter
+
+Katalog "People, props" menampilkan karakter dengan thumbnail, dikelompokkan Adults, Professions, dan Children; picker "Model" di inspector memakai kelompok yang sama. Pakaian Rocketbox menyatu dengan avatarnya, jadi **tidak bisa ganti baju** pada orang yang sama: pilih avatar lain. Picker "Outfit" baru muncul bila ada beberapa folder dengan `person` yang sama di manifest; data seperti itu belum ada (paket MakeHuman tidak diunduh). Police_Male_05 ada di `data/characters_extra/` dan tidak dipakai: saat duduk tingginya tidak muat di bawah atap preset Car interior. Tekstur karakter yang tidak tampil dibuang dari memori GPU, dan dimuat lagi bila dipilih kembali.
 
 ## Scan 3D (hasil photogrammetry atau LiDAR)
 

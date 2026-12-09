@@ -68,7 +68,7 @@ public enum Equipment {
                 note: String(format: "total %.0f W, %.2f A, %.0f VA", p.watts, p.amps, p.va))
         }
         for prop in s.props ?? [] where !prop.isGear { add("Art department", c.propName(prop.asset)) }
-        if let who = s.character.asset(c) { add("Art department", "Wardrobe: \(who.name)") }
+        if let who = s.character.asset(c) { add("Art department", "Wardrobe: " + (who.outfit.map { "\(who.person), \($0)" } ?? who.name)) }
         return out
     }
 

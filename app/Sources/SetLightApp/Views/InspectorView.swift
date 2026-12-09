@@ -91,11 +91,22 @@ struct InspectorView: View {
     @ViewBuilder private var character: some View {
         TapeSection("Character") {
             let asset = model.document.character.asset(model.catalog)
+            // one row per person: the tag is the outfit in use, else the person's first
+            let people = model.catalog.people.map { outfits in outfits.first { $0.id == asset?.id } ?? outfits[0] }
             Picker("Model", selection: $model.document.character.characterId) {
                 Text("Mannequin").tag(String?.none)
-                ForEach(model.catalog.characters) { Text($0.name).tag(String?.some($0.id)) }
+                ForEach(["Adults", "Professions", "Children"], id: \.self) { group in
+                    Section(group) {
+                        ForEach(people.filter { $0.group == group }) { Text($0.outfit == nil ? $0.name : $0.person).tag(String?.some($0.id)) }
+                    }
+                }
                 if let id = model.document.character.characterId, asset == nil {
                     Text("\(id) (files missing)").tag(String?.some(id))
+                }
+            }
+            if let asset, let outfits = model.catalog.people.first(where: { $0.contains { $0.id == asset.id } }), outfits.count > 1 {
+                Picker("Outfit", selection: $model.document.character.characterId) {
+                    ForEach(outfits) { Text($0.outfit ?? $0.name).tag(String?.some($0.id)) }
                 }
             }
             if let asset {

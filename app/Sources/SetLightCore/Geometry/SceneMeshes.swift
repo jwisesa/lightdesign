@@ -328,8 +328,8 @@ public enum SceneMeshes {
             var i = item(g.mesh.transformed(by: place), .diffuse(albedo: V3(repeating: 1)), both, shadow: true, bounce: true)
             i.maps = SurfaceMaps(albedo: a.folder.appending(path: mat.albedo), normal: mat.normal.map { a.folder.appending(path: $0) },
                                  alpha: mat.alpha)
-            // ASSUMED mask: "head" materials are skin; body textures mix skin and cloth. Hair cards stay matte.
-            i.surface = mat.name.contains("head") ? .skin : mat.alpha ? .matte : .gloss(roughness: 0.6)
+            // ASSUMED mask unless the manifest says: "head" materials are skin; body textures mix skin and cloth. Hair cards stay matte.
+            i.surface = mat.skin ?? mat.name.contains("head") ? .skin : mat.alpha ? .matte : .gloss(roughness: 0.6)
             return i
         }
         if let h = a.poses[pose]?.seatHeight.map({ Float($0) * s }), h > 0 {
