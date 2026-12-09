@@ -1,0 +1,125 @@
+{
+ "_note": "Built by tools_scripts/build_color_data.py from the owner's colour-science project (read only). status: VERIFIED = formula/primaries read in the manufacturer document (see source); UNVERIFIED = not checked; PLANNING-ONLY = no public formula. Camera profile ids and names are those of the catalog.",
+ "curves": {
+  "applelog": {
+   "name": "Apple Log",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "Apple Log Profile White Paper, September 2023, Part 028-00768"
+  },
+  "bmdfilm": {
+   "name": "Blackmagic Film (Gen 4 or older)",
+   "status": "UNVERIFIED",
+   "formula": false,
+   "source": "No Blackmagic document for Gen 4 or older"
+  },
+  "bmdfilm5": {
+   "name": "Blackmagic Film Gen 5",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "Blackmagic Generation 5 Color Science, Technical Reference (May 2021); read from a copy hosted outside blackmagicdesign.com"
+  },
+  "clog": {
+   "name": "Canon Log",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "Canon white paper, Cinema EOS C300 & C500 Canon-Log Cine Optoelectronic Transfer Function (2014); original Canon Log only"
+  },
+  "clog2": {
+   "name": "Canon Log 2",
+   "status": "UNVERIFIED",
+   "formula": false,
+   "source": "Canon document not reachable; the 2014 white paper covers original Canon Log only"
+  },
+  "clog3": {
+   "name": "Canon Log 3",
+   "status": "UNVERIFIED",
+   "formula": true,
+   "source": "as Canon Log 2"
+  },
+  "dlog": {
+   "name": "DJI D-Log",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "DJI D-Log / D-Gamut white paper Rev 1.0 (2017) and Zenmuse X9 edition (2022)"
+  },
+  "dlogm": {
+   "name": "DJI D-Log M",
+   "status": "PLANNING-ONLY",
+   "formula": false,
+   "source": "DJI publishes no D-Log M curve"
+  },
+  "flog": {
+   "name": "Fujifilm F-Log",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "Fujifilm F-Log Data Sheet Ver.1.2"
+  },
+  "flog2": {
+   "name": "Fujifilm F-Log2",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "Fujifilm F-Log2 Data Sheet Ver.1.1"
+  },
+  "flog2c": {
+   "name": "Fujifilm F-Log2 C",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "Fujifilm F-Log2 C Data Sheet Ver.1.0"
+  },
+  "kinelog3": {
+   "name": "Kinefinity KineLOG3",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "Kinefinity KineLog3 Technical Specifications (24 Sep 2025, web article)"
+  },
+  "log3g10": {
+   "name": "RED Log3G10",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "RED white paper Rev C"
+  },
+  "logc3": {
+   "name": "ARRI LogC3 (EI 800)",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "ARRI Log C curve, usage in VFX (09-Mar-17)"
+  },
+  "logc4": {
+   "name": "ARRI LogC4",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "ARRI LogC4 specification (1 May 2022)"
+  },
+  "nlog": {
+   "name": "Nikon N-Log",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "Nikon N-Log specification v1.0.0"
+  },
+  "slog2": {
+   "name": "Sony S-Log2",
+   "status": "UNVERIFIED",
+   "formula": false,
+   "source": "Sony Technical Summary gives S-Log2 10-bit code values only, no formula"
+  },
+  "slog3": {
+   "name": "Sony S-Log3",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "Sony Technical Summary for S-Gamut3.Cine/S-Log3 and S-Gamut3/S-Log3"
+  },
+  "vlog": {
+   "name": "Panasonic V-Log",
+   "status": "VERIFIED",
+   "formula": true,
+   "source": "Panasonic V-Log/V-Gamut Reference Manual Rev 1.0"
+  },
+  "zlog2": {
+   "name": "Z CAM Z-Log2",
+   "status": "PLANNING-ONLY",
+   "formula": false,
+   "source": "Z CAM publishes no Z-Log2 formula"
+  }
+ }
+}

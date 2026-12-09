@@ -139,6 +139,7 @@ public struct Catalog: Sendable {
     public var modifiers: [Modifier] = []          // data/modifiers.json
     public var stands: [Stand] = []                // data/stands.json
     public var gear: [GearItem] = []               // data/gear.json
+    public var colour = ColorData()                // data/color: recording profiles, noise
 
     public init(fixtures: [FixtureSpec] = [], cameras: [CameraBody] = [], lenses: [LensSeries] = [], issues: [CatalogIssue] = []) {
         self.fixtures = fixtures
@@ -299,6 +300,7 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var environment: SkyEnvironment?
     public var power: PowerSetting?     // mains for the load plan; nil = PowerSetting()
     public var haze: Haze?              // nil = clear air
+    public var colour: ColourSetup?     // recording profile, view mode, LUT and noise of the camera; nil = Scene view
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion

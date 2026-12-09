@@ -26,6 +26,7 @@ public enum SceneFile {
         scene.environment = loose.environment
         scene.power = loose.power
         scene.haze = loose.haze
+        scene.colour = loose.colour
         for i in (scene.props ?? []).indices {
             if let s = scene.props![i].scale { scene.props![i].scale = PropInstance.scaleRange.contains(s) ? s : nil }
         }
@@ -154,6 +155,7 @@ public enum SceneFile {
         var environment: SkyEnvironment?
         var power: PowerSetting?
         var haze: Haze?
+        var colour: ColourSetup?
     }
 }
 

@@ -1,0 +1,350 @@
+{
+ "_note": "Built by tools_scripts/build_color_data.py from the owner's colour-science project (read only). status: VERIFIED = formula/primaries read in the manufacturer document (see source); UNVERIFIED = not checked; PLANNING-ONLY = no public formula. Camera profile ids and names are those of the catalog.",
+ "gamuts": {
+  "rec709": {
+   "name": "Rec.709",
+   "primaries": [
+    [
+     0.64,
+     0.33
+    ],
+    [
+     0.3,
+     0.6
+    ],
+    [
+     0.15,
+     0.06
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "rec2020": {
+   "name": "Rec.2020",
+   "primaries": [
+    [
+     0.708,
+     0.292
+    ],
+    [
+     0.17,
+     0.797
+    ],
+    [
+     0.131,
+     0.046
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "ap0": {
+   "name": "ACES AP0",
+   "primaries": [
+    [
+     0.7347,
+     0.2653
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0.0001,
+     -0.077
+    ]
+   ],
+   "white": [
+    0.32168,
+    0.33767
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "awg4": {
+   "name": "ARRI Wide Gamut 4",
+   "primaries": [
+    [
+     0.7347,
+     0.2653
+    ],
+    [
+     0.1424,
+     0.8576
+    ],
+    [
+     0.0991,
+     -0.0308
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "awg3": {
+   "name": "ARRI Wide Gamut 3",
+   "primaries": [
+    [
+     0.684,
+     0.313
+    ],
+    [
+     0.221,
+     0.848
+    ],
+    [
+     0.0861,
+     -0.102
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "rwg": {
+   "name": "REDWideGamutRGB",
+   "primaries": [
+    [
+     0.780308,
+     0.304253
+    ],
+    [
+     0.121595,
+     1.493994
+    ],
+    [
+     0.095612,
+     -0.084589
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "vgamut": {
+   "name": "Panasonic V-Gamut",
+   "primaries": [
+    [
+     0.73,
+     0.28
+    ],
+    [
+     0.165,
+     0.84
+    ],
+    [
+     0.1,
+     -0.03
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "sgamut3": {
+   "name": "S-Gamut3",
+   "primaries": [
+    [
+     0.73,
+     0.28
+    ],
+    [
+     0.14,
+     0.855
+    ],
+    [
+     0.1,
+     -0.05
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "sgcine": {
+   "name": "S-Gamut3.Cine",
+   "primaries": [
+    [
+     0.766,
+     0.275
+    ],
+    [
+     0.225,
+     0.8
+    ],
+    [
+     0.089,
+     -0.087
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "cinegamut": {
+   "name": "Canon Cinema Gamut",
+   "primaries": [
+    [
+     0.74,
+     0.27
+    ],
+    [
+     0.17,
+     1.14
+    ],
+    [
+     0.08,
+     -0.1
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "UNVERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "bmdwg5": {
+   "name": "Blackmagic Wide Gamut Gen 5",
+   "primaries": [
+    [
+     0.7177215,
+     0.3171181
+    ],
+    [
+     0.228041,
+     0.861569
+    ],
+    [
+     0.1005841,
+     -0.0820452
+    ]
+   ],
+   "white": [
+    0.312717,
+    0.3290312
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "dgamut": {
+   "name": "DJI D-Gamut",
+   "primaries": [
+    [
+     0.71,
+     0.31
+    ],
+    [
+     0.21,
+     0.88
+    ],
+    [
+     0.09,
+     -0.08
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "kinewg": {
+   "name": "Kinefinity Wide Gamut",
+   "primaries": [
+    [
+     0.7571,
+     0.2282
+    ],
+    [
+     0.2139,
+     1.148
+    ],
+    [
+     0.0536,
+     -0.2236
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "fgamut": {
+   "name": "Fujifilm F-Gamut",
+   "primaries": [
+    [
+     0.708,
+     0.292
+    ],
+    [
+     0.17,
+     0.797
+    ],
+    [
+     0.131,
+     0.046
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  },
+  "fgamutc": {
+   "name": "Fujifilm F-Gamut C",
+   "primaries": [
+    [
+     0.7347,
+     0.2653
+    ],
+    [
+     0.0263,
+     0.9737
+    ],
+    [
+     0.1173,
+     -0.0224
+    ]
+   ],
+   "white": [
+    0.3127,
+    0.329
+   ],
+   "status": "VERIFIED",
+   "source": "desqueeze color/catalog.json flag and src/color/engine.js primaries"
+  }
+ }
+}

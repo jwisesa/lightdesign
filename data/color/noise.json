@@ -1,0 +1,14 @@
+{
+ "_note": "Noise model inputs (app/Sources/SetLightCore/NoiseModel.swift). 'generic' is ASSUMED: there are no measurements behind it. Dynamic range and native ISO per camera come from data/cameras.json (previous database, confidence column: datasheet or third_party) through data/color/camera_log.json; where that is null the generic value is used and the UI says ASSUMED. 'overrides' replace the native ISO list; each has its source.",
+ "generic": {
+  "electronsPerUm2": 1500,
+  "referenceWidthPx": 1920,
+  "defaultDynamicRangeStops": 13,
+  "defaultNativeIso": 800
+ },
+ "overrides": {
+  "arri-alexa35": {"nativeIso": [800], "source": "task brief (user): Alexa 35 native EI 800. ARRI datasheet not re-checked; data/cameras.json has base_iso null"},
+  "sony-venice1": {"nativeIso": [500, 2500], "source": "task brief (user) and the colour catalog note 'Base ISO 500/2500' (desqueeze color/catalog.json)"},
+  "sony-fx3": {"nativeIso": [800, 4000], "source": "task brief (user), Cine EI values. data/cameras.json lists [800, 12800], which are ISO-mode values, third_party"}
+ }
+}

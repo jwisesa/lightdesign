@@ -1,0 +1,1347 @@
+{
+ "_note": "Built by tools_scripts/build_color_data.py from the owner's colour-science project (read only). status: VERIFIED = formula/primaries read in the manufacturer document (see source); UNVERIFIED = not checked; PLANNING-ONLY = no public formula. Camera profile ids and names are those of the catalog.",
+ "cameras": {
+  "arri-alexa35": {
+   "profiles": [
+    {
+     "id": "logc4",
+     "menu": "LogC4",
+     "curve": "logc4",
+     "gamut": "awg4",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Recorded ProRes/ARRIRAW are LogC4/AWG4; mid-gray at 28%."
+    }
+   ],
+   "legacyId": "arri-alexa-35",
+   "dynamicRangeStops": 17,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://arri.com/en/camera-systems/live-cameras/alexa-35-live/alexa-35-live"
+  },
+  "arri-alexa-mini": {
+   "profiles": [
+    {
+     "id": "logc3",
+     "menu": "Log C",
+     "curve": "logc3",
+     "gamut": "awg3",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Look-files page lists ALEXA Mini under ALF2/LogC3; Mini menu not read."
+    }
+   ],
+   "legacyId": "arri-alexa-mini",
+   "dynamicRangeStops": 14,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.arri.com/en/camera-systems/cameras/legacy-camera-systems/alexa-mini"
+  },
+  "arri-alexa-mini-lf": {
+   "profiles": [
+    {
+     "id": "logc3",
+     "menu": "Log C",
+     "curve": "logc3",
+     "gamut": "awg3",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Processing option 'Log C'; recording processing is ARRIRAW or Log C. Curve is EI dependent. Gamut AWG3 per ARRI color FAQ (earlier note)."
+    }
+   ],
+   "legacyId": "arri-alexa-mini-lf",
+   "dynamicRangeStops": null,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.arri.com/en/learn-help/learn-help-camera-system/frequently-asked-questions/alexa-mini-lf-faq"
+  },
+  "arri-alexa-lf": {
+   "profiles": [
+    {
+     "id": "logc3",
+     "menu": "Log C",
+     "curve": "logc3",
+     "gamut": "awg3",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Each MON OUT can be Log C, ARRI Look File, or ALEXA Classic 709, independently."
+    }
+   ],
+   "legacyId": "arri-alexa-lf",
+   "dynamicRangeStops": 14,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.arri.com/en/learn-help/learn-help-camera-system/frequently-asked-questions/alexa-lf-faq"
+  },
+  "arri-alexa65": {
+   "profiles": [
+    {
+     "id": "logc3",
+     "menu": "Log C",
+     "curve": "logc3",
+     "gamut": "awg3",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Look-files page lists ALEXA 65 under ALF2/LogC3 library; camera menu names not read."
+    }
+   ],
+   "legacyId": "arri-alexa-65",
+   "dynamicRangeStops": 14,
+   "nativeIso": [
+    800
+   ],
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.arrirental.com/en/cameras/digital-65-mm-cameras/alexa-65"
+  },
+  "red-v-raptor-8k-vv": {
+   "profiles": [
+    {
+     "id": "rwg-log3g10",
+     "menu": "RWG/Log3G10",
+     "curve": "log3g10",
+     "gamut": "rwg",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "REDWideGamutRGB + Log3G10; always the R3D working space under IPP2. ProRes profile bakes ISO and white balance. Monitor Look also offers RWG/Log3G10."
+    }
+   ]
+  },
+  "red-v-raptor-x-8k-vv": {
+   "profiles": [
+    {
+     "id": "rwg-log3g10",
+     "menu": "RWG/Log3G10",
+     "curve": "log3g10",
+     "gamut": "rwg",
+     "cameraDataStatus": "VERIFIED",
+     "note": "REDWideGamutRGB + Log3G10; always the R3D working space under IPP2. ProRes profile bakes ISO and white balance. Monitor Look also offers RWG/Log3G10."
+    }
+   ],
+   "legacyId": "red-v-raptor-x-8k-vv",
+   "dynamicRangeStops": 17,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://docs.red.com/955-0225/955-0225_V1.7+Rev-B+RED+PS,+V-RAPTOR+[X]+8K+VV+Operation+Guide+HTML/Content/B_TechSpecs/Specs_V-RAPTOR%20[X].htm"
+  },
+  "red-v-raptor-xl-8k-vv": {
+   "profiles": [
+    {
+     "id": "rwg-log3g10",
+     "menu": "RWG/Log3G10",
+     "curve": "log3g10",
+     "gamut": "rwg",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "REDWideGamutRGB + Log3G10; always the R3D working space under IPP2. ProRes profile bakes ISO and white balance. Monitor Look also offers RWG/Log3G10."
+    }
+   ]
+  },
+  "red-v-raptor-8k-s35": {
+   "profiles": [
+    {
+     "id": "rwg-log3g10",
+     "menu": "RWG/Log3G10",
+     "curve": "log3g10",
+     "gamut": "rwg",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "REDWideGamutRGB + Log3G10; always the R3D working space under IPP2. ProRes profile bakes ISO and white balance. Monitor Look also offers RWG/Log3G10."
+    }
+   ],
+   "legacyId": "red-v-raptor-8k-s35",
+   "dynamicRangeStops": 17,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://docs.red.com/955-0215/955-0215_V1.4_Rev-B%20RED%20PS,%20V-RAPTOR%208K%20S35%20Operation%20Guide/Content/C_TechSpecs/Specs_V-RAPTOR.htm"
+  },
+  "red-komodo-6k": {
+   "profiles": [
+    {
+     "id": "rwg-log3g10",
+     "menu": "RWG/Log3G10",
+     "curve": "log3g10",
+     "gamut": "rwg",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Spec page names IPP2; RWG/Log3G10 is the IPP2 working space (IPP2 white paper). Exact Komodo menu entries not read."
+    }
+   ],
+   "legacyId": "red-komodo-6k",
+   "dynamicRangeStops": 16,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://docs.red.com/955-0190_v1.3/955-0190_v1.3_REV-1.1_1_RED_PS_KOMODO_Operation_Guide/Content/A_TechSpecs/Specs_KOMODO_6K.htm"
+  },
+  "red-komodo-x-6k": {
+   "profiles": [
+    {
+     "id": "rwg-log3g10",
+     "menu": "RWG/Log3G10",
+     "curve": "log3g10",
+     "gamut": "rwg",
+     "cameraDataStatus": "VERIFIED",
+     "note": "REDWideGamutRGB + Log3G10; always the R3D working space under IPP2. ProRes profile bakes ISO and white balance. Monitor Look also offers RWG/Log3G10."
+    }
+   ],
+   "legacyId": "red-komodo-x",
+   "dynamicRangeStops": 16.5,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://docs.red.com/955-0219/955-0219_V2.0%20Rev-B%20RED%20PS,%20KOMODO-X%20Operation%20Guide%20HTML/Content/C_TechSpecs/Specs_KOMODO-X.htm"
+  },
+  "red-monstro-8k-vv": {
+   "profiles": [
+    {
+     "id": "rwg-log3g10",
+     "menu": "IPP2: REDWideGamutRGB / Log3G10",
+     "curve": "log3g10",
+     "gamut": "rwg",
+     "cameraDataStatus": "VERIFIED",
+     "note": "With IPP2 selected, color space and gamma are always REDWideGamutRGB and Log3G10 (RED RANGER guide, DSMC2 menu; earlier note)."
+    }
+   ],
+   "legacyId": "red-dsmc2-monstro-8k-vv",
+   "dynamicRangeStops": 17,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://docs.red.com/955-0170/DSMC2MONSTROOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_MONSTRO.htm"
+  },
+  "red-helium-8k-s35": {
+   "profiles": [
+    {
+     "id": "rwg-log3g10",
+     "menu": "IPP2: REDWideGamutRGB / Log3G10",
+     "curve": "log3g10",
+     "gamut": "rwg",
+     "cameraDataStatus": "VERIFIED",
+     "note": "With IPP2 selected, color space and gamma are always REDWideGamutRGB and Log3G10 (RED RANGER guide, DSMC2 menu; earlier note)."
+    }
+   ],
+   "legacyId": "red-dsmc2-helium-8k-s35",
+   "dynamicRangeStops": 16.5,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://docs.red.com/955-0155_v7.0/WEAPONEPICWOperationGuide/en-us/Content/A_TechSpecs/Specs_DSMC2_HELIUM.htm"
+  },
+  "red-gemini-5k-s35": {
+   "profiles": [
+    {
+     "id": "rwg-log3g10",
+     "menu": "IPP2: REDWideGamutRGB / Log3G10",
+     "curve": "log3g10",
+     "gamut": "rwg",
+     "cameraDataStatus": "VERIFIED",
+     "note": "With IPP2 selected, color space and gamma are always REDWideGamutRGB and Log3G10 (RED RANGER guide, DSMC2 menu; earlier note)."
+    }
+   ],
+   "legacyId": "red-dsmc2-gemini-5k-s35",
+   "dynamicRangeStops": 16.5,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://docs.red.com/955-0172_v7.0/DSMC2GEMINIOperationGuide/Content/A_TechSpecs/Specs_DSMC2_GEMINI.htm"
+  },
+  "kinefinity-mavo-edge-8k": {
+   "profiles": [
+    {
+     "id": "kinelog3",
+     "menu": "KineLOG3",
+     "curve": "kinelog3",
+     "gamut": "kinewg",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Only log option named on specs pages; gamut name not published on pages read. "
+    }
+   ],
+   "legacyId": "kinefinity-mavo-edge-8k",
+   "dynamicRangeStops": 14,
+   "nativeIso": [
+    640,
+    2560
+   ],
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://kinefinity.com/products/mavo-edge-8k"
+  },
+  "kinefinity-mavo-edge-6k": {
+   "profiles": [
+    {
+     "id": "kinelog3",
+     "menu": "KineLOG3",
+     "curve": "kinelog3",
+     "gamut": "kinewg",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Only log option named on specs pages; gamut name not published on pages read. "
+    }
+   ],
+   "legacyId": "kinefinity-mavo-edge-6k",
+   "dynamicRangeStops": null,
+   "nativeIso": [
+    800,
+    5120
+   ],
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://kinefinity.com/products/mavo-edge-6k"
+  },
+  "kinefinity-mavo-lf": {
+   "profiles": [
+    {
+     "id": "kinelog3",
+     "menu": "KineLOG3",
+     "curve": "kinelog3",
+     "gamut": "kinewg",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Only log option named on specs pages; gamut name not published on pages read. "
+    }
+   ],
+   "legacyId": "kinefinity-mavo-lf",
+   "dynamicRangeStops": null,
+   "nativeIso": [
+    800,
+    5120
+   ],
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://kinefinity.com/shop/mavo_lf_preorder/?lang=en"
+  },
+  "kinefinity-mavo-s35": {
+   "profiles": [
+    {
+     "id": "kinelog3",
+     "menu": "KineLOG3",
+     "curve": "kinelog3",
+     "gamut": "kinewg",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Only log option named on specs pages; gamut name not published on pages read. "
+    }
+   ]
+  },
+  "sony-venice2-86k": {
+   "profiles": [
+    {
+     "id": "cine-ei",
+     "menu": "Cine EI (S-Gamut3.Cine / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Shooting mode Cine EI, Color Gamut S-Gamut3.Cine/SLog3 (factory default per FR7 guide)"
+    },
+    {
+     "id": "cine-ei-sg3",
+     "menu": "Cine EI (S-Gamut3 / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgamut3",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Color Gamut option S-Gamut3/SLog3 (wide, covers BT.2020)"
+    }
+   ],
+   "legacyId": "sony-venice-2-8-6k",
+   "dynamicRangeStops": 16,
+   "nativeIso": [
+    800,
+    3200
+   ],
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://www.bhphotovideo.com/explora/video/hands-on-review/understanding-the-sony-venice-2"
+  },
+  "sony-venice2-6k": {
+   "profiles": [
+    {
+     "id": "cine-ei",
+     "menu": "Cine EI (S-Gamut3.Cine / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Shooting mode Cine EI, Color Gamut S-Gamut3.Cine/SLog3 (factory default per FR7 guide)"
+    },
+    {
+     "id": "cine-ei-sg3",
+     "menu": "Cine EI (S-Gamut3 / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgamut3",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Color Gamut option S-Gamut3/SLog3 (wide, covers BT.2020)"
+    }
+   ],
+   "legacyId": "sony-venice-2-6k",
+   "dynamicRangeStops": null,
+   "nativeIso": [
+    500,
+    2500
+   ],
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://www.bhphotovideo.com/explora/video/hands-on-review/understanding-the-sony-venice-2"
+  },
+  "sony-venice1": {
+   "profiles": [
+    {
+     "id": "cine-ei",
+     "menu": "Cine EI (S-Gamut3.Cine / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Shooting mode Cine EI, Color Gamut S-Gamut3.Cine/SLog3 (factory default per FR7 guide)"
+    },
+    {
+     "id": "cine-ei-sg3",
+     "menu": "Cine EI (S-Gamut3 / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgamut3",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Color Gamut option S-Gamut3/SLog3 (wide, covers BT.2020)"
+    }
+   ],
+   "legacyId": "sony-venice-original-6k",
+   "dynamicRangeStops": null,
+   "nativeIso": null,
+   "rangeConfidence": "missing",
+   "rangeSource": null
+  },
+  "sony-fx9": {
+   "profiles": [
+    {
+     "id": "cine-ei",
+     "menu": "Cine EI (S-Gamut3.Cine / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Shooting mode Cine EI, Color Gamut S-Gamut3.Cine/SLog3 (factory default per FR7 guide)"
+    },
+    {
+     "id": "cine-ei-sg3",
+     "menu": "Cine EI (S-Gamut3 / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgamut3",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Color Gamut option S-Gamut3/SLog3 (wide, covers BT.2020)"
+    }
+   ],
+   "legacyId": "sony-fx9",
+   "dynamicRangeStops": 15,
+   "nativeIso": [
+    800,
+    4000
+   ],
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://www.bhphotovideo.com/explora/video/tips-and-solutions/sony-fx6-fx3-fx9-differences"
+  },
+  "sony-fx3": {
+   "profiles": [
+    {
+     "id": "cine-ei",
+     "menu": "Cine EI (S-Gamut3.Cine / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Shooting mode Cine EI, Color Gamut S-Gamut3.Cine/SLog3 (factory default per FR7 guide)"
+    },
+    {
+     "id": "cine-ei-sg3",
+     "menu": "Cine EI (S-Gamut3 / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgamut3",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Color Gamut option S-Gamut3/SLog3 (wide, covers BT.2020)"
+    },
+    {
+     "id": "pp7",
+     "menu": "PP7 (S-Log2)",
+     "curve": "slog2",
+     "gamut": null,
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "S-Log2 gamma; color mode not stated; FX3 preset assignments not read on FX3 help guide"
+    }
+   ],
+   "legacyId": "sony-fx3",
+   "dynamicRangeStops": 15,
+   "nativeIso": [
+    800,
+    12800
+   ],
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://www.dpreview.com/products/sony/slrs/sony_fx3/specifications"
+  },
+  "sony-a7s3": {
+   "profiles": [
+    {
+     "id": "pp7",
+     "menu": "PP7 (S-Log2)",
+     "curve": "slog2",
+     "gamut": null,
+     "cameraDataStatus": "VERIFIED",
+     "note": "S-Log2 gamma; color mode not stated; not usable when firmware is Ver.4.00 or later (V)"
+    },
+    {
+     "id": "pp8",
+     "menu": "PP8 (S-Log3 / S-Gamut3.Cine)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Gamma S-Log3, Color Mode S-Gamut3.Cine; not usable when firmware is Ver.4.00 or later (V)"
+    },
+    {
+     "id": "pp9",
+     "menu": "PP9 (S-Log3 / S-Gamut3)",
+     "curve": "slog3",
+     "gamut": "sgamut3",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Gamma S-Log3, Color Mode S-Gamut3. NB colour-science treats S-Gamut3 as gamut id sgamut3; not usable when firmware is Ver.4.00 or later (V)"
+    }
+   ],
+   "legacyId": "sony-a7s-iii",
+   "dynamicRangeStops": 15,
+   "nativeIso": null,
+   "rangeConfidence": "third_party",
+   "rangeSource": "http://sonyglobal.akamaized.net/is/content/gwtvid/pdf/2020/ILCE-7SM3/brochure-ilce7sm3.pdf"
+  },
+  "sony-a7m4": {
+   "profiles": [
+    {
+     "id": "pp7",
+     "menu": "PP7 (S-Log2)",
+     "curve": "slog2",
+     "gamut": null,
+     "cameraDataStatus": "VERIFIED",
+     "note": "S-Log2 gamma; color mode not stated; a7M4 later firmware may move log to Log Shooting (not read)"
+    },
+    {
+     "id": "pp8",
+     "menu": "PP8 (S-Log3 / S-Gamut3.Cine)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Gamma S-Log3, Color Mode S-Gamut3.Cine; a7M4 later firmware may move log to Log Shooting (not read)"
+    },
+    {
+     "id": "pp9",
+     "menu": "PP9 (S-Log3 / S-Gamut3)",
+     "curve": "slog3",
+     "gamut": "sgamut3",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Gamma S-Log3, Color Mode S-Gamut3. NB colour-science treats S-Gamut3 as gamut id sgamut3; a7M4 later firmware may move log to Log Shooting (not read)"
+    }
+   ],
+   "legacyId": "sony-a7-iv",
+   "dynamicRangeStops": 15,
+   "nativeIso": null,
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://ts2.tech/en/sony-a1-ii-vs-a7r-v-vs-a7-iv-flagship-face-off/"
+  },
+  "sony-a1": {
+   "profiles": [
+    {
+     "id": "pp7",
+     "menu": "PP7 (S-Log2)",
+     "curve": "slog2",
+     "gamut": null,
+     "cameraDataStatus": "VERIFIED",
+     "note": "S-Log2 gamma; color mode not stated; Ver.2.00 or later guide"
+    },
+    {
+     "id": "pp8",
+     "menu": "PP8 (S-Log3 / S-Gamut3.Cine)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Gamma S-Log3, Color Mode S-Gamut3.Cine; Ver.2.00 or later guide"
+    },
+    {
+     "id": "pp9",
+     "menu": "PP9 (S-Log3 / S-Gamut3)",
+     "curve": "slog3",
+     "gamut": "sgamut3",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Gamma S-Log3, Color Mode S-Gamut3. NB colour-science treats S-Gamut3 as gamut id sgamut3; Ver.2.00 or later guide"
+    }
+   ]
+  },
+  "sony-a1m2": {
+   "profiles": [
+    {
+     "id": "pp7-9",
+     "menu": "PP7-PP9 (S-Log2, S-Log3/S-Gamut3.Cine, S-Log3/S-Gamut3)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Page does not describe PP7-PP9 for A1 II (gap vs A1/A7M4); Gamma options include S-Log3, Color Mode options include S-Gamut3.Cine and S-Gamut3 (V)"
+    }
+   ],
+   "legacyId": "sony-a1-ii",
+   "dynamicRangeStops": 15,
+   "nativeIso": null,
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://www.bhphotovideo.com/c/product/1861705-REG/sony_a1_ii_mirrorless_camera.html/overview"
+  },
+  "sony-fx30": {
+   "profiles": [
+    {
+     "id": "cine-ei",
+     "menu": "Cine EI (S-Gamut3.Cine / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Shooting mode Cine EI, Color Gamut S-Gamut3.Cine/SLog3 (factory default per FR7 guide)"
+    },
+    {
+     "id": "cine-ei-sg3",
+     "menu": "Cine EI (S-Gamut3 / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgamut3",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Color Gamut option S-Gamut3/SLog3 (wide, covers BT.2020)"
+    }
+   ],
+   "legacyId": "sony-fx30",
+   "dynamicRangeStops": 14,
+   "nativeIso": [
+    800,
+    2500
+   ],
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://en.wikipedia.org/wiki/Sony_FX30"
+  },
+  "canon-c70": {
+   "profiles": [
+    {
+     "id": "c2",
+     "menu": "C2: Canon Log 2",
+     "curve": "clog2",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Canon Log 2 / C.Gamut; Netflix guides: black point 95 (10-bit), full range 0-1023 in XF-AVC (C-list from search snippets of Japanese page / manualslib; V on R1/R5 II manuals only)"
+    },
+    {
+     "id": "c3",
+     "menu": "C3: Canon Log 3",
+     "curve": "clog3",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Canon Log 3 / C.Gamut; black point 128 (10-bit) (C-list from search snippets of Japanese page / manualslib; V on R1/R5 II manuals only)"
+    },
+    {
+     "id": "clog1",
+     "menu": "Canon Log (Log 1) / Cinema Gamut",
+     "curve": "clog",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Canon Log also in Netflix guide black point text; availability on C70 not read"
+    }
+   ],
+   "legacyId": "canon-eos-c70",
+   "dynamicRangeStops": 16,
+   "nativeIso": null,
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://wolfcrow.com/canon-eos-c70-vs-canon-eos-c200/"
+  },
+  "canon-c300mk3": {
+   "profiles": [
+    {
+     "id": "clog2",
+     "menu": "Canon Log 2 / C.Gamut",
+     "curve": "clog2",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Netflix guide V"
+    },
+    {
+     "id": "clog3",
+     "menu": "Canon Log 3 / C.Gamut",
+     "curve": "clog3",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Netflix guide V"
+    },
+    {
+     "id": "clog1",
+     "menu": "Canon Log / Cinema Gamut",
+     "curve": "clog",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Guide mentions Canon Log black point; menu name U"
+    }
+   ],
+   "legacyId": "canon-eos-c300-mark-iii",
+   "dynamicRangeStops": 16,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.canon-europe.com/video-cameras/eos-c300-mark-iii/specifications/"
+  },
+  "canon-c500mk2": {
+   "profiles": [
+    {
+     "id": "clog2",
+     "menu": "Canon Log 2 / C.Gamut",
+     "curve": "clog2",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Netflix guide V; 15 stops"
+    },
+    {
+     "id": "clog3",
+     "menu": "Canon Log 3 / C.Gamut",
+     "curve": "clog3",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Netflix guide V"
+    },
+    {
+     "id": "clog1",
+     "menu": "Canon Log / Cinema Gamut",
+     "curve": "clog",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": ""
+    }
+   ],
+   "legacyId": "canon-eos-c500-mark-ii",
+   "dynamicRangeStops": 15,
+   "nativeIso": [
+    800
+   ],
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://downloads.canon.com/cinemaeos/C500_Mark_II_Datasheet_web.pdf"
+  },
+  "canon-c80": {
+   "profiles": [
+    {
+     "id": "c2",
+     "menu": "C2: Canon Log 2",
+     "curve": "clog2",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Canon Log 2 / C.Gamut; Netflix guides: black point 95 (10-bit), full range 0-1023 in XF-AVC (C80 manual not read); preset name read in Netflix guide as \"C2: Canon Log 2\""
+    },
+    {
+     "id": "c3",
+     "menu": "C3: Canon Log 3",
+     "curve": "clog3",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Canon Log 3 / C.Gamut; black point 128 (10-bit) (C80 manual not read); preset name read in Netflix guide as \"C3: Canon Log 3\""
+    }
+   ],
+   "legacyId": "canon-eos-c80",
+   "dynamicRangeStops": 16,
+   "nativeIso": [
+    800,
+    3200,
+    12800
+   ],
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://www.newsshooter.com/2024/09/09/canon-eos-c80-6k-full-frame-sdi/"
+  },
+  "canon-c400": {
+   "profiles": [
+    {
+     "id": "c2",
+     "menu": "C2: Canon Log 2",
+     "curve": "clog2",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Canon Log 2 / C.Gamut; Netflix guides: black point 95 (10-bit), full range 0-1023 in XF-AVC (C400 manual not read); preset name read in Netflix guide as \"C2: Canon Log 2\""
+    },
+    {
+     "id": "c3",
+     "menu": "C3: Canon Log 3",
+     "curve": "clog3",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Canon Log 3 / C.Gamut; black point 128 (10-bit) (C400 manual not read); preset name read in Netflix guide as \"C3: Canon Log 3\""
+    }
+   ],
+   "legacyId": "canon-eos-c400",
+   "dynamicRangeStops": 16,
+   "nativeIso": [
+    800,
+    3200,
+    12800
+   ],
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://www.newsshooter.com/2024/09/09/canon-eos-c80-6k-full-frame-sdi/"
+  },
+  "canon-r5c": {
+   "profiles": [
+    {
+     "id": "c2",
+     "menu": "C2: Canon Log 2",
+     "curve": "clog2",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Canon Log 2 / C.Gamut; Netflix guides: black point 95 (10-bit), full range 0-1023 in XF-AVC (R5 C manual pages 403; Custom Picture list presumed like R5 II/R1)"
+    },
+    {
+     "id": "c3",
+     "menu": "C3: Canon Log 3",
+     "curve": "clog3",
+     "gamut": "cinegamut",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Canon Log 3 / C.Gamut; black point 128 (10-bit) (R5 C manual pages 403; Custom Picture list presumed like R5 II/R1)"
+    }
+   ],
+   "legacyId": "canon-eos-r5-c",
+   "dynamicRangeStops": null,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.canon.co.uk/cameras/eos-r5c/specifications/"
+  },
+  "bmd-pocket-6k-pro": {
+   "profiles": [
+    {
+     "id": "film-gen5",
+     "menu": "Blackmagic Design Film (Gen 5)",
+     "curve": "bmdfilm5",
+     "gamut": "bmdwg5",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Dynamic range 'Film'; Gen 5 curve/gamut names from forum and prior notes, not read on a manufacturer manual."
+    }
+   ],
+   "legacyId": "blackmagic-pocket-cinema-camera-6k-pro",
+   "dynamicRangeStops": 13,
+   "nativeIso": [
+    400,
+    3200
+   ],
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs"
+  },
+  "bmd-pocket-6k-g2": {
+   "profiles": [
+    {
+     "id": "film-gen5",
+     "menu": "Blackmagic Design Film (Gen 5)",
+     "curve": "bmdfilm5",
+     "gamut": "bmdwg5",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Dynamic range 'Film'; Gen 5 curve/gamut names from forum and prior notes, not read on a manufacturer manual."
+    }
+   ],
+   "legacyId": "blackmagic-pocket-cinema-camera-6k-g2",
+   "dynamicRangeStops": 13,
+   "nativeIso": [
+    400,
+    3200
+   ],
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs"
+  },
+  "bmd-pocket-4k": {
+   "profiles": [
+    {
+     "id": "film-gen5",
+     "menu": "Blackmagic Design Film (Gen 5)",
+     "curve": "bmdfilm5",
+     "gamut": "bmdwg5",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Dynamic range 'Film'; Gen 5 curve/gamut names from forum and prior notes, not read on a manufacturer manual. Shipped Gen 4, later firmware Gen 5."
+    },
+    {
+     "id": "film-gen4",
+     "menu": "Blackmagic Design Film (Gen 4)",
+     "curve": "bmdfilm",
+     "gamut": "bmdwg5",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Gen 4 on early firmware; gamut id: closest is bmdwg5 (BMD Wide Gamut) - unverified."
+    }
+   ],
+   "legacyId": "blackmagic-pocket-cinema-camera-4k",
+   "dynamicRangeStops": 13,
+   "nativeIso": [
+    400,
+    3200
+   ],
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs"
+  },
+  "bmd-cinema-6k-ff": {
+   "profiles": [
+    {
+     "id": "film-gen5",
+     "menu": "Blackmagic Design Film (Gen 5)",
+     "curve": "bmdfilm5",
+     "gamut": "bmdwg5",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Dynamic range 'Film'; Gen 5 curve/gamut names from forum and prior notes, not read on a manufacturer manual."
+    }
+   ],
+   "legacyId": "blackmagic-cinema-camera-6k",
+   "dynamicRangeStops": 13,
+   "nativeIso": [
+    400,
+    3200
+   ],
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.blackmagicdesign.com/products/blackmagiccinemacamera/techspecs"
+  },
+  "bmd-pyxis-6k": {
+   "profiles": [
+    {
+     "id": "film-gen5",
+     "menu": "Blackmagic Design Film (Gen 5)",
+     "curve": "bmdfilm5",
+     "gamut": "bmdwg5",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Dynamic range 'Film'; Gen 5 curve/gamut names from forum and prior notes, not read on a manufacturer manual."
+    }
+   ],
+   "legacyId": "blackmagic-pyxis-6k-pl",
+   "dynamicRangeStops": 13,
+   "nativeIso": [
+    400,
+    3200
+   ],
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs"
+  },
+  "bmd-ursa-cine-12k-lf": {
+   "profiles": [
+    {
+     "id": "film-gen5",
+     "menu": "Blackmagic Design Film (Gen 5)",
+     "curve": "bmdfilm5",
+     "gamut": "bmdwg5",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Dynamic range 'Film'; Gen 5 curve/gamut names from forum and prior notes, not read on a manufacturer manual."
+    }
+   ],
+   "legacyId": "blackmagic-ursa-cine-12k-lf",
+   "dynamicRangeStops": 16,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs"
+  },
+  "nikon-z9": {
+   "profiles": [
+    {
+     "id": "nlog",
+     "menu": "N-Log",
+     "curve": "nlog",
+     "gamut": "rec2020",
+     "cameraDataStatus": "VERIFIED",
+     "note": "BT.2020 gamut; available with N-RAW, ProRes RAW HQ, ProRes 422 HQ, H.265 10-bit."
+    }
+   ],
+   "legacyId": "nikon-z9",
+   "dynamicRangeStops": null,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_9/"
+  },
+  "nikon-z8": {
+   "profiles": [
+    {
+     "id": "nlog",
+     "menu": "N-Log",
+     "curve": "nlog",
+     "gamut": "rec2020",
+     "cameraDataStatus": "VERIFIED",
+     "note": "BT.2020 gamut; available with N-RAW, ProRes RAW HQ, ProRes 422 HQ, H.265 10-bit."
+    }
+   ],
+   "legacyId": "nikon-z8",
+   "dynamicRangeStops": null,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_8/"
+  },
+  "nikon-z6iii": {
+   "profiles": [
+    {
+     "id": "nlog",
+     "menu": "N-Log",
+     "curve": "nlog",
+     "gamut": "rec2020",
+     "cameraDataStatus": "VERIFIED",
+     "note": "BT.2020 gamut; available with N-RAW, ProRes RAW HQ, ProRes 422 HQ, H.265 10-bit."
+    }
+   ],
+   "legacyId": "nikon-z6iii",
+   "dynamicRangeStops": null,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://imaging.nikon.com/imaging/lineup/mirrorless/z6_3/"
+  },
+  "nikon-zr": {
+   "profiles": [
+    {
+     "id": "nlog",
+     "menu": "N-Log",
+     "curve": "nlog",
+     "gamut": "rec2020",
+     "cameraDataStatus": "VERIFIED",
+     "note": "BT.2020 gamut; available with N-RAW, ProRes RAW HQ, ProRes 422 HQ, H.265 10-bit."
+    },
+    {
+     "id": "log3g10",
+     "menu": "Log3G10",
+     "curve": "log3g10",
+     "gamut": "rwg",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Fixed tone mode for R3D NE; REDWideGamutRGB."
+    }
+   ],
+   "legacyId": "nikon-zr",
+   "dynamicRangeStops": 15,
+   "nativeIso": [
+    800,
+    6400
+   ],
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://imaging.nikon.com/imaging/lineup/z_cinema/z_r/"
+  },
+  "nikon-zf": {
+   "profiles": [
+    {
+     "id": "nlog",
+     "menu": "N-Log",
+     "curve": "nlog",
+     "gamut": "rec2020",
+     "cameraDataStatus": "VERIFIED",
+     "note": "BT.2020 gamut; available with N-RAW, ProRes RAW HQ, ProRes 422 HQ, H.265 10-bit."
+    }
+   ]
+  },
+  "fujifilm-gfx100-ii": {
+   "profiles": [
+    {
+     "id": "flog",
+     "menu": "F-Log",
+     "curve": "flog",
+     "gamut": "rec2020",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "ISO min differs per model (see src)."
+    },
+    {
+     "id": "flog2",
+     "menu": "F-Log2",
+     "curve": "flog2",
+     "gamut": "rec2020",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "F-Log2 gamut = BT.2020 per Fujifilm F-Log2 Data Sheet (prior notes)."
+    },
+    {
+     "id": "flog2c",
+     "menu": "F-Log2 C",
+     "curve": "flog2c",
+     "gamut": "fgamutc",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Menu label 'FLog2C' in manual glyph text; widest gamut of the three."
+    }
+   ],
+   "legacyId": "fujifilm-gfx100-ii",
+   "dynamicRangeStops": 14,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.fujifilm-x.com/en-us/products/cameras/gfx100-ii/"
+  },
+  "fujifilm-x-h2s": {
+   "profiles": [
+    {
+     "id": "flog",
+     "menu": "F-Log",
+     "curve": "flog",
+     "gamut": "rec2020",
+     "cameraDataStatus": "VERIFIED",
+     "note": "ISO min differs per model (see src)."
+    },
+    {
+     "id": "flog2",
+     "menu": "F-Log2",
+     "curve": "flog2",
+     "gamut": "rec2020",
+     "cameraDataStatus": "VERIFIED",
+     "note": "F-Log2 gamut = BT.2020 per Fujifilm F-Log2 Data Sheet (prior notes)."
+    },
+    {
+     "id": "flog2c",
+     "menu": "F-Log2 C",
+     "curve": "flog2c",
+     "gamut": "fgamutc",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Menu label 'FLog2C' in manual glyph text; widest gamut of the three."
+    }
+   ],
+   "legacyId": "fujifilm-x-h2s",
+   "dynamicRangeStops": 14,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.fujifilm-x.com/en-us/products/cameras/x-h2s/"
+  },
+  "fujifilm-x-h2": {
+   "profiles": [
+    {
+     "id": "flog",
+     "menu": "F-Log",
+     "curve": "flog",
+     "gamut": "rec2020",
+     "cameraDataStatus": "VERIFIED",
+     "note": "ISO min differs per model (see src)."
+    },
+    {
+     "id": "flog2",
+     "menu": "F-Log2",
+     "curve": "flog2",
+     "gamut": "rec2020",
+     "cameraDataStatus": "VERIFIED",
+     "note": "F-Log2 gamut = BT.2020 per Fujifilm F-Log2 Data Sheet (prior notes)."
+    },
+    {
+     "id": "flog2c",
+     "menu": "F-Log2 C",
+     "curve": "flog2c",
+     "gamut": "fgamutc",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Menu label 'FLog2C' in manual glyph text; widest gamut of the three."
+    }
+   ],
+   "legacyId": "fujifilm-x-h2",
+   "dynamicRangeStops": 13,
+   "nativeIso": null,
+   "rangeConfidence": "datasheet",
+   "rangeSource": "https://www.fujifilm-x.com/en-us/products/cameras/x-h2/"
+  },
+  "fujifilm-x-s20": {
+   "profiles": [
+    {
+     "id": "flog",
+     "menu": "F-Log",
+     "curve": "flog",
+     "gamut": "rec2020",
+     "cameraDataStatus": "VERIFIED",
+     "note": "ISO min differs per model (see src)."
+    },
+    {
+     "id": "flog2",
+     "menu": "F-Log2",
+     "curve": "flog2",
+     "gamut": "rec2020",
+     "cameraDataStatus": "VERIFIED",
+     "note": "F-Log2 gamut = BT.2020 per Fujifilm F-Log2 Data Sheet (prior notes)."
+    }
+   ]
+  },
+  "sony-fx6": {
+   "profiles": [
+    {
+     "id": "cine-ei",
+     "menu": "Cine EI (S-Gamut3.Cine / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Shooting mode Cine EI, Color Gamut S-Gamut3.Cine/SLog3 (factory default per FR7 guide)"
+    },
+    {
+     "id": "cine-ei-sg3",
+     "menu": "Cine EI (S-Gamut3 / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgamut3",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Color Gamut option S-Gamut3/SLog3 (wide, covers BT.2020)"
+    }
+   ],
+   "legacyId": "sony-fx6",
+   "dynamicRangeStops": 15,
+   "nativeIso": [
+    800,
+    12800
+   ],
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://en.wikipedia.org/wiki/Sony_FX6"
+  },
+  "sony-burano": {
+   "profiles": [
+    {
+     "id": "cine-ei",
+     "menu": "Cine EI (S-Gamut3.Cine / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgcine",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Shooting mode Cine EI, Color Gamut S-Gamut3.Cine/SLog3 (factory default per FR7 guide)"
+    },
+    {
+     "id": "cine-ei-sg3",
+     "menu": "Cine EI (S-Gamut3 / S-Log3)",
+     "curve": "slog3",
+     "gamut": "sgamut3",
+     "cameraDataStatus": "VERIFIED",
+     "note": "Color Gamut option S-Gamut3/SLog3 (wide, covers BT.2020)"
+    }
+   ],
+   "legacyId": "sony-burano",
+   "dynamicRangeStops": 16,
+   "nativeIso": [
+    800,
+    3200
+   ],
+   "rangeConfidence": "third_party",
+   "rangeSource": "https://www.newsshooter.com/2023/09/12/sony-burano-8k-variable-electronic-nd-af-ibis-for-25000-usd/"
+  },
+  "arricam-lt": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "arricam-st": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "arri-435": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "arri-416": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "arri-16sr3": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "arri-765": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "panavision-millennium-xl2": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "panavision-platinum": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "panavision-system-65": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "aaton-penelope": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "aaton-a-minima": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "moviecam-compact": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "bolex-h16": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "imax-msm-9802": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  },
+  "vistavision-generic": {
+   "profiles": [
+    {
+     "id": "film-scan-cineon",
+     "menu": "Film scan: Cineon log",
+     "curve": "cineon",
+     "gamut": "rec709",
+     "cameraDataStatus": "UNVERIFIED",
+     "note": "Planning only. The scanner, the film stock and the scan LUT decide the real color. ColorPipe uses the Cineon curve and assumes Rec.709 primaries; neither was checked against a Kodak document."
+    }
+   ]
+  }
+ },
+ "withoutLogData": []
+}

@@ -361,3 +361,5 @@ Not obtained (refused, nothing downloaded):
 - Kenney Car Kit: https://kenney.nl/assets/car-kit loads and states CC0, but https://kenney.nl/download-link/<id>
   (the link its "Continue without donating" button requests) answered HTTP 403 to a script. 2026-12-09.
 - https://extensions.blender.org/add-ons/mpfb/ answered HTTP 403; MPFB was taken from the MakeHuman server instead.
+
+Colour pipeline: nothing downloaded; data/color/ is derived from the local read-only colour-science project by tools_scripts/build_color_data.py (no ACES code ported).
