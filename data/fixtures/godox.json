@@ -9829,7 +9829,7 @@
   "rgb": true,
   "photometry": [
    {
-    "lux": "81.9",
+    "lux": 81.9,
     "distance_m": 1,
     "modifier": null,
     "cct": 1800,
