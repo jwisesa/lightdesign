@@ -23,7 +23,7 @@ Tes: `swift test -c release`. Tes render butuh GPU Metal dan menulis gambar ke `
 - **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers" untuk modifier, gel, dan grip; "People, props" untuk karakter dan furnitur. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture, grip, karakter, dan prop bisa diseret ke third eye. "Simulated only" menyembunyikan item yang belum disimulasikan.
 - **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini. E: pan dan tilt lampu atau kamera. "Light meter": lux, foot-candle, T-stop di wajah atau titik yang diklik, tombol middle grey (C = 250, ASSUMED), dan rasio key:fill (key = sumber langsung terkuat di titik itu). "Swap fixture" di inspector mengganti jenis lampu.
 - **Monitor:** gambar dari kamera film. Bisa di dock, float, disembunyikan, atau ditukar dengan third eye.
-- **Light schedule (dock bawah):** dimmer, CCT, tinggi, lux, dan label dasar angka tiap lampu. Ikon mata mematikan atau menyalakan lampu.
+- **Light schedule (dock bawah):** dimmer, CCT, tinggi, lux, watt, ampere, nomor sirkuit, dan label dasar angka tiap lampu. Ikon mata mematikan atau menyalakan lampu.
 - **Waveform dan readout:** waveform luminance, fokus, depth of field, perkiraan T-stop di wajah, dan lux tiap lampu. Light schedule mengarahkan dome meter ke lampu, readout mengarahkannya ke kamera, jadi angkanya berbeda.
 - **Timeline:** keyframe kamera dan karakter.
 - **Inspector (kanan):** parameter objek yang dipilih, termasuk sumber data dan slate.
@@ -38,6 +38,7 @@ Shortcut tanpa Command tidak berlaku saat sedang mengetik di kolom teks.
 | ⌘S / ⇧⌘S | Simpan / simpan sebagai |
 | ⇧⌘I | Import model |
 | ⇧⌘E / ⌥⌘E | Export floor plan / still |
+| ⇧⌘L | Export daftar alat (CSV) |
 | ⌘Z / ⇧⌘Z | Undo / redo |
 | ⌘1 / ⌘2 | Fokus ke monitor / third eye |
 | ⌥⌘X | Tukar monitor dan third eye |
@@ -80,8 +81,18 @@ Monitor (kamera film, bisa di-undo): seret untuk pan/tilt (0,1° per poin); ⌥-
 - **Scene:** file JSON. Tidak ada autosave.
 - **Import model:** GLB, glTF, OBJ, USDZ, USD, USDA, USDC, PLY (ASCII atau binary little endian), lewat ⇧⌘I atau seret file ke third eye. File maksimal 1 GB. Sampai 500.000 segitiga dipakai apa adanya; 500.000 sampai 5 juta disederhanakan otomatis bila tanpa tekstur, dan ditolak bila bertekstur; di atas 5 juta ditolak. Point cloud dan Gaussian splat ditolak; FBX, LAS, E57, SPZ tidak didukung. Scene hanya menyimpan path absolut file, jadi file yang dipindah tidak ditemukan. Yang dibaca: geometri, warna dasar, tekstur warna dasar (sisi maksimal 4096, total 256 MB di GPU), dan warna per vertex.
 - **Still:** PNG lebar 1920 dengan slate.
-- **Floor plan:** PDF, SVG, atau PNG, dengan light schedule.
-- **Tanpa jendela:** jalankan `.build/release/SetLightApp` dengan `--render scene.json` dan `--out gambar.png`, `--still still.png`, atau `--plan denah.pdf`. Opsi lain: `--view monitor|thirdEye`, `--size 1920x1080`, `--location <id>`, `--frames 0-119` (butuh animasi, `--out` menjadi folder), `--data <folder>`. `--write-default-scene scene.json` menulis scene bawaan.
+- **Floor plan:** PDF, SVG, atau PNG, dengan light schedule, satu baris daya, dan halaman "Equipment and power" (PNG hanya halaman pertama).
+- **Daftar alat:** File > Export Equipment List… (⇧⌘L) menulis CSV (RFC 4180, UTF-8): kamera, lampu, modifier dan gel, stand, grip, expendable, daya per sirkuit, dan art department.
+- **Tanpa jendela:** jalankan `.build/release/SetLightApp` dengan `--render scene.json` dan `--out gambar.png`, `--still still.png`, `--plan denah.pdf`, atau `--equipment alat.csv`. Opsi lain: `--view monitor|thirdEye`, `--size 1920x1080`, `--location <id>`, `--frames 0-119` (butuh animasi, `--out` menjadi folder), `--data <folder>`. `--write-default-scene scene.json` menulis scene bawaan.
+
+## Daya
+
+Dihitung pada output penuh (dimmer diabaikan) dan lampu yang dimatikan tetap dihitung. Tombol "Power…" di light schedule: tegangan (default 220 V), ampere sirkuit (16 A), power factor (0,9), batas beban (0,8), dan daya terpasang lokasi dalam VA (0 = tidak dicek). Selain tegangan dan daya lokasi yang Anda isi, semua default itu ASSUMED; PUIL 2011 belum dicek.
+
+- Watt dari data fixture (rated atau maksimum, sesuai sumbernya). Tanpa watt berarti MISSING: tidak ditebak dan tidak dihitung, dan UI menyebut jumlahnya.
+- Sirkuit diisi berurutan mengelilingi pusat ruangan, jadi lampu bertetangga berbagi sirkuit. Jumlah sirkuit tidak selalu paling hemat (maksimal dua kali optimum). Lampu yang melebihi satu sirkuit ditandai.
+- Di daftar alat, jumlah sandbag (1 per stand, 2 per boom) dan stinger (1 per lampu) ASSUMED.
+- Ini perkiraan untuk perencanaan, bukan perhitungan instalasi listrik.
 
 ## Folder data (`data/`)
 

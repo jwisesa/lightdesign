@@ -139,7 +139,8 @@ private extension View {
 
 struct LightSchedule: View {
     let model: AppModel
-    private static let widths = [58.0, 62, 56, 76, 72]
+    private static let widths = [58.0, 62, 56, 76, 44, 44, 50, 72]
+    @State private var showPower = false
 
     var body: some View {
         let rows = FloorPlan.schedule(model.panelDocument, model.catalog, includeHidden: true)
@@ -158,20 +159,37 @@ struct LightSchedule: View {
                     ScrollView([.horizontal, .vertical]) {
                         VStack(spacing: 0) {
                             line(eye: Color.clear, name: label("Light"),
-                                 cells: ["Dimmer %", "CCT K", "Height m", "Lux to light", "Basis"].map { AnyView(label($0)) })
+                                 cells: ["Dimmer %", "CCT K", "Height m", "Lux to light", "W", "A", "Circuit", "Basis"].map { AnyView(label($0)) })
                                 .foregroundStyle(.secondary)
                                 .help("Lux to light: at the face, meter dome pointed at that light, occlusion not considered. The monitor readout holds the dome toward the camera, so its numbers differ.")
                             ForEach(rows, id: \.id) { row($0) }
                         }
-                        .frame(width: max(geo.size.width, 500))
+                        .frame(width: max(geo.size.width, 660))
                         .frame(minHeight: geo.size.height, alignment: .top)
                     }
                 }
+                footer
             }
         }
         .background(Theme.panel)
         .overlay(alignment: .top) { Theme.edge.frame(height: 1) }
         .environment(model)   // for ScrubField's one-drag-one-undo
+    }
+
+    private var footer: some View {
+        let plan = Power.plan(model.panelDocument, model.catalog)
+        return HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(plan.summary).foregroundStyle(.secondary).help("At full output, switched-off lights included. \(Power.wattsHelp)")
+                ForEach([plan.missingWarning, plan.supplyWarning].compactMap { $0 }, id: \.self) { Text($0).foregroundStyle(Theme.assumed) }
+                if plan.circuits.contains(where: \.exceeds) { Text("A light exceeds one circuit").foregroundStyle(Theme.assumed) }
+            }
+            .font(.caption).monospacedDigit()
+            Spacer()
+            Button("Power…") { showPower = true }.controlSize(.small)
+                .popover(isPresented: $showPower) { PowerForm(model: model) }
+        }
+        .padding(.horizontal, 12).padding(.bottom, 6)
     }
 
     private func label(_ s: String) -> some View { Text(s.uppercased()).font(Theme.label(11)) }
@@ -197,6 +215,9 @@ struct LightSchedule: View {
                     field(light, "CCT", 1, { Photometry.cct($0, fixture) }, { $0.cctK = $1 }, Photometry.cctRange(fixture), 100, 0),
                     field(light, "head height", 2, { $0.position.y }, { $0.position.y = $1 }, 0...20, 0.05, 2),
                     AnyView(Text(on ? r.lux : "off")),
+                    AnyView(Text(r.watts).help(Power.wattsHelp)),
+                    AnyView(Text(r.amps)),
+                    AnyView(Text(r.circuit)),
                     AnyView(Text(r.basis).font(Theme.label(12)).foregroundStyle(flag ?? (selected ? Theme.tapeInk : .secondary))),
                  ])
                 .foregroundStyle(selected ? Theme.tapeInk : on ? Color.primary : .secondary)
@@ -227,6 +248,46 @@ struct LightSchedule: View {
         .font(.callout).monospacedDigit()
         .padding(.horizontal, 12)
         .frame(height: 26)
+    }
+}
+
+/// The location's mains. Back at the defaults, nothing is written to the scene.
+private struct PowerForm: View {
+    let model: AppModel
+
+    private func value(_ path: WritableKeyPath<PowerSetting, Double>) -> Binding<Double> {
+        Binding(get: { (model.document.power ?? PowerSetting())[keyPath: path] }, set: { v in set { $0[keyPath: path] = v } })
+    }
+    private func set(_ change: (inout PowerSetting) -> Void) {
+        var p = model.document.power ?? PowerSetting()
+        change(&p)
+        model.document.power = p == PowerSetting() ? nil : p
+    }
+    private func row(_ title: String, _ v: Binding<Double>, _ choices: [Double], _ range: ClosedRange<Double>, _ step: Double, _ digits: Int) -> some View {
+        LabeledContent(title) {
+            HStack {
+                if !choices.isEmpty {
+                    Picker(title, selection: v) {
+                        ForEach(Set(choices + [v.wrappedValue]).sorted(), id: \.self) { Text(num($0, 0)).tag($0) }
+                    }
+                    .labelsHidden().fixedSize()
+                }
+                ScrubField(title: title, value: v, range: range, step: step, digits: digits, width: 70)
+            }
+        }
+    }
+
+    var body: some View {
+        Form {
+            row("Volts", value(\.volts), [220, 230, 240, 120, 100], 90...480, 1, 0)
+            row("Circuit A", value(\.circuitAmps), [6, 10, 13, 16, 20, 32], 1...400, 1, 0)
+            row("Power factor (ASSUMED)", value(\.powerFactor), [], 0.5...1, 0.01, 2)
+            row("Load factor (ASSUMED)", value(\.loadFactor), [], 0.5...1, 0.01, 2)
+            row("Supply VA (0 = not checked)", Binding(get: { model.document.power?.supplyVA ?? 0 },
+                                                      set: { v in set { $0.supplyVA = v > 0 ? v : nil } }), [], 0...1e7, 100, 0)
+        }
+        .padding(12).frame(width: 320)
+        .environment(model)
     }
 }
 

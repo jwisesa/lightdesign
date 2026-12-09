@@ -23,7 +23,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -57,8 +57,11 @@ enum Headless {
         if let plan = options["--plan"] {
             let title = URL(fileURLWithPath: scenePath).lastPathComponent
             try PlanExport.write(FloorPlan(scene, catalog, title: title), to: URL(fileURLWithPath: plan))
-            if options["--out"] == nil && options["--still"] == nil { return }
         }
+        if let path = options["--equipment"] {
+            try Data(Equipment.csv(scene, catalog).utf8).write(to: URL(fileURLWithPath: path), options: .atomic)
+        }
+        if options["--plan"] != nil || options["--equipment"] != nil, options["--out"] == nil, options["--still"] == nil { return }
         guard let view = ViewKind(rawValue: options["--view"] ?? "monitor") else {
             throw Failure(description: "--view must be monitor or thirdEye")
         }

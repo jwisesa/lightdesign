@@ -74,6 +74,7 @@ private let data = root.appending(path: "../data").standardized
         r.gizmos = Gizmos(camera: false, lights: [])
         try ImageExport.writePNG(r.renderImage(s, c, view: .thirdEye, width: 1280, height: 720), to: root.appending(path: "renders/stands.png"))
         try PlanExport.write(FloorPlan(s, c), to: root.appending(path: "renders/plan_grip.png"))
+        try PlanExport.write(FloorPlan(s, c), to: root.appending(path: "renders/plan_grip.pdf"))
     }
 
     private func spot(at p: SIMD3<Float>, toward t: SIMD3<Float>, candela: Float = 4000) -> RenderLight {

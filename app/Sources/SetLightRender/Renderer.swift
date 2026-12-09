@@ -419,7 +419,7 @@ public final class Renderer {
         nonisolated(unsafe) var loaded = [MTLTexture?](repeating: nil, count: missing.count)
         loaded.withUnsafeMutableBufferPointer { buffer in
             nonisolated(unsafe) let out = buffer   // each iteration writes its own element
-            nonisolated(unsafe) let device = device
+            let device = device
             DispatchQueue.concurrentPerform(iterations: missing.count) { i in
                 out[i] = Self.load(missing[i].url, srgb: missing[i].srgb, device: device)
             }

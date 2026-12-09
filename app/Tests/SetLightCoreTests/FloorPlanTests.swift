@@ -35,7 +35,7 @@ private final class Ids: NSObject, XMLParserDelegate {
     #expect(svg.contains("A&amp;B &lt;key&gt;") && !svg.contains("<key>"))
     let provider = try #require(CGDataProvider(data: PlanWriters.pdf(plan) as CFData))
     let pdf = try #require(CGPDFDocument(provider))
-    #expect(pdf.numberOfPages == 1)
+    #expect(pdf.numberOfPages == 2)   // the plan and "Equipment and power"
     #expect(pdf.page(at: 1)?.getBoxRect(.mediaBox).size == CGSize(width: 842, height: 595))
 }
 
@@ -58,7 +58,7 @@ private final class Ids: NSObject, XMLParserDelegate {
 @Test func longSchedulePaginates() {
     var s = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: ""))
     s.lights = (0..<30).map { LightInstance(fixtureId: "none", name: "L\($0)", position: [0, 2, 0]) }
-    #expect(FloorPlan(s, catalog).pages.count == 3)
+    #expect(FloorPlan(s, catalog).pages.count == 4)   // plan, two schedule pages, equipment
 }
 
 @Test func switchingLocationKeepsLightsInside() throws {

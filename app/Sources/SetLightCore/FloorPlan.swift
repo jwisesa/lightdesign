@@ -16,6 +16,7 @@ public struct FloorPlan: Sendable {
     public struct Row: Equatable, Sendable {
         public var id: UUID
         public var name, fixture, modifiers, cct, dimmer, height, distance, lux, basis: String
+        public var watts = "—", amps = "—", circuit = "—"   // not in `cells`: the plan's light table is unchanged
         var cells: [String] { [name, fixture, modifiers, cct, dimmer, height, distance, lux, basis] }
     }
     public let size = CGSize(width: 842, height: 595)
@@ -55,6 +56,7 @@ public struct FloorPlan: Sendable {
     public static func schedule(_ doc: SceneDocument, _ c: Catalog, includeHidden: Bool = false) -> [Row] {
         let lights = includeHidden ? doc.lights : doc.visibleLights, face = doc.character.facePoint(c)
         func metres(_ v: Double) -> String { String(format: "%.2f m", v) }
+        let loads = Dictionary(Power.plan(doc, c).loads.map { ($0.id, $0) }) { a, _ in a }
 
         return lights.map { l in
             let f = c.fixtures.first { $0.id == l.fixtureId }
@@ -72,10 +74,15 @@ public struct FloorPlan: Sendable {
             case .assumed: "ASSUMED"
             case .missing: "MISSING"
             }
-            return Row(id: l.id, name: l.name, fixture: f.map { "\($0.brand) \($0.model)" } ?? l.fixtureId, modifiers: ([f?.mount].compactMap { $0 } + attached).joined(separator: " · "),
+            var row = Row(id: l.id, name: l.name, fixture: f.map { "\($0.brand) \($0.model)" } ?? l.fixtureId, modifiers: ([f?.mount].compactMap { $0 } + attached).joined(separator: " · "),
                        cct: colourText(l, f, resolved), dimmer: String(format: "%.1f%%", l.dimmer * 100),
                        height: metres(l.position.y), distance: metres(simd_distance(l.position, face)),
                        lux: word == "MISSING" && l.candelaOverride == nil ? "—" : "\(Int(lux.rounded()))", basis: word)
+            if let load = loads[l.id], let w = load.watts {
+                (row.watts, row.amps) = (String(format: "%g", w), String(format: "%.2f", load.amps))
+                row.circuit = load.circuit.map(String.init) ?? "—"
+            }
+            return row
         }
     }
 
@@ -168,6 +175,10 @@ public struct FloorPlan: Sendable {
         // room-centre mark
         page.append(line([CGPoint(x: mid.x - 4, y: mid.y), CGPoint(x: mid.x + 4, y: mid.y)], 0.6, 0.5))
         page.append(line([CGPoint(x: mid.x, y: mid.y - 4), CGPoint(x: mid.x, y: mid.y + 4)], 0.6, 0.5))
+
+        // power line, bottom right beside the scale bar; labels keep clear of it
+        let power = Power.plan(doc, c), powerWidth = Self.width(power.titleLine, 7)
+        taken.append(CGRect(x: 812 - powerWidth, y: area.maxY - 10, width: powerWidth, height: 10))
 
         for p in doc.visibleProps {
             let s = c.propSize(p)
@@ -304,25 +315,30 @@ public struct FloorPlan: Sendable {
         for x in [30, 30 + k] { page.append(line([CGPoint(x: x, y: barY - 4), CGPoint(x: x, y: barY + 4)], 0, 1)) }
         page.append(.text("1 m", at: CGPoint(x: 36 + k, y: barY + 3), size: 8, grey: 0, bold: false))
 
-        func table(_ rows: ArraySlice<Row>, top: Double) -> [PlanPrimitive] {
+        page.append(.text(power.titleLine, at: CGPoint(x: 812 - powerWidth, y: barY + 3), size: 7, grey: 0.2, bold: false))
+
+        func table(_ headers: [String], _ columns: [Double], _ rows: ArraySlice<[String]>, top: Double) -> [PlanPrimitive] {
             var out: [PlanPrimitive] = []
-            for (i, cells) in ([Self.headers] + rows.map(\.cells)).enumerated() {
+            for (i, cells) in ([headers] + rows).enumerated() {
                 let y = top + Double(i) * Self.rowHeight
                 for (j, cell) in cells.enumerated() where !cell.isEmpty {
-                    out.append(.text(Self.fit(cell, Self.columns[j + 1] - Self.columns[j] - 4, 8),
-                                     at: CGPoint(x: Self.columns[j], y: y + 9), size: 8, grey: 0, bold: i == 0))
+                    out.append(.text(Self.fit(cell, columns[j + 1] - columns[j] - 4, 8),
+                                     at: CGPoint(x: columns[j], y: y + 9), size: 8, grey: 0, bold: i == 0))
                 }
                 out.append(line([CGPoint(x: 30, y: y + Self.rowHeight - 0.5), CGPoint(x: 812, y: y + Self.rowHeight - 0.5)], i == 0 ? 0 : 0.8, 0.5))
             }
             return out
         }
-        if beside {
-            pages = [page + table(rows[...], top: tableTop)]
-        } else {
-            pages = [page] + stride(from: 0, to: rows.count, by: Self.rowsPerPage).map {
-                [.text("Light schedule · \(Self.fit(title, 420, 12))", at: CGPoint(x: 30, y: 34), size: 12, grey: 0, bold: true)]
-                    + table(rows[$0 ..< min($0 + Self.rowsPerPage, rows.count)], top: 52)
+        func paged(_ heading: String, _ headers: [String], _ columns: [Double], _ cells: [[String]]) -> [[PlanPrimitive]] {
+            stride(from: 0, to: cells.count, by: Self.rowsPerPage).map {
+                [.text("\(heading) · \(Self.fit(title, 420, 12))", at: CGPoint(x: 30, y: 34), size: 12, grey: 0, bold: true)]
+                    + table(headers, columns, cells[$0 ..< min($0 + Self.rowsPerPage, cells.count)], top: 52)
             }
         }
+        let cells = rows.map(\.cells)
+        pages = beside ? [page + table(Self.headers, Self.columns, cells[...], top: tableTop)]
+            : [page] + paged("Light schedule", Self.headers, Self.columns, cells)
+        pages += paged("Equipment and power", Equipment.headers, [30.0, 125, 395, 425, 480, 535, 605, 812],
+                       Equipment.rows(Equipment.list(doc, c), power))
     }
 }

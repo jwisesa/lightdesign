@@ -621,6 +621,12 @@ final class AppModel {
         }
     }
 
+    func exportEquipment() {
+        save(as: "Equipment.csv", types: [.commaSeparatedText]) {
+            try Data(Equipment.csv(document, catalog).utf8).write(to: $0, options: .atomic)
+        }
+    }
+
     // MARK: Lookups
 
     var body: CameraBody? { catalog.body(document.camera) }

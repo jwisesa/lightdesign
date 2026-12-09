@@ -679,7 +679,6 @@ private struct LightSections: View {
     var body: some View {
         let fixture = model.fixture(light.fixtureId)
         let resolved = fixture.map { Photometry.resolve($0, light, model.catalog.modifiers) }
-        let basis = resolved?.basis ?? .missing
 
         LightIdentity(model: model, id: light.id)
         TapeSection("Output") {
@@ -701,6 +700,13 @@ private struct LightSections: View {
             }
             Toggle("Casts shadows", isOn: $light.castsShadows)
                 .help("Up to 8 lights are shadowed")
+            if let load = Power.plan(model.panelDocument, model.catalog).loads.first(where: { $0.id == light.id }) {
+                LabeledContent("Power") {
+                    Text(load.watts.map { "\(num($0, 0)) W DATASHEET · \(num(load.amps)) A · circuit \(load.circuit ?? 0)" } ?? "MISSING, not counted")
+                        .foregroundStyle(load.watts == nil ? Theme.missing : .primary).monospacedDigit()
+                }
+                .help(Power.wattsHelp)
+            }
         }
         LightModifiers(model: model, id: light.id)
         TapeSection("Rigging") {

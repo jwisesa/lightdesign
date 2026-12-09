@@ -24,6 +24,7 @@ public enum SceneFile {
         scene.animation = loose.animation?.sanitised
         scene.sun = loose.sun
         scene.environment = loose.environment
+        scene.power = loose.power
         for i in (scene.props ?? []).indices {
             if let s = scene.props![i].scale { scene.props![i].scale = PropInstance.scaleRange.contains(s) ? s : nil }
         }
@@ -67,6 +68,11 @@ public enum SceneFile {
         if s.room.outdoor != nil {
             c(&s.room.outdoor!.sunAzimuthDeg, -360...360); c(&s.room.outdoor!.sunElevationDeg, 1...90)
             c(&s.room.outdoor!.sunLux, 0...130_000); c(&s.room.outdoor!.skyLux, 0...50_000)
+        }
+        if s.power != nil {
+            c(&s.power!.volts, 90...480); c(&s.power!.circuitAmps, 1...400)
+            c(&s.power!.powerFactor, 0.5...1); c(&s.power!.loadFactor, 0.5...1)
+            if s.power!.supplyVA != nil { c(&s.power!.supplyVA!, 0...1e7) }
         }
         for i in s.lights.indices {
             c(&s.lights[i].dimmer, 0...1)
@@ -144,6 +150,7 @@ public enum SceneFile {
         var animation: Animation?
         var sun: SunSetting?
         var environment: SkyEnvironment?
+        var power: PowerSetting?
     }
 }
 
