@@ -317,7 +317,8 @@ public final class Renderer {
     }
 
     private func upload(_ items: [DrawItem]) -> [Draw] {
-        items.compactMap { item -> Draw? in
+        preload(items)
+        return items.compactMap { item -> Draw? in
             let mesh = item.mesh
             guard !mesh.indices.isEmpty, !mesh.positions.isEmpty,
                   let p = buffer(mesh.positions),
@@ -394,12 +395,36 @@ public final class Renderer {
 
     private func texture(_ url: URL, srgb: Bool) -> MTLTexture? {
         if let t = textures[url] { return t }
-        let t = try? MTKTextureLoader(device: device).newTexture(URL: url, options: [
+        let t = Self.load(url, srgb: srgb, device: device)
+        textures[url] = t
+        return t
+    }
+
+    private nonisolated static func load(_ url: URL, srgb: Bool, device: any MTLDevice) -> MTLTexture? {
+        try? MTKTextureLoader(device: device).newTexture(URL: url, options: [
             .SRGB: srgb, .generateMipmaps: true, .origin: MTKTextureLoader.Origin.topLeft,
             .textureStorageMode: MTLStorageMode.private.rawValue, .textureUsage: MTLTextureUsage.shaderRead.rawValue,
         ])
-        textures[url] = t
-        return t
+    }
+
+    /// Decoding the PNGs is most of a preset's first frame, so the ones not yet loaded are decoded side by side.
+    private func preload(_ items: [DrawItem]) {
+        var wanted: [URL: Bool] = [:]   // url -> sRGB
+        for maps in items.compactMap(\.maps) {
+            wanted[maps.albedo] = true
+            if let n = maps.normal { wanted[n] = false }
+        }
+        let missing = wanted.filter { textures[$0.key] == nil }.map { (url: $0.key, srgb: $0.value) }
+        guard missing.count > 1 else { return }
+        nonisolated(unsafe) var loaded = [MTLTexture?](repeating: nil, count: missing.count)
+        loaded.withUnsafeMutableBufferPointer { buffer in
+            nonisolated(unsafe) let out = buffer   // each iteration writes its own element
+            nonisolated(unsafe) let device = device
+            DispatchQueue.concurrentPerform(iterations: missing.count) { i in
+                out[i] = Self.load(missing[i].url, srgb: missing[i].srgb, device: device)
+            }
+        }
+        for (m, t) in zip(missing, loaded) { textures[m.url] = t }
     }
 
     private func buffer<T: BitwiseCopyable>(_ v: [T]) -> MTLBuffer? {
