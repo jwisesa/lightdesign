@@ -1978,7 +1978,8 @@
   "accessed": "2026-12-08",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "MISSING on purpose. The NANLITE 202605 EN catalogue prints photometric tables only for the bi-colour variants, present as separate entries (nanlite-fs-NNNb) (FS-150B (175W)); the single-colour FS-150 has no table of its own, and figures are not copied across different products. Sources tried: NANLITE catalogue pp.27-33, cined.com FS-60B article (no photometry)."
  },
  {
   "id": "nanlite-fs-200",
@@ -2000,7 +2001,8 @@
   "accessed": "2026-12-08",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "MISSING on purpose. The NANLITE 202605 EN catalogue prints photometric tables only for the bi-colour variants, present as separate entries (nanlite-fs-NNNb) (FS-200B (220W)); the single-colour FS-200 has no table of its own, and figures are not copied across different products. Sources tried: NANLITE catalogue pp.27-33, cined.com FS-60B article (no photometry)."
  },
  {
   "id": "nanlite-fs-300",
@@ -2022,7 +2024,8 @@
   "accessed": "2026-12-08",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "MISSING on purpose. The NANLITE 202605 EN catalogue prints photometric tables only for the bi-colour variants, present as separate entries (nanlite-fs-NNNb) (FS-300B (350W) / FS-300C); the single-colour FS-300 has no table of its own, and figures are not copied across different products. Sources tried: NANLITE catalogue pp.27-33, cined.com FS-60B article (no photometry)."
  },
  {
   "id": "nanlite-fs-150b",
