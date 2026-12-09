@@ -110,9 +110,12 @@ struct InspectorView: View {
                 }
             }
             if let asset, asset.materials.contains(where: { $0.skin == true }) {
-                Picker("Skin tone", selection: $model.document.character.skinTone) {
-                    Text(asset.skinTone.map { "Default (\($0.rawValue))" } ?? "As authored").tag(SkinTone?.none)
-                    ForEach(SkinTone.allCases, id: \.self) { Text($0.rawValue.capitalized).tag(SkinTone?.some($0)) }
+                NumberRow(title: "Skin tone", value: Binding(get: { (model.document.character.skinTone ?? asset.skinTone)?.value ?? 0.2 },
+                                                              set: { model.document.character.skinTone = SkinTone($0) }),
+                          range: 0...1, step: 0.01)
+                    .help("0 lightest, 1 darkest")
+                if model.document.character.skinTone != nil {
+                    Button("Default skin tone") { model.document.character.skinTone = nil }
                 }
             }
             if let asset {

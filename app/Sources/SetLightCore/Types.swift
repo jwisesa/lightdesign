@@ -210,17 +210,29 @@ public struct Mannequin: Codable, Equatable, Sendable {
         self.position = position
     }
 }
-/// Multiplies the skin texture (linear RGB). The factors are ASSUMED by eye, not measured skin reflectance.
-public enum SkinTone: String, Codable, Sendable, CaseIterable {
-    case fair, tan, brown, deep, dark
+/// 0 lightest ... 1 darkest; multiplies the skin texture (linear RGB), 0.2 leaves it as authored.
+/// The factors are ASSUMED by eye, not measured skin reflectance.
+public struct SkinTone: Codable, Equatable, Sendable {
+    public var value: Double
+    public init(_ value: Double) { self.value = min(max(value, 0), 1) }
+    private static let names = ["fair": 0.0, "tan": 0.4, "brown": 0.6, "deep": 0.8, "dark": 1.0]
+    public init?(name: String) {
+        guard let v = Self.names[name] else { return nil }
+        value = v
+    }
+    /// A number, or the name that scenes saved before the slider hold.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        if let name = try? c.decode(String.self) { self = Self(name: name) ?? Self(0.2) } else { self.init(try c.decode(Double.self)) }
+    }
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(value)
+    }
     public var factor: SIMD3<Float> {
-        switch self {
-        case .fair: [1.25, 1.2, 1.18]
-        case .tan: [0.72, 0.62, 0.54]
-        case .brown: [0.46, 0.36, 0.29]
-        case .deep: [0.27, 0.2, 0.16]
-        case .dark: [0.15, 0.115, 0.1]
-        }
+        let stops: [SIMD3<Float>] = [[1.25, 1.2, 1.18], [1, 1, 1], [0.72, 0.62, 0.54], [0.46, 0.36, 0.29], [0.27, 0.2, 0.16], [0.15, 0.115, 0.1]]
+        let x = Float(value) * Float(stops.count - 1), i = min(Int(x), stops.count - 2)
+        return stops[i] + (stops[i + 1] - stops[i]) * (x - Float(i))
     }
 }
 public enum StandKind: String, Codable, Sendable, CaseIterable { case cStand, comboStand, none }

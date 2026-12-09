@@ -53,7 +53,7 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
                 out.append(CharacterAsset(id: m.id, name: m.name, source: m.source, license: m.license,
                                           heightM: m.heightM, materials: m.materials, poses: m.poses, folder: folder,
                                           person: m.person ?? m.id, outfit: m.outfit,
-                                          skinTone: m.skinTone.flatMap(SkinTone.init)))
+                                          skinTone: m.skinTone.flatMap { SkinTone(name: $0) }))
             } catch {
                 issues.append(CatalogIssue(file: "characters/\(name)", message: "bad manifest: \(error)"))
             }

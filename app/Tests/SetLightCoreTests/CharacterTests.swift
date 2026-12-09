@@ -57,11 +57,17 @@ private let haveCharacters = FileManager.default.fileExists(atPath: dataDir.appe
         #expect(c.characters.map { $0.materials[0].skin } == [true, true, nil])
         // skin tone multiplies skin materials only
         var m = Mannequin()
-        for (id, expected) in [("a", SkinTone.dark.factor), ("c", SIMD3<Float>(repeating: 1))] {
-            (m.characterId, m.skinTone) = (id, .dark)
+        for (id, expected) in [("a", SkinTone(1).factor), ("c", SIMD3<Float>(repeating: 1))] {
+            (m.characterId, m.skinTone) = (id, SkinTone(1))
             guard case .diffuse(let colour) = SceneMeshes.characterItems(m, c)[0].material else { Issue.record("not diffuse"); continue }
             #expect(colour == expected)
         }
+    }
+
+    @Test func skinToneScale() throws {
+        #expect(SkinTone(0.2).factor == SIMD3<Float>(repeating: 1))
+        let named = try JSONDecoder().decode([SkinTone].self, from: Data(#"["brown",0.5,7]"#.utf8))
+        #expect(named.map(\.value) == [0.6, 0.5, 1])
     }
 
     /// PHASE4 D2, D3: each MakeHuman person's outfits keep the face and height, stay CC0 and within budget.
