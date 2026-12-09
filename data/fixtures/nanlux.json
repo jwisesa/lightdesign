@@ -802,7 +802,7 @@
   "confidence": "third_party",
   "hsi": null,
   "gm_tint": null,
-  "source_note": "THIRD_PARTY: retailer listings via search extract (Adorama/B&H/Vistek): 3757 lux at 1 m 5600K, 3506 lux at 1 m 3200K, 160W (some retailers 140W), 2700-7500K, CRI 95 TLCI 98. Not read from a Nanlux document (Nanlux catalogue 202608 lists the TK series? not found in local text)."
+  "source_note": "THIRD_PARTY: retailer listings via search extract (Adorama/B&H/Vistek): 3757 lux at 1 m 5600K, 3506 lux at 1 m 3200K, 160W (some retailers 140W), 2700-7500K, CRI 95 TLCI 98. Not read from a Nanlux document."
  },
  {
   "id": "nanlux-tk-200",
@@ -3891,21 +3891,37 @@
   "line": "SA",
   "model": "600CSA",
   "kind": "panel",
-  "watts": null,
+  "watts": 54,
   "cct": [
    null,
    null
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3465,
+    "distance_m": 1,
+    "modifier": "bare 55deg (stated maximum)",
+    "cct": null,
+    "beam_deg": 55
+   },
+   {
+    "lux": 3245,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 55
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://berminghamcameras.ie/nanlite-600csa-bicolor-led-panel.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: retailer listings (kaiser-fototechnik.de, berminghamcameras.ie, foto-erhardt.com via search extract): max 3465 lux at 1 m, 55 deg, 54W; another listing 3245 lux at 1 m 5600K and 2268 lm. The two lux figures differ (max vs 5600K), both stored. No Nanlite document read."
  },
  {
   "id": "nanlite-600dsa",
@@ -3924,10 +3940,11 @@
   "mount": null,
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "No separate photometric figures found for the daylight-only 600DSA (only the bicolour 600CSA appears in retailer listings); not copied across products. Sources tried: search of kaiser-fototechnik, berminghamcameras, foto-erhardt, cined."
  },
  {
   "id": "nanlite-1200csa",
@@ -3941,15 +3958,31 @@
    null
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 5060,
+    "distance_m": 1,
+    "modifier": "bare 55deg (stated maximum)",
+    "cct": null,
+    "beam_deg": 55
+   },
+   {
+    "lux": 5015,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": 55
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.videocraft.com.au/nanlite-1200csa-colour-adjustable-led-panel",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: retailer listings (videocraft.com.au, mediagear.ee, foto-erhardt.com via search extract): 5060 lux at 1 m max, 55 deg; another listing 5015 lux at 1 m 5600K, up to 4536 lm. Wattage not found. No Nanlite document read."
  },
  {
   "id": "nanlite-1200dsa",
@@ -3968,10 +4001,11 @@
   "mount": null,
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "No separate figures found for the daylight 1200DSA (only 1200CSA); not copied across products. Sources tried: videocraft.com.au, mediagear.ee, foto-erhardt.com, cined."
  },
  {
   "id": "nanlite-mixpad-ii-11c-ii",
@@ -3979,21 +4013,51 @@
   "line": "MixPad",
   "model": "MixPad II 11C II",
   "kind": "panel",
-  "watts": null,
+  "watts": 13,
   "cct": [
    null,
    null
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 819,
+    "distance_m": 1,
+    "modifier": "hard light",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 141,
+    "distance_m": 1,
+    "modifier": "soft light",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 842,
+    "distance_m": 1,
+    "modifier": "hard light",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 161,
+    "distance_m": 1,
+    "modifier": "soft light",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://musiciansfriend.com/consumer-electronics/nanlite-mixpad-ii-11c-rgbww-hard-and-soft-light-led-panel/l86588000000000",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Musician's Friend listing (search extract): 819/141 lux hard/soft at 5600K, 842/161 at 3200K, all at 1 m; 13W max; 905 lm at 5600K. Some retailers quote 842 lux only."
  },
  {
   "id": "nanlite-mixpad-ii-27c-ii",
@@ -4001,21 +4065,37 @@
   "line": "MixPad",
   "model": "MixPad II 27C II",
   "kind": "panel",
-  "watts": null,
+  "watts": 36,
   "cct": [
    null,
    null
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2898,
+    "distance_m": 1,
+    "modifier": "hard light",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 500,
+    "distance_m": 1,
+    "modifier": "soft light",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.sweetwater.com/store/detail/MixPadII27C--nanlite-mixpad-ii-27c-rgbww-led-panel",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Sweetwater/tseportal listings: 2898 lux at 1 m hard light 5600K, 500 lux soft light 5600K, 36W max, 2795 lm. Nanlite blog quotes 2964 lux at 2700K (not stored). Kenmore Camera shows 842 lux (the 11C number: listing error)."
  },
  {
   "id": "nanlite-mixpanel-60",
@@ -4023,21 +4103,44 @@
   "line": "MixPanel",
   "model": "MixPanel 60",
   "kind": "panel",
-  "watts": null,
+  "watts": 60,
   "cct": [
    null,
    null
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4980,
+    "distance_m": 1,
+    "modifier": "hard light, normal mode",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6600,
+    "distance_m": 1,
+    "modifier": "hard light, boost mode",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 935,
+    "distance_m": 1,
+    "modifier": "soft light, boost mode",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://nanlite.com/product?model=fs",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/nn152010.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Adorama/Guitar Center/Full Compass listings: 4980 lux at 1 m hard light normal mode 5600K, 6600 lux boost mode, 935 lux soft light boost 5600K; 60W max (UK retailer scan.co.uk says 64W and 5844 lux: conflict, not stored). CRI 98 TLCI 95."
  },
  {
   "id": "nanlite-mixpanel-150",
@@ -4045,21 +4148,51 @@
   "line": "MixPanel",
   "model": "MixPanel 150",
   "kind": "panel",
-  "watts": null,
+  "watts": 150,
   "cct": [
    null,
    null
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 11320,
+    "distance_m": 1,
+    "modifier": "hard light, normal mode",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 14950,
+    "distance_m": 1,
+    "modifier": "hard light, boost mode",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 15040,
+    "distance_m": 1,
+    "modifier": "hard light, boost mode",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 2200,
+    "distance_m": 1,
+    "modifier": "soft light, boost mode",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://nanlite.com/product?model=fs",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/nn152011.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Adorama/Guitar Center listings: 11320 lux at 1 m hard normal 5600K, 14950 boost, 15040 boost 3200K, 2200 soft boost 5600K; 150W, DC 24V/7.5A."
  },
  {
   "id": "nanlite-compac-100",
@@ -4067,21 +4200,44 @@
   "line": "Compac",
   "model": "Compac 100",
   "kind": "panel",
-  "watts": null,
+  "watts": 100,
   "cct": [
    null,
    null
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3274,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 886,
+    "distance_m": 2,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 396,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://nanlite.com/product?model=fs",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://procam.com/products/nanlite-compac-100-dimmable-5600k-slim-soft-light-studio-led-panel",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Procam/Adorama listing of the standard 5600K Compac 100: 3274 lux at 1 m, 886 lux at 2 m, 396 lux at 3 m (one source: up to 8360 lm), 100W. Retailers mix with the 100B (2862 lux 5600K / 2744 lux 3200K at 1 m) so treat with care; spec PDF fullcompass.com/common/files/60097-COMPAC100Specs.pdf not opened."
  },
  {
   "id": "nanlite-compac-100b",
@@ -4148,21 +4304,30 @@
   "line": "Compac",
   "model": "Compac 68",
   "kind": "panel",
-  "watts": null,
+  "watts": 68,
   "cct": [
    null,
    null
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 2052,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://nanlite.com/product?model=fs",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.videocraft.com.au/nanlite-compac-68-dimmable-5600k-slim-soft-light-studio-led-panel",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Videocraft/Adorama listing of the standard 5600K Compac 68: 2052 lux at 1 m, 68W (listed lumen figure 5684 not stored, implausible against 68W). The 68B differs (2245 lux 5600K / 2263 lux 3200K)."
  },
  {
   "id": "nanlite-lumipad-11",
@@ -4170,21 +4335,44 @@
   "line": "LumiPad",
   "model": "LumiPad 11",
   "kind": "panel",
-  "watts": null,
+  "watts": 11.5,
   "cct": [
    null,
    null
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 337,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 320,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 1278,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/nn112001.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Adorama photometric listing and Digitec: 337 lux at 1 m 5600K, 320 lux 3200K, 1278 lux at 0.5 m 5600K (Digitec); 11.5W; 969 lm max. Spec PDF fullcompass.com/common/files/60077-LUMIPAD11Specs.pdf exists, not opened."
  },
  {
   "id": "nanlite-lumipad-25",
@@ -4192,21 +4380,37 @@
   "line": "LumiPad",
   "model": "LumiPad 25",
   "kind": "panel",
-  "watts": null,
+  "watts": 25,
   "cct": [
    null,
    null
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 930,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 867,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/nn112002.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Adorama photometric listing: 930 lux at 1 m 5600K, 867 lux 3200K, 2140 lm max; 25W (Musician's Friend, Photogear; Calumet DE says 24W)."
  },
  {
   "id": "nanlite-miro-30c",
@@ -4214,21 +4418,30 @@
   "line": "miro",
   "model": "miro 30c",
   "kind": "panel",
-  "watts": null,
+  "watts": 30,
   "cct": [
-   null,
-   null
+   2700,
+   7500
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 4854,
+    "distance_m": 1,
+    "modifier": "bare 45deg lens",
+    "cct": 5600,
+    "beam_deg": 45
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/nnmiro30c2k.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: RedShark/CineD/Adorama via search extract: 30W, 4854 lux at 1 m 5600K, 45 deg focusing lens, 2700-7500K, CRI 95."
  },
  {
   "id": "nanlite-miro-60c",
@@ -4236,21 +4449,37 @@
   "line": "miro",
   "model": "miro 60c",
   "kind": "panel",
-  "watts": null,
+  "watts": 60,
   "cct": [
-   null,
-   null
+   2700,
+   7500
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 8382,
+    "distance_m": 1,
+    "modifier": "bare 45deg lens",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 1566,
+    "distance_m": 1,
+    "modifier": "with diffuser",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.bhphotovideo.com/c/product/1938636-REG/nanlite_miro60c2kit_miro_60c_rgb_round.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: RedShark/CineD/Adorama: 60W, 8382 lux at 1 m 5600K, 45 deg lens; B&H photometrics list ~1566 lux at 1 m with diffuser. PetaPixel typo (938,382) ignored."
  },
  {
   "id": "nanlite-halo16",
@@ -4258,21 +4487,51 @@
   "line": "Halo",
   "model": "Halo16",
   "kind": "other",
-  "watts": null,
+  "watts": 29,
   "cct": [
-   null,
-   null
+   3200,
+   5600
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 435,
+    "distance_m": 1,
+    "modifier": "bare (low reading across sources)",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 490,
+    "distance_m": 1,
+    "modifier": "bare (high reading across sources)",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 135,
+    "distance_m": 2,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 75,
+    "distance_m": 3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/nnhalo16.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Adorama/Procam/zZounds listings: max 29W, 3200-5600K, 1 m lux 430-470 (3200K) and 435-490 (5600K) depending on source (range stored as two rows, not a point), ~135 lux at 2 m, ~75 lux at 3 m; lumens 2050 vs 2407 conflict."
  },
  {
   "id": "nanlite-halo18",
@@ -4286,15 +4545,24 @@
    null
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 826,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/nnhalo18.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Adorama listing: ~826 lux at 1 m 5600K (770 lux at 6500K, ~238 lux at 2 m 3200K). Wattage and lumens not found."
  },
  {
   "id": "nanlite-halo19",
@@ -4302,7 +4570,7 @@
   "line": "Halo",
   "model": "Halo19",
   "kind": "other",
-  "watts": null,
+  "watts": 38,
   "cct": [
    null,
    null
@@ -4313,10 +4581,11 @@
   "mount": null,
   "status": null,
   "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "38W max, 3850 lm, 5600K fixed (Photogear NZ via search extract). No lux or beam figure found; lux left empty rather than derived. Sources tried: photogear.co.nz, adorama, nanliteus blog."
  },
  {
   "id": "nanlite-pavotube-ii-6c",
@@ -4724,21 +4993,51 @@
   "line": "PavoBulb",
   "model": "PavoBulb 10C",
   "kind": "bulb",
-  "watts": null,
+  "watts": 10,
   "cct": [
-   null,
-   null
+   2700,
+   7500
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 87,
+    "distance_m": 1,
+    "modifier": "bare bulb",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 83,
+    "distance_m": 1,
+    "modifier": "bare bulb",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 91,
+    "distance_m": 1,
+    "modifier": "bare bulb",
+    "cct": 6500,
+    "beam_deg": null
+   },
+   {
+    "lux": 366,
+    "distance_m": 0.5,
+    "modifier": "bare bulb",
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/nnpb10c.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: Adorama (83 lux 3200K, 87 lux 5600K at 1 m), Calumet DE (91 lux at 1 m, 366 lux at 0.5 m, 1018 lux at 0.3 m, 6500K); 10W, E26/E27, ~580 lm (one retailer), listed beam 205 deg (a bulb: not stored as beam)."
  },
  {
   "id": "nanlite-litolite-5c",
@@ -4746,21 +5045,44 @@
   "line": "LitoLite",
   "model": "LitoLite 5C",
   "kind": "other",
-  "watts": null,
+  "watts": 7,
   "cct": [
    null,
    null
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 581,
+    "distance_m": 1,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2351,
+    "distance_m": 0.5,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6582,
+    "distance_m": 0.3,
+    "modifier": "bare",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlite/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.cined.com/nanlite-litolite-5c-rgbww-pocket-sized-led-light-introduced/",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: CineD (manufacturer figures: 6205 lux at 0.3 m, 581 lux at 1 m) and Galaxus (6582 lux at 0.3 m, 2351 lux at 0.5 m, 581 lux at 1 m, 5600K); 7W. Droon quotes up to 7480 lux at 0.3 m (conflict, not stored)."
  },
  {
   "id": "nanlite-lumo-phone-ring-light",
@@ -4779,10 +5101,11 @@
   "mount": null,
   "status": "current",
   "source_url": "https://nanliteus.com/shop/",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "No photometric or wattage data found for the lumo phone ring light. Sources tried: web search (nanlite, retailers) returned nothing for it."
  },
  {
   "id": "nanlite-pico-pocket-led-light",
@@ -4801,10 +5124,11 @@
   "mount": null,
   "status": "current",
   "source_url": "https://nanliteus.com/shop/",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "No photometric or wattage data found for the pico pocket LED light. Sources tried: web search returned nothing for it."
  },
  {
   "id": "nanlite-wand-handheld-light",
@@ -4823,10 +5147,11 @@
   "mount": null,
   "status": "current",
   "source_url": "https://nanliteus.com/shop/",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-09",
   "confidence": "missing",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "No photometric data found for the wand handheld light (MixWand 18 is a separate entry). Sources tried: web search."
  },
  {
   "id": "nanlite-mixwand-18",
@@ -4834,20 +5159,29 @@
   "line": "MixWand",
   "model": "MixWand 18",
   "kind": "tube",
-  "watts": null,
+  "watts": 18,
   "cct": [
    null,
    null
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 1164,
+    "distance_m": 1,
+    "modifier": "bare (source labelled 18II)",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://www.prweb.com/releases/introducing-nanlite-a-brilliant-new-led-brand-is-born-812369059.html",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.imastudent.com/ProductTab/ProductCustomTab/10429",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: imastudent spec tab for the MixWand 18II: 1164 lux at 1 m 5600K, 1421 lm, 18W max, CRI 95 TLCI 93. Original MixWand 18 may differ (not distinguished by the source)."
  }
 ]
