@@ -15,9 +15,9 @@ import Testing
     }
 
     @Test func everyEntryLoads() {
-        #expect(Self.catalog.modifiers.count == 465)
+        #expect(Self.catalog.modifiers.count == 570)
         #expect(!Self.catalog.issues.contains { $0.file == "modifiers.json" })
-        #expect(Set(Self.catalog.modifiers.map(\.id)).count == 465)
+        #expect(Set(Self.catalog.modifiers.map(\.id)).count == 570)
     }
 
     @Test func datasheetRowsWin() throws {
@@ -66,10 +66,18 @@ import Testing
     }
 
     @Test func netsAndSilks() throws {
-        for m in Self.catalog.modifiers where m.category == "net" && m.faceM != nil {
+        for m in Self.catalog.modifiers where m.category == "net" && m.faceM != nil && !m.id.hasSuffix("-mse-6x6") {
             let t = m.id.contains("single") ? 0.707 : 0.5
             #expect(m.gripEffect == .net(t) && m.confidence == "assumed", "\(m.id)")
         }
+        // Matthews scrims: transmission 2^-stops from the printed light loss, third_party
+        for (id, t) in [("net-single-mse-6x6", 0.5), ("net-double-mse-6x6", 0.435)] {
+            let m = try #require(Self.catalog.modifier(id))
+            #expect(m.gripEffect == .net(t) && m.confidence == "third_party", "\(id)")
+        }
+        // Rosco Cinegel: printed percent at 3 ft, datasheet
+        let rolux = try #require(Self.catalog.modifier("frame-6x6-rosco-3000"))
+        #expect(rolux.gripEffect == .frame(0.24) && rolux.confidence == "datasheet")
         for m in Self.catalog.modifiers where m.category == "silk" {
             #expect(m.gripEffect == .frame(0.36) && m.confidence == "assumed" && m.note?.contains("ASSUMED") == true, "\(m.id)")
         }
