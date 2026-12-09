@@ -772,21 +772,37 @@
   "line": "TK",
   "model": "TK-140B",
   "kind": "panel",
-  "watts": null,
+  "watts": 160,
   "cct": [
-   null,
-   null
+   2700,
+   7500
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 3757,
+    "distance_m": 1,
+    "modifier": "bare soft panel",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3506,
+    "distance_m": 1,
+    "modifier": "bare soft panel",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlux/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/nltk140b.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: retailer listings via search extract (Adorama/B&H/Vistek): 3757 lux at 1 m 5600K, 3506 lux at 1 m 3200K, 160W (some retailers 140W), 2700-7500K, CRI 95 TLCI 98. Not read from a Nanlux document (Nanlux catalogue 202608 lists the TK series? not found in local text)."
  },
  {
   "id": "nanlux-tk-200",
@@ -794,21 +810,44 @@
   "line": "TK",
   "model": "TK-200",
   "kind": "panel",
-  "watts": null,
+  "watts": 240,
   "cct": [
-   null,
-   null
+   5600,
+   5600
   ],
   "rgb": false,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 6888,
+    "distance_m": 1,
+    "modifier": "bare soft panel",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 901,
+    "distance_m": 3,
+    "modifier": "bare soft panel",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 374,
+    "distance_m": 5,
+    "modifier": "bare soft panel",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
   "size_mm": null,
   "mount": null,
   "status": null,
-  "source_url": "https://punklight.com/product-category/nanlux/",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
+  "source_url": "https://www.adorama.com/nltk200.html",
+  "accessed": "2026-12-09",
+  "confidence": "third_party",
   "hsi": null,
-  "gm_tint": null
+  "gm_tint": null,
+  "source_note": "THIRD_PARTY: retailer listings via search extract (Adorama/B&H/Vistek/abelcine): 6888 lux at 1 m, 901 lux at 3 m, 374 lux at 5 m, 5600K, 240W (B&H title says 200W), CRI/TLCI 96/98. Not from a Nanlux document."
  },
  {
   "id": "nanlux-tk-280b",
