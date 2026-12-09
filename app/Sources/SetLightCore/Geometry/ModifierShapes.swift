@@ -38,7 +38,55 @@ extension SceneMeshes {
         }
         for m in mods {
             let face = m.faceM.map { SIMD2(Float($0[0]), Float($0[1])) / 2 }
-            switch m.type {
+            // data categories that have their own shape win over the type
+            let kind = ["beauty_dish", "dome_diffuser", "scrim"].contains(m.category) ? m.category : m.type
+            switch kind {
+            case "beauty_dish":
+                // shallow paraboloid dish, depth ASSUMED 0.2 x diameter; plate ASSUMED 0.3 x diameter at 60% of the depth
+                let f = face ?? SIMD2(r * 3, r * 3), d = 0.4 * f.x
+                let rings = (0...5).map { k -> [V3] in
+                    let rho = max(r / f.x, Float(k) / 5)
+                    return ring(f.x * rho, f.x * rho, front + d * rho * rho, 16)
+                }
+                for k in 0..<5 { shell(rings[k], rings[k + 1], .metal) }
+                let pz = front + d * 0.6, pr = f.x * 0.3
+                shell(ring(pr, pr, pz, 16), ring(pr, pr, pz + 0.004, 16), .metal)
+                out.append((Prim.revolveFace(ring(pr, pr, pz + 0.004, 16)), .metal))
+                out.append((Prim.cylinder(from: V3(0, 0, front), to: V3(0, 0, pz), radius: 0.006), .metal))
+                front += d
+                half = SIMD2(f.x, f.x)
+            case "dome_diffuser":
+                // hemisphere over the front; radius from faceM else the head (ASSUMED 1.1 x head radius)
+                let R = face?.x ?? r * 1.1
+                let rings = (0...6).map { k -> [V3] in
+                    let a = Float(k) / 6 * .pi / 2
+                    return ring(R * cos(a), R * cos(a), front + R * sin(a), 16)
+                }
+                for k in 0..<6 { shell(rings[k], rings[k + 1], .face) }
+                front += R
+                half = SIMD2(R, R)
+            case "scrim":
+                // round wire mesh at the front (holder ahead of the lens): ring and cross wires; double = second layer turned 45 degrees,
+                // half = upper half disc only. ASSUMED wire 1.5 mm, ring tube 4 mm.
+                let R = face?.x ?? r * 0.95, tr: Float = 0.004, wr: Float = 0.0015, z = front + 0.004
+                let tag = (m.id + " " + m.name).lowercased()
+                let isHalf = tag.contains("half"), isDouble = tag.contains("double")
+                let Ri = R - tr
+                let n = 24, steps = isHalf ? n / 2 : n
+                for i in 0..<steps {
+                    let a0 = Float(i) / Float(n) * 2 * .pi, a1 = Float(i + 1) / Float(n) * 2 * .pi
+                    out.append((Prim.cylinder(from: V3(Ri * cos(a0), Ri * sin(a0), z), to: V3(Ri * cos(a1), Ri * sin(a1), z), radius: tr), .metal))
+                }
+                func wires(_ rot: Float, _ dz: Float) {
+                    for k in 0..<2 {
+                        let a = rot + Float(k) * .pi / 2, d = V3(cos(a), sin(a), 0)
+                        let from = d * (Ri * (isHalf && d.y > 0.5 ? 0 : -1)), to = d * Ri
+                        out.append((Prim.cylinder(from: from + V3(0, 0, z + dz), to: to + V3(0, 0, z + dz), radius: wr), .metal))
+                    }
+                }
+                wires(0, 0)
+                if isDouble { wires(.pi / 4, 0.006) }
+                half = SIMD2(R, R)
             case "softbox":
                 let f = face ?? SIMD2(r * 1.6, r * 1.6)
                 let octa = m.category.contains("octa")
@@ -65,6 +113,7 @@ extension SceneMeshes {
                 }
                 half = f
             case "grid":
+                if let f = face { half = f }   // a grid with its own size (fabric grid on a softbox) overrides the parent's
                 let n = 6, t: Float = 0.003, deep = min(half.x, half.y) * 0.18
                 for i in 0...n {
                     let k = Float(i) / Float(n) * 2 - 1
@@ -121,8 +170,23 @@ extension SceneMeshes {
         default: items = [item(face(1), albedo.front, shadow: shadow), item(face(-1), albedo.back, shadow: shadow)]
         }
         for i in items.indices { items[i].grip = effect }
-        let corners = [p - u - v, p + u - v, p + u + v, p - u + v]
-        var frame = (0..<4).map { Prim.cylinder(from: corners[$0], to: corners[($0 + 1) % 4], radius: 0.012) }
+        // Tube frame, extents exactly the grip size: thin flags get a thin rod, big frames a heavier tube.
+        // Tube radii and the 6 cm corner collars are ASSUMED. Butterflies (and anything >= 6 ft) get a cross stiffener.
+        let thin = min(s.x, s.y) <= 0.3, big = max(s.x, s.y) >= 1.8
+        let rad: Float = thin ? 0.003 : big ? 0.016 : 0.012, jr = thin ? rad : rad * 1.35
+        let ui = u - simd_normalize(u) * jr, vi = v - simd_normalize(v) * jr
+        let corners = [p - ui - vi, p + ui - vi, p + ui + vi, p - ui + vi]
+        var frame = (0..<4).map { Prim.cylinder(from: corners[$0], to: corners[($0 + 1) % 4], radius: rad) }
+        if !thin {
+            for (k, c0) in corners.enumerated() {
+                let toward = [corners[(k + 1) % 4], corners[(k + 3) % 4]]
+                for t in toward { frame.append(Prim.cylinder(from: c0, to: c0 + simd_normalize(t - c0) * min(0.06, simd_length(t - c0) / 2), radius: jr)) }
+            }
+            if m?.category == "butterfly" || big {
+                frame.append(Prim.cylinder(from: p - ui, to: p + ui, radius: rad * 0.6))
+                frame.append(Prim.cylinder(from: p - vi, to: p + vi, radius: rad * 0.6))
+            }
+        }
         let side = f3(b.u)
         for support in g.supports(c) {
             let top = f3(support.top)
