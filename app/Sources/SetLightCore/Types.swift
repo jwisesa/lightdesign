@@ -257,6 +257,7 @@ public struct LightInstance: Codable, Equatable, Sendable, Identifiable {
     public var boomArmM: Double?
     public var hsi: HSIColor?                                   // set = HSI mode; nil = CCT mode. Intensity is `dimmer`
     public var tintGM: Double?                                  // CCT mode: -100 magenta ... +100 green; nil = none
+    public var iesName: String?, iesText: String?               // an IES LM-63 file embedded in the scene; replaces the fixture's beam shape and peak
 
     public init(id: UUID = UUID(), fixtureId: String, name: String, position: SIMD3<Double>, yawDeg: Double = 0.0, tiltDeg: Double = -20.0, dimmer: Double = 1.0, cctK: Double? = nil, beamDegOverride: Double? = nil, candelaOverride: Double? = nil, stand: StandKind = .cStand, castsShadows: Bool = true) {
         self.id = id
@@ -329,6 +330,7 @@ public struct RenderLight: Sendable {
     public var rgb: SIMD3<Float>; public var panelSizeM: SIMD2<Float>      // linear Rec.709 lum 1; panel only
     public var castsShadows: Bool
     public var exponent: Float = 0      // grid: cos^n profile; 0 = the kind's own
+    public var ies: IESProfile?         // measured web: `candela` is then the peak and the profile gives the shape
     public var directional = false      // the sun: parallel light, `candela` holds lux, `position` only places its shadow camera
     // for the sun, `panelSizeM` is (1 if only apertures let it in, aperture count)
 

@@ -2,7 +2,8 @@
 enum Shaders {
     /// Shared with the path tracer: Light, Net, Aperture and the functions on them.
     static let common = """
-    struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };   // shadow.z: cos^n exponent, 0 = default. intensity.w: haze sigma (0 for the sun)
+    struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; float4 iesR; float4 iesU; };   // shadow.z: cos^n exponent, 0 = default. intensity.w: haze sigma (0 for the sun)
+    // iesR: xyz right, w atlas slice (-1 = no IES). iesU: xyz up, w 1 = axisymmetric. Frame: see IES.swift
     // pos.w: 1 = panel, 2 = sun (intensity is lux; params.y: 1 = through apertures only, params.z: their count). dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: source size m, tan(half fov)
 
     struct Net { float4 centre; float4 n; float4 u; float4 v; };   // centre.w: transmission; u, v: unit axes, w the half size. Count in Light.shadow.w
@@ -29,6 +30,19 @@ enum Shaders {
         if (cosT < l.dir.w) return 0;
         float t = acos(clamp(cosT, -1.0, 1.0)) / l.params.x;
         return exp(-0.69314718 * t * t);
+    }
+
+    // Measured web (IES.swift): 180 azimuths (2 degrees, wrapping) x 181 polar angles, relative to the peak. fromLight: unit, light to point.
+    constexpr sampler iesSampler(filter::linear, s_address::repeat, t_address::clamp_to_edge, coord::normalized);
+    static float iesIntensity(constant Light& l, float3 fromLight, texture2d_array<float> ies) {
+        if (l.iesR.w < 0) return intensityToward(l, dot(l.dir.xyz, fromLight));
+        float theta = acos(clamp(dot(l.dir.xyz, fromLight), -1.0, 1.0)) * 57.29577951;
+        float u = 0.5 / 180;
+        if (l.iesU.w < 0.5) {
+            float phi = atan2(dot(fromLight, l.iesU.xyz), dot(fromLight, l.iesR.xyz)) * 57.29577951;
+            u = (phi < 0 ? phi + 360 : phi) / 360 + 0.5 / 180;
+        }
+        return ies.sample(iesSampler, float2(u, (theta + 0.5) / 181), uint(l.iesR.w)).r;
     }
 
     // GGX with Smith G and Schlick Fresnel, times N·L.
@@ -196,7 +210,7 @@ enum Shaders {
 
     // shade: roughness, F0, wrap on. o: where the shadow is looked up.
     static Lit lightSurface(constant Light& l, float3 p, float3 n, float3 v, float4 shade, float3 o, float3 on,
-                            depth2d_array<float> maps, float spin, constant Net* nets, constant Aperture* holes) {
+                            depth2d_array<float> maps, float spin, constant Net* nets, constant Aperture* holes, texture2d_array<float> ies) {
         float3 axis = l.dir.xyz;
         float3 wrap = shade.z > 0.5 ? float3(0.08, 0.04, 0.02) : float3(0);   // ASSUMED subsurface widths, kept subtle
         float alpha = shade.x * shade.x;
@@ -217,7 +231,7 @@ enum Shaders {
                 float3 d = sp - p;
                 float d2 = max(dot(d, d), 0.01);
                 float3 w = d * rsqrt(max(dot(d, d), 1e-8));
-                float k = intensityToward(l, dot(axis, -w)) / d2;
+                float k = iesIntensity(l, -w, ies) / d2;
                 diffuse += max((dot(n, w) + wrap) / (1 + wrap), 0.0) / (1 + wrap) * k;
                 if (alpha > 0) spec += ggx(n, v, w, min(1.0, alpha + source / (2 * sqrt(d2))), shade.y) * k;
             }
@@ -227,7 +241,7 @@ enum Shaders {
             float3 d = l.pos.xyz - p;
             float d2 = max(dot(d, d), 0.01);
             float3 w = normalize(d);
-            float k = intensityToward(l, dot(axis, -w)) / d2;
+            float k = iesIntensity(l, -w, ies) / d2;
             diffuse = max((dot(n, w) + wrap) / (1 + wrap), 0.0) / (1 + wrap) * k;
             if (alpha > 0) spec = ggx(n, v, w, alpha, shade.y) * k;
         }
@@ -241,8 +255,8 @@ enum Shaders {
     }
 
     static float3 illuminance(constant Light& l, float3 p, float3 n, depth2d_array<float> maps, constant Net* nets,
-                              constant Aperture* holes) {
-        return lightSurface(l, p, n, n, float4(0), p, n, maps, 0, nets, holes).diffuse;
+                              constant Aperture* holes, texture2d_array<float> ies) {
+        return lightSurface(l, p, n, n, float4(0), p, n, maps, 0, nets, holes, ies).diffuse;
     }
 
     struct Patch { float4 center; float4 normal; float4 du; float4 dv; };   // center.w: area
@@ -251,12 +265,13 @@ enum Shaders {
     kernel void patchDirect(uint i [[thread_position_in_grid]], const device Patch* patches [[buffer(0)]],
                             device float3* out [[buffer(1)]], constant uint& count [[buffer(2)]],
                             constant Light* lights [[buffer(4)]], depth2d_array<float> maps [[texture(0)]],
-                            constant Net* nets [[buffer(7)]], constant Aperture* holes [[buffer(8)]]) {
+                            constant Net* nets [[buffer(7)]], constant Aperture* holes [[buffer(8)]],
+                            texture2d_array<float> ies [[texture(6)]]) {
         Patch q = patches[i];
         float3 e = 0;
         for (int k = 0; k < 4; k++) {
             float3 p = q.center.xyz + q.du.xyz * ((k & 1) ? 0.25 : -0.25) + q.dv.xyz * ((k & 2) ? 0.25 : -0.25);
-            for (uint l = 0; l < count; l++) e += illuminance(lights[l], p, q.normal.xyz, maps, nets, holes);
+            for (uint l = 0; l < count; l++) e += illuminance(lights[l], p, q.normal.xyz, maps, nets, holes, ies);
         }
         out[i] = e / 4;
     }
@@ -305,7 +320,8 @@ enum Shaders {
                                 texture2d<float> albedoMap [[texture(1)]], texture2d<float> normalMap [[texture(2)]],
                                 const device uint* indices [[buffer(7)]], const device float3* positions [[buffer(8)]],
                                 const device float3* normals [[buffer(9)]], uint prim [[primitive_id]],
-                                constant Net* nets [[buffer(10)]], constant Aperture* holes [[buffer(11)]]
+                                constant Net* nets [[buffer(10)]], constant Aperture* holes [[buffer(11)]],
+                                texture2d_array<float> ies [[texture(6)]]
     #ifdef HAS_BARYCENTRIC
                                 , float3 bary [[barycentric_coord]]
     #endif
@@ -369,7 +385,7 @@ enum Shaders {
                 float texel = 2 * lights[i].shadow.y * length(lights[i].pos.xyz - in.world) / 2048;
                 from += smoothN * texel * (1 + 3 * (1 - saturate(dot(smoothN, normalize(lights[i].pos.xyz - in.world)))));
     #endif
-                Lit one = lightSurface(lights[i], in.world, n, v, it.shade, from, n, maps, spin, nets, holes);
+                Lit one = lightSurface(lights[i], in.world, n, v, it.shade, from, n, maps, spin, nets, holes, ies);
                 sum.diffuse += one.diffuse;
                 sum.specular += one.specular;
             }
@@ -400,7 +416,7 @@ enum Shaders {
     fragment float4 fogScatter(float4 pos [[position]], constant Frame& f [[buffer(2)]], constant Fog& g [[buffer(3)]],
                                 constant Light* lights [[buffer(4)]], depth2d_array<float> maps [[texture(0)]],
                                 texture2d<float> scene [[texture(1)]], constant Net* nets [[buffer(10)]],
-                                constant Aperture* holes [[buffer(11)]]) {
+                                constant Aperture* holes [[buffer(11)]], texture2d_array<float> ies [[texture(6)]]) {
         float2 full = float2(scene.get_width(), scene.get_height());
         float2 low = ceil(full / 3);
         float2 uv = pos.xy / low;
@@ -426,7 +442,7 @@ enum Shaders {
                     float3 d = p - l.pos.xyz;
                     float d2 = dot(d, d), r = sqrt(d2);
                     along = d / max(r, 1e-6);
-                    e = intensityToward(l, dot(l.dir.xyz, along)) / max(d2, 0.01);
+                    e = iesIntensity(l, along, ies) / max(d2, 0.01);
                     if (e <= 0) continue;
                     e *= exp(-sigma * r);
                 }

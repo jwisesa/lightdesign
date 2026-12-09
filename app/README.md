@@ -206,6 +206,26 @@ Panel kamera punya bagian **Lens character** (saklar, slider Flare, ringkasan bo
 - **Flare:** veiling glare, ghost berbentuk iris dan terpantul lewat titik tengah, streak horizontal (anamorphic saja, panjang naik dengan kecerahan). Maksimal 6 sumber terang, dideteksi dari frame HDR. Slider Flare 0 = mati; tanpa sumber terang tidak ada flare.
 - **Batas:** tidak ada MTF atau peta shading terukur; flare adalah perkiraan; ghost memakai posisi tetap, bukan jejak sinar. CLI: `--lens-character on|off|auto`, `--flare 0..1`, `--blades N`.
 
+## IES per sudut (file fotometri LM-63)
+
+Satu lampu bisa memakai file `.ies` (Inspector, bagian fotometri, tombol "IES file"). Isi file ditanam di dalam scene, jadi scene tetap bisa dibuka tanpa file aslinya. Tabel kandela menggantikan bentuk beam dan puncak kandela lampu; angka di dalam file adalah milik pembuatnya dan tidak dicek di sini.
+
+Didukung:
+- Header 1986, 1991, 1995 dan 2002; `TILT=NONE`; `TILT=INCLUDE` dibaca lalu dilewati; pemisah spasi atau koma.
+- Tipe fotometri C, B dan A. Simetri tipe C dibuka otomatis: satu sudut horizontal (simetri putar), 0-90 (kuadran), 0-180, 90-270 dan 0-360. File 0-90 vertikal hanya menyinari separuh bawah.
+- Pengali kandela, ballast factor dan photometric factor dikalikan ke kandela. Lumen hanya dicatat; kandela tidak diskalakan dari lumen.
+- Tekstur sudut 180 x 181 (2 derajat x 1 derajat), bilinear, dipakai di raster, haze, bounce, path tracer dan meter lux. File yang simetris putar memakai jalur cepat tanpa hitung azimut.
+- Sampai 16 lampu ber-IES sekaligus; lampu ke-17 dan seterusnya memakai beam biasa.
+
+Orientasi: sumbu beam = nadir (gamma 0). Dilihat dari belakang lampu searah beam, C0 menunjuk ke kanan lampu, C90 ke atas, C180 ke kiri (berlawanan arah jarum jam). "Atas" adalah sumbu Y dunia (Z jika lampu hampir tegak lurus), sama seperti panel dan kamera bayangan. Memutar lampu (yaw, tilt) memutar pola. Tidak ada roll.
+
+Tidak didukung atau perkiraan:
+- Tipe A dan B memakai konvensi umum (H positif ke kanan); tanda H belum dicek dengan file asli, jadi DIASUMSIKAN.
+- Modifier (diffusion, grid, reflektor) tidak mengubah kandela lampu ber-IES; hanya warna gel yang dipakai.
+- Bayangan memakai satu peta per lampu (maks 75 derajat setengah sudut); spill IES yang lebih lebar tidak berbayang.
+- Lampu ber-IES diperlakukan sebagai sumber titik (spot), bukan sumber luas dengan data bukaan cahaya (ukuran/satuan luminous opening dibaca lalu diabaikan).
+- Tilt eksternal (`TILT=namafile`) tidak dibaca. File tidak valid diabaikan dan beam bawaan lampu dipakai.
+
 ## Keterbatasan
 
 - **Scan:** penyederhanaan memakai pengelompokan vertex, jadi bagian tipis dan tepi tajam melunak; bayangan model di atas 100.000 segitiga memakai versi lebih kasar. Level floor kurang teliti pada mesh yang jarang dan bergelombang. Picking pada scan memakai kotaknya. Saat impor model besar, namanya tampil "Loading…" di daftar scene.

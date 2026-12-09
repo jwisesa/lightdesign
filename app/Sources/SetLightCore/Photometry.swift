@@ -231,6 +231,13 @@ public enum Photometry {
                 rgb: SIMD3(Float(rgb.x), Float(rgb.y), Float(rgb.z)),
                 panelSizeM: r.panelSizeM, castsShadows: l.castsShadows)
             out.exponent = Float(r.exponent)
+            if let text = l.iesText, let ies = IESCache.profile(text, name: l.iesName ?? "IES") {
+                // the file's own shape and peak (MEASURED by whoever made it); an entered candela rescales the peak
+                out.ies = ies
+                out.candela = Float((l.candelaOverride ?? Double(ies.peakCd)) * min(1, max(0, l.dimmer)))
+                out.beamDeg = ies.beamDeg
+                if ies.beamDeg > 0 { out.kind = .spot }
+            }
             return out
         } + windowLights(s) + backdropLights(s)   // after the lights, so they take shadow slots last
     }
@@ -262,6 +269,9 @@ public enum Photometry {
             let cosAxis = simd_dot(SIMD3<Double>(Double(rl.direction.x), Double(rl.direction.y), Double(rl.direction.z)), fromLight)
             var profile: Double
             switch rl.kind {
+            case _ where rl.ies != nil:
+                let (r, u) = IESProfile.frame(axis: rl.direction)
+                profile = Double(rl.ies!.relative(towards: SIMD3<Float>(fromLight), axis: simd_normalize(rl.direction), right: r, up: u))
             case .spot where rl.exponent > 0:
                 profile = pow(max(0, cosAxis), Double(rl.exponent))
             case .spot:

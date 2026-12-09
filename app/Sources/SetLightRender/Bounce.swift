@@ -55,6 +55,7 @@ final class Bounce {
 
     /// The frame's nets, set by the renderer before any pass.
     var nets: MTLBuffer?
+    var ies: MTLTexture?   // atlas for the lights in `lights`, bound at 6
     var hasNets = false
     var hasHaze = false
 
@@ -83,6 +84,7 @@ final class Bounce {
         e.setBuffer(nets, offset: 0, index: 7)
         e.setBuffer(apertures, offset: 0, index: 8)
         e.setTexture(maps, index: 0)
+        e.setTexture(ies, index: 6)
         dispatch(e, direct, n)
         e.endEncoding()
         cb.commit()

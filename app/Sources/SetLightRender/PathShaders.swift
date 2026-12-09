@@ -113,7 +113,7 @@ enum PathShaders {
 
     // Next event estimation: every light, once. n: shading normal; f0 and alpha as the raster's surface.
     static float3 direct(Hit h, float3 n, float3 v, float3 albedo, constant Trace& u, constant Light* lights,
-                         instance_acceleration_structure scene, const device Instance* all, constant Aperture* holes, thread Rng& rng) {
+                         instance_acceleration_structure scene, const device Instance* all, constant Aperture* holes, texture2d_array<float> ies, thread Rng& rng) {
         float3 sum = 0;
         float alpha = h.shade.x * h.shade.x;
         float3 from = h.smooth + h.ng * max(2e-4, 1e-5 * length(h.p));
@@ -144,7 +144,7 @@ enum PathShaders {
                 float3 d = sp - h.p;
                 float d2 = dot(d, d), dist = sqrt(d2);
                 w = d / max(dist, 1e-6);
-                float k0 = intensityToward(l, dot(axis, -w)) / max(d2, 0.01);
+                float k0 = iesIntensity(l, -w, ies) / max(d2, 0.01);
                 if (k0 <= 0) continue;
                 E = l.intensity.xyz * k0 * exp(-l.intensity.w * dist);
                 far = dist - min(0.25, 0.5 * dist);   // as the shadow maps' near plane: clears the fixture's own stand
@@ -174,7 +174,8 @@ enum PathShaders {
                            instance_acceleration_structure scene [[buffer(1)]], const device Instance* all [[buffer(2)]],
                            constant Light* lights [[buffer(3)]], constant Aperture* holes [[buffer(4)]],
                            device float4* accum [[buffer(5)]], device float2* stats [[buffer(6)]],
-                           const device Probe* probes [[buffer(7)]], texture2d<float> env [[texture(0)]]) {
+                           const device Probe* probes [[buffer(7)]], texture2d<float> env [[texture(0)]],
+                           texture2d_array<float> ies [[texture(6)]]) {
         uint2 px = uint2(id.x, id.y + u.size.z);
         uint index = px.y * u.size.x + px.x;
         Rng rng = { hash(index ^ hash(uint(stats[index].y) * 0x9e3779b9u + 1u)) };
@@ -263,7 +264,7 @@ enum PathShaders {
                 if (h.grip.x > 0.5) albedo = float3(h.grip.y);
             }
             h.ng = ng;
-            add = through * direct(h, n, v, albedo, u, lights, scene, all, holes, rng);
+            add = through * direct(h, n, v, albedo, u, lights, scene, all, holes, ies, rng);
             if (bounce > 0) add *= min(1.0, u.iris.w / max(dot(add, float3(0.2126, 0.7152, 0.0722)), 1e-9));
             radiance += add;
             if (bounce == 5) break;

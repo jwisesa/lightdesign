@@ -970,7 +970,34 @@ private struct LightIdentity: View {
                 if held.candelaOverride != nil || isMissing(fixture, held) { assumedCandela }
                 SourceRows(url: fixture.sourceUrl, accessed: fixture.accessed, confidence: fixture.confidence)
             }
+            iesRows(held)
         }
+    }
+
+    /// IES LM-63 photometric web: replaces the fixture's beam shape and peak with the file's own.
+    @ViewBuilder private func iesRows(_ held: LightInstance) -> some View {
+        let profile = held.iesText.flatMap { IESCache.profile($0, name: held.iesName ?? "IES") }
+        LabeledContent("IES file") {
+            HStack {
+                Button(profile == nil ? "Load..." : "Replace...") { pickIES() }
+                if held.iesText != nil { Button("Remove") { model.updateLight(id) { $0.iesName = nil; $0.iesText = nil } } }
+            }
+        }
+        .help("IES LM-63 (types A, B, C). The file's candela table gives the beam shape and the peak; fixture modifiers do not change it.")
+        if let p = profile {
+            Text("\(p.name): peak \(num(Double(p.peakCd), 0)) cd, beam \(num(Double(p.beamDeg), 0))°, field \(num(Double(p.fieldDeg), 0))°, \(p.axisymmetric ? "rotationally symmetric" : "asymmetric: C0 is the fixture's right as seen from behind"). Values are the file maker's, not checked here.")
+                .font(.caption).foregroundStyle(.secondary)
+        } else if held.iesText != nil {
+            Text("This IES file could not be read; the fixture's own beam is used.").font(.caption).foregroundStyle(Theme.assumed)
+        }
+    }
+
+    private func pickIES() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [UTType(filenameExtension: "ies") ?? .plainText]
+        panel.message = "Choose an IES (LM-63) photometric file"
+        guard panel.runModal() == .OK, let url = panel.url, let text = try? String(contentsOf: url, encoding: .isoLatin1) else { return }
+        model.updateLight(id) { $0.iesName = url.deletingPathExtension().lastPathComponent; $0.iesText = text }
     }
 
     private func isMissing(_ f: FixtureSpec, _ light: LightInstance) -> Bool {

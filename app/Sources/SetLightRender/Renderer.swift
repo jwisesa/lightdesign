@@ -14,7 +14,7 @@ private struct BackUniforms { var inverse: simd_float4x4; var eye, p: SIMD4<Floa
 /// Indirect lux on +x, -x, +y, -y, +z, -z.
 struct AmbientCube { var px, nx, py, ny, pz, nz: SIMD4<Float> }
 struct ItemUniforms { var model, normal: simd_float4x4; var color, info: SIMD4<Float>; var shade: SIMD4<Float> = .zero; var cube = AmbientCube(px: .zero, nx: .zero, py: .zero, ny: .zero, pz: .zero, nz: .zero) }
-struct LightUniforms { var shadowVP: simd_float4x4; var pos, dir, intensity, params, shadow: SIMD4<Float> }
+struct LightUniforms { var shadowVP: simd_float4x4; var pos, dir, intensity, params, shadow: SIMD4<Float>; var iesR = SIMD4<Float>(0, 0, 0, -1), iesU = SIMD4<Float>.zero }
 
 /// A mesh uploaded for drawing.
 struct Draw {
@@ -112,6 +112,8 @@ public final class Renderer {
     private var lightDraws: [UUID: (light: LightInstance, draws: [Draw])] = [:]
     private var propDraws: [UUID: (prop: PropInstance, loading: Bool, draws: [Draw])] = [:]
     private var gripDraws: [UUID: (grip: GripInstance, draws: [Draw])] = [:]
+    private var iesCache: (key: [UInt64], texture: MTLTexture)?
+    private var iesTexture: MTLTexture?   // the atlas of the frame being drawn
     private var gripLight: (key: BounceKey, emitters: [RenderLight])?
     private var drawnShadows: [Float: simd_float4x4] = [:]   // slice -> matrix, this frame
     private(set) var emitters: [RenderLight] = []        // boards and frames, from the last frame drawn
@@ -608,6 +610,9 @@ public final class Renderer {
         bounce.hasNets = netCount > 0
         bounce.hasHaze = input.haze != nil
         emitters = gripEmitters(input, source, draws, full: full)
+        let atlas = iesAtlas(source + emitters)
+        iesTexture = atlas
+        bounce.ies = atlas
         var lights = Self.uniforms(source + emitters, nets: netCount, sigma: Float(input.haze?.sigma ?? 0))
         let lightCount = lights.count
         if lights.isEmpty {   // the binding must exist even when the count is 0
@@ -664,6 +669,7 @@ public final class Renderer {
         e.setFragmentBuffer(netBuffer, offset: 0, index: 10)
         e.setFragmentBuffer(apertureBuffer, offset: 0, index: 11)
         e.setFragmentTexture(shadows.texture, index: 0)
+        e.setFragmentTexture(atlas, index: 6)
         let indirect = input.room == nil ? nil : bounce.indirect
         var next = 0   // receivers are packed in draw order
         var cubes: [SIMD3<Float>: AmbientCube] = [:]
@@ -789,6 +795,7 @@ public final class Renderer {
                 e.setFragmentBuffer(nets, offset: 0, index: 10)
                 e.setFragmentBuffer(holes, offset: 0, index: 11)
                 e.setFragmentTexture(shadows.texture, index: 0)
+                e.setFragmentTexture(iesTexture, index: 6)
             } else {
                 e.setFragmentTexture(low, index: 2)
             }
@@ -798,8 +805,10 @@ public final class Renderer {
         return true
     }
 
+    static let maxIES = 16
+
     static func uniforms(_ list: [RenderLight], nets: Int, sigma: Float) -> [LightUniforms] {
-        var slices = 0
+        var slices = 0, webs = 0
         return list.map { l in
             var slice: Float = -1
             if l.castsShadows && slices < ShadowMaps.maxLights { slice = Float(slices); slices += 1 }
@@ -810,14 +819,40 @@ public final class Renderer {
             // sun: 0.53 degrees across, seen from the shadow camera
             let size: Float = l.directional ? 2 * tan(0.265 * .pi / 180) * Photometry.sunStandOffM
                 : panel ? max(l.panelSizeM.x, l.panelSizeM.y) : 0.10
-            return LightUniforms(
+            var out = LightUniforms(
                 shadowVP: ShadowMaps.viewProjection(l),
                 pos: SIMD4(l.position, l.directional ? 2 : panel ? 1 : 0),
                 dir: SIMD4(simd_normalize(l.direction), cos(min(.pi, 1.5 * beam))),
                 intensity: SIMD4(l.rgb * l.candela, l.directional ? 0 : sigma),
                 params: [beam / 2, l.panelSizeM.x, l.panelSizeM.y, slice],
                 shadow: [size, tan(ShadowMaps.halfFov(l)), l.exponent, Float(nets)])
+            if let web = l.ies, !l.directional, webs < Self.maxIES {   // slot = order among the IES lights, as `iesAtlas` packs them
+                let (r, u) = IESProfile.frame(axis: l.direction)
+                out.iesR = SIMD4(r, Float(webs)); out.iesU = SIMD4(u, web.axisymmetric ? 1 : 0)
+                webs += 1
+            }
+            return out
         }
+    }
+
+    /// One r32Float slice per IES light, in the order `uniforms` numbers them. Always at least one slice, so the binding exists.
+    func iesAtlas(_ list: [RenderLight]) -> MTLTexture {
+        let webs = Array(list.filter { $0.ies != nil && !$0.directional }.prefix(Self.maxIES).compactMap(\.ies))
+        let key = webs.map(\.id)
+        if let c = iesCache, c.key == key { return c.texture }
+        let d = MTLTextureDescriptor()
+        d.textureType = .type2DArray; d.pixelFormat = .r32Float
+        d.width = IESProfile.width; d.height = IESProfile.height; d.arrayLength = max(1, webs.count)
+        d.usage = .shaderRead; d.storageMode = .shared
+        let t = device.makeTexture(descriptor: d)!
+        var zero = [Float](repeating: 0, count: IESProfile.width * IESProfile.height)
+        for i in 0..<max(1, webs.count) {
+            let g = i < webs.count ? webs[i].grid : zero
+            g.withUnsafeBytes { t.replace(region: MTLRegionMake2D(0, 0, d.width, d.height), mipmapLevel: 0, slice: i, withBytes: $0.baseAddress!, bytesPerRow: d.width * 4, bytesPerImage: 0) }
+        }
+        zero = []
+        iesCache = (key, t)
+        return t
     }
 
     /// What the boards and frames re-emit, from the direct light on 2x2 points of each face.
@@ -836,6 +871,7 @@ public final class Renderer {
         var out: [RenderLight] = []
         for _ in 0..<(active.count > 1 ? 2 : 1) {
             let all = source + out
+            bounce.ies = iesAtlas(all)
             let u = Self.uniforms(all, nets: netCount, sigma: Float(input.haze?.sigma ?? 0))
             guard let buffer = device.makeBuffer(bytes: u, length: u.count * MemoryLayout<LightUniforms>.stride),
                   let e = bounce.directLux(patches, lights: buffer, lightCount: u.count, maps: shadows.texture,

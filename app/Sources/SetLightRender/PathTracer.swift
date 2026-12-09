@@ -47,6 +47,7 @@ public final class PathTracer {
         var env: MTLTexture
         var uniforms: Trace
         var target: MTLTexture
+        var ies: MTLTexture
         var row = 0, rows = 8
         var perRow = 0.0           // ms of GPU for the costliest row seen lately
         var samples = 0
@@ -219,7 +220,7 @@ public final class PathTracer {
         job = Job(input: input, rect: rect, width: width, height: height, scene: scene, primitives: primitives, instances: instances,
                   lights: lightBuffer, holes: holeBuffer, accum: accum, stats: stats,
                   probes: probes.flatMap { device.makeBuffer(bytes: $0, length: $0.count * MemoryLayout<PathProbe>.stride) },
-                  resources: resources, env: envMap == nil ? blank : envMap!, uniforms: uniforms, target: target)
+                  resources: resources, env: envMap == nil ? blank : envMap!, uniforms: uniforms, target: target, ies: renderer.iesAtlas(source))
     }
 
     /// One band of one sample per pixel, sized to about 25 ms of GPU. `samples` counts finished passes over the picture;
@@ -241,6 +242,7 @@ public final class PathTracer {
         e.setBuffer(j.stats, offset: 0, index: 6)
         e.setBuffer(j.probes ?? j.accum, offset: 0, index: 7)
         e.setTexture(j.env, index: 0)
+        e.setTexture(j.ies, index: 6)
         e.useResources(j.resources, usage: .read)
         e.useResources(j.primitives, usage: .read)
         e.dispatchThreads(MTLSize(width: j.rect.w, height: rows, depth: 1),
