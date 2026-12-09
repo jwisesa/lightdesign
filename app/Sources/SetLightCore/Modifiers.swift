@@ -111,6 +111,34 @@ public struct GripInstance: Codable, Equatable, Sendable, Identifiable {
     }
 }
 
+/// One stand under a frame, flag or board.
+public struct GripSupport: Equatable, Sendable {
+    public var base, top: SIMD3<Double>
+    public var stand: Stand?
+    public var kind: StandKind
+    public var arm: Bool                    // grip head and 40" arm toward the grip
+    /// Leg-tip circle diameter; without data C-stand 0.9 m, combo 1.2 m (ASSUMED).
+    public var footprint: Double { stand?.footprint ?? (kind == .comboStand ? 1.2 : 0.9) }
+    public var footprintIsDatasheet: Bool { stand?.footprintM != nil && stand?.status == "datasheet" }
+}
+
+public extension GripInstance {
+    static let armLength = 1.016
+    /// The one rule for what holds a grip up (ASSUMED rigging), used by the mesh, the plan and the equipment list.
+    func supports(_ c: Catalog) -> [GripSupport] {
+        let u = basis.u
+        guard position.y > 0.15 else { return [] }   // lying on the floor
+        let big = max(size.x, size.y) > 1.9          // 8×8 and up: a combo on each side
+        let kind: StandKind = big ? .comboStand : .cStand
+        let stand = c.stands.first { $0.kind == (big ? "combo" : "cStand") }
+        let offsets = big ? [-(size.x / 2 + 0.05), size.x / 2 + 0.05] : [size.x / 2 + 0.1]
+        return offsets.map { d in
+            let top = position + u * d
+            return GripSupport(base: SIMD3(top.x, 0, top.z), top: top, stand: stand, kind: kind, arm: !big)
+        }
+    }
+}
+
 /// A grip as the renderer needs it.
 public struct GripSurface: Sendable {
     public var id: UUID
@@ -142,6 +170,13 @@ public struct GripSurface: Sendable {
         return RenderLight(id: id, kind: .panel, position: centre + normal * (0.01 * out), direction: normal * out,
                            candela: k * lum * area / .pi, beamDeg: 110, rgb: eLux / lum,
                            panelSizeM: SIMD2(simd_length(du), simd_length(dv)), castsShadows: true)
+    }
+}
+
+public extension GripInstance {
+    /// As pictured in the catalog: front toward +z, bottom edge 0.2 m up.
+    static func sample(_ m: Modifier) -> GripInstance? {
+        m.faceM.map { GripInstance(modifierId: m.id, position: SIMD3(0, $0[1] / 2 + 0.2, 0), yawDeg: 180, sizeM: $0) }
     }
 }
 

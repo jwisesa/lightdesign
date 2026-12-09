@@ -364,6 +364,10 @@ public final class Renderer {
         }
     }
 
+    /// For the thumbnail renderer, so 2048 px character textures never pile up.
+    func purgeTextures() { (textures, modelTextures) = ([:], [:]) }
+    var cachedTextureCount: Int { textures.count + modelTextures.count }
+
     private func environmentTexture(_ map: EnvironmentMap) -> MTLTexture? {
         if let t = envTexture, t.id == map.id { return t.texture }
         let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba32Float, width: EnvironmentMap.width, height: EnvironmentMap.height, mipmapped: false)

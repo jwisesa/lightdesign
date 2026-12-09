@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import Metal
 import SetLightCore
@@ -75,6 +76,98 @@ private let data = root.appending(path: "../data").standardized
         try ImageExport.writePNG(r.renderImage(s, c, view: .thirdEye, width: 1280, height: 720), to: root.appending(path: "renders/stands.png"))
         try PlanExport.write(FloorPlan(s, c), to: root.appending(path: "renders/plan_grip.png"))
         try PlanExport.write(FloorPlan(s, c), to: root.appending(path: "renders/plan_grip.pdf"))
+    }
+
+    /// renders/grip_{thumbs,set}.png and renders/plan_gear.png for looking at.
+    @Test func gripAndGearPictures() throws {
+        let c = Catalog.load(dataDir: data)
+        let r = try renderer()
+        let grips = ["frame-4x4-lee-216", "frame-12x12", "ultrabounce-8x8", "flag-24x36", "net-double-4x4"].compactMap { c.modifier($0) }
+        var pictures = try grips.map { m in
+            try r.thumbnail(items: SceneMeshes.build(grip: try #require(GripInstance.sample(m)), c), width: 224, height: 168)
+        }
+        pictures += try c.gear.map { try r.thumbnail(items: SceneMeshes.build(prop: PropInstance(asset: $0.asset, position: .zero), c), width: 224, height: 168) }
+        let sheet = try #require(CGContext(data: nil, width: 224 * 4, height: 168 * 4, bitsPerComponent: 8, bytesPerRow: 0,
+                                           space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        for (i, picture) in pictures.enumerated() {
+            sheet.draw(picture, in: CGRect(x: i % 4 * 224, y: (3 - i / 4) * 168, width: 224, height: 168))
+        }
+        try ImageExport.writePNG(try #require(sheet.makeImage()), to: root.appending(path: "renders/grip_thumbs.png"))
+
+        // the 4x4 thumbnail is not an empty picture, and thumbnails leave no textures behind
+        let four = try r.thumbnail(items: SceneMeshes.build(grip: try #require(GripInstance.sample(grips[0])), c), width: 112, height: 84)
+        var px = [UInt8](repeating: 0, count: 112 * 84 * 4)
+        let g = try #require(CGContext(data: &px, width: 112, height: 84, bitsPerComponent: 8, bytesPerRow: 448,
+                                       space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        g.draw(four, in: CGRect(x: 0, y: 0, width: 112, height: 84))
+        let lit = stride(from: 0, to: px.count, by: 4).filter { i in (0..<3).contains { abs(Int(px[i + $0]) - Int(px[$0])) > 4 } }.count
+        #expect(lit > 112 * 84 / 20)
+        let before = r.cachedTextureCount
+        var times: [Double] = []
+        for m in c.modifiers.filter(\.isGrip).prefix(50) {
+            let items = SceneMeshes.build(grip: try #require(GripInstance.sample(m)), c)
+            let t = Date()
+            _ = try r.thumbnail(items: items, width: 112, height: 84)
+            times.append(-t.timeIntervalSinceNow * 1000)
+        }
+        times.sort()
+        print("grip thumbnail median \(times[times.count / 2]) ms, worst \(times.last!) ms")
+        #expect(times[times.count / 2] <= 15)
+        #expect(before == 0 && r.cachedTextureCount == 0)
+
+        var s = try scene(c)
+        s.lights = [s.lights[0]]
+        s.character.position = [0, 0, 0]
+        for (id, x) in [("frame-4x4-lee-216", -1.8), ("frame-12x12", 0.6)] {
+            _ = s.addGrip(try #require(c.modifier(id)), at: [x, 0, -1.6], facing: [x, 1.4, 3])
+        }
+        for (i, item) in c.gear.enumerated() {
+            let id = s.addProp(item.asset)
+            s.updateProp(id) { $0.position = [Double(i % 6) * 0.85 - 2.2, 0, i < 6 ? 0.5 : 1.7] }
+        }
+        s.orbit = OrbitState(target: [0, 0.8, 0], azimuthDeg: 25, elevationDeg: 30, distanceM: 8)
+        r.gizmos = Gizmos(camera: false, lights: [])
+        try ImageExport.writePNG(r.renderImage(s, c, view: .thirdEye, width: 1280, height: 720), to: root.appending(path: "renders/grip_set.png"))
+        try PlanExport.write(FloorPlan(s, c), to: root.appending(path: "renders/plan_gear.png"))
+    }
+
+    @Test func performanceDraggingALargeFrame() throws {
+        let device = try #require(MTLCreateSystemDefaultDevice())
+        let r = try Renderer(device: device)
+        let queue = try #require(device.makeCommandQueue())
+        let c = Catalog.load(dataDir: data)
+        var s = try scene(c)
+        while s.lights.count < 4 { s.lights.append(LightInstance(fixtureId: "amaran-halo-600x", name: "p", position: [Double(s.lights.count) - 2, 2.2, 1], dimmer: 0.01)) }
+        let frame12 = try #require(c.modifier("frame-12x12-lee-216"))
+        let added = s.addGrip(frame12, at: [0, 0, -1], facing: s.character.facePoint(c))
+        let id = try #require(added)
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: 1920, height: 1080, mipmapped: false)
+        d.usage = .renderTarget
+        d.storageMode = .private
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = device.makeTexture(descriptor: d)
+        for view in [ViewKind.monitor, .thirdEye] {
+            func frame() throws {
+                let cb = try #require(queue.makeCommandBuffer())
+                r.draw(s, c, view: view, into: pass, size: CGSize(width: 1920, height: 1080), commandBuffer: cb)
+                cb.commit()
+                cb.waitUntilCompleted()
+                #expect(cb.error == nil)
+            }
+            r.deferBounce = false
+            try frame()
+            r.deferBounce = true
+            var times: [Double] = []
+            for i in 0..<30 {
+                s.updateGrip(id) { $0.position.x = Double(i % 10) * 0.05 }
+                let t = Date()
+                try frame()
+                times.append(-t.timeIntervalSinceNow * 1000)
+            }
+            times.sort()
+            print("drag 12x12, \(view.rawValue): median \(times[15]) ms, worst \(times.last!) ms")
+            #expect(times[15] <= 33)
+        }
     }
 
     private func spot(at p: SIMD3<Float>, toward t: SIMD3<Float>, candela: Float = 4000) -> RenderLight {

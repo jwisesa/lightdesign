@@ -174,6 +174,12 @@ struct InspectorView: View {
     @ViewBuilder private func propSections(_ p: PropInstance) -> some View {
         TapeSection("Prop") {
             LabeledContent("Model", value: model.catalog.propName(p.asset))
+            if let gear = model.catalog.gearItem(p.asset) {
+                LabeledContent("Confidence") {
+                    Text(gear.statusLabel).foregroundStyle(gear.status == "datasheet" ? Color.secondary : Theme.assumed)
+                }
+                if let note = gear.note { Text(note).font(.caption).foregroundStyle(.secondary) }
+            }
             Toggle("Locked", isOn: Binding(get: { model.document.prop(p.id)?.locked == true },
                                            set: { v in model.step { model.updateProp(p.id) { $0.locked = v ? true : nil } } }))
                 .help("Click still selects; dragging it orbits the view")
@@ -257,10 +263,18 @@ struct InspectorView: View {
                 set: { v in model.document.updateGrip(g.id) { $0[keyPath: path] = v } })
     }
 
+    private func standText(_ g: GripInstance) -> String {
+        let all = g.supports(model.catalog)
+        guard let first = all.first else { return "None: lying on the floor (rigging ASSUMED)" }
+        let name = first.kind == .comboStand ? "combo stand" : "C-stand"
+        return "\(all.count) \(name)\(all.count > 1 ? "s" : ""), footprint \(num(first.footprint)) m \(first.footprintIsDatasheet ? "DATASHEET" : "ASSUMED") (rigging ASSUMED)"
+    }
+
     @ViewBuilder private func gripSections(_ g: GripInstance) -> some View {
         let m = model.catalog.modifier(g.modifierId)
         TapeSection("Grip") {
             LabeledContent("Item", value: model.catalog.gripName(g))
+            LabeledContent("Stands") { Text(standText(g)).help("Which stands hold it is ASSUMED rigging") }
             LabeledContent("Size w × h") { Text("\(num(g.size.x)) × \(num(g.size.y)) m").monospacedDigit() }
             if let m {
                 LabeledContent("Confidence") { ConfidenceBadge(modifier: m) }

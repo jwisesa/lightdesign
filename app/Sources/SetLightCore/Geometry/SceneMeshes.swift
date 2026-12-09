@@ -222,6 +222,10 @@ public enum SceneMeshes {
         var items: [DrawItem]
         if let b = p.backdrop {
             return [backdropItem(p, b)]
+        } else if let g = c.gearItem(p.asset) {
+            // ASSUMED albedos: wood, black fabric, bare metal
+            let albedo: Float = switch g.kind { case .applebox: 0.35; case .sandbag: 0.05; case .track, .tripod: 0.2; case .dolly: 0.1; case .ladder: 0.4 }
+            items = [item(gearMesh(kind: g.kind, size: f3(g.size)).transformed(by: placement(p)), .diffuse(albedo: V3(repeating: albedo)), both, shadow: true)]
         } else if let a = c.prop(p.asset), let groups = a.groups() {
             let place = placement(p)
             items = groups.map { g in
@@ -250,6 +254,47 @@ public enum SceneMeshes {
         }
         for i in items.indices { items[i].cubeCentre = centre }
         return items
+    }
+
+    // MARK: Grip gear
+
+    /// Standing on the floor, centred, inside `size` (w, h, d).
+    static func gearMesh(kind: GearItem.Kind, size s: V3) -> Mesh {
+        let w = s.x, h = s.y, d = s.z
+        func box(_ size: V3, _ at: V3) -> Mesh { Prim.box(size: size).transformed(by: Prim.translation(at)) }
+        func rod(_ a: V3, _ b: V3, _ r: Float) -> Mesh { Prim.cylinder(from: a, to: b, radius: r) }
+        let sides: [Float] = [-1, 1]
+        switch kind {
+        case .applebox:
+            return box(s, V3(0, h / 2, 0))
+        case .sandbag:
+            let r = min(h / 2, d / 4)
+            return .merged(sides.map { Prim.capsule(from: V3(-w / 2 + r, r, $0 * (d / 2 - r)), to: V3(w / 2 - r, r, $0 * (d / 2 - r)), radius: r) })
+        case .track:
+            let gauge: Float = 0.62   // ASSUMED rail centres
+            let rails = sides.map { rod(V3($0 * gauge / 2, h - 0.02, -d / 2), V3($0 * gauge / 2, h - 0.02, d / 2), 0.02) }
+            let count = max(1, Int(((d - 0.06) / 0.6).rounded(.up)))
+            return .merged(rails + (0...count).map { box(V3(w, h - 0.04, 0.06), V3(0, (h - 0.04) / 2, -d / 2 + 0.03 + (d - 0.06) * Float($0) / Float(count))) })
+        case .dolly:
+            let r = (h - 0.06) / 2
+            let wheels = sides.flatMap { x in sides.map { z in rod(V3(x * w / 2, r, z * (d / 2 - r)), V3(x * (w / 2 - 0.06), r, z * (d / 2 - r)), r) } }
+            return .merged([box(V3(w, 0.06, d), V3(0, h - 0.03, 0))] + wheels)
+        case .tripod:
+            let apex = V3(0, h - 0.1, 0)
+            let legs = (0..<3).map { k -> Mesh in
+                let a = Float(k) * 2 * .pi / 3
+                return rod(V3(sin(a) * w / 2, 0, cos(a) * d / 2), apex, 0.018)
+            }
+            return .merged(legs + [box(V3(0.12, 0.1, 0.12), V3(0, h - 0.05, 0))])
+        case .ladder:
+            let x = w / 2 - 0.02
+            let rails = sides.flatMap { sx in sides.map { sz in rod(V3(sx * x, 0, sz * (d / 2 - 0.02)), V3(sx * x, h - 0.02, 0), 0.02) } }
+            let rungs = stride(from: Float(0.3), to: h - 0.1, by: 0.3).map { y in
+                let z = (d / 2 - 0.02) * (1 - y / (h - 0.02))
+                return rod(V3(-x, y, z), V3(x, y, z), 0.015)
+            }
+            return .merged(rails + rungs)
+        }
     }
 
     private static func backdropItem(_ p: PropInstance, _ b: Backdrop) -> DrawItem {

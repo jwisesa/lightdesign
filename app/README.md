@@ -20,7 +20,7 @@ Tes: `swift test -c release`. Tes render butuh GPU Metal dan menulis gambar ke `
 ## Area jendela
 
 - **Sidebar kiri, atas:** isi scene (Camera, Character, Room), preset lokasi, props, grip (frame, flag, board, net, silk), dan lampu.
-- **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers" untuk modifier, gel, dan grip; "People, props" untuk karakter dan furnitur. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture, grip, karakter, dan prop bisa diseret ke third eye. "Simulated only" menyembunyikan item yang belum disimulasikan.
+- **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers" untuk modifier, gel, grip, dan "Grip gear" (apple box, sandbag, track, dolly, tripod, tangga); "People, props" untuk karakter dan furnitur. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture, grip, grip gear, karakter, dan prop bisa diseret ke third eye. Baris grip dan grip gear punya thumbnail 3D. "Simulated only" menyembunyikan item yang belum disimulasikan.
 - **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini. E: pan dan tilt lampu atau kamera. "Light meter": lux, foot-candle, T-stop di wajah atau titik yang diklik, tombol middle grey (C = 250, ASSUMED), dan rasio key:fill (key = sumber langsung terkuat di titik itu). "Swap fixture" di inspector mengganti jenis lampu.
 - **Monitor:** gambar dari kamera film. Bisa di dock, float, disembunyikan, atau ditukar dengan third eye.
 - **Light schedule (dock bawah):** dimmer, CCT, tinggi, lux, watt, ampere, nomor sirkuit, dan label dasar angka tiap lampu. Ikon mata mematikan atau menyalakan lampu.
@@ -94,12 +94,19 @@ Dihitung pada output penuh (dimmer diabaikan) dan lampu yang dimatikan tetap dih
 - Di daftar alat, jumlah sandbag (1 per stand, 2 per boom) dan stinger (1 per lampu) ASSUMED.
 - Ini perkiraan untuk perencanaan, bukan perhitungan instalasi listrik.
 
+## Grip dan grip gear
+
+- **Stand di bawah grip** (rigging ASSUMED): sisi terbesar sampai 1,9 m memakai satu C-stand dengan grip head dan arm 40 inci; yang lebih besar (8×8 ke atas) memakai dua combo stand di kiri dan kanan; grip yang rebah di lantai (tinggi tengah di bawah 0,15 m) tanpa stand. Stand ini ikut masuk daftar alat dan hitungan sandbag. Di set nyata frame 12×12 atau 20×20 sering memakai high roller atau digantung.
+- **Footprint** tampil di denah sebagai lingkaran. `stands.json` belum punya angka footprint, jadi C-stand 0,9 m dan combo 1,2 m ASSUMED.
+- **Grip gear** diperlakukan seperti prop (geser, putar, ⌘D, ⌫, sembunyikan, footprint di denah) dan tampil di bagian "Grip" daftar scene. Track disusun dengan menduplikasi seksi lalu menyambungnya; tidak ada track lengkung. Semua ukuran di `gear.json` ASSUMED: belum dicek ke halaman pabrik, dan beratnya tidak diisi.
+
 ## Folder data (`data/`)
 
 | Isi | Keterangan |
 |---|---|
 | `fixtures/` | fixture per merek |
 | `modifiers.json`, `stands.json`, `locations.json` | modifier dan grip, stand, preset lokasi |
+| `gear.json` | grip gear: ukuran w, h, d dan status tiap item |
 | `desqueeze/`, `cameras.json`, `lenses.json` | database kamera dan lensa |
 | `characters/` | karakter hasil konversi, tidak masuk git; tanpa ini dipakai mannequin |
 | `props/` | furnitur Poly Haven (CC0) hasil konversi, tidak masuk git; tanpa ini dipakai kotak pengganti |

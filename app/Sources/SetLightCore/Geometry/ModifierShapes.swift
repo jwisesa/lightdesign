@@ -76,7 +76,7 @@ extension SceneMeshes {
         return out
     }
 
-    /// A frame, flag or board on a C-stand arm: two faces 2 mm apart and an edge.
+    /// A frame, flag or board on its stands: two faces 2 mm apart and an edge.
     public static func build(grip g: GripInstance, _ c: Catalog) -> [DrawItem] {
         let m = c.modifier(g.modifierId), effect = m?.gripEffect ?? .inert("not in the catalog")
         let b = g.basis, s = g.size
@@ -104,18 +104,22 @@ extension SceneMeshes {
         }
         let corners = [p - u - v, p + u - v, p + u + v, p - u + v]
         var frame = (0..<4).map { Prim.cylinder(from: corners[$0], to: corners[($0 + 1) % 4], radius: 0.012) }
-        // C-stand beside the grip, grip head and 40" arm to it
-        let side = f3(b.u), riser = p + side * Float(s.x / 2 + 0.1)
-        if riser.y > 0.15 {
-            let spec = c.stands.first { $0.kind == "cStand" }
-            // not clamped: the arm must meet the grip wherever it is
-            var free = spec
+        let side = f3(b.u)
+        for support in g.supports(c) {
+            let top = f3(support.top)
+            // not clamped: the stand must meet the grip wherever it is
+            var free = support.stand
             free?.minHeightM = nil
             free?.maxHeightM = nil
-            frame.append(standMesh(.cStand, headHeightM: Double(riser.y), spec: free)
-                .transformed(by: Prim.translation(V3(riser.x, 0, riser.z))))
-            frame.append(Prim.sphere(center: riser, radius: 0.04))
-            frame.append(Prim.cylinder(from: riser, to: riser - side * 1.016, radius: 0.008))
+            frame.append(standMesh(support.kind, headHeightM: Double(top.y), spec: free)
+                .transformed(by: Prim.translation(V3(top.x, 0, top.z))))
+            frame.append(Prim.sphere(center: top, radius: 0.04))
+            if support.arm {
+                frame.append(Prim.cylinder(from: top, to: top - side * Float(GripInstance.armLength), radius: 0.008))
+            } else {   // clamp to the frame's side
+                let edge = p + side * (simd_dot(top - p, side) > 0 ? Float(s.x / 2) : -Float(s.x / 2))
+                frame.append(Prim.cylinder(from: top, to: edge, radius: 0.012))
+            }
         }
         items.append(item(.merged(frame), 0.2, shadow: false))
         return items

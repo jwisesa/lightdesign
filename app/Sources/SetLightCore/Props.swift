@@ -34,6 +34,27 @@ public struct PropInstance: Codable, Equatable, Sendable, Identifiable {
     public var isImport: Bool { ImportedModel.path(asset) != nil }
 }
 
+/// One entry of data/gear.json: apple boxes, sandbags, track. Placed as a prop whose asset is "gear:<id>".
+public struct GearItem: Decodable, Hashable, Sendable, Identifiable {
+    public enum Kind: String, Decodable, Sendable { case applebox, sandbag, track, dolly, tripod, ladder }
+    public var id, name: String
+    public var kind: Kind
+    public var sizeM: [Double]                 // w, h, d
+    public var weightKg: Double?
+    public var sourceUrl, accessed, note: String?
+    public var status: String                  // datasheet, third_party, assumed
+    public var size: SIMD3<Double> {
+        sizeM.count == 3 && sizeM.allSatisfy({ $0 > 0 && $0 < 20 }) ? SIMD3(sizeM[0], sizeM[1], sizeM[2]) : SIMD3(repeating: 0.5)
+    }
+    public var statusLabel: String { status.replacingOccurrences(of: "_", with: " ").uppercased() }
+    public static let prefix = "gear:"
+    public var asset: String { Self.prefix + id }
+}
+
+public extension PropInstance {
+    var isGear: Bool { asset.hasPrefix(GearItem.prefix) }
+}
+
 /// Open ground under a sun and a uniform sky. All defaults are ASSUMED clear-day values, not measurements.
 public struct Outdoor: Codable, Equatable, Sendable {
     public var sunAzimuthDeg = 45.0     // 0 = from +z (behind the default camera), positive toward +x
@@ -122,8 +143,13 @@ public extension Catalog {
         locations.lazy.flatMap(\.props).first { $0.asset == asset }
     }
     func prop(_ asset: String) -> PropAsset? { props.first { $0.id == asset } }
+    /// nil for anything but a known "gear:<id>".
+    func gearItem(_ asset: String) -> GearItem? {
+        asset.hasPrefix(GearItem.prefix) ? gear.first { $0.asset == asset } : nil
+    }
     func propName(_ asset: String) -> String {
         if let path = ImportedModel.path(asset) ?? Backdrop.path(asset) { return URL(filePath: path).deletingPathExtension().lastPathComponent }
+        if let g = gearItem(asset) { return g.name }
         return prop(asset)?.name ?? presetItem(asset)?.name ?? asset
     }
     /// As placed: an imported model is scaled; a missing one is the plain 0.5 m cube.
@@ -135,13 +161,14 @@ public extension Catalog {
     }
     /// Width, height, depth: the baked mesh, else the preset's fallback box, else a 0.5 m cube.
     func propSize(_ asset: String) -> SIMD3<Double> {
+        if let g = gearItem(asset) { return g.size }
         if let a = prop(asset) { return a.bboxM }
         guard let b = presetItem(asset)?.fallbackBoxM, b.count == 3, b.allSatisfy({ $0 > 0 }) else { return SIMD3(repeating: 0.5) }
         return SIMD3(b[0], b[1], b[2])
     }
     /// Everything that can be inserted, downloaded or not.
     var propIds: [String] {
-        Set(props.map(\.id) + locations.flatMap { $0.props.map(\.asset) }).sorted { propName($0) < propName($1) }
+        Set(props.map(\.id) + locations.flatMap { $0.props.map(\.asset) } + gear.map(\.asset)).sorted { propName($0) < propName($1) }
     }
 
     /// On the floor, with the turned bounding box inside the room.

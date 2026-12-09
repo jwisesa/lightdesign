@@ -199,11 +199,18 @@ public struct FloorPlan: Sendable {
             case .net: [line(ends, 0.2, 2.5, dashed: true), tick]
             default: [line(ends, 0.4, 1.2, dashed: true)]
             }
-            page.append(.group(id: "grip-\(g.id.uuidString)", symbol))
+            let stands = g.supports(c).flatMap { s -> [PlanPrimitive] in
+                [.circle(at(s.base), radius: s.footprint / 2 * k, stroke: 0.7, fill: nil, width: 0.5)]
+                    + (s.arm ? [line([at(s.base), at(s.top - b.u * GripInstance.armLength)], 0.3, 0.75)] : [])
+            }
+            page.append(.group(id: "grip-\(g.id.uuidString)", stands + symbol))
         }
 
         // symbols first, so every label can avoid all of them
-        for g in doc.visibleGrips { block(at(g.position), 6) }
+        for g in doc.visibleGrips {
+            block(at(g.position), 6)
+            for s in g.supports(c) { block(at(s.base), s.footprint / 2 * k) }
+        }
         for l in lights { block(at(l.position), 8) }
         if !doc.isHidden(.camera) { block(at(doc.camera.position), 9) }
         if !doc.isHidden(.character) { block(at(doc.character.position), 9) }

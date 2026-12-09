@@ -94,3 +94,25 @@ private final class Ids: NSObject, XMLParserDelegate {
     let row = FloorPlan.schedule(s, Catalog(), includeHidden: true)
     #expect(row.count == 1 && row[0].lux != "0")
 }
+
+@Test func planShowsGripStandsAndGearFootprints() throws {
+    var s = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: ""))
+    s.grip = [GripInstance(modifierId: "frame-4x4", position: [-1, 1.4, 0], sizeM: [1.2, 1.2]),
+              GripInstance(modifierId: "frame-12x12", position: [0, 2.4, -1], sizeM: [3.6, 3.6])]
+    s.props = [PropInstance(asset: "gear:applebox-full", position: [1, 0, 1])]
+    let plan = FloorPlan(s, catalog), k = plan.pointsPerMetre
+    for (g, count) in zip(s.grip!, [1, 2]) {
+        let group = try #require(plan.pages[0].compactMap { p -> [PlanPrimitive]? in
+            if case let .group(id, children) = p, id == "grip-\(g.id.uuidString)" { return children } else { return nil }
+        }.first)
+        let radii = group.compactMap { if case let .circle(_, r, _, _, _) = $0 { return r } else { return nil } }
+        #expect(radii.count == count)
+        #expect(zip(radii, g.supports(catalog)).allSatisfy { abs($0 - $1.footprint / 2 * k) < 0.1 })
+    }
+    let boxes = plan.pages[0].compactMap { p -> [CGPoint]? in
+        if case let .path(points, true, _, fill, _, _) = p, fill == 0.94 { return points } else { return nil }
+    }
+    #expect(boxes.count == 1)
+    let xs = boxes[0].map(\.x), ys = boxes[0].map(\.y)
+    #expect(abs((xs.max()! - xs.min()!) / k - 0.508) < 0.001 && abs((ys.max()! - ys.min()!) / k - 0.305) < 0.001)
+}

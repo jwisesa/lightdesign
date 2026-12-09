@@ -138,6 +138,7 @@ public struct Catalog: Sendable {
     public var locations: [LocationPreset] = []    // data/locations.json
     public var modifiers: [Modifier] = []          // data/modifiers.json
     public var stands: [Stand] = []                // data/stands.json
+    public var gear: [GearItem] = []               // data/gear.json
 
     public init(fixtures: [FixtureSpec] = [], cameras: [CameraBody] = [], lenses: [LensSeries] = [], issues: [CatalogIssue] = []) {
         self.fixtures = fixtures

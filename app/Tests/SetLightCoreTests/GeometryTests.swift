@@ -122,3 +122,46 @@ import Testing
         }
     }
 }
+
+@Test func gripSupportsFollowTheSizeRule() throws {
+    let data = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        .deletingLastPathComponent().appendingPathComponent("data")
+    let c = Catalog.load(dataDir: data)
+    func grip(_ side: Double, y: Double = 2) -> GripInstance { GripInstance(modifierId: "x", position: [0, y, 0], sizeM: [side, side]) }
+    let small = grip(1.2).supports(c)
+    #expect(small.count == 1 && small[0].arm && small[0].kind == .cStand && abs(small[0].base.x - 0.7) < 0.001 && small[0].base.y == 0)
+    let big = grip(3.6, y: 2.4).supports(c)
+    #expect(big.map { ($0.base.x * 1000).rounded() }.sorted() == [-1850, 1850] && big.allSatisfy { !$0.arm && $0.kind == .comboStand })
+    #expect(grip(1.2, y: 0.14).supports(c).isEmpty)
+    for g in [grip(1.2), grip(3.6, y: 2.4)] {
+        let stands = try #require(SceneMeshes.build(grip: g, c).last).mesh.positions
+        for s in g.supports(c) {
+            // the riser ends under a 4 cm grip head centred on `top`
+            let near = stands.filter { abs($0.x - Float(s.top.x)) < 0.03 && abs($0.z) < 0.05 }   // clear of the frame tube
+            #expect(abs((near.map(\.y).max() ?? 0) - 0.04 - Float(s.top.y)) < 0.001)
+        }
+    }
+}
+
+@Test func gearIsAPropWithItsOwnMeshAndFootprint() throws {
+    let data = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        .deletingLastPathComponent().appendingPathComponent("data")
+    let c = Catalog.load(dataDir: data)
+    #expect(c.gear.count == 11 && !c.issues.contains { $0.file == "gear.json" })
+    for g in c.gear {
+        let mesh = try #require(SceneMeshes.build(prop: PropInstance(asset: g.asset, position: .zero), c).first).mesh
+        let lo = mesh.positions.reduce(SIMD3<Float>(repeating: 99)) { simd_min($0, $1) }
+        let hi = mesh.positions.reduce(SIMD3<Float>(repeating: -99)) { simd_max($0, $1) }
+        let size = SIMD3<Float>(Float(g.size.x), Float(g.size.y), Float(g.size.z))
+        #expect(lo.y > -0.02 && hi.y < size.y + 0.02 && hi.x - lo.x < size.x + 0.04 && hi.z - lo.z < size.z + 0.04, "\(g.id) \(lo) \(hi)")
+        #expect(hi.y - lo.y > size.y * 0.9, "\(g.id)")
+    }
+    var s = SceneFile.defaultScene(c)
+    _ = s.addProp("gear:applebox-full")
+    #expect(c.propSize("gear:applebox-full") == [0.508, 0.203, 0.305])
+    #expect(Equipment.list(s, c).filter { $0.category == "Grip gear" }.map(\.qty) == [1])
+    #expect(!Equipment.list(s, c).contains { $0.category == "Art department" && $0.item.contains("Apple") })
+    _ = s.addProp("gear:x")
+    #expect(try SceneFile.decode(SceneFile.encode(s)) == s && c.propSize("gear:x") == SIMD3(repeating: 0.5))
+    #expect(SceneMeshes.build(prop: s.props![1], c).count == 1)
+}

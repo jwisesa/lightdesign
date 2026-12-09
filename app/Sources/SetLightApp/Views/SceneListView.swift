@@ -26,24 +26,26 @@ struct SceneListView: View {
                     .help("Replaces the room and furniture; character stays; camera and lights are kept inside the walls")
                 }
                 TapeSection("Props") {
-                    ForEach(model.panelDocument.props ?? []) { prop in
+                    ForEach((model.panelDocument.props ?? []).filter { !$0.isGear }) { prop in
                         row(.prop(prop.id), "chair")
                     }
                     ForEach(Array(model.importing.enumerated()), id: \.offset) { Text("\($0.element) · Loading…").foregroundStyle(.secondary) }
                     Menu("Add Prop") {
-                        ForEach(model.catalog.propIds, id: \.self) { id in
+                        ForEach(model.catalog.propIds.filter { !$0.hasPrefix(GearItem.prefix) }, id: \.self) { id in
                             Button(model.catalog.propName(id)) { model.addProp(id) }
                         }
                     }
                     .help("Inserts at the room centre")
                 }
                 TapeSection("Grip") {
-                    if (model.panelDocument.grip ?? []).isEmpty {
-                        Text("Frames, flags, boards: Modifiers catalog").foregroundStyle(.secondary)
+                    let gear = (model.panelDocument.props ?? []).filter(\.isGear)
+                    if (model.panelDocument.grip ?? []).isEmpty && gear.isEmpty {
+                        Text("Frames, flags, boards and gear: Modifiers catalog").foregroundStyle(.secondary)
                     }
                     ForEach(model.panelDocument.grip ?? []) { g in
                         row(.grip(g.id), "rectangle.portrait")
                     }
+                    ForEach(gear) { row(.prop($0.id), "shippingbox") }
                     if model.panelDocument.shadowOverflow(model.catalog) > 0 {
                         Label("\(model.panelDocument.shadowOverflow(model.catalog)) emitters without shadows (8 max)", systemImage: "exclamationmark.triangle.fill")
                             .foregroundStyle(Theme.assumed)
@@ -191,7 +193,7 @@ struct PeoplePropsView: View {
                     ForEach(model.catalog.characters) { row("char:\($0.id)", $0.name, "figure.stand") }
                 }
                 Section("Props") {
-                    ForEach(model.catalog.propIds, id: \.self) { row("prop:\($0)", model.catalog.propName($0), "chair") }
+                    ForEach(model.catalog.propIds.filter { !$0.hasPrefix(GearItem.prefix) }, id: \.self) { row("prop:\($0)", model.catalog.propName($0), "chair") }
                 }
             }
             .contextMenu(forSelectionType: String.self) { ids in

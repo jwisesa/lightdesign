@@ -1,0 +1,13 @@
+[
+  {"id": "applebox-full", "name": "Apple box, full", "kind": "applebox", "sizeM": [0.508, 0.203, 0.305], "status": "assumed", "note": "Nominal 20 x 12 in apple box; no maker page checked, so ASSUMED. Weight unknown."},
+  {"id": "applebox-half", "name": "Apple box, half", "kind": "applebox", "sizeM": [0.508, 0.102, 0.305], "status": "assumed", "note": "Nominal 20 x 12 in apple box; no maker page checked, so ASSUMED. Weight unknown."},
+  {"id": "applebox-quarter", "name": "Apple box, quarter", "kind": "applebox", "sizeM": [0.508, 0.051, 0.305], "status": "assumed", "note": "Nominal 20 x 12 in apple box; no maker page checked, so ASSUMED. Weight unknown."},
+  {"id": "applebox-pancake", "name": "Apple box, pancake", "kind": "applebox", "sizeM": [0.508, 0.025, 0.305], "status": "assumed", "note": "Nominal 20 x 12 in apple box; no maker page checked, so ASSUMED. Weight unknown."},
+  {"id": "sandbag-15lb", "name": "Sandbag 15 lb", "kind": "sandbag", "sizeM": [0.45, 0.12, 0.25], "status": "assumed", "note": "Size ASSUMED; weight not checked against a maker (the name is the nominal fill)."},
+  {"id": "sandbag-25lb", "name": "Sandbag 25 lb", "kind": "sandbag", "sizeM": [0.55, 0.14, 0.28], "status": "assumed", "note": "Size ASSUMED; weight not checked against a maker (the name is the nominal fill)."},
+  {"id": "track-8ft", "name": "Dolly track 8 ft", "kind": "track", "sizeM": [0.7, 0.08, 2.438], "status": "assumed", "note": "Section length nominal; width and 0.62 m gauge (rail centres) ASSUMED. No maker page checked."},
+  {"id": "track-4ft", "name": "Dolly track 4 ft", "kind": "track", "sizeM": [0.7, 0.08, 1.219], "status": "assumed", "note": "Section length nominal; width and 0.62 m gauge (rail centres) ASSUMED. No maker page checked."},
+  {"id": "dolly-doorway", "name": "Doorway dolly", "kind": "dolly", "sizeM": [0.76, 0.25, 1.22], "status": "assumed", "note": "Generic doorway dolly, size ASSUMED; no maker page checked."},
+  {"id": "tripod", "name": "Tripod", "kind": "tripod", "sizeM": [1.0, 1.5, 1.0], "status": "assumed", "note": "ASSUMED spread and height; no brand."},
+  {"id": "ladder-6ft", "name": "Ladder 6 ft", "kind": "ladder", "sizeM": [0.55, 1.83, 0.9], "status": "assumed", "note": "ASSUMED A-frame."}
+]

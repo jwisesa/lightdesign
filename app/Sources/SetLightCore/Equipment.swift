@@ -50,6 +50,15 @@ public enum Equipment {
         }
         for g in s.grip ?? [] {
             add("Grip", String(format: "%@ (%.2f × %.2f m)", c.gripName(g), g.size.x, g.size.y), basis: c.modifier(g.modifierId)?.confidenceLabel ?? "MISSING")
+            for support in g.supports(c) {
+                stands += 1
+                add("Grip", support.stand?.name ?? (support.kind == .comboStand ? "Combo stand" : "C-stand"),
+                    basis: "ASSUMED", note: support.arm ? "grip stand with head and arm" : "grip stand")
+            }
+        }
+        for prop in s.props ?? [] where prop.isGear {
+            let g = c.gearItem(prop.asset)
+            add("Grip gear", g?.name ?? prop.asset, basis: g?.statusLabel ?? "MISSING")
         }
         add("Expendables", "Sandbag", stands + 2 * booms, basis: "ASSUMED", note: "1 per stand, 2 per boom")
         add("Expendables", "Stinger (extension cable)", s.lights.count, basis: "ASSUMED", note: "1 per light")
@@ -58,7 +67,7 @@ public enum Equipment {
             add("Power", String(format: "%g A circuits at %g V", p.setting.circuitAmps, p.setting.volts), p.circuits.count, basis: "ASSUMED",
                 note: String(format: "total %.0f W, %.2f A, %.0f VA", p.watts, p.amps, p.va))
         }
-        for prop in s.props ?? [] { add("Art department", c.propName(prop.asset)) }
+        for prop in s.props ?? [] where !prop.isGear { add("Art department", c.propName(prop.asset)) }
         if let who = s.character.asset(c) { add("Art department", "Wardrobe: \(who.name)") }
         return out
     }

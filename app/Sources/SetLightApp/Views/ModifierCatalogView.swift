@@ -41,6 +41,7 @@ struct ModifierCatalogView: View {
                 && (!onlyWorking || problem($0) == nil)
         }
         let groups = Dictionary(grouping: shown, by: \.type).sorted { $0.key < $1.key }
+        let gear = type == nil ? model.catalog.gear.filter { matches(query, "\($0.name) \($0.kind.rawValue) grip gear") } : []
         VStack(spacing: 0) {
             Text(fixture.map { "Fits \($0.brand) \($0.model), plus grip" } ?? "All. Select a light to see what fits it.")
                 .font(.caption).foregroundStyle(.secondary).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
@@ -66,17 +67,24 @@ struct ModifierCatalogView: View {
                         }
                     }
                 }
+                if !gear.isEmpty {
+                    Section("Grip gear  \(gear.count)") {
+                        ForEach(gear) { g in
+                            gearRow(g).tag(g.asset).itemProvider { NSItemProvider(object: "prop:\(g.asset)" as NSString) }
+                        }
+                    }
+                }
             }
             .contextMenu(forSelectionType: String.self) { ids in
                 Button("Use") { use(ids.first) }
             } primaryAction: { use($0.first) }
             .scrollContentBackground(.hidden)
             .onKeyPress(.return) { use(picked); return .handled }
-            .overlay { if shown.isEmpty { ContentUnavailableView("No Modifiers", systemImage: "magnifyingglass") } }
+            .overlay { if shown.isEmpty && gear.isEmpty { ContentUnavailableView("No Modifiers", systemImage: "magnifyingglass") } }
             HStack {
                 Button(picked.flatMap(model.catalog.modifier)?.isGrip == false ? "Put On / Off" : "Place", systemImage: "plus") { use(picked) }
                     .disabled(!canUse(picked))
-                Text("Drag frames, flags and boards onto the set").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                Text("Drag frames, flags, boards and gear onto the set").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 Spacer()
             }
             .controlSize(.small).padding(8)
@@ -84,13 +92,28 @@ struct ModifierCatalogView: View {
     }
 
     private func canUse(_ id: String?) -> Bool {
+        if id.flatMap(model.catalog.gearItem) != nil { return true }
         guard let m = id.flatMap(model.catalog.modifier) else { return false }
         return m.isGrip || (fixture != nil && m.isForLight && problem(m) == nil)
     }
 
     private func use(_ id: String?) {
+        if let g = id.flatMap(model.catalog.gearItem) { return model.addProp(g.asset) }
         guard canUse(id), let m = id.flatMap(model.catalog.modifier) else { return }
         if m.isGrip { model.addGrip(m) } else { model.toggleModifier(m) }
+    }
+
+    private func gearRow(_ g: GearItem) -> some View {
+        HStack(spacing: 6) {
+            FoamPocket {
+                CatalogThumbnail(key: g.asset, model: model) { SceneMeshes.build(prop: PropInstance(asset: g.asset, position: .zero), model.catalog) }
+            }
+            Text(g.name).lineLimit(1).truncationMode(.middle)
+            Spacer()
+            Text(g.statusLabel).font(Theme.label(11)).tracking(0.8)
+                .foregroundStyle(g.status == "datasheet" ? Color.secondary : Theme.assumed)
+        }
+        .help([g.name, g.note].compactMap { $0 }.joined(separator: " · "))
     }
 
     private func row(_ m: Modifier) -> some View {
@@ -98,6 +121,11 @@ struct ModifierCatalogView: View {
         let on = model.selectedLight.map { (($0.modifierIds ?? []) + ($0.gelIds ?? [])).contains(m.id) } ?? false
         return HStack(spacing: 6) {
             if on { Image(systemName: "checkmark") }
+            if m.isGrip, let sample = GripInstance.sample(m) {
+                FoamPocket {
+                    CatalogThumbnail(key: "mod:\(m.id)", model: model) { SceneMeshes.build(grip: sample, model.catalog) }
+                }
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(m.name).lineLimit(1).truncationMode(.middle).foregroundStyle(why == nil ? .primary : .secondary)
                 if why != nil { Text("Not simulated").font(.caption2).foregroundStyle(.secondary) }
