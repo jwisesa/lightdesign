@@ -376,14 +376,99 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 5220,
+    "distance_m": 1,
+    "modifier": "Fresnel 46deg",
+    "cct": 3200,
+    "beam_deg": 46
+   },
+   {
+    "lux": 580,
+    "distance_m": 3,
+    "modifier": "Fresnel 46deg",
+    "cct": 3200,
+    "beam_deg": 46
+   },
+   {
+    "lux": 12100,
+    "distance_m": 1,
+    "modifier": "Fresnel 31deg",
+    "cct": 3200,
+    "beam_deg": 31
+   },
+   {
+    "lux": 1344,
+    "distance_m": 3,
+    "modifier": "Fresnel 31deg",
+    "cct": 3200,
+    "beam_deg": 31
+   },
+   {
+    "lux": 47900,
+    "distance_m": 1,
+    "modifier": "Fresnel 12deg",
+    "cct": 3200,
+    "beam_deg": 12
+   },
+   {
+    "lux": 5322,
+    "distance_m": 3,
+    "modifier": "Fresnel 12deg",
+    "cct": 3200,
+    "beam_deg": 12
+   },
+   {
+    "lux": 5600,
+    "distance_m": 1,
+    "modifier": "Fresnel 46deg",
+    "cct": 5600,
+    "beam_deg": 46
+   },
+   {
+    "lux": 622,
+    "distance_m": 3,
+    "modifier": "Fresnel 46deg",
+    "cct": 5600,
+    "beam_deg": 46
+   },
+   {
+    "lux": 12900,
+    "distance_m": 1,
+    "modifier": "Fresnel 31deg",
+    "cct": 5600,
+    "beam_deg": 31
+   },
+   {
+    "lux": 1433,
+    "distance_m": 3,
+    "modifier": "Fresnel 31deg",
+    "cct": 5600,
+    "beam_deg": 31
+   },
+   {
+    "lux": 51300,
+    "distance_m": 1,
+    "modifier": "Fresnel 12deg",
+    "cct": 5600,
+    "beam_deg": 12
+   },
+   {
+    "lux": 5700,
+    "distance_m": 3,
+    "modifier": "Fresnel 12deg",
+    "cct": 5600,
+    "beam_deg": 12
+   }
+  ],
   "size_mm": null,
   "mount": "16/28 mm combo pin",
   "status": "current",
   "source_url": "https://www.arri.com/en/lighting/led-spotlights/l-series-plus/tech-specs",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Official ARRI web page (no page number). No lux figure in page text. Watts is maximum. Beam 12-46 deg (L7: 12-45).",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "ARRI L5-C-Plus data sheet (published by ARRI, Sept 2024; read from the copy at nacinc.jp/wp-content/uploads/2025/01/ARRI_L-Series_L5-C-Plus_Data-Sheet_EN_Sept2024.pdf), p.2 Photometric Data: lux at 1 m (= candela) and 3 m for flood 46, medium 31, spot 12 deg half-peak, at 3200K and 5600K (\"nominal / typical values\"); power 135/220 W maximum; lumens 3200K 3610/3593/3290 lm (flood/medium/spot), 5600K 3882/3855/3531 lm. ARRI prints thousands with a dot (5.220 = 5220). DATASHEET.",
   "hsi": null,
   "gm_tint": true,
   "color_source": {
@@ -405,14 +490,99 @@
    10000
   ],
   "rgb": true,
-  "photometry": [],
+  "photometry": [
+   {
+    "lux": 13200,
+    "distance_m": 1,
+    "modifier": "Fresnel 46deg",
+    "cct": 3200,
+    "beam_deg": 46
+   },
+   {
+    "lux": 1467,
+    "distance_m": 3,
+    "modifier": "Fresnel 46deg",
+    "cct": 3200,
+    "beam_deg": 46
+   },
+   {
+    "lux": 26700,
+    "distance_m": 1,
+    "modifier": "Fresnel 31deg",
+    "cct": 3200,
+    "beam_deg": 31
+   },
+   {
+    "lux": 2967,
+    "distance_m": 3,
+    "modifier": "Fresnel 31deg",
+    "cct": 3200,
+    "beam_deg": 31
+   },
+   {
+    "lux": 113500,
+    "distance_m": 1,
+    "modifier": "Fresnel 12deg",
+    "cct": 3200,
+    "beam_deg": 12
+   },
+   {
+    "lux": 12611,
+    "distance_m": 3,
+    "modifier": "Fresnel 12deg",
+    "cct": 3200,
+    "beam_deg": 12
+   },
+   {
+    "lux": 12500,
+    "distance_m": 1,
+    "modifier": "Fresnel 46deg",
+    "cct": 5600,
+    "beam_deg": 46
+   },
+   {
+    "lux": 1389,
+    "distance_m": 3,
+    "modifier": "Fresnel 46deg",
+    "cct": 5600,
+    "beam_deg": 46
+   },
+   {
+    "lux": 25600,
+    "distance_m": 1,
+    "modifier": "Fresnel 31deg",
+    "cct": 5600,
+    "beam_deg": 31
+   },
+   {
+    "lux": 2844,
+    "distance_m": 3,
+    "modifier": "Fresnel 31deg",
+    "cct": 5600,
+    "beam_deg": 31
+   },
+   {
+    "lux": 107400,
+    "distance_m": 1,
+    "modifier": "Fresnel 12deg",
+    "cct": 5600,
+    "beam_deg": 12
+   },
+   {
+    "lux": 11933,
+    "distance_m": 3,
+    "modifier": "Fresnel 12deg",
+    "cct": 5600,
+    "beam_deg": 12
+   }
+  ],
   "size_mm": null,
   "mount": "28 mm junior pin",
   "status": "current",
   "source_url": "https://www.arri.com/en/lighting/led-spotlights/l-series-plus/tech-specs",
-  "accessed": "2026-12-08",
-  "confidence": "missing",
-  "source_note": "Official ARRI web page (no page number). No lux figure in page text. Watts is maximum. Beam 12-46 deg (L7: 12-45).",
+  "accessed": "2026-12-09",
+  "confidence": "datasheet",
+  "source_note": "ARRI L7-C-Plus data sheet (published by ARRI, Sept 2024; read from the copy at nacinc.jp/wp-content/uploads/2025/01/ARRI_L-Series_L7-C-Plus_Data-Sheet_EN_Sept2024.pdf), p.2 Photometric Data: lux at 1 m (= candela) and 3 m for flood 46, medium 31, spot 12 deg half-peak, at 3200K and 5600K (\"nominal / typical values\"); power 135/220 W maximum; lumens 3200K 7560/7340/6810 lm, 5600K 7201/7009/6524 lm. ARRI prints thousands with a dot (5.220 = 5220). DATASHEET.",
   "hsi": null,
   "gm_tint": true,
   "color_source": {

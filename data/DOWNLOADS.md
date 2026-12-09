@@ -375,3 +375,5 @@ No files downloaded. Text of rotolight.com/pages/aeos2 and kinoflo.com/diva-lite
 # Phase C photometry pass (2026-12-09): local re-read of already downloaded PDFs
 
 No new downloads. Image-only Godox manuals under data/catalogs/godox/ were rendered and read (macOS Vision OCR + visual check): 1677314352974401 (LED170 II), 1677316501646907 (LED308 II), 1678244813511524 (LED500), 1678342033279771 and 1678342110959840 (LED36/LED64), 1693366956251076 (FL60/100/150), 1677304856186320 (LR160), 1693298889629697 (TL30, no distance), 1692172752179997 (M1), 1692351096160364 and 1678264418578371 (CL10). NANLITE_Catalogue_202605_EN.pdf re-read page by page for the FS series.
+| ARRI_L-Series_L5-C-Plus_Data-Sheet_EN_Sept2024.pdf (read in place, not kept in repo) | https://www.nacinc.jp/wp-content/uploads/2025/01/ARRI_L-Series_L5-C-Plus_Data-Sheet_EN_Sept2024.pdf | 765.8 KB | 2026-12-09 | ARRI-published data sheet, distributor mirror: L5-C Plus photometrics |
+| ARRI_L-Series_L7-C-Plus_Data-Sheet_EN_Sept2024.pdf (read in place) | https://nacinc.jp/wp-content/uploads/2025/01/ARRI_L-Series_L7-C-Plus_Data-Sheet_EN_Sept2024.pdf | 829.8 KB | 2026-12-09 | L7-C Plus photometrics |
