@@ -417,6 +417,34 @@ extension RenderTests {
         }
     }
 
+    /// PHASE4 D5: one picture per MakeHuman outfit, standing and seated, to look at.
+    @Test func outfitRenders() throws {
+        let r = try makeRenderer()
+        let c = dataCatalog
+        r.gizmos = Gizmos(camera: false, lights: [])
+        for a in c.characters where a.id.hasPrefix("MH_") {
+            if a.outfit == "casual" {   // eyes, brows and hair cards
+                var s = SceneFile.defaultScene(c)
+                (s.character.characterId, s.character.heightM) = (a.id, a.heightM)
+                s.camera.position = s.character.facePoint(c) + [0, 0, 1.2]
+                (s.camera.yawDeg, s.camera.pitchDeg, s.camera.focalMm, s.camera.focusM) = (0, 0, 85, 1.2)
+                try ImageExport.writePNG(r.renderImage(s, c, view: .monitor, width: 960, height: 720),
+                                         to: renders.appendingPathComponent("mh_\(a.id)_face.png"))
+            }
+            for pose in ["standing", "seated"] {
+                var s = SceneFile.defaultScene(c)
+                (s.character.characterId, s.character.pose, s.character.heightM) = (a.id, pose, a.heightM)
+                s.camera.position = [0, 0.85, 3.4]
+                (s.camera.yawDeg, s.camera.pitchDeg, s.camera.focalMm, s.camera.focusM) = (0, 0, 28, 3.4)
+                try ImageExport.writePNG(r.renderImage(s, c, view: .monitor, width: 960, height: 720),
+                                         to: renders.appendingPathComponent("mh_\(a.id)_\(pose).png"))
+                s.character.yawDeg = 60   // three-quarter view: cloth against the legs
+                try ImageExport.writePNG(r.renderImage(s, c, view: .monitor, width: 960, height: 720),
+                                         to: renders.appendingPathComponent("mh_\(a.id)_\(pose)_side.png"))
+            }
+        }
+    }
+
     @Test func stillHasSlateAndMetadata() throws {
         let r = try makeRenderer()
         let c = dataCatalog

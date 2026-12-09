@@ -343,3 +343,21 @@ moved out of data/props (0.65 x 0.54 x 0.49 m is not a laptop).
 | chinese_stool | https://polyhaven.com/a/chinese_stool | 5 | 1793116 | 2026-12-09 |
 | chinese_cabinet | https://polyhaven.com/a/chinese_cabinet | 5 | 2341063 | 2026-12-09 |
 | chinese_console_table | https://polyhaven.com/a/chinese_console_table | 5 | 2792195 | 2026-12-09 |
+
+# MakeHuman people with swappable outfits (Phase 4 D)
+
+Fetched with curl from the official MakeHuman project server. Zips in tools/mpfb_download/ and
+tools/mhassets_download/, unpacked in tools/mpfb_ext/ and tools/mhassets/ (all gitignored). Archive paths were
+checked before unpacking. The project publishes no checksum that was read; the sha256 below are of what arrived.
+Baked by tools_scripts/make_people.py into data/characters/MH_Adult_*/ (gitignored; SOURCE.json lists each file used).
+
+| File | URL | Bytes | sha256 | Licence | Date |
+|---|---|---|---|---|---|
+| mpfb2-20261207.zip (MPFB 2.0.18 nightly) | https://files.makehumancommunity.org/plugins/mpfb2-20261207.zip | 44967536 | 1c61c0ff128840aa4b54d0fcd2df9bd0ddd506303437dc400a75d32a651cb97e | GPL-3.0-or-later (blender_manifest.toml): offline tool only, never bundled or committed | 2026-12-09 |
+| makehuman_system_assets_cc0.zip | https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip | 280737770 | b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107 | CC0 (pack page, packs/makehuman_system_assets.json, asset file headers) | 2026-12-09 |
+
+Not obtained (refused, nothing downloaded):
+
+- Kenney Car Kit: https://kenney.nl/assets/car-kit loads and states CC0, but https://kenney.nl/download-link/<id>
+  (the link its "Continue without donating" button requests) answered HTTP 403 to a script. 2026-12-09.
+- https://extensions.blender.org/add-ons/mpfb/ answered HTTP 403; MPFB was taken from the MakeHuman server instead.

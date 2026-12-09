@@ -57,9 +57,26 @@ private let haveCharacters = FileManager.default.fileExists(atPath: dataDir.appe
         #expect(c.characters.map { $0.materials[0].skin } == [true, true, nil])
     }
 
+    /// PHASE4 D2, D3: each MakeHuman person's outfits keep the face and height, stay CC0 and within budget.
+    @Test(.enabled(if: haveCharacters)) func makeHumanOutfitsAgree() throws {
+        let people = Catalog.load(dataDir: dataDir).people.filter { $0[0].id.hasPrefix("MH_") }
+        #expect(people.map(\.count) == [4, 4])
+        for outfits in people {
+            for a in outfits {
+                #expect(a.license == "CC0-1.0" && a.materials.map { $0.skin } == [true, false, false, false, false, false], "\(a.id)")
+                for pose in ["standing", "seated"] {
+                    let face = try #require(a.poses[pose]).face, first = try #require(outfits[0].poses[pose]).face
+                    #expect(zip(face, first).allSatisfy { abs($0 - $1) < 0.005 }, "\(a.id) \(pose)")
+                    let triangles = try #require(a.groups(pose: pose)).reduce(0) { $0 + $1.mesh.indices.count / 3 }
+                    #expect(triangles <= 40_000, "\(a.id) \(pose): \(triangles)")
+                }
+            }
+        }
+    }
+
     @Test(.enabled(if: haveCharacters)) func heightsMatchManifest() throws {
         let c = Catalog.load(dataDir: dataDir)
-        #expect(c.characters.count == 17)
+        #expect(c.characters.count == 25)   // 17 Rocketbox + 8 MakeHuman outfits
         for a in c.characters {
             for pose in ["standing", "seated"] {
                 for scale in [1.0, 0.9] {
