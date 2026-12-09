@@ -201,12 +201,26 @@ public struct Mannequin: Codable, Equatable, Sendable {
     public var characterId: String?
     public var pose: String?            // "standing" (nil) or "seated"
     public var heightScale: Double?     // character only; nil = 1
+    public var skinTone: SkinTone?      // characters whose skin is a separate material; nil = as authored
 
     public init(heightM: Double = 1.75, yawDeg: Double = 0.0, albedo: Double = 0.35, position: SIMD3<Double> = SIMD3<Double>(0, 0, 0)) {
         self.heightM = heightM
         self.yawDeg = yawDeg
         self.albedo = albedo
         self.position = position
+    }
+}
+/// Multiplies the skin texture (linear RGB). The factors are ASSUMED by eye, not measured skin reflectance.
+public enum SkinTone: String, Codable, Sendable, CaseIterable {
+    case fair, tan, brown, deep, dark
+    public var factor: SIMD3<Float> {
+        switch self {
+        case .fair: [1.25, 1.2, 1.18]
+        case .tan: [0.72, 0.62, 0.54]
+        case .brown: [0.46, 0.36, 0.29]
+        case .deep: [0.27, 0.2, 0.16]
+        case .dark: [0.15, 0.115, 0.1]
+        }
     }
 }
 public enum StandKind: String, Codable, Sendable, CaseIterable { case cStand, comboStand, none }

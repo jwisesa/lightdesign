@@ -109,6 +109,12 @@ struct InspectorView: View {
                     ForEach(outfits) { Text($0.outfit ?? $0.name).tag(String?.some($0.id)) }
                 }
             }
+            if let asset, asset.materials.contains(where: { $0.skin == true }) {
+                Picker("Skin tone", selection: $model.document.character.skinTone) {
+                    Text("As authored").tag(SkinTone?.none)
+                    ForEach(SkinTone.allCases, id: \.self) { Text($0.rawValue.capitalized).tag(SkinTone?.some($0)) }
+                }
+            }
             if let asset {
                 Picker("Pose", selection: Binding(get: { model.document.character.pose ?? "standing" },
                                                   set: { model.document.character.pose = $0 })) {

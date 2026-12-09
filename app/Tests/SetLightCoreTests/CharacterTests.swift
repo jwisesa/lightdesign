@@ -55,6 +55,13 @@ private let haveCharacters = FileManager.default.fileExists(atPath: dataDir.appe
         #expect(c.people.map { $0.map(\.id) } == [["a", "b"], ["c"]])
         #expect(c.characters.map(\.person) == ["Ana", "Ana", "c"])
         #expect(c.characters.map { $0.materials[0].skin } == [true, true, nil])
+        // skin tone multiplies skin materials only
+        var m = Mannequin()
+        for (id, expected) in [("a", SkinTone.dark.factor), ("c", SIMD3<Float>(repeating: 1))] {
+            (m.characterId, m.skinTone) = (id, .dark)
+            guard case .diffuse(let colour) = SceneMeshes.characterItems(m, c)[0].material else { Issue.record("not diffuse"); continue }
+            #expect(colour == expected)
+        }
     }
 
     /// PHASE4 D2, D3: each MakeHuman person's outfits keep the face and height, stay CC0 and within budget.

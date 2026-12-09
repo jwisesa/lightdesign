@@ -68,7 +68,7 @@ enum PathShaders {
         h.grip = it.grip;
         h.flags = it.flags.x;
         h.kind = it.info.x;
-        h.shine = it.shade.z > 0.5 && h.textured ? smoothstep(0.04, 0.16, dot(h.albedo, float3(0.2126, 0.7152, 0.0722))) : 1.0;
+        h.shine = it.shade.z > 0.5 && h.textured ? smoothstep(0.04, 0.16, dot(h.albedo / max(it.color.rgb, 1e-3), float3(0.2126, 0.7152, 0.0722))) : 1.0;
         return h;
     }
 

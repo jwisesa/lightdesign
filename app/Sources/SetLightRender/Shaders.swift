@@ -360,7 +360,7 @@ enum Shaders {
     #endif
             // Head textures paint hair, brows and lashes on the skin material: no skin shine on dark texels.
             // ponytail: luminance mask (ASSUMED thresholds), so very dark skin loses shine too; a per-asset mask map if that matters
-            float shine = it.shade.z > 0.5 && it.info.z > 0.5 ? smoothstep(0.04, 0.16, dot(albedo, float3(0.2126, 0.7152, 0.0722))) : 1.0;
+            float shine = it.shade.z > 0.5 && it.info.z > 0.5 ? smoothstep(0.04, 0.16, dot(albedo / max(it.color.rgb, 1e-3), float3(0.2126, 0.7152, 0.0722))) : 1.0;
             float spin = fract(52.9829189 * fract(dot(floor(in.position.xy), float2(0.06711056, 0.00583715)))) * 6.2831853;
             Lit sum = { float3(0), float3(0) };
             for (int i = 0; i < int(f.info.x); i++) {
