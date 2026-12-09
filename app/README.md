@@ -82,7 +82,7 @@ Monitor (kamera film, bisa di-undo): seret untuk pan/tilt (0,1° per poin); ⌥-
 - **Import model:** GLB, glTF, OBJ, USDZ, USD, USDA, USDC, PLY (ASCII atau binary little endian), lewat ⇧⌘I atau seret file ke third eye. File maksimal 1 GB. Sampai 500.000 segitiga dipakai apa adanya; 500.000 sampai 5 juta disederhanakan otomatis bila tanpa tekstur, dan ditolak bila bertekstur; di atas 5 juta ditolak. Point cloud dan Gaussian splat ditolak; FBX, LAS, E57, SPZ tidak didukung. Scene hanya menyimpan path absolut file, jadi file yang dipindah tidak ditemukan. Yang dibaca: geometri, warna dasar, tekstur warna dasar (sisi maksimal 4096, total 256 MB di GPU), dan warna per vertex.
 - **Still:** PNG lebar 1920 dengan slate.
 - **Floor plan:** PDF, SVG, atau PNG, dengan light schedule, satu baris daya, dan halaman "Equipment and power" (PNG hanya halaman pertama).
-- **Daftar alat:** File > Export Equipment List… (⇧⌘L) menulis CSV (RFC 4180, UTF-8): kamera, lampu, modifier dan gel, stand, grip, expendable, daya per sirkuit, dan art department.
+- **Daftar alat:** File > Export Equipment List… (⇧⌘L) menulis CSV (RFC 4180, UTF-8): kamera, lampu, modifier dan gel, stand, grip, expendable, daya per sirkuit, hazer (bila haze dinyalakan), dan art department.
 - **Tanpa jendela:** jalankan `.build/release/SetLightApp` dengan `--render scene.json` dan `--out gambar.png`, `--still still.png`, `--plan denah.pdf`, atau `--equipment alat.csv`. Opsi lain: `--view monitor|thirdEye`, `--size 1920x1080`, `--location <id>`, `--frames 0-119` (butuh animasi, `--out` menjadi folder), `--data <folder>`. `--write-default-scene scene.json` menulis scene bawaan.
 
 ## Daya
@@ -93,6 +93,17 @@ Dihitung pada output penuh (dimmer diabaikan) dan lampu yang dimatikan tetap dih
 - Sirkuit diisi berurutan mengelilingi pusat ruangan, jadi lampu bertetangga berbagi sirkuit. Jumlah sirkuit tidak selalu paling hemat (maksimal dua kali optimum). Lampu yang melebihi satu sirkuit ditandai.
 - Di daftar alat, jumlah sandbag (1 per stand, 2 per boom) dan stinger (1 per lampu) ASSUMED.
 - Ini perkiraan untuk perencanaan, bukan perhitungan instalasi listrik.
+
+## Haze (asap tipis)
+
+Pilih Room, lalu di inspector bagian "Atmosphere" nyalakan "Haze". Preset: Light 60 m, Medium 25 m, Heavy 10 m, Fog 4 m (jarak pandang; semua ASSUMED, keluaran hazer dalam m³/menit tidak memberi kepadatan). Kolom "Visibility" 1 sampai 500 m. σ = 3,912 / jarak pandang (Koschmieder).
+
+- Haze tampil di monitor dan still. Third eye tetap jernih.
+- Cahaya yang sampai ke permukaan diredupkan `exp(−σ·d)`, juga di light meter, light schedule, dan T-stop. Matahari tidak diredupkan sebelum masuk set; bounce ruangan tidak diredupkan di perjalanan (ASSUMED).
+- Model: haze merata, satu kali hamburan, Henyey–Greenstein g = 0,6, tanpa penyerapan, cahaya sekitar isotropik. Semuanya ASSUMED. Dalam ±1 stop hanya untuk jalur sampai V/4; haze tebal sebenarnya menghambur berkali-kali, jadi di luar itu hanya untuk tampilan (ASSUMED).
+- Hamburan dihitung pada sepertiga resolusi, jadi tepi sorot cahaya lunak sekitar 3 piksel dan bisa tampak berbintik halus. Panel dianggap titik di pusatnya.
+- Terukur di M1 Pro, dining-living dengan matahari, jendela, dan 4 lampu, 1920×1080: pass haze sekitar 3,6 ms GPU.
+- Denah menulis jarak pandang; daftar alat menambah 1 hazer (model tidak ditentukan, dayanya tidak ikut hitungan sirkuit).
 
 ## Grip dan grip gear
 
@@ -160,6 +171,7 @@ Pilih Room, lalu di inspector bagian "Sun" nyalakan "From date and place": tangg
 - **UI sebagian besar belum diuji.** Tes otomatis mencakup logika inti dan renderer, bukan interaksi jendela.
 - **Modifier:** belum semua disimulasikan. Antara lain barn door, snoot, gobo, lantern, umbrella, grid tanpa sudut yang diketahui, reflektor perak/emas/cermin, material diffusion lepas (pakai versi frame-nya), dan item yang datanya hanya berlaku untuk fixture tertentu bila dipasang di fixture lain.
 - **Nilai asumsi modifier:** softbox tanpa data T 0,5; grid bersudut tanpa data T 0,9; silk T 0,36 (meminjam LEE 216); net single 0,707 dan double 0,5; UltraBounce dan griffolyn putih 0,8; muslin unbleached 0,5.
+- **Haze:** satu kali hamburan saja, kepadatan ASSUMED, belum dibandingkan dengan foto atau meter di set berasap.
 - **Net** hanya meredupkan cahaya langsung. Bounce ruangan dan pandangan kamera yang menembus net tidak diredupkan, dan warna kain tidak dimodelkan.
 - **Bayangan:** maksimal 8 sumber berbayangan.
 - **Saat menyeret:** bounce ruangan dan cahaya board memakai hasil terakhir, dihitung ulang setelah dilepas; panel samping diperbarui setelah dilepas. Saat slider atau kolom angka diseret, daftar scene, readout kamera, bagian lampu "Light" dan "Modifiers and gels", bagian "Camera" dan "Slate" juga baru diperbarui setelah dilepas.

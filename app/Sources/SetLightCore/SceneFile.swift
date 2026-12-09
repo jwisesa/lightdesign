@@ -25,6 +25,7 @@ public enum SceneFile {
         scene.sun = loose.sun
         scene.environment = loose.environment
         scene.power = loose.power
+        scene.haze = loose.haze
         for i in (scene.props ?? []).indices {
             if let s = scene.props![i].scale { scene.props![i].scale = PropInstance.scaleRange.contains(s) ? s : nil }
         }
@@ -74,6 +75,7 @@ public enum SceneFile {
             c(&s.power!.powerFactor, 0.5...1); c(&s.power!.loadFactor, 0.5...1)
             if s.power!.supplyVA != nil { c(&s.power!.supplyVA!, 0...1e7) }
         }
+        if s.haze != nil { c(&s.haze!.visibilityM, Haze.range) }
         for i in s.lights.indices {
             c(&s.lights[i].dimmer, 0...1)
             if let k = s.lights[i].cctK { s.lights[i].cctK = min(max(k, 1000), 40000) }   // Colorimetry's range
@@ -151,6 +153,7 @@ public enum SceneFile {
         var sun: SunSetting?
         var environment: SkyEnvironment?
         var power: PowerSetting?
+        var haze: Haze?
     }
 }
 

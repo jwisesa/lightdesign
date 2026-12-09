@@ -67,6 +67,7 @@ public enum Equipment {
             add("Power", String(format: "%g A circuits at %g V", p.setting.circuitAmps, p.setting.volts), p.circuits.count, basis: "ASSUMED",
                 note: String(format: "total %.0f W, %.2f A, %.0f VA", p.watts, p.amps, p.va))
         }
+        if s.haze != nil { add("Haze", "Hazer", basis: "ASSUMED", note: "model not specified; its power is not in the load plan") }
         for prop in s.props ?? [] where !prop.isGear { add("Art department", c.propName(prop.asset)) }
         if let who = s.character.asset(c) { add("Art department", "Wardrobe: " + (who.outfit.map { "\(who.person), \($0)" } ?? who.name)) }
         return out

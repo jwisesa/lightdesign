@@ -245,6 +245,7 @@ public enum Photometry {
     /// Spot: Gaussian beam profile, zero beyond 1.5·beam. Panel: Lambertian cos falloff.
     public static func illuminance(at point: SIMD3<Double>, normal: SIMD3<Double>, _ s: SceneDocument, _ c: Catalog) -> [(UUID, Double)] {
         let n = simd_normalize(normal)
+        let sigma = s.haze?.sigma ?? 0   // the sun is not attenuated before it reaches the set (ASSUMED)
         return renderLights(s, c).map { (rl) -> (UUID, Double) in
             if rl.directional {
                 let to = -simd_normalize(SIMD3<Double>(rl.direction))
@@ -269,7 +270,7 @@ public enum Photometry {
                 profile = pow(max(0, cosAxis), rl.exponent > 0 ? Double(rl.exponent) : 1)
             }
             let cosSurface = max(0, simd_dot(n, -fromLight))
-            return (rl.id, Double(rl.candela) * profile * cosSurface / (d * d))
+            return (rl.id, Double(rl.candela) * profile * cosSurface / (d * d) * exp(-sigma * d))
         }
     }
 }

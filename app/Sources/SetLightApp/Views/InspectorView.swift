@@ -393,6 +393,26 @@ struct InspectorView: View {
         }
     }
 
+    @ViewBuilder private var atmosphereSection: some View {
+        TapeSection("Atmosphere") {
+            Toggle("Haze", isOn: Binding(get: { model.document.haze != nil },
+                                         set: { on in model.step { model.document.haze = on ? Haze(visibilityM: 25) : nil } }))
+            if let haze = model.document.haze {
+                Menu("Preset") {
+                    ForEach(Haze.presets, id: \.name) { p in
+                        Button("\(p.name) (\(Int(p.visibilityM)) m)") { model.step { model.document.haze = Haze(visibilityM: p.visibilityM) } }
+                    }
+                }
+                NumberRow(title: "Visibility", value: Binding(get: { model.document.haze?.visibilityM ?? 25 },
+                                                              set: { model.document.haze?.visibilityM = $0 }),
+                          unit: "m", range: 1...500, step: 1, digits: 0)
+                LabeledContent("ASSUMED", value: String(format: "σ %.3f /m · light at 3 m: −%.2f stop", haze.sigma, -haze.stops(3)))
+                    .help("Even haze, single scattering, Henyey–Greenstein g 0.6, no absorption. Visibility V gives σ = 3.912 / V (Koschmieder). Preset densities, g and the ambient term are ASSUMED. Within ±1 stop only for paths up to V/4; heavier haze scatters many times: appearance only, ASSUMED.")
+                Text("Shows in the monitor and stills. Meter and schedule lux include the attenuation.").foregroundStyle(.secondary)
+            }
+        }
+    }
+
     @ViewBuilder private var room: some View {
         if let preset = model.catalog.locations.first(where: { $0.id == model.document.location }) {
             TapeSection("Location (assumed)") {
@@ -420,6 +440,7 @@ struct InspectorView: View {
             }
         }
         environmentSection
+        atmosphereSection
         if model.document.room.cyc != nil {
             TapeSection("Cyc") {
                 Picker("Paint", selection: Binding(get: { model.document.room.cycColor ?? [] },

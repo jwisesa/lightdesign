@@ -272,6 +272,7 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var sun: SunSetting?         // sun from date and place; nil = the manual sun
     public var environment: SkyEnvironment?
     public var power: PowerSetting?     // mains for the load plan; nil = PowerSetting()
+    public var haze: Haze?              // nil = clear air
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion

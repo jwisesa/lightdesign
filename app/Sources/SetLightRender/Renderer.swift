@@ -8,7 +8,8 @@ import simd
 public enum RendererError: Error { case allocation, gpu(String), export(String) }
 
 private struct SHUniforms { var a = SIMD4<Float>(), b = SIMD4<Float>(), c = SIMD4<Float>(), d = SIMD4<Float>(), e = SIMD4<Float>(), f = SIMD4<Float>(), g = SIMD4<Float>(), h = SIMD4<Float>(), i = SIMD4<Float>() }
-private struct FrameUniforms { var view, viewProj: simd_float4x4; var eye, info, sky: SIMD4<Float>; var sh = SHUniforms() }
+private struct FrameUniforms { var view, viewProj: simd_float4x4; var eye, info, sky: SIMD4<Float>; var sh = SHUniforms(); var haze: SIMD4<Float> = .zero }
+private struct FogUniforms { var inverse: simd_float4x4; var tint: SIMD4<Float> }
 private struct BackUniforms { var inverse: simd_float4x4; var eye, p: SIMD4<Float> }
 /// Indirect lux on +x, -x, +y, -y, +z, -z.
 struct AmbientCube { var px, nx, py, ny, pz, nz: SIMD4<Float> }
@@ -44,6 +45,9 @@ struct FrameInput {
     var openWindows = 0                  // this many leading apertures are cut out of the room faces
     var environment: (map: EnvironmentMap, light: SkyFill, rotation: Float)? = nil
     var skyFill: SkyFill? = nil          // environment irradiance instead of the uniform sky
+    var haze: Haze? = nil
+    var hazeG = Float(Haze.g)            // tests set 0
+    var hazeAmbient: SIMD3<Float>? = nil // outdoor cd/m² all round; nil = the room's mean bounce
 }
 
 /// Which third-eye beam cones and camera frustum to draw.
@@ -62,10 +66,16 @@ public final class Renderer {
     public var deferBounce = false
     private let device: MTLDevice
     private let queue: MTLCommandQueue
-    private let scenePipelines: [MTLRenderPipelineState]   // by nets (1) and scenery (2)
+    private var scenePipelines: [Int: MTLRenderPipelineState] = [:]   // by nets (1), scenery (2) and haze (4), made on use
+    private let library: MTLLibrary
+    private let sceneDescriptor: MTLRenderPipelineDescriptor
     private var textures: [URL: MTLTexture] = [:]   // trimmed to what is drawn after each static rebuild
     private var modelTextures: [UUID: MTLTexture] = [:]
     private let backPipeline: MTLRenderPipelineState
+    private var fogPipelines: [String: MTLRenderPipelineState] = [:]
+    private var fogTargets: [String: MTLTexture] = [:]
+    var fogEnabled = true   // the cost test renders with and without
+    private(set) var lastFogMs = 0.0
     private let backDepth: MTLDepthStencilState
     private var envTexture: (id: UUID, texture: MTLTexture)?
     private let depthState: MTLDepthStencilState
@@ -122,10 +132,10 @@ public final class Renderer {
         d.colorAttachments[0].pixelFormat = .rgba16Float
         d.depthAttachmentPixelFormat = .depth32Float
         d.rasterSampleCount = Self.samples
-        scenePipelines = try (0..<4).map {
-            d.fragmentFunction = try Self.function(library, "sceneFragment", nets: $0 & 1 != 0, scenery: $0 & 2 != 0)
-            return try device.makeRenderPipelineState(descriptor: d)
-        }
+        self.library = library
+        sceneDescriptor = d.copy() as! MTLRenderPipelineDescriptor
+        d.fragmentFunction = try Self.function(library, "sceneFragment", nets: false)
+        scenePipelines[0] = try device.makeRenderPipelineState(descriptor: d)
         let ds = MTLDepthStencilDescriptor()
         ds.depthCompareFunction = .lessEqual
         ds.isDepthWriteEnabled = true
@@ -142,13 +152,34 @@ public final class Renderer {
         bounce = try Bounce(device: device, queue: queue, library: library)
     }
 
-    static func function(_ library: MTLLibrary, _ name: String, nets: Bool, scenery: Bool = false) throws -> any MTLFunction {
+    static func function(_ library: MTLLibrary, _ name: String, nets: Bool, scenery: Bool = false, haze: Bool = false) throws -> any MTLFunction {
         let v = MTLFunctionConstantValues()
         var on = nets
         v.setConstantValue(&on, type: .bool, index: 5)
         var more = scenery
         v.setConstantValue(&more, type: .bool, index: 6)
+        var air = haze
+        v.setConstantValue(&air, type: .bool, index: 7)
         return try library.makeFunction(name: name, constantValues: v)
+    }
+
+    private func scenePipeline(nets: Bool, scenery: Bool, haze: Bool) -> MTLRenderPipelineState? {
+        let key = (nets ? 1 : 0) + (scenery ? 2 : 0) + (haze ? 4 : 0)
+        if let p = scenePipelines[key] { return p }
+        sceneDescriptor.fragmentFunction = try? Self.function(library, "sceneFragment", nets: nets, scenery: scenery, haze: haze)
+        scenePipelines[key] = try? device.makeRenderPipelineState(descriptor: sceneDescriptor)
+        return scenePipelines[key]
+    }
+
+    private func fogPipeline(_ name: String, nets: Bool) -> MTLRenderPipelineState? {
+        let key = name + (nets ? "-nets" : "")
+        if let p = fogPipelines[key] { return p }
+        let d = MTLRenderPipelineDescriptor()
+        d.vertexFunction = library.makeFunction(name: "postVertex")
+        d.fragmentFunction = try? Self.function(library, name, nets: nets)
+        d.colorAttachments[0].pixelFormat = .rgba16Float
+        fogPipelines[key] = try? device.makeRenderPipelineState(descriptor: d)
+        return fogPipelines[key]
     }
 
     static func library(_ device: MTLDevice) throws -> MTLLibrary {
@@ -279,7 +310,7 @@ public final class Renderer {
         let lights = Photometry.renderLights(s, c)
         let room = (s.bounce ?? true) && !s.isHidden(.room) ? s.room : nil
         let bounceKey = BounceKey(room: s.room, character: s.character, lights: s.visibleLights, fixtures: c.fixtures,
-                                  characters: c.characters, props: s.visibleProps, hidden: s.hidden, grips: s.visibleGrips, loading: ImportedModel.loadingCount, environment: s.environment)
+                                  characters: c.characters, props: s.visibleProps, hidden: s.hidden, grips: s.visibleGrips, loading: ImportedModel.loadingCount, environment: s.environment, haze: s.haze)
         let grips = s.gripSurfaces(c)
         let sky = Self.sky(s.room)
         let apertures = s.room.outdoor != nil ? [] : s.room.apertures.flatMap {
@@ -291,6 +322,8 @@ public final class Renderer {
         func complete(_ f: FrameInput) -> FrameInput {
             var f = f
             (f.openWindows, f.environment, f.skyFill) = (open, env, fill)
+            f.haze = s.haze
+            f.hazeAmbient = s.room.outdoor.map { ViewMath.f3(Haze.outdoorAmbient($0, floorAlbedo: s.room.floorAlbedo)) }
             return f
         }
         if view == .thirdEye {
@@ -526,8 +559,9 @@ public final class Renderer {
         bounce.apertures = apertureBuffer
         netCount = nets.count
         bounce.hasNets = netCount > 0
+        bounce.hasHaze = input.haze != nil
         emitters = gripEmitters(input, source, draws, full: full)
-        var lights = Self.uniforms(source + emitters, nets: netCount)
+        var lights = Self.uniforms(source + emitters, nets: netCount, sigma: Float(input.haze?.sigma ?? 0))
         let lightCount = lights.count
         if lights.isEmpty {   // the binding must exist even when the count is 0
             lights = [LightUniforms(shadowVP: matrix_identity_float4x4, pos: .zero, dir: .zero, intensity: .zero, params: .zero, shadow: .zero)]
@@ -563,7 +597,11 @@ public final class Renderer {
             lastDepth = resolved
         }
         guard let e = cb.makeRenderCommandEncoder(descriptor: pass) else { return }
-        e.setRenderPipelineState(scenePipelines[(netCount > 0 ? 1 : 0) + (input.openWindows > 0 || input.skyFill != nil ? 2 : 0)])
+        guard let pipeline = scenePipeline(nets: netCount > 0, scenery: input.openWindows > 0 || input.skyFill != nil, haze: input.haze != nil) else {
+            e.endEncoding()
+            return
+        }
+        e.setRenderPipelineState(pipeline)
         e.setDepthStencilState(depthState)
         let inv = input.view.inverse
         var frame = FrameUniforms(view: input.view, viewProj: input.proj * input.view, eye: inv.columns.3,
@@ -633,15 +671,73 @@ public final class Renderer {
         }
         e.endEncoding()
 
+        // Haze goes into a second target that post then reads. The third eye stays clear.
+        var shown = t.resolve
+        if !third, fogEnabled, let haze = input.haze {
+            let key = input.kind.rawValue + (moving ? "-moving" : ""), w = t.resolve.width, h = t.resolve.height
+            if let low = fogTarget(key + "-low", (w + 2) / 3, (h + 2) / 3), let out = fogTarget(key, w, h),
+               encodeFog(haze, input, frame: frame, lights: lightBuffer, nets: netBuffer, holes: apertureBuffer,
+                         source: t.resolve, low: low, target: out, commandBuffer: cb) {
+                shown = out
+            }
+        }
+
         let uniforms = PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)],
                                  p: [input.exposure, input.cocInfinityPx * Float(scale), input.focusM, moving ? Float(scale) : 0],
                                  flags: [third ? 1 : 0, input.falseColor ? 1 : 0, linear ? 1 : 0, 1],
                                  lens: input.lens, vignette: input.vignette)
-        if input.kind == .monitor { lastMonitor = (uniforms, t.resolve) }
-        post.encode(uniforms, source: t.resolve, pass: into, commandBuffer: cb)
+        if input.kind == .monitor { lastMonitor = (uniforms, shown) }
+        post.encode(uniforms, source: shown, pass: into, commandBuffer: cb)
     }
 
-    private static func uniforms(_ list: [RenderLight], nets: Int) -> [LightUniforms] {
+    private func fogTarget(_ key: String, _ w: Int, _ h: Int) -> MTLTexture? {
+        if let t = fogTargets[key], t.width == w, t.height == h { return t }
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba16Float, width: w, height: h, mipmapped: false)
+        d.usage = [.renderTarget, .shaderRead]
+        d.storageMode = .private
+        fogTargets[key] = device.makeTexture(descriptor: d)
+        return fogTargets[key]
+    }
+
+    private func encodeFog(_ haze: Haze, _ input: FrameInput, frame: FrameUniforms, lights: MTLBuffer, nets: MTLBuffer, holes: MTLBuffer,
+                           source: MTLTexture, low: MTLTexture, target: MTLTexture, commandBuffer cb: MTLCommandBuffer) -> Bool {
+        // ambient in-scatter: outdoors sky and ground, in a room the mean bounce exitance / π (ASSUMED isotropic)
+        var ambient = input.hazeAmbient ?? .zero
+        if input.hazeAmbient == nil, input.room != nil, bounce.M.count == bounce.patches.count {
+            let area = bounce.patches.reduce(Float(0)) { $0 + $1.area }
+            if area > 0 { ambient = zip(bounce.patches, bounce.M).reduce(SIMD3<Float>.zero) { $0 + $1.1 * $1.0.area } / (area * .pi) }
+        }
+        let y = simd_dot(ambient, [0.2126, 0.7152, 0.0722])
+        var frame = frame
+        let sigma = Float(haze.sigma)
+        frame.haze = [sigma, input.hazeG, sigma * y, Float(Haze.steps)]
+        var fog = FogUniforms(inverse: frame.viewProj.inverse, tint: SIMD4(y > 0 ? ambient / y : .zero, 0))
+        guard let march = fogPipeline("fogScatter", nets: netCount > 0), let blend = fogPipeline("fogFragment", nets: false) else { return false }
+        for (pipeline, out) in [(march, low), (blend, target)] {
+            let pass = MTLRenderPassDescriptor()
+            pass.colorAttachments[0].texture = out
+            pass.colorAttachments[0].loadAction = .dontCare
+            pass.colorAttachments[0].storeAction = .store
+            guard let e = cb.makeRenderCommandEncoder(descriptor: pass) else { return false }
+            e.setRenderPipelineState(pipeline)
+            e.setFragmentBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
+            e.setFragmentBytes(&fog, length: MemoryLayout<FogUniforms>.stride, index: 3)
+            e.setFragmentTexture(source, index: 1)
+            if out === low {
+                e.setFragmentBuffer(lights, offset: 0, index: 4)
+                e.setFragmentBuffer(nets, offset: 0, index: 10)
+                e.setFragmentBuffer(holes, offset: 0, index: 11)
+                e.setFragmentTexture(shadows.texture, index: 0)
+            } else {
+                e.setFragmentTexture(low, index: 2)
+            }
+            e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+            e.endEncoding()
+        }
+        return true
+    }
+
+    private static func uniforms(_ list: [RenderLight], nets: Int, sigma: Float) -> [LightUniforms] {
         var slices = 0
         return list.map { l in
             var slice: Float = -1
@@ -657,7 +753,7 @@ public final class Renderer {
                 shadowVP: ShadowMaps.viewProjection(l),
                 pos: SIMD4(l.position, l.directional ? 2 : panel ? 1 : 0),
                 dir: SIMD4(simd_normalize(l.direction), cos(min(.pi, 1.5 * beam))),
-                intensity: SIMD4(l.rgb * l.candela, 0),
+                intensity: SIMD4(l.rgb * l.candela, l.directional ? 0 : sigma),
                 params: [beam / 2, l.panelSizeM.x, l.panelSizeM.y, slice],
                 shadow: [size, tan(ShadowMaps.halfFov(l)), l.exponent, Float(nets)])
         }
@@ -679,7 +775,7 @@ public final class Renderer {
         var out: [RenderLight] = []
         for _ in 0..<(active.count > 1 ? 2 : 1) {
             let all = source + out
-            let u = Self.uniforms(all, nets: netCount)
+            let u = Self.uniforms(all, nets: netCount, sigma: Float(input.haze?.sigma ?? 0))
             guard let buffer = device.makeBuffer(bytes: u, length: u.count * MemoryLayout<LightUniforms>.stride),
                   let e = bounce.directLux(patches, lights: buffer, lightCount: u.count, maps: shadows.texture,
                                            encodeShadows: { encodeShadows(u, draws, $0) }) else { return [] }

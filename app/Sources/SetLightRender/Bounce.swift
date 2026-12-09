@@ -14,6 +14,7 @@ struct BounceKey: Equatable {
     var grips: [GripInstance] = []
     var loading = 0              // imported models still being read: their size is not yet known
     var environment: SkyEnvironment? = nil
+    var haze: Haze? = nil
 }
 
 struct GPUPatch { var center, normal, du, dv: SIMD4<Float> }   // center.w: area
@@ -24,7 +25,9 @@ final class Bounce {
     private static let perFrame = 8, total = 100
     private let device: MTLDevice
     private let queue: MTLCommandQueue
-    private let direct, directNets, gather: MTLComputePipelineState
+    private let gather: MTLComputePipelineState
+    private let library: MTLLibrary
+    private var directPipelines: [Int: MTLComputePipelineState] = [:]   // by nets (1) and haze (2), made on use
 
     private(set) var patches: [Radiosity.Patch] = []
     private(set) var M: [SIMD3<Float>] = []
@@ -43,9 +46,9 @@ final class Bounce {
             guard let f = library.makeFunction(name: name) else { throw RendererError.allocation }
             return try device.makeComputePipelineState(function: f)
         }
-        direct = try device.makeComputePipelineState(function: Renderer.function(library, "patchDirect", nets: false))
-        directNets = try device.makeComputePipelineState(function: Renderer.function(library, "patchDirect", nets: true))
+        self.library = library
         gather = try pipeline("gatherIndirect")
+        directPipelines[0] = try device.makeComputePipelineState(function: Renderer.function(library, "patchDirect", nets: false))
     }
 
     func disable() { converged = true }
@@ -53,6 +56,15 @@ final class Bounce {
     /// The frame's nets, set by the renderer before any pass.
     var nets: MTLBuffer?
     var hasNets = false
+    var hasHaze = false
+
+    private var direct: MTLComputePipelineState? {
+        let key = (hasNets ? 1 : 0) + (hasHaze ? 2 : 0)
+        if directPipelines[key] == nil, let f = try? Renderer.function(library, "patchDirect", nets: hasNets, haze: hasHaze) {
+            directPipelines[key] = try? device.makeComputePipelineState(function: f)
+        }
+        return directPipelines[key]
+    }
     var apertures: MTLBuffer?
 
     /// Lux (rgb) on each patch from `lights`, with the surfaces' own shading function and shadow maps.
@@ -62,7 +74,7 @@ final class Bounce {
         let n = gpu.count
         guard n > 0, let patches = device.makeBuffer(bytes: gpu, length: n * MemoryLayout<GPUPatch>.stride),
               let out = device.makeBuffer(length: n * 16), let cb = queue.makeCommandBuffer(),
-              encodeShadows(cb), let e = cb.makeComputeCommandEncoder() else { return nil }
+              let direct, encodeShadows(cb), let e = cb.makeComputeCommandEncoder() else { return nil }
         var count = UInt32(lightCount)
         e.setBuffer(patches, offset: 0, index: 0)
         e.setBuffer(out, offset: 0, index: 1)
@@ -71,7 +83,7 @@ final class Bounce {
         e.setBuffer(nets, offset: 0, index: 7)
         e.setBuffer(apertures, offset: 0, index: 8)
         e.setTexture(maps, index: 0)
-        dispatch(e, hasNets ? directNets : direct, n)
+        dispatch(e, direct, n)
         e.endEncoding()
         cb.commit()
         cb.waitUntilCompleted()

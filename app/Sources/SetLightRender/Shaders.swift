@@ -4,13 +4,14 @@ enum Shaders {
     #include <metal_stdlib>
     using namespace metal;
 
-    struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; float4 sky; float4 sh[9]; };   // info: lightCount, thirdEye, exposure, open windows. sky: lux on level ground; w 1 = use sh (environment irradiance)
+    struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; float4 sky; float4 sh[9]; float4 haze; };   // info: lightCount, thirdEye, exposure, open windows. sky: lux on level ground; w 1 = use sh (environment irradiance). haze: sigma 1/m, HG g, ambient cd/m2 per metre, march steps
     struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on, room face
-    struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };   // shadow.z: cos^n exponent, 0 = default
+    struct Light { float4x4 shadowVP; float4 pos; float4 dir; float4 intensity; float4 params; float4 shadow; };   // shadow.z: cos^n exponent, 0 = default. intensity.w: haze sigma (0 for the sun)
     // pos.w: 1 = panel, 2 = sun (intensity is lux; params.y: 1 = through apertures only, params.z: their count). dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: source size m, tan(half fov)
 
     struct Net { float4 centre; float4 n; float4 u; float4 v; };   // centre.w: transmission; u, v: unit axes, w the half size. Count in Light.shadow.w
     constant bool hasScenery [[function_constant(6)]];   // open windows or environment sky fill; separate for the same reason
+    constant bool hasHaze [[function_constant(7)]];
     constant bool hasNets [[function_constant(5)]];   // a second pipeline, so frames without nets pay nothing
     struct Aperture { float4 origin; float4 u; float4 v; };   // a rectangle on the room box that lets the sun in
     // 1 if the ray from p toward the sun leaves through an aperture. CPU twin: Room.sunlit
@@ -180,6 +181,15 @@ enum Shaders {
         return t;
     }
 
+    // I(w) / I0 of a spot or panel at cosT from its axis. Shared by surfaces and haze.
+    static float intensityToward(constant Light& l, float cosT) {
+        if (l.shadow.z > 0) return pow(max(cosT, 0.0), l.shadow.z);
+        if (l.pos.w > 0.5) return max(cosT, 0.0);
+        if (cosT < l.dir.w) return 0;
+        float t = acos(clamp(cosT, -1.0, 1.0)) / l.params.x;
+        return exp(-0.69314718 * t * t);
+    }
+
     // shade: roughness, F0, wrap on. o: where the shadow is looked up.
     static Lit lightSurface(constant Light& l, float3 p, float3 n, float3 v, float4 shade, float3 o, float3 on,
                             depth2d_array<float> maps, float spin, constant Net* nets, constant Aperture* holes) {
@@ -203,8 +213,7 @@ enum Shaders {
                 float3 d = sp - p;
                 float d2 = max(dot(d, d), 0.01);
                 float3 w = d * rsqrt(max(dot(d, d), 1e-8));
-                float ca = max(dot(axis, -w), 0.0);
-                float k = (l.shadow.z > 0 ? pow(ca, l.shadow.z) : ca) / d2;
+                float k = intensityToward(l, dot(axis, -w)) / d2;
                 diffuse += max((dot(n, w) + wrap) / (1 + wrap), 0.0) / (1 + wrap) * k;
                 if (alpha > 0) spec += ggx(n, v, w, min(1.0, alpha + source / (2 * sqrt(d2))), shade.y) * k;
             }
@@ -214,15 +223,7 @@ enum Shaders {
             float3 d = l.pos.xyz - p;
             float d2 = max(dot(d, d), 0.01);
             float3 w = normalize(d);
-            float cosT = dot(axis, -w);
-            float k;
-            if (l.shadow.z > 0) {
-                k = pow(max(cosT, 0.0), l.shadow.z) / d2;
-            } else {
-                if (cosT < l.dir.w) return { float3(0), float3(0) };
-                float t = acos(clamp(cosT, -1.0, 1.0)) / l.params.x;
-                k = exp(-0.69314718 * t * t) / d2;
-            }
+            float k = intensityToward(l, dot(axis, -w)) / d2;
             diffuse = max((dot(n, w) + wrap) / (1 + wrap), 0.0) / (1 + wrap) * k;
             if (alpha > 0) spec = ggx(n, v, w, alpha, shade.y) * k;
         }
@@ -231,6 +232,7 @@ enum Shaders {
         float s = shadowFactor(l, o, on, maps, spin, wrapN);
         if (s > 0) s *= netFactor(l, o, nets);
         if (s > 0 && l.pos.w > 1.5 && l.params.y > 0.5) s *= sunGate(p, -axis, int(l.params.z), holes);
+        if (hasHaze && s > 0) s *= exp(-l.intensity.w * length(l.pos.xyz - p));   // haze between light and surface
         return { l.intensity.xyz * diffuse * s, l.intensity.xyz * spec * s };
     }
 
@@ -375,6 +377,98 @@ enum Shaders {
             return { float4(c * f.info.z + (it.info.x > 0.5 ? float3(0) : albedo * fill), 0), mask };
         }
         return { float4(c, depth), mask };
+    }
+
+    // Haze: single scattering along each camera ray (PHASE4 E). Reads the scene (rgb cd/m2, a view depth).
+    // The in-scatter is marched at 1/3 resolution (24 steps x every light at full size cost 29 ms on an M1 Pro);
+    // transmittance is analytic, so it is applied per full pixel in fogFragment.
+    // ponytail: shaft edges are soft to about 3 pixels; march at full size if a still needs it sharper
+    struct Fog { float4x4 inverse; float4 tint; };   // tint: colour of the ambient term, luminance 1
+    // x: ray direction, w: metres to march (alpha is view z, not ray length; 60 m is the shadow maps' far plane)
+    static float4 fogRay(float2 uv, float depth, constant Frame& f, constant Fog& g) {
+        float4 far = g.inverse * float4(uv * float2(2, -2) + float2(-1, 1), 1, 1);
+        float3 dir = normalize(far.xyz / far.w - f.eye.xyz);
+        float3 forward = -float3(f.view[0][2], f.view[1][2], f.view[2][2]);
+        return float4(dir, min(depth / max(dot(dir, forward), 1e-3), 60.0));
+    }
+
+    // rgb: in-scattered luminance, a: the view depth it was marched to
+    fragment float4 fogScatter(float4 pos [[position]], constant Frame& f [[buffer(2)]], constant Fog& g [[buffer(3)]],
+                                constant Light* lights [[buffer(4)]], depth2d_array<float> maps [[texture(0)]],
+                                texture2d<float> scene [[texture(1)]], constant Net* nets [[buffer(10)]],
+                                constant Aperture* holes [[buffer(11)]]) {
+        float2 full = float2(scene.get_width(), scene.get_height());
+        float2 low = ceil(full / 3);
+        float2 uv = pos.xy / low;
+        float depth = scene.read(uint2(min(uv * full, full - 1))).a;
+        float4 ray = fogRay(uv, depth, f, g);
+        float3 dir = ray.xyz;
+        float sigma = f.haze.x, h = f.haze.y;
+        int steps = int(f.haze.w);
+        float ds = ray.w / steps;
+        float jitter = fract(52.9829189 * fract(dot(floor(pos.xy), float2(0.06711056, 0.00583715))));
+        float step = exp(-sigma * ds), T = 1;
+        float3 sum = 0, ambient = g.tint.rgb * (f.haze.z / max(sigma, 1e-9));
+        constexpr sampler cmp(coord::normalized, filter::linear, address::clamp_to_edge, compare_func::less_equal);
+        for (int i = 0; i < steps; i++) {
+            float3 p = f.eye.xyz + dir * ((i + jitter) * ds);
+            float3 source = ambient;
+            for (int k = 0; k < int(f.info.x); k++) {
+                constant Light& l = lights[k];
+                bool sun = l.pos.w > 1.5;
+                float3 along = l.dir.xyz;   // direction the light travels
+                float e = 1;
+                if (!sun) {                 // a panel is a point at its centre here (ASSUMED)
+                    float3 d = p - l.pos.xyz;
+                    float d2 = dot(d, d), r = sqrt(d2);
+                    along = d / max(r, 1e-6);
+                    e = intensityToward(l, dot(l.dir.xyz, along)) / max(d2, 0.01);
+                    if (e <= 0) continue;
+                    e *= exp(-sigma * r);
+                }
+                float mu = dot(along, -dir);
+                float q = 1 + h * h - 2 * h * mu;
+                e *= (1 - h * h) / (4 * M_PI_F * q * sqrt(q));
+                int slice = int(l.params.w);
+                if (slice >= 0) {
+                    float4 s = l.shadowVP * float4(p, 1);
+                    if (s.w > 0) {
+                        float3 n = s.xyz / s.w;
+                        float2 uv = shadowUV(n);
+                        if (all(uv >= 0) && all(uv <= 1) && n.z <= 1) e *= maps.sample_compare(cmp, uv, slice, n.z);
+                    }
+                }
+                if (e > 0) e *= netFactor(l, p, nets);
+                if (e > 0 && sun && l.params.y > 0.5) e *= sunGate(p, -l.dir.xyz, int(l.params.z), holes);
+                source += l.intensity.xyz * e;
+            }
+            sum += source * (T * (1 - step));   // exact for a constant source over the step
+            T *= step;
+        }
+        return float4(sum, depth);
+    }
+
+    fragment float4 fogFragment(float4 pos [[position]], constant Frame& f [[buffer(2)]], constant Fog& g [[buffer(3)]],
+                                texture2d<float> scene [[texture(1)]], texture2d<float> scatter [[texture(2)]]) {
+        float4 c = scene.read(uint2(pos.xy));
+        float2 full = float2(scene.get_width(), scene.get_height());
+        float2 uv = pos.xy / full;
+        float T = exp(-f.haze.x * fogRay(uv, c.a, f, g).w);
+        // bilinear over the four nearest marched pixels, those at another depth left out
+        int2 size = int2(scatter.get_width(), scatter.get_height());
+        float2 q = uv * float2(size) - 0.5, t = fract(q);
+        int2 base = int2(floor(q));
+        float3 sum = 0;
+        float total = 0;
+        for (int i = 0; i < 4; i++) {
+            int2 o = int2(i & 1, i >> 1);
+            float4 s = scatter.read(uint2(clamp(base + o, int2(0), size - 1)));
+            float w = (o.x ? t.x : 1 - t.x) * (o.y ? t.y : 1 - t.y) + 1e-3;
+            w /= 1 + 100 * abs(s.a - c.a) / max(c.a, 0.1);
+            sum += s.rgb * w;
+            total += w;
+        }
+        return float4(c.rgb * T + sum / total, c.a);
     }
 
     // The environment where nothing was drawn. p: cd/m2 per unit, rotation rad, thirdEye, exposure

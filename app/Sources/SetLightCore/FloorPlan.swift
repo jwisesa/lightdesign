@@ -317,6 +317,9 @@ public struct FloorPlan: Sendable {
                               sun.local, sun.utcOffsetH, sun.latitude, sun.longitude, sun.sky, p.elevationDeg, p.azimuthDeg, o.sunLux, o.skyLux, o.cctSun ?? 0)
             page.append(.text(Self.fit(text, 782, 7), at: CGPoint(x: 30, y: 50), size: 7, grey: 0.2, bold: false))
         }
+        if let haze = doc.haze {
+            page.append(.text(haze.planLine, at: CGPoint(x: 30, y: 77), size: 7, grey: 0.2, bold: false))
+        }
         let barY = area.maxY - 4
         page.append(line([CGPoint(x: 30, y: barY), CGPoint(x: 30 + k, y: barY)], 0, 2))
         for x in [30, 30 + k] { page.append(line([CGPoint(x: x, y: barY - 4), CGPoint(x: x, y: barY + 4)], 0, 1)) }

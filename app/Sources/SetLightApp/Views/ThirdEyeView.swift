@@ -50,6 +50,11 @@ struct ThirdEyeView: View {
                     .opacity(compact ? 0 : 1)
             }
             .overlay(alignment: .topLeading) { if !compact { viewControls } }
+            .overlay(alignment: .topTrailing) {
+                if !compact, model.document.haze != nil {
+                    Text("Haze shows in the monitor and stills").font(.caption).foregroundStyle(.secondary).padding(6).allowsHitTesting(false)
+                }
+            }
             .overlay { FocusEdge(on: model.focusedView == .thirdEye) }
             .onChange(of: size, initial: true) { model.thirdEyeSize = size }
         }
