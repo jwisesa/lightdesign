@@ -19,7 +19,7 @@ sq = lambda ft: [round(ft*0.3, 3)]*2
 # overhead fabrics: (id, name, category, stops, size ft, url, extra note)
 FAB = [("net-single-white-mse-12x12","12x12 ft Single Scrim (net), white","net",0.5,12,FT+"12x12siscwhc.html",""),
  ("net-double-white-mse-12x12","12x12 ft Double Scrim (net), white","net",1.0,12,FT+"12x12doscwhc.html",""),
- ("net-double-black-mse-6x6-ft","6x6 ft Double Scrim (net), black, Filmtools page","net",1.0,6,FT+"matthews-studio-equipment-butterfly-overhead-fabric-black-double-scrim-various.html","The page prints one figure for the black scrim listing without separating single from double; the existing MSE-based entry net-double-mse-6x6 (0.435) is kept and disagrees. "),
+ ("net-double-black-mse-6x6-ft","6x6 ft Double Scrim (net), black, Filmtools page","net",1.0,6,FT+"matthews-studio-equipment-butterfly-overhead-fabric-black-double-scrim-various.html","The page prints one figure for the black scrim listing without separating single from double; agrees with net-double-mse-6x6 (set to 1 stop by owner decision). "),
  ("gridcloth-lite-mse-12x12","12x12 ft Lite Gridcloth (Matthews)","diffusion_frame",2.0,12,FT+"12x12grlicat.html",""),
  ("gridcloth-silent-mse-12x12","12x12 ft Silent Gridcloth (Matthews)","diffusion_frame",2.6,12,FT+"12x12sigrcat.html",""),
  ("gridcloth-silent-lite-mse-12x12","12x12 ft Silent Lite Gridcloth (Matthews)","diffusion_frame",2.0,12,FT+"12x12sigrlic.html","")]

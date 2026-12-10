@@ -13156,7 +13156,7 @@
    1.8,
    1.8
   ],
-  "transmission": 0.435,
+  "transmission": 0.5,
   "gridDeg": null,
   "beamDeg": null,
   "miredShift": null,
@@ -13165,7 +13165,7 @@
   "accessed": "2026-12-09",
   "status": "current",
   "confidence": "third_party",
-  "note": "Matthews approximate light loss 1.2 stop(s), as printed on a retailer listing (Filmtools; MSE for the double scrim, read from a search extract because the MSE page answered HTTP 429) citing Matthews' black-chamber test, incandescent source, fabric 2/3 of the way to the meter. transmission = 2^-1.2 = 0.435. Overhead fabric measures about 5'8\" for a '6x6'; frame size nominal."
+  "note": "Matthews double scrim, light loss 1.0 stop as printed on the Filmtools listing (owner decision 2026-12-10: use 1 stop; an earlier search extract said 1.2). Matthews black-chamber test, incandescent source, fabric 2/3 of the way to the meter. transmission = 2^-1.0 = 0.5. Overhead fabric measures about 5'8\" for a '6x6'; frame size nominal."
  },
  {
   "id": "butterfly-6x6-matthews",
@@ -14379,7 +14379,7 @@
   "status": "current",
   "confidence": "third_party",
   "brand": "Matthews",
-  "note": "Filmtools prints approximate light loss 1.0 stop(s). Matthews/Filmtools: tested in a black chamber, incandescent source, fabric 2/3 of the way to the meter. transmission = 2^-1.0 = 0.5. The page prints one figure for the black scrim listing without separating single from double; the existing MSE-based entry net-double-mse-6x6 (0.435) is kept and disagrees. Overhead measures about 5'8\" for a '6x6'; frame size nominal. Black/white/lavender per-cloth nets: only the colours above had a readable page; no lavender page or stop value found."
+  "note": "Filmtools prints approximate light loss 1.0 stop(s). Matthews/Filmtools: tested in a black chamber, incandescent source, fabric 2/3 of the way to the meter. transmission = 2^-1.0 = 0.5. The page prints one figure for the black scrim listing without separating single from double; agrees with net-double-mse-6x6 (set to 1 stop by owner decision). Overhead measures about 5'8\" for a '6x6'; frame size nominal. Black/white/lavender per-cloth nets: only the colours above had a readable page; no lavender page or stop value found."
  },
  {
   "id": "gridcloth-lite-mse-12x12",

@@ -71,7 +71,7 @@ import Testing
             #expect(m.gripEffect == .net(t) && m.confidence == "assumed", "\(m.id)")
         }
         // Matthews scrims: transmission 2^-stops from the printed light loss, third_party
-        for (id, t) in [("net-single-mse-6x6", 0.5), ("net-double-mse-6x6", 0.435)] {
+        for (id, t) in [("net-single-mse-6x6", 0.5), ("net-double-mse-6x6", 0.5)] {
             let m = try #require(Self.catalog.modifier(id))
             #expect(m.gripEffect == .net(t) && m.confidence == "third_party", "\(id)")
         }
