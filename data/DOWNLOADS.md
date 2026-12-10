@@ -407,3 +407,7 @@ Four .ies files, each in its own folder under data/ies_samples/. License: none s
 | focus_mr11/MR11-3W.ies | https://focusindustries.com/wp-content/uploads/2018/10/MR11-3W.ies (listed on https://focusindustries.com/ies/) | 64132 B | 2026-12-10 | type B, H asymmetric (peak at H=-5) |
 | focus_gy6/GY6_IESNA2002.ies | https://focusindustries.com/wp-content/uploads/2018/09/GY6_IESNA2002.ies | 65291 B | 2026-12-10 | type B, unusual (peak at H=51, V=10) |
 Tests: app/Tests/SetLightCoreTests/IESRealFileTests.swift.
+
+# Cutters, nets, cucoloris pass (2026-12-10)
+
+tools_scripts/add_cutters_nets.py. Page text only, nothing stored: filmtools.com Matthews listings (white single/double scrim 12x12, black scrim, lite/silent/silent-lite/1/4 gridcloth 12x12, silver lame, solid 6x6, flags 12x18/18x24/24x48, cutters 18x48/48x48, floppies 24x72/48x48, hot flag, wood/celo cucoloris). Stop loss as printed; 1/4 gridcloth page contradicts itself (0.25 vs 0.8), transmission null. Not found: lavender net, fingers/dots, per-size net flags, any reflectance/transmission for silver lame, ultrabounce, bead board, griffolyn. Not used: msegrip.com (429 earlier), bhphotovideo.com (403).

@@ -15,9 +15,9 @@ import Testing
     }
 
     @Test func everyEntryLoads() {
-        #expect(Self.catalog.modifiers.count == 624)
+        #expect(Self.catalog.modifiers.count == 644)
         #expect(!Self.catalog.issues.contains { $0.file == "modifiers.json" })
-        #expect(Set(Self.catalog.modifiers.map(\.id)).count == 624)
+        #expect(Set(Self.catalog.modifiers.map(\.id)).count == 644)
     }
 
     @Test func datasheetRowsWin() throws {
@@ -66,7 +66,7 @@ import Testing
     }
 
     @Test func netsAndSilks() throws {
-        for m in Self.catalog.modifiers where m.category == "net" && m.faceM != nil && !m.id.hasSuffix("-mse-6x6") {
+        for m in Self.catalog.modifiers where m.category == "net" && m.faceM != nil && !m.id.hasSuffix("-mse-6x6") && m.confidence != "third_party" {
             let t = m.id.contains("single") ? 0.707 : 0.5
             #expect(m.gripEffect == .net(t) && m.confidence == "assumed", "\(m.id)")
         }
