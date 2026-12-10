@@ -402,7 +402,7 @@
   "id": "lee-241",
   "name": "LEE 241 LEE Fluorescent 5700 Kelvin",
   "type": "gel",
-  "category": "gel_green",
+  "category": "gel_cc",
   "fits": "any",
   "faceM": null,
   "transmission": 0.274,
@@ -423,7 +423,7 @@
   "id": "lee-242",
   "name": "LEE 242 LEE Fluorescent 4300 Kelvin",
   "type": "gel",
-  "category": "gel_green",
+  "category": "gel_cc",
   "fits": "any",
   "faceM": null,
   "transmission": 0.373,
@@ -444,7 +444,7 @@
   "id": "lee-243",
   "name": "LEE 243 LEE Fluorescent 3600 Kelvin",
   "type": "gel",
-  "category": "gel_green",
+  "category": "gel_cc",
   "fits": "any",
   "faceM": null,
   "transmission": 0.457,
@@ -1172,7 +1172,8 @@
   "brand": "LEE",
   "code": "275",
   "transmissionTungsten": null,
-  "note": "leefilters.com page checked 2026-12-09: prints no transmission, stop loss or CCT figure (perforated black scrim). Transmission stays null (not published). Rechecked 2026-12-10: colour page printed values match."
+  "note": "leefilters.com page checked 2026-12-09: prints no transmission, stop loss or CCT figure (perforated black scrim). Transmission stays null (not published). Rechecked 2026-12-10: colour page printed values match.",
+  "frameOnly": true
  },
  {
   "id": "lee-272",
