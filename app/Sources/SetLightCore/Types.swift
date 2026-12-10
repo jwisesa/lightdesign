@@ -352,6 +352,9 @@ public extension SceneDocument {
         cameraSlot = i == 0 ? nil : i
     }
 
+    /// Camera `i` in letter order, without looking through it.
+    func rig(_ i: Int) -> CameraRig { allCameras[min(max(i, 0), cameraCount - 1)] }
+
     mutating func selectCamera(_ i: Int) {
         let all = allCameras
         if all.indices.contains(i) { keep(all, active: i) }

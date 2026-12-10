@@ -116,3 +116,15 @@ private final class Ids: NSObject, XMLParserDelegate {
     let xs = boxes[0].map(\.x), ys = boxes[0].map(\.y)
     #expect(abs((xs.max()! - xs.min()!) / k - 0.508) < 0.001 && abs((ys.max()! - ys.min()!) / k - 0.305) < 0.001)
 }
+
+@Test func everyCameraGetsASymbolAndAFramePage() throws {
+    var s = SceneFile.defaultScene(catalog)
+    s.addCamera()
+    let space = try #require(CGColorSpace(name: CGColorSpace.sRGB))
+    let g = try #require(CGContext(data: nil, width: 16, height: 9, bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+    let image = try #require(g.makeImage())
+    let plan = FloorPlan(s, catalog, frames: (0..<2).map { .init(camera: $0, image: image) })
+    #expect(plan.pages.count == FloorPlan(s, catalog).pages.count + 2)
+    #expect(texts(plan).contains("Camera A") && texts(plan).contains("Camera B"))
+    #expect(PlanWriters.svg(plan).contains("camera-A"))
+}

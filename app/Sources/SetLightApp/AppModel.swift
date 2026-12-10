@@ -742,8 +742,14 @@ final class AppModel {
     }
 
     func exportPlan() {
-        save(as: "Plan.pdf", types: [.pdf, .svg, .png]) {
-            try PlanExport.write(FloorPlan(document, catalog, title: baseName), to: $0)
+        save(as: "Plan.pdf", types: [.pdf, .svg, .png]) { url in
+            var frames: [FloorPlan.Frame] = []
+            if let device, url.pathExtension.lowercased() != "png" {   // the PNG is the first page only
+                let camera = try Renderer(device: device)
+                camera.lut = renderer?.lut
+                frames = try PlanExport.frames(document, catalog, camera)
+            }
+            try PlanExport.write(FloorPlan(document, catalog, title: baseName, frames: frames), to: url)
         }
     }
 

@@ -3,6 +3,19 @@ import Foundation
 import SetLightCore
 
 public enum PlanExport {
+    /// One raster picture through every camera, for the plan's frame pages.
+    @MainActor
+    public static func frames(_ doc: SceneDocument, _ c: Catalog, _ renderer: Renderer) throws -> [FloorPlan.Frame] {
+        try (0..<doc.cameraCount).map { i in
+            var one = doc
+            one.selectCamera(i)
+            one.falseColor = false
+            let picture = c.imageSensor(one.camera)
+            let h = Int((1600 * picture.heightMm / picture.widthMm).rounded())
+            return FloorPlan.Frame(camera: i, image: try renderer.renderImage(one, c, view: .monitor, width: 1600, height: h))
+        }
+    }
+
     /// Vector PDF or SVG by extension, or a 2x PNG of the first page when the file name ends in .png.
     public static func write(_ plan: FloorPlan, to url: URL) throws {
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)

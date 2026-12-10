@@ -71,7 +71,16 @@ enum Headless {
         }
         if let plan = options["--plan"] {
             let title = scenePath.map { URL(fileURLWithPath: $0).lastPathComponent } ?? catalog.scenes.first { $0.id == scene.preset }?.name ?? "scene"
-            try PlanExport.write(FloorPlan(scene, catalog, title: title), to: URL(fileURLWithPath: plan))
+            let url = URL(fileURLWithPath: plan)
+            var frames: [FloorPlan.Frame] = []
+            if url.pathExtension.lowercased() != "png" {
+                if let device = MTLCreateSystemDefaultDevice() {
+                    frames = try PlanExport.frames(scene, catalog, Renderer(device: device))
+                } else {
+                    FileHandle.standardError.write(Data("note: no Metal device; the plan has no camera frames\n".utf8))
+                }
+            }
+            try PlanExport.write(FloorPlan(scene, catalog, title: title, frames: frames), to: url)
         }
         if let path = options["--equipment"] {
             try Data(Equipment.csv(scene, catalog).utf8).write(to: URL(fileURLWithPath: path), options: .atomic)
