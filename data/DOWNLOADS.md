@@ -419,3 +419,7 @@ tools_scripts/add_domes_reflectors.py. Page text only, nothing stored: leefilter
 # Lee / Aputure Light Dome SE re-check (2026-12-10)
 
 tools_scripts/fix_lee_checks.py. Page text only, nothing stored: leefilters.com colour pages 221, 224 (match existing 0.42/0.42 and 0.226/0.22, no change), and 184,186,187,188,189,191,217,705,717,718,720,749,774,791 (15 pages in all, the spot-check limit). The LDI table (leefilters.com/lighting/diffusion-index-ldi) Y% column is undefined and disagrees with the stops printed on both pages; 14 entries switched to the colour-page Y (tungsten only where printed). lee-225 and lee-775 (also LDI-sourced) not checked, left as is. help.aputure.com light-dome-se and aputure.com/products/light-dome-se: both print built 85 x 85 x 45 cm and front diffusion diameter 82 cm; faceM 0.82 kept. No blocks hit.
+
+# Lee colour page full recheck (2026-12-10)
+
+tools_scripts/fix_lee_checks2.py. Page text only, nothing stored: leefilters.com/colour/<code>-<name>/ for the 59 lee-* entries not covered by fix_lee_checks.py (201-211, 218, 223, 241-249, 250-258, 271-275, 279, 281, 283, 285-287, 298, 299, 400, 410, 416, 420, 430, 441-444, 450, 452, 129, 220, 228, 225, 775). 56 match (incl. null where the page prints a dash, "> 85" or no value); lee-225 corrected 0.326 -> 0.25 (tungsten 0.25), lee-775 corrected 0.363 -> 0.584 (tungsten 0.639); lee-216 not checked: colour page returns 404 (two slug guesses), value stays from the Adorama listing. No 403/429/SSL blocks. Printed stop vs Y disagreements: 207, 208, 775.

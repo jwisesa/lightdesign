@@ -18,7 +18,7 @@
   "brand": "LEE",
   "code": "201",
   "transmissionTungsten": 0.35,
-  "note": "miredShift computed from the published conversion (PHASE2 C); page prints -137"
+  "note": "miredShift computed from the published conversion (PHASE2 C); page prints -137 Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-202",
@@ -38,7 +38,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "202",
-  "transmissionTungsten": 0.532
+  "transmissionTungsten": 0.532,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-203",
@@ -58,7 +59,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "203",
-  "transmissionTungsten": 0.705
+  "transmissionTungsten": 0.705,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-218",
@@ -78,7 +80,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "218",
-  "transmissionTungsten": 0.802
+  "transmissionTungsten": 0.802,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-281",
@@ -98,7 +101,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "281",
-  "transmissionTungsten": 0.403
+  "transmissionTungsten": 0.403,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-283",
@@ -118,7 +122,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "283",
-  "transmissionTungsten": 0.212
+  "transmissionTungsten": 0.212,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-204",
@@ -139,7 +144,7 @@
   "brand": "LEE",
   "code": "204",
   "transmissionTungsten": 0.628,
-  "note": "miredShift computed from the published conversion (PHASE2 C); page prints +159"
+  "note": "miredShift computed from the published conversion (PHASE2 C); page prints +159 Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-205",
@@ -159,7 +164,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "205",
-  "transmissionTungsten": 0.745
+  "transmissionTungsten": 0.745,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-206",
@@ -179,7 +185,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "206",
-  "transmissionTungsten": 0.826
+  "transmissionTungsten": 0.826,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-223",
@@ -199,7 +206,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "223",
-  "transmissionTungsten": 0.85
+  "transmissionTungsten": 0.85,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-285",
@@ -219,7 +227,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "285",
-  "transmissionTungsten": 0.671
+  "transmissionTungsten": 0.671,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-286",
@@ -239,7 +248,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "286",
-  "transmissionTungsten": 0.543
+  "transmissionTungsten": 0.543,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-287",
@@ -259,7 +269,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "287",
-  "transmissionTungsten": 0.474
+  "transmissionTungsten": 0.474,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-441",
@@ -279,7 +290,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "441",
-  "transmissionTungsten": 0.618
+  "transmissionTungsten": 0.618,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-442",
@@ -299,7 +311,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "442",
-  "transmissionTungsten": 0.738
+  "transmissionTungsten": 0.738,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-443",
@@ -319,7 +332,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "443",
-  "transmissionTungsten": 0.82
+  "transmissionTungsten": 0.82,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-444",
@@ -339,7 +353,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "444",
-  "transmissionTungsten": 0.844
+  "transmissionTungsten": 0.844,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-207",
@@ -359,7 +374,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "207",
-  "transmissionTungsten": 0.326
+  "transmissionTungsten": 0.326,
+  "note": "Rechecked 2026-12-10: colour page printed values match. Page text says \"reduces light 1 stop(s)\" but printed Y differs from 2^-stop; Y kept. Page text says \"reduces light 1 stop(s)\" but printed Y differs from 2^-stop; Y kept."
  },
  {
   "id": "lee-208",
@@ -379,7 +395,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "208",
-  "transmissionTungsten": 0.164
+  "transmissionTungsten": 0.164,
+  "note": "Rechecked 2026-12-10: colour page printed values match. Page text says \"reduces light 2 stop(s)\" but printed Y differs from 2^-stop; Y kept. Page text says \"reduces light 2 stop(s)\" but printed Y differs from 2^-stop; Y kept."
  },
  {
   "id": "lee-241",
@@ -399,7 +416,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "241",
-  "transmissionTungsten": 0.29
+  "transmissionTungsten": 0.29,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-242",
@@ -419,7 +437,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "242",
-  "transmissionTungsten": 0.393
+  "transmissionTungsten": 0.393,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-243",
@@ -439,7 +458,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "243",
-  "transmissionTungsten": 0.509
+  "transmissionTungsten": 0.509,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-244",
@@ -459,7 +479,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "244",
-  "transmissionTungsten": 0.74
+  "transmissionTungsten": 0.74,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-245",
@@ -479,7 +500,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "245",
-  "transmissionTungsten": 0.816
+  "transmissionTungsten": 0.816,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-246",
@@ -499,7 +521,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "246",
-  "transmissionTungsten": 0.85
+  "transmissionTungsten": 0.85,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-247",
@@ -519,7 +542,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "247",
-  "transmissionTungsten": 0.6
+  "transmissionTungsten": 0.6,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-248",
@@ -539,7 +563,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "248",
-  "transmissionTungsten": 0.71
+  "transmissionTungsten": 0.71,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-249",
@@ -559,7 +584,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "249",
-  "transmissionTungsten": 0.805
+  "transmissionTungsten": 0.805,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-279",
@@ -579,7 +605,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "279",
-  "transmissionTungsten": 0.846
+  "transmissionTungsten": 0.846,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-298",
@@ -599,7 +626,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "298",
-  "transmissionTungsten": 0.711
+  "transmissionTungsten": 0.711,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-209",
@@ -619,7 +647,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "209",
-  "transmissionTungsten": 0.5
+  "transmissionTungsten": 0.5,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-210",
@@ -639,7 +668,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "210",
-  "transmissionTungsten": 0.245
+  "transmissionTungsten": 0.245,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-211",
@@ -659,7 +689,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "211",
-  "transmissionTungsten": 0.118
+  "transmissionTungsten": 0.118,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-299",
@@ -679,7 +710,8 @@
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "299",
-  "transmissionTungsten": 0.058
+  "transmissionTungsten": 0.058,
+  "note": "Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-250",
@@ -700,7 +732,7 @@
   "brand": "LEE",
   "code": "250",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -722,7 +754,7 @@
   "brand": "LEE",
   "code": "251",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -744,7 +776,7 @@
   "brand": "LEE",
   "code": "252",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints transmission \"Y > 85\" and stop \"< 1/4\". A bound is not a value, so transmission stays null.",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints transmission \"Y > 85\" and stop \"< 1/4\". A bound is not a value, so transmission stays null. Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -766,7 +798,7 @@
   "brand": "LEE",
   "code": "253",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null.",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null. Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -788,7 +820,7 @@
   "brand": "LEE",
   "code": "416",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -810,7 +842,7 @@
   "brand": "LEE",
   "code": "129",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -854,7 +886,7 @@
   "brand": "LEE",
   "code": "228",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -876,7 +908,7 @@
   "brand": "LEE",
   "code": "400",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -898,7 +930,7 @@
   "brand": "LEE",
   "code": "410",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -920,7 +952,7 @@
   "brand": "LEE",
   "code": "420",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints transmission \"Y > 85\" and stop \"< 1/4\". A bound is not a value, so transmission stays null.",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints transmission \"Y > 85\" and stop \"< 1/4\". A bound is not a value, so transmission stays null. Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -942,7 +974,7 @@
   "brand": "LEE",
   "code": "430",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -964,7 +996,7 @@
   "brand": "LEE",
   "code": "450",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -986,7 +1018,7 @@
   "brand": "LEE",
   "code": "452",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints transmission \"Y > 85\" and stop \"< 1/4\". A bound is not a value, so transmission stays null.",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints transmission \"Y > 85\" and stop \"< 1/4\". A bound is not a value, so transmission stays null. Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -1008,7 +1040,7 @@
   "brand": "LEE",
   "code": "255",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -1030,7 +1062,7 @@
   "brand": "LEE",
   "code": "256",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null.",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null. Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -1052,7 +1084,7 @@
   "brand": "LEE",
   "code": "257",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null.",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null. Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -1074,7 +1106,7 @@
   "brand": "LEE",
   "code": "258",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null.",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Page checked 2026-12-09: prints stop \"< 1/4\" and no transmission figure. A bound is not a value, so transmission stays null. Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -1096,7 +1128,7 @@
   "brand": "LEE",
   "code": "220",
   "transmissionTungsten": null,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page printed values match.",
   "frameOnly": true
  },
  {
@@ -1140,7 +1172,7 @@
   "brand": "LEE",
   "code": "275",
   "transmissionTungsten": null,
-  "note": "leefilters.com page checked 2026-12-09: prints no transmission, stop loss or CCT figure (perforated black scrim). Transmission stays null (not published)."
+  "note": "leefilters.com page checked 2026-12-09: prints no transmission, stop loss or CCT figure (perforated black scrim). Transmission stays null (not published). Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-272",
@@ -1161,7 +1193,7 @@
   "brand": "LEE",
   "code": "272",
   "transmissionTungsten": null,
-  "note": "leefilters.com page checked 2026-12-09 (273): prints no transmission or reflectance figure. Reflective material: transmission not applicable; reflectance not published."
+  "note": "leefilters.com page checked 2026-12-09 (273): prints no transmission or reflectance figure. Reflective material: transmission not applicable; reflectance not published. Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-273",
@@ -1182,7 +1214,7 @@
   "brand": "LEE",
   "code": "273",
   "transmissionTungsten": null,
-  "note": "leefilters.com page checked 2026-12-09 (273): prints no transmission or reflectance figure. Reflective material: transmission not applicable; reflectance not published."
+  "note": "leefilters.com page checked 2026-12-09 (273): prints no transmission or reflectance figure. Reflective material: transmission not applicable; reflectance not published. Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-271",
@@ -1203,7 +1235,7 @@
   "brand": "LEE",
   "code": "271",
   "transmissionTungsten": null,
-  "note": "leefilters.com page checked 2026-12-09 (273): prints no transmission or reflectance figure. Reflective material: transmission not applicable; reflectance not published."
+  "note": "leefilters.com page checked 2026-12-09 (273): prints no transmission or reflectance figure. Reflective material: transmission not applicable; reflectance not published. Rechecked 2026-12-10: colour page printed values match."
  },
  {
   "id": "lee-216",
@@ -1224,7 +1256,7 @@
   "brand": "LEE",
   "code": "216",
   "frameOnly": true,
-  "note": "36% at 6774 K from retailer listing (read via search summary); no leefilters.com page found"
+  "note": "36% at 6774 K from retailer listing (read via search summary); no leefilters.com page found Recheck attempted 2026-12-10: leefilters.com/colour/216-white-diffusion/ and /216-full-white-diffusion/ returned 404; value unchanged."
  },
  {
   "id": "rosco-3202",
@@ -15054,14 +15086,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.363,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.584,
+  "source_url": "https://leefilters.com/colour/775-soft-amber-key-2/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "775",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.639,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.363 and light loss 1 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10, old value 0.584: colour page prints Transmission Y 58.4 (daylight) and 63.9 (tungsten), printed Stop 1 daylight, Stop 2/3 tungsten. Old value came from the Diffusion Index (LDI) table. Frames and fixtures; not an on-set beam-centre measurement. Printed Y 58.4 and Stop 1 daylight disagree (2^-1 = 0.5); Y kept as printed."
  },
  {
   "fits": "any",
@@ -15098,14 +15130,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.326,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.25,
+  "source_url": "https://leefilters.com/colour/225-neutral-density-frost/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "225",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.25,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.326 and light loss 2 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10, old value 0.25: colour page prints Transmission Y 25 (daylight) and 25 (tungsten), printed Stop 2. Old value came from the Diffusion Index (LDI) table. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": [
