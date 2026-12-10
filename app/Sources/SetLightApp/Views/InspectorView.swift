@@ -906,9 +906,17 @@ private struct LightSections: View {
             .pickerStyle(.segmented)
             .help(f.colorSource?.hsi?.url ?? "")
         }
+        // the colour the render uses for this light, gels included
+        let applied = Photometry.resolve(f, light, model.catalog.modifiers).rgb
+        LabeledContent("Light colour") {
+            RoundedRectangle(cornerRadius: 4).fill(swatch(applied)).frame(width: 90, height: 18)
+                .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(.secondary.opacity(0.4)))
+        }
+        .help("On screen, brightness normalised")
         if f.hsi == true, light.hsi != nil {
             NumberRow(title: "Hue", value: Binding(get: { light.hsi?.hueDeg ?? 0 }, set: { light.hsi?.hueDeg = $0 }),
                       unit: "°", range: 0...360, step: 1, digits: 0)
+            ramp((0...12).map { Colorimetry.hsi(HSIColor(hueDeg: Double($0) * 30, saturation: 1), white: Colorimetry.rgb(cctK: 6500)).rgb })
             NumberRow(title: "Saturation", value: Binding(get: { (light.hsi?.saturation ?? 0) * 100 }, set: { light.hsi?.saturation = $0 / 100 }),
                       unit: "%", range: 0...100, step: 1, digits: 0)
             NumberRow(title: "Intensity", value: Binding(get: { light.dimmer * 100 }, set: { light.dimmer = $0 / 100 }),
@@ -922,8 +930,21 @@ private struct LightSections: View {
                 NumberRow(title: "Tint G/M", value: Binding(get: { light.tintGM ?? 0 }, set: { light.tintGM = $0 == 0 ? nil : $0 }),
                           range: -100...100, step: 1, digits: 0)
                     .help("+ green, - magenta. Strength ASSUMED. " + (f.colorSource?.gmTint?.url ?? ""))
+                ramp([-100.0, -50, 0, 50, 100].map { Colorimetry.tinted(Colorimetry.rgb(cctK: light.cctK ?? 5600), gm: $0) })
             }
         }
+    }
+
+    /// Linear Rec.709 light colour as a screen colour, brightest channel at full.
+    private func swatch(_ rgb: SIMD3<Double>) -> Color {
+        let c = rgb / max(rgb.max(), 1e-6)
+        return Color(.sRGBLinear, red: max(c.x, 0), green: max(c.y, 0), blue: max(c.z, 0))
+    }
+
+    /// The colours across a slider's range, low on the left.
+    private func ramp(_ stops: [SIMD3<Double>]) -> some View {
+        LinearGradient(colors: stops.map(swatch), startPoint: .leading, endPoint: .trailing)
+            .frame(height: 8).clipShape(Capsule())
     }
 
     @ViewBuilder private func cct(_ f: FixtureSpec) -> some View {
@@ -939,6 +960,7 @@ private struct LightSections: View {
             NumberRow(title: "CCT", value: Binding(get: { light.cctK ?? 5600 }, set: { light.cctK = $0 }),
                       unit: "K", range: range, step: 100, digits: 0)
                 .help(note)
+            ramp((0...8).map { Colorimetry.rgb(cctK: range.lowerBound + (range.upperBound - range.lowerBound) * Double($0) / 8) })
         }
     }
 

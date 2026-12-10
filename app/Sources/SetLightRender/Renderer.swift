@@ -575,7 +575,17 @@ public final class Renderer {
             u.apply(input.grade)
             u.apply(input.display)
             u.apply(input.fx)
-            post.encode(u, source: shown, pass: pass, lut: lutTextures(), grade: gradeTexture(input.grade), commandBuffer: cb)
+            // lens flare, as the monitor does: without it an exported path-traced still loses part of the lens character
+            var flare: MTLBuffer?
+            if input.fx?.flareOn == true, input.exposure > 0 {
+                var f = u
+                f.cat.z = 1.5 / input.exposure
+                if let bright = post.encodeBright(f, source: shown, key: "pt", commandBuffer: cb) {
+                    flare = post.encodeFlareSources(bright: bright, commandBuffer: cb)
+                    u = f
+                }
+            }
+            post.encode(u, source: shown, pass: pass, lut: lutTextures(), flare: flare, grade: gradeTexture(input.grade), commandBuffer: cb)
         }
     }
 
