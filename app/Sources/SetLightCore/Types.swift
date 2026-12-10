@@ -180,6 +180,8 @@ public struct CameraRig: Codable, Equatable, Sendable {
     public var yawDeg = 0.0, pitchDeg = 0.0, rollDeg = 0.0
     public var focusM = 3.5, tStop = 2.8, shutterAngleDeg = 180.0, fps = 24.0, iso = 800.0
     public var frameLineAspect: Double? = 2.39
+    public static let frameAspects: [(ratio: Double, name: String)] = [(2.39, "2.39:1"), (2.35, "2.35:1"), (2.0, "2:1"), (1.85, "1.85:1"),
+        (1.78, "16:9"), (1.66, "1.66:1"), (1.33, "4:3"), (1.0, "1:1"), (0.8, "4:5"), (0.5625, "9:16")]
     public var support: String?        // CameraSupport; nil = none (scenes from before supports)
     public var trackYawDeg: Double?    // dolly track direction; nil = along the camera's pan
 
@@ -211,6 +213,8 @@ public struct Mannequin: Codable, Equatable, Sendable {
     public var id: UUID?                // `SceneDocument.others` only; nil on the first character
     public var lookYawDeg: Double?      // head turn about the neck, relative to the body
     public var seatProp: UUID?          // sitting on this prop: no stand-in seat is drawn
+    public var build: Double?           // width and depth against height; nil = 1 (as modelled)
+    public var step: Int?               // set while a keyed move walks them: 1 one leg forward, 2 the other
 
     public init(heightM: Double = 1.75, yawDeg: Double = 0.0, albedo: Double = 0.35, position: SIMD3<Double> = SIMD3<Double>(0, 0, 0)) {
         self.heightM = heightM
@@ -366,6 +370,17 @@ public extension SceneDocument {
         guard all.count > 1 else { return }
         let i = activeCamera
         all.remove(at: i)
+        // its keys go with it, and the cameras after it move down a letter
+        if var a = animation {
+            a.camera = a.camera.compactMap { key in
+                var k = key
+                let slot = k.cam ?? 0
+                if slot == i { return nil }
+                if slot > i { k.cam = slot == 1 ? nil : slot - 1 }
+                return k
+            }
+            animation = a.camera.isEmpty && a.character.isEmpty ? nil : a
+        }
         keep(all, active: max(i - 1, 0))
     }
 }

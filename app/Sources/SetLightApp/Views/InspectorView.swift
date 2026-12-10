@@ -137,7 +137,22 @@ struct InspectorView: View {
                     ForEach(outfits) { Text($0.outfit ?? $0.name).tag(String?.some($0.id)) }
                 }
             }
+            if let asset, !asset.materials.contains(where: { $0.skin == true }) {
+                Text("Skin tone can be changed on the Asian, African and Caucasian people; this model's skin and clothes share one texture.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             if let asset, asset.materials.contains(where: { $0.skin == true }) {
+                HStack(spacing: 6) {
+                    ForEach([("Fair", 0.0), ("Light", 0.2), ("Tan", 0.4), ("Brown", 0.6), ("Deep", 0.8), ("Dark", 1.0)], id: \.0) { name, v in
+                        let f = SkinTone(v).factor
+                        Button { m.wrappedValue.skinTone = SkinTone(v) } label: {
+                            // a swatch: an assumed light skin base times the factor the render applies
+                            Circle().fill(Color(.sRGBLinear, red: Double(min(0.55 * f.x, 1)), green: Double(min(0.34 * f.y, 1)), blue: Double(min(0.25 * f.z, 1))))
+                                .frame(width: 22, height: 22)
+                        }
+                        .buttonStyle(.plain).help(name).accessibilityLabel(name)
+                    }
+                }
                 NumberRow(title: "Skin tone", value: Binding(get: { (m.wrappedValue.skinTone ?? asset.skinTone)?.value ?? 0.2 },
                                                               set: { m.wrappedValue.skinTone = SkinTone($0) }),
                           range: 0...1, step: 0.01, reset: m.wrappedValue.skinTone == nil ? nil : asset.skinTone?.value)
@@ -162,13 +177,13 @@ struct InspectorView: View {
                 Button("Sit on the seat next to them") { model.sit(s, on: seat) }
             }
             if let asset {
-                NumberRow(title: "Height scale", value: Binding(get: { m.wrappedValue.heightScale ?? 1 },
-                                                                set: { m.wrappedValue.heightScale = $0 }),
-                          range: 0.5...1.5, step: 0.01, reset: 1)
-                LabeledContent("Standing height") {
-                    Text("\(num(asset.heightM * (who.heightScale ?? 1))) m").monospacedDigit()
-                }
-                .help("Includes hair and shoes")
+                NumberRow(title: "Height", value: Binding(get: { asset.heightM * (m.wrappedValue.heightScale ?? 1) },
+                                                          set: { m.wrappedValue.heightScale = $0 / asset.heightM }),
+                          unit: "m", range: (asset.heightM * 0.5)...(asset.heightM * 1.5), step: 0.01, reset: asset.heightM)
+                    .help("Standing, with hair and shoes")
+                NumberRow(title: "Build", value: Binding(get: { m.wrappedValue.build ?? 1 }, set: { m.wrappedValue.build = $0 == 1 ? nil : $0 }),
+                          range: 0.8...1.3, step: 0.01, reset: 1)
+                    .help("Slimmer to heavier: width and depth only")
                 LabeledContent("Source") {
                     Text("\(asset.source.contains("makehuman") ? "MakeHuman" : "Microsoft Rocketbox"), \(asset.license)").help(asset.source)
                 }
@@ -547,7 +562,6 @@ private struct CameraSections: View {
     /// Third-stop T-stop markings.
     private static let angles = [11.25, 22.5, 45, 72, 90, 120, 144, 172.8, 180, 270, 360]
     private static let rates = [23.976, 24, 25, 29.97, 30, 48, 50, 59.94, 60, 96, 100, 120]
-    private static let aspects = [1.33, 1.66, 1.78, 1.85, 2.0, 2.39]
 
     private var rig: Binding<CameraRig> { $model.document.camera }
 
@@ -591,8 +605,8 @@ private struct CameraSections: View {
             ValuePicker(title: "ISO", value: rig.iso, values: Exposure.isos) { num($0, 0) }
             Picker("Frame lines", selection: rig.frameLineAspect) {
                 Text("None").tag(Double?.none)
-                ForEach(Self.aspects, id: \.self) { Text("\(num($0)):1").tag(Double?.some($0)) }
-                if let a = model.document.camera.frameLineAspect, !Self.aspects.contains(a) {
+                ForEach(CameraRig.frameAspects, id: \.ratio) { Text($0.name).tag(Double?.some($0.ratio)) }
+                if let a = model.document.camera.frameLineAspect, !CameraRig.frameAspects.contains(where: { $0.ratio == a }) {
                     Text("\(num(a)):1").tag(Double?.some(a))
                 }
             }

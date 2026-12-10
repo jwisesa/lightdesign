@@ -10,6 +10,7 @@ public struct CamKey: Codable, Equatable, Sendable {
     public var position: SIMD3<Double>
     public var yawDeg, pitchDeg, rollDeg, focalMm, focusM: Double
     public var ease: Ease            // of the segment that starts here
+    public var cam: Int?             // which camera (slot); nil = A. Each camera has its own move.
 
     public init(t: Double, _ rig: CameraRig, ease: Ease = .smooth) {
         self.t = t
@@ -23,8 +24,13 @@ public struct CharKey: Codable, Equatable, Sendable {
     public var position: SIMD3<Double>
     public var yawDeg: Double
     public var who: UUID?            // nil = the first character
+    public var pose: String?         // held from this key on; nil (older files) leaves the pose alone
+    public var lookYawDeg: Double?   // head turn, eased to the next key
 
-    public init(t: Double, _ m: Mannequin) { (self.t, position, yawDeg, who) = (t, m.position, m.yawDeg, m.id) }
+    public init(t: Double, _ m: Mannequin) {
+        (self.t, position, yawDeg, who) = (t, m.position, m.yawDeg, m.id)
+        (pose, lookYawDeg) = (m.pose ?? "standing", m.lookYawDeg)
+    }
 }
 
 public struct Animation: Codable, Equatable, Sendable {
@@ -92,15 +98,16 @@ public extension SceneDocument {
     func sample(at t: Double) -> SceneDocument {
         guard let a = animation else { return self }
         var s = self
-        if let (i, j, linear) = Interpolate.segment(a.camera.map(\.t), t) {
-            let k = a.camera[i], n = a.camera[j]
+        let keys = cameraKeys
+        if let (i, j, linear) = Interpolate.segment(keys.map(\.t), t) {
+            let k = keys[i], n = keys[j]
             let u = k.ease == .smooth ? linear * linear * (3 - 2 * linear) : linear
             if i == j || u == 0 {
                 (s.camera.position, s.camera.yawDeg, s.camera.pitchDeg, s.camera.rollDeg, s.camera.focalMm, s.camera.focusM)
                     = (k.position, k.yawDeg, k.pitchDeg, k.rollDeg, k.focalMm, k.focusM)
             } else {
-                s.camera.position = Interpolate.spline(i > 0 ? a.camera[i - 1].position : nil, k.position, n.position,
-                                                       j + 1 < a.camera.count ? a.camera[j + 1].position : nil, u)
+                s.camera.position = Interpolate.spline(i > 0 ? keys[i - 1].position : nil, k.position, n.position,
+                                                       j + 1 < keys.count ? keys[j + 1].position : nil, u)
                 s.camera.yawDeg = Interpolate.angle(k.yawDeg, n.yawDeg, u)
                 s.camera.pitchDeg = Interpolate.angle(k.pitchDeg, n.pitchDeg, u)
                 s.camera.rollDeg = Interpolate.angle(k.rollDeg, n.rollDeg, u)
@@ -113,12 +120,24 @@ public extension SceneDocument {
             guard let (i, j, u) = Interpolate.segment(keys.map(\.t), t) else { continue }
             let k = keys[i], n = keys[j]
             s.updateCharacter(sel) { who in
+                who.step = nil
+                if let pose = k.pose {
+                    who.pose = pose == "standing" ? nil : pose
+                    let from = k.lookYawDeg ?? 0, look = from + ((n.lookYawDeg ?? 0) - from) * u
+                    who.lookYawDeg = look == 0 ? nil : look
+                }
                 if i == j || u == 0 {
                     (who.position, who.yawDeg) = (k.position, k.yawDeg)
                 } else {
                     who.position = Interpolate.spline(i > 0 ? keys[i - 1].position : nil, k.position, n.position,
                                                       j + 1 < keys.count ? keys[j + 1].position : nil, u)
                     who.yawDeg = Interpolate.angle(k.yawDeg, n.yawDeg, u)
+                    // walking between two marks: legs change every 0.35 m (ASSUMED half stride)
+                    if who.pose == nil || who.pose == "walk", simd_distance(k.position, n.position) > 0.2 {
+                        let phase = Int(simd_distance(k.position, who.position) / 0.35) % 4
+                        who.step = phase == 0 ? 1 : phase == 2 ? 2 : nil
+                        who.pose = nil
+                    }
                 }
             }
         }
@@ -127,7 +146,8 @@ public extension SceneDocument {
 
     /// The camera path for the third eye: points along it, and where the keys are.
     func cameraPath(stepsPerKey: Int = 24) -> (line: [SIMD3<Double>], keys: [SIMD3<Double>]) {
-        guard let keys = animation?.camera, let first = keys.first else { return ([], []) }
+        let keys = cameraKeys
+        guard let first = keys.first else { return ([], []) }
         var line = [first.position]
         for (a, b) in zip(keys, keys.dropFirst()) {
             for i in 1...stepsPerKey { line.append(sample(at: a.t + (b.t - a.t) * Double(i) / Double(stepsPerKey)).camera.position) }
@@ -136,6 +156,29 @@ public extension SceneDocument {
     }
 
     private static let keyTolerance = 1e-6
+
+    /// The keys of the camera looked through.
+    var cameraKeys: [CamKey] { (animation?.camera ?? []).filter { ($0.cam ?? 0) == activeCamera } }
+
+    /// Slides the keys of one timeline lane from one time to another. A key already there stays: the move stops short.
+    @discardableResult
+    mutating func moveKeys(camera isCamera: Bool, from: Double, to: Double) -> Double {
+        guard var a = animation else { return from }
+        let old = a.snapped(from), new = a.snapped(to)
+        func at(_ x: Double, _ y: Double) -> Bool { abs(x - y) < Self.keyTolerance }
+        if at(old, new) { return old }
+        if isCamera {
+            let slot = activeCamera
+            guard !a.camera.contains(where: { ($0.cam ?? 0) == slot && at($0.t, new) }) else { return old }
+            for i in a.camera.indices where (a.camera[i].cam ?? 0) == slot && at(a.camera[i].t, old) { a.camera[i].t = new }
+        } else {
+            let moving = Set(a.character.filter { at($0.t, old) }.map(\.who))
+            guard !a.character.contains(where: { at($0.t, new) && moving.contains($0.who) }) else { return old }
+            for i in a.character.indices where at(a.character[i].t, old) { a.character[i].t = new }
+        }
+        animation = a.sanitised
+        return new
+    }
 
     /// Keys the camera or a character as it stands now, replacing a key at the same time. Makes the animation if needed.
     mutating func recordKey(_ s: Selection, at time: Double) {
@@ -147,9 +190,12 @@ public extension SceneDocument {
             a.character.removeAll { $0.who == who.id && abs($0.t - t) < Self.keyTolerance }
             a.character.append(CharKey(t: t, who))
         } else {
-            let old = a.camera.first { abs($0.t - t) < Self.keyTolerance }
-            a.camera.removeAll { abs($0.t - t) < Self.keyTolerance }
-            a.camera.append(CamKey(t: t, camera, ease: old?.ease ?? .smooth))
+            let slot = activeCamera
+            func here(_ k: CamKey) -> Bool { (k.cam ?? 0) == slot && abs(k.t - t) < Self.keyTolerance }
+            var key = CamKey(t: t, camera, ease: a.camera.first(where: here)?.ease ?? .smooth)
+            key.cam = slot == 0 ? nil : slot
+            a.camera.removeAll(where: here)
+            a.camera.append(key)
         }
         animation = a.sanitised
     }
@@ -157,7 +203,7 @@ public extension SceneDocument {
     func hasKey(_ s: Selection, at time: Double) -> Bool {
         guard let a = animation else { return false }
         let t = a.snapped(time)
-        if s == .camera { return a.camera.contains { abs($0.t - t) < Self.keyTolerance } }
+        if s == .camera { return cameraKeys.contains { abs($0.t - t) < Self.keyTolerance } }
         guard let who = who(s) else { return false }
         return a.character.contains { $0.who == who.id && abs($0.t - t) < Self.keyTolerance }
     }
@@ -166,7 +212,8 @@ public extension SceneDocument {
     mutating func deleteKey(_ s: Selection, at time: Double) {
         guard hasKey(s, at: time), var a = animation else { return }
         let t = a.snapped(time), id = who(s)?.id
-        if s == .camera { a.camera.removeAll { abs($0.t - t) < Self.keyTolerance } }
+        let slot = activeCamera
+        if s == .camera { a.camera.removeAll { ($0.cam ?? 0) == slot && abs($0.t - t) < Self.keyTolerance } }
         else { a.character.removeAll { $0.who == id && abs($0.t - t) < Self.keyTolerance } }
         animation = a.camera.isEmpty && a.character.isEmpty ? nil : a
     }

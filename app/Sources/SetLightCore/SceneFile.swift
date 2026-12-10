@@ -69,6 +69,7 @@ public enum SceneFile {
         func person(_ m: inout Mannequin) {
             f(&m.heightM, 0.3...3, 1.75); f(&m.albedo, 0...1, 0.35); f(&m.yawDeg, -3600...3600, 0)
             if let h = m.heightScale { m.heightScale = h.isFinite ? min(max(h, 0.3), 3) : nil }
+            if let b = m.build { m.build = b.isFinite ? min(max(b, 0.7), 1.4) : nil }
             if let a = m.lookYawDeg { m.lookYawDeg = a.isFinite ? min(max(a, -Mannequin.maxLookDeg), Mannequin.maxLookDeg) : nil }
             p3(&m.position, 1000, .zero)
         }

@@ -44,7 +44,7 @@ public extension SceneDocument {
             updateCharacter(s) { ($0.pose, $0.seatProp) = (nil, nil) }
             p.y = 0
         }
-        updateCharacter(s) { $0.position = p }
+        updateCharacter(s) { ($0.position, $0.step) = (p, nil) }
     }
 
     /// Whom camera, lights and meter aim at.

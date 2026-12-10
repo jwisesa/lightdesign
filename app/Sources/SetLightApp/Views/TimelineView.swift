@@ -7,6 +7,8 @@ struct Timeline: View {
     @Bindable var model: AppModel
 
     private static let ruler = 14.0, names = 70.0
+    @State private var held: (camera: Bool, t: Double)?
+    @State private var dragStarted = false
 
     var body: some View {
         let animation = model.document.animation
@@ -53,7 +55,7 @@ struct Timeline: View {
     }
 
     private func lanes(_ a: SetLightCore.Animation) -> some View {
-        let tracks: [(name: String, times: [Double])] = [("Camera", a.camera.map(\.t)), ("Characters", a.character.map(\.t))]
+        let tracks: [(name: String, times: [Double])] = [("Cam \(SceneDocument.cameraLetter(model.document.activeCamera))", model.document.cameraKeys.map(\.t)), ("Characters", a.character.map(\.t))]
         let playhead = model.playhead   // read here so the canvas redraws with it
         return HStack(spacing: 4) {
             VStack(alignment: .leading, spacing: 2) {
@@ -93,10 +95,32 @@ struct Timeline: View {
                     context.fill(cap, with: .color(Theme.tape))
                 }
                 .contentShape(Rectangle())
-                .gesture(DragGesture(minimumDistance: 0).onChanged {
+                .gesture(DragGesture(minimumDistance: 0).onChanged { v in
                     model.pause()
-                    model.seek(($0.location.x - inset) / width * a.durationS)
+                    let t = (v.location.x - inset) / width * a.durationS
+                    if !dragStarted {   // pressing on a diamond picks it up; anywhere else scrubs
+                        dragStarted = true
+                        let row = Int((v.startLocation.y - Self.ruler - 2) / 20)
+                        if v.startLocation.y > Self.ruler, row == 0 || row == 1,
+                           let key = tracks[row].times.min(by: { abs(x($0) - v.startLocation.x) < abs(x($1) - v.startLocation.x) }),
+                           abs(x(key) - v.startLocation.x) < 7 {
+                            held = (row == 0, key)
+                            model.editGesture(true)
+                        }
+                    }
+                    if let h = held {
+                        if abs(v.translation.width) > 2 { held = (h.camera, model.moveKeys(camera: h.camera, from: h.t, to: t)) }
+                    } else {
+                        model.seek(t)
+                    }
+                }.onEnded { v in
+                    if let h = held {
+                        model.editGesture(false)
+                        model.seek(h.t)
+                    }
+                    (held, dragStarted) = (nil, false)
                 })
+                .help("Drag a key to retime it; drag elsewhere to scrub")
                 .accessibilityElement()
                 .accessibilityLabel("Timeline")
                 .accessibilityValue("\(num(playhead)) seconds")

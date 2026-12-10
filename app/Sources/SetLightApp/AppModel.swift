@@ -265,6 +265,22 @@ final class AppModel {
         return true
     }
 
+    /// Looks through another camera, posed where its own keys have it at the playhead.
+    func switchCamera(_ i: Int) {
+        pause()
+        document.selectCamera(i)
+        seek(playhead)
+    }
+
+    /// Dragging a key on the timeline. Returns where it ended up.
+    func moveKeys(camera: Bool, from: Double, to: Double) -> Double {
+        pause()
+        var result = from
+        step { result = document.moveKeys(camera: camera, from: from, to: to) }
+        seek(playhead)
+        return result
+    }
+
     /// Not shorter than the last key.
     func setDuration(_ seconds: Double) {
         guard var a = document.animation, seconds.isFinite else { return }
@@ -275,7 +291,7 @@ final class AppModel {
     }
 
     private var cameraKeyAtPlayhead: Int? {
-        document.animation?.camera.firstIndex { abs($0.t - playhead) < 1e-6 }
+        document.animation?.camera.firstIndex { ($0.cam ?? 0) == document.activeCamera && abs($0.t - playhead) < 1e-6 }
     }
     var easeAtPlayhead: Ease? { cameraKeyAtPlayhead.flatMap { document.animation?.camera[$0].ease } }
     func setEase(_ ease: Ease) {
@@ -929,6 +945,8 @@ final class AppModel {
                 return false
             }
         case "k": return recordKey()
+        case "c" where document.cameraCount > 1:
+            switchCamera((document.activeCamera + 1) % document.cameraCount)
         case "q": tool = .select
         case "w": tool = .move
         case "e": tool = .rotate

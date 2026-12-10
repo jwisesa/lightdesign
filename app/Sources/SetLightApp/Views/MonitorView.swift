@@ -43,7 +43,7 @@ struct MonitorView: View {
                 .animation(.easeOut(duration: 0.15), value: warning)   // opacity only: safe with Reduce Motion
                 .frame(maxHeight: .infinity, alignment: .top)
                 .allowsHitTesting(false)
-                HStack(spacing: 6) { cameras; tools }
+                HStack(spacing: 6) { quickCameras; cameras; tools }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(6)
                 if let message = model.rendererError {
@@ -53,24 +53,40 @@ struct MonitorView: View {
         .overlay { FocusEdge(on: model.focusedView == .monitor) }
     }
 
+    @ViewBuilder private var quickCameras: some View {
+        let doc = model.document
+        if doc.cameraCount > 1 {
+            Picker("Camera", selection: Binding(get: { doc.activeCamera }, set: { model.switchCamera($0) })) {
+                ForEach(0..<doc.cameraCount, id: \.self) { Text(SceneDocument.cameraLetter($0)).tag($0) }
+            }
+            .pickerStyle(.segmented).labelsHidden().controlSize(.small).fixedSize()
+.help("Switch camera (C)")
+        }
+    }
+
     private var cameras: some View {
-        let doc = model.document, keyed = !(doc.animation?.camera.isEmpty ?? true)
+        let doc = model.document
         return Menu {
-            Picker("Camera", selection: Binding(get: { doc.activeCamera }, set: { model.document.selectCamera($0) })) {
+            Picker("Camera", selection: Binding(get: { doc.activeCamera }, set: { model.switchCamera($0) })) {
                 ForEach(0..<doc.cameraCount, id: \.self) { Text("Camera \(SceneDocument.cameraLetter($0))").tag($0) }
             }
-            .pickerStyle(.inline).disabled(keyed)
-            Button("Add Camera") { model.document.addCamera() }.disabled(keyed)
-            Button("Remove This Camera", role: .destructive) { model.document.removeCamera() }.disabled(keyed || doc.cameraCount == 1)
+            .pickerStyle(.inline)
+            Button("Add Camera") { model.document.addCamera() }
+            Button("Remove This Camera", role: .destructive) { model.document.removeCamera() }.disabled(doc.cameraCount == 1)
         } label: {
             Label("Cam \(SceneDocument.cameraLetter(doc.activeCamera))", systemImage: "video")
         }
         .menuStyle(.button).controlSize(.small).fixedSize()
-        .help(keyed ? "Camera keys belong to one camera: delete them on the timeline to switch" : "Cameras on this set. The monitor and stills show the one picked.")
+        .help("Cameras on this set, each with its own keys. The monitor and stills show the one picked.")
     }
 
     private var tools: some View {
         Menu {
+            Picker("Frame line ratio", selection: Binding(get: { model.document.camera.frameLineAspect },
+                                                           set: { model.document.camera.frameLineAspect = $0 })) {
+                Text("None").tag(Double?.none)
+                ForEach(CameraRig.frameAspects, id: \.ratio) { Text($0.name).tag(Double?.some($0.ratio)) }
+            }
             Toggle("Frame lines", isOn: $showFrameLines)
             Toggle("Frame matte", isOn: $showMatte)
             Toggle("Action safe 93%", isOn: $showSafeArea)

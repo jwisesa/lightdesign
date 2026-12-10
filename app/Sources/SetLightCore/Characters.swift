@@ -8,6 +8,7 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
     public struct Pose: Codable, Equatable, Sendable {
         public var file: String; public var face: [Double]; public var seatHeight: Double?; public var height: Double
         enum CodingKeys: String, CodingKey { case file, face, seatHeight = "seat_height", height }
+        func scaled(_ k: Double) -> Pose { Pose(file: file, face: face.map { $0 * k }, seatHeight: seatHeight.map { $0 * k }, height: height * k) }
     }
     public var id, name, source, license: String
     public var heightM: Double             // standing, as authored
@@ -17,6 +18,7 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
     public var person: String               // folders sharing it are outfits of one person; default: the id
     public var outfit: String?
     public var skinTone: SkinTone?          // this person's default; the scene's choice wins
+    public var fit = 1.0                    // authored mesh -> `heightM`
 
     /// Picker section, from the Rocketbox id.
     public var group: String {
@@ -50,10 +52,13 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
                     issues.append(CatalogIssue(file: "characters/\(name)", message: "incomplete character, skipped"))
                     continue
                 }
+                // MakeHuman's own defaults differ by ethnicity (1.50 m to 1.85 m); start everyone of a sex level.
+                // 1.65 m and 1.75 m are ASSUMED casting defaults, not population figures; the inspector sets the real height.
+                let level = m.id.hasPrefix("MH_Adult_Female") ? 1.65 : m.id.hasPrefix("MH_Adult_Male") ? 1.75 : m.heightM
                 out.append(CharacterAsset(id: m.id, name: m.name, source: m.source, license: m.license,
-                                          heightM: m.heightM, materials: m.materials, poses: m.poses, folder: folder,
+                                          heightM: level, materials: m.materials, poses: m.poses.mapValues { $0.scaled(level / m.heightM) }, folder: folder,
                                           person: m.person ?? m.id, outfit: m.outfit,
-                                          skinTone: m.skinTone.flatMap { SkinTone(name: $0) }))
+                                          skinTone: m.skinTone.flatMap { SkinTone(name: $0) }, fit: level / m.heightM))
             } catch {
                 issues.append(CatalogIssue(file: "characters/\(name)", message: "bad manifest: \(error)"))
             }

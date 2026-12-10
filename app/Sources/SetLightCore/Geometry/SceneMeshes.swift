@@ -349,19 +349,25 @@ public enum SceneMeshes {
     /// The textured character (plus a plain seat when seated on nothing), else the mannequin.
     public static func characterItems(_ m: Mannequin, _ c: Catalog) -> [DrawItem] {
         let a = m.asset(c)
-        let pose = m.effectivePose(a)
+        var pose = m.effectivePose(a)
+        if m.step != nil, a?.poses["walk"] != nil { pose = "walk" }
         guard let a, let groups = a.groups(pose: pose) else {
             var items = [item(mannequinMesh(m), .diffuse(albedo: V3(repeating: Float(m.albedo))), both, shadow: true, bounce: true)]
             if m.isSeated, m.seatProp == nil { items.append(standInSeat(m, height: Float(m.seatHeight(c)), scale: Float(m.heightM / 1.75))) }
             return items
         }
-        let s = Float(m.heightScale ?? 1)
-        let place = placement(m) * simd_float4x4(diagonal: SIMD4(s, s, s, 1))
+        let s = Float((m.heightScale ?? 1) * a.fit), w = s * Float(m.build ?? 1)
+        let place = placement(m) * simd_float4x4(diagonal: SIMD4(w, s, w, 1))
         let face = a.poses[pose].map { V3(Float($0.face[0]), Float($0.face[1]), Float($0.face[2])) }
         var items = groups.map { g in
             let mat = a.materials[g.material]
             let tone = mat.skin == true ? (m.skinTone ?? a.skinTone)?.factor : nil
             var mesh = g.mesh
+            if m.step == 2 {   // the other leg: the walking mesh seen in a mirror
+                mesh.positions = mesh.positions.map { SIMD3(-$0.x, $0.y, $0.z) }
+                mesh.normals = mesh.normals.map { SIMD3(-$0.x, $0.y, $0.z) }
+                for t in stride(from: 0, to: mesh.indices.count - 2, by: 3) { mesh.indices.swapAt(t + 1, t + 2) }
+            }
             if let face, let turn = m.lookYawDeg, turn != 0 { mesh = turnHead(mesh, face: face, yawDeg: Float(turn)) }
             var i = item(mesh.transformed(by: place), .diffuse(albedo: tone ?? V3(repeating: 1)), both, shadow: true, bounce: true)
             i.maps = SurfaceMaps(albedo: a.folder.appending(path: mat.albedo), normal: mat.normal.map { a.folder.appending(path: $0) },

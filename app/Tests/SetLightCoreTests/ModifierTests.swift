@@ -187,3 +187,30 @@ import Testing
     s.removeCamera()
     #expect(s.cameraCount == 1 && s.camera.focalMm == 35 && s.otherCameras == nil)
 }
+
+@Test func keysSlideAndWalkersStep() {
+    var s = SceneDocument(camera: CameraRig(bodyId: "b", sensorMode: "m", lensId: "l"))
+    s.recordKey(.character, at: 0)
+    s.character.position.x = 2
+    s.recordKey(.character, at: 2)
+    #expect(s.sample(at: 0.05).character.step == 1)
+    #expect(s.sample(at: 2).character.step == nil)
+    #expect(s.moveKeys(camera: false, from: 2, to: 3) == 3)
+    #expect(s.animation?.character.map(\.t) == [0, 3])
+    #expect(s.moveKeys(camera: false, from: 3, to: 0) == 3)   // would land on another key
+}
+
+@Test func eachCameraHasItsOwnKeys() {
+    var s = SceneDocument(camera: CameraRig(bodyId: "b", sensorMode: "m", lensId: "l"))
+    s.recordKey(.camera, at: 0)
+    s.addCamera()
+    #expect(s.cameraKeys.isEmpty)
+    s.camera.focusM = 9
+    s.recordKey(.camera, at: 0)
+    s.selectCamera(0)
+    #expect(s.cameraKeys.count == 1 && s.sample(at: 0).camera.focusM == 3.5)
+    s.selectCamera(1)
+    #expect(s.sample(at: 0).camera.focusM == 9)
+    s.removeCamera()
+    #expect(s.cameraKeys.count == 1 && s.animation?.camera.count == 1)
+}
