@@ -10,6 +10,7 @@ extension AppModel {
         do {
             let cube = try CubeLUT.load(url)
             renderer?.lut = cube
+            loadedLUT = url.path
             lutSummary = cube.summary
             lutMessage = nil
             var c = document.colour ?? ColourSetup()
@@ -36,13 +37,17 @@ extension AppModel {
             if renderer?.lut != nil { renderer?.lut = nil; lutSummary = nil }
             return
         }
-        if lutSummary != nil, renderer?.lut != nil { return }
+        if loadedLUT == path, renderer?.lut != nil { return }
         do {
             let cube = try CubeLUT.load(URL(fileURLWithPath: path))
             renderer?.lut = cube
+            loadedLUT = path
             lutSummary = cube.summary
             lutMessage = nil
         } catch {
+            // never show another shot's LUT under this one's name
+            renderer?.lut = nil
+            (loadedLUT, lutSummary) = (nil, nil)
             lutMessage = "\(URL(fileURLWithPath: path).lastPathComponent): \(error)"
         }
     }

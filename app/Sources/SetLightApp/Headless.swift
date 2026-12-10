@@ -27,7 +27,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--display", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades", "--scene", "--setup"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--display", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades", "--scene", "--setup", "--batch", "--width", "--info-bar"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -85,7 +85,7 @@ enum Headless {
         if let path = options["--equipment"] {
             try Data(Equipment.csv(scene, catalog).utf8).write(to: URL(fileURLWithPath: path), options: .atomic)
         }
-        if options["--plan"] != nil || options["--equipment"] != nil, options["--out"] == nil, options["--still"] == nil { return }
+        if options["--plan"] != nil || options["--equipment"] != nil, options["--out"] == nil, options["--still"] == nil, options["--batch"] == nil { return }
         guard let view = ViewKind(rawValue: options["--view"] ?? "monitor") else {
             throw Failure(description: "--view must be monitor or thirdEye")
         }
@@ -103,11 +103,13 @@ enum Headless {
             guard options["--out"] != nil else { throw Failure(description: "--frames needs --out <dir>") }
             frames = a...b
         }
-        guard options["--out"] != nil || options["--still"] != nil else { throw Failure(description: "--out or --still is required") }
+        guard options["--out"] != nil || options["--still"] != nil || options["--batch"] != nil else { throw Failure(description: "--out, --still or --batch is required") }
+        let infoBar = options["--info-bar"] ?? "on"
+        guard ["on", "off"].contains(infoBar) else { throw Failure(description: "--info-bar must be on or off") }
         var realistic: Int?
         if let text = options["--realistic"] {
-            guard let n = Int(text), (1...65_536).contains(n), options["--still"] != nil else {
-                throw Failure(description: "--realistic needs a sample cap and --still")
+            guard let n = Int(text), (1...65_536).contains(n), options["--still"] != nil || options["--batch"] != nil else {
+                throw Failure(description: "--realistic needs a sample cap and --still or --batch")
             }
             realistic = n
         }
@@ -170,6 +172,18 @@ enum Headless {
             try ImageExport.writePNG(image, to: URL(fileURLWithPath: out))
             if options["--scene"] != nil { print(faceMeter(scene, catalog, renderer)) }
         }
+        // --batch <dir>: every shot of the scene to its own file
+        if let dir = options["--batch"] {
+            guard let width = Int(options["--width"] ?? "1920"), (64...16384).contains(width) else { throw Failure(description: "--width must be 64...16384") }
+            let folder = URL(fileURLWithPath: dir, isDirectory: true)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let settings = BatchExport.Settings(width: width, samples: realistic, slate: infoBar == "on")
+            var result: BatchExport.Summary?
+            Task { result = await BatchExport.run(scene, catalog, device: device, shots: Array(0..<scene.shotCount), folder: folder, settings: settings) }
+            while result == nil { RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05)) }
+            for url in result!.written { print(url.path) }
+            if !result!.problems.isEmpty { throw Failure(description: result!.problems.joined(separator: "\n")) }
+        }
         if let still = options["--still"] {
             if let cap = realistic {
                 let tracer = try PathTracer(device: device)
@@ -178,10 +192,10 @@ enum Headless {
                 let began = Date()
                 let r = try tracer.run(cap: cap)
                 print(String(format: "path traced %d samples, noise %.1f%%, %.1f s", r.samples, r.noise * 100, Date().timeIntervalSince(began)))
-                try ImageExport.writeStill(tracer.image(), scene, catalog, to: URL(fileURLWithPath: still), samples: r.samples)
+                try ImageExport.writeStill(tracer.image(), scene, catalog, to: URL(fileURLWithPath: still), samples: r.samples, slate: infoBar == "on")
             } else {
                 let image = try renderer.renderImage(scene, catalog, view: .monitor, width: size[0], height: size[1])
-                try ImageExport.writeStill(image, scene, catalog, to: URL(fileURLWithPath: still))
+                try ImageExport.writeStill(image, scene, catalog, to: URL(fileURLWithPath: still), slate: infoBar == "on")
             }
         }
     }

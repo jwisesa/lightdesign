@@ -87,6 +87,7 @@ struct ContentView: View {
         )) {} message: { Text(model.errorMessage ?? "") }
         .sheet(isPresented: $model.showIssues) { IssuesView(issues: model.catalog.issues) }
         .sheet(isPresented: $model.showStillSheet) { StillSheet(model: model) }
+        .sheet(isPresented: $model.showBatchSheet) { BatchSheet(model: model) }
         .sheet(isPresented: $model.showColourPage) { ColourPageView(model: model) }
         .sheet(isPresented: Binding(get: { model.builderSpec != nil }, set: { if !$0 { model.builderSpec = nil } })) { CharacterBuilderView(model: model) }
     }
