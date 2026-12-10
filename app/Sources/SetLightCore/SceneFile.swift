@@ -30,11 +30,21 @@ public enum SceneFile {
         scene.colour = loose.colour
         scene.lensSetup = loose.lensSetup
         (scene.others, scene.subject) = (loose.others, loose.subject)
+        (scene.otherCameras, scene.cameraSlot) = (loose.otherCameras, loose.cameraSlot)
         for i in (scene.props ?? []).indices {
             if let s = scene.props![i].scale { scene.props![i].scale = PropInstance.scaleRange.contains(s) ? s : nil }
         }
         clamp(&scene)
         migrate(&scene.camera)
+        // the other cameras go through the same limits and migration, one at a time
+        scene.otherCameras = scene.otherCameras.map { rigs in
+            rigs.prefix(25).map { rig in
+                var one = SceneDocument(camera: rig)
+                clamp(&one)
+                migrate(&one.camera)
+                return one.camera
+            }
+        }
         return scene
     }
 
@@ -188,6 +198,8 @@ public enum SceneFile {
         var schemaVersion: Int?
         var room: Room?
         var camera: CameraRig
+        var otherCameras: [CameraRig]?
+        var cameraSlot: Int?
         var character: Mannequin?
         var lights: [LightInstance]?
         var orbit: OrbitState?

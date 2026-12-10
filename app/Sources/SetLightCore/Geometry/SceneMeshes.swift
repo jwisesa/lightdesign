@@ -55,6 +55,18 @@ public enum SceneMeshes {
             frustum.isGizmo = true
             items.append(frustum)
         }
+        // the cameras not looked through: body and support only, as markers
+        if !s.isHidden(.camera) {
+            for rig in s.otherCameras ?? [] where c.body(rig) != nil {
+                var other = s
+                other.camera = rig
+                let shape = c.cameraShape(rig)
+                let body = cameraGizmos(rig, sensor: c.imageSensor(rig), shape: shape).body
+                for (mesh, albedo) in [(body, Float(0.08))] + CameraShapes.support(other, shape) {
+                    items.append(item(mesh, .diffuse(albedo: V3(repeating: albedo)), eye, shadow: false))
+                }
+            }
+        }
         items.append(item(floorGrid(s.room), .overlay(rgb: V3(repeating: 0.35)), eye, shadow: false))
         return items
     }

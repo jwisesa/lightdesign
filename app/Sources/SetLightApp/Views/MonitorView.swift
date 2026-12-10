@@ -43,7 +43,7 @@ struct MonitorView: View {
                 .animation(.easeOut(duration: 0.15), value: warning)   // opacity only: safe with Reduce Motion
                 .frame(maxHeight: .infinity, alignment: .top)
                 .allowsHitTesting(false)
-                tools
+                HStack(spacing: 6) { cameras; tools }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(6)
                 if let message = model.rendererError {
@@ -51,6 +51,22 @@ struct MonitorView: View {
                 }
             }
         .overlay { FocusEdge(on: model.focusedView == .monitor) }
+    }
+
+    private var cameras: some View {
+        let doc = model.document, keyed = !(doc.animation?.camera.isEmpty ?? true)
+        return Menu {
+            Picker("Camera", selection: Binding(get: { doc.activeCamera }, set: { model.document.selectCamera($0) })) {
+                ForEach(0..<doc.cameraCount, id: \.self) { Text("Camera \(SceneDocument.cameraLetter($0))").tag($0) }
+            }
+            .pickerStyle(.inline).disabled(keyed)
+            Button("Add Camera") { model.document.addCamera() }.disabled(keyed)
+            Button("Remove This Camera", role: .destructive) { model.document.removeCamera() }.disabled(keyed || doc.cameraCount == 1)
+        } label: {
+            Label("Cam \(SceneDocument.cameraLetter(doc.activeCamera))", systemImage: "video")
+        }
+        .menuStyle(.button).controlSize(.small).fixedSize()
+        .help(keyed ? "Camera keys belong to one camera: delete them on the timeline to switch" : "Cameras on this set. The monitor and stills show the one picked.")
     }
 
     private var tools: some View {

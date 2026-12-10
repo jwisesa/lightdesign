@@ -173,3 +173,17 @@ import Testing
     let red = GradeWheel(ratio: false, reach: 0.2).rgb(puck: [1, 0], master: 0)
     #expect(red[0] > 0 && red[1] < 0 && red[2] < 0)
 }
+
+@Test func camerasKeepTheirLettersAndSurviveSaving() throws {
+    var s = SceneDocument(camera: CameraRig(bodyId: "b", sensorMode: "m", lensId: "l"))
+    s.addCamera()
+    s.camera.focalMm = 85
+    s.selectCamera(0)
+    #expect(s.cameraCount == 2 && s.activeCamera == 0 && s.camera.focalMm == 35)
+    let back = try SceneFile.decode(JSONEncoder().encode(s))
+    #expect(back.otherCameras?.first?.focalMm == 85)
+    s.selectCamera(1)
+    #expect(s.camera.focalMm == 85)
+    s.removeCamera()
+    #expect(s.cameraCount == 1 && s.camera.focalMm == 35 && s.otherCameras == nil)
+}

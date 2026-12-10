@@ -314,6 +314,8 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var lensSetup: LensSetup?    // lens character on/off and flare amount; nil = automatic (on for characterised lenses)
     public var others: [Mannequin]?     // characters after the first (`character`), each with an id
     public var subject: UUID?           // whom camera, lights and meter aim at; nil = the first character
+    public var otherCameras: [CameraRig]?   // the cameras not in `camera`, in A, B, C order without the active one
+    public var cameraSlot: Int?             // which letter `camera` is; nil = A
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion
@@ -326,6 +328,48 @@ public struct SceneDocument: Codable, Equatable, Sendable {
         self.bounce = bounce
     }
 }
+// MARK: Several cameras
+
+/// `camera` is always the one looked through, so everything else keeps reading one camera.
+public extension SceneDocument {
+    var cameraCount: Int { 1 + (otherCameras?.count ?? 0) }
+    var activeCamera: Int { min(max(cameraSlot ?? 0, 0), cameraCount - 1) }
+    static func cameraLetter(_ i: Int) -> String { String(UnicodeScalar(UInt8(65 + min(max(i, 0), 25)))) }
+
+    private var allCameras: [CameraRig] {
+        var all = otherCameras ?? []
+        all.insert(camera, at: activeCamera)
+        return all
+    }
+    private mutating func keep(_ all: [CameraRig], active i: Int) {
+        var rest = all
+        camera = rest.remove(at: i)
+        otherCameras = rest.isEmpty ? nil : rest
+        cameraSlot = i == 0 ? nil : i
+    }
+
+    mutating func selectCamera(_ i: Int) {
+        let all = allCameras
+        if all.indices.contains(i) { keep(all, active: i) }
+    }
+    /// A copy of the current camera, a step to its right, and look through it.
+    mutating func addCamera() {
+        guard cameraCount < 26 else { return }
+        var next = camera
+        let a = camera.yawDeg * .pi / 180
+        next.position += SIMD3(cos(a), 0, sin(a)) * 0.8   // ASSUMED spacing
+        let all = allCameras + [next]
+        keep(all, active: all.count - 1)
+    }
+    mutating func removeCamera() {
+        var all = allCameras
+        guard all.count > 1 else { return }
+        let i = activeCamera
+        all.remove(at: i)
+        keep(all, active: max(i - 1, 0))
+    }
+}
+
 // MARK: Derived values for UI and renderer
 
 public enum PhotometryBasis: Equatable, Sendable {
