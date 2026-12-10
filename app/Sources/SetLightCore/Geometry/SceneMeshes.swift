@@ -19,10 +19,13 @@ public enum SceneMeshes {
     public static func build(static s: SceneDocument, _ c: Catalog) -> [DrawItem] {
         let paint = s.room.cycColor.flatMap { $0.count == 3 ? V3(Float($0[0]), Float($0[1]), Float($0[2])) : nil }
         func painted(_ wall: Int) -> V3? { s.room.cyc?.contains(wall) == true ? paint : nil }
+        func tint(_ c: [Double]?, _ albedo: Double) -> V3? { s.room.tinted(c, albedo: albedo).map { V3(Float($0.x), Float($0.y), Float($0.z)) } }
+        let wallTint = tint(s.room.wallColor, s.room.wallAlbedo), floorTint = tint(s.room.floorColor, s.room.floorAlbedo)
         let walls = !s.isHidden(.room) && s.room.invisible != true
         var items = (walls ? roomParts(s.room) : []).enumerated().map { i, part in
             // faces: floor, then walls 0...3, then the ceiling
-            var it = item(part.0, .diffuse(albedo: painted(i - 1) ?? V3(repeating: part.1)), both, shadow: false, bounce: true)
+            let colour = i == 0 ? floorTint : painted(i - 1) ?? (i <= 4 ? wallTint : nil)
+            var it = item(part.0, .diffuse(albedo: colour ?? V3(repeating: part.1)), both, shadow: false, bounce: true)
             it.isShell = true
             return it
         }
@@ -30,8 +33,10 @@ public enum SceneMeshes {
         if walls {
             // after the room faces and the character, which tests find by index
             items += (s.room.cyc ?? []).map {
-                item(coveMesh(s.room, wall: $0), .diffuse(albedo: painted($0) ?? V3(repeating: Float(s.room.wallAlbedo))), both, shadow: false, bounce: true)
+                item(coveMesh(s.room, wall: $0), .diffuse(albedo: painted($0) ?? wallTint ?? V3(repeating: Float(s.room.wallAlbedo))), both, shadow: false, bounce: true)
             }
+            // door finish: reflectance ASSUMED
+            items += s.room.doors.map { item(windowMesh(s.room, $0), .diffuse(albedo: V3(repeating: 0.3)), both, shadow: false) }
             if let L = s.room.skyLuminance, L > 0, !s.openWindows {
                 let rgb = f3(Colorimetry.rgb(cctK: s.room.daylight?.cctSky ?? Photometry.skyCct))
                 items += s.room.panes.enumerated().map { n, w in

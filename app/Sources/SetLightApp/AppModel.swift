@@ -19,6 +19,7 @@ struct Press {
 }
 
 enum PendingAction { case new, open }
+enum PhotoSurface { case wall, floor }
 
 @MainActor @Observable
 final class AppModel {
@@ -104,7 +105,9 @@ final class AppModel {
 
     init(arguments: [String]) {
         let dir = Self.findDataDir(arguments: arguments)
-        let catalog = dir.map { Catalog.load(dataDir: $0) } ?? Catalog()
+        var catalog = dir.map { Catalog.load(dataDir: $0) } ?? Catalog()
+        do { catalog.locations += try UserLocations.load() }
+        catch { errorMessage = "Saved locations are unreadable (\(UserLocations.url.path)): \(error.localizedDescription)" }
         self.catalog = catalog
         dataDir = dir
         let scene = SceneFile.defaultScene(catalog)
@@ -505,6 +508,46 @@ final class AppModel {
         dropStaleSelection()
     }
 
+    var showNewLocation = false
+    // The reference photo is a view aid: not saved with the scene, not in stills.
+    private(set) var photo: CGImage?
+    var photoOpacity = 0.5
+    var photoPick: PhotoSurface?
+
+    /// Saves the room as a named preset and applies it (one undo step).
+    func createLocation(name: String, room: Room) {
+        let preset = LocationPreset.custom(name: name, room: room)
+        do { try UserLocations.save(preset) }
+        catch { errorMessage = "Location not saved: \(error.localizedDescription)"; return }
+        catalog.locations.removeAll { $0.id.hasPrefix("user-") && $0.name == name }
+        catalog.locations.append(preset)
+        applyLocation(preset)
+    }
+
+    @discardableResult
+    func loadPhoto(_ url: URL) -> Bool {
+        guard let image = referencePhoto(url) else { errorMessage = "Could not read the picture \(url.lastPathComponent)."; return false }
+        (photo, photoPick) = (image, nil)
+        return true
+    }
+
+    func removePhoto() { (photo, photoPick) = (nil, nil) }
+
+    func choosePhoto() -> Bool { pick(Backdrop.extensions).map { loadPhoto($0) } ?? false }
+
+    /// The colour at `unit` becomes the picked surface's tint and reflectance (the photo's lighting is in it).
+    func pickPhotoColour(at unit: CGPoint) {
+        guard let photo, let surface = photoPick, let c = PhotoSample.colour(photo, at: unit) else { return }
+        let albedo = min(max(0.2126 * c.x + 0.7152 * c.y + 0.0722 * c.z, 0.03), 0.9)
+        step {
+            switch surface {
+            case .wall: (document.room.wallColor, document.room.wallAlbedo) = ([c.x, c.y, c.z], albedo)
+            case .floor: (document.room.floorColor, document.room.floorAlbedo) = ([c.x, c.y, c.z], albedo)
+            }
+        }
+        photoPick = nil
+    }
+
     /// The scene preset last applied, if any.
     var scenePreset: ScenePreset? { catalog.scenes.first { $0.id == panelDocument.preset } }
 
@@ -722,7 +765,9 @@ final class AppModel {
             building = false
             switch result {
             case .success(let new):
+                let mine = catalog.locations.filter { $0.id.hasPrefix("user-") }
                 catalog = new
+                catalog.locations += mine
                 step { document.updateCharacter(cast) { ($0.characterId, $0.heightScale, $0.skinTone) = (spec.id, nil, nil) } }
                 builderSpec = nil
             case .failure(let error):

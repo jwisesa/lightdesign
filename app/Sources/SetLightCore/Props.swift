@@ -77,13 +77,14 @@ public struct Outdoor: Codable, Equatable, Sendable {
 /// An opening in a wall. wall: 0 -x, 1 +x, 2 -z, 3 +z. centerM: along the wall from its middle (+z or +x).
 public struct Window: Codable, Equatable, Sendable {
     public var wall: Int; public var centerM, sillM, widthM, heightM: Double
+    public var door: Bool?   // a closed door: drawn on the wall, lets no light in
     public init(wall: Int, centerM: Double, sillM: Double, widthM: Double, heightM: Double) {
         (self.wall, self.centerM, self.sillM, self.widthM, self.heightM) = (wall, centerM, sillM, widthM, heightM)
     }
 }
 
-public struct LocationPreset: Decodable, Equatable, Sendable, Identifiable {
-    public struct Item: Decodable, Equatable, Sendable {
+public struct LocationPreset: Codable, Equatable, Sendable, Identifiable {
+    public struct Item: Codable, Equatable, Sendable {
         public var asset, name: String; public var position: [Double]; public var yawDeg: Double; public var fallbackBoxM: [Double]
         public var liftM: Double?   // height above the floor, for ceiling, wall and tabletop items
     }
@@ -91,9 +92,13 @@ public struct LocationPreset: Decodable, Equatable, Sendable, Identifiable {
     public var iso, tStop: Double?   // assumed exposure for the preset's daylight
     public var room: Room; public var windows: [Window]; public var props: [Item]
     public var sun: SunSetting?
-    public struct Seat: Decodable, Equatable, Sendable { public var position: [Double]; public var yawDeg: Double }
+    public struct Seat: Codable, Equatable, Sendable { public var position: [Double]; public var yawDeg: Double }
     public var seat: Seat?           // the actor is seated here; position is x, y, z (y < 0 sinks the feet)
     public var actor: [Double]?      // x, z: where the actor stands, when the room centre is taken
+
+    init(id: String, name: String, note: String, room: Room, windows: [Window], props: [Item], actor: [Double]? = nil) {
+        (self.id, self.name, self.note, self.room, self.windows, self.props, self.actor) = (id, name, note, room, windows, props, actor)
+    }
 }
 
 /// Furniture baked by tools_scripts/convert_props.py: data/props/<id>/.
@@ -224,7 +229,7 @@ public extension SceneDocument {
         if room.outdoor != nil { camera.tStop = 2.8 }
         room = l.room
         room.windows = l.windows.isEmpty ? nil : l.windows
-        room.skyLuminance = l.windows.isEmpty ? nil : Photometry.skyLuminance
+        room.skyLuminance = room.panes.isEmpty ? nil : Photometry.skyLuminance
         props = l.props.compactMap {
             guard $0.position.count == 2 else { return nil }
             var p = PropInstance(asset: $0.asset, position: SIMD3($0.position[0], 0, $0.position[1]), yawDeg: $0.yawDeg)
@@ -317,7 +322,29 @@ public extension SceneDocument {
 
 public extension Room {
     /// Windows that fit the numbering; others are ignored.
-    var panes: [Window] { (windows ?? []).filter { (0...3).contains($0.wall) && $0.widthM > 0 && $0.heightM > 0 } }
+    var panes: [Window] { openings.filter { $0.door != true } }
+    var doors: [Window] { openings.filter { $0.door == true } }
+    private var openings: [Window] { (windows ?? []).filter { (0...3).contains($0.wall) && $0.widthM > 0 && $0.heightM > 0 } }
+
+    /// A picked tint (linear RGB) at the reflectance `albedo`: the slider sets how bright, the tint only the hue. nil = grey.
+    func tinted(_ tint: [Double]?, albedo: Double) -> SIMD3<Double>? {
+        guard let t = tint, t.count == 3 else { return nil }
+        let y = 0.2126 * t[0] + 0.7152 * t[1] + 0.0722 * t[2]
+        return y > 0 ? simd_min(SIMD3(t[0], t[1], t[2]) * (albedo / y), SIMD3(repeating: 1)) : nil
+    }
+
+    /// The opening cut down and moved to lie wholly on its wall.
+    func fitted(_ w: Window) -> Window {
+        var w = w
+        func c(_ v: Double, _ lo: Double, _ hi: Double) -> Double { v.isFinite ? min(max(v, lo), hi) : lo }
+        w.wall = min(max(w.wall, 0), 3)
+        let length = w.wall < 2 ? depth : width
+        w.widthM = c(w.widthM, 0.1, length)
+        w.heightM = c(w.heightM, 0.1, height)
+        w.centerM = w.centerM.isFinite ? c(w.centerM, -(length - w.widthM) / 2, (length - w.widthM) / 2) : 0
+        w.sillM = c(w.sillM, 0, height - w.heightM)
+        return w
+    }
 
     /// World centre of a window and the wall's inward normal.
     func centre(of w: Window) -> (position: SIMD3<Double>, inward: SIMD3<Double>) {

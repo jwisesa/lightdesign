@@ -179,6 +179,12 @@ public struct FloorPlan: Sendable {
                     page.append(line([CGPoint(x: a.x + n.x * side, y: a.y + n.z * side), CGPoint(x: b.x + n.x * side, y: b.y + n.z * side)], 0, 0.75))
                 }
             }
+            for door in room.doors {   // a gap in the wall with the leaf as a thin line
+                let centre = room.centre(of: door), half = (door.wall < 2 ? SIMD3<Double>(0, 0, 1) : SIMD3<Double>(1, 0, 0)) * (door.widthM / 2)
+                let ends = [at(centre.position - half), at(centre.position + half)]
+                page.append(line(ends, 1, 4))
+                page.append(line(ends, 0, 0.75, dashed: true))
+            }
             for (text, p) in [(metres(room.width), CGPoint(x: mid.x, y: at(0, -d).y - 7)), (metres(room.depth), CGPoint(x: at(-w, 0).x - 20, y: mid.y))] {
                 let tw = Self.width(text, 8)
                 page.append(.text(text, at: CGPoint(x: p.x - tw / 2, y: p.y + 3), size: 8, grey: 0.35, bold: false))

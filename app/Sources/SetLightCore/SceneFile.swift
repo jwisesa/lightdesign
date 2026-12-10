@@ -106,6 +106,16 @@ public enum SceneFile {
         }
         s.room.daylight = nil
         if let k = s.room.cycColor { s.room.cycColor = k.count == 3 ? k.map { min(max($0, 0), 1) } : nil }
+        // tints and openings: sanity limits only, so a window larger than a resized room keeps loading as written
+        func tint(_ k: [Double]?) -> [Double]? { k.flatMap { $0.count == 3 ? $0.map { min(max($0, 0), 1) } : nil } }
+        (s.room.wallColor, s.room.floorColor) = (tint(s.room.wallColor), tint(s.room.floorColor))
+        s.room.windows = s.room.windows.map { list in
+            list.prefix(32).map { w in
+                var w = w
+                f(&w.centerM, -50...50, 0); f(&w.sillM, -20...20, 0); f(&w.widthM, 0...50, 0); f(&w.heightM, 0...20, 0)
+                return w
+            }
+        }
         if s.environment != nil { c(&s.environment!.rotationDeg, -360...360) }
         if let g = s.colour?.grade { s.colour?.grade = g.isIdentity ? nil : g.clamped() }
         if let d = s.colour?.display { s.colour?.display = DisplayPrimaries(stored: d) == .srgb ? nil : d }   // unknown or default: not stored
