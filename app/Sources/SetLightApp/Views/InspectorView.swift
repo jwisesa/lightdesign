@@ -581,6 +581,24 @@ private struct CameraSections: View {
             NumberRow(title: "Roll", value: rig.rollDeg, unit: "°", range: -180...180, step: 1, digits: 1)
             Button("Aim at Character") { model.aimCameraAtCharacter() }
         }
+        TapeSection("Support") {
+            Picker("Camera support", selection: Binding(get: { model.document.camera.supportKind }, set: { v in
+                model.document.camera.support = v?.rawValue
+                model.document.camera.trackYawDeg = v == .dolly ? model.document.camera.yawDeg : nil
+            })) {
+                Text("None").tag(CameraSupport?.none)
+                ForEach(CameraSupport.allCases, id: \.self) { Text($0.label).tag(CameraSupport?.some($0)) }
+            }
+            .help("Stands on the set, follows the lens height, casts shadows and appears in the plan and equipment list")
+            if model.document.camera.supportKind == .dolly {
+                NumberRow(title: "Track direction", value: Binding(get: { model.document.camera.trackYawDeg ?? model.document.camera.yawDeg },
+                                                                   set: { model.document.camera.trackYawDeg = $0 }),
+                          unit: "°", range: -180...180, step: 5, digits: 1)
+            }
+            let shape = model.catalog.cameraShape(model.document.camera)
+            Text("Body shape: \(shape.kind.rawValue)\(shape.isAssumedSize ? ", size ASSUMED" : ", \(shape.note?.contains("ASSUMED") == true ? "size partly ASSUMED" : "published size")"). Support sizes ASSUMED.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
         SlateSection(model: model)
     }
 

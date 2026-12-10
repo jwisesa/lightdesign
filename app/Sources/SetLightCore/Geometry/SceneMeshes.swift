@@ -42,8 +42,15 @@ public enum SceneMeshes {
             }
         }
         if c.body(s.camera) != nil, !s.isHidden(.camera) {
-            let g = cameraGizmos(s.camera, sensor: c.imageSensor(s.camera))
-            items.append(item(g.body, .diffuse(albedo: V3(repeating: 0.08)), eye, shadow: false))
+            let shape = c.cameraShape(s.camera)
+            let g = cameraGizmos(s.camera, sensor: c.imageSensor(s.camera), shape: shape)
+            // on a support the rig stands on the set and casts shadows; without one it is a marker, as before
+            let real = s.camera.supportKind != nil
+            for (mesh, albedo) in [(g.body, Float(0.08))] + CameraShapes.support(s, shape) {
+                var it = item(mesh, .diffuse(albedo: V3(repeating: albedo)), eye, shadow: real)
+                it.isCameraRig = real
+                items.append(it)
+            }
             var frustum = item(g.frustum, .overlay(rgb: V3(repeating: 0.8)), eye, shadow: false)
             frustum.isGizmo = true
             items.append(frustum)
@@ -527,21 +534,18 @@ public enum SceneMeshes {
         return (fwd, right0 * cos(r) + up0 * sin(r), up0 * cos(r) - right0 * sin(r))
     }
 
-    /// Body and lens, plus the frustum to the focus distance. Half-width is focusM * sensorW / (2 * focal),
+    /// Body, lens and matte box, plus the frustum to the focus distance. Half-width is focusM * sensorW / (2 * focal),
     /// which equals focusM * tan(hFOV/2) with hFOV = 2 atan(sensorW / 2f).
-    static func cameraGizmos(_ rig: CameraRig, sensor: SensorMode) -> (body: Mesh, frustum: Mesh) {
+    static func cameraGizmos(_ rig: CameraRig, sensor: SensorMode, shape: CameraShape? = nil) -> (body: Mesh, frustum: Mesh) {
         let (fwd, right, up) = cameraBasis(rig)
         let p = f3(rig.position)
-        let body = Prim.box(size: V3(0.12, 0.09, 0.1))
-            .transformed(by: Prim.affine(x: right, y: up, z: fwd, origin: p - fwd * 0.05))
-        let lens = Prim.cylinder(from: p, to: p + fwd * 0.12, radius: 0.035)
         let hw = Float(rig.focusM * sensor.widthMm / (2 * rig.focalMm))
         let hh = Float(rig.focusM * sensor.heightMm / (2 * rig.focalMm))
         let c = p + fwd * Float(rig.focusM)
         let k = [c + right * hw + up * hh, c - right * hw + up * hh, c - right * hw - up * hh, c + right * hw - up * hh]
         var segs: [(V3, V3)] = k.map { (p, $0) }
         for i in 0..<4 { segs.append((k[i], k[(i + 1) % 4])) }
-        return (Mesh.merged([body, lens]), Prim.lines(segs))
+        return (CameraShapes.body(rig, shape ?? CameraShape(id: rig.bodyId)), Prim.lines(segs))
     }
 
     static func f3(_ d: SIMD3<Double>) -> V3 { V3(Float(d.x), Float(d.y), Float(d.z)) }

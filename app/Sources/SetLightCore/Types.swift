@@ -141,6 +141,7 @@ public struct Catalog: Sendable {
     public var modifiers: [Modifier] = []          // data/modifiers.json
     public var stands: [Stand] = []                // data/stands.json
     public var gear: [GearItem] = []               // data/gear.json
+    public var cameraShapes: [CameraShape] = []    // data/camera_bodies.json
     public var colour = ColorData()                // data/color: recording profiles, noise
 
     public init(fixtures: [FixtureSpec] = [], cameras: [CameraBody] = [], lenses: [LensSeries] = [], issues: [CatalogIssue] = []) {
@@ -179,6 +180,8 @@ public struct CameraRig: Codable, Equatable, Sendable {
     public var yawDeg = 0.0, pitchDeg = 0.0, rollDeg = 0.0
     public var focusM = 3.5, tStop = 2.8, shutterAngleDeg = 180.0, fps = 24.0, iso = 800.0
     public var frameLineAspect: Double? = 2.39
+    public var support: String?        // CameraSupport; nil = none (scenes from before supports)
+    public var trackYawDeg: Double?    // dolly track direction; nil = along the camera's pan
 
     public init(bodyId: String, sensorMode: String, lensId: String, focalMm: Double = 35.0, position: SIMD3<Double> = SIMD3<Double>(0, 1.6, 3.5), yawDeg: Double = 0.0, pitchDeg: Double = 0.0, rollDeg: Double = 0.0, focusM: Double = 3.5, tStop: Double = 2.8, shutterAngleDeg: Double = 180.0, fps: Double = 24.0, iso: Double = 800.0, frameLineAspect: Double? = 2.39) {
         self.bodyId = bodyId
@@ -384,6 +387,7 @@ public enum Surface: Equatable, Sendable {
 
 public struct DrawItem {               // not Sendable: built and used on the main actor
     public var isGizmo = false      // beam cone or frustum: the third eye can hide it
+    public var isCameraRig = false  // behind the lens: only in the third eye, but it shadows and the path tracer has it
     public var isShell = false      // a room face: window openings are cut out of it
     public var lightId: UUID?       // what this surface emits is already a light: the path tracer does not count it twice
     public var isHead = false       // fixture and modifier bodies: the path tracer's shadow rays pass

@@ -272,13 +272,39 @@ public struct FloorPlan: Sendable {
             }
             let f = ViewMath.forward(yawDeg: rig.yawDeg, tiltDeg: 0)
             let lensAt = SIMD3(p.x + f.x * 9 * m, 0, p.z + f.z * 9 * m)
-            page.append(.group(id: "camera", [
+            var support: [PlanPrimitive] = []
+            switch rig.supportKind {
+            case .tripod:   // leg tips as in the 3D model
+                let reach = min(0.55, max(0.22, p.y * 0.4))
+                support = [0.0, 120, 240].map { a in
+                    let d = ViewMath.forward(yawDeg: rig.yawDeg + a, tiltDeg: 0)
+                    return line([at(p), at(p.x + d.x * reach, p.z + d.z * reach)], 0.2, 1)
+                }
+            case .dolly:
+                let t = CameraShapes.track(doc, c.cameraShape(rig))
+                let along = SIMD3<Double>(t.axis), side = SIMD3(along.z, 0, -along.x), mid = SIMD3<Double>(t.centre)
+                let half = Double(t.length) / 2
+                support = [-0.31, 0.31].map { x in
+                    let a = mid + side * x - along * half, b = mid + side * x + along * half
+                    return line([at(a), at(b)], 0.35, 1)
+                }
+                support += stride(from: -half, through: half, by: 0.6).map { z in
+                    let a = mid + along * z - side * 0.35, b = mid + along * z + side * 0.35
+                    return line([at(a), at(b)], 0.55, 0.75)
+                }
+            case .handheld:
+                let d = ViewMath.forward(yawDeg: rig.yawDeg, tiltDeg: 0)
+                support = [.circle(at(p.x - d.x * 0.45, p.z - d.z * 0.45), radius: 0.22 * k, stroke: 0.4, fill: nil, width: 0.75)]
+            case nil: break
+            }
+            page.append(.group(id: "camera", support + [
                 line([edges[0], at(p), edges[1]], 0.3, 0.75),
                 line([edges[0], edges[1]], 0.6, 0.5, dashed: true),
                 shape(box(p, 10 * m, 14 * m, rig.yawDeg), fill: 0.2),
                 shape(box(lensAt, 7 * m, 4 * m, rig.yawDeg), fill: 0.2),
             ]))
             cameraText = [doc.name(of: .camera), "h \(metres(p.y)) · \(Int(rig.focalMm.rounded())) mm"]
+                + (rig.supportKind.map { [$0.label] } ?? [])
         }
 
         for l in lights { labels += label([l.name, "h \(metres(l.position.y))"], near: at(l.position), gap: 12) }

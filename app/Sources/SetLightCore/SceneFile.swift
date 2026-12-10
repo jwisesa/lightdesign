@@ -54,6 +54,8 @@ public enum SceneFile {
         f(&s.camera.yawDeg, -3600...3600, 0); f(&s.camera.pitchDeg, -90...90, 0); f(&s.camera.rollDeg, -3600...3600, 0)
         if let a = s.camera.frameLineAspect { s.camera.frameLineAspect = a.isFinite && a >= 0.1 && a <= 10 ? a : nil }
         p3(&s.camera.position, 1000, r.position)
+        if s.camera.supportKind == nil { s.camera.support = nil }
+        if let a = s.camera.trackYawDeg { s.camera.trackYawDeg = a.isFinite ? min(max(a, -3600), 3600) : nil }
         func person(_ m: inout Mannequin) {
             f(&m.heightM, 0.3...3, 1.75); f(&m.albedo, 0...1, 0.35); f(&m.yawDeg, -3600...3600, 0)
             if let h = m.heightScale { m.heightScale = h.isFinite ? min(max(h, 0.3), 3) : nil }

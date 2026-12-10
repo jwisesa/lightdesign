@@ -106,7 +106,8 @@ public final class PathTracer {
         var items = input.draws ?? renderer.upload(input.items)
         // nets are outlines in the raster; here they are surfaces
         for g in input.grips where g.net != nil { items += renderer.upload(Self.netFaces(g)) }
-        items = items.filter { $0.item.views.contains(.monitor) && !$0.item.mesh.isLines }
+        // the camera rig sits behind the lens: no primary ray reaches it, but shadow and bounce rays do
+        items = items.filter { ($0.item.views.contains(.monitor) || $0.item.isCameraRig) && !$0.item.mesh.isLines }
 
         let white = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 1, height: 1, mipmapped: false)
         guard let blank = device.makeTexture(descriptor: white), let cb = queue.makeCommandBuffer() else { throw RendererError.allocation }

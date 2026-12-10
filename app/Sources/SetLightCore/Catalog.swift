@@ -234,6 +234,10 @@ public extension Catalog {
         if FileManager.default.fileExists(atPath: dataDir.appending(path: standFile).path) {
             catalog.stands = readArray(Stand.self, dataDir.appending(path: standFile), file: standFile, &catalog.issues)
         }
+        let bodyFile = "camera_bodies.json"
+        if FileManager.default.fileExists(atPath: dataDir.appending(path: bodyFile).path) {
+            catalog.cameraShapes = readArray(CameraShape.self, dataDir.appending(path: bodyFile), file: bodyFile, &catalog.issues)
+        }
         let gearFile = "gear.json"
         if FileManager.default.fileExists(atPath: dataDir.appending(path: gearFile).path) {
             catalog.gear = readArray(GearItem.self, dataDir.appending(path: gearFile), file: gearFile, &catalog.issues)

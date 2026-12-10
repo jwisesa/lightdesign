@@ -280,3 +280,9 @@ Tidak didukung atau perkiraan:
 Sidebar "Scene preset": pilih scene (lokasi, pemain, kamera), lalu "setup lampu". Mengganti setup hanya mengganti lampu, grip (frame, flag, board), cahaya jendela, ISO, dan T-stop; pemain dan kamera tetap. Semuanya bisa di-undo. Tanpa jendela: `.build/release/SetLightApp --data ../data --scene interview --setup rembrandt --out gambar.png` (juga mencetak pembacaan meter di wajah subjek).
 
 Data di `data/scenes.json`. Ini preset rancangan, bukan hasil ukur. `lux` per lampu adalah level yang dituju dari lampu itu sendiri di titik arahnya (wajah bila `aim` kosong), tanpa halangan; dimmer dihitung dari fotometri fixture.
+
+## Bentuk kamera dan penyangga
+
+Inspector kamera, bagian "Support": None (bawaan, juga untuk scene lama), Tripod, Dolly + track, atau Handheld / shoulder. Tinggi penyangga mengikuti "Lens height". Dolly punya "Track direction"; track memanjang mencakup semua keyframe kamera. Penyangga tampil di third eye, denah, daftar alat (CSV), bayangan, dan path tracer. Di JSON scene: `camera.support` (`tripod`, `dolly`, `handheld`) dan `camera.trackYawDeg`.
+
+Bentuk bodi (cinema, mirrorless, camcorder, film) dan ukurannya ada di `data/camera_bodies.json`, dengan sumber per bodi. `sizeMm: null` berarti memakai ukuran bawaan kelasnya (ASSUMED). Lensa, matte box, handle, dan ukuran penyangga semuanya ASSUMED.
