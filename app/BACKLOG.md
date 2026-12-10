@@ -55,3 +55,14 @@ Camera colour pipeline (done, see README "Warna kamera"):
   8. Mac tanpa RT: `--realistic 8` harus keluar dengan kode 2 dan pesan "this GPU does not support Metal ray tracing"; tes `realisticWithoutRayTracingExitsWithCode2` memaksanya.
 
 - [done] Langit path tracer disamakan dengan raster: cahaya langit hanya dari setengah bola atas (sinar ke bawah tanpa lantai tidak mendapat cahaya langit). Keputusan pemilik 2026-12-10. Tes PathTracer lulus (14).
+
+Masukan pemilik setelah pemakaian GUI pertama (2026-12-10). Masukan ini berjumlah 8; teks butir 3, 5, 6, 8 belum diteruskan ke agen, jadi belum dicatat (isi menyusul).
+
+1. [open] Banyak karakter: tambah, pilih, geser, putar, duplikat, hapus, beri nama; model/tinggi/kulit/pose per karakter; tampil di denah, bayangan, oklusi, path tracer, export; fokus/metering memakai "subject" pilihan (default yang pertama). Menaruh karakter kedua tidak boleh menimpa yang pertama.
+2. [open] Karakter didekatkan ke kursi/bangku/sofa: tawarkan duduk (dan berdiri lagi), posisi/tinggi/arah mengikuti kursi.
+3. (belum diteruskan)
+4. [open] Pan karakter ("Facing") dibuat mudah ditemukan, termasuk gizmo putar dan shortcut.
+5. (belum diteruskan)
+6. (belum diteruskan)
+7. [open] Karakter melakukan sesuatu: preset pose (bicara, jalan, bersandar, menunjuk) dan susunan "dua orang mengobrol" dengan kepala saling menoleh.
+8. (belum diteruskan)
