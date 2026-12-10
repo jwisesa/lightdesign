@@ -21,7 +21,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-from convert_characters import ARMS_SEATED, ARMS_STANDING, LEGS_SEATED, aim, bone_world, convert_texture, write_mesh
+from convert_characters import POSES, aim, bone_world, convert_texture, write_mesh
 
 PACK_URL = "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip"
 LICENSE = ("MakeHuman system assets (body, skin, hair, eyes, clothes), released as CC0 1.0 by their authors. "
@@ -54,7 +54,7 @@ PEOPLE = {
 }
 # game_engine rig: our chain names (convert_characters.py) -> its bone names
 BONES = {"UpperArm": "upperarm", "Forearm": "lowerarm", "Hand": "hand", "Finger2": "middle_01",
-         "Thigh": "thigh", "Calf": "calf", "Foot": "foot"}
+         "Thigh": "thigh", "Calf": "calf", "Foot": "foot", "Spine": "spine_01", "Neck": "neck_01"}
 
 
 def sha256(path):
@@ -140,12 +140,15 @@ def build(root, out_root, sex, spec, outfit, garment):
         materials.append(entry)
 
     poses = {}
-    for pose in ("standing", "seated"):
+    for pose in POSES:
         for pb in arm.pose.bones:
             pb.matrix_basis.identity()
         for side, s in (("l", 1), ("r", -1)):
-            for bone, child, target in (LEGS_SEATED + ARMS_SEATED) if pose == "seated" else ARMS_STANDING:
-                aim(arm, f"{BONES[bone]}_{side}", f"{BONES[child]}_{side}", target(s))
+            for bone, child, target in POSES[pose]:
+                if bone != "Spine":
+                    aim(arm, f"{BONES[bone]}_{side}", f"{BONES[child]}_{side}", target(s))
+                elif side == "l":
+                    aim(arm, BONES[bone], BONES[child], target(s))
         bpy.context.view_layer.update()
         poses[pose] = bake(arm, parts, os.path.join(out, pose + ".mesh"), pose)
 
@@ -197,7 +200,7 @@ def bake(arm, parts, path, pose):
     face = app(Vector((sum(p.x for p in eyes) / len(eyes), min(p.y for p in eyes),
                        sum(p.z for p in eyes) / len(eyes))))   # front of the eyeballs
     seat = None
-    if pose == "seated":
+    if pose.startswith("seated"):
         hips = [bone_world(arm, f"thigh_{s}") for s in "lr"]
         under = [p.z for _, _, pts in meshes for p in pts for h in hips if (p.x - h.x) ** 2 + (p.y - h.y) ** 2 < 0.07 ** 2]
         seat = round(min(under) - floor, 4)
