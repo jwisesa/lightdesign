@@ -25,7 +25,7 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
         id.hasPrefix("Custom_") ? "Custom" : id.contains("_Child_") ? "Children" : id.contains("_Adult_") || id.contains("_Party_") ? "Adults" : "Professions"
     }
 
-    public struct Group: Sendable { public var material: Int; public var mesh: Mesh }
+    public struct Group: Sendable { public var material: Int; public var mesh: Mesh; public var source: [UInt32] = [] }   // source: file vertex of each
 
     private struct Manifest: Decodable {
         var id, name, source, license: String
@@ -111,14 +111,16 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
             // compact to this group's vertices, so shared ones are not gathered or drawn twice
             var map: [UInt32: UInt32] = [:]
             var mesh = Mesh(positions: [], normals: [], indices: [])
+            var source: [UInt32] = []
             mesh.indices = indices.map { i in
                 if let j = map[i] { return j }
                 let j = UInt32(mesh.positions.count)
                 map[i] = j
+                source.append(i)
                 mesh.positions.append(positions[Int(i)]); mesh.normals.append(normals[Int(i)]); mesh.uvs.append(uvs[Int(i)])
                 return j
             }
-            groups.append(Group(material: Int(table[2 * g]), mesh: mesh))
+            groups.append(Group(material: Int(table[2 * g]), mesh: mesh, source: source))
         }
         return at == data.count ? groups : nil
     }
@@ -152,6 +154,14 @@ public extension Mannequin {
         return isSeated ? "seated" : "standing"
     }
 
+    /// The pose being blended into, when the character has a mesh for it.
+    func nextPose(_ a: CharacterAsset?) -> (name: String, blend: Double)? {
+        guard let motion, motion.blend > 0 else { return nil }
+        var m = self
+        m.pose = motion.next == "standing" ? nil : motion.next
+        return (m.effectivePose(a), min(motion.blend, 1))
+    }
+
     /// Height of the underside of the hips above the character's feet, as placed.
     func seatHeight(_ c: Catalog) -> Double {
         let a = asset(c)
@@ -167,6 +177,7 @@ public extension Mannequin {
             return position + SIMD3(0, heightM * (isSeated ? 0.725 : 0.935), 0)
         }
         var f = SIMD3(p.face[0], p.face[1], p.face[2])
+        if let n = nextPose(a), let q = a?.poses[n.name] { f += (SIMD3(q.face[0], q.face[1], q.face[2]) - f) * n.blend }
         if let turn = lookYawDeg {   // the same neck axis as SceneMeshes.turnHead
             let a = turn * .pi / 180
             f = SIMD3(f.x + 0.10 * sin(a), f.y, f.z - 0.10 + 0.10 * cos(a))

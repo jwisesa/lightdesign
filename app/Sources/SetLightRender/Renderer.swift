@@ -118,8 +118,9 @@ public final class Renderer {
     public nonisolated static let scopeSize = (width: 192, height: 108)
     let bounce: Bounce
     // Building and uploading meshes is the main CPU cost; a light drag rebuilds only that light.
-    private struct StaticKey: Equatable { var open: Bool; var room: Room; var character: Mannequin; var others: [Mannequin]?; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset]; var props: [PropAsset]; var hidden: [String]?; var animation: Animation? }
+    private struct StaticKey: Equatable { var open: Bool; var room: Room; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset]; var props: [PropAsset]; var hidden: [String]?; var animation: Animation? }
     private var staticDraws: (key: StaticKey, draws: [Draw])?
+    private var castDraws: [(who: Mannequin, draws: [Draw])] = []   // a walker re-uploads only itself
     private var lightDraws: [UUID: (light: LightInstance, draws: [Draw])] = [:]
     private var propDraws: [UUID: (prop: PropInstance, loading: Bool, draws: [Draw])] = [:]
     private var gripDraws: [UUID: (grip: GripInstance, draws: [Draw])] = [:]
@@ -284,15 +285,24 @@ public final class Renderer {
         var shell = s.room
         if shell.outdoor != nil { shell.outdoor = Outdoor() }   // dragging the sun rebuilds no geometry
         if let d = shell.daylight { shell.daylight = Outdoor(); shell.daylight?.cctSky = d.cctSky }
-        let key = StaticKey(open: s.openWindows, room: shell, character: s.character, others: s.others, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden, animation: s.animation)
+        let key = StaticKey(open: s.openWindows, room: shell, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden, animation: s.animation)
         if staticDraws?.key.props != c.props { propDraws = [:] }
         if staticDraws?.key.fixtures != c.fixtures { lightDraws = [:] }
-        let rebuilt = staticDraws?.key != key
+        if staticDraws?.key.characters != c.characters { castDraws = [] }
+        var rebuilt = staticDraws?.key != key
         if rebuilt {
-            staticDraws = (key, upload(SceneMeshes.build(static: s, c)))
+            staticDraws = (key, upload(SceneMeshes.build(static: s, c, characters: false)))
             staticBuilds += 1
         }
         var draws = (staticDraws?.draws ?? []).filter { !$0.item.isGizmo || gizmos.camera }
+        var cast: [(who: Mannequin, draws: [Draw])] = []
+        for (sel, who) in s.cast where !s.isHidden(sel) {
+            let entry = castDraws.first { $0.who == who } ?? (who, upload(SceneMeshes.characterItems(who, c)))
+            cast.append(entry)
+            draws += entry.draws
+        }
+        if cast.map(\.who.characterId) != castDraws.map(\.who.characterId) { rebuilt = true }   // drops textures nobody wears
+        castDraws = cast
         var kept: [UUID: (light: LightInstance, draws: [Draw])] = [:]
         for l in s.visibleLights {
             let entry = lightDraws[l.id].flatMap { $0.light == l ? $0 : nil } ?? (light: l, draws: upload(SceneMeshes.build(light: l, c)))

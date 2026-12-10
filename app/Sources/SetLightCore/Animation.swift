@@ -120,12 +120,14 @@ public extension SceneDocument {
             guard let (i, j, u) = Interpolate.segment(keys.map(\.t), t) else { continue }
             let k = keys[i], n = keys[j]
             s.updateCharacter(sel) { who in
-                who.step = nil
+                (who.step, who.motion) = (nil, nil)
+                let held = who.pose
                 if let pose = k.pose {
                     who.pose = pose == "standing" ? nil : pose
                     let from = k.lookYawDeg ?? 0, look = from + ((n.lookYawDeg ?? 0) - from) * u
                     who.lookYawDeg = look == 0 ? nil : look
                 }
+                if i != j { who.motion = Self.motion(keys, i, j, u, t: t, held: held) }
                 if i == j || u == 0 {
                     (who.position, who.yawDeg) = (k.position, k.yawDeg)
                 } else {
@@ -142,6 +144,69 @@ public extension SceneDocument {
             }
         }
         return s
+    }
+
+    private static func walks(_ k: CharKey, _ n: CharKey, held: String?) -> Bool {
+        let pose = k.pose ?? held ?? "standing"
+        return (pose == "standing" || pose == "walk") && simd_distance(k.position, n.position) > 0.2
+    }
+
+    /// Length of the path from key `i` towards the next, up to fraction `u`.
+    private static func arc(_ keys: [CharKey], _ i: Int, _ u: Double) -> Double {
+        var last = keys[i].position, total = 0.0
+        for step in 1...16 {
+            let p = Interpolate.spline(i > 0 ? keys[i - 1].position : nil, keys[i].position, keys[i + 1].position,
+                                       i + 2 < keys.count ? keys[i + 2].position : nil, u * Double(step) / 16)
+            total += simd_distance(last, p)
+            last = p
+        }
+        return total
+    }
+
+    /// Gait, turn on the spot and pose blend at `t`, between keys `i` and `j` of one character.
+    /// Timings (0.6 s pose blend, 0.35 m to get into stride, a step per 90 degrees) are ASSUMED.
+    private static func motion(_ keys: [CharKey], _ i: Int, _ j: Int, _ u: Double, t: Double, held: String?) -> Mannequin.Motion? {
+        func smooth(_ x: Double) -> Double { let c = min(max(x, 0), 1); return c * c * (3 - 2 * c) }
+        let k = keys[i], n = keys[j]
+        var m = Mannequin.Motion()
+        let walking = walks(k, n, held: held)
+        if walking {
+            var before = 0.0, run = 0.0, after = 0.0
+            for s in 0..<i {
+                guard walks(keys[s], keys[s + 1], held: held) else { run = 0; continue }
+                let length = arc(keys, s, 1)
+                run += length
+                before += length * direction(keys[s], keys[s + 1])
+            }
+            var s = i + 1
+            while s + 1 < keys.count, walks(keys[s], keys[s + 1], held: held) {
+                after += arc(keys, s, 1)
+                s += 1
+            }
+            let here = arc(keys, i, u), whole = arc(keys, i, 1)
+            m.walkM = before + here * direction(k, n)
+            m.walk = smooth(min(run + here, whole - here + after) / 0.35)
+        } else {
+            let turn = abs((n.yawDeg - k.yawDeg).remainder(dividingBy: 360))
+            if turn > 20, !(k.pose ?? held ?? "standing").hasPrefix("seated") {
+                m.march = smooth(min(u, 1 - u) * 6)
+                m.marchCycles = u * max(1, (turn / 90).rounded())
+            }
+        }
+        let from = k.pose ?? held ?? "standing"
+        if let next = n.pose, next != from, !(walking && Set([from, next]) == ["standing", "walk"]) {
+            let length = min(0.6, n.t - k.t)
+            let blend = smooth((t - (n.t - length)) / length)
+            if blend > 0 { (m.next, m.blend) = (next, blend) }
+        }
+        return m == Mannequin.Motion() ? nil : m
+    }
+
+    /// -1 when the move goes against the way they face (walking backwards).
+    private static func direction(_ k: CharKey, _ n: CharKey) -> Double {
+        let yaw = (k.yawDeg + (n.yawDeg - k.yawDeg).remainder(dividingBy: 360) / 2) * .pi / 180
+        let d = n.position - k.position
+        return d.x * sin(yaw) + d.z * cos(yaw) < -0.2 * simd_length(d) ? -1 : 1
     }
 
     /// The camera path for the third eye: points along it, and where the keys are.

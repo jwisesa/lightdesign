@@ -16,7 +16,8 @@ public enum SceneMeshes {
     }
 
     /// Everything that does not depend on a light: room, character, camera gizmos, grid.
-    public static func build(static s: SceneDocument, _ c: Catalog) -> [DrawItem] {
+    /// `characters`: false when the caller builds and caches them itself.
+    public static func build(static s: SceneDocument, _ c: Catalog, characters: Bool = true) -> [DrawItem] {
         let paint = s.room.cycColor.flatMap { $0.count == 3 ? V3(Float($0[0]), Float($0[1]), Float($0[2])) : nil }
         func painted(_ wall: Int) -> V3? { s.room.cyc?.contains(wall) == true ? paint : nil }
         let walls = !s.isHidden(.room) && s.room.invisible != true
@@ -26,7 +27,7 @@ public enum SceneMeshes {
             it.isShell = true
             return it
         }
-        for (sel, m) in s.cast where !s.isHidden(sel) { items += characterItems(m, c) }
+        for (sel, m) in s.cast where characters && !s.isHidden(sel) { items += characterItems(m, c) }
         if walls {
             // after the room faces and the character, which tests find by index
             items += (s.room.cyc ?? []).map {
@@ -350,8 +351,9 @@ public enum SceneMeshes {
     public static func characterItems(_ m: Mannequin, _ c: Catalog) -> [DrawItem] {
         let a = m.asset(c)
         var pose = m.effectivePose(a)
-        if m.step != nil, a?.poses["walk"] != nil { pose = "walk" }
-        guard let a, let groups = a.groups(pose: pose) else {
+        let skin = a.flatMap(Skin.load)
+        if skin == nil, m.step != nil, a?.poses["walk"] != nil { pose = "walk" }
+        guard let a, let baked = a.groups(pose: pose) else {
             var items = [item(mannequinMesh(m), .diffuse(albedo: V3(repeating: Float(m.albedo))), both, shadow: true, bounce: true)]
             if m.isSeated, m.seatProp == nil { items.append(standInSeat(m, height: Float(m.seatHeight(c)), scale: Float(m.heightM / 1.75))) }
             return items
@@ -359,17 +361,22 @@ public enum SceneMeshes {
         let s = Float((m.heightScale ?? 1) * a.fit), w = s * Float(m.build ?? 1)
         let place = placement(m) * simd_float4x4(diagonal: SIMD4(w, s, w, 1))
         let face = a.poses[pose].map { V3(Float($0.face[0]), Float($0.face[1]), Float($0.face[2])) }
+        // a skinned character leaves its baked meshes only to walk, change pose or turn the head
+        var groups = baked, skinned = false
+        if let skin, let request = skinRequest(m, a, skin, pose: pose, width: w), let bent = skin.groups(a, request) {
+            (groups, skinned) = (bent, true)
+        }
         var items = groups.map { g in
             let mat = a.materials[g.material]
             // the eye textures read blood red at exposure: pulled towards brown-grey (chosen by eye, ASSUMED)
         let tone = mat.name == "eyes" ? SIMD3<Float>(0.85, 1.1, 1.1) : mat.skin == true ? (m.skinTone ?? a.skinTone)?.factor : nil
             var mesh = g.mesh
-            if m.step == 2 {   // the other leg: the walking mesh seen in a mirror
+            if skin == nil, m.step == 2 {   // the other leg: the walking mesh seen in a mirror
                 mesh.positions = mesh.positions.map { SIMD3(-$0.x, $0.y, $0.z) }
                 mesh.normals = mesh.normals.map { SIMD3(-$0.x, $0.y, $0.z) }
                 for t in stride(from: 0, to: mesh.indices.count - 2, by: 3) { mesh.indices.swapAt(t + 1, t + 2) }
             }
-            if let face, let turn = m.lookYawDeg, turn != 0 { mesh = turnHead(mesh, face: face, yawDeg: Float(turn)) }
+            if !skinned, let face, let turn = m.lookYawDeg, turn != 0 { mesh = turnHead(mesh, face: face, yawDeg: Float(turn)) }
             var i = item(mesh.transformed(by: place), .diffuse(albedo: tone ?? V3(repeating: 1)), both, shadow: true, bounce: true)
             i.maps = SurfaceMaps(albedo: a.folder.appending(path: mat.albedo), normal: mat.normal.map { a.folder.appending(path: $0) },
                                  alpha: mat.alpha)
@@ -383,6 +390,25 @@ public enum SceneMeshes {
             items.append(standInSeat(m, height: h, scale: s))
         }
         return items
+    }
+
+    /// nil when the baked mesh of `pose` is already right.
+    private static func skinRequest(_ m: Mannequin, _ a: CharacterAsset, _ skin: Skin, pose: String, width: Float) -> Skin.Request? {
+        var r = Skin.Request(from: pose, to: pose, lookDeg: Float(m.lookYawDeg ?? 0))
+        if let next = m.nextPose(a), next.name != pose { (r.to, r.blend) = (next.name, Float(next.blend)) }
+        if let motion = m.motion {
+            if motion.walk > 0, !m.isSeated {
+                // the stride is in the mesh's own units, so the distance is too: planted feet then stay put
+                let cycle = Skin.cycleLegs * skin.legLength * width
+                (r.walk, r.walkCycles) = (Float(motion.walk) * (1 - r.blend), Float(motion.walkM) / cycle)
+                if r.from == "walk" { r.from = "standing" }
+                if r.to == "walk" { r.to = "standing" }
+            }
+            (r.march, r.marchCycles) = (Float(motion.march), Float(motion.marchCycles))
+        }
+        guard skin.poses[r.from] != nil, skin.poses[r.to] != nil else { return nil }
+        let asBaked = r.from == pose && r.to == pose && r.walk == 0 && r.march == 0 && r.lookDeg == 0
+        return asBaked ? nil : r
     }
 
     private static func standInSeat(_ m: Mannequin, height h: Float, scale s: Float) -> DrawItem {
