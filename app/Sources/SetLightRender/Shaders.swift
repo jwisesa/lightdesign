@@ -282,13 +282,26 @@ enum Shaders {
         return max(dot(n, d), 0.0) * max(-dot(xn, d), 0.0) * area / (M_PI_F * r2 * r2);
     }
 
+    struct Blocker { float4 centre; float4 du; float4 dv; };   // centre.w: fraction let through; du, dv: full edges
+    static float through(Blocker o, float3 a, float3 b) {
+        float3 n = cross(o.du.xyz, o.dv.xyz), d = b - a;
+        float down = dot(n, d);
+        if (abs(down) < 1e-9) return 1;
+        float t = dot(n, o.centre.xyz - a) / down;
+        if (t <= 0 || t >= 1) return 1;
+        float3 q = a + d * t - o.centre.xyz;
+        bool inside = abs(dot(q, o.du.xyz)) <= length_squared(o.du.xyz) / 2 && abs(dot(q, o.dv.xyz)) <= length_squared(o.dv.xyz) / 2;
+        return inside ? o.centre.w : 1;
+    }
+
     // Twin of Radiosity.gather. One SIMD group per vertex, its lanes splitting the patches: a thread per vertex
     // left most of the GPU idle (a few thousand vertices, each looping over every patch).
     kernel void gatherIndirect(uint tid [[thread_position_in_grid]], uint lane [[thread_index_in_simdgroup]],
                                uint width [[threads_per_simdgroup]], const device Patch* patches [[buffer(0)]],
                                device float3* out [[buffer(1)]], constant uint& count [[buffer(2)]],
                                const device float3* pos [[buffer(3)]], const device float3* nrm [[buffer(4)]],
-                               constant Item& it [[buffer(5)]], const device float3* M [[buffer(6)]]) {
+                               constant Item& it [[buffer(5)]], const device float3* M [[buffer(6)]],
+                               constant Blocker* blockers [[buffer(7)]], constant uint& blockerCount [[buffer(8)]]) {
         uint vid = tid / width;
         float3 p = (it.model * float4(pos[vid], 1)).xyz;
         float3 n = normalize((it.normal * float4(nrm[vid], 0)).xyz);
@@ -304,6 +317,16 @@ enum Shaders {
                 }
             } else {
                 k = bounceTerm(q.center.xyz, q.normal.xyz, q.center.w, p, n);
+            }
+            if (blockerCount > 0 && k > 0) {
+                float seen = 0;
+                for (int s = 0; s < 4; s++) {
+                    float3 x = q.center.xyz + q.du.xyz * ((s & 1) ? 0.25 : -0.25) + q.dv.xyz * ((s & 2) ? 0.25 : -0.25);
+                    float v = 1;
+                    for (uint o = 0; o < blockerCount; o++) v *= through(blockers[o], p, x);
+                    seen += v;
+                }
+                k *= seen / 4;
             }
             sum += M[j] * k;
         }
@@ -529,6 +552,7 @@ enum Shaders {
         float4 lift, gam, gain;       // Colour page style: lift + saturation, 1/gamma + vectors on, gain
         float4 hueA, hueB, satA, satB, lumA, lumB;   // six colour vectors R,Y,G,C | B,M
         float4 dispV, d0, d1, d2;     // display primaries: x on, y transfer; linear Rec.709 -> display rows
+        float4 assist;
     };
     // rect: viewport origin xy, size zw (px). p: exposure k, coc at infinity px (diameter, source px), focus m,
     // source px per output px (0: same size, read texel for texel; < 1: a reduced moving frame, filtered up). flags: thirdEye, falseColor, linearOut, encodeSRGB
@@ -1132,6 +1156,18 @@ enum Shaders {
         if (u.dispV.x > 0.5 && u.flags.x < 0.5 && (!direct || (u.view.x > 1.5 && u.view.x < 2.5))) {   // not for log codes or LUT output
             signal = displayEncode(direct ? srgbDecode(signal) : out, u);
             direct = true;
+        }
+        if (u.flags.x < 0.5 && (u.assist.x > 0 || u.assist.y > 0.5)) {
+            float3 v = direct ? signal : srgbEncode(out);
+            if (u.assist.x > 0 && max(v.r, max(v.g, v.b)) >= u.assist.x && fmod(pos.x + pos.y, 10.0) < 5) v = 0;
+            if (u.assist.y > 0.5) {   // contrast between neighbouring source pixels: only sharp edges pass (ASSUMED threshold)
+                float2 sp = u.p.w > 0 ? px * u.p.w : px;
+                float3 w = float3(0.2126, 0.7152, 0.0722) * u.p.x;
+                float a = dot(tex.sample(up, sp - float2(1, 0)).rgb, w), b = dot(tex.sample(up, sp + float2(1, 0)).rgb, w);
+                float c = dot(tex.sample(up, sp - float2(0, 1)).rgb, w), d = dot(tex.sample(up, sp + float2(0, 1)).rgb, w);
+                if (max(abs(a - b) / (a + b + 0.02), abs(c - d) / (c + d + 0.02)) > 0.12) v = float3(1, 0.15, 0.1);
+            }
+            if (direct) signal = v; else out = srgbDecode(v);
         }
         if (u.flags.w > 0.5) {
             float dither = fract(52.9829189 * fract(dot(pos.xy, float2(0.06711056, 0.00583715)))) - 0.5;

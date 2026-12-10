@@ -65,6 +65,8 @@ public struct Gizmos: Equatable, Sendable {
 @MainActor
 public final class Renderer {
     public var gizmos = Gizmos.all
+    /// Zebra level (0 off) and focus peaking, for the on-screen monitor only.
+    public var zebraLevel: Float = 0, peaking = false
     /// Set while the user drags: keep the last bounce and board light instead of solving them again each frame
     /// (both wait for the GPU on the main thread). The first frame with this off brings them up to date.
     public var deferBounce = false
@@ -133,7 +135,8 @@ public final class Renderer {
 
     /// Indirect lux on a surface at `at` facing `normal`, from the last frame drawn.
     public func bounceLux(at p: SIMD3<Double>, normal n: SIMD3<Double>) -> Double {
-        let e = Radiosity.gather(p: SIMD3<Float>(p), n: simd_normalize(SIMD3<Float>(n)), patches: bounce.patches, M: bounce.M)
+        let e = Radiosity.gather(p: SIMD3<Float>(p), n: simd_normalize(SIMD3<Float>(n)), patches: bounce.patches, M: bounce.M,
+                                 blockers: bounce.blockers)
         // light off boards and frames counts as indirect too
         let boards = emitters.reduce(0.0) { sum, l in
             let v = SIMD3<Float>(p) - l.position
@@ -648,6 +651,15 @@ public final class Renderer {
         }
         guard let lightBuffer = device.makeBuffer(bytes: lights, length: lights.count * MemoryLayout<LightUniforms>.stride) else { return }
 
+        bounce.blockers = input.grips.compactMap { g in
+            let pass: Double
+            switch g.effect {
+            case .flag, .board: pass = 0
+            case .frame(let t), .net(let t): pass = t
+            case .inert: return nil
+            }
+            return Radiosity.Blocker(centre: g.centre, du: g.du, dv: g.dv, pass: Float(pass))
+        }
         var shadowed = false
         if let room = input.room {
             shadowed = bounce.update(room: room, key: input.bounceKey, draws: draws, lights: lightBuffer, lightCount: lightCount,
@@ -714,7 +726,7 @@ public final class Renderer {
             }
             if input.room != nil, let centre = d.item.cubeCentre, bounce.M.count == bounce.patches.count, !bounce.M.isEmpty {
                 let cube = cubes[centre] ?? {
-                    let e = Radiosity.ambientCube(at: centre, patches: bounce.patches, M: bounce.M).map { SIMD4($0, 0) }
+                    let e = Radiosity.ambientCube(at: centre, patches: bounce.patches, M: bounce.M, blockers: bounce.blockers).map { SIMD4($0, 0) }
                     return AmbientCube(px: e[0], nx: e[1], py: e[2], ny: e[3], pz: e[4], nz: e[5])
                 }()
                 cubes[centre] = cube
@@ -774,6 +786,7 @@ public final class Renderer {
         uniforms.apply(input.fx)
         let gradeTex = gradeTexture(input.grade)
         if input.kind == .monitor { lastMonitor = (uniforms, shown); lastGrade = gradeTex }
+        if !third { uniforms.assist = [zebraLevel, peaking ? 1 : 0, 0, 0] }
         var bright: MTLTexture?
         if input.fx?.flareOn == true, !third, input.exposure > 0 {   // sources above 1.5 x clip, for the flare (see brightFragment)
             uniforms.cat.z = 1.5 / input.exposure

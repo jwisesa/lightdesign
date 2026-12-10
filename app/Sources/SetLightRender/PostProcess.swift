@@ -30,6 +30,7 @@ struct PostUniforms {
     // Display primaries: x on, y transfer (0 sRGB, 1 BT.2020); linear Rec.709 -> display primaries rows.
     var dispV: SIMD4<Float> = .zero
     var d0: SIMD4<Float> = .zero, d1: SIMD4<Float> = .zero, d2: SIMD4<Float> = .zero
+    var assist: SIMD4<Float> = .zero     // viewing aids, never in a still: x zebra level (0 off), y focus peaking on
 }
 
 extension PostUniforms {

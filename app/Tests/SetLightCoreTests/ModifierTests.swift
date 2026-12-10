@@ -143,3 +143,22 @@ import Testing
         #expect(s.shadowOverflow(Self.catalog) == 0)
     }
 }
+
+@Test func blackSolidTakesAwayBounce() {
+    let patch = Radiosity.Patch(center: [2, 1, 0], normal: [-1, 0, 0], du: [0, 0, 1], dv: [0, 1, 0], rho: 0.5)
+    let flag = Radiosity.Blocker(centre: [1, 1, 0], du: [0, 0, 2], dv: [0, 2, 0], pass: 0)
+    let open = Radiosity.gather(p: [0, 1, 0], n: [1, 0, 0], patches: [patch], M: [.one])
+    #expect(open.x > 0)
+    #expect(Radiosity.gather(p: [0, 1, 0], n: [1, 0, 0], patches: [patch], M: [.one], blockers: [flag]).x == 0)
+    // beside the line of sight it changes nothing
+    var aside = flag; aside.centre = [1, 5, 0]
+    #expect(Radiosity.gather(p: [0, 1, 0], n: [1, 0, 0], patches: [patch], M: [.one], blockers: [aside]) == open)
+}
+
+@Test func flagPansAboutItsStand() {
+    var g = GripInstance(modifierId: "x", position: [0, 1.4, 0], yawDeg: 0, sizeM: [1, 1])
+    let hinge = g.hinge
+    g.turn(to: 90)
+    #expect(simd_length(g.hinge - hinge) < 1e-9)
+    #expect(simd_length(g.position - [0, 1.4, 0]) > 0.5)
+}

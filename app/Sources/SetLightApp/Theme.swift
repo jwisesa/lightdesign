@@ -169,7 +169,11 @@ extension PhotometryBasis {
 
 struct Badge: View {
     let basis: PhotometryBasis
+    @AppStorage("showSources") private var showSources = false
     var body: some View {
+        if showSources || basis.label == "MISSING" { text }
+    }
+    private var text: some View {
         Text(basis.label)
             .font(Theme.label(12))
             .tracking(0.8)

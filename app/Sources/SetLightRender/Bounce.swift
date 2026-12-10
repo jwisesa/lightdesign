@@ -68,6 +68,8 @@ final class Bounce {
         return directPipelines[key]
     }
     var apertures: MTLBuffer?
+    /// Flags, boards and frames standing in the way of the bounce, set by the renderer before `update`.
+    var blockers: [Radiosity.Blocker] = []
 
     /// Lux (rgb) on each patch from `lights`, with the surfaces' own shading function and shadow maps.
     /// `encodeShadows` runs first in the same command buffer. Waits for the result.
@@ -151,6 +153,11 @@ final class Bounce {
         guard let out = device.makeBuffer(length: max(1, vertices) * 16), let cb = queue.makeCommandBuffer(),
               let e = cb.makeComputeCommandEncoder() else { return shadowed }
         var count = UInt32(n), offset = 0
+        var held = UInt32(blockers.count)
+        let packed = blockers.isEmpty ? [SIMD4<Float>](repeating: .zero, count: 3)
+            : blockers.flatMap { [SIMD4($0.centre, $0.pass), SIMD4($0.du, 0), SIMD4($0.dv, 0)] }
+        e.setBytes(&held, length: 4, index: 8)
+        e.setBuffer(device.makeBuffer(bytes: packed, length: packed.count * 16), offset: 0, index: 7)
         e.setBuffer(patchBuffer, offset: 0, index: 0)
         e.setBytes(&count, length: 4, index: 2)
         e.setBuffer(M.withUnsafeBytes { device.makeBuffer(bytes: $0.baseAddress!, length: $0.count) }, offset: 0, index: 6)

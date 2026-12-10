@@ -4,11 +4,14 @@ import SwiftUI
 /// How far to trust a catalog value. Amber is anything not read from a maker's datasheet.
 struct ConfidenceBadge: View {
     let modifier: Modifier
+    @AppStorage("showSources") private var showSources = false
     var body: some View {
-        Text(modifier.confidenceLabel)
-            .font(Theme.label(11)).tracking(0.8)
-            .foregroundStyle(modifier.confidence == "datasheet" ? Color.secondary : Theme.assumed)
-            .help(modifier.note ?? "Confidence of this catalog entry")
+        if showSources {
+            Text(modifier.confidenceLabel)
+                .font(Theme.label(11)).tracking(0.8)
+                .foregroundStyle(modifier.confidence == "datasheet" ? Color.secondary : Theme.assumed)
+                .help(modifier.note ?? "Confidence of this catalog entry")
+        }
     }
 }
 
@@ -19,6 +22,7 @@ struct ModifierCatalogView: View {
     @State private var type: String?
     @State private var onlyWorking = true
     @State private var picked: String?
+    @AppStorage("showSources") private var showSources = false
 
     private var fixture: FixtureSpec? { model.selectedLight.flatMap { model.fixture($0.fixtureId) } }
 
@@ -108,10 +112,12 @@ struct ModifierCatalogView: View {
             FoamPocket {
                 CatalogThumbnail(key: g.asset, model: model) { SceneMeshes.build(prop: PropInstance(asset: g.asset, position: .zero), model.catalog) }
             }
-            Text(g.name).lineLimit(1).truncationMode(.middle)
+            Text(g.name).lineLimit(3).fixedSize(horizontal: false, vertical: true)
             Spacer()
-            Text(g.statusLabel).font(Theme.label(11)).tracking(0.8)
-                .foregroundStyle(g.status == "datasheet" ? Color.secondary : Theme.assumed)
+            if showSources {
+                Text(g.statusLabel).font(Theme.label(11)).tracking(0.8)
+                    .foregroundStyle(g.status == "datasheet" ? Color.secondary : Theme.assumed)
+            }
         }
         .help([g.name, g.note].compactMap { $0 }.joined(separator: " · "))
     }
@@ -127,7 +133,7 @@ struct ModifierCatalogView: View {
                 }
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(m.name).lineLimit(1).truncationMode(.middle).foregroundStyle(why == nil ? .primary : .secondary)
+                Text(m.name).lineLimit(3).fixedSize(horizontal: false, vertical: true).foregroundStyle(why == nil ? .primary : .secondary)
                 if why != nil { Text("Not simulated").font(.caption2).foregroundStyle(.secondary) }
             }
             Spacer()

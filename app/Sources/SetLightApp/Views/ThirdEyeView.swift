@@ -130,9 +130,19 @@ struct ThirdEyeView: View {
         let m = matrices(size)
         let length = 80 * ViewMath.metresPerPoint(at: origin, view: m.view, proj: m.proj, size: size)
         if model.tool == .scale, selection.isProp, model.selectedProp?.isImport != true, model.selectedProp?.backdrop == nil { return [] }   // furniture is real size
-        return Gizmo.handles(model.tool, selection).map { handle in
-            (handle, Gizmo.outline(handle, selection, doc, length: length).compactMap { screen($0, size) })
+        let turns = aimsWhileMoving(selection) ? Gizmo.handles(.rotate, selection) : []
+        return (Gizmo.handles(model.tool, selection) + turns).map { handle in
+            let reach = turns.contains(handle) ? length * Self.aimReach : length
+            return (handle, Gizmo.outline(handle, selection, doc, length: reach).compactMap { screen($0, size) })
         }
+    }
+
+    private static let aimReach = 1.4   // ASSUMED, by eye
+
+    /// Lights, flags and frames can be panned and tilted without leaving Move.
+    private func aimsWhileMoving(_ s: Selection) -> Bool {
+        guard model.tool == .move else { return false }
+        return switch s { case .light, .grip: true; default: false }
     }
 
     private func ringRadius(_ s: Selection, _ doc: SceneDocument, _ size: CGSize) -> Double {
@@ -142,12 +152,13 @@ struct ThirdEyeView: View {
 
     /// PAN and TILT knobs with their angles, where the light or camera points.
     private func knobs(_ size: CGSize) -> [(name: String, at: CGPoint, ring: Int)] {
-        guard model.tool == .rotate, let s = model.selection, !model.shown.isHidden(s) else { return [] }
-        let doc = model.shown, length = ringRadius(s, doc, size) / 0.8
+        guard let s = model.selection, model.tool == .rotate || aimsWhileMoving(s), !model.shown.isHidden(s) else { return [] }
+        let doc = model.shown, length = ringRadius(s, doc, size) / 0.8 * (aimsWhileMoving(s) ? Self.aimReach : 1)
         let angles: (Double, Double)? = switch s {
         case .camera: (doc.camera.yawDeg, doc.camera.pitchDeg)
         case .light(let id): doc.lights.first { $0.id == id }.map { ($0.yawDeg, $0.tiltDeg) }
         case .character, .person: doc.who(s).map { ($0.yawDeg, 0) }
+        case .grip(let id): doc.gripItem(id).map { ($0.yawDeg, $0.tiltDeg) }
         default: nil
         }
         guard let angles else { return [] }

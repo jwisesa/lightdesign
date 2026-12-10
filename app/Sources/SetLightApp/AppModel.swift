@@ -922,7 +922,7 @@ final class AppModel {
             if let prop = selectedProp {
                 updateProp(prop.id) { $0.yawDeg = ($0.yawDeg + turn).remainder(dividingBy: 360) }
             } else if let g = selectedGrip {
-                document.updateGrip(g.id) { $0.yawDeg = ($0.yawDeg + turn).remainder(dividingBy: 360) }
+                document.updateGrip(g.id) { $0.turn(to: ($0.yawDeg + turn).remainder(dividingBy: 360)) }
             } else if let s = selection, selectedCharacter != nil {
                 document.updateCharacter(s) { $0.yawDeg = ($0.yawDeg + turn).remainder(dividingBy: 360) }
             } else {

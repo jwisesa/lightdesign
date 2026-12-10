@@ -358,6 +358,12 @@ public enum Gizmo {
         }
     }
 
+    /// Where the rings sit and turn about.
+    public static func hinge(_ s: Selection, _ doc: SceneDocument) -> SIMD3<Double>? {
+        if case .grip(let id) = s { return doc.gripItem(id)?.hinge }
+        return origin(s, doc)
+    }
+
     /// Lights and camera never scale; the room never moves or turns.
     public static func handles(_ tool: GizmoTool, _ s: Selection) -> [GizmoHandle] {
         switch (tool, s) {
@@ -399,7 +405,8 @@ public enum Gizmo {
 
     /// World polyline for drawing and hit testing; `length` is the on-screen gizmo size in metres.
     public static func outline(_ h: GizmoHandle, _ s: Selection, _ doc: SceneDocument, length: Double) -> [SIMD3<Double>] {
-        guard let o = origin(s, doc) else { return [] }
+        let ring = if case .ring = h { true } else { false }
+        guard let o = ring ? hinge(s, doc) : origin(s, doc) else { return [] }
         let d = direction(h, s, doc)
         switch h {
         case .body: return []
@@ -427,16 +434,18 @@ public enum Gizmo {
             // a character faces +Z at yaw 0, the aim convention faces -Z; pan only
             guard i == 0, let m = doc.who(s) else { return nil }
             aim = (180 - m.yawDeg, 0)
+        case .grip(let id): guard let g = doc.gripItem(id) else { return nil }; aim = (g.yawDeg, g.tiltDeg)
         default: return nil
         }
-        guard let o = origin(s, doc), i < 2 else { return nil }
+        guard let o = hinge(s, doc), i < 2 else { return nil }
         return o + ViewMath.forward(yawDeg: aim.yaw, tiltDeg: i == 0 ? 0 : aim.tilt) * (length * 0.8)
     }
 
     /// The document after dragging `h` from one ray to another, computed from the document at drag start.
     public static func drag(_ h: GizmoHandle, _ s: Selection, from a: Ray, to b: Ray, start: SceneDocument, snap on: Bool,
                             radius: Double = 1, catalog: Catalog = Catalog()) -> SceneDocument {
-        guard let o = origin(s, start) else { return start }
+        let ring = if case .ring = h { true } else { false }
+        guard let o = ring ? hinge(s, start) : origin(s, start) else { return start }
         let d = direction(h, s, start)
         var doc = start
         func snapped(_ v: Double, _ step: Double) -> Double { on ? snap(v, step) : v }
@@ -500,7 +509,7 @@ public enum Gizmo {
             case .prop(let id): doc.updateProp(id) { $0.yawDeg = turned(start.prop(id)?.yawDeg ?? 0) }
             case .grip(let id):
                 if let g = start.gripItem(id) {
-                    if i == 0 { doc.updateGrip(id) { $0.yawDeg = turned(g.yawDeg) } }
+                    if i == 0 { doc.updateGrip(id) { $0.turn(to: turned(g.yawDeg)) } }
                     if i == 1 { doc.updateGrip(id) { $0.tiltDeg = turned(g.tiltDeg) } }
                 }
             }

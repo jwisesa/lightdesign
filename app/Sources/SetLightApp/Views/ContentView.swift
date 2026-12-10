@@ -136,6 +136,7 @@ struct SettingsView: View {
     let model: AppModel
     @AppStorage("showFrameLines") private var frameLines = true
     @AppStorage("showSafeArea") private var safeArea = true
+    @AppStorage("showSources") private var showSources = false
     @AppStorage("swipePans") private var swipePans = false
     @AppStorage("orbitSpeed") private var orbitSpeed = 1.0
 
@@ -149,8 +150,10 @@ struct SettingsView: View {
                 .help("Shift while swiping does the other one")
                 Slider(value: $orbitSpeed, in: 0.5...2, step: 0.25) { Text("Orbit speed \(orbitSpeed.formatted())x") }
             }
+            Toggle("Show data sources and confidence", isOn: $showSources)
+                .help("Datasheet or assumed labels, source links and access dates")
             Toggle("Frame lines", isOn: $frameLines)
-            Toggle("90% safe area", isOn: $safeArea)
+            Toggle("93% action safe area", isOn: $safeArea)
             LabeledContent("Data folder") {
                 Text(model.dataDir?.standardizedFileURL.path ?? "not found").textSelection(.enabled)
             }

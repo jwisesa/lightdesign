@@ -6,6 +6,12 @@ struct MonitorView: View {
     let model: AppModel
     @AppStorage("showFrameLines") private var showFrameLines = true
     @AppStorage("showSafeArea") private var showSafeArea = true
+    @AppStorage("monitorTitleSafe") private var showTitleSafe = false
+    @AppStorage("monitorThirds") private var showThirds = false
+    @AppStorage("monitorCross") private var showCross = false
+    @AppStorage("monitorMatte") private var showMatte = false
+    @AppStorage("monitorZebra") private var zebra = false
+    @AppStorage("monitorPeaking") private var peaking = false
 
     var body: some View {
         let picture = model.catalog.imageSensor(model.document.camera)
@@ -13,7 +19,7 @@ struct MonitorView: View {
         let warning = model.catalog.coverageWarning(model.document.camera)
         ZStack {
                 Theme.viewportSurround
-                MetalView(model: model, kind: .monitor, document: model.shown, interacting: model.interacting, hidden: model.monitorHidden, loaded: model.modelsLoaded) { view in
+                MetalView(model: model, kind: .monitor, document: model.shown, interacting: model.interacting, hidden: model.monitorHidden, loaded: model.modelsLoaded, zebra: zebra, peaking: peaking) { view in
                     view.onDown = { p, button, _ in if button == 0 { model.monitorDown(p) } }
                     view.onDrag = { _, p, flags in model.monitorDragged(p, option: flags.contains(.option)) }
                     view.onUp = { _ in model.monitorUp(); return nil }
@@ -37,11 +43,33 @@ struct MonitorView: View {
                 .animation(.easeOut(duration: 0.15), value: warning)   // opacity only: safe with Reduce Motion
                 .frame(maxHeight: .infinity, alignment: .top)
                 .allowsHitTesting(false)
+                tools
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                    .padding(6)
                 if let message = model.rendererError {
                     Text(message).foregroundStyle(Theme.missing).padding()
                 }
             }
         .overlay { FocusEdge(on: model.focusedView == .monitor) }
+    }
+
+    private var tools: some View {
+        Menu {
+            Toggle("Frame lines", isOn: $showFrameLines)
+            Toggle("Frame matte", isOn: $showMatte)
+            Toggle("Action safe 93%", isOn: $showSafeArea)
+            Toggle("Title safe 90%", isOn: $showTitleSafe)
+            Toggle("Thirds grid", isOn: $showThirds)
+            Toggle("Center cross", isOn: $showCross)
+            Divider()
+            Toggle("False color", isOn: Binding(get: { model.panelDocument.falseColor }, set: { model.document.falseColor = $0 }))
+            Toggle("Zebra 95%", isOn: $zebra)
+            Toggle("Focus peaking", isOn: $peaking)
+        } label: {
+            Label("Assist", systemImage: "viewfinder")
+        }
+        .menuStyle(.button).controlSize(.small).fixedSize()
+        .help("Monitor aids. They never appear in exported stills.")
     }
 
     private func guides(imageAspect: Double) -> some View {
@@ -59,15 +87,35 @@ struct MonitorView: View {
             if let a = frameAspect, a > 0 {
                 let w = min(size.width, size.height * a), h = w / a
                 frame = CGRect(x: (size.width - w) / 2, y: (size.height - h) / 2, width: w, height: h)
+                if showMatte {
+                    var outside = Path(CGRect(origin: .zero, size: size))
+                    outside.addRect(frame)
+                    context.fill(outside, with: .color(.black.opacity(0.7)), style: FillStyle(eoFill: true))
+                }
                 if showFrameLines {
                     context.stroke(Path(frame), with: .color(.white.opacity(0.8)), lineWidth: 1)
                 }
             }
-            if showSafeArea {
-                let safe = frame.insetBy(dx: frame.width * 0.05, dy: frame.height * 0.05)
-                context.stroke(Path(safe), with: .color(.white.opacity(0.35)),
-                               style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+            func safe(_ share: Double, _ opacity: Double) {
+                let r = frame.insetBy(dx: frame.width * (1 - share) / 2, dy: frame.height * (1 - share) / 2)
+                context.stroke(Path(r), with: .color(.white.opacity(opacity)), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
             }
+            if showSafeArea { safe(0.93, 0.35) }
+            if showTitleSafe { safe(0.90, 0.5) }
+            var lines = Path()
+            if showThirds {
+                for i in [1.0, 2.0] {
+                    lines.move(to: CGPoint(x: frame.minX + frame.width * i / 3, y: frame.minY))
+                    lines.addLine(to: CGPoint(x: frame.minX + frame.width * i / 3, y: frame.maxY))
+                    lines.move(to: CGPoint(x: frame.minX, y: frame.minY + frame.height * i / 3))
+                    lines.addLine(to: CGPoint(x: frame.maxX, y: frame.minY + frame.height * i / 3))
+                }
+            }
+            if showCross {
+                lines.move(to: CGPoint(x: frame.midX - 12, y: frame.midY)); lines.addLine(to: CGPoint(x: frame.midX + 12, y: frame.midY))
+                lines.move(to: CGPoint(x: frame.midX, y: frame.midY - 12)); lines.addLine(to: CGPoint(x: frame.midX, y: frame.midY + 12))
+            }
+            context.stroke(lines, with: .color(.white.opacity(0.5)), lineWidth: 1)
         }
         .clipped()
         .allowsHitTesting(false)

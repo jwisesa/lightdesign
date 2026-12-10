@@ -165,13 +165,32 @@ public enum Radiosity {
     }
 
     /// Indirect illuminance on the six axis directions at a point: +x, -x, +y, -y, +z, -z.
-    public static func ambientCube(at p: SIMD3<Float>, patches: [Patch], M: [SIMD3<Float>]) -> [SIMD3<Float>] {
+    public static func ambientCube(at p: SIMD3<Float>, patches: [Patch], M: [SIMD3<Float>], blockers: [Blocker] = []) -> [SIMD3<Float>] {
         let axes: [SIMD3<Float>] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]
-        return axes.map { gather(p: p, n: $0, patches: patches, M: M) }
+        return axes.map { gather(p: p, n: $0, patches: patches, M: M, blockers: blockers) }
+    }
+
+    /// A flag, board or frame between a surface and the room: it takes away the bounce coming from behind it
+    /// (negative fill). `du`, `dv` are the full edges; `pass` is the fraction that gets through.
+    public struct Blocker: Sendable, Equatable {
+        public var centre, du, dv: SIMD3<Float>
+        public var pass: Float
+        public init(centre: SIMD3<Float>, du: SIMD3<Float>, dv: SIMD3<Float>, pass: Float) {
+            (self.centre, self.du, self.dv, self.pass) = (centre, du, dv, pass)
+        }
+        public func through(_ a: SIMD3<Float>, _ b: SIMD3<Float>) -> Float {
+            let n = simd_cross(du, dv), d = b - a, down = simd_dot(n, d)
+            if abs(down) < 1e-9 { return 1 }
+            let t = simd_dot(n, centre - a) / down
+            if t <= 0 || t >= 1 { return 1 }
+            let q = a + d * t - centre
+            let inside = abs(simd_dot(q, du)) <= simd_length_squared(du) / 2 && abs(simd_dot(q, dv)) <= simd_length_squared(dv) / 2
+            return inside ? pass : 1
+        }
     }
 
     /// Indirect illuminance at a point. CPU twin of the `gatherIndirect` kernel.
-    public static func gather(p: SIMD3<Float>, n: SIMD3<Float>, patches: [Patch], M: [SIMD3<Float>]) -> SIMD3<Float> {
+    public static func gather(p: SIMD3<Float>, n: SIMD3<Float>, patches: [Patch], M: [SIMD3<Float>], blockers: [Blocker] = []) -> SIMD3<Float> {
         var sum = SIMD3<Float>.zero
         for (patch, m) in zip(patches, M) {
             func term(_ x: SIMD3<Float>, _ area: Float) -> Float {
@@ -188,6 +207,16 @@ public enum Radiosity {
                 }
             } else {
                 k = term(patch.center, patch.area)
+            }
+            if !blockers.isEmpty, k > 0 {
+                var seen: Float = 0
+                for a in [Float(-0.25), 0.25] {
+                    for b in [Float(-0.25), 0.25] {
+                        let x = patch.center + patch.du * a + patch.dv * b
+                        seen += blockers.reduce(1) { $0 * $1.through(p, x) }
+                    }
+                }
+                k *= seen / 4
             }
             sum += m * k
         }

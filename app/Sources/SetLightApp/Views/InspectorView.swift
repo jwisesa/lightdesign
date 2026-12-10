@@ -11,14 +11,31 @@ struct NumberRow: View {
     var range: ClosedRange<Double> = -100...100
     var step = 0.05
     var digits = 2
+    var reset: Double? = nil        // double-click the label to go back to this
 
     var body: some View {
-        LabeledContent(title) {
+        LabeledContent {
             HStack(spacing: 4) {
                 ScrubField(title: title, value: $value, range: range, step: step, digits: digits)
                 Text(unit).foregroundStyle(.secondary).frame(width: 24, alignment: .leading)
             }
+        } label: {
+            ResetLabel(title: title, reset: reset.map { v in { value = v } })
         }
+    }
+}
+
+/// A setting's name; double-click puts the default back.
+struct ResetLabel: View {
+    let title: String
+    let reset: (() -> Void)?
+
+    var body: some View {
+        Text(title)
+            .contentShape(Rectangle())
+            .onTapGesture(count: 2) { reset?() }
+            .help(reset == nil ? "" : "Double-click to reset")
+            .accessibilityActions { if let reset { Button("Reset", action: reset) } }
     }
 }
 
@@ -47,15 +64,20 @@ private struct SourceRows: View {
     let accessed: String?
     let confidence: String?
 
+    @AppStorage("showSources") private var showSources = false
+
     var body: some View {
-        LabeledContent("Confidence", value: confidence ?? "unknown")
-        LabeledContent("Accessed", value: accessed ?? "unknown")
-        SourceLink(url: url)
+        if showSources {
+            LabeledContent("Confidence", value: confidence ?? "unknown")
+            LabeledContent("Accessed", value: accessed ?? "unknown")
+            SourceLink(url: url)
+        }
     }
 }
 
 struct InspectorView: View {
     @Bindable var model: AppModel
+    @AppStorage("showSources") private var showSources = false
 
     var body: some View {
         Form {
@@ -118,7 +140,7 @@ struct InspectorView: View {
             if let asset, asset.materials.contains(where: { $0.skin == true }) {
                 NumberRow(title: "Skin tone", value: Binding(get: { (m.wrappedValue.skinTone ?? asset.skinTone)?.value ?? 0.2 },
                                                               set: { m.wrappedValue.skinTone = SkinTone($0) }),
-                          range: 0...1, step: 0.01)
+                          range: 0...1, step: 0.01, reset: m.wrappedValue.skinTone == nil ? nil : asset.skinTone?.value)
                     .help("0 lightest, 1 darkest")
                 if who.skinTone != nil {
                     Button("Default skin tone") { m.wrappedValue.skinTone = nil }
@@ -142,7 +164,7 @@ struct InspectorView: View {
             if let asset {
                 NumberRow(title: "Height scale", value: Binding(get: { m.wrappedValue.heightScale ?? 1 },
                                                                 set: { m.wrappedValue.heightScale = $0 }),
-                          range: 0.5...1.5, step: 0.01)
+                          range: 0.5...1.5, step: 0.01, reset: 1)
                 LabeledContent("Standing height") {
                     Text("\(num(asset.heightM * (who.heightScale ?? 1))) m").monospacedDigit()
                 }
@@ -152,15 +174,15 @@ struct InspectorView: View {
                 }
             } else {
                 NumberRow(title: "Height", value: m.heightM, unit: "m", range: 0.5...2.5, step: 0.01)
-                NumberRow(title: "Albedo", value: m.albedo, range: 0.02...0.95, step: 0.01)
+                NumberRow(title: "Albedo", value: m.albedo, range: 0.02...0.95, step: 0.01, reset: 0.45)
                     .help("Assumed skin and wardrobe average")
             }
-            NumberRow(title: "Pan", value: m.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1)
+            NumberRow(title: "Pan", value: m.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1, reset: 0)
             Text("Pan is where the character faces: press E and drag the ring or PAN knob, or [ ] for 15° steps").font(.caption).foregroundStyle(.secondary)
             if asset != nil {
                 NumberRow(title: "Head turn", value: Binding(get: { m.wrappedValue.lookYawDeg ?? 0 },
                                                               set: { m.wrappedValue.lookYawDeg = $0 == 0 ? nil : $0 }),
-                          unit: "°", range: -Mannequin.maxLookDeg...Mannequin.maxLookDeg, step: 5, digits: 0)
+                          unit: "°", range: -Mannequin.maxLookDeg...Mannequin.maxLookDeg, step: 5, digits: 0, reset: 0)
             }
             Toggle("Subject (camera and meter)", isOn: Binding(get: { model.document.subjectSelection == s },
                                                                set: { model.document.setSubject($0 ? s : .character) }))
@@ -267,7 +289,7 @@ struct InspectorView: View {
         TapeSection("Position") {
             NumberRow(title: "X", value: field(p, \.position.x), unit: "m", range: -100...100)
             NumberRow(title: "Z", value: field(p, \.position.z), unit: "m", range: -100...100)
-            NumberRow(title: "Turn", value: field(p, \.yawDeg), unit: "°", range: -180...180, step: 15, digits: 1)
+            NumberRow(title: "Turn", value: field(p, \.yawDeg), unit: "°", range: -180...180, step: 15, digits: 1, reset: 0)
         }
         Section {
             Button("Delete Prop", role: .destructive) { model.deleteSelected() }
@@ -293,7 +315,7 @@ struct InspectorView: View {
             NumberRow(title: "Bottom", value: backdropValue(p, \.bottomM), unit: "m", range: -50...50, step: 0.1)
             NumberRow(title: "Exposure", value: Binding(get: { b.exposureStops ?? 0 }, set: { v in
                 model.updateProp(p.id) { $0.backdrop?.exposureStops = v == 0 ? nil : v }
-            }), unit: "stops", range: Backdrop.exposureRange, step: 0.1, digits: 1)
+            }), unit: "stops", range: Backdrop.exposureRange, step: 0.1, digits: 1, reset: 0)
                 .help("Brightness of the picture. Above 0 on a print is brighter than a real print can be")
             Toggle("Emissive (translight / LED)", isOn: Binding(get: { b.nits != nil }, set: { on in
                 model.step { model.updateProp(p.id) { $0.backdrop?.nits = on ? Backdrop.defaultNits : nil } }
@@ -314,7 +336,7 @@ struct InspectorView: View {
 
     private func gripField(_ g: GripInstance, _ path: WritableKeyPath<GripInstance, Double>) -> Binding<Double> {
         Binding(get: { model.document.gripItem(g.id)?[keyPath: path] ?? g[keyPath: path] },
-                set: { v in model.document.updateGrip(g.id) { $0[keyPath: path] = v } })
+                set: { v in model.document.updateGrip(g.id) { if path == \.yawDeg { $0.turn(to: v) } else { $0[keyPath: path] = v } } })
     }
 
     private func standText(_ g: GripInstance) -> String {
@@ -353,8 +375,8 @@ struct InspectorView: View {
             NumberRow(title: "X", value: gripField(g, \.position.x), unit: "m")
             NumberRow(title: "Centre height", value: gripField(g, \.position.y), unit: "m", range: 0...20)
             NumberRow(title: "Z", value: gripField(g, \.position.z), unit: "m")
-            NumberRow(title: "Turn", value: gripField(g, \.yawDeg), unit: "°", range: -180...180, step: 5, digits: 1)
-            NumberRow(title: "Tilt", value: gripField(g, \.tiltDeg), unit: "°", range: -90...90, step: 5, digits: 1)
+            NumberRow(title: "Turn", value: gripField(g, \.yawDeg), unit: "°", range: -180...180, step: 5, digits: 1, reset: 0)
+            NumberRow(title: "Tilt", value: gripField(g, \.tiltDeg), unit: "°", range: -90...90, step: 5, digits: 1, reset: 0)
         }
         Section {
             Button("Delete", role: .destructive) { model.deleteSelected() }
@@ -511,14 +533,15 @@ struct InspectorView: View {
                 .help("Diffuse light reflected by floor, walls and ceiling")
         }
         TapeSection("Reflectance (assumed)") {
-            NumberRow(title: "Walls", value: $model.document.room.wallAlbedo, range: 0...0.95, step: 0.05)
-            NumberRow(title: "Floor", value: $model.document.room.floorAlbedo, range: 0...0.95, step: 0.05)
-            NumberRow(title: "Ceiling", value: $model.document.room.ceilingAlbedo, range: 0...0.95, step: 0.05)
+            NumberRow(title: "Walls", value: $model.document.room.wallAlbedo, range: 0...0.95, step: 0.05, reset: Room().wallAlbedo)
+            NumberRow(title: "Floor", value: $model.document.room.floorAlbedo, range: 0...0.95, step: 0.05, reset: Room().floorAlbedo)
+            NumberRow(title: "Ceiling", value: $model.document.room.ceilingAlbedo, range: 0...0.95, step: 0.05, reset: Room().ceilingAlbedo)
         }
     }
 }
 
 private struct CameraSections: View {
+    @AppStorage("showSources") private var showSources = false
     @Bindable var model: AppModel
 
     /// Third-stop T-stop markings.
@@ -548,7 +571,7 @@ private struct CameraSections: View {
                 }
                 if lens.focalsAssumed { assumed("Focal lengths ASSUMED: generic set") }
                 if lens.tStopAssumed { assumed("Some or all T-stops of this series ASSUMED") }
-                if let status = lens.dataStatus { Text("Lens data: \(status)").font(.caption).foregroundStyle(.secondary) }
+                if showSources, let status = lens.dataStatus { Text("Lens data: \(status)").font(.caption).foregroundStyle(.secondary) }
                 LabeledContent("Squeeze", value: "\(lens.squeeze.formatted())x")
                 LabeledContent("Image circle", value: lens.imageCircleMm.map { "\(num($0, 1)) mm" } ?? "unknown")
                     .help(lens.note ?? "")
@@ -576,11 +599,11 @@ private struct CameraSections: View {
         }
         TapeSection("Position") {
             NumberRow(title: "X", value: rig.position.x, unit: "m")
-            NumberRow(title: "Lens height", value: rig.position.y, unit: "m", range: 0...20)
+            NumberRow(title: "Lens height", value: rig.position.y, unit: "m", range: 0...20, reset: 1.6)
             NumberRow(title: "Z", value: rig.position.z, unit: "m")
-            NumberRow(title: "Pan", value: rig.yawDeg, unit: "°", range: -180...180, step: 1, digits: 1)
-            NumberRow(title: "Tilt", value: rig.pitchDeg, unit: "°", range: -90...90, step: 1, digits: 1)
-            NumberRow(title: "Roll", value: rig.rollDeg, unit: "°", range: -180...180, step: 1, digits: 1)
+            NumberRow(title: "Pan", value: rig.yawDeg, unit: "°", range: -180...180, step: 1, digits: 1, reset: 0)
+            NumberRow(title: "Tilt", value: rig.pitchDeg, unit: "°", range: -90...90, step: 1, digits: 1, reset: 0)
+            NumberRow(title: "Roll", value: rig.rollDeg, unit: "°", range: -180...180, step: 1, digits: 1, reset: 0)
             Button("Aim at Character") { model.aimCameraAtCharacter() }
         }
         TapeSection("Support") {
@@ -604,9 +627,11 @@ private struct CameraSections: View {
         SlateSection(model: model)
     }
 
-    private func assumed(_ text: String) -> some View {
-        Text(text).foregroundStyle(Theme.assumed)
-            .help("The lens database does not state this; it is a placeholder, not a datasheet value")
+    @ViewBuilder private func assumed(_ text: String) -> some View {
+        if showSources {
+            Text(text).foregroundStyle(Theme.assumed)
+                .help("The lens database does not state this; it is a placeholder, not a datasheet value")
+        }
     }
 
     private var stopChoices: [Double] {
@@ -627,13 +652,13 @@ private struct CameraSections: View {
                 LabeledContent("Bokeh", value: "\(c.blades) blades, \(shape), \(c.bokehModel.rawValue)\(lens.squeeze > 1 ? " (\(c.bokehModel == .rear ? "round" : "oval") discs)" : "")")
                 LabeledContent("Falloff", value: "cos\u{2074} + \(c.opticalVignetteStops ?? lens.vignetteCornerStops != nil ? "optical vignette" : "no optical number")")
                 HStack {
-                    Text("Flare")
+                    ResetLabel(title: "Flare") { var n = model.document.lensSetup ?? LensSetup(); n.flare = nil; model.document.lensSetup = n }
                     Slider(value: Binding(get: { setup.flare ?? LensSetup.defaultFlare }, set: { v in
                         var n = model.document.lensSetup ?? LensSetup(); n.flare = v; model.document.lensSetup = n }),
                            in: 0...1, onEditingChanged: model.editGesture) { Text("Flare") }.labelsHidden()
                 }
             }
-            Text(c.evidenceLine).font(.caption).foregroundStyle(.secondary)
+            if showSources { Text(c.evidenceLine).font(.caption).foregroundStyle(.secondary) }
         }
     }
 
@@ -791,13 +816,16 @@ private struct SearchDropDown: View {
 
 private struct SourceLink: View {
     let url: String?
+    @AppStorage("showSources") private var showSources = false
 
     var body: some View {
-        LabeledContent("Source") {
-            if let url, let link = URL(string: url), link.scheme == "https" || link.scheme == "http" {
-                Link(link.host() ?? url, destination: link).help(url)
-            } else {
-                Text("unknown")
+        if showSources {
+            LabeledContent("Source") {
+                if let url, let link = URL(string: url), link.scheme == "https" || link.scheme == "http" {
+                    Link(link.host() ?? url, destination: link).help(url)
+                } else {
+                    Text("unknown")
+                }
             }
         }
     }
@@ -806,6 +834,7 @@ private struct SourceLink: View {
 private struct LightSections: View {
     let model: AppModel
     @Binding var light: LightInstance
+    @AppStorage("showSources") private var showSources = false
 
     var body: some View {
         let fixture = model.fixture(light.fixtureId)
@@ -813,13 +842,15 @@ private struct LightSections: View {
 
         LightIdentity(model: model, id: light.id)
         TapeSection("Output") {
-            LabeledContent("Dimmer") {
+            LabeledContent {
                 HStack {
                     Slider(value: $light.dimmer, in: 0...1, onEditingChanged: model.editGesture) { Text("Dimmer") }.labelsHidden()
                     ScrubField(title: "Dimmer percent", value: Binding(get: { light.dimmer * 100 }, set: { light.dimmer = $0 / 100 }),
                                range: 0...100, step: 1, digits: 1, width: 48)
                     Text("%").foregroundStyle(.secondary)
                 }
+            } label: {
+                ResetLabel(title: "Dimmer") { light.dimmer = 1 }
             }
             if let fixture {
                 colour(fixture)
@@ -845,8 +876,8 @@ private struct LightSections: View {
             NumberRow(title: "X", value: $light.position.x, unit: "m")
             NumberRow(title: "Head height", value: $light.position.y, unit: "m", range: 0...20)
             NumberRow(title: "Z", value: $light.position.z, unit: "m")
-            NumberRow(title: "Pan", value: $light.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1)
-            NumberRow(title: "Tilt", value: $light.tiltDeg, unit: "°", range: -90...90, step: 5, digits: 1)
+            NumberRow(title: "Pan", value: $light.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1, reset: 0)
+            NumberRow(title: "Tilt", value: $light.tiltDeg, unit: "°", range: -90...90, step: 5, digits: 1, reset: -20)
             LabeledContent("Throw to face") {
                 Text("\(num(simd_distance(light.position, model.facePoint))) \(Text("m").foregroundStyle(.secondary))")
                     .monospacedDigit()
@@ -915,20 +946,22 @@ private struct LightSections: View {
         .help("On screen, brightness normalised")
         if f.hsi == true, light.hsi != nil {
             NumberRow(title: "Hue", value: Binding(get: { light.hsi?.hueDeg ?? 0 }, set: { light.hsi?.hueDeg = $0 }),
-                      unit: "°", range: 0...360, step: 1, digits: 0)
+                      unit: "°", range: 0...360, step: 1, digits: 0, reset: 0)
             ramp((0...12).map { Colorimetry.hsi(HSIColor(hueDeg: Double($0) * 30, saturation: 1), white: Colorimetry.rgb(cctK: 6500)).rgb })
             NumberRow(title: "Saturation", value: Binding(get: { (light.hsi?.saturation ?? 0) * 100 }, set: { light.hsi?.saturation = $0 / 100 }),
-                      unit: "%", range: 0...100, step: 1, digits: 0)
+                      unit: "%", range: 0...100, step: 1, digits: 0, reset: 0)
             NumberRow(title: "Intensity", value: Binding(get: { light.dimmer * 100 }, set: { light.dimmer = $0 / 100 }),
-                      unit: "%", range: 0...100, step: 1, digits: 1)
+                      unit: "%", range: 0...100, step: 1, digits: 1, reset: 100)
                 .help("The same value as Dimmer")
-            Label("Colour and output of HSI are ASSUMED: no per-colour photometry.", systemImage: "exclamationmark.triangle.fill")
-                .foregroundStyle(Theme.assumed)
+            if showSources {
+                Label("Colour and output of HSI are ASSUMED: no per-colour photometry.", systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(Theme.assumed)
+            }
         } else {
             cct(f)
             if f.gmTint == true {
                 NumberRow(title: "Tint G/M", value: Binding(get: { light.tintGM ?? 0 }, set: { light.tintGM = $0 == 0 ? nil : $0 }),
-                          range: -100...100, step: 1, digits: 0)
+                          range: -100...100, step: 1, digits: 0, reset: 0)
                     .help("+ green, - magenta. Strength ASSUMED. " + (f.colorSource?.gmTint?.url ?? ""))
                 ramp([-100.0, -50, 0, 50, 100].map { Colorimetry.tinted(Colorimetry.rgb(cctK: light.cctK ?? 5600), gm: $0) })
             }
@@ -958,7 +991,7 @@ private struct LightSections: View {
             .help(note + ". Off uses the fixture default.")
         if light.cctK != nil {
             NumberRow(title: "CCT", value: Binding(get: { light.cctK ?? 5600 }, set: { light.cctK = $0 }),
-                      unit: "K", range: range, step: 100, digits: 0)
+                      unit: "K", range: range, step: 100, digits: 0, reset: min(max(5600, range.lowerBound), range.upperBound))
                 .help(note)
             ramp((0...8).map { Colorimetry.rgb(cctK: range.lowerBound + (range.upperBound - range.lowerBound) * Double($0) / 8) })
         }

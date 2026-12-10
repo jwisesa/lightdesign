@@ -11,6 +11,7 @@ final class ViewportView: MTKView, MTKViewDelegate {
     var scene3D: SceneDocument?
     var gizmos = Gizmos.all
     var interacting = false
+    var zebra = false, peaking = false
     /// Mouse input for the third eye: button 0 left, 1 right, 2 other.
     var onDown: ((CGPoint, Int, NSEvent.ModifierFlags) -> Void)?
     var onDrag: ((CGSize, CGPoint, NSEvent.ModifierFlags) -> Void)?
@@ -72,7 +73,10 @@ final class ViewportView: MTKView, MTKViewDelegate {
     override func scrollWheel(with event: NSEvent) {
         guard let onScroll else { return super.scrollWheel(with: event) }
         guard event.momentumPhase.isEmpty else { return }   // no drift after the fingers lift
-        onScroll(CGSize(width: event.scrollingDeltaX, height: event.scrollingDeltaY), event.hasPreciseScrollingDeltas,
+        // A trackpad scroll has a gesture phase; a wheel has none, even one whose driver sends pixel deltas. ⌘ forces zoom.
+        let swipe = event.hasPreciseScrollingDeltas && !event.phase.isEmpty && !event.modifierFlags.contains(.command)
+        let lines = event.hasPreciseScrollingDeltas && !swipe ? 0.1 : 1.0
+        onScroll(CGSize(width: event.scrollingDeltaX * lines, height: event.scrollingDeltaY * lines), swipe,
                  point(event), event.modifierFlags, event.phase.isEmpty || event.phase.contains(.began))
     }
     override func magnify(with event: NSEvent) { onZoom?(event.magnification, point(event), event.phase.contains(.began)) }
@@ -95,6 +99,8 @@ final class ViewportView: MTKView, MTKViewDelegate {
             if layer.colorspace?.name as String? != name as String { layer.colorspace = CGColorSpace(name: name) }
         }
         renderer.gizmos = gizmos
+        renderer.zebraLevel = zebra && kind == .monitor ? 0.95 : 0
+        renderer.peaking = peaking && kind == .monitor
         renderer.deferBounce = interacting
         renderer.draw(scene3D, model.catalog, view: kind, into: pass, size: drawableSize, commandBuffer: buffer)
         buffer.present(drawable)
@@ -126,6 +132,7 @@ struct MetalView: NSViewRepresentable {
     /// Hidden keeps the view and its state but neither draws nor takes events.
     var hidden = false
     var loaded = 0   // changes when an imported file arrives
+    var zebra = false, peaking = false   // monitor aids
     var configure: (ViewportView) -> Void = { _ in }
 
     func makeNSView(context: Context) -> ViewportView {
@@ -145,6 +152,7 @@ struct MetalView: NSViewRepresentable {
         view.scene3D = document
         view.gizmos = gizmos
         view.interacting = interacting
+        (view.zebra, view.peaking) = (zebra, peaking)
         configure(view)
         view.isHidden = hidden
         view.needsDisplay = true

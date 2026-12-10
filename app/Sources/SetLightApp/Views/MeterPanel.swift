@@ -46,8 +46,8 @@ struct MeterPanel: View {
                 }
                 .help("Nearest marked setting; the lens and ISO range may not reach it")
             }
-            Text("ASSUMED C = 250. Direct light ignores occlusion and grip; bounce is estimated.")
-                .font(.caption2).foregroundStyle(Theme.assumed).fixedSize(horizontal: false, vertical: true)
+            if UserDefaults.standard.bool(forKey: "showSources") { Text("ASSUMED C = 250. Direct light ignores occlusion and grip; bounce is estimated.")
+                .font(.caption2).foregroundStyle(Theme.assumed).fixedSize(horizontal: false, vertical: true) }
         }
         .font(.caption)
         .controlSize(.small)

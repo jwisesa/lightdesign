@@ -124,6 +124,18 @@ public struct GripSupport: Equatable, Sendable {
 
 public extension GripInstance {
     static let armLength = 1.016
+
+    /// How far along the width axis the one C-stand holds this grip; nil on two stands or flat on the floor.
+    var armOffset: Double? { position.y > 0.15 && max(size.x, size.y) <= 1.9 ? size.x / 2 + 0.1 : nil }
+    /// What the grip swings around: the stand's head, or its own centre without a single stand.
+    var hinge: SIMD3<Double> { armOffset.map { position + basis.u * $0 } ?? position }
+
+    /// Pans about the hinge, so the stand stays where it stands.
+    mutating func turn(to yaw: Double) {
+        let pivot = hinge
+        yawDeg = yaw
+        if let d = armOffset { position = pivot - basis.u * d }
+    }
     /// The one rule for what holds a grip up (ASSUMED rigging), used by the mesh, the plan and the equipment list.
     func supports(_ c: Catalog) -> [GripSupport] {
         let u = basis.u
