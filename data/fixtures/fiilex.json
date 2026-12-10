@@ -1,0 +1,674 @@
+[
+ {
+  "id": "fiilex-q10-color",
+  "brand": "Fiilex",
+  "line": "Fiilex",
+  "model": "Q10 COLOR",
+  "kind": "fresnel",
+  "watts": 900,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 20712,
+    "distance_m": 3,
+    "modifier": "Spot with fresnel",
+    "cct": 3200,
+    "beam_deg": 11
+   },
+   {
+    "lux": 2869,
+    "distance_m": 3,
+    "modifier": "Flood with fresnel",
+    "cct": 3200,
+    "beam_deg": 65
+   },
+   {
+    "lux": 7099,
+    "distance_m": 5,
+    "modifier": "Spot with fresnel",
+    "cct": 3200,
+    "beam_deg": 11
+   },
+   {
+    "lux": 1281,
+    "distance_m": 5,
+    "modifier": "Flood with fresnel",
+    "cct": 3200,
+    "beam_deg": 65
+   },
+   {
+    "lux": 1729,
+    "distance_m": 10,
+    "modifier": "Spot with fresnel",
+    "cct": 3200,
+    "beam_deg": 11
+   },
+   {
+    "lux": 384,
+    "distance_m": 10,
+    "modifier": "Flood with fresnel",
+    "cct": 3200,
+    "beam_deg": 65
+   },
+   {
+    "lux": 23716,
+    "distance_m": 3,
+    "modifier": "Spot with fresnel",
+    "cct": 5600,
+    "beam_deg": 11
+   },
+   {
+    "lux": 3285,
+    "distance_m": 3,
+    "modifier": "Flood with fresnel",
+    "cct": 5600,
+    "beam_deg": 65
+   },
+   {
+    "lux": 8129,
+    "distance_m": 5,
+    "modifier": "Spot with fresnel",
+    "cct": 5600,
+    "beam_deg": 11
+   },
+   {
+    "lux": 1467,
+    "distance_m": 5,
+    "modifier": "Flood with fresnel",
+    "cct": 5600,
+    "beam_deg": 65
+   },
+   {
+    "lux": 1979,
+    "distance_m": 10,
+    "modifier": "Spot with fresnel",
+    "cct": 5600,
+    "beam_deg": 11
+   },
+   {
+    "lux": 440,
+    "distance_m": 10,
+    "modifier": "Flood with fresnel",
+    "cct": 5600,
+    "beam_deg": 65
+   }
+  ],
+  "size_mm": [
+   502,
+   459,
+   636
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.fiilex.com/downloads/Q10/5100066-009_DATASHEET for Q10 COLOR.pdf",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official datasheet PDF (5100066-009_DATASHEET for Q10 COLOR.pdf), photometric table read with PDFKit and cross-checked (FC x 10.76 = lux). Spot/flood rows at the printed distances, 3200K and 5600K. 900 W max AC. CRI/TLCI 95/90 typical. Size L x W x H as printed. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "fiilex-q8-color",
+  "brand": "Fiilex",
+  "line": "Fiilex",
+  "model": "Q8 COLOR LR",
+  "kind": "fresnel",
+  "watts": 320,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 80701,
+    "distance_m": 1,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 12
+   },
+   {
+    "lux": 7497,
+    "distance_m": 1,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 62
+   },
+   {
+    "lux": 8553,
+    "distance_m": 3,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 12
+   },
+   {
+    "lux": 861,
+    "distance_m": 3,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 62
+   },
+   {
+    "lux": 3078,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 12
+   },
+   {
+    "lux": 331,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 62
+   },
+   {
+    "lux": 84341,
+    "distance_m": 1,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 12
+   },
+   {
+    "lux": 7835,
+    "distance_m": 1,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 62
+   },
+   {
+    "lux": 8939,
+    "distance_m": 3,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 12
+   },
+   {
+    "lux": 900,
+    "distance_m": 3,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 62
+   },
+   {
+    "lux": 3217,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 12
+   },
+   {
+    "lux": 346,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 62
+   }
+  ],
+  "size_mm": [
+   347,
+   323,
+   499
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.fiilex.com/downloads/Q8_CL/5100066-008_A4_DATASHEET for Q8 COLOR-LR.pdf",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official datasheet PDF (5100066-008_A4_DATASHEET for Q8 COLOR-LR.pdf), photometric table read with PDFKit and cross-checked (FC x 10.76 = lux). Spot/flood rows at the printed distances, 3200K and 5600K. 320 W max AC. CRI/TLCI 95/90 typical. Size L x W x H as printed. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "fiilex-q6-color",
+  "brand": "Fiilex",
+  "line": "Fiilex",
+  "model": "Q6 COLOR",
+  "kind": "fresnel",
+  "watts": 175,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 19013,
+    "distance_m": 2,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 11
+   },
+   {
+    "lux": 2931,
+    "distance_m": 2,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 47
+   },
+   {
+    "lux": 8551,
+    "distance_m": 3,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 11
+   },
+   {
+    "lux": 1346,
+    "distance_m": 3,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 47
+   },
+   {
+    "lux": 3103,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 11
+   },
+   {
+    "lux": 500,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 47
+   },
+   {
+    "lux": 19965,
+    "distance_m": 2,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 11
+   },
+   {
+    "lux": 3016,
+    "distance_m": 2,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 47
+   },
+   {
+    "lux": 8904,
+    "distance_m": 3,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 11
+   },
+   {
+    "lux": 1385,
+    "distance_m": 3,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 47
+   },
+   {
+    "lux": 3231,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 11
+   },
+   {
+    "lux": 514,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 47
+   }
+  ],
+  "size_mm": [
+   197,
+   283,
+   397
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.fiilex.com/downloads/Q6_CL/DATASHEET for Q6 COLOR.pdf",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official datasheet PDF (DATASHEET for Q6 COLOR.pdf), photometric table read with PDFKit and cross-checked (FC x 10.76 = lux). Spot/flood rows at the printed distances, 3200K and 5600K. 175 W max AC. CRI/TLCI 95/90 typical. Size L x W x H as printed. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "fiilex-q5-color",
+  "brand": "Fiilex",
+  "line": "Fiilex",
+  "model": "Q5 COLOR",
+  "kind": "fresnel",
+  "watts": 175,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 45140,
+    "distance_m": 1,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 12
+   },
+   {
+    "lux": 5549,
+    "distance_m": 1,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 55
+   },
+   {
+    "lux": 4062,
+    "distance_m": 3,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 12
+   },
+   {
+    "lux": 499,
+    "distance_m": 3,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 55
+   },
+   {
+    "lux": 1806,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 12
+   },
+   {
+    "lux": 222,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 55
+   },
+   {
+    "lux": 49918,
+    "distance_m": 1,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 12
+   },
+   {
+    "lux": 6128,
+    "distance_m": 1,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 4493,
+    "distance_m": 3,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 12
+   },
+   {
+    "lux": 552,
+    "distance_m": 3,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 55
+   },
+   {
+    "lux": 1997,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 12
+   },
+   {
+    "lux": 245,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 55
+   }
+  ],
+  "size_mm": [
+   197,
+   283,
+   397
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.fiilex.com/downloads/Q5/5100066-001_A7_DATASHEET for Q5 COLOR.pdf",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official datasheet PDF (5100066-001_A7_DATASHEET for Q5 COLOR.pdf), photometric table read with PDFKit and cross-checked (FC x 10.76 = lux). Spot/flood rows at the printed distances, 3200K and 5600K. 175 W max AC. CRI/TLCI 95/90 typical. Size L x W x H as printed. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "fiilex-q3-color",
+  "brand": "Fiilex",
+  "line": "Fiilex",
+  "model": "Q3 COLOR LR",
+  "kind": "fresnel",
+  "watts": 90,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 8371,
+    "distance_m": 2,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 1619,
+    "distance_m": 2,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
+    "lux": 3621,
+    "distance_m": 3,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 705,
+    "distance_m": 3,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
+    "lux": 670,
+    "distance_m": 7,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": 15
+   },
+   {
+    "lux": 145,
+    "distance_m": 7,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": 45
+   },
+   {
+    "lux": 8312,
+    "distance_m": 2,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 1599,
+    "distance_m": 2,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 3770,
+    "distance_m": 3,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 739,
+    "distance_m": 3,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 45
+   },
+   {
+    "lux": 697,
+    "distance_m": 7,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": 15
+   },
+   {
+    "lux": 149,
+    "distance_m": 7,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": 45
+   }
+  ],
+  "size_mm": [
+   144,
+   174,
+   230
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.fiilex.com/downloads/Q3_CL/DATASHEET for Q3 COLOR-LR.pdf",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official datasheet PDF (DATASHEET for Q3 COLOR-LR.pdf), photometric table read with PDFKit and cross-checked (FC x 10.76 = lux). Spot/flood rows at the printed distances, 3200K and 5600K. 90 W max AC. CRI/TLCI 95/90 typical. Size L x W x H as printed. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "fiilex-p3-color",
+  "brand": "Fiilex",
+  "line": "Fiilex",
+  "model": "P3 COLOR",
+  "kind": "fresnel",
+  "watts": 90,
+  "cct": [
+   2000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 9179,
+    "distance_m": 1,
+    "modifier": "Spot with 20 deg fresnel",
+    "cct": 3200,
+    "beam_deg": 20
+   },
+   {
+    "lux": 2697,
+    "distance_m": 1,
+    "modifier": "Bare",
+    "cct": 3200,
+    "beam_deg": 58
+   },
+   {
+    "lux": 1005,
+    "distance_m": 3,
+    "modifier": "Spot with 20 deg fresnel",
+    "cct": 3200,
+    "beam_deg": 20
+   },
+   {
+    "lux": 354,
+    "distance_m": 3,
+    "modifier": "Bare",
+    "cct": 3200,
+    "beam_deg": 58
+   },
+   {
+    "lux": 363,
+    "distance_m": 5,
+    "modifier": "Spot with 20 deg fresnel",
+    "cct": 3200,
+    "beam_deg": 20
+   },
+   {
+    "lux": 153,
+    "distance_m": 5,
+    "modifier": "Bare",
+    "cct": 3200,
+    "beam_deg": 58
+   },
+   {
+    "lux": 9484,
+    "distance_m": 1,
+    "modifier": "Spot with 20 deg fresnel",
+    "cct": 5600,
+    "beam_deg": 20
+   },
+   {
+    "lux": 2787,
+    "distance_m": 1,
+    "modifier": "Bare",
+    "cct": 5600,
+    "beam_deg": 58
+   },
+   {
+    "lux": 1039,
+    "distance_m": 3,
+    "modifier": "Spot with 20 deg fresnel",
+    "cct": 5600,
+    "beam_deg": 20
+   },
+   {
+    "lux": 366,
+    "distance_m": 3,
+    "modifier": "Bare",
+    "cct": 5600,
+    "beam_deg": 58
+   },
+   {
+    "lux": 375,
+    "distance_m": 5,
+    "modifier": "Spot with 20 deg fresnel",
+    "cct": 5600,
+    "beam_deg": 20
+   },
+   {
+    "lux": 158,
+    "distance_m": 5,
+    "modifier": "Bare",
+    "cct": 5600,
+    "beam_deg": 58
+   }
+  ],
+  "size_mm": [
+   122,
+   152,
+   206
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.fiilex.com/downloads/P3/5100066-005_A5_DATASHEET for P3 COLOR.pdf",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official datasheet PDF (5100066-005_A5_DATASHEET for P3 COLOR.pdf), photometric table read with PDFKit and cross-checked (FC x 10.76 = lux). Spot/flood rows at the printed distances, 3200K and 5600K. 90 W max AC. CRI/TLCI 95/90 typical. Size L x W x H as printed. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ }
+]

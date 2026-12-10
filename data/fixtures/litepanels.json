@@ -1,0 +1,665 @@
+[
+ {
+  "id": "litepanels-gemini-1x1-soft",
+  "brand": "Litepanels",
+  "line": "Gemini",
+  "model": "Gemini 1x1 Soft",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   2700,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 614,
+    "distance_m": 3,
+    "modifier": "Daylight",
+    "cct": 5600,
+    "beam_deg": 95
+   },
+   {
+    "lux": 557,
+    "distance_m": 3,
+    "modifier": "Tungsten",
+    "cct": 3200,
+    "beam_deg": 95
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/en/products/gemini-1x1/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official page: 'Lux at 10ft/3m: 614 (Daylight), 557 (Tungsten)', beam 95 deg, field 157 deg, CRI 97, TLCI 94, 5.3 kg. 'Daylight' stored as 5600K and 'Tungsten' as 3200K (the 2x1 Hard page states these). Watts not printed (null). DATASHEET.",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.litepanels.com/en/products/gemini-1x1/",
+    "accessed": "2026-12-10"
+   }
+  }
+ },
+ {
+  "id": "litepanels-gemini-1x1-hard",
+  "brand": "Litepanels",
+  "line": "Gemini",
+  "model": "Gemini 1x1 Hard",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   2700,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 3023,
+    "distance_m": 3,
+    "modifier": "Daylight",
+    "cct": 5600,
+    "beam_deg": 46
+   },
+   {
+    "lux": 2455,
+    "distance_m": 3,
+    "modifier": "Tungsten",
+    "cct": 3200,
+    "beam_deg": 46
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/en/products/gemini-1x1-hard/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Lux at 10ft/3m: 3023 (Daylight), 2455 (Tungsten) from the Gemini series overview page (https://www.litepanels.com/en/products/gemini/); the product page says 'over 3000 lux'. Beam 46 deg, CRI/TLCI 98, 6 kg. Daylight/Tungsten stored as 5600K/3200K. Watts not printed (null). DATASHEET.",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.litepanels.com/en/products/gemini-1x1-hard/",
+    "accessed": "2026-12-10"
+   }
+  }
+ },
+ {
+  "id": "litepanels-gemini-2x1-soft",
+  "brand": "Litepanels",
+  "line": "Gemini",
+  "model": "Gemini 2x1 Soft",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   2700,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 1079,
+    "distance_m": 3,
+    "modifier": "Daylight",
+    "cct": 5600,
+    "beam_deg": 93
+   },
+   {
+    "lux": 906,
+    "distance_m": 3,
+    "modifier": "Tungsten",
+    "cct": 3200,
+    "beam_deg": 93
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/en/products/gemini-2x1-soft/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Lux at 10ft/3m: 1079 (Daylight), 906 (Tungsten), beam 93 deg, field 156 deg, CRI 99, TLCI 99, 10.1 kg. Daylight/Tungsten stored as 5600K/3200K. Watts not printed (null). DATASHEET.",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.litepanels.com/en/products/gemini-2x1-soft/",
+    "accessed": "2026-12-10"
+   }
+  }
+ },
+ {
+  "id": "litepanels-gemini-2x1-hard",
+  "brand": "Litepanels",
+  "line": "Gemini",
+  "model": "Gemini 2x1 Hard",
+  "kind": "panel",
+  "watts": 500,
+  "cct": [
+   2700,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 23000,
+    "distance_m": 3,
+    "modifier": "No diffuser",
+    "cct": 5600,
+    "beam_deg": 20
+   },
+   {
+    "lux": 2800,
+    "distance_m": 3,
+    "modifier": "Domed diffuser",
+    "cct": 5600,
+    "beam_deg": 100
+   },
+   {
+    "lux": 20000,
+    "distance_m": 3,
+    "modifier": "No diffuser",
+    "cct": 3200,
+    "beam_deg": 20
+   },
+   {
+    "lux": 2300,
+    "distance_m": 3,
+    "modifier": "Domed diffuser",
+    "cct": 3200,
+    "beam_deg": 100
+   }
+  ],
+  "size_mm": [
+   634,
+   320,
+   176
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/en/products/gemini-2x1-hard/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Spec table, lux at 10ft/3m: Daylight 5600K 23.000 no diffuser / 2.800 domed; Tungsten 3200K 20.000 / 2.300 (dot as thousands separator). Beam 20 deg, domed diffuser printed as >100 deg (stored 100). 500 W nominal. Size 634 x 320 x 176 mm (page lists width 634, height 320, depth 176). DATASHEET.",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://www.litepanels.com/en/products/gemini-2x1-hard/",
+    "accessed": "2026-12-10"
+   }
+  }
+ },
+ {
+  "id": "litepanels-astra-ip-half",
+  "brand": "Litepanels",
+  "line": "Astra IP",
+  "model": "Astra IP Half",
+  "kind": "panel",
+  "watts": 63,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 1500,
+    "distance_m": 3,
+    "modifier": "No diffuser",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 1400,
+    "distance_m": 3,
+    "modifier": "No diffuser",
+    "cct": 3200,
+    "beam_deg": 30
+   }
+  ],
+  "size_mm": [
+   432,
+   308,
+   106
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/wp-content/uploads/2024/04/LP-AstraIP-Onesheet-2024.pdf",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official one-sheet (PDF read with PDFKit): lux at 10ft/3m no diffuser 1500 at 5600K, 1400 at 3200K, beam 30 deg, nominal power 63 W, 3.1 kg incl. yoke. Size is the one-sheet 'dimensions with yoke' (W x H x D, 43.2x30.8x10.6 cm style). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "litepanels-astra-ip-1x1",
+  "brand": "Litepanels",
+  "line": "Astra IP",
+  "model": "Astra IP 1x1",
+  "kind": "panel",
+  "watts": 125,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 3000,
+    "distance_m": 3,
+    "modifier": "No diffuser",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 2800,
+    "distance_m": 3,
+    "modifier": "No diffuser",
+    "cct": 3200,
+    "beam_deg": 30
+   }
+  ],
+  "size_mm": [
+   431,
+   427,
+   108
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/wp-content/uploads/2024/04/LP-AstraIP-Onesheet-2024.pdf",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official one-sheet (PDF read with PDFKit): lux at 10ft/3m no diffuser 3000 at 5600K, 2800 at 3200K, beam 30 deg, nominal power 125 W, 4.4 kg incl. yoke. Size is the one-sheet 'dimensions with yoke' (W x H x D, 43.2x30.8x10.6 cm style). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "litepanels-astra-ip-2x1",
+  "brand": "Litepanels",
+  "line": "Astra IP",
+  "model": "Astra IP 2x1",
+  "kind": "panel",
+  "watts": 250,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 5500,
+    "distance_m": 3,
+    "modifier": "No diffuser",
+    "cct": 5600,
+    "beam_deg": 30
+   },
+   {
+    "lux": 5200,
+    "distance_m": 3,
+    "modifier": "No diffuser",
+    "cct": 3200,
+    "beam_deg": 30
+   }
+  ],
+  "size_mm": [
+   687,
+   426,
+   123
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/wp-content/uploads/2024/04/LP-AstraIP-Onesheet-2024.pdf",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official one-sheet (PDF read with PDFKit): lux at 10ft/3m no diffuser 5500 at 5600K, 5200 at 3200K, beam 30 deg, nominal power 250 W, 7.8 kg incl. yoke. Size is the one-sheet 'dimensions with yoke' (W x H x D, 43.2x30.8x10.6 cm style). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "litepanels-studio-x2",
+  "brand": "Litepanels",
+  "line": "Studio X",
+  "model": "Studio X2 Bi-Color",
+  "kind": "fresnel",
+  "watts": 60,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 828,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 142,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 731,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 126,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/en/products/studio-x-led-fresnels/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official overview table (lux at 5 m): daylight spot 828, flood 142; tungsten spot 731, flood 126. 60 W power consumption, CRI/TLCI 97. Daylight/tungsten stored as 5600K/3200K as the page labels them; spot/flood angles not printed (null). CCT range 2700-6500K from the page text. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "litepanels-studio-x3",
+  "brand": "Litepanels",
+  "line": "Studio X",
+  "model": "Studio X3 Bi-Color",
+  "kind": "fresnel",
+  "watts": 100,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 1886,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 237,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 1602,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 205,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/en/products/studio-x-led-fresnels/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official overview table (lux at 5 m): daylight spot 1886, flood 237; tungsten spot 1602, flood 205. 100 W power consumption, CRI/TLCI 97. Daylight/tungsten stored as 5600K/3200K as the page labels them; spot/flood angles not printed (null). CCT range 2700-6500K from the page text. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "litepanels-studio-x4",
+  "brand": "Litepanels",
+  "line": "Studio X",
+  "model": "Studio X4 Bi-Color",
+  "kind": "fresnel",
+  "watts": 150,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 3107,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 518,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 2599,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 443,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/en/products/studio-x-led-fresnels/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official overview table (lux at 5 m): daylight spot 3107, flood 518; tungsten spot 2599, flood 443. 150 W power consumption, CRI/TLCI 97. Daylight/tungsten stored as 5600K/3200K as the page labels them; spot/flood angles not printed (null). CCT range 2700-6500K from the page text. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "litepanels-studio-x5",
+  "brand": "Litepanels",
+  "line": "Studio X",
+  "model": "Studio X5 Bi-Color",
+  "kind": "fresnel",
+  "watts": 200,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 4213,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 708,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 3533,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 608,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/en/products/studio-x-led-fresnels/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official overview table (lux at 5 m): daylight spot 4213, flood 708; tungsten spot 3533, flood 608. 200 W power consumption, CRI/TLCI 97. Daylight/tungsten stored as 5600K/3200K as the page labels them; spot/flood angles not printed (null). CCT range 2700-6500K from the page text. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "litepanels-studio-x6",
+  "brand": "Litepanels",
+  "line": "Studio X",
+  "model": "Studio X6 Bi-Color",
+  "kind": "fresnel",
+  "watts": 300,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 8064,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 626,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 6228,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 515,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/en/products/studio-x-led-fresnels/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official overview table (lux at 5 m): daylight spot 8064, flood 626; tungsten spot 6228, flood 515. 300 W power consumption, CRI/TLCI 97. Daylight/tungsten stored as 5600K/3200K as the page labels them; spot/flood angles not printed (null). CCT range 2700-6500K from the page text. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "litepanels-studio-x7",
+  "brand": "Litepanels",
+  "line": "Studio X",
+  "model": "Studio X7 Bi-Color",
+  "kind": "fresnel",
+  "watts": 360,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 10122,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 756,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 5600,
+    "beam_deg": null
+   },
+   {
+    "lux": 8201,
+    "distance_m": 5,
+    "modifier": "Spot",
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 617,
+    "distance_m": 5,
+    "modifier": "Flood",
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/en/products/studio-x-led-fresnels/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official overview table (lux at 5 m): daylight spot 10122, flood 756; tungsten spot 8201, flood 617. 360 W power consumption, CRI/TLCI 97. Daylight/tungsten stored as 5600K/3200K as the page labels them; spot/flood angles not printed (null). CCT range 2700-6500K from the page text. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "litepanels-lykos-plus",
+  "brand": "Litepanels",
+  "line": "Lykos",
+  "model": "Lykos+",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   3200,
+   5600
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 2000,
+    "distance_m": 1,
+    "modifier": "Lower bound",
+    "cct": 5600,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.litepanels.com/en/products/lykosplus/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Page: 'over 2,000 lux at 3ft/1m at 5600K' - a lower bound, stored as 2000 (not a measurement). CCT 3200-5600K, CRI/TLCI 96, 0.5 kg. Watts not printed (null). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ }
+]

@@ -427,3 +427,12 @@ tools_scripts/fix_lee_checks2.py. Page text only, nothing stored: leefilters.com
 # Fixtures batch 3: Astera AX line, Rotolight Titan X1 (2026-12-10)
 
 tools_scripts/add_fixtures_batch3.py. Page text only, nothing stored: astera-led.com/products/{ax1-pixeltube,ax2-pixelbar,ax3-lightdrop,ax5-triplepar,ax7-spotlite,ax9-powerpar,ax10-spotmax}/specs/ (lux at 1 m or 2 m exactly as printed; AX3/AX5/AX7/AX10 only at 2 m, stored at 2 m), rotolight.com/pages/titanx1 (no numbers; added hidden, photometry empty). Not read: Titan X1 "Full Tech Specs" PDF is a dropbox.com link (not downloaded). Not found: astera-led.com slugs ax1, ax3, ax5, ax10 (404; correct slugs above), rotolight.com/pages/anova (404). Not attempted: kinoflo.com (403 known), aputure.com (429 known), so Kino Flo Select/Mini Flo stay absent. No other brands checked.
+
+# Batch 4: Creamsource, Litepanels, Fiilex, Lupo, Zhiyun (2026-12-10)
+
+tools_scripts/add_fixtures_batch4.py. PDFs were kept only in the session scratchpad (not in the repo), text read with PDFKit (line positions for tables):
+- https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (19.5 MB, "Lupo Datasheet.pdf", linked from lupo.it/en/download/lights-datasheet): per-model lux at 1-5 m for 3200/5600/6500K. lupolux.com returns 403 (not retried).
+- https://www.litepanels.com/wp-content/uploads/2024/04/LP-AstraIP-Onesheet-2024.pdf (3.4 MB): Astra IP Half/1x1/2x1. The photometrics PDF LP_Astra-IP_Photometrics_Visual.pdf (205 KB) was read but not used.
+- https://www.fiilex.com/downloads/<model>/ datasheets (Q10 2.0 MB, Q8, Q6, Q5, Q3, P3 about 1 MB each): spot/flood photometric tables. K40 (44 MB), K10, Matrix, G3/G6/G9 were downloaded and not used (lens-tube or fresnel-option tables not cleanly mappable).
+- Page text only: creamsource.com product pages (C3, Vortex2/4/8/24, Micro, SpaceX), litepanels.com Gemini and Studio X pages, zhiyun-tech.com product details 1077 (X100), 1099 (X200), 1121 (M40 SE), 1132 (M60 Ultra).
+- Not usable: quasarscience.com product pages (rate limited, not retried), chroma-q.com (pages hold no spec figures, no datasheet link), intellytech/Digital Sputnik/Cineo/Lightbridge (site not reachable or not the lighting maker), kinoflo.com 403 and aputure.com 429 (blocked, not retried). Nanlux/Nanlite and ARRI were already complete for the named models (S30/S120/S360-C, L5/L7-C Plus, Orbiter present); nothing added.

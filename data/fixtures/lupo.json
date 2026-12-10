@@ -1,0 +1,2350 @@
+[
+ {
+  "id": "lupo-hyperpanelpro-30-dual-color-soft",
+  "brand": "Lupo",
+  "line": "HyperpanelPRO",
+  "model": "HyperpanelPRO 30 Dual Color Soft",
+  "kind": "panel",
+  "watts": 280,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 11000,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 11800,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 2800,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 3000,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1280,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1400,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 780,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 840,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 520,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 550,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   350.0,
+   353.0,
+   117.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/hyperpanelpro-30-dual-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 500). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 280 W, light beam 120 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-hyperpanelpro-30-dual-color-hard",
+  "brand": "Lupo",
+  "line": "HyperpanelPRO",
+  "model": "HyperpanelPRO 30 Dual Color Hard",
+  "kind": "panel",
+  "watts": 280,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 95000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 98000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 24000,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 25500,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 10500,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 11000,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 5800,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 6300,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 4000,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 4100,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   350.0,
+   353.0,
+   117.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/hyperpanelpro-30-dual-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 501). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 280 W, light beam 40 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-ultrapanelpro-30-dual-color-hard",
+  "brand": "Lupo",
+  "line": "UltrapanelPRO",
+  "model": "UltrapanelPRO 30 Dual Color Hard",
+  "kind": "panel",
+  "watts": 220,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 65000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 72000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 17500,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 19400,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 7900,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 8600,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 4550,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 4900,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 3000,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 3200,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   350.0,
+   353.0,
+   117.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/ultrapanelpro-30-dual-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 800). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 220 W, light beam 40 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-ultrapanelpro-30-dual-color-soft",
+  "brand": "Lupo",
+  "line": "UltrapanelPRO",
+  "model": "UltrapanelPRO 30 Dual Color Soft",
+  "kind": "panel",
+  "watts": 220,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 7800,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 8350,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 2000,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 2050,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 940,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1000,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 590,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 620,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 380,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 400,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   350.0,
+   353.0,
+   117.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/ultrapanelpro-30-dual-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 810). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 220 W, light beam 120 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-ultrapanelpro-30-full-color-hard",
+  "brand": "Lupo",
+  "line": "UltrapanelPRO",
+  "model": "UltrapanelPRO 30 Full Color Hard",
+  "kind": "panel",
+  "watts": 220,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 60000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 61000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 15800,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 16100,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 6900,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 7000,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 3850,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 3900,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 2500,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 2550,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   350.0,
+   353.0,
+   117.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/ultrapanelpro-30-full-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 817). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 220 W, light beam 40 deg, CCT 2800-10000K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-ultrapanelpro-30-full-color-soft",
+  "brand": "Lupo",
+  "line": "UltrapanelPRO",
+  "model": "UltrapanelPRO 30 Full Color Soft",
+  "kind": "panel",
+  "watts": 220,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 6250,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 6300,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1430,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1550,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 700,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 740,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 420,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 450,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 280,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 290,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   350.0,
+   353.0,
+   117.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/ultrapanelpro-30-full-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 815). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 220 W, light beam 120 deg, CCT 2800-10000K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-superpanelpro-30-dual-color-hard",
+  "brand": "Lupo",
+  "line": "SuperpanelPRO",
+  "model": "SuperpanelPRO 30 Dual Color Hard",
+  "kind": "panel",
+  "watts": 220,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 31000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 36000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 8800,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 9850,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 4050,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 4300,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 2300,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 2450,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1550,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1650,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   350.0,
+   353.0,
+   117.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/superpanelpro-30-dual-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 400). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 220 W, light beam 40 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-superpanelpro-30-dual-color-soft",
+  "brand": "Lupo",
+  "line": "SuperpanelPRO",
+  "model": "SuperpanelPRO 30 Dual Color Soft",
+  "kind": "panel",
+  "watts": 220,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 4150,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 4200,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1080,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1180,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 530,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 560,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 300,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 340,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 195,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 230,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/superpanelpro-30-dual-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 410). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 220 W, light beam 120 deg, CCT 2800-6500K. Size mm as printed. Depth printed as 177 on this page but 117 on its sibling pages, so size is left null. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-superpanelpro-30-full-color-hard",
+  "brand": "Lupo",
+  "line": "SuperpanelPRO",
+  "model": "SuperpanelPRO 30 Full Color Hard",
+  "kind": "panel",
+  "watts": 220,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 27500,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 29000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 7250,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 7400,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 3100,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 3250,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1700,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1800,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1150,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1200,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   350.0,
+   353.0,
+   117.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/superpanelpro-30-full-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 418). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 220 W, light beam 40 deg, CCT 2800-10000K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-superpanelpro-30-full-color-soft",
+  "brand": "Lupo",
+  "line": "SuperpanelPRO",
+  "model": "SuperpanelPRO 30 Full Color Soft",
+  "kind": "panel",
+  "watts": 220,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 3250,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 3650,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 820,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 880,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 400,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 420,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 235,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 250,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 155,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 160,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   350.0,
+   353.0,
+   117.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/superpanelpro-30-full-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 415). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 220 W, light beam 120 deg, CCT 2800-10000K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-hyperpanelpro-60-dual-color-soft",
+  "brand": "Lupo",
+  "line": "HyperpanelPRO",
+  "model": "HyperpanelPRO 60 Dual Color Soft",
+  "kind": "panel",
+  "watts": 560,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 22000,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 23600,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 5600,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 6000,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 2560,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 2800,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1560,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1680,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1040,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1100,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   691.0,
+   465.0,
+   121.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/hyperpanelpro-60-dual-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 502). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 560 W, light beam 120 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-hyperpanelpro-60-dual-color-hard",
+  "brand": "Lupo",
+  "line": "HyperpanelPRO",
+  "model": "HyperpanelPRO 60 Dual Color Hard",
+  "kind": "panel",
+  "watts": 560,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 190000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 196000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 48000,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 51000,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 21000,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 22000,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 11600,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 12600,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 8000,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 8200,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   691.0,
+   465.0,
+   121.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/hyperpanelpro-60-dual-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 503). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 560 W, light beam 40 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-ultrapanelpro-60-dual-color-hard",
+  "brand": "Lupo",
+  "line": "UltrapanelPRO",
+  "model": "UltrapanelPRO 60 Dual Color Hard",
+  "kind": "panel",
+  "watts": 440,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 130000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 143000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 35000,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 39000,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 15800,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 17200,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 9400,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 9800,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 6000,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 6400,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   691.0,
+   465.0,
+   121.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/ultrapanelpro-60-dual-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 804). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 440 W, light beam 40 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-ultrapanelpro-60-dual-color-soft",
+  "brand": "Lupo",
+  "line": "UltrapanelPRO",
+  "model": "UltrapanelPRO 60 Dual Color Soft",
+  "kind": "panel",
+  "watts": 440,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 15100,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 16600,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 4050,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 4280,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1950,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 2080,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1180,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1290,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 800,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 840,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   691.0,
+   465.0,
+   121.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/ultrapanelpro-60-dual-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 814). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 440 W, light beam 120 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-ultrapanelpro-60-full-color-hard",
+  "brand": "Lupo",
+  "line": "UltrapanelPRO",
+  "model": "UltrapanelPRO 60 Full Color Hard",
+  "kind": "panel",
+  "watts": 440,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 120000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 122000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 31600,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 32200,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 13800,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 14000,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 7700,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 7800,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 5000,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 5100,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   691.0,
+   465.0,
+   121.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/ultrapanelpro-60-full-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 818). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 440 W, light beam 40 deg, CCT 2800-10000K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-ultrapanelpro-60-full-color-soft",
+  "brand": "Lupo",
+  "line": "UltrapanelPRO",
+  "model": "UltrapanelPRO 60 Full Color Soft",
+  "kind": "panel",
+  "watts": 440,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 12500,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 12600,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 2860,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 3100,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1400,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1480,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 840,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 900,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 560,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 580,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   691.0,
+   465.0,
+   121.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/ultrapanelpro-60-full-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 816). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 440 W, light beam 120 deg, CCT 2800-10000K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-superpanelpro-60-dual-color-hard",
+  "brand": "Lupo",
+  "line": "SuperpanelPRO",
+  "model": "SuperpanelPRO 60 Dual Color Hard",
+  "kind": "panel",
+  "watts": 440,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 65000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 73000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 19000,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 21000,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 8250,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 9500,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 4980,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 5150,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 3100,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 3700,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   691.0,
+   465.0,
+   121.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/superpanelpro-60-dual-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 404). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 440 W, light beam 40 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-superpanelpro-60-dual-color-soft",
+  "brand": "Lupo",
+  "line": "SuperpanelPRO",
+  "model": "SuperpanelPRO 60 Dual Color Soft",
+  "kind": "panel",
+  "watts": 440,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 8300,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 8400,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 2160,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 2360,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1060,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1120,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 600,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 680,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 390,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 460,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   691.0,
+   465.0,
+   121.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/superpanelpro-60-dual-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 414). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 440 W, light beam 120 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-superpanelpro-60-full-color-hard",
+  "brand": "Lupo",
+  "line": "SuperpanelPRO",
+  "model": "SuperpanelPRO 60 Full Color Hard",
+  "kind": "panel",
+  "watts": 440,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 55000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 58000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 14500,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 14800,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 6200,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 6500,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 3500,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 3600,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 2300,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 2400,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   691.0,
+   465.0,
+   121.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/superpanelpro-60-full-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 419). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 440 W, light beam 40 deg, CCT 2800-10000K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-superpanelpro-60-full-color-soft",
+  "brand": "Lupo",
+  "line": "SuperpanelPRO",
+  "model": "SuperpanelPRO 60 Full Color Soft",
+  "kind": "panel",
+  "watts": 440,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 6500,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 7300,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1640,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1760,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 800,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 840,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 470,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 500,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 310,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 320,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   691.0,
+   465.0,
+   121.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/superpanelpro-60-full-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 416). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 440 W, light beam 120 deg, CCT 2800-10000K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-actionpanelpro-dual-color-hard",
+  "brand": "Lupo",
+  "line": "ActionpanelPRO",
+  "model": "ActionpanelPRO Dual Color Hard",
+  "kind": "panel",
+  "watts": 60,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 18000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 19000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 4000,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 4250,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1700,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1850,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 950,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1050,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 610,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 660,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   261.0,
+   261.0,
+   125.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/actionpanelpro-dual-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 600). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 60 W, light beam 40 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-actionpanelpro-dual-color-soft",
+  "brand": "Lupo",
+  "line": "ActionpanelPRO",
+  "model": "ActionpanelPRO Dual Color Soft",
+  "kind": "panel",
+  "watts": 60,
+  "cct": [
+   2800,
+   6500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 1300,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1360,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 300,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 330,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 140,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 155,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 85,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 90,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 57,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 60,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   261.0,
+   261.0,
+   125.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/actionpanelpro-dual-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 603). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 60 W, light beam 120 deg, CCT 2800-6500K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-actionpanelpro-full-color-hard",
+  "brand": "Lupo",
+  "line": "ActionpanelPRO",
+  "model": "ActionpanelPRO Full Color Hard",
+  "kind": "panel",
+  "watts": 60,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 18000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 19000,
+    "distance_m": 1,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 4000,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 4250,
+    "distance_m": 2,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1700,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1850,
+    "distance_m": 3,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 950,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 1050,
+    "distance_m": 4,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   },
+   {
+    "lux": 610,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 3200,
+    "beam_deg": 40
+   },
+   {
+    "lux": 660,
+    "distance_m": 5,
+    "modifier": "Hard",
+    "cct": 5600,
+    "beam_deg": 40
+   }
+  ],
+  "size_mm": [
+   261.0,
+   261.0,
+   125.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/actionpanelpro-full-color-hard",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 602). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 60 W, light beam 40 deg, CCT 2800-10000K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "lupo-actionpanelpro-full-color-soft",
+  "brand": "Lupo",
+  "line": "ActionpanelPRO",
+  "model": "ActionpanelPRO Full Color Soft",
+  "kind": "panel",
+  "watts": 60,
+  "cct": [
+   2800,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 1300,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 1360,
+    "distance_m": 1,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 300,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 330,
+    "distance_m": 2,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 140,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 155,
+    "distance_m": 3,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 85,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 90,
+    "distance_m": 4,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   },
+   {
+    "lux": 57,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 3200,
+    "beam_deg": 120
+   },
+   {
+    "lux": 60,
+    "distance_m": 5,
+    "modifier": "Soft",
+    "cct": 5600,
+    "beam_deg": 120
+   }
+  ],
+  "size_mm": [
+   261.0,
+   261.0,
+   125.0
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.lupo.it/en/video/actionpanelpro-full-color-soft",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official Lupo datasheet (Cod 604). Lux at 1-5 m for 3200K and 5600K (6500K column not stored); column order 6500/5600/3200 read from the table header. 60 W, light beam 120 deg, CCT 2800-10000K. Size mm as printed. Datasheet: https://www.lupo.it/download-file?id=1YCE_6_zawGPz8uHAJMBLiQbTUgOOLWvm (read with PDFKit). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ }
+]

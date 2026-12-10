@@ -1,0 +1,201 @@
+[
+ {
+  "id": "zhiyun-molus-x100",
+  "brand": "Zhiyun",
+  "line": "MOLUS",
+  "model": "MOLUS X100",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 3413,
+    "distance_m": 1,
+    "modifier": "No modifier",
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   144.5,
+   94,
+   36.1
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.zhiyun-tech.com/en/product/detail/1077",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. Max illuminance 3413 lux at 1 m, 5500K, 100%, without modifiers. 385 g. Watts not printed (null). Peak illuminance only, no beam angle printed (null). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "zhiyun-molus-x100-rgb",
+  "brand": "Zhiyun",
+  "line": "MOLUS",
+  "model": "MOLUS X100 RGB",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   2500,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 3110,
+    "distance_m": 1,
+    "modifier": "No modifier",
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   144.5,
+   94,
+   36.1
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.zhiyun-tech.com/en/product/detail/1077",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. Max illuminance 3110 lux at 1 m, 5500K, 100%, without modifiers. 384 g. Watts not printed (null). Peak illuminance only, no beam angle printed (null). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "zhiyun-molus-x200",
+  "brand": "Zhiyun",
+  "line": "MOLUS",
+  "model": "MOLUS X200",
+  "kind": "cob",
+  "watts": 200,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": false,
+  "photometry": [
+   {
+    "lux": 19000,
+    "distance_m": 1,
+    "modifier": "Lens reflector",
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   165,
+   115,
+   82
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.zhiyun-tech.com/en/product/detail/1099",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. 19000 lux at 1 m, 5500K, 100% with the lens reflector ('200W high-power output' in the intro). 800 g. Size printed as 165*115*82 mm. Peak illuminance only, no beam angle printed (null). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "zhiyun-molus-x200-rgb",
+  "brand": "Zhiyun",
+  "line": "MOLUS",
+  "model": "MOLUS X200 RGB",
+  "kind": "cob",
+  "watts": 200,
+  "cct": [
+   2500,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 13400,
+    "distance_m": 1,
+    "modifier": "Lens reflector",
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   165,
+   115,
+   82
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.zhiyun-tech.com/en/product/detail/1099",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. 13400 lux at 1 m, 5500K, 100% with the lens reflector. 830 g. Size printed as 165*115*82 mm. Peak illuminance only, no beam angle printed (null). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "zhiyun-fiveray-m40-se",
+  "brand": "Zhiyun",
+  "line": "FIVERAY",
+  "model": "FIVERAY M40 SE",
+  "kind": "cob",
+  "watts": null,
+  "cct": [
+   2700,
+   8500
+  ],
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 17100,
+    "distance_m": 0.5,
+    "modifier": "Bare COB",
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.zhiyun-tech.com/en/product/detail/1121",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. 17100 lux tested at 0.5 m, 5500K, 100%, bare COB; stored at 0.5 m. 250 g. Watts and size not read. Peak illuminance only, no beam angle printed (null). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "zhiyun-fiveray-m60-ultra",
+  "brand": "Zhiyun",
+  "line": "FIVERAY",
+  "model": "FIVERAY M60 Ultra",
+  "kind": "cob",
+  "watts": 60,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 6490,
+    "distance_m": 1,
+    "modifier": "Bare COB",
+    "cct": 6500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://www.zhiyun-tech.com/en/product/detail/1132",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. 6490 lux at 1 m, 6500K, 100%, bare COB. 60 W, 430 g. CCT range and size not read (null). Peak illuminance only, no beam angle printed (null). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ }
+]

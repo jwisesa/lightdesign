@@ -1,0 +1,346 @@
+[
+ {
+  "id": "creamsource-c3",
+  "brand": "Creamsource",
+  "line": "Creamsource",
+  "model": "C3",
+  "kind": "fresnel",
+  "watts": 3000,
+  "cct": [
+   2200,
+   15000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 10000,
+    "distance_m": 10,
+    "modifier": "Spot",
+    "cct": null,
+    "beam_deg": 18
+   },
+   {
+    "lux": 1500,
+    "distance_m": 10,
+    "modifier": "Flood",
+    "cct": null,
+    "beam_deg": 60
+   }
+  ],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://creamsource.com/product/C3/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. Spot 18 deg 10,000 lx at 10 m, flood 60 deg 1,500 lx at 10 m ('average'); no CCT is printed for the lux figures (null), stored at 10 m. 3000 W. CRI/TLCI 98 typical. Size not read. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "creamsource-vortex2",
+  "brand": "Creamsource",
+  "line": "Vortex",
+  "model": "Vortex2",
+  "kind": "panel",
+  "watts": 160,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 3410,
+    "distance_m": 3,
+    "modifier": "Native 20 deg",
+    "cct": 5600,
+    "beam_deg": 20
+   }
+  ],
+  "size_mm": [
+   390,
+   207.6,
+   183.6
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://creamsource.com/product/vortex2/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. 160 W. 20 deg beam 3410 lx at 3 m, 5600K, open face as printed. Size excl. yoke. CCT range not printed (null). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "creamsource-vortex2-soft",
+  "brand": "Creamsource",
+  "line": "Vortex",
+  "model": "Vortex2 Soft",
+  "kind": "panel",
+  "watts": 160,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 662,
+    "distance_m": 3,
+    "modifier": "Open Face",
+    "cct": 5600,
+    "beam_deg": 110
+   }
+  ],
+  "size_mm": [
+   390,
+   207.6,
+   183.6
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://creamsource.com/product/vortex2/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. 160 W. 110 deg beam 662 lx at 3 m, 5600K, open face. Size excl. yoke. CCT range not printed (null). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "creamsource-vortex4",
+  "brand": "Creamsource",
+  "line": "Vortex",
+  "model": "Vortex4",
+  "kind": "panel",
+  "watts": 325,
+  "cct": [
+   2200,
+   15000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   380,
+   380,
+   121
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://creamsource.com/product/vortex4/",
+  "accessed": "2026-12-10",
+  "confidence": "missing",
+  "source_note": "Official product page. 325 W, native 20 deg, 2200-15000K, 380 x 380 x 121 mm excl. yoke. MISSING photometry on purpose: the page prints no lux or lumen figure for this model. Hidden from the catalogue until one is found.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "creamsource-vortex4-soft",
+  "brand": "Creamsource",
+  "line": "Vortex",
+  "model": "Vortex4 Soft",
+  "kind": "panel",
+  "watts": 325,
+  "cct": [
+   2200,
+   15000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 1180,
+    "distance_m": 3,
+    "modifier": "Open Face",
+    "cct": 5600,
+    "beam_deg": 110
+   }
+  ],
+  "size_mm": [
+   380,
+   380,
+   121
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://creamsource.com/product/vortex4/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. 325 W. 110 deg beam 29,100 lumens and 1,180 lux at 3 m, 5600K, open face. Size excl. yoke. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "creamsource-vortex8",
+  "brand": "Creamsource",
+  "line": "Vortex",
+  "model": "Vortex8",
+  "kind": "panel",
+  "watts": 650,
+  "cct": [
+   2200,
+   15000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   690,
+   380,
+   121
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://creamsource.com/product/vortex8/",
+  "accessed": "2026-12-10",
+  "confidence": "missing",
+  "source_note": "Official product page. 650 W, native 20 deg, 2200-15000K, 690 x 380 x 121 mm excl. yoke. MISSING photometry on purpose: the page prints no lux or lumen figure for this model. Hidden from the catalogue until one is found.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "creamsource-vortex8-soft",
+  "brand": "Creamsource",
+  "line": "Vortex",
+  "model": "Vortex8 Soft",
+  "kind": "panel",
+  "watts": 650,
+  "cct": [
+   2200,
+   15000
+  ],
+  "rgb": true,
+  "photometry": [
+   {
+    "lux": 2340,
+    "distance_m": 3,
+    "modifier": "Open Face",
+    "cct": 5600,
+    "beam_deg": 110
+   }
+  ],
+  "size_mm": [
+   690,
+   380,
+   121
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://creamsource.com/product/vortex8/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. 650 W. 110 deg beam 58,200 lumens and 2,340 lux at 3 m, 5600K, open face. Size excl. yoke. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "creamsource-vortex24",
+  "brand": "Creamsource",
+  "line": "Vortex",
+  "model": "Vortex24",
+  "kind": "panel",
+  "watts": 1950,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 27560,
+    "distance_m": 3,
+    "modifier": "Naked",
+    "cct": 5600,
+    "beam_deg": 20
+   }
+  ],
+  "size_mm": [
+   964,
+   686,
+   258
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://creamsource.com/product/vortex24/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. 1950 W. 20 deg beam 90,000 lumens and 27,560 lux at 3 m, 5600K, naked. Size excl. yoke. CCT range not printed on this page (null). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "creamsource-vortex24-soft",
+  "brand": "Creamsource",
+  "line": "Vortex",
+  "model": "Vortex24 Soft",
+  "kind": "panel",
+  "watts": 1950,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 7822,
+    "distance_m": 3,
+    "modifier": "Naked",
+    "cct": 3200,
+    "beam_deg": 110
+   }
+  ],
+  "size_mm": [
+   964,
+   686,
+   258
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://creamsource.com/product/vortex24/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official product page. 1950 W. 110 deg beam, over 190,000 lumens and 7,822 lux at 3 m, 3200K (the page gives 3200K here, not 5600K), naked. Size excl. yoke. CCT range not printed (null). DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "creamsource-micro",
+  "brand": "Creamsource",
+  "line": "Creamsource",
+  "model": "Micro",
+  "kind": "cob",
+  "watts": 80,
+  "cct": [
+   2700,
+   6500
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   223,
+   207,
+   105
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://creamsource.com/product/micro/",
+  "accessed": "2026-12-10",
+  "confidence": "missing",
+  "source_note": "Official product page. 80 W, 13 deg beam, 2700-6500K, 223 x 207 x 105 mm. MISSING photometry on purpose: the page prints no lux or lumen figure for this model. Hidden from the catalogue until one is found.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "creamsource-spacex",
+  "brand": "Creamsource",
+  "line": "Creamsource",
+  "model": "SpaceX",
+  "kind": "panel",
+  "watts": 1200,
+  "cct": [
+   2200,
+   15000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": [
+   590,
+   590,
+   187
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://creamsource.com/product/spacex/",
+  "accessed": "2026-12-10",
+  "confidence": "missing",
+  "source_note": "Official product page. 1200 W, 115 deg naked / 50 deg with optics, 2200-15000K, 590 mm dia x 187 mm excl. yoke (stored as 590 x 590 x 187). MISSING photometry on purpose: the page prints no lux or lumen figure for this model. Hidden from the catalogue until one is found.",
+  "hsi": null,
+  "gm_tint": null
+ }
+]
