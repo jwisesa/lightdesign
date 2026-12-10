@@ -60,6 +60,7 @@ struct SetLightApp: App {
                 Button("Save As…") { model.showExporter = true }.keyboardShortcut("s", modifiers: [.command, .shift])
                 Divider()
                 Button("Export Floor Plan…") { model.exportPlan() }.keyboardShortcut("e", modifiers: [.command, .shift])
+                Button("Export Shot List…") { model.exportShotList() }
                 Button("Export Equipment List…") { model.exportEquipment() }.keyboardShortcut("l", modifiers: [.command, .shift])
                 Button("Export Still…") { model.exportStill() }.keyboardShortcut("e", modifiers: [.command, .option])
                 Button("Export Shots…") { model.exportShots() }.keyboardShortcut("e", modifiers: [.command, .option, .shift])

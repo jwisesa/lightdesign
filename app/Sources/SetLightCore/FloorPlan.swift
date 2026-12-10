@@ -43,7 +43,7 @@ public struct FloorPlan: Sendable {
         return CTLineGetTypographicBounds(CTLineCreateWithAttributedString(a), nil, nil, nil)
     }
 
-    private static func fit(_ s: String, _ w: Double, _ size: Double) -> String {
+    static func fit(_ s: String, _ w: Double, _ size: Double) -> String {
         guard width(s, size) > w else { return s }
         var t = s
         while !t.isEmpty, width(t + "…", size) > w { t.removeLast() }

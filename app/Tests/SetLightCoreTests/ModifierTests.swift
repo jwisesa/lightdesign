@@ -227,3 +227,11 @@ import Testing
     #expect(try JSONDecoder().decode(CharacterSpec.self, from: JSONEncoder().encode(s)) == s)
     #expect(Set(s.face.keys) == Set(CharacterSpec.faceKeys.map(\.key)))
 }
+
+@Test func shotListHasEveryShotAndCamera() {
+    var s = SceneDocument(camera: CameraRig(bodyId: "b", sensorMode: "m", lensId: "l"))
+    s.addCamera()
+    s.duplicateShot()
+    let csv = ShotList.csv(s, Catalog())
+    #expect(csv.components(separatedBy: "\r\n").count == 6)   // header, 2 shots x 2 cameras, trailing newline
+}

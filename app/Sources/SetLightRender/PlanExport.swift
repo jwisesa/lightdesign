@@ -16,6 +16,16 @@ public enum PlanExport {
         }
     }
 
+    /// One raster picture per shot and camera, for the shot list.
+    @MainActor
+    public static func shotFrames(_ doc: SceneDocument, _ c: Catalog, _ renderer: Renderer) throws -> [ShotList.Frame] {
+        try (0..<doc.shotCount).flatMap { s in
+            let shot = doc.showingShot(s)
+            renderer.lut = shot.colour?.lutPath.flatMap { try? CubeLUT.load(URL(fileURLWithPath: $0)) }   // each shot grades with its own
+            return try frames(shot, c, renderer).map { ShotList.Frame(shot: s, camera: $0.camera, image: $0.image) }
+        }
+    }
+
     /// Vector PDF or SVG by extension, or a 2x PNG of the first page when the file name ends in .png.
     public static func write(_ plan: FloorPlan, to url: URL) throws {
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)

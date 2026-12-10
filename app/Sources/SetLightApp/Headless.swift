@@ -27,7 +27,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--display", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades", "--scene", "--setup", "--batch", "--width", "--info-bar"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--display", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades", "--scene", "--setup", "--batch", "--width", "--info-bar", "--shot-list"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -82,10 +82,20 @@ enum Headless {
             }
             try PlanExport.write(FloorPlan(scene, catalog, title: title, frames: frames), to: url)
         }
+        if let path = options["--shot-list"] {
+            let url = URL(fileURLWithPath: path)
+            if url.pathExtension.lowercased() == "csv" {
+                try Data(ShotList.csv(scene, catalog).utf8).write(to: url, options: .atomic)
+            } else {
+                guard let device = MTLCreateSystemDefaultDevice() else { throw Failure(description: "no Metal device") }
+                let frames = try PlanExport.shotFrames(scene, catalog, Renderer(device: device))
+                try PlanExport.write(ShotList.plan(scene, catalog, title: url.deletingPathExtension().lastPathComponent, frames: frames), to: url)
+            }
+        }
         if let path = options["--equipment"] {
             try Data(Equipment.csv(scene, catalog).utf8).write(to: URL(fileURLWithPath: path), options: .atomic)
         }
-        if options["--plan"] != nil || options["--equipment"] != nil, options["--out"] == nil, options["--still"] == nil, options["--batch"] == nil { return }
+        if options["--plan"] != nil || options["--equipment"] != nil || options["--shot-list"] != nil, options["--out"] == nil, options["--still"] == nil, options["--batch"] == nil { return }
         guard let view = ViewKind(rawValue: options["--view"] ?? "monitor") else {
             throw Failure(description: "--view must be monitor or thirdEye")
         }

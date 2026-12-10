@@ -771,6 +771,21 @@ final class AppModel {
         }
     }
 
+    func exportShotList() {
+        save(as: "Shot List.pdf", types: [.pdf, .commaSeparatedText]) { url in
+            if url.pathExtension.lowercased() == "csv" {
+                try Data(ShotList.csv(document, catalog).utf8).write(to: url, options: .atomic)
+                return
+            }
+            var frames: [ShotList.Frame] = []
+            if let device {
+                let camera = try Renderer(device: device)
+                frames = try PlanExport.shotFrames(document, catalog, camera)
+            }
+            try PlanExport.write(ShotList.plan(document, catalog, title: baseName, frames: frames), to: url)
+        }
+    }
+
     func exportEquipment() {
         save(as: "Equipment.csv", types: [.commaSeparatedText]) {
             try Data(Equipment.csv(document, catalog).utf8).write(to: $0, options: .atomic)
