@@ -33,3 +33,5 @@ Camera colour pipeline (done, see README "Warna kamera"):
   [open] check the BT.2020 transfer function for display use (BT.1886 viewers), wide-gamut content beyond Rec.709 (tone map still clips), UI only checked through headless renders.
 
 - [done] Ketahanan file scene: `SceneFile.clamp` kini juga menjepit kamera (fokus, T-stop, fps, ISO, shutter, yaw/pitch/roll, posisi), karakter, orbit, albedo ruang, posisi/yaw/tilt lampu dan grip; angka tak hingga kembali ke bawaan. Batas = batas kewarasan (ASSUMED). Tes: `SceneRobustnessTests`.
+- [done] DOF: batas near/far `Optics.dof` dicek konsisten dengan lingkaran blur `cocPixels` (tes `dofLimitsMatchBlurCircle`); input tak valid (f-stop/CoC/fokus <= 0) tidak lagi menghasilkan NaN atau tak hingga, mengembalikan jarak fokus.
+- [open] Gamut lebar sungguhan (konten di luar Rec.709): ditunda. Renderer bekerja di primer Rec.709 dan data warna lampu/gel (HSI, gel) semuanya dalam Rec.709, jadi P3/Rec.2020 hanya mengubah nilai kode, bukan menambah warna. Perlu ruang kerja lebar dan data chromaticity LED/gel yang terbit; tidak ada angka yang dikarang.

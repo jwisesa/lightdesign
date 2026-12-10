@@ -270,3 +270,5 @@ Tidak didukung atau perkiraan:
 - **Resolusi saat bergerak:** selama lampu, prop, grip, atau matahari diseret (dan saat playback), scene dirender pada 75% resolusi lalu diperbesar, jadi tepi dan bayangan sedikit lebih lembut. Frame pertama setelah berhenti kembali ke resolusi penuh. Still dan export selalu resolusi penuh.
 
 - **Ketahanan file scene:** saat dibuka, `SceneFile.clamp` menjepit nilai kamera (fokus 0,05 m ke atas, T-stop 0,1-128, fps, ISO, shutter 1-360, pitch +-90), karakter, orbit, albedo ruang, serta posisi dan sudut lampu/grip ke rentang yang masuk akal (ASSUMED, bukan angka pabrikan). Nilai yang tidak hingga diganti nilai bawaan. Scene normal tidak berubah.
+- **DOF:** `Optics.dof` (batas near/far, termasuk CoC 0,025 mm ASSUMED di UI) cocok dengan rumus lingkaran blur renderer (dites). Input tidak valid (f-stop, CoC, fokus <= 0) dianggap tanpa kedalaman medan, bukan NaN.
+

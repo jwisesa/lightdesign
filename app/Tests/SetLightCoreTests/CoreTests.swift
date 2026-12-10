@@ -56,6 +56,21 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
         #expect(near(r.farM, 3.270, 0.005))
     }
 
+    // The DOF limits and the blur-circle formula must agree: the blur at the near and far limit is the circle of confusion.
+    @Test func dofLimitsMatchBlurCircle() {
+        let coc = 0.025, width = 36.0, px = 3600
+        let sensor = SensorMode(name: "s", widthMm: width, heightMm: 24)
+        for (f, n, s) in [(50.0, 2.8, 3.0), (85.0, 1.4, 2.0), (24.0, 4.0, 1.5)] {
+            let r = Optics.dof(focalMm: f, fStop: n, focusM: s, cocMm: coc)
+            let rig = CameraRig(bodyId: "", sensorMode: "", lensId: "", focalMm: f, focusM: s, tStop: n)
+            let want = coc / width * Double(px)
+            #expect(near(Optics.cocPixels(depthM: r.nearM, camera: rig, sensor: sensor, imageWidthPx: px), want, 1e-6))
+            #expect(near(Optics.cocPixels(depthM: r.farM, camera: rig, sensor: sensor, imageWidthPx: px), want, 1e-6))
+        }
+        let bad = Optics.dof(focalMm: 50, fStop: 0, focusM: 3, cocMm: 0.025)
+        #expect(bad.nearM == 3 && bad.farM == 3)
+    }
+
     // Plan: CoC in pixels is the blur diameter on the sensor scaled to image width.
     @Test func cocIsZeroAtFocusDistance() {
         let rig = CameraRig(bodyId: "", sensorMode: "", lensId: "", focalMm: 50, focusM: 3.0, tStop: 2.8)

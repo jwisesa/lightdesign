@@ -16,6 +16,7 @@ public enum Optics {
 
     /// Thin-lens hyperfocal DOF. Far is infinite when the hyperfocal distance is at or inside the focus distance.
     public static func dof(focalMm: Double, fStop: Double, focusM: Double, cocMm: Double) -> (nearM: Double, farM: Double) {
+        guard fStop > 0, cocMm > 0, focalMm > 0, focusM > 0 else { return (focusM, focusM) }   // degenerate input: no depth of field
         let f = focalMm, s = focusM * 1000
         let h = f * f / (fStop * cocMm) + f          // hyperfocal, mm
         let near = s * (h - f) / (h + s - 2 * f)
