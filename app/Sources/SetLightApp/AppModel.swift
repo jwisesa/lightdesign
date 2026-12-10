@@ -509,6 +509,14 @@ final class AppModel {
     }
 
     var showNewLocation = false
+
+    /// Takes a saved location off the list; scenes already built from it keep their room.
+    func deleteLocation(_ id: String) {
+        do {
+            try UserLocations.delete(id)
+            catalog.locations.removeAll { $0.id == id }
+        } catch { errorMessage = "The location was not deleted: \(error.localizedDescription)" }
+    }
     // The reference photo is a view aid: not saved with the scene, not in stills.
     private(set) var photo: CGImage?
     var photoOpacity = 0.5

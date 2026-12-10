@@ -47,6 +47,12 @@ struct SceneListView: View {
                         }
                         Divider()
                         Button("New Location…") { model.showNewLocation = true }
+                        let mine = model.catalog.locations.filter { $0.id.hasPrefix("user-") }
+                        if !mine.isEmpty {
+                            Menu("Delete Saved Location") {
+                                ForEach(mine) { preset in Button(preset.name, role: .destructive) { model.deleteLocation(preset.id) } }
+                            }
+                        }
                     }
                     .help("Replaces the room and furniture; character stays; camera and lights are kept inside the walls")
                 }

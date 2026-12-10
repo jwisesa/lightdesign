@@ -33,3 +33,12 @@ import Testing
     #expect(PhotoSample.unit(CGPoint(x: 100, y: 25), view: view, image: image) == CGPoint(x: 0.5, y: 0.25))
     #expect(PhotoSample.unit(CGPoint(x: 10, y: 50), view: view, image: image) == nil)
 }
+
+@Test func savedLocationCanBeDeleted() throws {
+    let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString)/locations.json")
+    defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+    let a = LocationPreset.custom(name: "A", room: Room(width: 4, depth: 5, height: 3))
+    try UserLocations.save(a, to: url)
+    try UserLocations.delete(a.id, from: url)
+    #expect(try UserLocations.load(url).isEmpty)
+}

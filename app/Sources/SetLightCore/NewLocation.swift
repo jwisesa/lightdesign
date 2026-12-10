@@ -36,11 +36,19 @@ public enum UserLocations {
     @discardableResult
     public static func save(_ preset: LocationPreset, to url: URL = url) throws -> [LocationPreset] {
         let all = try load(url).filter { $0.name != preset.name } + [preset]
+        try write(all, to: url)
+        return all
+    }
+
+    public static func delete(_ id: String, from url: URL = url) throws {
+        try write(load(url).filter { $0.id != id }, to: url)
+    }
+
+    private static func write(_ all: [LocationPreset], to url: URL) throws {
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         let e = JSONEncoder()
         e.outputFormatting = [.prettyPrinted, .sortedKeys]
         try e.encode(all).write(to: url, options: .atomic)
-        return all
     }
 }
 
