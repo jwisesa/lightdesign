@@ -9,14 +9,21 @@ public indirect enum PlanPrimitive: Sendable {
     case circle(CGPoint, radius: Double, stroke: Double?, fill: Double?, width: Double)
     case text(String, at: CGPoint, size: Double, grey: Double, bold: Bool)   // `at` is the left end of the baseline
     case group(id: String, [PlanPrimitive])
+    case image(CGImage, CGRect)
 }
 
 /// The overhead plan and light schedule on A4 landscape. Top of the page is -Z.
 public struct FloorPlan: Sendable {
+    /// A picture through one camera, rendered by the caller (Core has no renderer).
+    public struct Frame: Sendable {
+        public var camera: Int; public var image: CGImage
+        public init(camera: Int, image: CGImage) { (self.camera, self.image) = (camera, image) }
+    }
     public struct Row: Equatable, Sendable {
         public var id: UUID
         public var name, fixture, modifiers, cct, dimmer, height, distance, lux, basis: String
-        public var watts = "—", amps = "—", circuit = "—"   // not in `cells`: the plan's light table is unchanged
+        public var watts = "—", amps = "—", circuit = "—"   // second line of the plan's light table
+        public var position = "", aim = "", stop = "—"
         var cells: [String] { [name, fixture, modifiers, cct, dimmer, height, distance, lux, basis] }
     }
     public let size = CGSize(width: 842, height: 595)
@@ -26,9 +33,9 @@ public struct FloorPlan: Sendable {
     public var pointsPerMetre = 0.0
     public var roomCentre = CGPoint.zero
 
-    static let rowsPerPage = 25, rowsBesidePlan = 8, rowHeight = 13.0
-    private static let headers = ["Light", "Fixture", "Mount / modifier / gels", "CCT", "Dimmer", "Head height", "To face", "Lux to light", "Basis"]
-    private static let columns = [30.0, 135, 350, 478, 530, 580, 645, 700, 757, 812]
+    static let rowsPerPage = 25, rowsBesidePlan = 8, rowHeight = 13.0, lightRowHeight = 20.0
+    private static let headers = ["Light", "Fixture", "Mount / modifier / gels", "CCT", "Dimmer", "Head height", "To face", "Est. lux", "Basis"]
+    private static let columns = [30.0, 185, 320, 478, 530, 580, 645, 700, 757, 812]
 
     static func width(_ s: String, _ size: Double, bold: Bool = false) -> Double {
         let font = CTFontCreateWithName((bold ? "Helvetica-Bold" : "Helvetica") as CFString, size, nil)
@@ -78,6 +85,12 @@ public struct FloorPlan: Sendable {
                        cct: colourText(l, f, resolved), dimmer: String(format: "%.1f%%", l.dimmer * 100),
                        height: metres(l.position.y), distance: metres(simd_distance(l.position, face)),
                        lux: word == "MISSING" && l.candelaOverride == nil ? "—" : "\(Int(lux.rounded()))", basis: word)
+            row.position = String(format: "x %+.2f  z %+.2f m", l.position.x, l.position.z)
+            row.aim = String(format: "aim: pan %.0f°  tilt %+.0f°", l.yawDeg, l.tiltDeg)
+            if row.lux != "—", lux >= 0.5 {
+                let t = Exposure.incidentTStop(lux: lux, shutterS: Exposure.shutterSeconds(angleDeg: doc.camera.shutterAngleDeg, fps: doc.camera.fps), iso: doc.camera.iso)
+                row.stop = String(format: "T%.1f (%+.1f)", t, doc.stops(lux: lux))
+            }
             if let load = loads[l.id], let w = load.watts {
                 (row.watts, row.amps) = (String(format: "%g", w), String(format: "%.2f", load.amps))
                 row.circuit = load.circuit.map(String.init) ?? "—"
@@ -86,14 +99,14 @@ public struct FloorPlan: Sendable {
         }
     }
 
-    public init(_ doc: SceneDocument, _ c: Catalog, title: String = "Untitled", date: Date = Date()) {
+    public init(_ doc: SceneDocument, _ c: Catalog, title: String = "Untitled", date: Date = Date(), frames: [Frame] = []) {
         let lights = doc.visibleLights, face = doc.subjectCharacter.facePoint(c)
         func metres(_ v: Double) -> String { String(format: "%.2f m", v) }
         rows = Self.schedule(doc, c)
 
         // Long schedules go on their own pages, 25 rows each.
         let beside = rows.count <= Self.rowsBesidePlan
-        let tableTop = beside ? 595 - 24 - Double(max(rows.count, 1) + 1) * Self.rowHeight : 571
+        let tableTop = beside ? 595 - 34 - Self.rowHeight - Double(max(rows.count, 1)) * Self.lightRowHeight : 571
         let area = CGRect(x: 30, y: 52, width: 782, height: tableTop - 62)
         let room = doc.room
         func perMetre(_ d: Int) -> Double { 1000 / Double(d) * 72 / 25.4 }
@@ -212,7 +225,8 @@ public struct FloorPlan: Sendable {
             for s in g.supports(c) { block(at(s.base), s.footprint / 2 * k) }
         }
         for l in lights { block(at(l.position), 8) }
-        if !doc.isHidden(.camera) { block(at(doc.camera.position), 9) }
+        let cameras = doc.isHidden(.camera) ? [] : (0..<doc.cameraCount).map { ($0, doc.rig($0)) }
+        for (_, rig) in cameras { block(at(rig.position), 9) }
         for (s, m) in doc.cast where !doc.isHidden(s) { block(at(m.position), 9) }
         if !doc.isHidden(.room), room.outdoor == nil {   // walls too, so no label breaks them
             let w = room.width * k / 2, d = room.depth * k / 2
@@ -262,9 +276,9 @@ public struct FloorPlan: Sendable {
             page.append(.group(id: "light-\(l.id.uuidString)", g))
         }
 
-        var cameraText: [String] = []
-        if !doc.isHidden(.camera) {
-            let rig = doc.camera, p = rig.position, m = 1 / k
+        var cameraLabels: [([String], SIMD3<Double>)] = []
+        for (i, rig) in cameras {
+            let p = rig.position, m = 1 / k
             let half = Optics.horizontalFOVDeg(focalMm: rig.focalMm, sensorWidthMm: c.imageSensor(rig).widthMm) / 2
             let edges = [-half, half].map { a -> CGPoint in
                 let f = ViewMath.forward(yawDeg: rig.yawDeg + a, tiltDeg: 0), r = max(rig.focusM, 0.5) / cos(a * .pi / 180)
@@ -297,18 +311,23 @@ public struct FloorPlan: Sendable {
                 support = [.circle(at(p.x - d.x * 0.45, p.z - d.z * 0.45), radius: 0.22 * k, stroke: 0.4, fill: nil, width: 0.75)]
             case nil: break
             }
-            page.append(.group(id: "camera", support + [
+            page.append(.group(id: i == doc.activeCamera ? "camera" : "camera-\(SceneDocument.cameraLetter(i))", support + [
                 line([edges[0], at(p), edges[1]], 0.3, 0.75),
                 line([edges[0], edges[1]], 0.6, 0.5, dashed: true),
                 shape(box(p, 10 * m, 14 * m, rig.yawDeg), fill: 0.2),
                 shape(box(lensAt, 7 * m, 4 * m, rig.yawDeg), fill: 0.2),
             ]))
-            cameraText = [doc.name(of: .camera), "h \(metres(p.y)) · \(Int(rig.focalMm.rounded())) mm"]
-                + (rig.supportKind.map { [$0.label] } ?? [])
+            if !doc.isHidden(doc.subjectSelection) {
+                let t = at(face), o = at(p)
+                page.append(line([o, t], 0.2, 0.75, dashed: true))
+                dimensions.append((CGPoint(x: o.x + (t.x - o.x) * 0.6, y: o.y + (t.y - o.y) * 0.6), "cam \(metres(hypot(face.x - p.x, face.z - p.z)))"))
+            }
+            cameraLabels.append(([doc.cameraCount > 1 ? "Camera \(SceneDocument.cameraLetter(i))" : doc.name(of: .camera), "h \(metres(p.y)) · \(Int(rig.focalMm.rounded())) mm"]
+                + (rig.supportKind.map { [$0.label] } ?? []), p))
         }
 
         for l in lights { labels += label([l.name, "h \(metres(l.position.y))"], near: at(l.position), gap: 12) }
-        if !cameraText.isEmpty { labels += label(cameraText, near: at(doc.camera.position), gap: 12) }
+        for (text, p) in cameraLabels { labels += label(text, near: at(p), gap: 12) }
         for (s, m) in doc.cast where !doc.isHidden(s) { labels += label([doc.name(of: s)], near: at(m.position), gap: 11) }
         for (p, text) in dimensions { labels += label([text], near: p, gap: 3, size: 7, grey: 0.3) }
         for g in doc.visibleGrips {
@@ -325,7 +344,7 @@ public struct FloorPlan: Sendable {
 
         let day = date.formatted(.iso8601.year().month().day())
         let location = c.locations.first { $0.id == doc.location }?.name ?? "No location preset"
-        page.append(.text(Self.fit(title, 420, 14), at: CGPoint(x: 30, y: 34), size: 14, grey: 0, bold: true))
+        page.append(.text(Self.fit("Lighting Plan · " + title, 420, 14), at: CGPoint(x: 30, y: 34), size: 14, grey: 0, bold: true))
         let info = "\(location) · \(day) · scale 1:\(scaleDenominator) at A4 · approximate: not for rigging"
         page.append(.text(info, at: CGPoint(x: 812 - Self.width(info, 9), y: 34), size: 9, grey: 0, bold: false))
         page.append(line([CGPoint(x: 30, y: 42), CGPoint(x: 812, y: 42)], 0, 0.75))
@@ -365,16 +384,67 @@ public struct FloorPlan: Sendable {
             }
             return out
         }
-        func paged(_ heading: String, _ headers: [String], _ columns: [Double], _ cells: [[String]]) -> [[PlanPrimitive]] {
-            stride(from: 0, to: cells.count, by: Self.rowsPerPage).map {
-                [.text("\(heading) · \(Self.fit(title, 420, 12))", at: CGPoint(x: 30, y: 34), size: 12, grey: 0, bold: true)]
-                    + table(headers, columns, cells[$0 ..< min($0 + Self.rowsPerPage, cells.count)], top: 52)
+        func heading(_ text: String) -> PlanPrimitive {
+            .text("\(text) · \(Self.fit(title, 420, 12))", at: CGPoint(x: 30, y: 34), size: 12, grey: 0, bold: true)
+        }
+        /// Light schedule: two lines a light (second: position, aim, power draw, stop at the subject).
+        func lightTable(_ rows: ArraySlice<Row>, top: Double) -> [PlanPrimitive] {
+            let x = Self.columns
+            var out: [PlanPrimitive] = []
+            func put(_ s: String, _ from: Int, _ to: Int, _ y: Double, _ size: Double, bold: Bool = false, grey: Double = 0) {
+                out.append(.text(Self.fit(s, x[to] - x[from] - 4, size), at: CGPoint(x: x[from], y: y), size: size, grey: grey, bold: bold))
+            }
+            for (i, h) in Self.headers.enumerated() { put(h, i, i + 1, top + 9, 8, bold: true) }
+            out.append(line([CGPoint(x: 30, y: top + Self.rowHeight - 0.5), CGPoint(x: 812, y: top + Self.rowHeight - 0.5)], 0, 0.5))
+            for (i, r) in rows.enumerated() {
+                let y = top + Self.rowHeight + Double(i) * Self.lightRowHeight
+                // modifiers and gels wrap onto the second line: a gaffer needs all of them
+                var first = r.modifiers.split(separator: " "), rest: [Substring] = []
+                while first.count > 1, Self.width(first.joined(separator: " "), 8) > x[3] - x[2] - 4 { rest.insert(first.removeLast(), at: 0) }
+                var cells = r.cells
+                cells[2] = first.joined(separator: " ")
+                for (j, cell) in cells.enumerated() { put(cell, j, j + 1, y + 8.5, 8) }
+                put(rest.joined(separator: " "), 2, 3, y + 16.5, 8)
+                put(r.position, 0, 1, y + 16.5, 7, grey: 0.3)
+                put(r.aim, 1, 2, y + 16.5, 7, grey: 0.3)
+                put(r.watts == "—" ? "Power: MISSING" : "\(r.watts) W rated · \(r.amps) A · circuit \(r.circuit)", 3, 7, y + 16.5, 7, grey: 0.3)
+                put(r.stop, 7, 8, y + 16.5, 7, grey: 0.3)
+                out.append(line([CGPoint(x: 30, y: y + Self.lightRowHeight - 0.5), CGPoint(x: 812, y: y + Self.lightRowHeight - 0.5)], 0.8, 0.5))
+            }
+            return out
+        }
+        let notes = "ESTIMATED: lux per light at the subject's face, meter aimed at the light, no shadows or bounce; T-stop (± stops vs camera) at its ISO and shutter. "
+            + "x right, z down the page, from room centre; pan 0° = up the page, clockwise."
+        let footnote = PlanPrimitive.text(Self.fit(notes, 782, 6.5), at: CGPoint(x: 30, y: 581), size: 6.5, grey: 0.25, bold: false)
+        if beside {
+            pages = [page + lightTable(rows[...], top: tableTop) + [footnote]]
+        } else {
+            pages = [page] + stride(from: 0, to: rows.count, by: Self.rowsPerPage).map {
+                [heading("Light schedule")] + lightTable(rows[$0 ..< min($0 + Self.rowsPerPage, rows.count)], top: 46) + [footnote]
             }
         }
-        let cells = rows.map(\.cells)
-        pages = beside ? [page + table(Self.headers, Self.columns, cells[...], top: tableTop)]
-            : [page] + paged("Light schedule", Self.headers, Self.columns, cells)
+        func paged(_ name: String, _ headers: [String], _ columns: [Double], _ cells: [[String]]) -> [[PlanPrimitive]] {
+            stride(from: 0, to: cells.count, by: Self.rowsPerPage).map {
+                [heading(name)] + table(headers, columns, cells[$0 ..< min($0 + Self.rowsPerPage, cells.count)], top: 52)
+            }
+        }
         pages += paged("Equipment and power", Equipment.headers, [30.0, 125, 395, 425, 480, 535, 605, 812],
                        Equipment.rows(Equipment.list(doc, c), power))
+        for frame in frames where frame.camera < doc.cameraCount {
+            let rig = doc.rig(frame.camera), image = frame.image
+            let scale = min(782 / Double(image.width), 470 / Double(image.height))
+            let rect = CGRect(x: 421 - Double(image.width) * scale / 2, y: 48, width: Double(image.width) * scale, height: Double(image.height) * scale)
+            let body = c.body(rig).map { "\($0.brand) \($0.model)" } ?? rig.bodyId
+            let facts = [
+                "\(body) · \(rig.sensorMode) · \(c.lens(rig)?.name ?? rig.lensId)",
+                String(format: "Lens %.0f mm · T%g · ISO %.0f · %g° at %g fps · focus %.2f m", rig.focalMm, rig.tStop, rig.iso, rig.shutterAngleDeg, rig.fps, rig.focusM),
+                String(format: "Height %.2f m · x %+.2f  z %+.2f m · pan %.0f° tilt %+.0f° · ", rig.position.y, rig.position.x, rig.position.z, rig.yawDeg, rig.pitchDeg)
+                    + (rig.supportKind?.label ?? "no support set"),
+                "Preview render: exposure and colour ESTIMATED.",
+            ]
+            pages.append([heading("Camera \(SceneDocument.cameraLetter(frame.camera))"), .image(image, rect)] + facts.enumerated().map { i, t in
+                .text(Self.fit(t, 782, 9), at: CGPoint(x: 30, y: rect.maxY + 18 + Double(i) * 13), size: 9, grey: i == 3 ? 0.35 : 0, bold: false)
+            })
+        }
     }
 }

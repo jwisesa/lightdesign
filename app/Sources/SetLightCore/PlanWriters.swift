@@ -1,6 +1,7 @@
 import CoreGraphics
 import CoreText
 import Foundation
+import ImageIO
 
 public enum PlanWriters {
     /// Escapes & < > " ' and drops control characters XML cannot carry.
@@ -38,6 +39,13 @@ public enum PlanWriters {
                 return "<circle cx=\"\(n(c.x))\" cy=\"\(n(c.y))\" r=\"\(n(r))\" fill=\"\(grey(fill))\" stroke=\"\(grey(stroke))\" stroke-width=\"\(n(width))\"/>"
             case let .text(s, at, size, g, bold):
                 return "<text x=\"\(n(at.x))\" y=\"\(n(at.y))\" font-size=\"\(n(size))\" fill=\"\(grey(g))\"\(bold ? " font-weight=\"bold\"" : "")>\(escape(s))</text>"
+            case let .image(image, r):
+                let png = NSMutableData()
+                if let d = CGImageDestinationCreateWithData(png, "public.png" as CFString, 1, nil) {
+                    CGImageDestinationAddImage(d, image, nil)
+                    CGImageDestinationFinalize(d)
+                }
+                return "<image x=\"\(n(r.minX))\" y=\"\(n(r.minY))\" width=\"\(n(r.width))\" height=\"\(n(r.height))\" href=\"data:image/png;base64,\((png as Data).base64EncodedString())\"/>"
             case let .group(id, children):
                 return "<g id=\"\(escape(id))\">\(children.map(element).joined())</g>"
             }
@@ -94,6 +102,8 @@ public enum PlanWriters {
                 ])
                 g.textPosition = flip(at)
                 CTLineDraw(CTLineCreateWithAttributedString(text), g)
+            case let .image(image, r):
+                g.draw(image, in: CGRect(x: r.minX, y: height - r.maxY, width: r.width, height: r.height))
             case let .group(_, children):
                 children.forEach(element)
             }

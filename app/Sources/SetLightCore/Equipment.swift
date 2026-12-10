@@ -23,21 +23,25 @@ public enum Equipment {
         }
         func label(_ status: String?) -> String { (status ?? "assumed").replacingOccurrences(of: "_", with: " ").uppercased() }
 
-        if let body = c.body(s.camera) {
-            add("Camera", "\(body.brand) \(body.model), \(s.camera.sensorMode)")
-        }
-        if let lens = c.lens(s.camera) {
-            add("Camera", "\(lens.name.hasPrefix(lens.brand) ? lens.name : "\(lens.brand) \(lens.name)"), \(Int(s.camera.focalMm.rounded())) mm", basis: lens.focalsAssumed ? "ASSUMED" : "")
-        }
-        switch s.camera.supportKind {
-        case .tripod: add("Camera support", "Tripod with fluid head", basis: "ASSUMED", note: String(format: "lens at %.2f m", s.camera.position.y))
-        case .dolly:
-            let shape = c.cameraShape(s.camera)
-            add("Camera support", "Doorway dolly with column and head", basis: "ASSUMED",
-                note: String(format: "lens at %.2f m%@", s.camera.position.y, CameraShapes.mount(s.camera, shape).y < 0.42 ? ", too low for the dolly" : ""))
-            add("Camera support", "Dolly track 8 ft", Int((CameraShapes.track(s, shape).length / 2.438 - 0.01).rounded(.up)), basis: "ASSUMED")
-        case .handheld: add("Camera support", "Shoulder rig with handgrips", basis: "ASSUMED")
-        case nil: break
+        for i in 0..<s.cameraCount {
+            var one = s
+            one.selectCamera(i)
+            if let body = c.body(one.camera) {
+                add("Camera", "\(body.brand) \(body.model), \(one.camera.sensorMode)")
+            }
+            if let lens = c.lens(one.camera) {
+                add("Camera", "\(lens.name.hasPrefix(lens.brand) ? lens.name : "\(lens.brand) \(lens.name)"), \(Int(one.camera.focalMm.rounded())) mm", basis: lens.focalsAssumed ? "ASSUMED" : "")
+            }
+            switch one.camera.supportKind {
+            case .tripod: add("Camera support", "Tripod with fluid head", basis: "ASSUMED", note: String(format: "lens at %.2f m", one.camera.position.y))
+            case .dolly:
+                let shape = c.cameraShape(one.camera)
+                add("Camera support", "Doorway dolly with column and head", basis: "ASSUMED",
+                    note: String(format: "lens at %.2f m%@", one.camera.position.y, CameraShapes.mount(one.camera, shape).y < 0.42 ? ", too low for the dolly" : ""))
+                add("Camera support", "Dolly track 8 ft", Int((CameraShapes.track(one, shape).length / 2.438 - 0.01).rounded(.up)), basis: "ASSUMED")
+            case .handheld: add("Camera support", "Shoulder rig with handgrips", basis: "ASSUMED")
+            case nil: break
+            }
         }
         for l in s.lights {
             let f = c.fixtures.first { $0.id == l.fixtureId }
