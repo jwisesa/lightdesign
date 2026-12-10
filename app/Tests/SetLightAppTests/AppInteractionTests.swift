@@ -109,6 +109,12 @@ final class FakeDrag: NSObject, NSDraggingInfo {
     }
 
     /// Every numeric field is reachable by the mouse (nothing covers it), drags, and is one undo step.
+    /// Opening the Colour page used to trap: its number fields need AppModel from the environment.
+    @Test func colourPageHostsOnItsOwn() async throws {
+        let w = try await host(ColourPageView(model: makeModel()), width: 520, height: 700)
+        w.orderOut(nil)
+    }
+
     @Test func numberFieldsDrag() async throws {
         let model = makeModel()
         model.document.recordKey(.camera, at: 0)   // the timeline then has a Length field

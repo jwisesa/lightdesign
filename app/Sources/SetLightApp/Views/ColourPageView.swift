@@ -54,6 +54,7 @@ struct ColourPageView: View {
         }
         .padding(20)
         .frame(width: 480)
+        .environment(model)   // sheets do not inherit it; ScrubField needs it (crashed without)
     }
 
     // MARK: Level
