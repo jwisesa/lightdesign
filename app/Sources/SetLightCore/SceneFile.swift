@@ -42,6 +42,25 @@ public enum SceneFile {
         func c(_ v: inout Double, _ r: ClosedRange<Double>) { v = min(max(v, r.lowerBound), r.upperBound) }
         c(&s.room.width, 1...50); c(&s.room.depth, 1...50); c(&s.room.height, 1...20)
         c(&s.camera.focalMm, 1...2000)
+        // Ranges are sanity limits (assumed), wide enough for any real use; non-finite numbers fall back to the default.
+        func f(_ v: inout Double, _ r: ClosedRange<Double>, _ d: Double) { v = v.isFinite ? min(max(v, r.lowerBound), r.upperBound) : d }
+        func p3(_ v: inout SIMD3<Double>, _ lim: Double, _ d: SIMD3<Double>) { for k in 0..<3 { f(&v[k], -lim...lim, d[k]) } }
+        f(&s.room.wallAlbedo, 0...1, 0.6); f(&s.room.floorAlbedo, 0...1, 0.3); f(&s.room.ceilingAlbedo, 0...1, 0.8)
+        let r = s.camera
+        f(&s.camera.focusM, 0.05...100_000, 3.5); f(&s.camera.tStop, 0.1...128, 2.8); f(&s.camera.shutterAngleDeg, 1...360, 180)
+        f(&s.camera.fps, 1...1000, 24); f(&s.camera.iso, 1...1_000_000, 800)
+        f(&s.camera.yawDeg, -3600...3600, 0); f(&s.camera.pitchDeg, -90...90, 0); f(&s.camera.rollDeg, -3600...3600, 0)
+        if let a = s.camera.frameLineAspect { s.camera.frameLineAspect = a.isFinite && a >= 0.1 && a <= 10 ? a : nil }
+        p3(&s.camera.position, 1000, r.position)
+        f(&s.character.heightM, 0.3...3, 1.75); f(&s.character.albedo, 0...1, 0.35); f(&s.character.yawDeg, -3600...3600, 0)
+        if let h = s.character.heightScale { s.character.heightScale = h.isFinite ? min(max(h, 0.3), 3) : nil }
+        p3(&s.character.position, 1000, .zero)
+        f(&s.orbit.distanceM, 0.1...10_000, 12); f(&s.orbit.elevationDeg, -90...90, 30); f(&s.orbit.azimuthDeg, -3600...3600, 35)
+        p3(&s.orbit.target, 1000, [0, 1, 0])
+        for i in (s.grip ?? []).indices {
+            p3(&s.grip![i].position, 1000, .zero); f(&s.grip![i].yawDeg, -3600...3600, 0); f(&s.grip![i].tiltDeg, -3600...3600, 0)
+            if s.grip![i].sizeM.contains(where: { !$0.isFinite }) { s.grip![i].sizeM = [1, 1] }
+        }
         s.room.daylight = nil
         if let k = s.room.cycColor { s.room.cycColor = k.count == 3 ? k.map { min(max($0, 0), 1) } : nil }
         if s.environment != nil { c(&s.environment!.rotationDeg, -360...360) }
@@ -86,7 +105,8 @@ public enum SceneFile {
         }
         if s.haze != nil { c(&s.haze!.visibilityM, Haze.range) }
         for i in s.lights.indices {
-            c(&s.lights[i].dimmer, 0...1)
+            f(&s.lights[i].dimmer, 0...1, 1); p3(&s.lights[i].position, 1000, [0, 1.5, 0])
+            f(&s.lights[i].yawDeg, -3600...3600, 0); f(&s.lights[i].tiltDeg, -3600...3600, -20)
             if let k = s.lights[i].cctK { s.lights[i].cctK = min(max(k, 1000), 40000) }   // Colorimetry's range
             if let h = s.lights[i].hsi { s.lights[i].hsi = HSIColor(hueDeg: min(max(h.hueDeg, 0), 360), saturation: min(max(h.saturation, 0), 1)) }
             if let t = s.lights[i].tintGM { s.lights[i].tintGM = min(max(t, -100), 100) }

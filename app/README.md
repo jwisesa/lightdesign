@@ -268,3 +268,5 @@ Tidak didukung atau perkiraan:
 - **Saat menyeret:** bounce ruangan dan cahaya board memakai hasil terakhir, dihitung ulang setelah dilepas; panel samping diperbarui setelah dilepas. Saat slider atau kolom angka diseret, daftar scene, readout kamera, bagian lampu "Light" dan "Modifiers and gels", bagian "Camera" dan "Slate" juga baru diperbarui setelah dilepas.
 - **Performa:** batas 33 ms per frame saat menyeret diuji di M1 Pro; scene yang lebih berat bisa lebih lambat.
 - **Resolusi saat bergerak:** selama lampu, prop, grip, atau matahari diseret (dan saat playback), scene dirender pada 75% resolusi lalu diperbesar, jadi tepi dan bayangan sedikit lebih lembut. Frame pertama setelah berhenti kembali ke resolusi penuh. Still dan export selalu resolusi penuh.
+
+- **Ketahanan file scene:** saat dibuka, `SceneFile.clamp` menjepit nilai kamera (fokus 0,05 m ke atas, T-stop 0,1-128, fps, ISO, shutter 1-360, pitch +-90), karakter, orbit, albedo ruang, serta posisi dan sudut lampu/grip ke rentang yang masuk akal (ASSUMED, bukan angka pabrikan). Nilai yang tidak hingga diganti nilai bawaan. Scene normal tidak berubah.

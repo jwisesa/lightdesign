@@ -31,3 +31,5 @@ Camera colour pipeline (done, see README "Warna kamera"):
 
 - Colour page, second part: [done] per-vector hue/sat/lum, master saturation, lift/gamma/gain, display primaries (sRGB / Display P3 / Rec.2020).
   [open] check the BT.2020 transfer function for display use (BT.1886 viewers), wide-gamut content beyond Rec.709 (tone map still clips), UI only checked through headless renders.
+
+- [done] Ketahanan file scene: `SceneFile.clamp` kini juga menjepit kamera (fokus, T-stop, fps, ISO, shutter, yaw/pitch/roll, posisi), karakter, orbit, albedo ruang, posisi/yaw/tilt lampu dan grip; angka tak hingga kembali ke bawaan. Batas = batas kewarasan (ASSUMED). Tes: `SceneRobustnessTests`.

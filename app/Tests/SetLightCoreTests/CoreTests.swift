@@ -455,3 +455,24 @@ private func tempDataDir(cameras: String = "[]", lenses: String = "[]", fixtures
     #expect(Exposure.keyFillRatio(total: 400, key: 0) == nil)
     #expect(Exposure.keyFillRatio(total: 400, key: 400) == nil)
 }
+
+@Suite struct SceneRobustnessTests {
+    @Test func wildCameraCharacterOrbitLightValuesAreClamped() throws {
+        var d = SceneDocument(camera: CameraRig(bodyId: "x", sensorMode: "y", lensId: "z"))
+        d.camera.focusM = 0; d.camera.tStop = 0; d.camera.fps = 0; d.camera.iso = -5; d.camera.shutterAngleDeg = 9999
+        d.camera.pitchDeg = 500; d.camera.position = [1e12, 0, 0]; d.camera.frameLineAspect = 0
+        d.character.heightM = 0; d.character.albedo = 7; d.orbit.distanceM = 0; d.orbit.elevationDeg = 400
+        d.room.wallAlbedo = 3
+        var l = LightInstance(fixtureId: "a", name: "L", position: [0, 1, 0]); l.yawDeg = 1e9; l.position.x = 5e8
+        d.lights = [l]
+        let out = try SceneFile.decode(SceneFile.encode(d))
+        #expect(out.camera.focusM >= 0.05 && out.camera.tStop >= 0.1 && out.camera.fps >= 1 && out.camera.iso >= 1)
+        #expect(out.camera.shutterAngleDeg <= 360 && out.camera.pitchDeg == 90 && out.camera.position.x == 1000)
+        #expect(out.camera.frameLineAspect == nil && out.character.heightM >= 0.3 && out.character.albedo == 1)
+        #expect(out.orbit.distanceM >= 0.1 && out.orbit.elevationDeg == 90 && out.room.wallAlbedo == 1)
+        #expect(abs(out.lights[0].yawDeg) <= 3600 && out.lights[0].position.x == 1000)
+        // sane values pass through unchanged
+        let ok = SceneFile.defaultScene(Catalog())
+        #expect(try SceneFile.decode(SceneFile.encode(ok)) == ok)
+    }
+}
