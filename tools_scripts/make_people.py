@@ -21,7 +21,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 
-from convert_characters import POSES, aim, bone_world, convert_texture, write_mesh
+from convert_characters import POSES, aim, bone_world, convert_texture, pose_state, write_mesh, write_skin
 
 PACK_URL = "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip"
 LICENSE = ("MakeHuman system assets (body, skin, hair, eyes, clothes), released as CC0 1.0 by their authors. "
@@ -152,7 +152,7 @@ def bake_character(root, out, cid, spec, outfit, garment, title, extra=None, lim
             used.append(tex["normalmapTexture"])
         materials.append(entry)
 
-    poses = {}
+    poses, states, standing_src = {}, {}, None
     for pose in POSES:
         for pb in arm.pose.bones:
             pb.matrix_basis.identity()
@@ -163,7 +163,15 @@ def bake_character(root, out, cid, spec, outfit, garment, title, extra=None, lim
                 elif side == "l":
                     aim(arm, BONES[bone], BONES[child], target(s))
         bpy.context.view_layer.update()
-        poses[pose] = bake(arm, parts, os.path.join(out, pose + ".mesh"), pose, limit)
+        poses[pose], src, origin = bake(arm, parts, os.path.join(out, pose + ".mesh"), pose, limit)
+        states[pose] = pose_state(arm, origin)
+        if pose == "standing":
+            standing_src = src
+    roles = {"pelvis": "pelvis", "neck": "neck_01", "head": "head"}
+    for s in "LR":
+        for role, bone in (("thigh", "thigh"), ("calf", "calf"), ("foot", "foot"), ("upperArm", "upperarm"), ("forearm", "lowerarm")):
+            roles[role + s] = f"{bone}_{s.lower()}"
+    write_skin(os.path.join(out, "skin.bin"), arm, [part[1] for part in parts], standing_src, states, roles)
 
     with open(os.path.join(out, "manifest.json"), "w") as f:
         json.dump({"id": cid, "name": title, "person": spec["person"], "outfit": outfit,
@@ -193,7 +201,7 @@ def bake(arm, parts, path, pose, limit=LIMIT):
     def app(p):
         return (p.x - pelvis.x, p.z - floor, -(p.y - pelvis.y))
 
-    verts, index, groups = [], {}, {}
+    verts, index, groups, src = [], {}, {}, []
     for part, (ev, me, pts) in enumerate(meshes):
         nmat = ev.matrix_world.to_3x3().inverted().transposed()
         uvs = me.uv_layers.active.data
@@ -207,6 +215,7 @@ def bake(arm, parts, path, pose, limit=LIMIT):
                 if i is None:
                     i = index[key] = len(verts)
                     verts.append((app(pts[vi]), (n.x, n.z, -n.y), (uv.x, 1 - uv.y)))
+                    src.append((part, vi, loop))
                 out.append(i)
 
     eyes = meshes[1][2]   # parts[1], whether or not there is hair
@@ -225,7 +234,8 @@ def bake(arm, parts, path, pose, limit=LIMIT):
     write_mesh(path, verts, groups)
     for ev, _, _ in meshes:
         ev.to_mesh_clear()
-    return {"file": os.path.basename(path), "face": [round(x, 4) for x in face], "seat_height": seat, "height": round(top - floor, 4)}
+    return ({"file": os.path.basename(path), "face": [round(x, 4) for x in face], "seat_height": seat, "height": round(top - floor, 4)},
+            src, (pelvis.x, floor, -pelvis.y))
 
 
 def setup(root):

@@ -12,6 +12,11 @@ Output per character, in <out>/<id>/:
       f32 positions[3*v], f32 normals[3*v], f32 uvs[2*v] (v=0 at the image top),
       u32 indices[sum indexCount]
       Metres, Y up, character faces +Z, feet on y = 0, centred on the pelvis (standing).
+  skin.bin        skeleton and linear-blend weights for the vertices of standing.mesh, little-endian:
+      4s "SKIN", u32 version=1, u32 headerBytes, u32 vertexCount, JSON header
+      {joints: [{parent, head}] (parents first, rest pose), roles: {name: joint}, poses: {pose: {root, q}}},
+      f32 restPositions[3*v], f32 restNormals[3*v], u8 joints[4*v], f32 weights[4*v]
+      A vertex in a pose is sum w * (q * (rest - head) + posedHead); q is the joint's world turn from rest.
   *.png           albedo (sRGB) and normal maps, at most 2048 px
 """
 import array
@@ -98,6 +103,76 @@ def convert_texture(src, dst, limit=2048):
     bpy.data.images.remove(img)
 
 
+def to_app(v):
+    return (v.x, v.z, -v.y)
+
+
+def bone_order(arm):
+    """Bones with every parent before its children."""
+    out = []
+
+    def walk(b):
+        out.append(b)
+        for c in b.children:
+            walk(c)
+    for b in arm.data.bones:
+        if b.parent is None:
+            walk(b)
+    return out
+
+
+def pose_state(arm, origin):
+    """Each joint's world turn from rest (app axes) and the root's place, for the pose the armature is in."""
+    bones = bone_order(arm)
+    turns = []
+    for b in bones:
+        now = (arm.matrix_world @ arm.pose.bones[b.name].matrix).to_3x3().normalized().to_quaternion()
+        rest = (arm.matrix_world @ b.matrix_local).to_3x3().normalized().to_quaternion()
+        q = now @ rest.inverted()
+        turns.append([round(c, 7) for c in (q.x, q.z, -q.y, q.w)])
+    head = to_app(arm.matrix_world @ arm.pose.bones[bones[0].name].head)
+    return {"root": [head[k] - origin[k] for k in range(3)], "q": turns}
+
+
+def write_skin(path, arm, objs, src, states, roles):
+    """`src`: (part, vertex, loop) of every vertex of standing.mesh; `objs` the parts; `roles` name -> bone name."""
+    bones = bone_order(arm)
+    index = {b.name: i for i, b in enumerate(bones)}
+    if sum(b.parent is None for b in bones) != 1 or len(bones) > 256:
+        raise RuntimeError(f"{path}: {len(bones)} bones, or more than one root")
+    for pb in arm.pose.bones:
+        pb.matrix_basis.identity()
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    parts = []
+    for obj in objs:
+        ev = obj.evaluated_get(graph)
+        world = ev.matrix_world.copy()
+        parts.append((ev, ev.to_mesh(), world, world.to_3x3().inverted().transposed(), [g.name for g in obj.vertex_groups]))
+    positions, normals, joints, weights = array.array("f"), array.array("f"), array.array("B"), array.array("f")
+    for part, vi, loop in src:
+        _, me, world, nmat, names = parts[part]
+        positions.extend(to_app(world @ me.vertices[vi].co))
+        normals.extend(to_app((nmat @ Vector(me.corner_normals[loop].vector)).normalized()))
+        w = sorted(((g.weight, index[names[g.group]]) for g in me.vertices[vi].groups
+                    if g.weight > 0 and names[g.group] in index and bones[index[names[g.group]]].use_deform), reverse=True)[:4]
+        total = sum(x for x, _ in w)
+        w = [(x / total, j) for x, j in w] if total else [(1.0, 0)]   # unweighted vertices ride the root, which never turns
+        w += [(0.0, 0)] * (4 - len(w))
+        joints.extend(j for _, j in w)
+        weights.extend(x for x, _ in w)
+    for ev, *_ in parts:
+        ev.to_mesh_clear()
+    header = json.dumps({"joints": [{"parent": index[b.parent.name] if b.parent else -1,
+                                     "head": list(to_app(arm.matrix_world @ b.head_local))} for b in bones],
+                         "roles": {k: index[v] for k, v in roles.items()}, "poses": states}).encode()
+    with open(path, "wb") as f:
+        f.write(struct.pack("<4sIII", b"SKIN", 1, len(header), len(src)))
+        f.write(header)
+        for a in (positions, normals, joints, weights):
+            a.tofile(f)
+
+
 def bake(arm, obj, prefix, pose):
     for pb in arm.pose.bones:
         pb.matrix_basis.identity()
@@ -125,7 +200,7 @@ def bake(arm, obj, prefix, pose):
     def app(p):
         return (p.x - pelvis.x, p.z - floor, -(p.y - pelvis.y))
 
-    verts, index, groups = [], {}, {}
+    verts, index, groups, src = [], {}, {}, []
     for tri in me.loop_triangles:
         out = groups.setdefault(tri.material_index, [])
         for loop, vi in zip(tri.loops, tri.vertices):
@@ -136,6 +211,7 @@ def bake(arm, obj, prefix, pose):
             if i is None:
                 i = index[key] = len(verts)
                 verts.append((app(pts[vi]), (n.x, n.z, -n.y), (uv.x, 1 - uv.y)))
+                src.append((0, vi, loop))
             out.append(i)
 
     eyes = (bone_world(arm, f"{prefix} LEye") + bone_world(arm, f"{prefix} REye")) / 2
@@ -147,7 +223,7 @@ def bake(arm, obj, prefix, pose):
         seat = min(under) - floor
     height = max(p.z for p in pts) - floor
     ev.to_mesh_clear()
-    return verts, groups, face, seat, height
+    return verts, groups, face, seat, height, src, (pelvis.x, floor, -pelvis.y)
 
 
 def write_mesh(path, verts, groups):
@@ -184,13 +260,23 @@ def convert(src_root, out_root, cid):
         materials.append(entry)
 
     poses, standing_height = {}, None
+    states, standing_src = {}, None
     for pose in POSES:
-        verts, groups, face, seat, height = bake(arm, obj, prefix, pose)
+        verts, groups, face, seat, height, src, origin = bake(arm, obj, prefix, pose)
+        states[pose] = pose_state(arm, origin)
+        if pose == "standing":
+            standing_src = src
         write_mesh(os.path.join(out, pose + ".mesh"), verts, groups)
         poses[pose] = {"file": pose + ".mesh", "face": [round(x, 4) for x in face],
                        "seat_height": None if seat is None else round(seat, 4), "height": round(height, 4)}
         standing_height = standing_height or round(height, 4)
         print(f"BAKED {cid} {pose}: {len(verts)} verts, height {height:.3f}, face {face}, seat {seat}")
+
+    roles = {"pelvis": f"{prefix} Pelvis", "neck": f"{prefix} Neck", "head": f"{prefix} Head"}
+    for s in "LR":
+        for role, bone in (("thigh", "Thigh"), ("calf", "Calf"), ("foot", "Foot"), ("upperArm", "UpperArm"), ("forearm", "Forearm")):
+            roles[role + s] = f"{prefix} {s} {bone}"
+    write_skin(os.path.join(out, "skin.bin"), arm, [obj], standing_src, states, roles)
 
     with open(os.path.join(out, "manifest.json"), "w") as f:
         json.dump({"id": cid, "name": cid.replace("_", " "), "source": SOURCE, "license": "MIT",

@@ -216,7 +216,14 @@ public struct Mannequin: Codable, Equatable, Sendable {
     public var lookYawDeg: Double?      // head turn about the neck, relative to the body
     public var seatProp: UUID?          // sitting on this prop: no stand-in seat is drawn
     public var build: Double?           // width and depth against height; nil = 1 (as modelled)
-    public var step: Int?               // set while a keyed move walks them: 1 one leg forward, 2 the other
+    public var step: Int?               // set while a keyed move walks them: 1 one leg forward, 2 the other (no skin data)
+    public var motion: Motion?          // the same moment for skinned characters; set by `sample(at:)` only
+
+    public struct Motion: Codable, Equatable, Sendable {
+        public var next = "standing", blend = 0.0       // pose being blended into
+        public var walkM = 0.0, walk = 0.0              // distance walked (backwards counts down) and gait weight
+        public var march = 0.0, marchCycles = 0.0       // stepping round while turning on the spot
+    }
 
     public init(heightM: Double = 1.75, yawDeg: Double = 0.0, albedo: Double = 0.35, position: SIMD3<Double> = SIMD3<Double>(0, 0, 0)) {
         self.heightM = heightM

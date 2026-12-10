@@ -85,6 +85,7 @@ public enum SceneFile {
             if let b = m.build { m.build = b.isFinite ? min(max(b, 0.7), 1.4) : nil }
             if let a = m.lookYawDeg { m.lookYawDeg = a.isFinite ? min(max(a, -Mannequin.maxLookDeg), Mannequin.maxLookDeg) : nil }
             p3(&m.position, 1000, .zero)
+            m.motion = nil   // a playhead moment, recomputed from the keys
         }
         person(&s.character)
         s.character.id = nil
