@@ -610,7 +610,7 @@ private final class ClosureItem: NSMenuItem {
 /// Redraws its content at every in-between value, which a Canvas does not do by itself.
 private struct Gliding<Content: View>: View, @preconcurrency Animatable {
     var value: Double
-    @ViewBuilder let content: (Double) -> Content
+    let content: @MainActor (Double) -> Content
     var animatableData: Double {
         get { value }
         set { value = newValue }
