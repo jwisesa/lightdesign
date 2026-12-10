@@ -30,6 +30,6 @@ for e in by.values():
         continue
     if 'Rechecked 2026-12-10' not in e.get('note', ''):
         e['note'] = (e.get('note', '') + ' Rechecked 2026-12-10: colour page printed values match.').strip()
-    if c in ('207', '208') and 'ND stop' not in e['note']:
+    if c in ('207', '208') and 'Y kept.' not in e['note']:
         e['note'] += ' Page text says "reduces light %d stop(s)" but printed Y differs from 2^-stop; Y kept.' % (1 if c == '207' else 2)
 json.dump(D, open(P, 'w'), indent=1, ensure_ascii=False); open(P, 'a').write('\n')
