@@ -34,6 +34,7 @@ Tes: `swift test -c release`. Tes render butuh GPU Metal dan menulis gambar ke `
 - **Export (toolbar atau menu File):** still, banyak shot sekaligus (batch), animatic MP4 (⇧: shot aktif, kamera aktif, lebar 1280 atau 1920), floor plan, shot list (PDF berisi frame, rigging, dan setting tiap shot per kamera; atau CSV), dan daftar alat. Setelah tersimpan muncul "Saved · Show in Finder".
 - **Gerak karakter:** karakter berjalan di antara dua key posisi (kaki menapak), berpindah pose dengan halus, dan menoleh. Gerakannya prosedural, bukan motion capture (ASSUMED). Karakter tanpa `skin.bin` tetap meluncur seperti dulu; `tools_scripts/add_skin.py` menambahkannya.
 - **Location > New Location…:** ruang dari ukuran sendiri (pintu, jendela), disimpan sebagai preset. "From Photo" hanya menaruh foto acuan di atas monitor dan mengambil warna; geometri tidak direkonstruksi, dan hanya ruang kotak.
+- **Match Room to Photo (New Location > From Photo):** klik 6 titik pada satu foto (4 sudut dinding jauh, 1 titik di tiap garis lantai samping), isi tinggi plafon. Aplikasi menghitung lebar dan jarak ruang, tinggi dan arah kamera, lalu menaruh foto di atas monitor untuk dicek. Perkiraan: foto tidak boleh di-crop, distorsi lensa diabaikan, panjang fokus dari EXIF (kalau tidak ada, 24 mm ASSUMED), perabot dan jendela tidak dibaca.
 - Section "Lens character", "Reflectance", dan "Slate" di inspector bisa dilipat.
 
 Tanpa jendela, tambahan opsi: `--shot-list daftar.pdf|.csv`, `--animatic film.mp4 [--width 1280]`, `--batch <folder>`.

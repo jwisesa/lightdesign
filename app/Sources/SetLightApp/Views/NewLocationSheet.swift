@@ -1,5 +1,6 @@
 import SetLightCore
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct NewLocationSheet: View {
     let model: AppModel
@@ -7,6 +8,7 @@ struct NewLocationSheet: View {
     @State private var fromPhoto = false
     @State private var name = ""
     @State private var room: Room
+    @State private var matching: (url: URL, image: CGImage)?
 
     /// Starts from the room on screen, so a room matched against a photo can be saved as it is.
     init(model: AppModel) {
@@ -17,6 +19,15 @@ struct NewLocationSheet: View {
     }
 
     var body: some View {
+        if let matching {
+            PhotoMatchView(model: model, url: matching.url, image: matching.image, done: { dismiss() }, back: { self.matching = nil })
+                .frame(width: 960, height: 760)
+        } else {
+            form
+        }
+    }
+
+    private var form: some View {
         VStack(spacing: 0) {
             Picker("Source", selection: $fromPhoto) {
                 Text("From Measurements").tag(false)
@@ -48,8 +59,12 @@ struct NewLocationSheet: View {
         VStack(spacing: 12) {
             Image(systemName: "photo").font(.largeTitle).accessibilityHidden(true)
             Text("Drop a photo of the location here")
-            Button("Choose Photo…") { if model.choosePhoto() { dismiss() } }
-            Text("The photo is laid over the monitor. Match the walls and camera by eye and pick wall and floor colours from it. Room size is not measured from the photo.")
+            Button("Match Room to Photo…", action: match).buttonStyle(.borderedProminent)
+            Text("Click six points on the photo: the app works out the room size and where the photo was taken from.")
+                .foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Divider().padding(.vertical, 8)
+            Button("Only Lay Photo Over Monitor…") { if model.choosePhoto() { dismiss() } }
+            Text("Match the walls and camera by eye, and pick wall and floor colours from it. Nothing is measured.")
                 .foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
         .padding(24)
@@ -60,6 +75,14 @@ struct NewLocationSheet: View {
             dismiss()
             return true
         }
+    }
+
+    private func match() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = Backdrop.extensions.compactMap { UTType(filenameExtension: $0) }
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        guard let image = referencePhoto(url) else { model.errorMessage = "Could not read the picture \(url.lastPathComponent)."; return }
+        matching = (url, image)
     }
 
     private var measurements: some View {

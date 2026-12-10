@@ -532,6 +532,19 @@ final class AppModel {
         applyLocation(preset)
     }
 
+    /// A room matched to a photo: saved like any location, with the active camera where the photo was taken.
+    func createLocation(name: String, match: PhotoMatch, photo url: URL, size: CGSize) {
+        createLocation(name: name, room: match.room)
+        guard catalog.locations.contains(where: { $0.name == name }) else { return }   // not saved; already reported
+        let picture = catalog.imageSensor(document.camera)
+        step {
+            document.camera.position = match.position
+            (document.camera.yawDeg, document.camera.pitchDeg, document.camera.rollDeg) = (match.yawDeg, match.pitchDeg, match.rollDeg)
+            document.camera.focalMm = match.focalMm(image: size, sensorWidthMm: picture.widthMm, sensorHeightMm: picture.heightMm)
+        }
+        loadPhoto(url)
+    }
+
     @discardableResult
     func loadPhoto(_ url: URL) -> Bool {
         guard let image = referencePhoto(url) else { errorMessage = "Could not read the picture \(url.lastPathComponent)."; return false }
