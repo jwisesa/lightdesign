@@ -607,6 +607,7 @@ final class AppModel {
     private var baseName: String { fileURL.map { ($0.lastPathComponent as NSString).deletingPathExtension } ?? "Untitled" }
 
     var showStillSheet = false
+    var showColourPage = false   // Halaman Warna (level, kurva, primer)
     func exportStill() { if device != nil { showStillSheet = true } }
 
     /// 1920 wide at the desqueezed aspect.

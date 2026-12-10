@@ -524,6 +524,8 @@ enum Shaders {
         float4 flare0;                // veil, ghosts, ghost intensity, streak
         float4 flare1;                // ghost tint rgb, spread
         float4 flare2;                // streak rgb, length
+        float4 grade;                 // Colour page: x on, y table size
+        float4 g0, g1, g2;            // Colour page primaries, linear working -> graded, rows
     };
     // rect: viewport origin xy, size zw (px). p: exposure k, coc at infinity px (diameter, source px), focus m,
     // source px per output px (0: same size, read texel for texel; < 1: a reduced moving frame, filtered up). flags: thirdEye, falseColor, linearOut, encodeSRGB
@@ -781,14 +783,28 @@ enum Shaders {
         return srgbEncode(toneMap(max(decoded, 0.0)));
     }
 
+    // Colour page (ColourGrade.swift): levels + curves as one baked per-channel table on the sRGB-encoded value, then the primaries matrix in linear.
+    // Off (grade.x = 0) = this is never called, so the picture is unchanged bit for bit.
+    static float3 gradeApply(float3 c, constant Post& u, texture1d<float> g) {
+        float3 e = srgbEncode(max(c, 0.0)), r = e;
+        uint n = uint(u.grade.y);
+        for (int k = 0; k < 3; k++) {
+            float q = clamp(e[k], 0.0, 1.0) * float(n - 1);
+            uint i0 = min(uint(q), n - 1), i1 = min(i0 + 1, n - 1);
+            r[k] = mix(g.read(i0)[k], g.read(i1)[k], q - float(i0)) + max(e[k] - 1.0, 0.0);
+        }
+        return rows3(u.g0, u.g1, u.g2, srgbDecode(r));
+    }
+
     // Small neutral copy of the monitor picture for the waveform: no depth of field, no false colour.
     // rect: size of the small target in zw.
     fragment float4 scopeFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]],
-                                  texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]]) {
+                                  texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]], texture1d<float> grade [[texture(4)]]) {
         constexpr sampler s(filter::linear, address::clamp_to_edge);
         float2 uv = pos.xy / u.rect.zw;
         float3 c = tex.sample(s, uv).rgb * u.p.x;
         if (u.vignette.w > 0.5) c *= vignetteGain(uv * 2 - 1, u);
+        if (u.grade.x > 0.5) c = gradeApply(c, u, grade);
         if (u.view.x > 0.5) {   // the waveform shows what the monitor shows: log codes, or the LUT output (no noise)
             float3 decoded;
             return float4(recordedSignal(c, pos.xy, u, false, lut3, lut1, decoded), 1);
@@ -929,7 +945,7 @@ enum Shaders {
 
     fragment float4 postFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]],
                                  texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]], texture2d<float> bright [[texture(3)]],
-                                 constant float4* flareSrc [[buffer(1)]]) {
+                                 constant float4* flareSrc [[buffer(1)]], texture1d<float> grade [[texture(4)]]) {
         float2 px = pos.xy - u.rect.xy;
         float3 out;   // display linear
         float3 signal = 0;   // display-encoded, when the colour view made it directly
@@ -960,6 +976,7 @@ enum Shaders {
             }
             if (featFlare) c += flareLayer(px / u.rect.zw, u, flareSrc);
             if (u.flags.z > 0.5) return float4(c, 1);
+            if (u.grade.x > 0.5) c = gradeApply(c, u, grade);
             if (u.view.x < 0.5) {   // Scene: the app's own look
                 if (u.view.z > 0.5) c = sensorNoise(c, px, u);
                 out = u.flags.y > 0.5 ? srgbDecode(falseColor(dot(c, float3(0.2126, 0.7152, 0.0722)))) : toneMap(c);

@@ -49,6 +49,7 @@ struct FrameInput {
     var hazeG = Float(Haze.g)            // tests set 0
     var hazeAmbient: SIMD3<Float>? = nil // outdoor cd/m² all round; nil = the room's mean bounce
     var colour: ColourFrame? = nil       // camera colour pipeline of the monitor and stills; nil = Scene look, no noise
+    var grade: GradeBake? = nil          // Colour page: levels, curves, primaries; nil = none
     var fx: LensFrame? = nil             // lens character (bokeh shape, cat-eye, falloff, flare); nil = the plain lens
 }
 
@@ -70,6 +71,13 @@ public final class Renderer {
     public var lut: CubeLUT? { didSet { lutGPU = nil; lutDirty = true } }
     private var lutGPU: (t3: MTLTexture, t1: MTLTexture)?
     private var lutDirty = false
+    private var gradeCache: (bake: GradeBake, texture: MTLTexture)?
+    private var lastGrade: MTLTexture?
+    private func gradeTexture(_ b: GradeBake?) -> MTLTexture? {
+        guard let b else { return nil }
+        if gradeCache?.bake != b, let t = GradeTexture.make(device, b) { gradeCache = (b, t) }
+        return gradeCache?.texture
+    }
     private func lutTextures() -> (t3: MTLTexture, t1: MTLTexture)? {
         if lutDirty { lutGPU = lut.flatMap { LUTTextures.make(device, $0) }; lutDirty = false }
         return lutGPU
@@ -210,7 +218,7 @@ public final class Renderer {
         // a new texture each time, so a read still in flight is never overwritten
         guard let (u, source) = lastMonitor, let target = device.makeTexture(descriptor: d), let cb = queue.makeCommandBuffer() else { return }
         nonisolated(unsafe) let read = target   // only the completion handler touches it again
-        post.encodeScope(u, source: source, target: target, lut: lutTextures(), commandBuffer: cb)
+        post.encodeScope(u, source: source, target: target, lut: lutTextures(), grade: lastGrade, commandBuffer: cb)
         cb.addCompletedHandler { @Sendable _ in
             var bytes = [UInt8](repeating: 0, count: w * h * 4)
             read.getBytes(&bytes, bytesPerRow: w * 4, from: MTLRegionMake2D(0, 0, w, h), mipmapLevel: 0)
@@ -335,7 +343,7 @@ public final class Renderer {
             var f = f
             (f.openWindows, f.environment, f.skyFill) = (open, env, fill)
             f.haze = s.haze
-            if view == .monitor { f.colour = ColourFrame.make(s, c, lutLoaded: lut != nil) }
+            if view == .monitor { f.colour = ColourFrame.make(s, c, lutLoaded: lut != nil); f.grade = GradeBake.make(s.colour?.grade) }
             f.hazeAmbient = s.room.outdoor.map { ViewMath.f3(Haze.outdoorAmbient($0, floorAlbedo: s.room.floorAlbedo)) }
             return f
         }
@@ -556,8 +564,9 @@ public final class Renderer {
             var u = PostUniforms(rect: [Float(rect.x), Float(rect.y), Float(rect.w), Float(rect.h)], p: [input.exposure, 0, input.focusM, 0],
                                  flags: [0, input.falseColor ? 1 : 0, format == .rgba16Float ? 1 : 0, 1], lens: input.lens, vignette: input.vignette)
             u.apply(input.colour, lut: lut)
+            u.apply(input.grade)
             u.apply(input.fx)
-            post.encode(u, source: shown, pass: pass, lut: lutTextures(), commandBuffer: cb)
+            post.encode(u, source: shown, pass: pass, lut: lutTextures(), grade: gradeTexture(input.grade), commandBuffer: cb)
         }
     }
 
@@ -741,8 +750,10 @@ public final class Renderer {
                                  flags: [third ? 1 : 0, input.falseColor ? 1 : 0, linear ? 1 : 0, 1],
                                  lens: input.lens, vignette: input.vignette)
         uniforms.apply(input.colour, lut: lut)
+        uniforms.apply(input.grade)
         uniforms.apply(input.fx)
-        if input.kind == .monitor { lastMonitor = (uniforms, shown) }
+        let gradeTex = gradeTexture(input.grade)
+        if input.kind == .monitor { lastMonitor = (uniforms, shown); lastGrade = gradeTex }
         var bright: MTLTexture?
         if input.fx != nil, !third, input.exposure > 0 {   // highlights above 1.5 x clip, gathered separately (see brightFragment)
             uniforms.cat.z = 1.5 / input.exposure
@@ -754,7 +765,7 @@ public final class Renderer {
         if let fx = input.fx, fx.flareOn, let bright {   // no source above the threshold: the buffer says 0 sources and the layer adds nothing
             flare = post.encodeFlareSources(bright: bright, commandBuffer: cb)
         }
-        post.encode(uniforms, source: shown, pass: into, lut: lutTextures(), bright: bright, flare: flare, commandBuffer: cb)
+        post.encode(uniforms, source: shown, pass: into, lut: lutTextures(), bright: bright, flare: flare, grade: gradeTex, commandBuffer: cb)
     }
 
     private func fogTarget(_ key: String, _ w: Int, _ h: Int) -> MTLTexture? {

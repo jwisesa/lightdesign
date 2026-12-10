@@ -206,6 +206,17 @@ Inspector kamera, bagian "Colour". Rumusnya diport dari proyek colour-science mi
 - **Batas:** warna per kamera hanya gamut + kurva log; tanpa sensitivitas spektral buatan. Tidak ada kuantisasi 10 bit. ACES 2.0 Output Transform tidak diport (24 KB JavaScript dengan tabel hull, tidak kecil); Rec.709 analytic memakai tone map app.
 - **CLI:** `--view-mode scene|log|rec709|lut`, `--lut file.cube`, `--recording kurva/gamut` (mis. `slog3/sgamut3`), `--noise on|off`. Contoh LUT uji: `app/Tests/luts/`.
 
+
+### Halaman Warna (level, kurva, primer)
+
+Inspector kamera > Colour > "Halaman Warna…" membuka sheet dengan tiga tab, disimpan di scene (`colour.grade`; scene lama tanpa kunci ini tetap terbuka, nilai dipotong ke rentang saat dimuat, pengaturan identitas tidak ditulis).
+
+- **Urutan:** level (master lalu R/G/B), kurva (master lalu R/G/B), primer, lalu pipeline kamera (noise, gamut kamera, log, LUT atau tone map). Jadi grade selalu sebelum LUT. Level dan kurva dihitung pada nilai sRGB-encoded dari sinyal linear Rec.709 setelah exposure, lensa, dan flare; keduanya di-bake jadi satu tabel 1D 1024 sampel per kanal yang dibaca shader. Di atas 1,0 tabel diteruskan dengan kemiringan 1. Primer: matriks 3x3 di cahaya linear.
+- **Level:** input hitam/putih, gamma, output hitam/putih, per kanal dan master. **Kurva:** titik bisa diseret (klik di kurva menambah, klik dua kali menghapus), spline monoton Fritsch-Carlson, tombol reset.
+- **Primer:** ruang grading Rec.709, Rec.2020, DCI-P3 D65 / Display P3 (primer sama), DCI-P3 (putih DCI), ACES AP1, AP0. Angka xy dari standar (BT.2020, SMPTE RP 431-2 / EG 432-1, ACES S-2014-004), tertulis di `ColourGrade.swift`. Mixer kanal 3x3 dikerjakan di ruang itu dengan adaptasi Bradford. Belum ada pilihan primer layar: output tetap sRGB.
+- **CLI:** isi `colour.grade` di JSON scene lalu `SetLightApp --data ../data --render scene.json --out x.png`. Grade identitas melewati tahap ini sama sekali (gambar sama persis).
+- Belum: tombol hue/saturasi per primer (hanya mixer 3x3), grade pada tampilan third eye, grade pada export linear (EXR/float tetap mentah).
+
 ## Karakter lensa (bokeh, falloff, flare)
 
 Panel kamera punya bagian **Lens character** (saklar, slider Flare, ringkasan bokeh, baris bukti). Bawaan: aktif untuk lensa yang punya data di `data/lens_character.json`, mati untuk lensa generik. Sumber dan tingkat bukti ada di `app/research/LENS_REFERENCES.md`; setiap angka diberi tag MEASURED / DATASHEET / DESCRIBED / ASSUMED.

@@ -24,7 +24,7 @@ private let renders = appDir.appendingPathComponent("renders")
     }
 
     /// Runs the final pass over `pixels` (width x height, RGB scene linear, exposure 1) and returns RGB of the output (float, no sRGB encode).
-    func run(_ pixels: [SIMD3<Float>], width: Int, height: Int, _ colour: ColourFrame, lut: CubeLUT? = nil, falseColor: Bool = false) throws -> [SIMD3<Float>] {
+    func run(_ pixels: [SIMD3<Float>], width: Int, height: Int, _ colour: ColourFrame, lut: CubeLUT? = nil, falseColor: Bool = false, grade: GradeBake? = nil) throws -> [SIMD3<Float>] {
         let src = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba16Float, width: width, height: height, mipmapped: false)
         src.usage = .shaderRead
         let source = try #require(device.makeTexture(descriptor: src))
@@ -38,9 +38,10 @@ private let renders = appDir.appendingPathComponent("renders")
         pass.colorAttachments[0].texture = target
         var u = PostUniforms(rect: [0, 0, Float(width), Float(height)], p: [1, 0, 1, 0], flags: [0, falseColor ? 1 : 0, 0, 0])
         u.apply(colour, lut: lut)
+        u.apply(grade)
         let lutTex = lut.flatMap { LUTTextures.make(device, $0) }
         let cb = try #require(queue.makeCommandBuffer())
-        post.encode(u, source: source, pass: pass, lut: lutTex, commandBuffer: cb)
+        post.encode(u, source: source, pass: pass, lut: lutTex, grade: grade.flatMap { GradeTexture.make(device, $0) }, commandBuffer: cb)
         cb.commit(); cb.waitUntilCompleted()
         #expect(cb.error == nil)
         var out = [Float](repeating: 0, count: width * height * 4)
@@ -209,5 +210,36 @@ private let renders = appDir.appendingPathComponent("renders")
         }
         print("final pass 1920x1080, best of 12, ms:", timings.sorted { $0.key < $1.key }.map { "\($0.key) \(String(format: "%.2f", $0.value))" }.joined(separator: ", "))
         #expect(timings["LUT65+noise"]! < 8)   // far inside a 33 ms frame; measured on the machine the tests run on
+    }
+}
+
+@MainActor extension ColourGPUTests {
+    private static let probes: [SIMD3<Float>] = [[0, 0, 0], [0.01, 0.02, 0.03], [0.05, 0.18, 0.4], [0.18, 0.18, 0.18], [0.5, 0.2, 0.7], [0.9, 0.9, 0.9], [0.99, 0.5, 0.01]]
+
+    @Test func identityGradeLeavesThePictureAsIs() throws {
+        let f = frame(.scene, .logc3)
+        let base = try run(Self.probes, width: Self.probes.count, height: 1, f)
+        let id = try run(Self.probes, width: Self.probes.count, height: 1, f, grade: GradeBake(ColourGrade()))   // forced on, identity values
+        for (a, b) in zip(base, id) { #expect(simd_length(a - b) < 1 / 255, "\(a) \(b)") }
+    }
+
+    @Test func gradeOnTheGPUMatchesTheCPUReference() throws {
+        var g = ColourGrade()
+        g.master.inBlack = 0.1; g.master.gamma = 1.6; g.curveMaster = [CurvePoint(0, 0), CurvePoint(0.4, 0.2), CurvePoint(0.8, 0.95), CurvePoint(1, 1)]
+        g.red.outWhite = 0.8; g.space = Gamut.rec2020.id; g.mix = [1.3, -0.2, -0.1, 0, 1, 0, -0.1, -0.2, 1.3]
+        let bake = try #require(GradeBake.make(g))
+        func enc(_ c: Double) -> Double { c <= 0.0031308 ? 12.92 * c : 1.055 * pow(c, 1 / 2.4) - 0.055 }
+        func dec(_ c: Double) -> Double { c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4) }
+        let want: [SIMD3<Float>] = Self.probes.map { p in
+            let e = (0..<3).map { g.channel($0, enc(Double(p[$0]))) }
+            let lin = bake.matrix * SIMD3(dec(e[0]), dec(e[1]), dec(e[2]))
+            return SIMD3(Float(lin.x), Float(lin.y), Float(lin.z))
+        }
+        let f = frame(.scene, .logc3)
+        let expect = try run(want, width: want.count, height: 1, f)             // the plain pass of the CPU-graded picture
+        let got = try run(Self.probes, width: Self.probes.count, height: 1, f, grade: bake)
+        for (a, b) in zip(got, expect) { #expect(simd_length(a - b) < 6e-3, "gpu \(a) cpu \(b)") }
+        let plain = try run(Self.probes, width: Self.probes.count, height: 1, f)
+        #expect(zip(got, plain).contains { simd_length($0 - $1) > 0.05 })      // and it really changed something
     }
 }

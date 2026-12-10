@@ -1116,6 +1116,8 @@ private struct CameraColourSection: View {
                         .font(.caption).foregroundStyle(Theme.missing)
                 }
                 if view == .log || view == .lut { Text("False colour is off in this view.").font(.caption).foregroundStyle(.secondary) }
+                Button(doc.colour?.grade == nil ? "Halaman Warna…" : "Halaman Warna… (aktif)") { model.showColourPage = true }
+                    .help("Level, kurva, primer: sebelum pipeline kamera dan LUT.")
                 HStack {
                     Button("Load LUT…") { pickLUT() }
                     Button("Clear") { model.clearLUT() }.disabled(model.lutSummary == nil && doc.colour?.lutPath == nil)

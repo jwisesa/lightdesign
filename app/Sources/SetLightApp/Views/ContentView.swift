@@ -87,6 +87,7 @@ struct ContentView: View {
         )) {} message: { Text(model.errorMessage ?? "") }
         .sheet(isPresented: $model.showIssues) { IssuesView(issues: model.catalog.issues) }
         .sheet(isPresented: $model.showStillSheet) { StillSheet(model: model) }
+        .sheet(isPresented: $model.showColourPage) { ColourPageView(model: model) }
     }
 }
 

@@ -70,3 +70,17 @@ enum LUTTextures {
         return (t3, t1)
     }
 }
+
+enum GradeTexture {
+    /// The baked levels + curves table as a 1D RGBA32F texture (GradeBake.size samples). nil bake = 1-sample dummy.
+    static func make(_ device: MTLDevice, _ bake: GradeBake?) -> MTLTexture? {
+        let n = bake == nil ? 1 : GradeBake.size
+        let d = MTLTextureDescriptor()
+        (d.textureType, d.pixelFormat, d.width, d.usage, d.storageMode) = (.type1D, .rgba32Float, n, .shaderRead, .shared)
+        guard let t = device.makeTexture(descriptor: d) else { return nil }
+        var rgba = [Float](repeating: 0, count: n * 4)
+        if let bake { for i in 0..<n { rgba[i * 4] = bake.table[i * 3]; rgba[i * 4 + 1] = bake.table[i * 3 + 1]; rgba[i * 4 + 2] = bake.table[i * 3 + 2]; rgba[i * 4 + 3] = 1 } }
+        rgba.withUnsafeBytes { t.replace(region: MTLRegionMake1D(0, n), mipmapLevel: 0, withBytes: $0.baseAddress!, bytesPerRow: n * 16) }
+        return t
+    }
+}

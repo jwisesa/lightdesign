@@ -20,6 +20,19 @@ struct PostUniforms {
     var fall: SIMD4<Float> = .zero
     var traits: SIMD4<Float> = .zero      // w: lens character on
     var flare0: SIMD4<Float> = .zero, flare1: SIMD4<Float> = .zero, flare2: SIMD4<Float> = .zero
+    // Colour page (ColourGrade.swift): on, table size; primaries matrix rows.
+    var grade: SIMD4<Float> = .zero
+    var g0: SIMD4<Float> = .zero, g1: SIMD4<Float> = .zero, g2: SIMD4<Float> = .zero
+}
+
+extension PostUniforms {
+    /// nil = no grade: the shader skips the stage.
+    mutating func apply(_ g: GradeBake?) {
+        guard let g else { return }
+        grade = [1, Float(GradeBake.size), 0, 0]
+        func row(_ r: Int) -> SIMD4<Float> { [Float(g.matrix[0][r]), Float(g.matrix[1][r]), Float(g.matrix[2][r]), 0] }
+        (g0, g1, g2) = (row(0), row(1), row(2))
+    }
 }
 
 extension PostUniforms {
@@ -40,6 +53,7 @@ final class PostProcess {
     private var pipelines: [UInt: MTLRenderPipelineState] = [:]
     private lazy var dummyLUT = LUTTextures.make(device, nil)   // bound when no .cube is loaded
     private var brightTargets: [String: MTLTexture] = [:]
+    private lazy var dummyGrade: MTLTexture? = GradeTexture.make(device, nil)
     private lazy var dummyBright: MTLTexture? = {
         let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba16Float, width: 1, height: 1, mipmapped: false)
         d.usage = .shaderRead
@@ -134,7 +148,7 @@ final class PostProcess {
         return try? device.makeRenderPipelineState(descriptor: d)
     }()
 
-    func encodeScope(_ u: PostUniforms, source: MTLTexture, target: MTLTexture, lut: (t3: MTLTexture, t1: MTLTexture)? = nil, commandBuffer: MTLCommandBuffer) {
+    func encodeScope(_ u: PostUniforms, source: MTLTexture, target: MTLTexture, lut: (t3: MTLTexture, t1: MTLTexture)? = nil, grade: MTLTexture? = nil, commandBuffer: MTLCommandBuffer) {
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = target
         pass.colorAttachments[0].loadAction = .dontCare
@@ -146,6 +160,7 @@ final class PostProcess {
         e.setFragmentBytes(&u, length: MemoryLayout<PostUniforms>.stride, index: 0)
         e.setFragmentTexture(source, index: 0)
         bindLUT(e, lut)
+        e.setFragmentTexture(grade ?? dummyGrade, index: 4)
         e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         e.endEncoding()
     }
@@ -158,7 +173,7 @@ final class PostProcess {
 
     /// Draws `source` into the viewport `u.rect` of the pass; the rest keeps the clear color (black bars).
     func encode(_ u: PostUniforms, source: MTLTexture, pass: MTLRenderPassDescriptor, lut: (t3: MTLTexture, t1: MTLTexture)? = nil,
-                bright: MTLTexture? = nil, flare: MTLBuffer? = nil, commandBuffer: MTLCommandBuffer) {
+                bright: MTLTexture? = nil, flare: MTLBuffer? = nil, grade: MTLTexture? = nil, commandBuffer: MTLCommandBuffer) {
         guard let target = pass.colorAttachments[0].texture, let p = pipeline(target.pixelFormat, u, flare: flare != nil),
               let copy = pass.copy() as? MTLRenderPassDescriptor else { return }
         copy.colorAttachments[0].loadAction = .clear
@@ -176,6 +191,7 @@ final class PostProcess {
         e.setFragmentTexture(source, index: 0)
         bindLUT(e, lut)
         e.setFragmentTexture(bright ?? dummyBright, index: 3)
+        e.setFragmentTexture(grade ?? dummyGrade, index: 4)
         e.setFragmentBuffer(flare ?? dummyFlare, offset: 0, index: 1)
         e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         e.endEncoding()
