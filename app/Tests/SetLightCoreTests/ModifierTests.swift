@@ -162,3 +162,14 @@ import Testing
     #expect(simd_length(g.hinge - hinge) < 1e-9)
     #expect(simd_length(g.position - [0, 1.4, 0]) > 0.5)
 }
+
+@Test func gradeWheelRoundTrips() {
+    for wheel in [GradeWheel(ratio: false, reach: 0.2), GradeWheel(ratio: true, reach: 1)] {
+        let puck = SIMD2(0.3, -0.5), rgb = wheel.rgb(puck: puck, master: 1.2)
+        let back = wheel.split(rgb)
+        #expect(simd_length(back.puck - puck) < 1e-9 && abs(back.master - 1.2) < 1e-9)
+    }
+    // red at 0° raises red over the others
+    let red = GradeWheel(ratio: false, reach: 0.2).rgb(puck: [1, 0], master: 0)
+    #expect(red[0] > 0 && red[1] < 0 && red[2] < 0)
+}

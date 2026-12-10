@@ -238,3 +238,28 @@ public struct GradeBake: Equatable, Sendable {
         return GradeBake(g)
     }
 }
+
+/// A grading wheel: a puck inside the unit circle (red at 0°, green 120°, blue 240°) plus a master level,
+/// standing for the three per-channel numbers of lift, gamma or gain. `ratio` is for gamma and gain, which
+/// multiply: their channels differ by stops, lift's by offsets. `reach` is the difference a puck on the rim makes.
+public struct GradeWheel: Sendable {
+    public var ratio: Bool, reach: Double
+    public init(ratio: Bool, reach: Double) { (self.ratio, self.reach) = (ratio, reach) }
+    private static let angle = [0.0, 2 * .pi / 3, 4 * .pi / 3]
+
+    public func split(_ rgb: [Double]) -> (puck: SIMD2<Double>, master: Double) {
+        let v = ratio ? rgb.map { log2(max($0, 1e-3)) } : rgb
+        let mean = (v[0] + v[1] + v[2]) / 3
+        var p = SIMD2<Double>.zero
+        for i in 0..<3 { p += SIMD2(cos(Self.angle[i]), sin(Self.angle[i])) * ((v[i] - mean) * 2 / (3 * reach)) }
+        return (p, ratio ? pow(2, mean) : mean)
+    }
+
+    public func rgb(puck: SIMD2<Double>, master: Double) -> [Double] {
+        let p = puck / max(1, simd_length(puck))
+        return Self.angle.map { a in
+            let c = (p.x * cos(a) + p.y * sin(a)) * reach
+            return ratio ? max(master, 0) * pow(2, c) : master + c
+        }
+    }
+}

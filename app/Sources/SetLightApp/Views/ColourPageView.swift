@@ -1,10 +1,11 @@
 import SetLightCore
 import SwiftUI
+import simd
 
 /// Halaman Warna: level, kurva, primer, gaya (saturasi, lift/gamma/gain), vektor warna, primer layar. Dijalankan sebelum pipeline warna kamera (dan LUT); urutan dan ruang kerjanya ada di ColourGrade.swift.
 struct ColourPageView: View {
     @Bindable var model: AppModel
-    @State private var tab = 0
+    @State private var tab = 3
     @State private var channel = 0   // 0 master, 1 R, 2 G, 3 B
     @State fileprivate var vector = 0    // 0...5 = R, Y, G, C, B, M
 
@@ -34,9 +35,9 @@ struct ColourPageView: View {
                     .disabled(grade.wrappedValue.isIdentity && display.wrappedValue == DisplayPrimaries.srgb.rawValue)
             }
             Picker("", selection: $tab) {
-                Text("Levels").tag(0); Text("Curves").tag(1); Text("Primaries").tag(2); Text("Style").tag(3); Text("Vectors").tag(4); Text("Display").tag(5)
+                Text("Wheels").tag(3); Text("Levels").tag(0); Text("Curves").tag(1); Text("Mixer").tag(2); Text("Vectors").tag(4); Text("Display").tag(5)
             }.pickerStyle(.segmented).labelsHidden()
-            if tab < 2 {
+            if tab < 2 {   // levels and curves work per channel
                 Picker("Channel", selection: $channel) { ForEach(0..<4, id: \.self) { Text(Self.channels[$0]).tag($0) } }
                     .pickerStyle(.segmented)
             }
@@ -53,7 +54,7 @@ struct ColourPageView: View {
             HStack { Spacer(); Button("Done") { model.showColourPage = false }.keyboardShortcut(.defaultAction) }
         }
         .padding(20)
-        .frame(width: 480)
+        .frame(width: 640)
         .environment(model)   // sheets do not inherit it; ScrubField needs it (crashed without)
     }
 
@@ -70,17 +71,22 @@ struct ColourPageView: View {
     private var levels: some View {
         let l = levelsBinding(channel)
         return VStack(alignment: .leading, spacing: 6) {
-            row("Input black", l.inBlack, 0...0.98)
-            row("Gamma (midtones)", l.gamma, 0.1...10, digits: 2)
-            row("Input white", l.inWhite, 0.01...1)
-            row("Output black", l.outBlack, 0...1)
-            row("Output white", l.outWhite, 0...1)
+            row("Input black", l.inBlack, 0...0.98, reset: 0)
+            row("Gamma (midtones)", l.gamma, 0.1...10, digits: 2, reset: 1)
+            row("Input white", l.inWhite, 0.01...1, reset: 1)
+            row("Output black", l.outBlack, 0...1, reset: 0)
+            row("Output white", l.outWhite, 0...1, reset: 1)
             Button("Reset level \(Self.channels[channel])") { l.wrappedValue = Levels() }
         }
     }
 
-    fileprivate func row(_ title: String, _ b: Binding<Double>, _ r: ClosedRange<Double>, digits: Int = 3) -> some View {
-        HStack { Text(title); Spacer(); ScrubField(title: title, value: b, range: r, step: 0.005, digits: digits) }
+    /// A slider with its number; double-click the name to reset.
+    fileprivate func row(_ title: String, _ b: Binding<Double>, _ r: ClosedRange<Double>, digits: Int = 3, reset: Double) -> some View {
+        HStack {
+            ResetLabel(title: title) { b.wrappedValue = reset }.frame(width: 130, alignment: .leading)
+            Slider(value: b, in: r, onEditingChanged: model.editGesture) { Text(title) }.labelsHidden()
+            ScrubField(title: title, value: b, range: r, step: 0.005, digits: digits)
+        }
     }
 
     // MARK: Kurva
@@ -133,29 +139,42 @@ struct ColourPageView: View {
 }
 
 extension ColourPageView {
-    // MARK: Gaya (saturasi master, lift / gamma / gain)
+    // MARK: Wheels (lift / gamma / gain, saturation)
 
-    private func rgbRow(_ title: String, _ key: WritableKeyPath<ColourGrade, [Double]>, _ r: ClosedRange<Double>) -> some View {
-        HStack {
-            Text(title).frame(width: 70, alignment: .leading)
-            ForEach(0..<3, id: \.self) { i in
-                ScrubField(title: title, value: Binding(get: { grade.wrappedValue[keyPath: key][i] }, set: { v in
-                    var n = grade.wrappedValue; n[keyPath: key][i] = v; grade.wrappedValue = n }), range: r, step: 0.005, digits: 3)
-            }
+    private func wheel(_ title: String, _ key: WritableKeyPath<ColourGrade, [Double]>, _ w: GradeWheel,
+                       master: ClosedRange<Double>, neutral: Double) -> some View {
+        let split = w.split(grade.wrappedValue[keyPath: key])
+        func set(_ puck: SIMD2<Double>, _ level: Double) {
+            var n = grade.wrappedValue
+            n[keyPath: key] = w.rgb(puck: puck, master: level)
+            grade.wrappedValue = n
         }
+        let level = Binding(get: { w.split(grade.wrappedValue[keyPath: key]).master },
+                            set: { set(w.split(grade.wrappedValue[keyPath: key]).puck, $0) })
+        return VStack(spacing: 6) {
+            ResetLabel(title: title) { set(.zero, neutral) }.font(.headline)
+            ColourWheel(title: title, puck: split.puck, move: { set($0, split.master) }, reset: { set(.zero, split.master) },
+                        editing: model.editGesture)
+                .frame(width: 168, height: 168)
+            Slider(value: level, in: master, onEditingChanged: model.editGesture) { Text("\(title) level") }.labelsHidden()
+            ScrubField(title: "\(title) level", value: level, range: master, step: 0.005, digits: 3)
+            Text(grade.wrappedValue[keyPath: key].map { String(format: "%.2f", $0) }.joined(separator: "  "))
+                .font(.caption2).monospacedDigit().foregroundStyle(.secondary).help("Red, green, blue")
+        }
+        .frame(maxWidth: .infinity)
     }
 
     var style: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            row("Master saturation", Binding(get: { grade.wrappedValue.sat }, set: { v in var n = grade.wrappedValue; n.sat = v; grade.wrappedValue = n }), 0...2, digits: 2)
-            HStack { Text("").frame(width: 70); Text("R").frame(maxWidth: .infinity); Text("G").frame(maxWidth: .infinity); Text("B").frame(maxWidth: .infinity) }
-                .font(.caption).foregroundStyle(.secondary)
-            rgbRow("Lift", \.lift, -0.5...0.5)
-            rgbRow("Gamma", \.gamma, 0.2...5)
-            rgbRow("Gain", \.gain, 0...4)
-            Text("Lift raises blacks, gain sets whites, gamma > 1 brightens midtones (our own definitions, written in ColourGrade.swift). Saturation uses Rec.709 luma.")
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 12) {
+                wheel("Lift", \.lift, GradeWheel(ratio: false, reach: 0.2), master: -0.5...0.5, neutral: 0)
+                wheel("Gamma", \.gamma, GradeWheel(ratio: true, reach: 1), master: 0.2...3, neutral: 1)
+                wheel("Gain", \.gain, GradeWheel(ratio: true, reach: 0.6), master: 0...2, neutral: 1)
+            }
+            row("Saturation", Binding(get: { grade.wrappedValue.sat }, set: { v in var n = grade.wrappedValue; n.sat = v; grade.wrappedValue = n }), 0...2, digits: 2, reset: 1)
+            Text("Drag in a wheel to tint (⇧ fine), double-click to centre it. Lift moves the blacks, gamma the midtones, gain the whites.")
                 .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            Button("Reset Style") {
+            Button("Reset Wheels") {
                 var n = grade.wrappedValue
                 (n.sat, n.lift, n.gamma, n.gain) = (1, [0, 0, 0], [1, 1, 1], [1, 1, 1])
                 grade.wrappedValue = n
@@ -167,7 +186,7 @@ extension ColourPageView {
 
     private func vecRow(_ title: String, _ key: WritableKeyPath<ColourGrade, [Double]>) -> some View {
         row(title, Binding(get: { grade.wrappedValue[keyPath: key][vector] }, set: { v in
-            var n = grade.wrappedValue; n[keyPath: key][vector] = v; grade.wrappedValue = n }), -1...1, digits: 2)
+            var n = grade.wrappedValue; n[keyPath: key][vector] = v; grade.wrappedValue = n }), -1...1, digits: 2, reset: 0)
     }
 
     var vectors: some View {
@@ -200,6 +219,44 @@ extension ColourPageView {
                 .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Button("Reset Display") { display.wrappedValue = DisplayPrimaries.srgb.rawValue }.disabled(display.wrappedValue == DisplayPrimaries.srgb.rawValue)
         }
+    }
+}
+
+/// Hue disc with a puck. Dragging moves the puck by the distance dragged, so a click does not jump.
+private struct ColourWheel: View {
+    let title: String
+    let puck: SIMD2<Double>
+    let move: (SIMD2<Double>) -> Void
+    let reset: () -> Void
+    let editing: (Bool) -> Void
+    @State private var from: SIMD2<Double>?
+
+    var body: some View {
+        GeometryReader { geo in
+            let r = min(geo.size.width, geo.size.height) / 2
+            ZStack {
+                // SwiftUI sweeps clockwise; listed backwards so red, yellow, green run anticlockwise
+                Circle().fill(AngularGradient(colors: [.red, .purple, .blue, .cyan, .green, .yellow, .red], center: .center))
+                Circle().fill(RadialGradient(colors: [Color(white: 0.16), Color(white: 0.16).opacity(0.55)], center: .center,
+                                             startRadius: 0, endRadius: r))
+                Path { p in
+                    p.move(to: CGPoint(x: r, y: 0)); p.addLine(to: CGPoint(x: r, y: 2 * r))
+                    p.move(to: CGPoint(x: 0, y: r)); p.addLine(to: CGPoint(x: 2 * r, y: r))
+                }
+                .stroke(.white.opacity(0.15), lineWidth: 1)
+                Circle().strokeBorder(.white, lineWidth: 2).frame(width: 14, height: 14)
+                    .position(x: r + puck.x * (r - 7), y: r - puck.y * (r - 7))
+            }
+            .contentShape(Circle())
+            .gesture(DragGesture(minimumDistance: 1).onChanged { v in
+                if from == nil { from = puck; editing(true) }
+                let k = (NSEvent.modifierFlags.contains(.shift) ? 0.25 : 1) / (r - 7)
+                let next = from! + SIMD2(v.translation.width, -v.translation.height) * k
+                move(next / max(1, simd_length(next)))
+            }.onEnded { _ in from = nil; editing(false) })
+            .onTapGesture(count: 2, perform: reset)
+        }
+        .accessibilityLabel("\(title) wheel")
     }
 }
 
