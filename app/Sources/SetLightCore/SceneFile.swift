@@ -22,7 +22,7 @@ public enum SceneFile {
         (scene.hidden, scene.names, scene.props, scene.location) = (loose.hidden, loose.names, loose.props, loose.location)
         (scene.slate, scene.grip) = (loose.slate, loose.grip)
         (scene.preset, scene.setup) = (loose.preset, loose.setup)
-        scene.animation = loose.animation?.sanitised
+        scene.animation = loose.animation
         scene.sun = loose.sun
         scene.environment = loose.environment
         scene.power = loose.power
@@ -31,6 +31,20 @@ public enum SceneFile {
         scene.lensSetup = loose.lensSetup
         (scene.others, scene.subject) = (loose.others, loose.subject)
         (scene.otherCameras, scene.cameraSlot) = (loose.otherCameras, loose.cameraSlot)
+        sanitise(&scene)
+        // every other shot goes through the same limits, as if it were the one on screen
+        let shots = loose.otherShots?.prefix(SceneDocument.maxShots - 1).map { shot in
+            var one = scene
+            one.shot = shot
+            sanitise(&one)
+            return one.shot
+        }
+        if let shots, !shots.isEmpty { (scene.otherShots, scene.shotSlot) = (shots, loose.shotSlot) }
+        return scene
+    }
+
+    private static func sanitise(_ scene: inout SceneDocument) {
+        scene.animation = scene.animation?.sanitised
         for i in (scene.props ?? []).indices {
             if let s = scene.props![i].scale { scene.props![i].scale = PropInstance.scaleRange.contains(s) ? s : nil }
         }
@@ -45,7 +59,6 @@ public enum SceneFile {
                 return one.camera
             }
         }
-        return scene
     }
 
     /// A damaged or hand-edited file: numbers that would trap an Int conversion (plan, slate, bounce patches)
@@ -223,6 +236,8 @@ public enum SceneFile {
         var lensSetup: LensSetup?
         var others: [Mannequin]?
         var subject: UUID?
+        var otherShots: [Shot]?
+        var shotSlot: Int?
     }
 }
 

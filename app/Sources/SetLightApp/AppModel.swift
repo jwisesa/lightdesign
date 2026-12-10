@@ -308,6 +308,20 @@ final class AppModel {
         (spaceDown, spacePanned) = (false, false)
     }
 
+    // MARK: Shots
+
+    /// One undo step. Leaves from the start of the shot's animation, so the stored pose is not wherever the playhead was.
+    func editShots(_ change: (inout SceneDocument) -> Void) {
+        commitLive()
+        pause()
+        seek(0)
+        step { change(&document) }
+        playhead = 0
+        seek(0)
+        dropStaleSelection()
+        (meterPoint, swapNote) = (nil, nil)
+    }
+
     // MARK: Undo
 
     /// A drag in progress: all its changes become one undo step.
@@ -679,6 +693,8 @@ final class AppModel {
     private var baseName: String { fileURL.map { ($0.lastPathComponent as NSString).deletingPathExtension } ?? "Untitled" }
 
     var showStillSheet = false
+    var showBatchSheet = false
+    @ObservationIgnored var loadedLUT: String?   // path of the .cube the renderer holds
     var builderSpec: CharacterSpec?     // the character builder sheet, when open
     private(set) var building = false
 
@@ -719,26 +735,28 @@ final class AppModel {
     var showColourPage = false   // Halaman Warna (level, kurva, primer)
     func exportStill() { if device != nil { showStillSheet = true } }
 
-    /// 1920 wide at the desqueezed aspect.
-    var stillHeight: Int {
-        let picture = catalog.imageSensor(document.camera)
-        return Int((1920 * picture.heightMm / picture.widthMm).rounded())
+    func exportShots() {
+        guard device != nil else { return }
+        commitLive()
+        pause()
+        showBatchSheet = true
     }
 
     /// Same code path as `--still`, plus the slate bar.
-    func saveRasterStill() {
+    func saveRasterStill(width: Int = 1920, slate: Bool = true) {
         guard let device else { return }
         save(as: "Still.png", types: [.png]) { url in
             let still = try Renderer(device: device)
             still.lut = renderer?.lut   // the monitor's LUT, so the still matches
-            let image = try still.renderImage(document, catalog, view: .monitor, width: 1920, height: stillHeight)
-            try ImageExport.writeStill(image, document, catalog, to: url)
+            let height = BatchExport.height(document, catalog, width: width)
+            let image = try still.renderImage(document, catalog, view: .monitor, width: width, height: height)
+            try ImageExport.writeStill(image, document, catalog, to: url, slate: slate)
         }
     }
 
     /// A path-traced picture, slated with the scene it was traced from.
-    func saveStill(_ image: CGImage, _ traced: SceneDocument, samples: Int) {
-        save(as: "Still.png", types: [.png]) { try ImageExport.writeStill(image, traced, catalog, to: $0, samples: samples) }
+    func saveStill(_ image: CGImage, _ traced: SceneDocument, samples: Int, slate: Bool = true) {
+        save(as: "Still.png", types: [.png]) { try ImageExport.writeStill(image, traced, catalog, to: $0, samples: samples, slate: slate) }
     }
 
     func exportPlan() {

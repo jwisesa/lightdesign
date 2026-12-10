@@ -320,6 +320,8 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var subject: UUID?           // whom camera, lights and meter aim at; nil = the first character
     public var otherCameras: [CameraRig]?   // the cameras not in `camera`, in A, B, C order without the active one
     public var cameraSlot: Int?             // which letter `camera` is; nil = A
+    public var otherShots: [Shot]?          // the shots not on screen, in list order
+    public var shotSlot: Int?               // where the one on screen sits in that list; nil = first
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion

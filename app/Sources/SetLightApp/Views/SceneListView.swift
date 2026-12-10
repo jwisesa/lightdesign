@@ -13,6 +13,7 @@ struct SceneListView: View {
     var body: some View {
         VSplitView {
             List(selection: $model.selection) {
+                ShotSection(model: model)
                 TapeSection("Scene") {
                     row(.camera, "video")
                     ForEach(model.panelDocument.cast.map(\.0), id: \.self) { row($0, "figure.stand") }
@@ -111,6 +112,65 @@ struct SceneListView: View {
 
     private func row(_ item: Selection, _ icon: String) -> some View {
         OutlinerRow(model: model, item: item, icon: icon).tag(item)
+    }
+}
+
+/// The shots of this set. Click to switch; drag or use the menu to reorder.
+private struct ShotSection: View {
+    let model: AppModel
+    @State private var renaming: Int?
+    @State private var draft = ""
+    @FocusState private var editing: Bool
+
+    var body: some View {
+        let document = model.panelDocument
+        TapeSection("Shots") {
+            ForEach(0..<document.shotCount, id: \.self) { i in row(i, document) }
+                .onMove { from, to in
+                    guard let i = from.first else { return }
+                    model.editShots { $0.moveShot(from: i, to: to > i ? to - 1 : to) }
+                }
+            Button("Duplicate Shot") { model.editShots { $0.duplicateShot() } }
+                .help("Adds a copy of the current shot: its camera, lights, grip and cast positions. The set is shared")
+            Button("Export Shots…") { model.exportShots() }.disabled(model.device == nil)
+        }
+    }
+
+    @ViewBuilder private func row(_ i: Int, _ document: SceneDocument) -> some View {
+        let active = i == document.activeShot
+        HStack {
+            Image(systemName: active ? "largecircle.fill.circle" : "circle").frame(width: 18).accessibilityHidden(true)
+            if renaming == i {
+                TextField("Name", text: $draft)
+                    .textFieldStyle(.roundedBorder)
+                    .focused($editing)
+                    .onAppear { editing = true }
+                    .onSubmit(commit)
+                    .onExitCommand { renaming = nil }
+                    .onChange(of: editing) { if !editing { commit() } }
+            } else {
+                Button { model.editShots { $0.selectShot(i) } } label: {
+                    Text(document.shotName(i)).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(active ? .isSelected : [])
+            }
+        }
+        .help(active ? document.slate?.notes ?? "Notes: camera inspector, slate" : "Switch to this shot")
+        .contextMenu {
+            Button("Rename") { (draft, renaming) = (document.shotName(i), i) }
+            Button("Duplicate") { model.editShots { $0.selectShot(i); $0.duplicateShot() } }
+            Button("Move Up") { model.editShots { $0.moveShot(from: i, to: i - 1) } }.disabled(i == 0)
+            Button("Move Down") { model.editShots { $0.moveShot(from: i, to: i + 1) } }.disabled(i == document.shotCount - 1)
+            Divider()
+            Button("Delete", role: .destructive) { model.editShots { $0.removeShot(i) } }.disabled(document.shotCount == 1)
+        }
+    }
+
+    private func commit() {
+        guard let i = renaming else { return }   // cancelled or already committed
+        renaming = nil
+        if draft != model.document.shotName(i) { model.editShots { $0.renameShot(i, to: draft) } }
     }
 }
 
