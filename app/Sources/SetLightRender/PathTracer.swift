@@ -5,14 +5,14 @@ import SetLightCore
 import simd
 
 /// Layouts match PathShaders.
-private struct Instance {
+struct Instance {
     var positions, normals, uvs, colors, indices: UInt64
     var albedo: MTLResourceID
     var model, normal: simd_float4x4
     var color, info, shade, grip: SIMD4<Float>
     var flags: SIMD4<UInt32>
 }
-private struct Trace { var camera: simd_float4x4; var lens, iris, sky, env: SIMD4<Float>; var size, counts: SIMD4<UInt32> }
+struct Trace { var camera: simd_float4x4; var lens, iris, sky, env: SIMD4<Float>; var size, counts: SIMD4<UInt32> }
 struct PathProbe { var origin, direction: SIMD4<Float> }
 
 /// Progressive path tracer for stills (PHASE4 F): the raster's meshes and lights, Metal ray tracing, no denoiser.
@@ -28,6 +28,23 @@ public final class PathTracer {
         case unsupported
         public var description: String { "this GPU does not support Metal ray tracing: use the raster still" }
     }
+
+    /// A net as two one-sided faces 2 mm apart (as `SceneMeshes.build(grip:)` does for flags). Coplanar duplicates tie at the
+    /// same hit distance, and if the ray meets the back-facing one first the shader's pass-through skips the front one.
+    static func netFaces(_ g: GripSurface) -> [DrawItem] {
+        let u = g.du / 2, v = g.dv / 2
+        return [Float(1), -1].map { side in
+            let p = g.centre + g.normal * (0.001 * side)
+            var face = DrawItem(mesh: Mesh(positions: [p - u - v, p + u - v, p + u + v, p - u + v],
+                                           normals: [SIMD3<Float>](repeating: g.normal * side, count: 4), indices: [0, 1, 2, 0, 2, 3]),
+                                transform: matrix_identity_float4x4, material: .diffuse(albedo: .zero), views: [.monitor], castsShadow: false)
+            face.grip = g.effect
+            return face
+        }
+    }
+
+    /// Luminance cap on indirect contributions, cd/m²: 20 x what lands on middle grey (0.18 after `exposure`; ASSUMED, biased).
+    static func fireflyClamp(exposure: Float) -> Float { 20 * 0.18 / max(exposure, 1e-9) }
 
     private let device: MTLDevice
     private let queue: MTLCommandQueue
@@ -88,16 +105,7 @@ public final class PathTracer {
 
         var items = input.draws ?? renderer.upload(input.items)
         // nets are outlines in the raster; here they are surfaces
-        for g in input.grips where g.net != nil {
-            let u = g.du / 2, v = g.dv / 2, p = g.centre
-            var quad = DrawItem(mesh: Mesh(positions: [p - u - v, p + u - v, p + u + v, p - u + v], normals: [SIMD3<Float>](repeating: g.normal, count: 4),
-                                           indices: [0, 1, 2, 0, 2, 3]), transform: matrix_identity_float4x4,
-                                material: .diffuse(albedo: .zero), views: [.monitor], castsShadow: false)
-            quad.grip = g.effect
-            var back = quad
-            back.mesh.normals = back.mesh.normals.map { -$0 }
-            items += renderer.upload([quad, back])
-        }
+        for g in input.grips where g.net != nil { items += renderer.upload(Self.netFaces(g)) }
         items = items.filter { $0.item.views.contains(.monitor) && !$0.item.mesh.isLines }
 
         let white = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 1, height: 1, mipmapped: false)
@@ -206,8 +214,7 @@ public final class PathTracer {
         memset(accum.contents(), 0, accum.length)
         memset(stats.contents(), 0, stats.length)
 
-        // firefly clamp: 20 x the luminance that lands on middle grey (ASSUMED, biased)
-        let clamp = 20 * 0.18 / max(input.exposure, 1e-9)
+        let clamp = Self.fireflyClamp(exposure: input.exposure)
         let inverse = input.view.inverse
         let uniforms = Trace(
             camera: inverse,
@@ -268,7 +275,7 @@ public final class PathTracer {
     }
 
     /// Relative standard error of each pixel's mean luminance, averaged over 16 x 9 tiles; the 95th percentile tile.
-    private static func noise(_ accum: MTLBuffer, _ stats: MTLBuffer, width w: Int, height h: Int, exposure: Float) -> Double {
+    static func noise(_ accum: MTLBuffer, _ stats: MTLBuffer, width w: Int, height h: Int, exposure: Float) -> Double {
         let a = accum.contents().bindMemory(to: SIMD4<Float>.self, capacity: w * h)
         let s = stats.contents().bindMemory(to: SIMD2<Float>.self, capacity: w * h)
         let floor = 0.018 / Double(max(exposure, 1e-9))   // 10% of middle grey: near-black pixels do not count as noisy (ASSUMED)
@@ -327,6 +334,7 @@ public final class PathTracer {
     @discardableResult
     public func run(cap: Int, noiseTarget: Double = PathTracer.noiseTarget) throws -> (samples: Int, noise: Double) {
         var r = (samples: 0, noise: Double.infinity)
+        guard job != nil else { return r }   // `step` answers (0, inf) forever before `start`
         repeat { r = try step() } while r.samples < cap && !(r.noise <= noiseTarget && r.samples >= 16)
         return r
     }
