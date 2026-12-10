@@ -67,3 +67,13 @@ Masukan pemilik setelah pemakaian GUI pertama (2026-12-10). Masukan ini berjumla
 6. [done, UI belum dicek tangan] Foto di background perlu bisa diatur terang gelapnya. "Exposure" (stop, -8...8) per backdrop di inspector; JSON `backdrop.exposureStops`.
 7. [done] Preset pose (bicara, duduk bicara, menunjuk, jalan, condong) dan "dua orang mengobrol" dengan kepala saling menoleh. Pose = mesh statis yang di-bake (`tools_scripts/add_poses.py`); toleh kepala = deformasi verteks sederhana, bukan skeleton.
 8. [done, UI belum dicek tangan] Bentuk kamera representatif (`data/camera_bodies.json`), plus tripod, dolly + track, atau handheld/shoulder sesuai pilihan user. Belum: slider/jib; banyak ukuran bodi belum ditemukan (ASSUMED).
+
+## 2026-12-11
+
+- [done] Shot list per proyek, batch export, shot list PDF/CSV, animatic MP4, lokasi baru dari ukuran/foto, gerak karakter dengan rangka, rapikan toolbar dan animasi UI.
+- [open] Belum dicek tangan di GUI: toolbar dan menu Export, toast "Saved", sheet Animatic/New Location/Export Shots, animasi (dock, depth of field, fade), section lipat, builder, seret timeline.
+- [open] Animatic: raster saja, hanya shot aktif, tanpa slate dan suara.
+- [open] Gerak: prosedural; karakter hasil builder lama mungkin belum punya skin.bin; belum ada tangga, putar di tempat yang rumit, atau interaksi benda.
+- [open] Ruang bentuk L; foto acuan tidak disimpan di scene.
+- [open] Peringatan "NSTableView reentrancy" di log, belum direproduksi.
+- [open] Tes `bigScanLoadsOffTheMainThread` gagal karena ambang waktu; `IESRealFileTests` gagal di clone baru (file IES tidak boleh disebarkan).

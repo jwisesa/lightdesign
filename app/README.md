@@ -28,6 +28,16 @@ Tes: `swift test -c release`. Tes render butuh GPU Metal dan menulis gambar ke `
 - **Timeline:** keyframe kamera dan karakter.
 - **Inspector (kanan):** parameter objek yang dipilih, termasuk sumber data dan slate.
 
+## Shot, export, dan gerak
+
+- **Shots (sidebar):** beberapa shot dalam satu proyek, masing-masing dengan kamera, lampu, dan posisi orangnya sendiri. Set dipakai bersama.
+- **Export (toolbar atau menu File):** still, banyak shot sekaligus (batch), animatic MP4 (⇧: shot aktif, kamera aktif, lebar 1280 atau 1920), floor plan, shot list (PDF berisi frame, rigging, dan setting tiap shot per kamera; atau CSV), dan daftar alat. Setelah tersimpan muncul "Saved · Show in Finder".
+- **Gerak karakter:** karakter berjalan di antara dua key posisi (kaki menapak), berpindah pose dengan halus, dan menoleh. Gerakannya prosedural, bukan motion capture (ASSUMED). Karakter tanpa `skin.bin` tetap meluncur seperti dulu; `tools_scripts/add_skin.py` menambahkannya.
+- **Location > New Location…:** ruang dari ukuran sendiri (pintu, jendela), disimpan sebagai preset. "From Photo" hanya menaruh foto acuan di atas monitor dan mengambil warna; geometri tidak direkonstruksi, dan hanya ruang kotak.
+- Section "Lens character", "Reflectance", dan "Slate" di inspector bisa dilipat.
+
+Tanpa jendela, tambahan opsi: `--shot-list daftar.pdf|.csv`, `--animatic film.mp4 [--width 1280]`, `--batch <folder>`.
+
 ## Shortcut
 
 Shortcut tanpa Command tidak berlaku saat sedang mengetik di kolom teks.
@@ -39,6 +49,8 @@ Shortcut tanpa Command tidak berlaku saat sedang mengetik di kolom teks.
 | ⇧⌘I | Import model |
 | ⇧⌘E / ⌥⌘E | Export floor plan / still |
 | ⇧⌘L | Export daftar alat (CSV) |
+| ⌥⇧⌘E | Export banyak shot |
+| C | Ganti kamera A/B/C |
 | ⌘Z / ⇧⌘Z | Undo / redo |
 | ⌘1 / ⌘2 | Fokus ke monitor / third eye |
 | ⌥⌘X | Tukar monitor dan third eye |
