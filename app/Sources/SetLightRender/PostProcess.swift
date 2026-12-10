@@ -77,11 +77,6 @@ final class PostProcess {
     private lazy var dummyLUT = LUTTextures.make(device, nil)   // bound when no .cube is loaded
     private var brightTargets: [String: MTLTexture] = [:]
     private lazy var dummyGrade: MTLTexture? = GradeTexture.make(device, nil)
-    private lazy var dummyBright: MTLTexture? = {
-        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba16Float, width: 1, height: 1, mipmapped: false)
-        d.usage = .shaderRead
-        return device.makeTexture(descriptor: d)
-    }()
     private lazy var dummyFlare: MTLBuffer? = device.makeBuffer(length: 16 * 16, options: .storageModePrivate)
     private lazy var flareBuffer: MTLBuffer? = device.makeBuffer(length: 16 * 16, options: .storageModePrivate)
     private lazy var flarePipeline: MTLComputePipelineState? = {
@@ -143,17 +138,12 @@ final class PostProcess {
     }
 
     private func pipeline(_ format: MTLPixelFormat, _ u: PostUniforms, flare: Bool) -> MTLRenderPipelineState? {
-        let fx = u.traits.w > 0.5
-        // which parts of the lens character the gather loop needs, compiled in as function constants
-        var features = [fx && u.cat.y > 0, fx && u.bokeh.z != 0, fx && u.cat.w > 0.5, u.lens.x > 2, fx && u.traits.x > 0, flare]
-        let shaped = u.lens.x > 2 || u.lens.z != 1 || fx
-        let key = UInt(format.rawValue) << 9 | (shaped ? 1 : 0) | (fx ? 2 : 0) | features.enumerated().reduce(UInt(0)) { $0 | ($1.element ? 1 << (UInt($1.offset) + 2) : 0) }
+        var fx = u.traits.w > 0.5, flare = flare
+        let key = UInt(format.rawValue) << 2 | (fx ? 2 : 0) | (flare ? 1 : 0)
         if let p = pipelines[key] { return p }
         let constants = MTLFunctionConstantValues()
-        var shapedValue = shaped, fxValue = fx
-        constants.setConstantValue(&shapedValue, type: .bool, index: 0)
-        constants.setConstantValue(&fxValue, type: .bool, index: 1)
-        for i in features.indices { constants.setConstantValue(&features[i], type: .bool, index: 20 + i) }
+        constants.setConstantValue(&fx, type: .bool, index: 1)
+        constants.setConstantValue(&flare, type: .bool, index: 25)
         let d = MTLRenderPipelineDescriptor()
         d.vertexFunction = library.makeFunction(name: "postVertex")
         d.fragmentFunction = try? library.makeFunction(name: "postFragment", constantValues: constants)
@@ -161,6 +151,73 @@ final class PostProcess {
         let p = try? device.makeRenderPipelineState(descriptor: d)
         pipelines[key] = p
         return p
+    }
+
+    // MARK: depth of field (see the shader for the passes)
+
+    private struct DOFTargets { var base, near, info, tiles, spread, farBlur, nearBlur, out: MTLTexture }
+    private var dofTargets: [String: DOFTargets] = [:]
+    private var dofPipelines: [String: MTLRenderPipelineState] = [:]
+
+    private func dofPipeline(_ name: String, _ formats: [MTLPixelFormat]) -> MTLRenderPipelineState? {
+        if let p = dofPipelines[name] { return p }
+        let d = MTLRenderPipelineDescriptor()
+        d.vertexFunction = library.makeFunction(name: "postVertex")
+        d.fragmentFunction = library.makeFunction(name: name)
+        for (i, f) in formats.enumerated() { d.colorAttachments[i].pixelFormat = f }
+        let p = try? device.makeRenderPipelineState(descriptor: d)
+        dofPipelines[name] = p
+        return p
+    }
+
+    private func targets(_ w: Int, _ h: Int) -> DOFTargets? {
+        let key = "\(w)x\(h)"
+        if let t = dofTargets[key] { return t }
+        func make(_ w: Int, _ h: Int, mips: Bool = false) -> MTLTexture? {
+            let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba16Float, width: max(1, w), height: max(1, h), mipmapped: mips)
+            d.usage = [.renderTarget, .shaderRead]
+            d.storageMode = .private
+            return device.makeTexture(descriptor: d)
+        }
+        let hw = (w + 1) / 2, hh = (h + 1) / 2, tw = (hw + 7) / 8, th = (hh + 7) / 8
+        guard let base = make(hw, hh, mips: true), let near = make(hw, hh, mips: true), let info = make(hw, hh), let tiles = make(tw, th),
+              let spread = make(tw, th), let farBlur = make(hw, hh), let nearBlur = make(hw, hh), let out = make(w, h) else { return nil }
+        let t = DOFTargets(base: base, near: near, info: info, tiles: tiles, spread: spread, farBlur: farBlur, nearBlur: nearBlur, out: out)
+        // ponytail: one set per source size (still, moving, monitor); a window resize drops them all
+        if dofTargets.count >= 4 { dofTargets = [:] }
+        dofTargets[key] = t
+        return t
+    }
+
+    /// `source` (linear rgb, depth in alpha) with depth of field, or `source` itself when the frame has none.
+    private func encodeDOF(_ u: PostUniforms, source: MTLTexture, commandBuffer cb: MTLCommandBuffer) -> MTLTexture {
+        let soft = u.traits.w > 0.5 && u.traits.x > 0
+        guard u.flags.x < 0.5, u.p.y > 0 || soft, let t = targets(source.width, source.height) else { return source }
+        var u = u
+        func draw(_ name: String, _ to: [MTLTexture], _ from: [MTLTexture]) -> Bool {
+            let pass = MTLRenderPassDescriptor()
+            for (i, target) in to.enumerated() {
+                pass.colorAttachments[i].texture = target
+                pass.colorAttachments[i].level = 0
+                pass.colorAttachments[i].loadAction = .dontCare
+                pass.colorAttachments[i].storeAction = .store
+            }
+            guard let p = dofPipeline(name, to.map(\.pixelFormat)), let e = cb.makeRenderCommandEncoder(descriptor: pass) else { return false }
+            e.setRenderPipelineState(p)
+            e.setFragmentBytes(&u, length: MemoryLayout<PostUniforms>.stride, index: 0)
+            for (i, texture) in from.enumerated() { e.setFragmentTexture(texture, index: i) }
+            e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+            e.endEncoding()
+            return true
+        }
+        guard draw("dofSplitFragment", [t.base, t.near, t.info], [source]), let blit = cb.makeBlitCommandEncoder() else { return source }
+        blit.generateMipmaps(for: t.base)
+        blit.generateMipmaps(for: t.near)
+        blit.endEncoding()
+        guard draw("dofTileFragment", [t.tiles], [t.info]), draw("dofSpreadFragment", [t.spread], [t.tiles, source]),
+              draw("dofGatherFragment", [t.farBlur, t.nearBlur], [source, t.base, t.near, t.info, t.spread]),
+              draw("dofCompositeFragment", [t.out], [source, t.farBlur, t.nearBlur]) else { return source }
+        return t.out
     }
 
     private lazy var scopePipeline: MTLRenderPipelineState? = {
@@ -196,7 +253,7 @@ final class PostProcess {
 
     /// Draws `source` into the viewport `u.rect` of the pass; the rest keeps the clear color (black bars).
     func encode(_ u: PostUniforms, source: MTLTexture, pass: MTLRenderPassDescriptor, lut: (t3: MTLTexture, t1: MTLTexture)? = nil,
-                bright: MTLTexture? = nil, flare: MTLBuffer? = nil, grade: MTLTexture? = nil, commandBuffer: MTLCommandBuffer) {
+                flare: MTLBuffer? = nil, grade: MTLTexture? = nil, commandBuffer: MTLCommandBuffer) {
         guard let target = pass.colorAttachments[0].texture, let p = pipeline(target.pixelFormat, u, flare: flare != nil),
               let copy = pass.copy() as? MTLRenderPassDescriptor else { return }
         copy.colorAttachments[0].loadAction = .clear
@@ -204,6 +261,7 @@ final class PostProcess {
         copy.colorAttachments[0].storeAction = .store
         copy.depthAttachment = nil
         copy.stencilAttachment = nil
+        let source = encodeDOF(u, source: source, commandBuffer: commandBuffer)
         guard let e = commandBuffer.makeRenderCommandEncoder(descriptor: copy) else { return }
         var u = u
         if [.bgra8Unorm_srgb, .rgba8Unorm_srgb].contains(target.pixelFormat) { u.flags.w = 0 }
@@ -213,7 +271,6 @@ final class PostProcess {
         e.setFragmentBytes(&u, length: MemoryLayout<PostUniforms>.stride, index: 0)
         e.setFragmentTexture(source, index: 0)
         bindLUT(e, lut)
-        e.setFragmentTexture(bright ?? dummyBright, index: 3)
         e.setFragmentTexture(grade ?? dummyGrade, index: 4)
         e.setFragmentBuffer(flare ?? dummyFlare, offset: 0, index: 1)
         e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)

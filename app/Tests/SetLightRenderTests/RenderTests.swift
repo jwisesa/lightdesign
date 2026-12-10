@@ -127,6 +127,39 @@ private let W = 640, H = 360
         #expect(sharp <= 2)
     }
 
+    /// A foreground out of focus spreads over the sharp wall behind it, half opaque at its own outline.
+    @Test func blurredForegroundSpreadsOverTheSharpBackground() throws {
+        let r = try makeRenderer()
+        let cam = rig(position: [0, 1, 0], focus: 4, tStop: 1, focal: 50)
+        let radius = Int(Optics.cocPixels(depthM: 1, camera: cam, sensor: sensor, imageWidthPx: W) / 2)
+        let wall = quad([0, 1, -4], [4, 0, 0], [0, 3, 0], albedo: 0.8)
+        let card = quad([-1, 1, -1], [1, 0, 0], [0, 2, 0], albedo: 0.02)   // right edge on the picture's centre line
+        let light = spot(at: [0, 1, 3], toward: [0, 1, -4], candela: 20000, beam: 100, shadows: false)
+        let px = try render(r, [wall, card], [light], cam, name: "dof_foreground")
+        func level(_ dx: Int) -> Float { px[(H / 2) * W + W / 2 + dx].y }
+        let open = level(3 * radius), dark = level(-3 * radius)
+        let outside = (level(radius / 2) - dark) / (open - dark), edge = (level(0) - dark) / (open - dark), inside = (level(-radius / 2) - dark) / (open - dark)
+        print("foreground radius \(radius) px: wall share \(inside) inside, \(edge) on the outline, \(outside) outside")
+        #expect(outside < 0.95 && outside > 0.6)
+        #expect(edge > 0.3 && edge < 0.7)
+        #expect(inside > 0.05 && inside < 0.4)
+        #expect(abs(level(2 * radius) / open - 1) < 0.03)
+    }
+
+    /// A sharp bright subject does not leak into the blurred wall around it.
+    @Test func sharpSubjectLeavesNoHalo() throws {
+        let r = try makeRenderer()
+        let cam = rig(position: [0, 1, 0], focus: 1.5, tStop: 1, focal: 50)
+        let radius = Int(Optics.cocPixels(depthM: 6, camera: cam, sensor: sensor, imageWidthPx: W) / 2)
+        let wall = quad([0, 1, -6], [6, 0, 0], [0, 4, 0], albedo: 0.1)
+        let card = quad([-1, 1, -1.5], [1, 0, 0], [0, 2, 0], albedo: 0.9)
+        let light = spot(at: [0, 1, 3], toward: [0, 1, -6], candela: 40000, beam: 100, shadows: false)
+        let px = try render(r, [wall, card], [light], cam, name: "dof_halo")
+        func level(_ dx: Int) -> Float { px[(H / 2) * W + W / 2 + dx].y }
+        for dx in [3, radius / 2, radius] { #expect(abs(level(dx) / level(3 * radius) - 1) < 0.05, "\(dx) px: \(level(dx)) / \(level(3 * radius))") }
+        #expect(level(-3) > 5 * level(3))
+    }
+
     /// PHASE3 A5.7 and A5.8.
     @Test func performanceDepthAndBodyDrag() throws {
         let device = try #require(MTLCreateSystemDefaultDevice())

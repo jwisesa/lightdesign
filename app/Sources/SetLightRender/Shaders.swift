@@ -538,87 +538,189 @@ enum Shaders {
         return float4(float2((vid << 1) & 2, vid & 2) * 2 - 1, 0, 1);
     }
 
-    constant bool shapedIris [[function_constant(0)]];   // blades or squeeze; off keeps the plain round loop
-    constant bool lensFX [[function_constant(1)]];       // lens character: cat-eye, edge profile, corner softness, CA, distortion
-    // Compiled in only when the frame uses them: the gather loop keeps its register count and speed otherwise.
-    constant bool featCat [[function_constant(20)]], featEdge [[function_constant(21)]], featExcess [[function_constant(22)]],
-                  featPoly [[function_constant(23)]], featSoft [[function_constant(24)]], featFlare [[function_constant(25)]];
+    constant bool lensFX [[function_constant(1)]];       // lens character: corner softness, CA, distortion
+    constant bool featFlare [[function_constant(25)]];
     constant float3 kLum = float3(0.2126, 0.7152, 0.0722);
 
-    static float cocRadius(float depth, constant Post& u) {
-        return min(32.0, 0.5 * u.p.y * abs(1 - u.p.z / max(depth, 0.01)));
+    // ---- Depth of field: layered scatter-as-gather in linear HDR ----
+    // Passes (PostProcess.encodeDOF): half-size split into a blurred base layer and a near layer (premultiplied, mipmapped),
+    // max near radius per tile, spread to the neighbouring tiles, one gather per layer, full-size composite.
+    // Radii are in source pixels everywhere. The size of the blur circle is Optics.cocPixels (coc at infinity * |1 - focus/d|).
+
+    // Largest radius the gather handles: 6 % of the width. Beyond it the blur stops growing.
+    static float maxRadius(float width) { return max(32.0, 0.06 * width); }
+
+    static float cocRadius(float depth, float width, constant Post& u) {
+        return min(maxRadius(width), 0.5 * u.p.y * abs(1 - u.p.z / max(depth, 0.01)));
     }
 
     // Blur radius at source position p: defocus, and with lens character the softness toward the corners added in quadrature.
     static float blurRadius(float depth, float2 p, float2 size, constant Post& u) {
-        float r = cocRadius(depth, u);
-        if (featSoft) {
+        float r = cocRadius(depth, size.x, u);
+        float soft = u.traits.w > 0.5 ? u.traits.x : 0;
+        if (soft > 0) {
             float2 n = p / size * 2 - 1;
-            float soft = u.traits.x * (size.x / u.rect.z) * 0.5 * dot(n, n);   // 0 in the centre, traits.x at the corner
+            soft *= (size.x / u.rect.z) * 0.5 * dot(n, n);   // 0 in the centre, traits.x at the corner
             r = sqrt(r * r + soft * soft);
         }
         return r;
     }
 
-    // Gather over the centre pixel's blur disc.
-    // ponytail: a blurred foreground does not spread over a sharp background; add a tile-max CoC pass if that shows.
-    static float3 depthOfField(texture2d<float> tex, texture2d<float> bright, float2 px, constant Post& u) {
-        constexpr sampler s(coord::pixel, filter::linear, address::clamp_to_edge);
-        float4 centre = u.p.w > 0 ? tex.sample(s, px) : tex.read(uint2(px));
-        float2 size = float2(tex.get_width(), tex.get_height()), mid = size * 0.5;
-        float radius = blurRadius(centre.a, px, size, u);
-        if (radius < 0.5) return centre.rgb;
-        int count = int(clamp(M_PI_F * radius * radius * 1.5, 16.0, 220.0));
-        float halfDiag = length(mid), zx = shapedIris ? u.lens.z : 1.0;
-        bool poly = featPoly, cat = featCat, edge = featEdge;
-        float side = poly ? 2 * M_PI_F / u.lens.x : 1, cosHalf = cos(side / 2);
-        // Highlights: what lies above cat.z goes through a mip chain of its own, sampled at the spacing of the gather samples,
-        // so a point source fills its disc without the speckle of 200 random taps. The plain gather sees at most cat.z.
-        constexpr sampler sb(filter::linear, mip_filter::nearest, address::clamp_to_edge);
-        bool excess = featExcess && any(bright.sample(sb, float2(0.5), level(16)).rgb > 0);
-        float lod = excess ? clamp(log2(max(sqrt(M_PI_F * (radius + 0.5) * (radius + 0.5) / count), 1.0) / 2) - 0.25, 0.0, 6.0) : 0;
-        // optical vignetting: the highlight is the pupil cut by two rims displaced along the radial direction. The direction and
-        // distance change little over one disc, so they are taken at this pixel.
-        float2 e = 0; float del = 0, rb = 1;
-        if (cat) {
-            float2 c = px - mid;
-            e = normalize(float2(c.x / zx, c.y) + 1e-6);
-            del = u.cat.y * length(c) / halfDiag / u.cat.x;
-            rb = 1.0 / u.cat.x;
-            cat = del * radius > 0.5;   // under half a pixel of clipping across the disc: none
+    // How much of a texel belongs to the near layer: in front of focus and visibly blurred.
+    static float nearness(float depth, float r, constant Post& u) {
+        return depth < u.p.z ? saturate((r - 1) * 0.5) : 0.0;
+    }
+
+    struct DOFSplit { float4 base [[color(0)]]; float4 near [[color(1)]]; float4 info [[color(2)]]; };
+    // base, near: premultiplied colour and weight. info: base radius, near radius, nearest depth.
+    fragment DOFSplit dofSplitFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]]) {
+        float2 size = float2(tex.get_width(), tex.get_height());
+        uint2 q = uint2(pos.xy) * 2, last = uint2(size) - 1;
+        DOFSplit o = { float4(0), float4(0), float4(0, 0, 6e4, 0) };
+        for (uint k = 0; k < 4; k++) {
+            uint2 at = min(q + uint2(k & 1, k >> 1), last);
+            float4 t = tex.read(at);
+            float r = blurRadius(t.a, float2(at) + 0.5, size, u);
+            float n = nearness(t.a, r, u), b = (1 - n) * saturate(2 * r - 1);   // sharp texels stay out: they would bleed into the blur
+            o.base += float4(t.rgb * b, b) * 0.25;
+            o.near += float4(t.rgb * n, n) * 0.25;
+            if (b > 0) o.info.x = max(o.info.x, r);
+            if (n > 0) o.info.y = max(o.info.y, r);
+            o.info.z = min(o.info.z, t.a);
         }
-        float3 sum = 0;
-        float total = 0;
-        // per-pixel rotation turns undersampling rings into fine noise
-        float spin = fract(52.9829189 * fract(dot(floor(px), float2(0.06711056, 0.00583715)))) * 6.2831853;
-        float reach = radius + 0.5;
-        for (int i = 0; i < count; i++) {
-            float r = sqrt((i + 0.5) / count) * reach, a = i * 2.39996323 + spin;
-            float2 off = r * float2(cos(a) * zx, sin(a));
-            float4 t = tex.sample(s, px + off);
-            float other = blurRadius(t.a, px + off, size, u);
-            if (t.a > centre.a) other = min(other, radius);   // farther samples spread no wider than the centre
-            else other = min(other, 32.0);
-            float disc = other;
-            if (poly) {   // inside the iris polygon; the half turn undoes the mirroring of a gather
-                float from = a + M_PI_F - u.lens.y;
-                other *= u.bokeh.y * (u.bokeh.x * cosHalf / cos(from - side * floor(from / side) - side / 2) + 1 - u.bokeh.x);   // x: share of the polygon, y: keeps the opening's area
+        return o;
+    }
+
+    constant int kTile = 8;   // half-size texels
+    fragment float4 dofTileFragment(float4 pos [[position]], texture2d<float> info [[texture(0)]]) {
+        int2 q = int2(pos.xy) * kTile, last = int2(info.get_width(), info.get_height()) - 1;
+        float m = 0;
+        for (int y = 0; y < kTile; y++)
+            for (int x = 0; x < kTile; x++) m = max(m, info.read(uint2(min(q + int2(x, y), last))).y);
+        return float4(m, 0, 0, 1);
+    }
+    // A tile takes the radius of every neighbour whose blur reaches it.
+    fragment float4 dofSpreadFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tile [[texture(0)]],
+                                      texture2d<float> src [[texture(1)]]) {
+        int2 q = int2(pos.xy), last = int2(tile.get_width(), tile.get_height()) - 1;
+        float width = src.get_width(), span = float(kTile * 2);   // tile side in source px
+        int reach = int(ceil(maxRadius(width) / span));
+        float m = 0;
+        for (int y = -reach; y <= reach; y++)
+            for (int x = -reach; x <= reach; x++) {
+                float r = tile.read(uint2(clamp(q + int2(x, y), int2(0), last))).x;
+                if (r > (max(abs(x), abs(y)) - 1) * span) m = max(m, r);
             }
-            float w = clamp(other + 0.5 - r, 0.0, 1.0);
-            if (w <= 0) continue;
-            if (cat) {
-                // this pixel against the two rims (radius rb·disc, centres ±del·disc·e), in pixels, to first order in the distance
-                float2 v = -float2(off.x / zx, off.y), m = del * disc * e;
-                float big = rb * disc, r2 = big * big;
-                w *= clamp(min(r2 - dot(v - m, v - m), r2 - dot(v + m, v + m)) / (2 * big + 1e-3) + 0.5, 0.0, 1.0);
+        return float4(m, 0, 0, 1);
+    }
+
+    // The iris: how far it reaches toward angle `from`, relative to the circle of the same area.
+    static float irisReach(float from, constant Post& u) {
+        if (u.lens.x <= 2) return 1;
+        float side = 2 * M_PI_F / u.lens.x, cosHalf = cos(side / 2), area = u.traits.w > 0.5 ? u.bokeh.y : 1, poly = u.traits.w > 0.5 ? u.bokeh.x : 1;
+        from -= u.lens.y;
+        return area * (poly * cosHalf / cos(from - side * floor(from / side) - side / 2) + 1 - poly);
+    }
+
+    // Does a source of blur radius `radius` reach this pixel from offset `off`? 0...1, one pixel of antialiasing.
+    // turn: pi for what is behind focus (a gather mirrors the iris), 0 for what is in front (the lens mirrors it once more).
+    static float coverage(float radius, float2 off, float turn, float2 px, float2 size, constant Post& u) {
+        float2 v = float2(off.x / u.lens.z, off.y);
+        float r = length(v), disc = radius * irisReach(atan2(v.y, v.x) + turn, u);
+        float w = clamp(disc + 0.5 - r, 0.0, 1.0);
+        if (w <= 0 || u.traits.w < 0.5) return w;
+        if (u.cat.y > 0) {
+            // optical vignetting: the pupil cut by two rims displaced along the radial direction, to first order in the distance
+            float2 mid = size * 0.5, c = px - mid;
+            float2 e = normalize(float2(c.x / u.lens.z, c.y) + 1e-6);
+            float del = u.cat.y * length(c) / length(mid) / u.cat.x;
+            if (del * radius > 0.5) {
+                float2 m = del * radius * e;
+                float big = radius / u.cat.x, r2 = big * big;
+                w *= clamp(min(r2 - dot(-v - m, -v - m), r2 - dot(-v + m, -v + m)) / (2 * big + 1e-3) + 0.5, 0.0, 1.0);
             }
-            if (edge) w *= max(0.05, 1 + u.bokeh.z * (2 * pow(clamp(r / max(other, 1e-3), 0.0, 1.0), 4.0) - 0.5));
-            float3 rgb = t.rgb;
-            if (excess) rgb = min(rgb, u.cat.z) + bright.sample(sb, (px + off) / size, level(lod)).rgb;
-            sum += rgb * w;
-            total += w;
         }
-        return total > 0 ? sum / total : centre.rgb;
+        if (u.bokeh.z != 0) w *= max(0.05, 1 + u.bokeh.z * (2 * pow(clamp(r / max(disc, 1e-3), 0.0, 1.0), 4.0) - 0.5));
+        return w;
+    }
+
+    struct DOFLayers { float4 base [[color(0)]]; float4 near [[color(1)]]; };   // base: rgb, 1 = valid. near: rgb, opacity
+    fragment DOFLayers dofGatherFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> src [[texture(0)]],
+                                         texture2d<float> base [[texture(1)]], texture2d<float> near [[texture(2)]],
+                                         texture2d<float> info [[texture(3)]], texture2d<float> tiles [[texture(4)]]) {
+        constexpr sampler smip(coord::normalized, filter::linear, mip_filter::linear, address::clamp_to_edge);
+        constexpr sampler spoint(coord::normalized, filter::nearest, address::clamp_to_edge);
+        constexpr sampler slin(coord::pixel, filter::linear, address::clamp_to_edge);
+        float2 size = float2(src.get_width(), src.get_height());
+        float2 px = pos.xy * 2;                  // source px of this half-size texel
+        float2 toUV = 0.5 / float2(base.get_width(), base.get_height());   // source px -> uv of the half-size textures
+        float4 here = info.read(uint2(pos.xy));
+        DOFLayers o = { float4(0), float4(0) };
+
+        // Base layer. Under a blurred foreground it is filled from what lies behind it, sharp or not.
+        bool fill = here.y > 0;
+        float rc = fill ? here.y : here.x;
+        if (rc > 0.5) {
+            float reach = rc + 0.5;
+            int count = int(clamp(M_PI_F * reach * reach / 6, 24.0, 384.0));
+            float lod = clamp(log2(sqrt(M_PI_F * reach * reach / count) * 0.5), 0.0, 5.0);   // half-size texels between samples
+            float4 sum = 0;
+            for (int i = 0; i < count; i++) {
+                float r = sqrt((i + 0.5) / count) * reach, a = i * 2.39996323;
+                float2 off = r * float2(cos(a) * u.lens.z, sin(a));
+                float4 s = info.sample(spoint, (px + off) * toUV);
+                if (fill && s.z <= here.z * 1.15 + 0.1) continue;   // the foreground itself, or no farther than it
+                float other = s.x;
+                if (fill && other < 4) { sum += float4(src.sample(slin, px + off).rgb, 1); continue; }   // sharp or nearly sharp background
+                if (s.z > here.z) other = min(other, rc);   // farther samples spread no wider than the centre
+                float w = coverage(other, off, M_PI_F, px, size, u);
+                if (w > 0) sum += base.sample(smip, (px + off) * toUV, level(lod)) * w;
+            }
+            if (sum.a > 1e-4) o.base = float4(sum.rgb / sum.a, 1);
+        }
+
+        // Near layer: every near texel spreads its light over its own disc; the opacity is the share of the lens it covers.
+        float R = tiles.read(uint2(pos.xy) / kTile).x;
+        if (R > 1) {
+            float reach = R + 0.5;
+            int count = int(clamp(M_PI_F * reach * reach / 5, 32.0, 448.0));
+            float lod = clamp(log2(sqrt(M_PI_F * reach * reach / count) * 0.5), 0.0, 5.0);
+            float4 sum = 0;
+            float open = 0;   // the same samples through a full disc: cat-eye and edge profile dim it, they do not thin the object
+            for (int i = 0; i < count; i++) {
+                float r = sqrt((i + 0.5) / count) * reach, a = i * 2.39996323 + 1.0;
+                float2 off = r * float2(cos(a) * u.lens.z, sin(a));
+                open += coverage(R, off, 0, px, size, u);
+                float rn = info.sample(spoint, (px + off) * toUV).y;
+                if (rn <= 0) continue;
+                float w = coverage(rn, off, 0, px, size, u);
+                float own = rn * rn;
+                if (w > 0) sum += near.sample(smip, (px + off) * toUV, level(min(lod, max(log2(rn * 0.25), 0.0)))) * (w / own);
+            }
+            if (sum.a > 0) o.near = float4(sum.rgb / sum.a, saturate(sum.a * R * R / max(open, 1e-3)));
+        }
+        return o;
+    }
+
+    // Full size: the sharp picture, the blurred base where this pixel is out of focus, the near layer over both.
+    fragment float4 dofCompositeFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> src [[texture(0)]],
+                                         texture2d<float> base [[texture(1)]], texture2d<float> near [[texture(2)]]) {
+        constexpr sampler s(coord::normalized, filter::linear, address::clamp_to_edge);
+        float4 c = src.read(uint2(pos.xy));
+        float2 size = float2(src.get_width(), src.get_height());
+        float2 half_ = float2(base.get_width(), base.get_height()), uv = pos.xy * 0.5 / half_, d = 0.75 / half_;
+        float4 b = 0, n = 0;
+        for (int k = 0; k < 4; k++) {   // small tent: takes the grain out of the half-size gather
+            float2 at = uv + float2(k & 1 ? d.x : -d.x, k & 2 ? d.y : -d.y);
+            float4 bs = base.sample(s, at), ns = near.sample(s, at);
+            b += float4(bs.rgb * bs.a, bs.a);   // bs is valid (1) or empty (0); half-way texels count by their share
+            n += float4(ns.rgb * ns.a, ns.a);
+        }
+        float r = blurRadius(c.a, pos.xy, size, u), nf = nearness(c.a, r, u);
+        float3 out = c.rgb;
+        if (b.a > 0) out = mix(out, b.rgb / b.a, mix(saturate((r - 0.5) / 1.5), 1.0, nf));
+        if (n.a > 0) out = mix(out, n.rgb / n.a, n.a * 0.25);
+        return float4(out, c.a);
     }
 
     // ACES fit (Narkowicz); input scaled so 0.18 maps to 0.18 display linear (0.46 sRGB)
@@ -969,7 +1071,7 @@ enum Shaders {
         return add;
     }
 
-    // Half-size copy of what lies above the threshold cat.z (raw scene units): small bright sources, for the highlight gather and the flare.
+    // Half-size copy of what lies above the threshold cat.z (raw scene units): small bright sources, for the flare.
     fragment float4 brightFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]]) {
         uint2 q = uint2(pos.xy) * 2, last = uint2(tex.get_width() - 1, tex.get_height() - 1);
         float3 sum = 0;
@@ -981,7 +1083,7 @@ enum Shaders {
     }
 
     fragment float4 postFragment(float4 pos [[position]], constant Post& u [[buffer(0)]], texture2d<float> tex [[texture(0)]],
-                                 texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]], texture2d<float> bright [[texture(3)]],
+                                 texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]],
                                  constant float4* flareSrc [[buffer(1)]], texture1d<float> grade [[texture(4)]]) {
         float2 px = pos.xy - u.rect.xy;
         float3 out;   // display linear
@@ -1001,11 +1103,11 @@ enum Shaders {
                 float2 n = (sp - mid) / halfDiag;
                 if (u.traits.z != 0) sp = mid + n * (1 + u.traits.z * dot(n, n)) * halfDiag;   // r' = r (1 + k1 r²)
                 float2 shift = n * u.traits.y * k * 0.5 * dot(n, n) ;   // lateral CA: red and blue magnified differently, growing with the radius
-                c = depthOfField(tex, bright, sp, u);
-                if (u.traits.y > 0) { c.r = depthOfField(tex, bright, sp - shift, u).r; c.b = depthOfField(tex, bright, sp + shift, u).b; }
+                c = tex.sample(up, sp).rgb;
+                if (u.traits.y > 0) { c.r = tex.sample(up, sp - shift).r; c.b = tex.sample(up, sp + shift).b; }
                 c *= u.p.x;
             } else {
-                c = depthOfField(tex, bright, sp, u) * u.p.x;
+                c = tex.sample(up, sp).rgb * u.p.x;
             }
             if (u.vignette.w > 0.5) {
                 float2 q = px / u.rect.zw * 2 - 1;

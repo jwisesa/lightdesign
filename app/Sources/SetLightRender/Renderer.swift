@@ -765,17 +765,15 @@ public final class Renderer {
         let gradeTex = gradeTexture(input.grade)
         if input.kind == .monitor { lastMonitor = (uniforms, shown); lastGrade = gradeTex }
         var bright: MTLTexture?
-        if input.fx != nil, !third, input.exposure > 0 {   // highlights above 1.5 x clip, gathered separately (see brightFragment)
+        if input.fx?.flareOn == true, !third, input.exposure > 0 {   // sources above 1.5 x clip, for the flare (see brightFragment)
             uniforms.cat.z = 1.5 / input.exposure
-            uniforms.cat.w = 1
             bright = post.encodeBright(uniforms, source: shown, key: input.kind.rawValue + (moving ? "-moving" : ""), commandBuffer: cb)
-            if bright == nil { uniforms.cat.w = 0 }
         }
         var flare: MTLBuffer?
-        if let fx = input.fx, fx.flareOn, let bright {   // no source above the threshold: the buffer says 0 sources and the layer adds nothing
+        if let bright {   // no source above the threshold: the buffer says 0 sources and the layer adds nothing
             flare = post.encodeFlareSources(bright: bright, commandBuffer: cb)
         }
-        post.encode(uniforms, source: shown, pass: into, lut: lutTextures(), bright: bright, flare: flare, grade: gradeTex, commandBuffer: cb)
+        post.encode(uniforms, source: shown, pass: into, lut: lutTextures(), flare: flare, grade: gradeTex, commandBuffer: cb)
     }
 
     private func fogTarget(_ key: String, _ w: Int, _ h: Int) -> MTLTexture? {
