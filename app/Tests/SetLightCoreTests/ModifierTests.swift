@@ -214,3 +214,10 @@ import Testing
     s.removeCamera()
     #expect(s.cameraKeys.count == 1 && s.animation?.camera.count == 1)
 }
+
+@Test func focusSplitsTwoSubjects() throws {
+    let s = SceneDocument(camera: CameraRig(bodyId: "b", sensorMode: "m", lensId: "l", position: [0, 1.5, 0]))
+    let d = try #require(s.focusDistance(for: [[0, 1.5, -2], [0, 1.5, -6]]))
+    #expect(abs(d - 3) < 1e-6)
+    #expect(s.focusDistance(for: [[0, 1.5, 2]]) == nil)
+}

@@ -596,7 +596,7 @@ private struct CameraSections: View {
             }
             ValuePicker(title: "T-stop", value: rig.tStop, values: stopChoices) { "T\($0.formatted())" }
             focusSlider
-            Button("Focus on Character") { model.focusOnCharacter() }
+            focusButtons
         }
         if let lens = model.lens { lensCharacter(lens) }
         TapeSection("Exposure") {
@@ -673,6 +673,39 @@ private struct CameraSections: View {
                 }
             }
             if showSources { Text(c.evidenceLine).font(.caption).foregroundStyle(.secondary) }
+        }
+    }
+
+    @ViewBuilder private var focusButtons: some View {
+        let doc = model.document
+        LabeledContent("Focus on") {
+            HStack {
+                Menu("Choose…") {
+                    ForEach(doc.cast, id: \.0) { s, who in
+                        Button(doc.name(of: s)) { model.focus(on: [who.facePoint(model.catalog)]) }
+                    }
+                    if doc.cast.count > 1 { Button("All characters") { model.focus(on: model.characterFaces) } }
+                    let props = (doc.props ?? []).filter { !doc.isHidden(.prop($0.id)) }
+                    if !props.isEmpty {
+                        Divider()
+                        ForEach(props) { p in
+                            Button(doc.name(of: .prop(p.id))) { if let at = model.focusPoint(.prop(p.id)) { model.focus(on: [at]) } }
+                        }
+                    }
+                }
+                .fixedSize()
+                Button("Key Focus", systemImage: "diamond") { model.step { model.document.recordKey(.camera, at: model.playhead) } }
+                    .help("Keys this camera, focus included, at the playhead: two keys with different focus make a pull")
+            }
+        }
+        let limit = doc.depthOfField(model.catalog)
+        if doc.cast.count > 1 {
+            ForEach(doc.cast, id: \.0) { s, who in
+                let d = doc.depth(of: who.facePoint(model.catalog)), sharp = d >= limit.nearM && d <= limit.farM
+                LabeledContent(doc.name(of: s)) {
+                    Text("\(num(d)) m · \(sharp ? "sharp" : "soft")").monospacedDigit().foregroundStyle(sharp ? .green : .secondary)
+                }
+            }
         }
     }
 

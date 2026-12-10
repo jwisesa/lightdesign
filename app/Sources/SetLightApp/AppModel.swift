@@ -862,6 +862,24 @@ final class AppModel {
         document.camera.focusM = simd_distance(document.camera.position, facePoint)
     }
 
+    /// Pulls focus to one point, or between several. One undo step.
+    func focus(on points: [SIMD3<Double>]) {
+        guard let d = document.focusDistance(for: points) else { return }
+        step { document.camera.focusM = (d * 100).rounded() / 100 }
+    }
+
+    var characterFaces: [SIMD3<Double>] {
+        document.cast.filter { !document.isHidden($0.0) }.map { $0.1.facePoint(catalog) }
+    }
+
+    /// Where "focus on this" aims: a face, else the middle of the thing.
+    func focusPoint(_ s: Selection) -> SIMD3<Double>? {
+        if let who = document.who(s) { return who.facePoint(catalog) }
+        if case .prop(let id) = s, let p = document.prop(id) { return p.position + SIMD3(0, catalog.propSize(p).y / 2, 0) }
+        if s == .camera || s == .room { return nil }
+        return Gizmo.origin(s, document)
+    }
+
     // MARK: Monitor panel
 
     func toggleMonitor() {

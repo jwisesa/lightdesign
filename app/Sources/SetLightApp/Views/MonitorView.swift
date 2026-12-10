@@ -12,6 +12,7 @@ struct MonitorView: View {
     @AppStorage("monitorMatte") private var showMatte = false
     @AppStorage("monitorZebra") private var zebra = false
     @AppStorage("monitorPeaking") private var peaking = false
+    @AppStorage("showDOF") private var showDOF = true
 
     var body: some View {
         let picture = model.catalog.imageSensor(model.document.camera)
@@ -97,6 +98,7 @@ struct MonitorView: View {
             Toggle("False color", isOn: Binding(get: { model.panelDocument.falseColor }, set: { model.document.falseColor = $0 }))
             Toggle("Zebra 95%", isOn: $zebra)
             Toggle("Focus peaking", isOn: $peaking)
+            Toggle("Depth of field in third eye", isOn: $showDOF)
         } label: {
             Label("Assist", systemImage: "viewfinder")
         }

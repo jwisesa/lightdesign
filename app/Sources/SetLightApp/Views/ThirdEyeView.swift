@@ -8,6 +8,7 @@ struct ThirdEyeView: View {
     @Bindable var model: AppModel
     @State private var drop = DropPreview()
     @AppStorage("allGizmos") private var allGizmos = false
+    @AppStorage("showDOF") private var showDOF = true
     @AppStorage("swipePans") private var swipePans = false
     @AppStorage("orbitSpeed") private var orbitSpeed = 1.0
 
@@ -35,6 +36,7 @@ struct ThirdEyeView: View {
                 .accessibilityLabel("Third eye. Arrow keys move the selection.")
                 northArrow(size)
                 cameraPath(size)
+                depthPlanes(size)
                 labels(size)
                 gizmo(size)
                 dropMarker(size)
@@ -213,6 +215,32 @@ struct ThirdEyeView: View {
             }
             context.stroke(path, with: .color(Theme.tape), lineWidth: 2)
             if let p = screen(tip + north * 0.2, size) { context.draw(Text("N").font(.caption.bold()).foregroundStyle(Theme.tape), at: p) }
+        }
+        .allowsHitTesting(false)
+    }
+
+    /// What the lens holds sharp: frames across the view at the near limit, the focus and the far limit.
+    private func depthPlanes(_ size: CGSize) -> some View {
+        let doc = model.shown
+        return Canvas { context, _ in
+            guard showDOF, !doc.isHidden(.camera) else { return }
+            let sensor = model.catalog.imageSensor(doc.camera), limit = doc.depthOfField(model.catalog)
+            let forward = ViewMath.forward(yawDeg: doc.camera.yawDeg, tiltDeg: doc.camera.pitchDeg)
+            let a = doc.camera.yawDeg * .pi / 180, right = SIMD3(cos(a), 0, sin(a)), up = simd_cross(right, forward)
+            func plane(_ d: Double, _ color: Color, _ name: String, dash: [CGFloat]) {
+                guard d.isFinite, d > 0, d < 100 else { return }
+                let k = d / doc.camera.focalMm / 2
+                let c = doc.camera.position + forward * d, x = right * (sensor.widthMm * k), y = up * (sensor.heightMm * k)
+                let corners = [c - x - y, c + x - y, c + x + y, c - x + y].compactMap { screen($0, size) }
+                guard corners.count == 4 else { return }
+                var path = Path()
+                path.addLines(corners + [corners[0]])
+                context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: 1.5, dash: dash))
+                context.draw(Text("\(name) \(num(d)) m").font(.caption2.bold()).foregroundStyle(color), at: corners[3], anchor: .bottomLeading)
+            }
+            plane(limit.nearM, .white.opacity(0.7), "Near", dash: [4, 4])
+            plane(doc.camera.focusM, .yellow, "Focus", dash: [])
+            plane(limit.farM, .white.opacity(0.7), "Far", dash: [4, 4])
         }
         .allowsHitTesting(false)
     }
@@ -458,6 +486,7 @@ struct ThirdEyeView: View {
                 menu.addItem(ClosureItem("Duplicate") { model.duplicateSelected() })
                 menu.addItem(ClosureItem("Delete") { model.deleteSelected() })
             }
+            if let hit, let at = model.focusPoint(hit) { menu.addItem(ClosureItem("Focus Camera Here") { model.focus(on: [at]) }) }
             menu.addItem(ClosureItem("Frame Selection") { model.frameSelected() })
         }
         menu.addItem(ClosureItem("Frame All") { model.frameAll() })
