@@ -234,6 +234,8 @@ public extension SceneDocument {
         (location, sun) = (l.id, l.sun)
         if let iso = l.iso { camera.iso = iso }
         if let t = l.tStop { camera.tStop = t }
+        // the furniture is replaced: nobody stays on a removed seat
+        for (s, m) in cast where m.seatProp != nil { standUp(s) }
         if character.position.y < 0 { character.position.y = 0 }   // leaving a sunk seat
         if let a = l.actor, a.count == 2 { character.position = SIMD3(a[0], 0, a[1]) }
         if let s = l.seat, s.position.count == 3 {
@@ -247,7 +249,8 @@ public extension SceneDocument {
         let margin = 0.2   // assumed clearance for a light head or the camera
         let x = max(0, room.width / 2 - margin), z = max(0, room.depth / 2 - margin), top = max(0, room.height - margin)
         // eye level of the mannequin proportion: near enough for characters, which need the catalog
-        let face = character.position + SIMD3(0, character.heightM * (character.pose == "seated" ? 0.72 : 0.935), 0)
+        let who = subjectCharacter
+        let face = who.position + SIMD3(0, who.heightM * (who.isSeated ? 0.72 : 0.935), 0)
         func inside(_ p: SIMD3<Double>) -> SIMD3<Double> { SIMD3(min(max(p.x, -x), x), min(p.y, top), min(max(p.z, -z), z)) }
         let c = inside(camera.position)
         if c != camera.position {
@@ -264,7 +267,7 @@ public extension SceneDocument {
     }
 
     /// Drops the hidden flag and custom name of a removed object.
-    private mutating func forget(_ s: Selection) {
+    mutating func forget(_ s: Selection) {
         if isHidden(s) { toggleHidden(s) }
         names?[s.key] = nil
         if names?.isEmpty == true { names = nil }
@@ -304,6 +307,7 @@ public extension SceneDocument {
     }
 
     mutating func deleteProp(_ id: UUID) {
+        for (s, m) in cast where m.seatProp == id { updateCharacter(s) { $0.seatProp = nil } }   // the stand-in seat returns
         forget(.prop(id))
         props?.removeAll { $0.id == id }
         if props?.isEmpty == true { props = nil }

@@ -69,7 +69,7 @@ public enum Equipment {
         }
         if s.haze != nil { add("Haze", "Hazer", basis: "ASSUMED", note: "model not specified; its power is not in the load plan") }
         for prop in s.props ?? [] where !prop.isGear { add("Art department", c.propName(prop.asset)) }
-        if let who = s.character.asset(c) { add("Art department", "Wardrobe: " + (who.outfit.map { "\(who.person), \($0)" } ?? who.name)) }
+        for who in s.cast.compactMap({ $0.1.asset(c) }) { add("Art department", "Wardrobe: " + (who.outfit.map { "\(who.person), \($0)" } ?? who.name)) }
         return out
     }
 

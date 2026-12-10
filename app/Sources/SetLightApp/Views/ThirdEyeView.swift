@@ -50,6 +50,7 @@ struct ThirdEyeView: View {
                     .opacity(compact ? 0 : 1)
             }
             .overlay(alignment: .topLeading) { if !compact { viewControls } }
+            .overlay(alignment: .bottom) { seatPrompt.padding(.bottom, 32) }
             .overlay(alignment: .topTrailing) {
                 if !compact, model.document.haze != nil {
                     Text("Haze shows in the monitor and stills").font(.caption).foregroundStyle(.secondary).padding(6).allowsHitTesting(false)
@@ -59,6 +60,24 @@ struct ThirdEyeView: View {
             .onChange(of: size, initial: true) { model.thirdEyeSize = size }
         }
         .clipped()
+    }
+
+    /// Non-modal: shown while the selected character stands next to a free seat.
+    @ViewBuilder private var seatPrompt: some View {
+        if let offer = model.seatOffer {
+            let name = model.shown.names?[Selection.prop(offer.seat.prop).key]
+                ?? model.shown.prop(offer.seat.prop).map { model.catalog.propName($0.asset) } ?? "seat"
+            HStack(spacing: 8) {
+                Text("Sit on \(name)?").font(.callout)
+                if !offer.seat.measured { Text("seat height ASSUMED").font(.caption).foregroundStyle(Theme.assumed) }
+                Button("Sit") { model.sit(offer.who, on: offer.seat) }
+                Button("Not now") { model.declinedSeats.insert("\(offer.who.key)|\(offer.seat.prop)") }
+            }
+            .controlSize(.small)
+            .padding(6)
+            .background(Theme.ground.opacity(0.95), in: RoundedRectangle(cornerRadius: 6))
+            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Theme.edge))
+        }
     }
 
     private var viewControls: some View {
@@ -128,10 +147,12 @@ struct ThirdEyeView: View {
         let angles: (Double, Double)? = switch s {
         case .camera: (doc.camera.yawDeg, doc.camera.pitchDeg)
         case .light(let id): doc.lights.first { $0.id == id }.map { ($0.yawDeg, $0.tiltDeg) }
+        case .character, .person: doc.who(s).map { ($0.yawDeg, 0) }
         default: nil
         }
         guard let angles else { return [] }
-        return [("PAN \(num(angles.0, 0))°", 0), ("TILT \(num(angles.1, 0))°", 1)].compactMap { name, ring in
+        let names = [("PAN \(num(angles.0, 0))°", 0)] + (s.isCharacter ? [] : [("TILT \(num(angles.1, 0))°", 1)])
+        return names.compactMap { name, ring in
             Gizmo.knob(ring, s, doc, length: length).flatMap { screen($0, size) }.map { (name, $0, ring) }
         }
     }
@@ -211,6 +232,15 @@ struct ThirdEyeView: View {
                 label("\(s.names?[Selection.grip(g.id).key] ?? model.catalog.gripName(g))  \(num(g.position.y)) m", at: g.position, size,
                       selected: model.selection == .grip(g.id), spike: nil)
             }
+            // names, once there is more than one to tell apart
+            if s.others != nil {
+                ForEach(s.cast.map(\.0).filter { !s.isHidden($0) }, id: \.self) { who in
+                    if let m = s.who(who) {
+                        label(s.name(of: who) + (who == s.subjectSelection ? " (subject)" : ""), at: m.facePoint(model.catalog) + SIMD3(0, 0.25, 0), size,
+                              selected: model.selection == who, spike: nil)
+                    }
+                }
+            }
             if !s.isHidden(.camera) {
                 label("\(s.name(of: .camera))  \(num(s.camera.position.y)) m", at: s.camera.position, size,
                       selected: model.selection == .camera, spike: nil)
@@ -258,7 +288,7 @@ struct ThirdEyeView: View {
     }
 
     @ViewBuilder private func meterMarker(_ size: CGSize) -> some View {
-        if model.meterOn, let at = screen(model.meterPoint ?? model.shown.character.facePoint(model.catalog), size) {
+        if model.meterOn, let at = screen(model.meterPoint ?? model.shown.subjectCharacter.facePoint(model.catalog), size) {
             Image(systemName: "scope").font(.title2).foregroundStyle(.yellow)
                 .position(x: at.x, y: at.y).allowsHitTesting(false)
         }

@@ -100,7 +100,7 @@ struct CameraReadout: View {
         }
 
         // Incident meter at the face, dome toward the camera.
-        let face = s.character.facePoint(model.catalog)
+        let face = s.subjectCharacter.facePoint(model.catalog)
         let toCamera = camera.position - face
         let normal = simd_length(toCamera) > 0 ? simd_normalize(toCamera) : SIMD3(0, 0, 1)
         let readings = Photometry.illuminance(at: face, normal: normal, s, model.catalog)

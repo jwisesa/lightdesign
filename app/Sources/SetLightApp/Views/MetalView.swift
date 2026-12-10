@@ -103,7 +103,7 @@ final class ViewportView: MTKView, MTKViewDelegate {
         let converged = renderer.bounceConverged
         var lux: Double?
         if kind == .monitor || model.monitorHidden {
-            let face = scene3D.character.facePoint(model.catalog)
+            let face = scene3D.subjectCharacter.facePoint(model.catalog)
             let toCamera = scene3D.camera.position - face
             lux = scene3D.bounce ?? true
                 ? renderer.bounceLux(at: face, normal: simd_length(toCamera) > 0 ? toCamera : SIMD3(0, 0, 1)) : 0

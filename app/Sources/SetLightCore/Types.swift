@@ -204,6 +204,9 @@ public struct Mannequin: Codable, Equatable, Sendable {
     public var pose: String?            // "standing" (nil) or "seated"
     public var heightScale: Double?     // character only; nil = 1
     public var skinTone: SkinTone?      // characters whose skin is a separate material; nil = as authored
+    public var id: UUID?                // `SceneDocument.others` only; nil on the first character
+    public var lookYawDeg: Double?      // head turn about the neck, relative to the body
+    public var seatProp: UUID?          // sitting on this prop: no stand-in seat is drawn
 
     public init(heightM: Double = 1.75, yawDeg: Double = 0.0, albedo: Double = 0.35, position: SIMD3<Double> = SIMD3<Double>(0, 0, 0)) {
         self.heightM = heightM
@@ -304,6 +307,8 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var haze: Haze?              // nil = clear air
     public var colour: ColourSetup?     // recording profile, view mode, LUT and noise of the camera; nil = Scene view
     public var lensSetup: LensSetup?    // lens character on/off and flare amount; nil = automatic (on for characterised lenses)
+    public var others: [Mannequin]?     // characters after the first (`character`), each with an id
+    public var subject: UUID?           // whom camera, lights and meter aim at; nil = the first character
 
     public init(schemaVersion: Int = SceneDocument.currentVersion, room: Room = Room(), camera: CameraRig, character: Mannequin = Mannequin(), lights: [LightInstance] = [], orbit: OrbitState = OrbitState(), falseColor: Bool = false, bounce: Bool? = nil) {
         self.schemaVersion = schemaVersion

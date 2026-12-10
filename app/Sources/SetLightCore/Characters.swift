@@ -128,18 +128,43 @@ public extension Catalog {
 }
 
 public extension Mannequin {
+    /// ASSUMED limit for a head turn: further looks broken without a skeleton.
+    static let maxLookDeg = 45.0
+
     /// The chosen character, or nil for the mannequin (none chosen, or its files are missing).
     func asset(_ c: Catalog) -> CharacterAsset? {
         characterId.flatMap { id in c.characters.first { $0.id == id } }
     }
 
+    var isSeated: Bool { pose?.hasPrefix("seated") == true }
+
+    /// The pose to draw: the chosen one, or standing / seated when the character has no mesh for it.
+    func effectivePose(_ a: CharacterAsset?) -> String {
+        let p = pose ?? "standing"
+        guard let a, a.poses[p] == nil else { return p }
+        return isSeated ? "seated" : "standing"
+    }
+
+    /// Height of the underside of the hips above the character's feet, as placed.
+    func seatHeight(_ c: Catalog) -> Double {
+        let a = asset(c)
+        if let h = a?.poses[effectivePose(a)]?.seatHeight { return h * (heightScale ?? 1) }
+        return 0.22 * heightM   // mannequin proportion
+    }
+
     /// Where the camera, lights and meter aim.
     func facePoint(_ c: Catalog) -> SIMD3<Double> {
-        // mannequin: 0.935 of height is eye/nose level on an 8-head figure
-        guard let a = asset(c), let p = a.poses[pose ?? "standing"] ?? a.poses["standing"] else {
-            return position + SIMD3(0, heightM * 0.935, 0)
+        // mannequin: 0.935 of height is eye/nose level on an 8-head figure, 0.21 lower when seated
+        let a = asset(c)
+        guard let p = a?.poses[effectivePose(a)] ?? a?.poses["standing"] else {
+            return position + SIMD3(0, heightM * (isSeated ? 0.725 : 0.935), 0)
         }
-        let f = SIMD3(p.face[0], p.face[1], p.face[2]) * (heightScale ?? 1)
+        var f = SIMD3(p.face[0], p.face[1], p.face[2])
+        if let turn = lookYawDeg {   // the same neck axis as SceneMeshes.turnHead
+            let a = turn * .pi / 180
+            f = SIMD3(f.x + 0.10 * sin(a), f.y, f.z - 0.10 + 0.10 * cos(a))
+        }
+        f *= heightScale ?? 1
         let y = yawDeg * .pi / 180
         return position + SIMD3(f.x * cos(y) + f.z * sin(y), f.y, -f.x * sin(y) + f.z * cos(y))
     }

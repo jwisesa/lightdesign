@@ -22,8 +22,9 @@ public struct CharKey: Codable, Equatable, Sendable {
     public var t: Double
     public var position: SIMD3<Double>
     public var yawDeg: Double
+    public var who: UUID?            // nil = the first character
 
-    public init(t: Double, _ m: Mannequin) { (self.t, position, yawDeg) = (t, m.position, m.yawDeg) }
+    public init(t: Double, _ m: Mannequin) { (self.t, position, yawDeg, who) = (t, m.position, m.yawDeg, m.id) }
 }
 
 public struct Animation: Codable, Equatable, Sendable {
@@ -107,14 +108,18 @@ public extension SceneDocument {
                 s.camera.focusM = Interpolate.ratio(k.focusM, n.focusM, u)
             }
         }
-        if let (i, j, u) = Interpolate.segment(a.character.map(\.t), t) {
-            let k = a.character[i], n = a.character[j]
-            if i == j || u == 0 {
-                (s.character.position, s.character.yawDeg) = (k.position, k.yawDeg)
-            } else {
-                s.character.position = Interpolate.spline(i > 0 ? a.character[i - 1].position : nil, k.position, n.position,
-                                                          j + 1 < a.character.count ? a.character[j + 1].position : nil, u)
-                s.character.yawDeg = Interpolate.angle(k.yawDeg, n.yawDeg, u)
+        for (sel, m) in cast {
+            let keys = a.character.filter { $0.who == m.id }
+            guard let (i, j, u) = Interpolate.segment(keys.map(\.t), t) else { continue }
+            let k = keys[i], n = keys[j]
+            s.updateCharacter(sel) { who in
+                if i == j || u == 0 {
+                    (who.position, who.yawDeg) = (k.position, k.yawDeg)
+                } else {
+                    who.position = Interpolate.spline(i > 0 ? keys[i - 1].position : nil, k.position, n.position,
+                                                      j + 1 < keys.count ? keys[j + 1].position : nil, u)
+                    who.yawDeg = Interpolate.angle(k.yawDeg, n.yawDeg, u)
+                }
             }
         }
         return s
@@ -132,18 +137,19 @@ public extension SceneDocument {
 
     private static let keyTolerance = 1e-6
 
-    /// Keys the camera or character as it stands now, replacing a key at the same time. Makes the animation if needed.
+    /// Keys the camera or a character as it stands now, replacing a key at the same time. Makes the animation if needed.
     mutating func recordKey(_ s: Selection, at time: Double) {
-        guard s == .camera || s == .character else { return }
+        let who = who(s)
+        guard s == .camera || who != nil else { return }
         var a = animation ?? Animation(fps: min(max(camera.fps, 1), 240))
         let t = a.snapped(time)
-        if s == .camera {
+        if let who {
+            a.character.removeAll { $0.who == who.id && abs($0.t - t) < Self.keyTolerance }
+            a.character.append(CharKey(t: t, who))
+        } else {
             let old = a.camera.first { abs($0.t - t) < Self.keyTolerance }
             a.camera.removeAll { abs($0.t - t) < Self.keyTolerance }
             a.camera.append(CamKey(t: t, camera, ease: old?.ease ?? .smooth))
-        } else {
-            a.character.removeAll { abs($0.t - t) < Self.keyTolerance }
-            a.character.append(CharKey(t: t, character))
         }
         animation = a.sanitised
     }
@@ -151,19 +157,17 @@ public extension SceneDocument {
     func hasKey(_ s: Selection, at time: Double) -> Bool {
         guard let a = animation else { return false }
         let t = a.snapped(time)
-        switch s {
-        case .camera: return a.camera.contains { abs($0.t - t) < Self.keyTolerance }
-        case .character: return a.character.contains { abs($0.t - t) < Self.keyTolerance }
-        default: return false
-        }
+        if s == .camera { return a.camera.contains { abs($0.t - t) < Self.keyTolerance } }
+        guard let who = who(s) else { return false }
+        return a.character.contains { $0.who == who.id && abs($0.t - t) < Self.keyTolerance }
     }
 
     /// Removes the key under the playhead. An animation with no keys left is dropped.
     mutating func deleteKey(_ s: Selection, at time: Double) {
         guard hasKey(s, at: time), var a = animation else { return }
-        let t = a.snapped(time)
+        let t = a.snapped(time), id = who(s)?.id
         if s == .camera { a.camera.removeAll { abs($0.t - t) < Self.keyTolerance } }
-        else { a.character.removeAll { abs($0.t - t) < Self.keyTolerance } }
+        else { a.character.removeAll { $0.who == id && abs($0.t - t) < Self.keyTolerance } }
         animation = a.camera.isEmpty && a.character.isEmpty ? nil : a
     }
 }

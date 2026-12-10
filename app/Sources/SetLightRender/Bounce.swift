@@ -6,6 +6,7 @@ import simd
 struct BounceKey: Equatable {
     var room: Room
     var character: Mannequin
+    var others: [Mannequin]?
     var lights: [LightInstance]
     var fixtures: [FixtureSpec]
     var characters: [CharacterAsset] = []

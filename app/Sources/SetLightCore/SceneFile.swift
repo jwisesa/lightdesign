@@ -28,6 +28,7 @@ public enum SceneFile {
         scene.haze = loose.haze
         scene.colour = loose.colour
         scene.lensSetup = loose.lensSetup
+        (scene.others, scene.subject) = (loose.others, loose.subject)
         for i in (scene.props ?? []).indices {
             if let s = scene.props![i].scale { scene.props![i].scale = PropInstance.scaleRange.contains(s) ? s : nil }
         }
@@ -52,9 +53,24 @@ public enum SceneFile {
         f(&s.camera.yawDeg, -3600...3600, 0); f(&s.camera.pitchDeg, -90...90, 0); f(&s.camera.rollDeg, -3600...3600, 0)
         if let a = s.camera.frameLineAspect { s.camera.frameLineAspect = a.isFinite && a >= 0.1 && a <= 10 ? a : nil }
         p3(&s.camera.position, 1000, r.position)
-        f(&s.character.heightM, 0.3...3, 1.75); f(&s.character.albedo, 0...1, 0.35); f(&s.character.yawDeg, -3600...3600, 0)
-        if let h = s.character.heightScale { s.character.heightScale = h.isFinite ? min(max(h, 0.3), 3) : nil }
-        p3(&s.character.position, 1000, .zero)
+        func person(_ m: inout Mannequin) {
+            f(&m.heightM, 0.3...3, 1.75); f(&m.albedo, 0...1, 0.35); f(&m.yawDeg, -3600...3600, 0)
+            if let h = m.heightScale { m.heightScale = h.isFinite ? min(max(h, 0.3), 3) : nil }
+            if let a = m.lookYawDeg { m.lookYawDeg = a.isFinite ? min(max(a, -Mannequin.maxLookDeg), Mannequin.maxLookDeg) : nil }
+            p3(&m.position, 1000, .zero)
+        }
+        person(&s.character)
+        s.character.id = nil
+        if var o = s.others {
+            var seen = Set<UUID>()
+            o = Array(o.prefix(SceneDocument.maxOthers))
+            for i in o.indices {
+                person(&o[i])
+                if o[i].id.map({ !seen.insert($0).inserted }) ?? true { o[i].id = UUID(); seen.insert(o[i].id!) }
+            }
+            s.others = o.isEmpty ? nil : o
+        }
+        if let id = s.subject, s.others?.contains(where: { $0.id == id }) != true { s.subject = nil }
         f(&s.orbit.distanceM, 0.1...10_000, 12); f(&s.orbit.elevationDeg, -90...90, 30); f(&s.orbit.azimuthDeg, -3600...3600, 35)
         p3(&s.orbit.target, 1000, [0, 1, 0])
         for i in (s.grip ?? []).indices {
@@ -186,6 +202,8 @@ public enum SceneFile {
         var haze: Haze?
         var colour: ColourSetup?
         var lensSetup: LensSetup?
+        var others: [Mannequin]?
+        var subject: UUID?
     }
 }
 

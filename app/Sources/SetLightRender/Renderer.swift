@@ -116,7 +116,7 @@ public final class Renderer {
     public nonisolated static let scopeSize = (width: 192, height: 108)
     let bounce: Bounce
     // Building and uploading meshes is the main CPU cost; a light drag rebuilds only that light.
-    private struct StaticKey: Equatable { var open: Bool; var room: Room; var character: Mannequin; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset]; var props: [PropAsset]; var hidden: [String]? }
+    private struct StaticKey: Equatable { var open: Bool; var room: Room; var character: Mannequin; var others: [Mannequin]?; var camera: CameraRig; var fixtures: [FixtureSpec]; var characters: [CharacterAsset]; var props: [PropAsset]; var hidden: [String]? }
     private var staticDraws: (key: StaticKey, draws: [Draw])?
     private var lightDraws: [UUID: (light: LightInstance, draws: [Draw])] = [:]
     private var propDraws: [UUID: (prop: PropInstance, loading: Bool, draws: [Draw])] = [:]
@@ -281,7 +281,7 @@ public final class Renderer {
         var shell = s.room
         if shell.outdoor != nil { shell.outdoor = Outdoor() }   // dragging the sun rebuilds no geometry
         if let d = shell.daylight { shell.daylight = Outdoor(); shell.daylight?.cctSky = d.cctSky }
-        let key = StaticKey(open: s.openWindows, room: shell, character: s.character, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden)
+        let key = StaticKey(open: s.openWindows, room: shell, character: s.character, others: s.others, camera: s.camera, fixtures: c.fixtures, characters: c.characters, props: c.props, hidden: s.hidden)
         if staticDraws?.key.props != c.props { propDraws = [:] }
         if staticDraws?.key.fixtures != c.fixtures { lightDraws = [:] }
         let rebuilt = staticDraws?.key != key
@@ -330,7 +330,7 @@ public final class Renderer {
         }
         let lights = Photometry.renderLights(s, c)
         let room = (s.bounce ?? true) && !s.isHidden(.room) ? s.room : nil
-        let bounceKey = BounceKey(room: s.room, character: s.character, lights: s.visibleLights, fixtures: c.fixtures,
+        let bounceKey = BounceKey(room: s.room, character: s.character, others: s.others, lights: s.visibleLights, fixtures: c.fixtures,
                                   characters: c.characters, props: s.visibleProps, hidden: s.hidden, grips: s.visibleGrips, loading: ImportedModel.loadingCount, environment: s.environment, haze: s.haze)
         let grips = s.gripSurfaces(c)
         let sky = Self.sky(s.room)

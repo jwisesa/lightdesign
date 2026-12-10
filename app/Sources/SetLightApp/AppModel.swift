@@ -259,7 +259,7 @@ final class AppModel {
 
     /// K: a key for the selected camera or character at the playhead.
     func recordKey() -> Bool {
-        guard let s = selection, s == .camera || s == .character else { return false }
+        guard let s = selection, s == .camera || s.isCharacter else { return false }
         pause()
         step { document.recordKey(s, at: playhead) }
         return true
@@ -345,6 +345,7 @@ final class AppModel {
         if case .light = selection, selectedLight == nil { selection = .camera }
         if case .prop = selection, selectedProp == nil { selection = .camera }
         if case .grip = selection, selectedGrip == nil { selection = .camera }
+        if case .person = selection, selectedCharacter == nil { selection = .camera }
     }
 
     /// One discrete edit, one undo step, never merged with a neighbour.
@@ -376,7 +377,52 @@ final class AppModel {
     }
 
     /// Lights, props and grips can be copied and removed.
-    var canDuplicate: Bool { selectedLight != nil || selectedProp != nil || selectedGrip != nil }
+    var canDuplicate: Bool { selectedLight != nil || selectedProp != nil || selectedGrip != nil || selectedCharacter != nil }
+
+    var selectedCharacter: Mannequin? { selection.flatMap { document.who($0) } }
+
+    // MARK: Characters
+
+    /// A new character: on the dropped floor point, else 0.8 m to the right of the subject in the camera's view. One undo step.
+    func addCharacter(_ id: String, at floor: SIMD3<Double>? = nil) {
+        step {
+            var m = Mannequin()
+            m.characterId = id.isEmpty ? nil : id
+            let yaw = document.camera.yawDeg * .pi / 180, subject = document.subjectCharacter
+            m.position = floor ?? SIMD3(subject.position.x + 0.8 * cos(yaw), 0, subject.position.z + 0.8 * sin(yaw))
+            if let s = document.addCharacter(m) { selection = s }
+        }
+    }
+
+    // MARK: Sitting
+
+    /// "character|prop" pairs the user said no to.
+    var declinedSeats: Set<String> = []
+
+    var seatOffer: (who: Selection, seat: Seat)? {
+        guard !interacting, let s = selection, !shown.isHidden(s), let seat = shown.seatOffer(s, catalog),
+              !declinedSeats.contains("\(s.key)|\(seat.prop)") else { return nil }
+        return (s, seat)
+    }
+
+    func sit(_ s: Selection, on seat: Seat) { step { document.sit(s, on: seat, catalog) } }
+    func standUp(_ s: Selection) {
+        // do not offer the same seat straight back
+        if let prop = document.who(s)?.seatProp { declinedSeats.insert("\(s.key)|\(prop)") }
+        step { document.standUp(s) }
+    }
+
+    func arrangeConversation(seated: Bool) {
+        step {
+            let s = selection.flatMap { document.who($0) == nil ? nil : $0 } ?? document.subjectSelection
+            // a second person of someone else than the first, else the mannequin
+            let used = document.who(s)?.asset(catalog)?.person
+            var partner = Mannequin()
+            partner.characterId = catalog.people.first { $0[0].person != used && $0[0].group == "Adults" }?[0].id
+            document.arrangeConversation(s, partner: partner, seated: seated)
+            selection = s
+        }
+    }
 
     func duplicateSelected() {
         step {
@@ -388,6 +434,7 @@ final class AppModel {
                     selection = .prop(copy)
                 }
             case .grip(let id): if let copy = document.duplicateGrip(id) { selection = .grip(copy) }
+            case .character, .person: if let copy = selection.flatMap({ document.duplicateCharacter($0) }) { selection = copy }
             default: break
             }
         }
@@ -402,7 +449,7 @@ final class AppModel {
 
     /// Facing the character; without a drop point, a step to its camera-right. One undo step.
     func addGrip(_ m: Modifier, at floor: SIMD3<Double>? = nil) {
-        let spot = floor ?? document.character.position + SIMD3(1.3 + 0.2 * Double(document.grip?.count ?? 0), 0, 0.4)
+        let spot = floor ?? document.subjectCharacter.position + SIMD3(1.3 + 0.2 * Double(document.grip?.count ?? 0), 0, 0.4)
         let target = facePoint
         step { if let id = document.addGrip(m, at: spot, facing: target) { selection = .grip(id) } }
     }
@@ -433,15 +480,6 @@ final class AppModel {
         }
     }
 
-    /// The scene has one character: this changes who it is ("" = mannequin) and, for a drop, where. One undo step.
-    func placeCharacter(_ id: String, at floor: SIMD3<Double>? = nil) {
-        step {
-            document.character.characterId = id.isEmpty ? nil : id
-            if let floor { document.character.position = floor }
-            selection = .character
-        }
-    }
-
     // MARK: Catalog drag and drop
 
     /// Row payloads: a fixture id, or "mod:", "prop:" or "char:" and an id. Anything else is ignored.
@@ -461,7 +499,7 @@ final class AppModel {
         switch kind {
         case "mod": if let m = catalog.modifier(id) { addGrip(m, at: floor) }
         case "prop": addProp(id, at: floor)
-        case "char": placeCharacter(id, at: floor)
+        case "char": addCharacter(id, at: floor)
         default: if let f = fixture(id) { placeLight(f, at: floor) }
         }
     }
@@ -655,7 +693,7 @@ final class AppModel {
         return document.lights.first { $0.id == id }
     }
 
-    var facePoint: SIMD3<Double> { document.character.facePoint(catalog) }
+    var facePoint: SIMD3<Double> { document.subjectCharacter.facePoint(catalog) }
 
     // MARK: Edits
 
@@ -686,7 +724,7 @@ final class AppModel {
     func addLight(_ f: FixtureSpec) {
         // Successive lights step around the character so they do not stack.
         let angle = (45 + Double(document.lights.count % 8) * -90 + Double(document.lights.count / 4) * 20) * .pi / 180
-        let c = document.character.position
+        let c = document.subjectCharacter.position
         var light = LightInstance(fixtureId: f.id, name: f.model,
                                   position: SIMD3(c.x + 2 * sin(angle), 2.2, c.z + 2 * cos(angle)))
         Self.aim(&light, at: facePoint)
@@ -709,6 +747,10 @@ final class AppModel {
         case .light(let id): step { document.deleteLight(id) }
         case .prop(let id): step { document.deleteProp(id) }
         case .grip(let id): step { document.deleteGrip(id) }
+        case .character, .person:
+            var gone = false
+            step { gone = selection.map { document.deleteCharacter($0) } ?? false }
+            if !gone { return }   // the scene keeps one character
         default: return
         }
         selection = .camera
@@ -742,7 +784,7 @@ final class AppModel {
 
     /// Incident meter: direct (no occlusion) from every source, plus estimated room bounce and sky.
     func meterReading() -> MeterReading {
-        let doc = shown, point = meterPoint ?? doc.character.facePoint(catalog)
+        let doc = shown, point = meterPoint ?? doc.subjectCharacter.facePoint(catalog)
         var toward = doc.camera.position - point
         if meterAim == .up { toward = SIMD3(0, 1, 0) }
         if case .light(let id) = meterAim, let l = doc.lights.first(where: { $0.id == id }) { toward = l.position - point }
@@ -867,6 +909,8 @@ final class AppModel {
                 updateProp(prop.id) { $0.yawDeg = ($0.yawDeg + turn).remainder(dividingBy: 360) }
             } else if let g = selectedGrip {
                 document.updateGrip(g.id) { $0.yawDeg = ($0.yawDeg + turn).remainder(dividingBy: 360) }
+            } else if let s = selection, selectedCharacter != nil {
+                document.updateCharacter(s) { $0.yawDeg = ($0.yawDeg + turn).remainder(dividingBy: 360) }
             } else {
                 return false
             }
@@ -912,7 +956,9 @@ final class AppModel {
         }
         switch selection {
         case .camera: document.camera.position = moved(document.camera.position)
-        case .character where delta.y == 0: document.character.position += delta
+        case .character, .person:
+            guard delta.y == 0, let s = selection, let m = selectedCharacter else { return false }
+            document.moveCharacter(s, to: m.position + delta)
         case .light(let id): updateLight(id) { $0.position = moved($0.position) }
         case .prop(let id):
             let room = document.room, catalog = catalog

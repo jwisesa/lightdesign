@@ -61,7 +61,8 @@ struct InspectorView: View {
         Form {
             switch model.selection {
             case .camera: CameraSections(model: model)
-            case .character: character
+            case .character, .person:
+                if let s = model.selection, model.document.who(s) != nil { characterSections(s).id(s) }
             case .room: room
             case .light(let id):
                 if let light = model.selectedLight {
@@ -89,62 +90,82 @@ struct InspectorView: View {
             set: { new in model.updateLight(light.id) { $0 = new } })
     }
 
-    @ViewBuilder private var character: some View {
+    @ViewBuilder private func characterSections(_ s: Selection) -> some View {
+        // looks the character up each time, so a deleted one is never written back
+        let m = Binding<Mannequin>(get: { model.document.who(s) ?? model.document.character },
+                                   set: { new in model.document.updateCharacter(s) { $0 = new } })
         TapeSection("Character") {
-            let asset = model.document.character.asset(model.catalog)
+            let who = m.wrappedValue
+            let asset = who.asset(model.catalog)
             // one row per person: the tag is the outfit in use, else the person's first
             let people = model.catalog.people.map { outfits in outfits.first { $0.id == asset?.id } ?? outfits[0] }
-            Picker("Model", selection: $model.document.character.characterId) {
+            Picker("Model", selection: m.characterId) {
                 Text("Mannequin").tag(String?.none)
                 ForEach(["Adults", "Professions", "Children"], id: \.self) { group in
                     Section(group) {
                         ForEach(people.filter { $0.group == group }) { Text($0.outfit == nil ? $0.name : $0.person).tag(String?.some($0.id)) }
                     }
                 }
-                if let id = model.document.character.characterId, asset == nil {
+                if let id = who.characterId, asset == nil {
                     Text("\(id) (files missing)").tag(String?.some(id))
                 }
             }
             if let asset, let outfits = model.catalog.people.first(where: { $0.contains { $0.id == asset.id } }), outfits.count > 1 {
-                Picker("Outfit", selection: $model.document.character.characterId) {
+                Picker("Outfit", selection: m.characterId) {
                     ForEach(outfits) { Text($0.outfit ?? $0.name).tag(String?.some($0.id)) }
                 }
             }
             if let asset, asset.materials.contains(where: { $0.skin == true }) {
-                NumberRow(title: "Skin tone", value: Binding(get: { (model.document.character.skinTone ?? asset.skinTone)?.value ?? 0.2 },
-                                                              set: { model.document.character.skinTone = SkinTone($0) }),
+                NumberRow(title: "Skin tone", value: Binding(get: { (m.wrappedValue.skinTone ?? asset.skinTone)?.value ?? 0.2 },
+                                                              set: { m.wrappedValue.skinTone = SkinTone($0) }),
                           range: 0...1, step: 0.01)
                     .help("0 lightest, 1 darkest")
-                if model.document.character.skinTone != nil {
-                    Button("Default skin tone") { model.document.character.skinTone = nil }
+                if who.skinTone != nil {
+                    Button("Default skin tone") { m.wrappedValue.skinTone = nil }
                 }
             }
+            // a pose the model has no mesh for is not offered
+            Picker("Pose", selection: Binding(get: { who.effectivePose(asset) },
+                                              set: { new in
+                                                  if !new.hasPrefix("seated"), who.seatProp != nil { model.standUp(s) }
+                                                  model.document.updateCharacter(s) { $0.pose = new == "standing" ? nil : new }
+                                              })) {
+                ForEach(Pose.all.filter { asset == nil ? $0.id != "lean" : asset?.poses[$0.id] != nil }, id: \.id) { Text($0.name).tag($0.id) }
+            }
+            if who.seatProp != nil {
+                Button("Stand up") { model.standUp(s) }
+            } else if let seat = model.document.seatOffer(s, model.catalog) {
+                Button("Sit on the seat next to them") { model.sit(s, on: seat) }
+            }
             if let asset {
-                Picker("Pose", selection: Binding(get: { model.document.character.pose ?? "standing" },
-                                                  set: { model.document.character.pose = $0 })) {
-                    Text("Standing").tag("standing")
-                    Text("Seated").tag("seated")
-                }
-                NumberRow(title: "Height scale", value: Binding(get: { model.document.character.heightScale ?? 1 },
-                                                                set: { model.document.character.heightScale = $0 }),
+                NumberRow(title: "Height scale", value: Binding(get: { m.wrappedValue.heightScale ?? 1 },
+                                                                set: { m.wrappedValue.heightScale = $0 }),
                           range: 0.5...1.5, step: 0.01)
                 LabeledContent("Standing height") {
-                    Text("\(num(asset.heightM * (model.document.character.heightScale ?? 1))) m").monospacedDigit()
+                    Text("\(num(asset.heightM * (who.heightScale ?? 1))) m").monospacedDigit()
                 }
                 .help("Includes hair and shoes")
                 LabeledContent("Source") {
-                    Text("Microsoft Rocketbox, \(asset.license)").help(asset.source)
+                    Text("\(asset.source.contains("makehuman") ? "MakeHuman" : "Microsoft Rocketbox"), \(asset.license)").help(asset.source)
                 }
             } else {
-                NumberRow(title: "Height", value: $model.document.character.heightM, unit: "m", range: 0.5...2.5, step: 0.01)
-                NumberRow(title: "Albedo", value: $model.document.character.albedo, range: 0.02...0.95, step: 0.01)
+                NumberRow(title: "Height", value: m.heightM, unit: "m", range: 0.5...2.5, step: 0.01)
+                NumberRow(title: "Albedo", value: m.albedo, range: 0.02...0.95, step: 0.01)
                     .help("Assumed skin and wardrobe average")
             }
-            NumberRow(title: "Facing", value: $model.document.character.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1)
+            NumberRow(title: "Facing", value: m.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1)
+            Text("Facing is the character's pan: press E and drag the ring or PAN knob, or [ ] for 15° steps").font(.caption).foregroundStyle(.secondary)
+            if asset != nil {
+                NumberRow(title: "Head turn", value: Binding(get: { m.wrappedValue.lookYawDeg ?? 0 },
+                                                              set: { m.wrappedValue.lookYawDeg = $0 == 0 ? nil : $0 }),
+                          unit: "°", range: -Mannequin.maxLookDeg...Mannequin.maxLookDeg, step: 5, digits: 0)
+            }
+            Toggle("Subject (camera and meter)", isOn: Binding(get: { model.document.subjectSelection == s },
+                                                               set: { model.document.setSubject($0 ? s : .character) }))
         }
         TapeSection("Position") {
-            NumberRow(title: "X", value: $model.document.character.position.x, unit: "m")
-            NumberRow(title: "Z", value: $model.document.character.position.z, unit: "m")
+            NumberRow(title: "X", value: Binding(get: { m.wrappedValue.position.x }, set: { model.document.moveCharacter(s, to: SIMD3($0, m.wrappedValue.position.y, m.wrappedValue.position.z)) }), unit: "m")
+            NumberRow(title: "Z", value: Binding(get: { m.wrappedValue.position.z }, set: { model.document.moveCharacter(s, to: SIMD3(m.wrappedValue.position.x, m.wrappedValue.position.y, $0)) }), unit: "m")
         }
     }
 

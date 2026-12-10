@@ -26,7 +26,7 @@ public enum SceneMeshes {
             it.isShell = true
             return it
         }
-        if !s.isHidden(.character) { items += characterItems(s.character, c) }
+        for (sel, m) in s.cast where !s.isHidden(sel) { items += characterItems(m, c) }
         if walls {
             // after the room faces and the character, which tests find by index
             items += (s.room.cyc ?? []).map {
@@ -327,29 +327,57 @@ public enum SceneMeshes {
 
     // MARK: Character
 
-    /// The textured character (plus a plain seat when seated), else the mannequin.
+    /// The textured character (plus a plain seat when seated on nothing), else the mannequin.
     public static func characterItems(_ m: Mannequin, _ c: Catalog) -> [DrawItem] {
-        let pose = m.pose ?? "standing"
-        guard let a = m.asset(c), let groups = a.groups(pose: pose) else {
-            return [item(mannequinMesh(m), .diffuse(albedo: V3(repeating: Float(m.albedo))), both, shadow: true, bounce: true)]
+        let a = m.asset(c)
+        let pose = m.effectivePose(a)
+        guard let a, let groups = a.groups(pose: pose) else {
+            var items = [item(mannequinMesh(m), .diffuse(albedo: V3(repeating: Float(m.albedo))), both, shadow: true, bounce: true)]
+            if m.isSeated, m.seatProp == nil { items.append(standInSeat(m, height: Float(m.seatHeight(c)), scale: Float(m.heightM / 1.75))) }
+            return items
         }
         let s = Float(m.heightScale ?? 1)
         let place = placement(m) * simd_float4x4(diagonal: SIMD4(s, s, s, 1))
+        let face = a.poses[pose].map { V3(Float($0.face[0]), Float($0.face[1]), Float($0.face[2])) }
         var items = groups.map { g in
             let mat = a.materials[g.material]
             let tone = mat.skin == true ? (m.skinTone ?? a.skinTone)?.factor : nil
-            var i = item(g.mesh.transformed(by: place), .diffuse(albedo: tone ?? V3(repeating: 1)), both, shadow: true, bounce: true)
+            var mesh = g.mesh
+            if let face, let turn = m.lookYawDeg, turn != 0 { mesh = turnHead(mesh, face: face, yawDeg: Float(turn)) }
+            var i = item(mesh.transformed(by: place), .diffuse(albedo: tone ?? V3(repeating: 1)), both, shadow: true, bounce: true)
             i.maps = SurfaceMaps(albedo: a.folder.appending(path: mat.albedo), normal: mat.normal.map { a.folder.appending(path: $0) },
                                  alpha: mat.alpha)
             // ASSUMED mask unless the manifest says: "head" materials are skin; body textures mix skin and cloth. Hair cards stay matte.
             i.surface = mat.skin ?? mat.name.contains("head") ? .skin : mat.alpha ? .matte : .gloss(roughness: 0.6)
             return i
         }
-        if let h = a.poses[pose]?.seatHeight.map({ Float($0) * s }), h > 0 {
-            let seat = Prim.box(size: V3(0.36 * s, h, 0.32 * s)).transformed(by: placement(m) * Prim.translation(V3(0, h / 2, -0.04 * s)))
-            items.append(item(seat, .diffuse(albedo: V3(repeating: 0.12)), both, shadow: true, bounce: true))
+        if m.isSeated, m.seatProp == nil, let h = a.poses[pose]?.seatHeight.map({ Float($0) * s }), h > 0 {
+            items.append(standInSeat(m, height: h, scale: s))
         }
         return items
+    }
+
+    private static func standInSeat(_ m: Mannequin, height h: Float, scale s: Float) -> DrawItem {
+        let seat = Prim.box(size: V3(0.36 * s, h, 0.32 * s)).transformed(by: placement(m) * Prim.translation(V3(0, h / 2, -0.04 * s)))
+        return item(seat, .diffuse(albedo: V3(repeating: 0.12)), both, shadow: true, bounce: true)
+    }
+
+    // ponytail: the meshes have no skeleton, so a head turn is a soft vertex rotation above the neck (yaw only; long hair
+    // and a hand held at face height can shear). Neck position below the face point is ASSUMED. Skinned meshes would fix it.
+    static func turnHead(_ mesh: Mesh, face: V3, yawDeg: Float) -> Mesh {
+        var out = mesh
+        let pivot = V3(face.x, face.y - 0.13, face.z - 0.10)
+        func smooth(_ a: Float, _ b: Float, _ x: Float) -> Float { let t = min(max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t) }
+        for i in out.positions.indices {
+            let p = out.positions[i] - pivot
+            let w = smooth(-0.05, 0.05, p.y) * (1 - smooth(0.18, 0.26, (p.x * p.x + p.z * p.z).squareRoot()))
+            guard w > 0 else { continue }
+            let a = yawDeg * .pi / 180 * w, c = cos(a), s = sin(a)
+            func turn(_ v: V3) -> V3 { V3(v.x * c + v.z * s, v.y, -v.x * s + v.z * c) }
+            out.positions[i] = pivot + turn(p)
+            out.normals[i] = turn(out.normals[i])
+        }
+        return out
     }
 
     static func placement(_ m: Mannequin) -> simd_float4x4 {
@@ -364,6 +392,9 @@ public enum SceneMeshes {
     static func mannequinMesh(_ m: Mannequin) -> Mesh {
         let H = Float(m.heightM)
         func P(_ x: Float, _ y: Float, _ z: Float) -> V3 { V3(x, y, z) * H }
+        let pose = m.pose ?? "standing"
+        // seated: hips drop by 0.21 of the height, thighs forward
+        let drop: Float = m.isSeated ? 0.21 : 0
         var parts: [Mesh] = [
             Prim.sphere(center: P(0, 0.9375, 0), radius: 0.0625 * H),       // head, top at H
             Prim.capsule(from: P(0, 0.79, 0), to: P(0, 0.855, 0), radius: 0.032 * H),  // neck
@@ -371,14 +402,24 @@ public enum SceneMeshes {
             Prim.capsule(from: P(0, 0.52, 0), to: P(0, 0.72, 0), radius: 0.085 * H),   // torso
             Prim.capsule(from: P(0, 0.46, 0), to: P(0, 0.52, 0), radius: 0.09 * H),    // pelvis
         ]
+        if drop > 0 { parts = parts.map { $0.transformed(by: Prim.translation(P(0, -drop, 0))) } }
         for side: Float in [-1, 1] {
-            let shoulder = P(side * 0.11, 0.78, 0), elbow = P(side * 0.14, 0.58, 0), wrist = P(side * 0.16, 0.45, 0.02)
+            let shoulder = P(side * 0.11, 0.78 - drop, 0)
+            var elbow = P(side * 0.14, 0.58 - drop, 0), wrist = P(side * 0.16, 0.45 - drop, 0.02)
+            // the right hand (side -1) gestures or points
+            if side < 0, pose == "talk" || pose == "seated_talk" { wrist = P(side * 0.12, 0.66 - drop, 0.15) }
+            if side < 0, pose == "point" { (elbow, wrist) = (P(side * 0.12, 0.77, 0.19), P(side * 0.12, 0.77, 0.34)) }
+            if m.isSeated, wrist.y < P(0, 0.5 - drop, 0).y { wrist = P(side * 0.09, 0.32, 0.17) }
             parts += [
                 Prim.capsule(from: shoulder, to: elbow, radius: 0.03 * H),
                 Prim.capsule(from: elbow, to: wrist, radius: 0.025 * H),
-                Prim.sphere(center: P(side * 0.165, 0.43, 0.02), radius: 0.035 * H),                  // hand
+                Prim.sphere(center: wrist + P(side * 0.005, -0.02, 0), radius: 0.035 * H),                  // hand
             ]
-            let hip = P(side * 0.07, 0.48, 0), knee = P(side * 0.07, 0.27, 0), ankle = P(side * 0.07, 0.04, 0), toe = P(side * 0.07, 0.02, 0.12)
+            let stride: Float = pose == "walk" ? side * 0.12 : 0
+            let hip = P(side * 0.07, 0.48 - drop, 0)
+            let knee = m.isSeated ? P(side * 0.07, 0.27, 0.22) : P(side * 0.07, 0.27, stride / 2)
+            let ankle = m.isSeated ? P(side * 0.07, 0.04, 0.22) : P(side * 0.07, 0.04, stride)
+            let toe = ankle + P(0, -0.02, 0.12)
             parts += [
                 Prim.capsule(from: hip, to: knee, radius: 0.05 * H),
                 Prim.capsule(from: knee, to: ankle, radius: 0.035 * H),
@@ -387,7 +428,7 @@ public enum SceneMeshes {
         }
         let raw = Mesh.merged(parts)
         let minY = raw.positions.map { $0.y }.min() ?? 0, maxY = raw.positions.map { $0.y }.max() ?? H
-        let s = H / (maxY - minY)
+        let s = m.isSeated ? 1 : H / (maxY - minY)
         // Uniform scale and lift so the figure spans exactly [0, heightM].
         let norm = simd_float4x4(columns: (SIMD4(s, 0, 0, 0), SIMD4(0, s, 0, 0), SIMD4(0, 0, s, 0), SIMD4(0, -minY * s, 0, 1)))
         return raw.transformed(by: placement(m) * norm)

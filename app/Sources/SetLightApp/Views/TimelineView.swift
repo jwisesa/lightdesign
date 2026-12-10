@@ -53,7 +53,7 @@ struct Timeline: View {
     }
 
     private func lanes(_ a: SetLightCore.Animation) -> some View {
-        let tracks: [(name: String, times: [Double])] = [("Camera", a.camera.map(\.t)), ("Character", a.character.map(\.t))]
+        let tracks: [(name: String, times: [Double])] = [("Camera", a.camera.map(\.t)), ("Characters", a.character.map(\.t))]
         let playhead = model.playhead   // read here so the canvas redraws with it
         return HStack(spacing: 4) {
             VStack(alignment: .leading, spacing: 2) {

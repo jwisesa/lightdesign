@@ -95,7 +95,7 @@ struct SetLightApp: App {
                 Divider()
                 Button("Play or Pause (Space)") { model.togglePlay() }.disabled(model.document.animation == nil)
                 Button("Record Key (K)") { _ = model.recordKey() }
-                    .disabled(model.selection != .camera && model.selection != .character)
+                    .disabled(model.selection != .camera && model.selection?.isCharacter != true)
                 Divider()
                 Button("Delete (⌫)") { model.deleteSelected() }.disabled(!model.canDuplicate)
             }

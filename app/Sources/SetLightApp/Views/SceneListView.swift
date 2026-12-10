@@ -15,7 +15,16 @@ struct SceneListView: View {
             List(selection: $model.selection) {
                 TapeSection("Scene") {
                     row(.camera, "video")
-                    row(.character, "figure.stand")
+                    ForEach(model.panelDocument.cast.map(\.0), id: \.self) { row($0, "figure.stand") }
+                    Menu("Add Character") {
+                        Button("Mannequin") { model.addCharacter("") }
+                        ForEach(model.catalog.people, id: \.[0].id) { outfits in
+                            Button(outfits[0].outfit == nil ? outfits[0].name : outfits[0].person) { model.addCharacter(outfits[0].id) }
+                        }
+                        Divider()
+                        Button("Two people talking, standing") { model.arrangeConversation(seated: false) }
+                        Button("Two people talking, seated") { model.arrangeConversation(seated: true) }
+                    }
                     row(.room, "square.split.bottomrightquarter")
                 }
                 TapeSection("Location") {
@@ -73,7 +82,7 @@ struct SceneListView: View {
                 if let item = items.first {
                     Button("Rename") { model.renaming = item }
                     switch item {
-                    case .light, .prop, .grip:
+                    case .light, .prop, .grip, .character, .person:
                         Button("Duplicate") { model.selection = item; model.duplicateSelected() }
                         Button("Delete") { model.selection = item; model.deleteSelected() }
                     default: EmptyView()
@@ -199,7 +208,7 @@ struct PeoplePropsView: View {
                 .padding([.horizontal, .top], 8)
                 .onExitCommand { query = "" }
             List(selection: $picked) {
-                Section("Character (the scene has one)") {
+                Section("Character") {
                     if matches(query, "Mannequin") { Label("Mannequin", systemImage: "figure.stand").modifier(Draggable(payload: "char:")) }
                 }
                 let people = model.catalog.people.filter { matches(query, "\($0[0].name) \($0[0].person) \($0[0].group)") }
@@ -261,7 +270,7 @@ struct PeoplePropsView: View {
 
     private func add(_ payload: String?) {
         guard let payload else { return }
-        if payload.hasPrefix("char:") { model.placeCharacter(String(payload.dropFirst(5))) }
+        if payload.hasPrefix("char:") { model.addCharacter(String(payload.dropFirst(5))) }
         else { model.addProp(String(payload.dropFirst(5))) }
     }
 }

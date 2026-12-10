@@ -54,7 +54,7 @@ public struct FloorPlan: Sendable {
     /// The light schedule alone, one row per visible light. Also drives the app's table,
     /// which lists switched-off lights too so they can be switched back on.
     public static func schedule(_ doc: SceneDocument, _ c: Catalog, includeHidden: Bool = false) -> [Row] {
-        let lights = includeHidden ? doc.lights : doc.visibleLights, face = doc.character.facePoint(c)
+        let lights = includeHidden ? doc.lights : doc.visibleLights, face = doc.subjectCharacter.facePoint(c)
         func metres(_ v: Double) -> String { String(format: "%.2f m", v) }
         let loads = Dictionary(Power.plan(doc, c).loads.map { ($0.id, $0) }) { a, _ in a }
 
@@ -87,7 +87,7 @@ public struct FloorPlan: Sendable {
     }
 
     public init(_ doc: SceneDocument, _ c: Catalog, title: String = "Untitled", date: Date = Date()) {
-        let lights = doc.visibleLights, face = doc.character.facePoint(c)
+        let lights = doc.visibleLights, face = doc.subjectCharacter.facePoint(c)
         func metres(_ v: Double) -> String { String(format: "%.2f m", v) }
         rows = Self.schedule(doc, c)
 
@@ -213,15 +213,15 @@ public struct FloorPlan: Sendable {
         }
         for l in lights { block(at(l.position), 8) }
         if !doc.isHidden(.camera) { block(at(doc.camera.position), 9) }
-        if !doc.isHidden(.character) { block(at(doc.character.position), 9) }
+        for (s, m) in doc.cast where !doc.isHidden(s) { block(at(m.position), 9) }
         if !doc.isHidden(.room), room.outdoor == nil {   // walls too, so no label breaks them
             let w = room.width * k / 2, d = room.depth * k / 2
             for y in [-d, d] { taken.append(CGRect(x: mid.x - w, y: mid.y + y - 2, width: 2 * w, height: 4)) }
             for x in [-w, w] { taken.append(CGRect(x: mid.x + x - 2, y: mid.y - d, width: 4, height: 2 * d)) }
         }
 
-        if !doc.isHidden(.character) {
-            let p = doc.character.position, a = doc.character.yawDeg * .pi / 180, o = at(p)
+        for (s, m) in doc.cast where !doc.isHidden(s) {
+            let a = m.yawDeg * .pi / 180, o = at(m.position)
             page.append(.circle(o, radius: 7, stroke: 0, fill: 1, width: 1.5))
             page.append(line([CGPoint(x: o.x + 7 * sin(a), y: o.y + 7 * cos(a)), CGPoint(x: o.x + 13 * sin(a), y: o.y + 13 * cos(a))], 0, 1.5))
         }
@@ -251,7 +251,7 @@ public struct FloorPlan: Sendable {
                 return at(p.x + d.x * 0.8, p.z + d.z * 0.8)
             }
             g.append(line([wedge[0], o, wedge[1]], 0.45, 0.75))
-            if !doc.isHidden(.character) {
+            if !doc.isHidden(doc.subjectSelection) {
                 let t = at(face)
                 g.append(line([o, t], 0.55, 0.5, dashed: true))
                 dimensions.append((CGPoint(x: (o.x + t.x) / 2, y: (o.y + t.y) / 2), metres(hypot(face.x - p.x, face.z - p.z))))
@@ -283,7 +283,7 @@ public struct FloorPlan: Sendable {
 
         for l in lights { labels += label([l.name, "h \(metres(l.position.y))"], near: at(l.position), gap: 12) }
         if !cameraText.isEmpty { labels += label(cameraText, near: at(doc.camera.position), gap: 12) }
-        if !doc.isHidden(.character) { labels += label([doc.name(of: .character)], near: at(doc.character.position), gap: 11) }
+        for (s, m) in doc.cast where !doc.isHidden(s) { labels += label([doc.name(of: s)], near: at(m.position), gap: 11) }
         for (p, text) in dimensions { labels += label([text], near: p, gap: 3, size: 7, grey: 0.3) }
         for g in doc.visibleGrips {
             labels += label([doc.names?[Selection.grip(g.id).key] ?? c.gripName(g)], near: at(g.position), gap: 8, size: 7, grey: 0.2)
