@@ -396,3 +396,14 @@ Read through the fetch tool; PDFs were kept only in the session's tool-results f
 # Butterfly, scrim, beauty dish pass (2026-12-10)
 
 tools_scripts/add_butterfly_scrim_dish.py. Read as page text only, nothing stored: aputure.com light-dome-mini-iii and light-dome-iii (datasheet sizes), elinchrom.com Softlite educational page (70 cm). Search extracts only (pages unreadable or blocked): Profoto techspecs, Elinchrom UK product chart (404 on fetch), Chimera tech bulletin PDF (binary, no text), Adorama/Best Buy/B&H retailer text for Matthews butterfly fabric size and Mole/ARRI scrims. Blocked: msegrip.com (429), adorama.com (403), godox.com (404), matthewstudio.com (empty). Not found: stop values for nets (Lee nets are lens filters), Rosco net losses, graduated scrims, dome diffuser sizes, Westcott/Nanlite dishes, reflectance of UltraBounce/muslin/Griffolyn/lame/duvetyne/foamcore (no published number found, assumptions unchanged).
+
+# IES importer check against real files (2026-12-10)
+
+Four .ies files, each in its own folder under data/ies_samples/. License: none stated on either page (manufacturer download pages for specifiers); used only as parser test fixtures. The files are architectural/strip LEDs, not film lights; no film-lighting maker offered an IES file that could be fetched (kinoflo.com 403, aputure.com 429, focusindustries.com wp-content MR16/PAR20 files 403: not worked around; ARRI and Rotolight pages list no .ies).
+| File | Source URL | Size | Date | Note |
+|---|---|---|---|---|
+| flexfire_amber/AMBER.IES | https://flexfireleds.com/content/AMBER.IES (listed on https://flexfireleds.com/photometric-data-ies-files/) | 8961 B | 2026-12-10 | Flexfire LEDs, type C, 5 C x 181 gamma |
+| flexfire_blue/BLUE.IES | https://flexfireleds.com/content/BLUE.IES | 9113 B | 2026-12-10 | Flexfire LEDs, type C |
+| focus_mr11/MR11-3W.ies | https://focusindustries.com/wp-content/uploads/2018/10/MR11-3W.ies (listed on https://focusindustries.com/ies/) | 64132 B | 2026-12-10 | type B, H asymmetric (peak at H=-5) |
+| focus_gy6/GY6_IESNA2002.ies | https://focusindustries.com/wp-content/uploads/2018/09/GY6_IESNA2002.ies | 65291 B | 2026-12-10 | type B, unusual (peak at H=51, V=10) |
+Tests: app/Tests/SetLightCoreTests/IESRealFileTests.swift.
