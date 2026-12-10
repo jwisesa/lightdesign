@@ -361,7 +361,8 @@ public enum SceneMeshes {
         let face = a.poses[pose].map { V3(Float($0.face[0]), Float($0.face[1]), Float($0.face[2])) }
         var items = groups.map { g in
             let mat = a.materials[g.material]
-            let tone = mat.skin == true ? (m.skinTone ?? a.skinTone)?.factor : nil
+            // the eye textures read blood red at exposure: pulled towards brown-grey (chosen by eye, ASSUMED)
+        let tone = mat.name == "eyes" ? SIMD3<Float>(0.85, 1.1, 1.1) : mat.skin == true ? (m.skinTone ?? a.skinTone)?.factor : nil
             var mesh = g.mesh
             if m.step == 2 {   // the other leg: the walking mesh seen in a mirror
                 mesh.positions = mesh.positions.map { SIMD3(-$0.x, $0.y, $0.z) }
@@ -373,7 +374,9 @@ public enum SceneMeshes {
             i.maps = SurfaceMaps(albedo: a.folder.appending(path: mat.albedo), normal: mat.normal.map { a.folder.appending(path: $0) },
                                  alpha: mat.alpha)
             // ASSUMED mask unless the manifest says: "head" materials are skin; body textures mix skin and cloth. Hair cards stay matte.
-            i.surface = mat.skin ?? mat.name.contains("head") ? .skin : mat.alpha ? .matte : .gloss(roughness: 0.6)
+            // eyes are wet: a sharp highlight is what makes them look alive
+            i.surface = mat.name == "eyes" ? .gloss(roughness: 0.08)
+                : mat.skin ?? mat.name.contains("head") ? .skin : mat.alpha ? .matte : .gloss(roughness: 0.6)
             return i
         }
         if m.isSeated, m.seatProp == nil, let h = a.poses[pose]?.seatHeight.map({ Float($0) * s }), h > 0 {

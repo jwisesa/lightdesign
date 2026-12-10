@@ -59,6 +59,7 @@ public final class PathTracer {
         var scene: MTLAccelerationStructure
         var primitives: [MTLAccelerationStructure]
         var instances, lights, holes, accum, stats: MTLBuffer
+        var bumps: MTLBuffer
         var probes: MTLBuffer?
         var resources: [MTLResource]
         var env: MTLTexture
@@ -103,7 +104,17 @@ public final class PathTracer {
         // haze is composited by the raster's fog pass: render it once so its shadow maps and bounce exist
         if input.haze != nil { _ = try renderer.linear(input, rect: rect, width: width, height: height) }
 
-        var items = input.draws ?? renderer.upload(input.items)
+        // people and textured props are rounded: their low-poly outlines read as CG in a still
+        var items = (input.draws ?? renderer.upload(input.items)).flatMap { d in
+            guard let maps = d.item.maps, d.item.mesh.indices.count < 600_000 else { return [d] }
+            var round = d.item
+            round.mesh = d.item.mesh.smoothed()
+            // hair and brow cards sit a hair's breadth off the skin: the rounder skin must not poke through
+            if maps.alpha, d.item.surface == .matte {
+                round.mesh.positions = zip(round.mesh.positions, round.mesh.normals).map { $0 + $1 * 0.0015 }
+            }
+            return renderer.upload([round])
+        }
         // nets are outlines in the raster; here they are surfaces
         for g in input.grips where g.net != nil { items += renderer.upload(Self.netFaces(g)) }
         // the camera rig sits behind the lens: no primary ray reaches it, but shadow and bounce rays do
@@ -115,6 +126,7 @@ public final class PathTracer {
         var resources: [MTLResource] = [blank]
         var table: [Instance] = [], primitives: [MTLAccelerationStructure] = [], descriptors: [MTLAccelerationStructureInstanceDescriptor] = []
         var scratches: [MTLBuffer] = []
+        var bumps: [MTLResourceID] = []
         guard let build = cb.makeAccelerationStructureCommandEncoder() else { throw RendererError.allocation }
         func structure(_ d: MTLAccelerationStructureDescriptor) throws -> MTLAccelerationStructure {
             let size = device.accelerationStructureSizes(descriptor: d)
@@ -169,6 +181,8 @@ public final class PathTracer {
             resources += [d.p, d.n, d.i]
             resources += [d.uv, d.colors].compactMap { $0 }
             if let t = d.albedo { resources.append(t) }
+            if let t = d.normalMap { resources.append(t) }
+            bumps.append(d.normalMap.map(\.gpuResourceID) ?? blankID)
         }
         guard !primitives.isEmpty else { build.endEncoding(); throw RendererError.export("nothing to trace") }
         build.endEncoding()
@@ -210,6 +224,7 @@ public final class PathTracer {
         guard let instances = device.makeBuffer(bytes: table, length: table.count * MemoryLayout<Instance>.stride),
               let lightBuffer = device.makeBuffer(bytes: lights, length: lights.count * MemoryLayout<LightUniforms>.stride),
               let holeBuffer = device.makeBuffer(bytes: holes, length: holes.count * 16),
+              let bumpBuffer = device.makeBuffer(bytes: bumps, length: bumps.count * MemoryLayout<MTLResourceID>.stride),
               let accum = device.makeBuffer(length: w * h * 16), let stats = device.makeBuffer(length: w * h * 8),
               let target = device.makeTexture(descriptor: t) else { throw RendererError.allocation }
         memset(accum.contents(), 0, accum.length)
@@ -226,7 +241,7 @@ public final class PathTracer {
             size: [UInt32(w), UInt32(h), 0, probes != nil ? 1 : 0],
             counts: [UInt32(source.count), UInt32(input.apertures.count / 3), UInt32(input.openWindows), 0])
         job = Job(input: input, rect: rect, width: width, height: height, scene: scene, primitives: primitives, instances: instances,
-                  lights: lightBuffer, holes: holeBuffer, accum: accum, stats: stats,
+                  lights: lightBuffer, holes: holeBuffer, accum: accum, stats: stats, bumps: bumpBuffer,
                   probes: probes.flatMap { device.makeBuffer(bytes: $0, length: $0.count * MemoryLayout<PathProbe>.stride) },
                   resources: resources, env: envMap == nil ? blank : envMap!, uniforms: uniforms, target: target, ies: renderer.iesAtlas(source))
     }
@@ -251,6 +266,7 @@ public final class PathTracer {
         e.setBuffer(j.probes ?? j.accum, offset: 0, index: 7)
         e.setTexture(j.env, index: 0)
         e.setTexture(j.ies, index: 6)
+        e.setBuffer(j.bumps, offset: 0, index: 8)
         e.useResources(j.resources, usage: .read)
         e.useResources(j.primitives, usage: .read)
         e.dispatchThreads(MTLSize(width: j.rect.w, height: rows, depth: 1),

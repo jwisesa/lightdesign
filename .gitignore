@@ -10,3 +10,4 @@ data/hdri/
 data/characters_extra/
 /dist/
 .build/
+.claude/worktrees/

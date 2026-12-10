@@ -14,6 +14,7 @@ enum PathShaders {
     // sky: rgb cd/m2 of a miss, w 1 = the environment lights the set. env: cd/m2 per unit, rotation, present
     struct Trace { float4x4 camera; float4 lens; float4 iris; float4 sky; float4 env; uint4 size; uint4 counts; };
     // size: width, height, first row, probe rays. counts: lights, apertures, open windows
+    struct Bump { texture2d<float> map; };   // normal maps, one per instance, beside the instance table
     struct Probe { float4 origin; float4 direction; };
 
     struct Rng {
@@ -33,8 +34,18 @@ enum PathShaders {
     constexpr sampler albedoSampler(filter::linear, mip_filter::linear, address::repeat);
 
     struct Hit {
-        float t; float3 p, ng, n, ns, smooth, albedo; float4 shade; float4 grip; uint flags; float kind; float alpha; bool textured; float shine;
+        float t; float3 p, ng, n, ns, smooth, albedo; float4 shade; float4 grip; uint flags; float kind; float alpha; bool textured; float shine; float2 uv; float3 tu, tv; bool mapped;
     };
+
+    // Skin micro-relief: value noise on the mesh itself, cells about 1.2 mm (ASSUMED look, not a measured skin).
+    static float lattice(int3 c) { return float(hash(uint(c.x) * 73856093u ^ uint(c.y) * 19349663u ^ uint(c.z) * 83492791u)) / 4294967296.0; }
+    static float noise3(float3 p) {
+        float3 f = fract(p), u = f * f * (3 - 2 * f);
+        int3 c = int3(floor(p));
+        float x00 = mix(lattice(c), lattice(c + int3(1, 0, 0)), u.x), x10 = mix(lattice(c + int3(0, 1, 0)), lattice(c + int3(1, 1, 0)), u.x);
+        float x01 = mix(lattice(c + int3(0, 0, 1)), lattice(c + int3(1, 0, 1)), u.x), x11 = mix(lattice(c + int3(0, 1, 1)), lattice(c + int3(1, 1, 1)), u.x);
+        return mix(mix(x00, x10, u.y), mix(x01, x11, u.y), u.z);
+    }
 
     static Hit surface(const device Instance* all, uint id, uint prim, float2 bc, float3 origin, float3 dir, float t) {
         const device Instance& it = all[id];
@@ -68,6 +79,26 @@ enum PathShaders {
         h.grip = it.grip;
         h.flags = it.flags.x;
         h.kind = it.info.x;
+        h.mapped = false;
+        if (it.info.w > 0.5 && h.textured) {   // tangent frame from the triangle's own UVs
+            float2 d1 = it.uvs[i.y] - it.uvs[i.x], d2 = it.uvs[i.z] - it.uvs[i.x];
+            float det = d1.x * d2.y - d2.x * d1.y;
+            if (abs(det) > 1e-12) {
+                float3 e1 = v1 - v0, e2 = v2 - v0, du = (e1 * d2.y - e2 * d1.y) / det, dv = (e2 * d1.x - e1 * d2.x) / det;
+                h.tu = du - h.n * dot(h.n, du);
+                h.tv = dv - h.n * dot(h.n, dv);
+                h.mapped = length_squared(h.tu) > 0 && length_squared(h.tv) > 0;
+                h.uv = it.uvs[i.x] * w.x + it.uvs[i.y] * w.y + it.uvs[i.z] * w.z;
+            }
+        }
+        if (it.shade.z > 0.5) {   // skin: pores and uneven oil
+            float3 q = (it.positions[i.x] * w.x + it.positions[i.y] * w.y + it.positions[i.z] * w.z) * 850;
+            float c = noise3(q);
+            float3 grad = float3(noise3(q + float3(0.5, 0, 0)), noise3(q + float3(0, 0.5, 0)), noise3(q + float3(0, 0, 0.5))) - c;
+            grad = (it.normal * float4(grad, 0)).xyz;
+            h.n = normalize(h.n - (grad - h.n * dot(h.n, grad)) * 0.24);
+            h.shade.x = clamp(h.shade.x * (0.65 + 0.5 * noise3(q * 0.12)), 0.2, 0.9);
+        }
         h.shine = it.shade.z > 0.5 && h.textured ? smoothstep(0.04, 0.16, dot(h.albedo / max(it.color.rgb, 1e-3), float3(0.2126, 0.7152, 0.0722))) : 1.0;
         return h;
     }
@@ -150,9 +181,13 @@ enum PathShaders {
                 far = dist - min(0.25, 0.5 * dist);   // as the shadow maps' near plane: clears the fixture's own stand
             }
             float nl = dot(n, w);
-            if (nl <= 0) continue;   // the shadow ray, not the flat facet, decides: no faceted terminator
-            float3 f = albedo * (1 - h.shade.y) * (nl / M_PI_F);
-            if (alpha > 0) f += float3(ggx(n, v, w, alpha, h.shade.y) * h.shine);
+            // skin: wrapped diffuse, red furthest (ASSUMED widths, a stand-in for subsurface scattering)
+            float3 wrap = h.shade.z > 0.5 ? float3(0.22, 0.1, 0.05) : float3(0);
+            if (nl <= -wrap.x) continue;   // the shadow ray, not the flat facet, decides: no faceted terminator
+            float3 wrapped = saturate((float3(nl) + wrap) / ((1 + wrap) * (1 + wrap)));
+            float3 f = albedo * (1 - h.shade.y) * (wrapped / M_PI_F);
+            nl = max(nl, 0.0);
+            if (alpha > 0 && nl > 0) f += float3(ggx(n, v, w, alpha, h.shade.y) * h.shine);
             if (l.params.w >= 0) {   // a light with shadows switched off is not blocked
                 float seen = visibility(from, w, far, scene, all, holes, u.counts.y, rng);
                 if (seen <= 0) continue;
@@ -175,7 +210,7 @@ enum PathShaders {
                            constant Light* lights [[buffer(3)]], constant Aperture* holes [[buffer(4)]],
                            device float4* accum [[buffer(5)]], device float2* stats [[buffer(6)]],
                            const device Probe* probes [[buffer(7)]], texture2d<float> env [[texture(0)]],
-                           texture2d_array<float> ies [[texture(6)]]) {
+                           texture2d_array<float> ies [[texture(6)]], const device Bump* bumps [[buffer(8)]]) {
         uint2 px = uint2(id.x, id.y + u.size.z);
         uint index = px.y * u.size.x + px.x;
         Rng rng = { hash(index ^ hash(uint(stats[index].y) * 0x9e3779b9u + 1u)) };
@@ -221,6 +256,10 @@ enum PathShaders {
                 break;
             }
             Hit h = surface(all, hit.instance_id, hit.primitive_id, hit.triangle_barycentric_coord, origin, dir, hit.distance);
+            if (h.mapped) {   // only where the path shades: shadow rays have no use for it
+                float3 m = bumps[hit.instance_id].map.sample(albedoSampler, h.uv, level(0)).xyz * 2 - 1;
+                h.n = normalize(normalize(h.tu) * m.x - normalize(h.tv) * m.y + h.n * m.z);   // v runs down the image
+            }
             // pass-through surfaces keep the path going without counting a bounce
             bool pass = false;
             float3 v = -dir;
