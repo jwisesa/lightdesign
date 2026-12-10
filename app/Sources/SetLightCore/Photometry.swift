@@ -32,7 +32,7 @@ public enum Photometry {
     /// A translight that lights the set: one panel, I0 = mean luminance x area. Basis: ASSUMED Lambertian emitter.
     static func backdropLights(_ s: SceneDocument) -> [RenderLight] {
         s.visibleProps.compactMap { p in
-            guard let b = p.backdrop, b.lightsSet == true, let nits = b.nits, nits > 0,
+            guard let b = p.backdrop, b.lightsSet == true, let nits = b.whiteNits, nits > 0,
                   let image = Backdrop.path(p.asset).flatMap(BackdropImage.cached) else { return nil }
             let y = simd_dot(image.mean, SIMD3(0.2126, 0.7152, 0.0722))
             guard y > 0 else { return nil }

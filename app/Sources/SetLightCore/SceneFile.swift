@@ -101,6 +101,7 @@ public enum SceneFile {
             var b = s.props![i].backdrop!
             c(&b.widthM, 0.005...100); c(&b.heightM, 0.005...100)   // 5 mm: a small bright practical; c(&b.bottomM, -50...50)
             if b.nits != nil { c(&b.nits!, 0...100_000) }
+            if let e = b.exposureStops { b.exposureStops = e.isFinite && e != 0 ? min(max(e, Backdrop.exposureRange.lowerBound), Backdrop.exposureRange.upperBound) : nil }
             s.props![i].backdrop = b
         }
         if s.room.outdoor != nil { (s.room.outdoor!.cctSun, s.room.outdoor!.cctSky) = (nil, nil) }

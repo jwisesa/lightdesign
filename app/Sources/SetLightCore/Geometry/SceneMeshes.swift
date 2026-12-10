@@ -317,7 +317,7 @@ public enum SceneMeshes {
         let image = Backdrop.path(p.asset).flatMap(BackdropImage.cached)
         let white = V3(repeating: image == nil ? 0.18 : 1)   // a missing file is a grey sheet
         // a translight casts no shadow, or it would black out the sun behind the window it hangs outside
-        var i = item(mesh, b.nits.map { .emissive(nits: Float($0), rgb: white) } ?? .diffuse(albedo: white), both, shadow: b.nits == nil)
+        var i = item(mesh, b.whiteNits.map { .emissive(nits: Float($0), rgb: white) } ?? .diffuse(albedo: white * Float(b.gain)), both, shadow: b.nits == nil)
         i.transform = placement(p)
         i.image = image?.texture
         if b.nits != nil, b.lightsSet == true { i.lightId = p.id }

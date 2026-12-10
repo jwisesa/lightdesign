@@ -68,6 +68,14 @@ private func png(_ grey: UInt8, width: Int = 8, height: Int = 4) throws -> URL {
     let lights = Photometry.renderLights(s, Catalog())
     #expect(lights.count == 1 && abs(lights[0].candela - 1000) <= 1)
     #expect(try SceneFile.decode(SceneFile.encode(s)) == s)
+    // exposure in stops: twice the light per stop, kept by save/load, absent from scenes that never set it
+    #expect(!String(decoding: try SceneFile.encode(s), as: UTF8.self).contains("exposureStops"))
+    var bright = s
+    bright.updateProp(id) { $0.backdrop?.exposureStops = 1 }
+    #expect(abs(Photometry.renderLights(bright, Catalog())[0].candela - 2000) <= 2)
+    #expect(try SceneFile.decode(SceneFile.encode(bright)) == bright)
+    bright.updateProp(id) { $0.backdrop?.exposureStops = 99 }
+    #expect(try SceneFile.decode(SceneFile.encode(bright)).prop(id)?.backdrop?.exposureStops == 8)
     // outside the room it is not pulled back in, and it opens the windows
     s.room.windows = [Window(wall: 2, centerM: 0, sillM: 1, widthM: 1, heightM: 1)]
     #expect(!s.openWindows)
@@ -104,4 +112,27 @@ private func png(_ grey: UInt8, width: Int = 8, height: Int = 4) throws -> URL {
     let green = Radiosity.patches(room: r)
     let changed = zip(plain, green).filter { $0.rho != $1.rho }.map(\.1)
     #expect(!changed.isEmpty && changed.allSatisfy { $0.normal == SIMD3(0, 0, 1) && abs($0.rho - 0.3519) < 1e-3 })
+}
+
+/// The mesh both renderers draw: emitted nits for a translight, albedo for a print.
+@Test func backdropExposureScalesTheDrawnPicture() throws {
+    let url = try png(255)
+    defer { try? FileManager.default.removeItem(at: url) }
+    var s = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: ""))
+    let added = s.addBackdrop(url)
+    let id = try #require(added)
+    func level() throws -> Float {
+        let prop = try #require(s.prop(id))
+        let item = try #require(SceneMeshes.build(prop: prop, Catalog()).first)
+        return switch item.material {
+        case .diffuse(let a): a.x
+        case .emissive(let nits, let rgb): nits * rgb.x
+        case .overlay: 0
+        }
+    }
+    let print = try level()
+    s.updateProp(id) { $0.backdrop?.exposureStops = -1 }
+    #expect(try abs(level() - print / 2) < 1e-4)
+    s.updateProp(id) { $0.backdrop?.nits = 300 }
+    #expect(try abs(level() - 150) < 0.01)
 }

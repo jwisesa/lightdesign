@@ -289,6 +289,10 @@ struct InspectorView: View {
             }), unit: "m", range: 0.1...100, step: 0.1)
             NumberRow(title: "Height", value: backdropValue(p, \.heightM), unit: "m", range: 0.1...100, step: 0.1)
             NumberRow(title: "Bottom", value: backdropValue(p, \.bottomM), unit: "m", range: -50...50, step: 0.1)
+            NumberRow(title: "Exposure", value: Binding(get: { b.exposureStops ?? 0 }, set: { v in
+                model.updateProp(p.id) { $0.backdrop?.exposureStops = v == 0 ? nil : v }
+            }), unit: "stops", range: Backdrop.exposureRange, step: 0.1, digits: 1)
+                .help("Brightness of the picture. Above 0 on a print is brighter than a real print can be")
             Toggle("Emissive (translight / LED)", isOn: Binding(get: { b.nits != nil }, set: { on in
                 model.step { model.updateProp(p.id) { $0.backdrop?.nits = on ? Backdrop.defaultNits : nil } }
             }))

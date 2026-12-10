@@ -189,7 +189,7 @@ Pilih Room, lalu di inspector bagian "Sun" nyalakan "From date and place": tangg
 
 ## Latar belakang
 
-- **Backdrop:** File > Add Backdrop… atau seret gambar ke third eye. Tanpa "Emissive" ia cetakan yang diterangi set; dengan "Emissive" ia translight/LED wall (default 300 cd/m², ASSUMED), dan "Lights the set" membuatnya ikut menerangi. Gizmo Scale mengubah lebar dan tinggi bersamaan. Boleh berdiri di luar ruangan.
+- **Backdrop:** File > Add Backdrop… atau seret gambar ke third eye. Tanpa "Emissive" ia cetakan yang diterangi set; dengan "Emissive" ia translight/LED wall (default 300 cd/m², ASSUMED), dan "Lights the set" membuatnya ikut menerangi. Gizmo Scale mengubah lebar dan tinggi bersamaan. "Exposure" (stop) menerangkan atau menggelapkan fotonya, termasuk cahaya yang ia pancarkan; di atas 0 pada cetakan sudah lebih terang dari cetakan nyata. Boleh berdiri di luar ruangan.
 - **Pemandangan jendela:** pilih Room, "Window N: View Outside…". Jendela jadi tembus pandang bila ada backdrop di luar ruangan atau HDRI.
 - **Environment (HDRI):** `.hdr` atau `.exr` equirectangular, di inspector Room. Kecerahan disesuaikan ke langit scene dan cakram matahari dipotong (ASSUMED). Tiga langit CC0 Poly Haven: `python3 -I tools_scripts/fetch_polyhaven.py --hdri data/hdri`.
 - **Warna cyc:** putih, abu 18%, chroma green, chroma blue, hitam. Selain abu 18% semuanya ASSUMED.

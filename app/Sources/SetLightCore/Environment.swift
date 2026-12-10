@@ -9,6 +9,12 @@ public struct Backdrop: Codable, Equatable, Sendable {
     public var widthM = 4.0, heightM = 2.5, bottomM = 0.0
     public var nits: Double?        // luminance of a white pixel; nil = diffuse print
     public var lightsSet: Bool?     // an emissive one also lights the set
+    public var exposureStops: Double?   // brightens or darkens the picture; nil = 0, as written in older scenes
+    public static let exposureRange = -8.0...8.0
+    /// Multiplier on the picture: emitted luminance, or the albedo of a print (above 1 is not a real print).
+    public var gain: Double { pow(2, exposureStops ?? 0) }
+    /// Luminance of a white pixel with the exposure applied; nil for a print.
+    public var whiteNits: Double? { nits.map { $0 * gain } }
     public static let defaultNits = 300.0   // ASSUMED: backlit translight, varies with its lamps
     public static let prefix = "image:"
     public static let extensions = ["jpg", "jpeg", "png", "heic", "tif", "tiff", "exr", "hdr"]

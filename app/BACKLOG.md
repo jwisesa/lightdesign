@@ -62,7 +62,7 @@ Masukan pemilik setelah pemakaian GUI pertama (2026-12-10). Masukan ini berjumla
 2. [done, UI belum dicek tangan] Karakter didekatkan ke kursi/bangku/sofa: tawarkan duduk (dan berdiri lagi), posisi/tinggi/arah mengikuti kursi.
 3. Selain opsi lokasi, perlu opsi scene dan beberapa lighting setup default per scene
 4. [done sebagian] Pan karakter ("Facing") dibuat mudah ditemukan: knob PAN di mode E, [ ] 15°, keterangan di inspector. Nama kolom "Pan (hadap)" (disetujui pemilik).
-5. Bokeh blurnya jelek banget
-6. Foto di background perlu bisa diatur terang gelapnya
+5. [done, dicek lewat render headless; belum di GUI] Bokeh blurnya jelek banget. Pass DOF ditulis ulang (lapisan depan/belakang terpisah, linear HDR). Batas yang tersisa: di tepi foreground yang buram, latar di baliknya ditebak (sedikit pucat); foreground tidak menutupi sebagian disc bokeh seperti path tracer.
+6. [done, UI belum dicek tangan] Foto di background perlu bisa diatur terang gelapnya. "Exposure" (stop, -8...8) per backdrop di inspector; JSON `backdrop.exposureStops`.
 7. [done] Preset pose (bicara, duduk bicara, menunjuk, jalan, condong) dan "dua orang mengobrol" dengan kepala saling menoleh. Pose = mesh statis yang di-bake (`tools_scripts/add_poses.py`); toleh kepala = deformasi verteks sederhana, bukan skeleton.
 8. Bentuk kamera harus representatif, plus tripod atau dolly sesuai pilihan user
