@@ -11,3 +11,5 @@ data/characters_extra/
 /dist/
 .build/
 .claude/worktrees/
+# manufacturer files with no stated licence: kept locally, not published
+data/ies_samples/
