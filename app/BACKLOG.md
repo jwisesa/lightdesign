@@ -58,11 +58,11 @@ Camera colour pipeline (done, see README "Warna kamera"):
 
 Masukan pemilik setelah pemakaian GUI pertama (2026-12-10). Masukan ini berjumlah 8; teks butir 3, 5, 6, 8 belum diteruskan ke agen, jadi belum dicatat (isi menyusul).
 
-1. [open] Banyak karakter: tambah, pilih, geser, putar, duplikat, hapus, beri nama; model/tinggi/kulit/pose per karakter; tampil di denah, bayangan, oklusi, path tracer, export; fokus/metering memakai "subject" pilihan (default yang pertama). Menaruh karakter kedua tidak boleh menimpa yang pertama.
-2. [open] Karakter didekatkan ke kursi/bangku/sofa: tawarkan duduk (dan berdiri lagi), posisi/tinggi/arah mengikuti kursi.
+1. [done, UI belum dicek tangan] Banyak karakter: tambah, pilih, geser, putar, duplikat, hapus, beri nama; model/tinggi/kulit/pose per karakter; tampil di denah, bayangan, oklusi, path tracer, export; fokus/metering memakai "subject" pilihan (default yang pertama). Menaruh karakter kedua tidak boleh menimpa yang pertama.
+2. [done, UI belum dicek tangan] Karakter didekatkan ke kursi/bangku/sofa: tawarkan duduk (dan berdiri lagi), posisi/tinggi/arah mengikuti kursi.
 3. (belum diteruskan)
-4. [open] Pan karakter ("Facing") dibuat mudah ditemukan, termasuk gizmo putar dan shortcut.
+4. [done sebagian] Pan karakter ("Facing") dibuat mudah ditemukan: knob PAN di mode E, [ ] 15°, keterangan di inspector. Nama kolom masih "Facing" karena tes `numberFieldsDrag` mencarinya.
 5. (belum diteruskan)
 6. (belum diteruskan)
-7. [open] Karakter melakukan sesuatu: preset pose (bicara, jalan, bersandar, menunjuk) dan susunan "dua orang mengobrol" dengan kepala saling menoleh.
+7. [done] Preset pose (bicara, duduk bicara, menunjuk, jalan, condong) dan "dua orang mengobrol" dengan kepala saling menoleh. Pose = mesh statis yang di-bake (`tools_scripts/add_poses.py`); toleh kepala = deformasi verteks sederhana, bukan skeleton.
 8. (belum diteruskan)

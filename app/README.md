@@ -20,7 +20,7 @@ Tes: `swift test -c release`. Tes render butuh GPU Metal dan menulis gambar ke `
 ## Area jendela
 
 - **Sidebar kiri, atas:** isi scene (Camera, Character, Room), preset lokasi, props, grip (frame, flag, board, net, silk), dan lampu.
-- **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers" untuk modifier, gel, grip, dan "Grip gear" (apple box, sandbag, track, dolly, tripod, tangga); "People, props" untuk karakter dan furnitur, dengan kolom cari, pengelompokan per kategori, dan thumbnail. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture, grip, grip gear, karakter, dan prop bisa diseret ke third eye. Baris grip dan grip gear punya thumbnail 3D. "Simulated only" menyembunyikan item yang belum disimulasikan.
+- **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers" untuk modifier, gel, grip, dan "Grip gear" (apple box, sandbag, track, dolly, tripod, tangga); "People, props" untuk karakter dan furnitur, dengan kolom cari, pengelompokan per kategori, dan thumbnail. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture, grip, grip gear, karakter, dan prop bisa diseret ke third eye. Setiap karakter yang diseret atau di-Add menambah orang baru (maksimum 32). Menu "Add Character" juga berisi "Two people talking". Satu karakter bisa dijadikan "Subject" (sasaran kamera dan meter). Karakter yang berdiri dekat kursi mendapat tawaran "Sit". Baris grip dan grip gear punya thumbnail 3D. "Simulated only" menyembunyikan item yang belum disimulasikan.
 - **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini. E: pan dan tilt lampu atau kamera. "Light meter": lux, foot-candle, T-stop di wajah atau titik yang diklik, tombol middle grey (C = 250, ASSUMED), dan rasio key:fill (key = sumber langsung terkuat di titik itu). "Swap fixture" di inspector mengganti jenis lampu.
 - **Monitor:** gambar dari kamera film. Bisa di dock, float, disembunyikan, atau ditukar dengan third eye.
 - **Light schedule (dock bawah):** dimmer, CCT, tinggi, lux, watt, ampere, nomor sirkuit, dan label dasar angka tiap lampu. Ikon mata mematikan atau menyalakan lampu.
@@ -51,7 +51,7 @@ Shortcut tanpa Command tidak berlaku saat sedang mengetik di kolom teks.
 | ⇧Tab | Snap; tahan ⌘ saat menyeret untuk membaliknya |
 | F / ⇧F atau Home | Frame pilihan / frame semua |
 | X | False color |
-| [ / ] | Putar prop atau grip 15° |
+| [ / ] | Putar karakter, prop, atau grip 15° |
 | K | Rekam key (kamera atau karakter terpilih) |
 | Space | Play / pause bila ada animasi; tahan dan seret di third eye untuk pan |
 | ⌫ | Hapus key di playhead; kalau tidak ada, hapus lampu, prop, atau grip terpilih |
