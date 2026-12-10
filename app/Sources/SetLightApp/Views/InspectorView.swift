@@ -552,6 +552,9 @@ struct InspectorView: View {
             NumberRow(title: "Walls", value: $model.document.room.wallAlbedo, range: 0...0.95, step: 0.05, reset: Room().wallAlbedo)
             NumberRow(title: "Floor", value: $model.document.room.floorAlbedo, range: 0...0.95, step: 0.05, reset: Room().floorAlbedo)
             NumberRow(title: "Ceiling", value: $model.document.room.ceilingAlbedo, range: 0...0.95, step: 0.05, reset: Room().ceilingAlbedo)
+            if model.document.room.wallColor != nil || model.document.room.floorColor != nil {
+                Button("Remove Picked Colours") { model.step { (model.document.room.wallColor, model.document.room.floorColor) = (nil, nil) } }
+            }
         }
     }
 }

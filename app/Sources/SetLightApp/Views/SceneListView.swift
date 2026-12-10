@@ -45,6 +45,8 @@ struct SceneListView: View {
                         ForEach(model.catalog.locations) { preset in
                             Button(preset.name) { model.applyLocation(preset) }
                         }
+                        Divider()
+                        Button("New Location…") { model.showNewLocation = true }
                     }
                     .help("Replaces the room and furniture; character stays; camera and lights are kept inside the walls")
                 }

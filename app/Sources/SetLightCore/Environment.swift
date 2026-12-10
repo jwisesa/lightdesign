@@ -54,6 +54,15 @@ private func imageSource(_ url: URL) -> (CGImageSource, width: Int, height: Int)
     return (source, w, h)
 }
 
+/// A photo to match a set against by eye: upright, at most 2048 px. nil for an unreadable file.
+public func referencePhoto(_ url: URL) -> CGImage? {
+    guard let (source, _, _) = imageSource(url) else { return nil }
+    return CGImageSourceCreateThumbnailAtIndex(source, 0, [
+        kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 2048,
+        kCGImageSourceCreateThumbnailWithTransform: true,
+    ] as CFDictionary)
+}
+
 public struct BackdropImage: Sendable {
     public var texture: ModelTexture
     public var mean: SIMD3<Double>   // linear RGB over the picture

@@ -116,7 +116,7 @@ final class Bounce {
         if dirty {
             var shape = room
             (shape.floorAlbedo, shape.wallAlbedo, shape.ceilingAlbedo) = (0, 0, 0)
-            (shape.windows, shape.skyLuminance, shape.cyc, shape.cycColor) = (nil, nil, nil, nil)
+            (shape.windows, shape.skyLuminance, shape.cyc, shape.cycColor, shape.wallColor, shape.floorColor) = (nil, nil, nil, nil, nil, nil)
             if shape.outdoor != nil { shape.outdoor = Outdoor() }   // ground-only geometry, whatever the sun does
             shape.daylight = nil
             let new = Radiosity.patches(room: room)

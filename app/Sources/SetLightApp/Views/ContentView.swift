@@ -85,6 +85,7 @@ struct ContentView: View {
         .alert("Set Light", isPresented: Binding(
             get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } }
         )) {} message: { Text(model.errorMessage ?? "") }
+        .sheet(isPresented: $model.showNewLocation) { NewLocationSheet(model: model) }
         .sheet(isPresented: $model.showIssues) { IssuesView(issues: model.catalog.issues) }
         .sheet(isPresented: $model.showStillSheet) { StillSheet(model: model) }
         .sheet(isPresented: $model.showBatchSheet) { BatchSheet(model: model) }

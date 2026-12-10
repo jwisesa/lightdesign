@@ -31,6 +31,7 @@ struct MonitorView: View {
                     view.onZoom = { amount, _, _ in model.stepFocal(amount / 0.15) }
                 }
                     .overlay { guides(imageAspect: aspect) }
+                    .overlay { photoOverlay }
                     .aspectRatio(aspect, contentMode: .fit)
                     .accessibilityLabel("Camera monitor")
                 ZStack {
@@ -44,6 +45,9 @@ struct MonitorView: View {
                 .animation(.easeOut(duration: 0.15), value: warning)   // opacity only: safe with Reduce Motion
                 .frame(maxHeight: .infinity, alignment: .top)
                 .allowsHitTesting(false)
+                photoBar
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    .padding(6).padding(.top, warning == nil ? 0 : 32)   // under the coverage warning
                 HStack(spacing: 6) { quickCameras; cameras; tools }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(6)
@@ -52,6 +56,45 @@ struct MonitorView: View {
                 }
             }
         .overlay { FocusEdge(on: model.focusedView == .monitor) }
+        .dropDestination(for: URL.self) { urls, _ in
+            guard let url = urls.first(where: { Backdrop.extensions.contains($0.pathExtension.lowercased()) }) else { return false }
+            return model.loadPhoto(url)
+        }
+    }
+
+    @ViewBuilder private var photoOverlay: some View {
+        if let photo = model.photo {
+            GeometryReader { g in
+                Image(decorative: photo, scale: 1).resizable().scaledToFit()
+                    .frame(width: g.size.width, height: g.size.height)
+                    .opacity(model.photoOpacity)
+                    .contentShape(Rectangle())
+                    .onTapGesture { p in
+                        if let u = PhotoSample.unit(p, view: g.size, image: CGSize(width: photo.width, height: photo.height)) {
+                            model.pickPhotoColour(at: u)
+                        }
+                    }
+            }
+            .allowsHitTesting(model.photoPick != nil)   // otherwise the camera is dragged through it
+        }
+    }
+
+    @ViewBuilder private var photoBar: some View {
+        @Bindable var model = model
+        if model.photo != nil {
+            HStack(spacing: 8) {
+                Text("Photo")
+                Slider(value: $model.photoOpacity, in: 0...1).frame(width: 100).accessibilityLabel("Photo opacity")
+                Toggle("Pick Wall Colour", isOn: pickBinding(.wall)).toggleStyle(.button)
+                Toggle("Pick Floor Colour", isOn: pickBinding(.floor)).toggleStyle(.button)
+                Button("Remove") { model.removePhoto() }
+            }
+            .controlSize(.small).padding(6).background(.black.opacity(0.75))
+        }
+    }
+
+    private func pickBinding(_ s: PhotoSurface) -> Binding<Bool> {
+        Binding(get: { model.photoPick == s }, set: { model.photoPick = $0 ? s : nil })
     }
 
     @ViewBuilder private var quickCameras: some View {
