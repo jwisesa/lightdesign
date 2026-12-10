@@ -321,5 +321,34 @@
     "accessed": "2026-12-09"
    }
   }
+ },
+ {
+  "id": "rotolight-titan-x1",
+  "brand": "Rotolight",
+  "line": "Titan",
+  "model": "Titan X1",
+  "kind": "panel",
+  "watts": null,
+  "cct": [
+   3000,
+   10000
+  ],
+  "rgb": true,
+  "photometry": [],
+  "size_mm": null,
+  "mount": null,
+  "status": "current",
+  "source_url": "https://rotolight.com/pages/titanx1",
+  "accessed": "2026-12-10",
+  "confidence": "missing",
+  "source_note": "MISSING photometry on purpose: the product page prints no lux, beam, watts or size; those are only in a 'Full Tech Specs' PDF hosted on dropbox.com that was not downloaded. From the page: CCT 3000-10000K, TLCI 99 (headline stat), CRI no number, modes CCT/HSI/RGBW/XY/Filter. Hidden from the catalogue until photometry is added.",
+  "hsi": true,
+  "gm_tint": null,
+  "color_source": {
+   "hsi": {
+    "url": "https://rotolight.com/pages/titanx1",
+    "accessed": "2026-12-10"
+   }
+  }
  }
 ]

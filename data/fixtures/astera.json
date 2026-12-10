@@ -642,5 +642,324 @@
   "source_note": "Official specs web page (no page number). watts = power draw; cct = range printed on the product page. Beam printed as 110 x 100 deg, so beam_deg is null.",
   "hsi": null,
   "gm_tint": null
+ },
+ {
+  "id": "astera-ax1-pixeltube",
+  "brand": "Astera",
+  "line": "AX",
+  "model": "AX1 PixelTube",
+  "kind": "tube",
+  "watts": 28,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 254,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 255,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 4000,
+    "beam_deg": null
+   },
+   {
+    "lux": 253,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1035,
+   43,
+   43
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/ax1-pixeltube/specs/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page. Total LED power 28 W (draw 16 W; watts = total). 43 x 1035 mm, 1 kg. 723/725/717 lm at 3200/4000/5500K. CRI/TLCI <=88. Beam 120 deg, field 180 deg. All values are 'typical' per the page. CCT range not printed (null); CRI/TLCI is one combined row on the page. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "astera-ax2-pixelbar-50",
+  "brand": "Astera",
+  "line": "AX",
+  "model": "AX2 PixelBar 50 cm",
+  "kind": "tube",
+  "watts": 80,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 8995,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 11060,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 11010,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   500,
+   165,
+   65
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/ax2-pixelbar/specs/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page. AX2-50: total LED power 80 W (draw 40 W), 500 x 165 x 65 mm without hook, 4.5 kg. 1800/2230/2265 lm. CRI/TLCI >=96. Beam 21 deg, field 42 deg. All values are 'typical' per the page. CCT range not printed (null); CRI/TLCI is one combined row on the page. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "astera-ax2-pixelbar-100",
+  "brand": "Astera",
+  "line": "AX",
+  "model": "AX2 PixelBar 100 cm",
+  "kind": "tube",
+  "watts": 160,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 17995,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 22125,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 22025,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   1000,
+   165,
+   65
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/ax2-pixelbar/specs/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page. AX2-100: total LED power 160 W (draw 80 W), 1000 x 165 x 65 mm without hook, 7.4 kg. 3600/4460/4530 lm. CRI/TLCI >=96. Beam 21 deg, field 42 deg. All values are 'typical' per the page. CCT range not printed (null); CRI/TLCI is one combined row on the page. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "astera-ax3-light",
+  "brand": "Astera",
+  "line": "AX",
+  "model": "AX3 Light",
+  "kind": "other",
+  "watts": 15,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 1300,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   120,
+   59,
+   114
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/ax3-lightdrop/specs/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page. Lux is printed at 2 m only (3200K), stored at 2 m. 15 W total, 430 lm, 120 x 59 x 114 mm with bracket, 0.68 kg. CRI/TLCI <=88. Beam 13 deg, field 22 deg. All values are 'typical' per the page. CCT range not printed (null); CRI/TLCI is one combined row on the page. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "astera-ax5-triplepar",
+  "brand": "Astera",
+  "line": "AX",
+  "model": "AX5 TriplePAR",
+  "kind": "other",
+  "watts": 45,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 4800,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 5151,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   148.1,
+   193.6,
+   213.5
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/ax5-triplepar/specs/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page. Lux printed at 2 m only, stored at 2 m. 45 W total, 1080/1413 lm at 3200/5500K, 3.4 kg, 148.1 x 193.6 x 213.5 mm with bracket. CRI/TLCI <=92. Beam 13 deg, field 26 deg. All values are 'typical' per the page. CCT range not printed (null); CRI/TLCI is one combined row on the page. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "astera-ax7-spotlite",
+  "brand": "Astera",
+  "line": "AX",
+  "model": "AX7 SpotLite",
+  "kind": "other",
+  "watts": 60,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 6250,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": null,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   279,
+   253,
+   296
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/ax7-spotlite/specs/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page. Emittance printed at 2 m only, no CCT stated for it (cct null), stored at 2 m. 60 W total, 1675 lm, 6.10 kg, 279 x 253 x 296 mm. CRI/TLCI not listed. Beam 13 deg. All values are 'typical' per the page. CCT range not printed (null); CRI/TLCI is one combined row on the page. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "astera-ax9-powerpar",
+  "brand": "Astera",
+  "line": "AX",
+  "model": "AX9 PowerPAR",
+  "kind": "other",
+  "watts": 105,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 41755,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 2700,
+    "beam_deg": null
+   },
+   {
+    "lux": 47078,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 3200,
+    "beam_deg": null
+   },
+   {
+    "lux": 44355,
+    "distance_m": 1,
+    "modifier": null,
+    "cct": 5500,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   175,
+   222,
+   256
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/ax9-powerpar/specs/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page. Total LED power 105 W (draw 70 W). 2844/3214/3047 lm. 5.66 kg, 175 x 222 x 256 mm. CRI/TLCI >=96. Beam 13 deg, field 25 deg. All values are 'typical' per the page. CCT range not printed (null); CRI/TLCI is one combined row on the page. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
+ },
+ {
+  "id": "astera-ax10-spotmax",
+  "brand": "Astera",
+  "line": "AX",
+  "model": "AX10 SpotMax",
+  "kind": "other",
+  "watts": 135,
+  "cct": null,
+  "rgb": null,
+  "photometry": [
+   {
+    "lux": 10350,
+    "distance_m": 2,
+    "modifier": null,
+    "cct": 4000,
+    "beam_deg": null
+   }
+  ],
+  "size_mm": [
+   279,
+   296,
+   253
+  ],
+  "mount": null,
+  "status": "current",
+  "source_url": "https://astera-led.com/products/ax10-spotmax/specs/",
+  "accessed": "2026-12-10",
+  "confidence": "datasheet",
+  "source_note": "Official specs web page. Lux printed at 2 m only (4000K), stored at 2 m. 135 W total, 3350 lm, 7.98 kg, 279 x 296 x 253 mm. CRI/TLCI >=92. Beam 13 deg. All values are 'typical' per the page. CCT range not printed (null); CRI/TLCI is one combined row on the page. DATASHEET.",
+  "hsi": null,
+  "gm_tint": null
  }
 ]

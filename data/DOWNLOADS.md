@@ -423,3 +423,7 @@ tools_scripts/fix_lee_checks.py. Page text only, nothing stored: leefilters.com 
 # Lee colour page full recheck (2026-12-10)
 
 tools_scripts/fix_lee_checks2.py. Page text only, nothing stored: leefilters.com/colour/<code>-<name>/ for the 59 lee-* entries not covered by fix_lee_checks.py (201-211, 218, 223, 241-249, 250-258, 271-275, 279, 281, 283, 285-287, 298, 299, 400, 410, 416, 420, 430, 441-444, 450, 452, 129, 220, 228, 225, 775). 56 match (incl. null where the page prints a dash, "> 85" or no value); lee-225 corrected 0.326 -> 0.25 (tungsten 0.25), lee-775 corrected 0.363 -> 0.584 (tungsten 0.639); lee-216 not checked: colour page returns 404 (two slug guesses), value stays from the Adorama listing. No 403/429/SSL blocks. Printed stop vs Y disagreements: 207, 208, 775.
+
+# Fixtures batch 3: Astera AX line, Rotolight Titan X1 (2026-12-10)
+
+tools_scripts/add_fixtures_batch3.py. Page text only, nothing stored: astera-led.com/products/{ax1-pixeltube,ax2-pixelbar,ax3-lightdrop,ax5-triplepar,ax7-spotlite,ax9-powerpar,ax10-spotmax}/specs/ (lux at 1 m or 2 m exactly as printed; AX3/AX5/AX7/AX10 only at 2 m, stored at 2 m), rotolight.com/pages/titanx1 (no numbers; added hidden, photometry empty). Not read: Titan X1 "Full Tech Specs" PDF is a dropbox.com link (not downloaded). Not found: astera-led.com slugs ax1, ax3, ax5, ax10 (404; correct slugs above), rotolight.com/pages/anova (404). Not attempted: kinoflo.com (403 known), aputure.com (429 known), so Kino Flo Select/Mini Flo stay absent. No other brands checked.
