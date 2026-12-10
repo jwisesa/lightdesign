@@ -8,3 +8,5 @@ data/props/
 __pycache__/
 data/hdri/
 data/characters_extra/
+/dist/
+.build/

@@ -27,11 +27,16 @@ public struct CharacterSpec: Codable, Equatable, Sendable {
 
     /// The repo folder holding tools/ and tools_scripts/, beside data/.
     private static func root(_ dataDir: URL) -> URL { dataDir.absoluteURL.standardizedFileURL.deletingLastPathComponent() }
-    private static func blender(_ dataDir: URL) -> URL { root(dataDir).appending(path: "tools/Blender.app/Contents/MacOS/Blender") }
+    /// The copy in tools/ if there is one, else the installed app.
+    private static func blender(_ dataDir: URL) -> URL {
+        let own = root(dataDir).appending(path: "tools/Blender.app/Contents/MacOS/Blender")
+        return FileManager.default.isExecutableFile(atPath: own.path) ? own : URL(filePath: "/Applications/Blender.app/Contents/MacOS/Blender")
+    }
 
     public static func available(dataDir: URL) -> Bool {
         FileManager.default.isExecutableFile(atPath: blender(dataDir).path)
-            && FileManager.default.fileExists(atPath: root(dataDir).appending(path: "tools_scripts/build_character.py").path)
+            && ["tools_scripts/build_character.py", "tools/mhassets/hair", "tools/mpfb_ext/mpfb"].allSatisfy {
+                FileManager.default.fileExists(atPath: root(dataDir).appending(path: $0).path) }
     }
 
     /// Names to choose from: folders of one MakeHuman asset kind (file stems for eyes).

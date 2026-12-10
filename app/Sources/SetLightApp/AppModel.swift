@@ -127,17 +127,21 @@ final class AppModel {
         }
     }
 
-    static func findDataDir(arguments: [String]) -> URL? {
+    nonisolated static func findDataDir(arguments: [String]) -> URL? {
         if let i = arguments.firstIndex(of: "--data"), i + 1 < arguments.count {
             return URL(filePath: arguments[i + 1], directoryHint: .isDirectory)
         }
-        var dir = URL(filePath: FileManager.default.currentDirectoryPath, directoryHint: .isDirectory)
-        while true {
-            let candidate = dir.appending(path: "data", directoryHint: .isDirectory)
-            if FileManager.default.fileExists(atPath: candidate.appending(path: "fixtures").path) { return candidate }
-            if dir.path == "/" { return nil }
-            dir = dir.deletingLastPathComponent()
+        // from the working folder, then from the app's own folder (a double-clicked .app starts in "/")
+        for start in [URL(filePath: FileManager.default.currentDirectoryPath, directoryHint: .isDirectory), Bundle.main.bundleURL] {
+            var dir = start
+            while true {
+                let candidate = dir.appending(path: "data", directoryHint: .isDirectory)
+                if FileManager.default.fileExists(atPath: candidate.appending(path: "fixtures").path) { return candidate }
+                if dir.path == "/" { break }
+                dir = dir.deletingLastPathComponent()
+            }
         }
+        return nil
     }
 
     // MARK: Document

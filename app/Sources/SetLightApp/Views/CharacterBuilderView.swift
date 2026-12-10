@@ -47,7 +47,7 @@ struct CharacterBuilderView: View {
             Divider()
             HStack {
                 if let dataDir = model.dataDir, !CharacterSpec.available(dataDir: dataDir) {
-                    Text("Needs Blender and the MakeHuman assets in tools/.").font(.caption).foregroundStyle(.secondary)
+                    Text("Needs Blender and the builder setup (see README).").font(.caption).foregroundStyle(.secondary)
                 } else if model.building {
                     ProgressView().controlSize(.small)
                     Text("Building in Blender…").font(.caption)

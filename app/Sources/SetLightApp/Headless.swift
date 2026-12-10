@@ -35,7 +35,7 @@ enum Headless {
             i += 2
         }
 
-        guard let dataDir = options["--data"].map({ URL(fileURLWithPath: $0) }) ?? findData() else {
+        guard let dataDir = options["--data"].map({ URL(fileURLWithPath: $0) }) ?? AppModel.findDataDir(arguments: []) else {
             throw Failure(description: "data folder not found; pass --data <dir>")
         }
         var isDir: ObjCBool = false
@@ -186,13 +186,4 @@ enum Headless {
     }
 
     /// Search upward from the current directory for data/fixtures.
-    private static func findData() -> URL? {
-        var dir = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-        while true {
-            let data = dir.appendingPathComponent("data")
-            if FileManager.default.fileExists(atPath: data.appendingPathComponent("fixtures").path) { return data }
-            if dir.path == "/" { return nil }
-            dir.deleteLastPathComponent()
-        }
-    }
 }
