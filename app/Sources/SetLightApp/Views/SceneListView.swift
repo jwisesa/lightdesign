@@ -28,15 +28,15 @@ struct SceneListView: View {
                     row(.room, "square.split.bottomrightquarter")
                 }
                 TapeSection("Scene preset") {
-                    Menu(model.scenePreset?.name ?? "Pilih scene") {
+                    Menu(model.scenePreset?.name ?? "Choose scene") {
                         ForEach(model.catalog.scenes) { p in Button(p.name) { model.applyScene(p) } }
                     }
-                    .help("Mengganti lokasi, pemain, kamera, dan lampu (preset rancangan, bukan hasil ukur). Bisa di-undo")
+                    .help("Replaces location, cast, camera and lights (designed preset, not measured). Can be undone")
                     if let p = model.scenePreset {
-                        Menu(p.setups.first { $0.id == model.panelDocument.setup }?.name ?? "Pilih setup lampu") {
+                        Menu(p.setups.first { $0.id == model.panelDocument.setup }?.name ?? "Choose lighting setup") {
                             ForEach(p.setups) { s in Button(s.name) { model.applySetup(s) }.help(s.note) }
                         }
-                        .help("Hanya mengganti lampu, grip, cahaya jendela, ISO dan T-stop")
+                        .help("Replaces only lights, grip, window light, ISO and T-stop")
                     }
                 }
                 TapeSection("Location") {

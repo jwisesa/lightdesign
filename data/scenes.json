@@ -1,8 +1,8 @@
 [
  {
   "id": "interview",
-  "name": "Wawancara",
-  "note": "Preset rancangan (posisi dan level pilihan desain, bukan hasil ukur). Satu narasumber duduk, medium shot.",
+  "name": "Interview",
+  "note": "Designed preset (positions and levels are design choices, not measurements). One seated interviewee, medium shot.",
   "location": "office",
   "cast": [
    {
@@ -33,8 +33,8 @@
   "setups": [
    {
     "id": "tiga-titik",
-    "name": "Soft key 3 titik",
-    "note": "Key lembut 45° kiri, fill lemah kanan, backlight hangat.",
+    "name": "Three-point soft key",
+    "note": "Soft key 45° left, weak fill right, warm backlight.",
     "sky": 400,
     "lights": [
      {
@@ -77,13 +77,13 @@
    },
    {
     "id": "jendela",
-    "name": "Cahaya jendela",
-    "note": "Key dari arah jendela kiri, negative fill di kanan.",
+    "name": "Window light",
+    "note": "Key from the left window side, negative fill on the right.",
     "sky": 1200,
     "lights": [
      {
       "fixture": "nanlite-pavoslim-360c",
-      "name": "Jendela",
+      "name": "Window",
       "position": [
        -2.25,
        1.8,
@@ -94,7 +94,7 @@
      },
      {
       "fixture": "aputure-accent-b7c",
-      "name": "Praktikal",
+      "name": "Practical",
       "position": [
        1.6,
        1.3,
@@ -123,7 +123,7 @@
    {
     "id": "rembrandt",
     "name": "Rembrandt low key",
-    "note": "Key keras-lembut tinggi dari samping, tanpa fill. Sengaja di bawah middle grey.",
+    "note": "High, semi-hard side key, no fill. Deliberately below middle grey.",
     "sky": 0,
     "lowKey": true,
     "lights": [
@@ -164,7 +164,7 @@
    {
     "id": "high-key",
     "name": "High key",
-    "note": "Dua sumber lembut depan, ruangan terang, rasio kecil.",
+    "note": "Two soft front sources, bright room, low ratio.",
     "sky": 700,
     "lights": [
      {
@@ -194,7 +194,7 @@
      },
      {
       "fixture": "nanlite-pavoslim-240c",
-      "name": "Ruang",
+      "name": "Room",
       "position": [
        0.0,
        2.65,
@@ -226,8 +226,8 @@
  },
  {
   "id": "meja-kafe",
-  "name": "Ngobrol di meja kafe",
-  "note": "Preset rancangan (posisi dan level pilihan desain, bukan hasil ukur). Dua orang duduk berhadapan; subjek di kiri frame.",
+  "name": "Cafe table conversation",
+  "note": "Designed preset (positions and levels are design choices, not measurements). Two people seated facing each other; subject frame left.",
   "location": "cafe",
   "cast": [
    {
@@ -271,8 +271,8 @@
   "setups": [
    {
     "id": "siang",
-    "name": "Siang dari jendela",
-    "note": "Backlight dari jendela, key lembut dari sisi kamera, bounce.",
+    "name": "Daylight from window",
+    "note": "Backlight from the window, soft key from the camera side, bounce.",
     "sky": 50,
     "lights": [
      {
@@ -291,7 +291,7 @@
      },
      {
       "fixture": "nanlite-pavoslim-240c",
-      "name": "Backlight jendela",
+      "name": "Window backlight",
       "position": [
        1.9,
        2.2,
@@ -325,13 +325,13 @@
    },
    {
     "id": "senja",
-    "name": "Senja hangat",
-    "note": "Praktikal di atas meja sebagai motivasi, key 3200 K, jendela biru redup.",
+    "name": "Warm dusk",
+    "note": "Table practical as motivation, 3200 K key, dim blue window.",
     "sky": 8,
     "lights": [
      {
       "fixture": "amaran-halo-200x",
-      "name": "Key motivasi",
+      "name": "Motivated key",
       "position": [
        -0.9,
        2.1,
@@ -345,7 +345,7 @@
      },
      {
       "fixture": "aputure-accent-b7c",
-      "name": "Praktikal meja",
+      "name": "Table practical",
       "position": [
        0.0,
        0.8,
@@ -381,8 +381,8 @@
    },
    {
     "id": "noir",
-    "name": "Low key malam",
-    "note": "Satu key samping, rim dingin, jendela gelap. Sengaja di bawah middle grey.",
+    "name": "Night low key",
+    "note": "One side key, cool rim, dark window. Deliberately below middle grey.",
     "sky": 0,
     "lowKey": true,
     "lights": [
@@ -399,7 +399,7 @@
      },
      {
       "fixture": "aputure-ls-300x",
-      "name": "Rim dingin",
+      "name": "Cool rim",
       "position": [
        1.8,
        2.4,
@@ -412,8 +412,8 @@
    },
    {
     "id": "high-key",
-    "name": "High key iklan",
-    "note": "Terang dan rata, hampir tanpa bayangan.",
+    "name": "Commercial high key",
+    "note": "Bright and even, almost no shadows.",
     "sky": 90,
     "lights": [
      {
@@ -443,7 +443,7 @@
      },
      {
       "fixture": "nanlite-pavoslim-240c",
-      "name": "Atas",
+      "name": "Top",
       "position": [
        0.0,
        3.0,
@@ -477,7 +477,7 @@
  {
   "id": "walk-and-talk",
   "name": "Walk and talk",
-  "note": "Preset rancangan (posisi dan level pilihan desain, bukan hasil ukur). Dua orang berjalan ke arah kamera di koridor.",
+  "note": "Designed preset (positions and levels are design choices, not measurements). Two people walking towards camera in a corridor.",
   "location": "corridor",
   "cast": [
    {
@@ -519,13 +519,13 @@
   "setups": [
    {
     "id": "kantor",
-    "name": "Lampu plafon lembut",
-    "note": "Panel di plafon depan pemain, fill dari kamera, rim dari jendela ujung.",
+    "name": "Soft ceiling light",
+    "note": "Ceiling panel in front of the cast, fill from camera, rim from the end window.",
     "sky": 60,
     "lights": [
      {
       "fixture": "nanlite-pavoslim-240c",
-      "name": "Key plafon",
+      "name": "Ceiling key",
       "position": [
        -0.6,
        2.65,
@@ -537,7 +537,7 @@
      },
      {
       "fixture": "nanlite-pavoslim-240c",
-      "name": "Fill kamera",
+      "name": "Camera fill",
       "position": [
        0.6,
        1.8,
@@ -562,8 +562,8 @@
    },
    {
     "id": "jendela",
-    "name": "Jendela ujung dan negative fill",
-    "note": "Backlight dari jendela, key samping lembut.",
+    "name": "End window and negative fill",
+    "note": "Backlight from the window, soft side key.",
     "sky": 150,
     "lights": [
      {
@@ -582,7 +582,7 @@
      },
      {
       "fixture": "nanlite-pavoslim-360c",
-      "name": "Rim jendela",
+      "name": "Window rim",
       "position": [
        0.5,
        2.65,
@@ -611,14 +611,14 @@
    },
    {
     "id": "malam",
-    "name": "Koridor malam",
-    "note": "Key hangat dari samping, tube biru di belakang. Sengaja agak gelap.",
+    "name": "Night corridor",
+    "note": "Warm side key, blue tube behind. Deliberately a bit dark.",
     "sky": 0,
     "lowKey": true,
     "lights": [
      {
       "fixture": "nanlite-pavoslim-240c",
-      "name": "Key hangat",
+      "name": "Warm key",
       "position": [
        -0.8,
        2.65,
@@ -630,7 +630,7 @@
      },
      {
       "fixture": "nanlite-pavotube-ii-30c",
-      "name": "Tube biru",
+      "name": "Blue tube",
       "position": [
        0.9,
        1.8,
@@ -644,7 +644,7 @@
      },
      {
       "fixture": "aputure-ls-600c-pro-ii",
-      "name": "Rim bulan",
+      "name": "Moon rim",
       "position": [
        -0.7,
        2.65,
@@ -660,8 +660,8 @@
  },
  {
   "id": "gang-malam",
-  "name": "Gang malam",
-  "note": "Preset rancangan (posisi dan level pilihan desain, bukan hasil ukur). Satu orang berjalan di gang; ISO tinggi.",
+  "name": "Night alley",
+  "note": "Designed preset (positions and levels are design choices, not measurements). One person walking in an alley; high ISO.",
   "location": "alley-night",
   "cast": [
    {
@@ -692,13 +692,13 @@
   "setups": [
    {
     "id": "bulan",
-    "name": "Cahaya bulan",
-    "note": "Key bulan dingin tinggi dari belakang-samping, fill sangat lemah. Sengaja gelap.",
+    "name": "Moonlight",
+    "note": "High cool moon key from back-side, very weak fill. Deliberately dark.",
     "lowKey": true,
     "lights": [
      {
       "fixture": "aputure-ls-600c-pro-ii",
-      "name": "Bulan",
+      "name": "Moon",
       "position": [
        -2.2,
        6.0,
@@ -709,7 +709,7 @@
      },
      {
       "fixture": "aputure-ls-600c-pro-ii",
-      "name": "Rim bulan",
+      "name": "Moon rim",
       "position": [
        1.5,
        6.0,
@@ -733,13 +733,13 @@
    },
    {
     "id": "lampu-jalan",
-    "name": "Lampu jalan sodium",
-    "note": "Top light oranye dari arah lampu jalan, rim dingin.",
+    "name": "Sodium street light",
+    "note": "Orange top light from the street light side, cool rim.",
     "lowKey": true,
     "lights": [
      {
       "fixture": "amaran-halo-300x",
-      "name": "Lampu jalan",
+      "name": "Street light",
       "position": [
        -1.9,
        3.6,
@@ -761,7 +761,7 @@
      },
      {
       "fixture": "nanlite-pavoslim-240c",
-      "name": "Fill pantulan",
+      "name": "Bounce fill",
       "position": [
        1.4,
        0.9,
@@ -774,8 +774,8 @@
    },
    {
     "id": "neon",
-    "name": "Neon dua warna",
-    "note": "Magenta dari kiri, cyan dari kanan belakang.",
+    "name": "Two-colour neon",
+    "note": "Magenta from the left, cyan from back right.",
     "lowKey": true,
     "lights": [
      {
@@ -821,8 +821,8 @@
    },
    {
     "id": "mobil",
-    "name": "Lampu mobil dari belakang",
-    "note": "Backlight keras setinggi lampu mobil, key lemah. Sengaja gelap.",
+    "name": "Car headlights from behind",
+    "note": "Hard backlight at headlight height, weak key. Deliberately dark.",
     "lowKey": true,
     "lights": [
      {
@@ -838,7 +838,7 @@
      },
      {
       "fixture": "amaran-halo-300x",
-      "name": "Key lemah",
+      "name": "Weak key",
       "position": [
        1.8,
        2.6,
@@ -853,8 +853,8 @@
  },
  {
   "id": "potret",
-  "name": "Potret studio",
-  "note": "Preset rancangan (posisi dan level pilihan desain, bukan hasil ukur). Potret close-up di cyc.",
+  "name": "Studio portrait",
+  "note": "Designed preset (positions and levels are design choices, not measurements). Close-up portrait on a cyc.",
   "location": "studio-cyc",
   "cast": [
    {
@@ -886,11 +886,11 @@
    {
     "id": "beauty",
     "name": "Beauty clamshell",
-    "note": "Key lembut tinggi depan, fill dari bawah.",
+    "note": "High soft front key, fill from below.",
     "lights": [
      {
       "fixture": "amaran-halo-200x",
-      "name": "Key atas",
+      "name": "Top key",
       "position": [
        0.0,
        2.3,
@@ -905,7 +905,7 @@
      },
      {
       "fixture": "nanlite-pavoslim-240c",
-      "name": "Fill bawah",
+      "name": "Under fill",
       "position": [
        -0.8,
        0.7,
@@ -916,7 +916,7 @@
      },
      {
       "fixture": "nanlite-pavoslim-240c",
-      "name": "Latar",
+      "name": "Background",
       "position": [
        0.0,
        3.5,
@@ -936,7 +936,7 @@
    {
     "id": "rembrandt",
     "name": "Rembrandt",
-    "note": "Key 45° tinggi, fill sangat lemah, latar gelap.",
+    "note": "High 45° key, very weak fill, dark background.",
     "lights": [
      {
       "fixture": "amaran-halo-200x",
@@ -989,12 +989,12 @@
    {
     "id": "split",
     "name": "Split low key",
-    "note": "Satu sumber dari samping, separuh wajah gelap. Sengaja di bawah middle grey.",
+    "note": "One side source, half the face dark. Deliberately below middle grey.",
     "lowKey": true,
     "lights": [
      {
       "fixture": "amaran-halo-300x",
-      "name": "Key samping",
+      "name": "Side key",
       "position": [
        -1.8,
        1.8,
@@ -1028,8 +1028,8 @@
    },
    {
     "id": "high-key",
-    "name": "High key latar putih",
-    "note": "Latar dibanjiri, depan terang dan rata.",
+    "name": "High key, white background",
+    "note": "Flooded background, bright even front.",
     "lights": [
      {
       "fixture": "amaran-halo-200x",
@@ -1058,7 +1058,7 @@
      },
      {
       "fixture": "aputure-ls-600c-pro-ii",
-      "name": "Latar kiri",
+      "name": "Background left",
       "position": [
        -2.5,
        3.0,
@@ -1074,7 +1074,7 @@
      },
      {
       "fixture": "aputure-ls-600c-pro-ii",
-      "name": "Latar kanan",
+      "name": "Background right",
       "position": [
        2.5,
        3.0,

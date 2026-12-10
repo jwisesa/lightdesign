@@ -155,8 +155,8 @@ struct InspectorView: View {
                 NumberRow(title: "Albedo", value: m.albedo, range: 0.02...0.95, step: 0.01)
                     .help("Assumed skin and wardrobe average")
             }
-            NumberRow(title: "Pan (hadap)", value: m.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1)
-            Text("Pan (hadap) is where the character faces: press E and drag the ring or PAN knob, or [ ] for 15° steps").font(.caption).foregroundStyle(.secondary)
+            NumberRow(title: "Pan", value: m.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1)
+            Text("Pan is where the character faces: press E and drag the ring or PAN knob, or [ ] for 15° steps").font(.caption).foregroundStyle(.secondary)
             if asset != nil {
                 NumberRow(title: "Head turn", value: Binding(get: { m.wrappedValue.lookYawDeg ?? 0 },
                                                               set: { m.wrappedValue.lookYawDeg = $0 == 0 ? nil : $0 }),
@@ -1164,8 +1164,8 @@ private struct CameraColourSection: View {
                         .font(.caption).foregroundStyle(Theme.missing)
                 }
                 if view == .log || view == .lut { Text("False colour is off in this view.").font(.caption).foregroundStyle(.secondary) }
-                Button(doc.colour?.grade == nil ? "Halaman Warna…" : "Halaman Warna… (aktif)") { model.showColourPage = true }
-                    .help("Level, kurva, primer: sebelum pipeline kamera dan LUT.")
+                Button(doc.colour?.grade == nil ? "Colour Page…" : "Colour Page… (active)") { model.showColourPage = true }
+                    .help("Levels, curves, primaries: applied before the camera pipeline and LUT.")
                 HStack {
                     Button("Load LUT…") { pickLUT() }
                     Button("Clear") { model.clearLUT() }.disabled(model.lutSummary == nil && doc.colour?.lutPath == nil)

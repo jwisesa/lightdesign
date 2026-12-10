@@ -122,7 +122,7 @@ final class FakeDrag: NSObject, NSDraggingInfo {
         let cases: [(Selection, AnyView, Double, [String])] = [
             (.light(light.id), AnyView(InspectorView(model: model)), 2400, ["Dimmer percent", "X", "Head height", "Z", "Pan", "Tilt"]),
             (.camera, AnyView(InspectorView(model: model)), 2400, ["Focal length", "T-stop", "Focus distance", "Shutter angle", "Frame rate", "ISO", "Pan", "Roll"]),
-            (.character, AnyView(InspectorView(model: model)), 2400, ["Pan (hadap)", "X", "Z"]),
+            (.character, AnyView(InspectorView(model: model)), 2400, ["Pan", "X", "Z"]),
             (.light(light.id), AnyView(LightSchedule(model: model)), 250, ["\(light.name) dimmer percent", "\(light.name) CCT", "\(light.name) head height"]),
             (.camera, AnyView(Timeline(model: model)), 60, ["Length"]),
         ]

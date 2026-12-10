@@ -70,7 +70,7 @@ enum Headless {
             scene.apply(setup, of: preset, catalog)
         }
         if let plan = options["--plan"] {
-            let title = scenePath.map { URL(fileURLWithPath: $0).lastPathComponent } ?? scene.preset ?? "scene"
+            let title = scenePath.map { URL(fileURLWithPath: $0).lastPathComponent } ?? catalog.scenes.first { $0.id == scene.preset }?.name ?? "scene"
             try PlanExport.write(FloorPlan(scene, catalog, title: title), to: URL(fileURLWithPath: plan))
         }
         if let path = options["--equipment"] {

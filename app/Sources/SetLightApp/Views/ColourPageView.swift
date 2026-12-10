@@ -16,7 +16,7 @@ struct ColourPageView: View {
         })
     }
     private static let channels = ["Master", "R", "G", "B"]
-    fileprivate static let vectors = ["Merah", "Kuning", "Hijau", "Cyan", "Biru", "Magenta"]
+    fileprivate static let vectors = ["Red", "Yellow", "Green", "Cyan", "Blue", "Magenta"]
     fileprivate var display: Binding<String> {
         Binding(get: { model.document.colour?.displayPrimaries.rawValue ?? DisplayPrimaries.srgb.rawValue }, set: { v in
             var c = model.document.colour ?? ColourSetup()
@@ -28,16 +28,16 @@ struct ColourPageView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Warna").font(.headline)
+                Text("Colour").font(.headline)
                 Spacer()
-                Button("Reset semua") { grade.wrappedValue = ColourGrade(); display.wrappedValue = DisplayPrimaries.srgb.rawValue }
+                Button("Reset All") { grade.wrappedValue = ColourGrade(); display.wrappedValue = DisplayPrimaries.srgb.rawValue }
                     .disabled(grade.wrappedValue.isIdentity && display.wrappedValue == DisplayPrimaries.srgb.rawValue)
             }
             Picker("", selection: $tab) {
-                Text("Level").tag(0); Text("Kurva").tag(1); Text("Primer").tag(2); Text("Gaya").tag(3); Text("Vektor").tag(4); Text("Layar").tag(5)
+                Text("Levels").tag(0); Text("Curves").tag(1); Text("Primaries").tag(2); Text("Style").tag(3); Text("Vectors").tag(4); Text("Display").tag(5)
             }.pickerStyle(.segmented).labelsHidden()
             if tab < 2 {
-                Picker("Kanal", selection: $channel) { ForEach(0..<4, id: \.self) { Text(Self.channels[$0]).tag($0) } }
+                Picker("Channel", selection: $channel) { ForEach(0..<4, id: \.self) { Text(Self.channels[$0]).tag($0) } }
                     .pickerStyle(.segmented)
             }
             switch tab {
@@ -48,9 +48,9 @@ struct ColourPageView: View {
             case 4: vectors
             default: displayPage
             }
-            Text("Urutan: level, kurva, gaya dan vektor, primer, lalu pipeline kamera (noise, gamut, log, LUT). Level, kurva, gaya, dan vektor bekerja pada nilai sRGB-encoded dari sinyal linear Rec.709; primer pada cahaya linear. Layar = encoding keluaran akhir. Pengaturan identitas = gambar tidak berubah.")
+            Text("Order: levels, curves, style and vectors, primaries, then the camera pipeline (noise, gamut, log, LUT). Levels, curves, style and vectors work on sRGB-encoded values of the linear Rec.709 signal; primaries work on linear light. Display = final output encoding. Identity settings leave the picture unchanged.")
                 .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            HStack { Spacer(); Button("Selesai") { model.showColourPage = false }.keyboardShortcut(.defaultAction) }
+            HStack { Spacer(); Button("Done") { model.showColourPage = false }.keyboardShortcut(.defaultAction) }
         }
         .padding(20)
         .frame(width: 480)
@@ -70,11 +70,11 @@ struct ColourPageView: View {
     private var levels: some View {
         let l = levelsBinding(channel)
         return VStack(alignment: .leading, spacing: 6) {
-            row("Input hitam", l.inBlack, 0...0.98)
-            row("Gamma (tengah)", l.gamma, 0.1...10, digits: 2)
-            row("Input putih", l.inWhite, 0.01...1)
-            row("Output hitam", l.outBlack, 0...1)
-            row("Output putih", l.outWhite, 0...1)
+            row("Input black", l.inBlack, 0...0.98)
+            row("Gamma (midtones)", l.gamma, 0.1...10, digits: 2)
+            row("Input white", l.inWhite, 0.01...1)
+            row("Output black", l.outBlack, 0...1)
+            row("Output white", l.outWhite, 0...1)
             Button("Reset level \(Self.channels[channel])") { l.wrappedValue = Levels() }
         }
     }
@@ -97,9 +97,9 @@ struct ColourPageView: View {
         VStack(alignment: .leading, spacing: 6) {
             CurveEditor(points: curveBinding(channel), tint: [Color.primary, .red, .green, .blue][channel])
                 .frame(width: 280, height: 280).frame(maxWidth: .infinity)
-            Text("Seret titik; klik di kurva menambah titik; klik dua kali menghapus (ujung tetap). Spline monoton, tanpa overshoot.")
+            Text("Drag points; click the curve to add one; double-click to remove it (end points stay). Monotone spline, no overshoot.")
                 .font(.caption2).foregroundStyle(.secondary)
-            Button("Reset kurva \(Self.channels[channel])") { curveBinding(channel).wrappedValue = MonotoneCurve.identity }
+            Button("Reset curve \(Self.channels[channel])") { curveBinding(channel).wrappedValue = MonotoneCurve.identity }
         }
     }
 
@@ -108,18 +108,18 @@ struct ColourPageView: View {
     private var primaries: some View {
         let g = grade.wrappedValue
         return VStack(alignment: .leading, spacing: 6) {
-            Picker("Ruang grading", selection: Binding(get: { g.space }, set: { v in var n = grade.wrappedValue; n.space = v; grade.wrappedValue = n })) {
+            Picker("Grading space", selection: Binding(get: { g.space }, set: { v in var n = grade.wrappedValue; n.space = v; grade.wrappedValue = n })) {
                 ForEach(Gamut.gradeSpaces, id: \.id) { Text($0.name).tag($0.id) }
             }
             let w = g.gamut.white
-            Text(String(format: "Putih xy %.5f, %.5f. Primer xy: ", w.x, w.y) + g.gamut.primaries.map { String(format: "(%.4f, %.4f)", $0.x, $0.y) }.joined(separator: " "))
+            Text(String(format: "White xy %.5f, %.5f. Primaries xy: ", w.x, w.y) + g.gamut.primaries.map { String(format: "(%.4f, %.4f)", $0.x, $0.y) }.joined(separator: " "))
                 .font(.caption2).foregroundStyle(.secondary).textSelection(.enabled)
-            Text("Mixer kanal 3x3 (baris = keluaran R, G, B) dikerjakan di ruang ini; adaptasi putih Bradford. Hanya aktif bila mixer bukan identitas.")
+            Text("The 3x3 channel mixer (rows = R, G, B out) works in this space, with Bradford white adaptation. Active only when the mixer is not identity.")
                 .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Grid(horizontalSpacing: 6, verticalSpacing: 4) {
                 ForEach(0..<3, id: \.self) { r in
                     GridRow {
-                        Text(["R", "G", "B"][r] + " keluar").frame(width: 70, alignment: .leading)
+                        Text(["R", "G", "B"][r] + " out").frame(width: 70, alignment: .leading)
                         ForEach(0..<3, id: \.self) { c in
                             ScrubField(title: "mix", value: Binding(get: { grade.wrappedValue.mix[r * 3 + c] }, set: { v in
                                 var n = grade.wrappedValue; n.mix[r * 3 + c] = v; grade.wrappedValue = n }), range: -2...2, step: 0.01)
@@ -127,7 +127,7 @@ struct ColourPageView: View {
                     }
                 }
             }
-            Button("Reset primer") { var n = grade.wrappedValue; (n.mix, n.space) = (ColourGrade.identityMix, Gamut.rec709.id); grade.wrappedValue = n }
+            Button("Reset Primaries") { var n = grade.wrappedValue; (n.mix, n.space) = (ColourGrade.identityMix, Gamut.rec709.id); grade.wrappedValue = n }
         }
     }
 }
@@ -147,15 +147,15 @@ extension ColourPageView {
 
     var style: some View {
         VStack(alignment: .leading, spacing: 6) {
-            row("Saturasi master", Binding(get: { grade.wrappedValue.sat }, set: { v in var n = grade.wrappedValue; n.sat = v; grade.wrappedValue = n }), 0...2, digits: 2)
+            row("Master saturation", Binding(get: { grade.wrappedValue.sat }, set: { v in var n = grade.wrappedValue; n.sat = v; grade.wrappedValue = n }), 0...2, digits: 2)
             HStack { Text("").frame(width: 70); Text("R").frame(maxWidth: .infinity); Text("G").frame(maxWidth: .infinity); Text("B").frame(maxWidth: .infinity) }
                 .font(.caption).foregroundStyle(.secondary)
             rgbRow("Lift", \.lift, -0.5...0.5)
             rgbRow("Gamma", \.gamma, 0.2...5)
             rgbRow("Gain", \.gain, 0...4)
-            Text("Lift menaikkan hitam, gain mengatur putih, gamma > 1 mencerahkan tengah (definisi sendiri, tertulis di ColourGrade.swift). Saturasi memakai luma Rec.709.")
+            Text("Lift raises blacks, gain sets whites, gamma > 1 brightens midtones (our own definitions, written in ColourGrade.swift). Saturation uses Rec.709 luma.")
                 .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            Button("Reset gaya") {
+            Button("Reset Style") {
                 var n = grade.wrappedValue
                 (n.sat, n.lift, n.gamma, n.gain) = (1, [0, 0, 0], [1, 1, 1], [1, 1, 1])
                 grade.wrappedValue = n
@@ -172,17 +172,17 @@ extension ColourPageView {
 
     var vectors: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Picker("Vektor", selection: $vector) { ForEach(0..<6, id: \.self) { Text(Self.vectors[$0]).tag($0) } }.pickerStyle(.segmented)
+            Picker("Vectors", selection: $vector) { ForEach(0..<6, id: \.self) { Text(Self.vectors[$0]).tag($0) } }.pickerStyle(.segmented)
             vecRow("Hue (±30°)", \.vecHue)
-            vecRow("Saturasi", \.vecSat)
-            vecRow("Luminans", \.vecLum)
-            Text("Tiap piksel memakai bobot segitiga di sekitar sudut hue vektor (0, 60, ... 300°; bobot menjumlah 1). Abu-abu tidak berubah.")
+            vecRow("Saturation", \.vecSat)
+            vecRow("Luminance", \.vecLum)
+            Text("Each pixel uses triangular weights around the vector hue angles (0, 60, ... 300°; weights sum to 1). Greys are unchanged.")
                 .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
                 Button("Reset \(Self.vectors[vector])") {
                     var n = grade.wrappedValue; (n.vecHue[vector], n.vecSat[vector], n.vecLum[vector]) = (0, 0, 0); grade.wrappedValue = n
                 }
-                Button("Reset semua vektor") {
+                Button("Reset All Vectors") {
                     var n = grade.wrappedValue
                     (n.vecHue, n.vecSat, n.vecLum) = ([Double](repeating: 0, count: 6), [Double](repeating: 0, count: 6), [Double](repeating: 0, count: 6))
                     grade.wrappedValue = n
@@ -195,10 +195,10 @@ extension ColourPageView {
 
     var displayPage: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Picker("Primer layar", selection: display) { ForEach(DisplayPrimaries.allCases, id: \.rawValue) { Text($0.label).tag($0.rawValue) } }
-            Text("Encoding keluaran monitor dan Export Still (PNG diberi profil warna yang sesuai). Bawaan sRGB: gambar sama persis seperti sebelumnya. Warna di dalam gamut Rec.709 tampak sama; yang berubah nilai kodenya dan profilnya. Tampilan Log dan LUT tidak diubah (bukan sinyal tampilan); denah/PDF tetap sRGB.")
+            Picker("Display primaries", selection: display) { ForEach(DisplayPrimaries.allCases, id: \.rawValue) { Text($0.label).tag($0.rawValue) } }
+            Text("Output encoding of the monitor and Export Still (the PNG gets a matching colour profile). Default sRGB: the picture is exactly as before. Colours inside the Rec.709 gamut look the same; only their code values and the profile change. Log and LUT views are not changed (they are not display signals); the floor plan and PDF stay sRGB.")
                 .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            Button("Reset layar") { display.wrappedValue = DisplayPrimaries.srgb.rawValue }.disabled(display.wrappedValue == DisplayPrimaries.srgb.rawValue)
+            Button("Reset Display") { display.wrappedValue = DisplayPrimaries.srgb.rawValue }.disabled(display.wrappedValue == DisplayPrimaries.srgb.rawValue)
         }
     }
 }
