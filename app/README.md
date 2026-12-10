@@ -274,3 +274,9 @@ Tidak didukung atau perkiraan:
 - **Ketahanan file scene:** saat dibuka, `SceneFile.clamp` menjepit nilai kamera (fokus 0,05 m ke atas, T-stop 0,1-128, fps, ISO, shutter 1-360, pitch +-90), karakter, orbit, albedo ruang, serta posisi dan sudut lampu/grip ke rentang yang masuk akal (ASSUMED, bukan angka pabrikan). Nilai yang tidak hingga diganti nilai bawaan. Scene normal tidak berubah.
 - **DOF:** `Optics.dof` (batas near/far, termasuk CoC 0,025 mm ASSUMED di UI) cocok dengan rumus lingkaran blur renderer (dites). Input tidak valid (f-stop, CoC, fokus <= 0) dianggap tanpa kedalaman medan, bukan NaN.
 
+
+## Scene preset dan setup lampu
+
+Sidebar "Scene preset": pilih scene (lokasi, pemain, kamera), lalu "setup lampu". Mengganti setup hanya mengganti lampu, grip (frame, flag, board), cahaya jendela, ISO, dan T-stop; pemain dan kamera tetap. Semuanya bisa di-undo. Tanpa jendela: `.build/release/SetLightApp --data ../data --scene interview --setup rembrandt --out gambar.png` (juga mencetak pembacaan meter di wajah subjek).
+
+Data di `data/scenes.json`. Ini preset rancangan, bukan hasil ukur. `lux` per lampu adalah level yang dituju dari lampu itu sendiri di titik arahnya (wajah bila `aim` kosong), tanpa halangan; dimmer dihitung dari fotometri fixture.

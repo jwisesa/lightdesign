@@ -1,0 +1,1095 @@
+[
+ {
+  "id": "interview",
+  "name": "Wawancara",
+  "note": "Preset rancangan (posisi dan level pilihan desain, bukan hasil ukur). Satu narasumber duduk, medium shot.",
+  "location": "office",
+  "cast": [
+   {
+    "model": "Female_Adult_01",
+    "position": [
+     -0.5,
+     -0.1
+    ],
+    "yawDeg": 12,
+    "pose": "seated_talk"
+   }
+  ],
+  "camera": {
+   "position": [
+    0.15,
+    1.2,
+    1.75
+   ],
+   "aim": [
+    -0.35,
+    1.05,
+    -0.1
+   ],
+   "focalMm": 50,
+   "tStop": 2.8,
+   "iso": 800
+  },
+  "setups": [
+   {
+    "id": "tiga-titik",
+    "name": "Soft key 3 titik",
+    "note": "Key lembut 45° kiri, fill lemah kanan, backlight hangat.",
+    "sky": 400,
+    "lights": [
+     {
+      "fixture": "amaran-halo-200x",
+      "name": "Key",
+      "position": [
+       -1.8,
+       1.9,
+       1.0
+      ],
+      "lux": 130,
+      "cct": 5600,
+      "modifiers": [
+       "light-dome-90"
+      ]
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill",
+      "position": [
+       1.5,
+       1.5,
+       1.4
+      ],
+      "lux": 32,
+      "cct": 5600
+     },
+     {
+      "fixture": "aputure-ls-300x",
+      "name": "Back",
+      "position": [
+       0.9,
+       2.4,
+       -1.6
+      ],
+      "lux": 170,
+      "cct": 4300
+     }
+    ]
+   },
+   {
+    "id": "jendela",
+    "name": "Cahaya jendela",
+    "note": "Key dari arah jendela kiri, negative fill di kanan.",
+    "sky": 1200,
+    "lights": [
+     {
+      "fixture": "nanlite-pavoslim-360c",
+      "name": "Jendela",
+      "position": [
+       -2.25,
+       1.8,
+       0.4
+      ],
+      "lux": 125,
+      "cct": 6500
+     },
+     {
+      "fixture": "aputure-accent-b7c",
+      "name": "Praktikal",
+      "position": [
+       1.6,
+       1.3,
+       -1.6
+      ],
+      "lux": 13,
+      "aim": [
+       -0.5,
+       1.1,
+       -0.1
+      ],
+      "cct": 3000
+     }
+    ],
+    "grips": [
+     {
+      "modifier": "solid-4x4",
+      "position": [
+       0.75,
+       1.2,
+       0.1
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rembrandt",
+    "name": "Rembrandt low key",
+    "note": "Key keras-lembut tinggi dari samping, tanpa fill. Sengaja di bawah middle grey.",
+    "sky": 0,
+    "lowKey": true,
+    "lights": [
+     {
+      "fixture": "amaran-halo-300x",
+      "name": "Key",
+      "position": [
+       -1.6,
+       2.3,
+       0.9
+      ],
+      "lux": 170,
+      "cct": 4300
+     },
+     {
+      "fixture": "aputure-ls-300x",
+      "name": "Rim",
+      "position": [
+       1.4,
+       2.3,
+       -1.5
+      ],
+      "lux": 90,
+      "cct": 5600
+     }
+    ],
+    "grips": [
+     {
+      "modifier": "solid-4x4",
+      "position": [
+       0.8,
+       1.2,
+       0.3
+      ]
+     }
+    ]
+   },
+   {
+    "id": "high-key",
+    "name": "High key",
+    "note": "Dua sumber lembut depan, ruangan terang, rasio kecil.",
+    "sky": 700,
+    "lights": [
+     {
+      "fixture": "amaran-halo-200x",
+      "name": "Key",
+      "position": [
+       -1.4,
+       1.9,
+       1.4
+      ],
+      "lux": 65,
+      "cct": 5600,
+      "modifiers": [
+       "light-dome-90"
+      ]
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill",
+      "position": [
+       1.4,
+       1.7,
+       1.5
+      ],
+      "lux": 45,
+      "cct": 5600
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Ruang",
+      "position": [
+       0.0,
+       2.65,
+       -0.2
+      ],
+      "lux": 55,
+      "aim": [
+       0.0,
+       0.0,
+       -1.4
+      ],
+      "cct": 5600,
+      "stand": false
+     },
+     {
+      "fixture": "aputure-ls-300x",
+      "name": "Hair",
+      "position": [
+       0.2,
+       2.6,
+       -1.5
+      ],
+      "lux": 60,
+      "cct": 5600
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "meja-kafe",
+  "name": "Ngobrol di meja kafe",
+  "note": "Preset rancangan (posisi dan level pilihan desain, bukan hasil ukur). Dua orang duduk berhadapan; subjek di kiri frame.",
+  "location": "cafe",
+  "cast": [
+   {
+    "model": "Female_Adult_02",
+    "position": [
+     0.65,
+     1.2
+    ],
+    "yawDeg": -112,
+    "pose": "seated_talk",
+    "lookYawDeg": 12,
+    "sit": true
+   },
+   {
+    "model": "Male_Adult_05",
+    "position": [
+     -0.65,
+     1.2
+    ],
+    "yawDeg": 112,
+    "pose": "seated",
+    "lookYawDeg": -12,
+    "sit": true
+   }
+  ],
+  "camera": {
+   "position": [
+    0.0,
+    1.3,
+    -1.25
+   ],
+   "aim": [
+    0.0,
+    0.98,
+    1.2
+   ],
+   "focalMm": 35,
+   "tStop": 2.8,
+   "iso": 800
+  },
+  "setups": [
+   {
+    "id": "siang",
+    "name": "Siang dari jendela",
+    "note": "Backlight dari jendela, key lembut dari sisi kamera, bounce.",
+    "sky": 50,
+    "lights": [
+     {
+      "fixture": "amaran-halo-200x",
+      "name": "Key",
+      "position": [
+       -1.3,
+       2.0,
+       0.0
+      ],
+      "lux": 80,
+      "cct": 5600,
+      "modifiers": [
+       "light-dome-90"
+      ]
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Backlight jendela",
+      "position": [
+       1.9,
+       2.2,
+       2.6
+      ],
+      "lux": 120,
+      "cct": 6500
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill",
+      "position": [
+       -0.4,
+       1.9,
+       -1.4
+      ],
+      "lux": 18,
+      "cct": 5600
+     }
+    ],
+    "grips": [
+     {
+      "modifier": "ultrabounce-4x4",
+      "position": [
+       -1.9,
+       1.2,
+       1.6
+      ]
+     }
+    ]
+   },
+   {
+    "id": "senja",
+    "name": "Senja hangat",
+    "note": "Praktikal di atas meja sebagai motivasi, key 3200 K, jendela biru redup.",
+    "sky": 8,
+    "lights": [
+     {
+      "fixture": "amaran-halo-200x",
+      "name": "Key motivasi",
+      "position": [
+       -0.9,
+       2.1,
+       0.4
+      ],
+      "lux": 125,
+      "cct": 3200,
+      "modifiers": [
+       "light-dome-90"
+      ]
+     },
+     {
+      "fixture": "aputure-accent-b7c",
+      "name": "Praktikal meja",
+      "position": [
+       0.0,
+       0.8,
+       1.4
+      ],
+      "lux": 12,
+      "cct": 2700,
+      "stand": false
+     },
+     {
+      "fixture": "aputure-ls-300x",
+      "name": "Rim",
+      "position": [
+       2.2,
+       2.5,
+       2.4
+      ],
+      "lux": 110,
+      "cct": 3200
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill",
+      "position": [
+       0.8,
+       1.8,
+       -1.2
+      ],
+      "lux": 14,
+      "cct": 4300
+     }
+    ]
+   },
+   {
+    "id": "noir",
+    "name": "Low key malam",
+    "note": "Satu key samping, rim dingin, jendela gelap. Sengaja di bawah middle grey.",
+    "sky": 0,
+    "lowKey": true,
+    "lights": [
+     {
+      "fixture": "amaran-halo-300x",
+      "name": "Key",
+      "position": [
+       -1.5,
+       2.4,
+       0.4
+      ],
+      "lux": 90,
+      "cct": 3200
+     },
+     {
+      "fixture": "aputure-ls-300x",
+      "name": "Rim dingin",
+      "position": [
+       1.8,
+       2.4,
+       2.4
+      ],
+      "lux": 100,
+      "cct": 6500
+     }
+    ]
+   },
+   {
+    "id": "high-key",
+    "name": "High key iklan",
+    "note": "Terang dan rata, hampir tanpa bayangan.",
+    "sky": 90,
+    "lights": [
+     {
+      "fixture": "amaran-halo-200x",
+      "name": "Key",
+      "position": [
+       -1.2,
+       2.0,
+       -0.3
+      ],
+      "lux": 55,
+      "cct": 5600,
+      "modifiers": [
+       "light-dome-90"
+      ]
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill",
+      "position": [
+       1.3,
+       1.8,
+       -0.4
+      ],
+      "lux": 40,
+      "cct": 5600
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Atas",
+      "position": [
+       0.0,
+       3.0,
+       0.9
+      ],
+      "lux": 35,
+      "aim": [
+       0.0,
+       0.0,
+       1.4
+      ],
+      "cct": 5600,
+      "stand": false
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Backlight",
+      "position": [
+       0.0,
+       2.9,
+       2.7
+      ],
+      "lux": 60,
+      "cct": 5600,
+      "stand": false
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "walk-and-talk",
+  "name": "Walk and talk",
+  "note": "Preset rancangan (posisi dan level pilihan desain, bukan hasil ukur). Dua orang berjalan ke arah kamera di koridor.",
+  "location": "corridor",
+  "cast": [
+   {
+    "model": "Business_Female_01",
+    "position": [
+     -0.33,
+     0.6
+    ],
+    "yawDeg": 8,
+    "pose": "walk",
+    "lookYawDeg": 18
+   },
+   {
+    "model": "Business_Male_01",
+    "position": [
+     0.38,
+     0.4
+    ],
+    "yawDeg": -8,
+    "pose": "walk",
+    "lookYawDeg": -18
+   }
+  ],
+  "camera": {
+   "position": [
+    0.0,
+    1.5,
+    3.6
+   ],
+   "aim": [
+    0.0,
+    1.35,
+    0.5
+   ],
+   "focalMm": 35,
+   "tStop": 2.8,
+   "iso": 800
+  },
+  "setups": [
+   {
+    "id": "kantor",
+    "name": "Lampu plafon lembut",
+    "note": "Panel di plafon depan pemain, fill dari kamera, rim dari jendela ujung.",
+    "sky": 60,
+    "lights": [
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Key plafon",
+      "position": [
+       -0.6,
+       2.65,
+       2.0
+      ],
+      "lux": 90,
+      "cct": 4300,
+      "stand": false
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill kamera",
+      "position": [
+       0.6,
+       1.8,
+       3.9
+      ],
+      "lux": 28,
+      "cct": 4300
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Rim",
+      "position": [
+       0.4,
+       2.65,
+       -0.2
+      ],
+      "lux": 110,
+      "cct": 5600,
+      "stand": false
+     }
+    ]
+   },
+   {
+    "id": "jendela",
+    "name": "Jendela ujung dan negative fill",
+    "note": "Backlight dari jendela, key samping lembut.",
+    "sky": 150,
+    "lights": [
+     {
+      "fixture": "amaran-halo-200x",
+      "name": "Key",
+      "position": [
+       -0.75,
+       2.1,
+       2.1
+      ],
+      "lux": 95,
+      "cct": 5600,
+      "modifiers": [
+       "light-dome-90"
+      ]
+     },
+     {
+      "fixture": "nanlite-pavoslim-360c",
+      "name": "Rim jendela",
+      "position": [
+       0.5,
+       2.65,
+       -0.2
+      ],
+      "lux": 140,
+      "cct": 6500,
+      "stand": false
+     }
+    ],
+    "grips": [
+     {
+      "modifier": "solid-4x4",
+      "position": [
+       0.94,
+       1.3,
+       2.0
+      ],
+      "aim": [
+       0.0,
+       1.3,
+       1.4
+      ]
+     }
+    ]
+   },
+   {
+    "id": "malam",
+    "name": "Koridor malam",
+    "note": "Key hangat dari samping, tube biru di belakang. Sengaja agak gelap.",
+    "sky": 0,
+    "lowKey": true,
+    "lights": [
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Key hangat",
+      "position": [
+       -0.8,
+       2.65,
+       1.9
+      ],
+      "lux": 60,
+      "cct": 3200,
+      "stand": false
+     },
+     {
+      "fixture": "nanlite-pavotube-ii-30c",
+      "name": "Tube biru",
+      "position": [
+       0.9,
+       1.8,
+       -1.0
+      ],
+      "lux": 45,
+      "hsi": [
+       220,
+       0.8
+      ]
+     },
+     {
+      "fixture": "aputure-ls-600c-pro-ii",
+      "name": "Rim bulan",
+      "position": [
+       -0.7,
+       2.65,
+       -0.2
+      ],
+      "lux": 70,
+      "cct": 7500,
+      "stand": false
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gang-malam",
+  "name": "Gang malam",
+  "note": "Preset rancangan (posisi dan level pilihan desain, bukan hasil ukur). Satu orang berjalan di gang; ISO tinggi.",
+  "location": "alley-night",
+  "cast": [
+   {
+    "model": "Male_Adult_08",
+    "position": [
+     0.0,
+     0.0
+    ],
+    "yawDeg": 15,
+    "pose": "walk"
+   }
+  ],
+  "camera": {
+   "position": [
+    0.75,
+    1.5,
+    2.9
+   ],
+   "aim": [
+    -0.05,
+    1.5,
+    0.0
+   ],
+   "focalMm": 50,
+   "tStop": 2.0,
+   "iso": 1600
+  },
+  "setups": [
+   {
+    "id": "bulan",
+    "name": "Cahaya bulan",
+    "note": "Key bulan dingin tinggi dari belakang-samping, fill sangat lemah. Sengaja gelap.",
+    "lowKey": true,
+    "lights": [
+     {
+      "fixture": "aputure-ls-600c-pro-ii",
+      "name": "Bulan",
+      "position": [
+       -2.2,
+       6.0,
+       -1.2
+      ],
+      "lux": 22,
+      "cct": 8000
+     },
+     {
+      "fixture": "aputure-ls-600c-pro-ii",
+      "name": "Rim bulan",
+      "position": [
+       1.5,
+       6.0,
+       -5.0
+      ],
+      "lux": 35,
+      "cct": 8000
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill",
+      "position": [
+       2.1,
+       1.8,
+       2.2
+      ],
+      "lux": 6,
+      "cct": 6500
+     }
+    ]
+   },
+   {
+    "id": "lampu-jalan",
+    "name": "Lampu jalan sodium",
+    "note": "Top light oranye dari arah lampu jalan, rim dingin.",
+    "lowKey": true,
+    "lights": [
+     {
+      "fixture": "amaran-halo-300x",
+      "name": "Lampu jalan",
+      "position": [
+       -1.9,
+       3.6,
+       0.9
+      ],
+      "lux": 32,
+      "cct": 2800
+     },
+     {
+      "fixture": "aputure-ls-600c-pro-ii",
+      "name": "Rim",
+      "position": [
+       2.0,
+       4.0,
+       -4.0
+      ],
+      "lux": 30,
+      "cct": 7000
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill pantulan",
+      "position": [
+       1.4,
+       0.9,
+       1.8
+      ],
+      "lux": 6,
+      "cct": 3200
+     }
+    ]
+   },
+   {
+    "id": "neon",
+    "name": "Neon dua warna",
+    "note": "Magenta dari kiri, cyan dari kanan belakang.",
+    "lowKey": true,
+    "lights": [
+     {
+      "fixture": "nanlite-pavotube-ii-30c",
+      "name": "Neon magenta",
+      "position": [
+       -1.3,
+       1.8,
+       0.7
+      ],
+      "lux": 24,
+      "hsi": [
+       320,
+       0.85
+      ]
+     },
+     {
+      "fixture": "nanlite-pavotube-ii-30c",
+      "name": "Neon cyan",
+      "position": [
+       1.4,
+       1.9,
+       -0.7
+      ],
+      "lux": 30,
+      "hsi": [
+       190,
+       0.85
+      ]
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill",
+      "position": [
+       2.2,
+       2.3,
+       2.0
+      ],
+      "lux": 8,
+      "cct": 4300
+     }
+    ]
+   },
+   {
+    "id": "mobil",
+    "name": "Lampu mobil dari belakang",
+    "note": "Backlight keras setinggi lampu mobil, key lemah. Sengaja gelap.",
+    "lowKey": true,
+    "lights": [
+     {
+      "fixture": "aputure-ls-300x",
+      "name": "Headlight",
+      "position": [
+       -0.7,
+       0.8,
+       -5.5
+      ],
+      "lux": 150,
+      "cct": 4300
+     },
+     {
+      "fixture": "amaran-halo-300x",
+      "name": "Key lemah",
+      "position": [
+       1.8,
+       2.6,
+       1.4
+      ],
+      "lux": 9,
+      "cct": 4300
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "potret",
+  "name": "Potret studio",
+  "note": "Preset rancangan (posisi dan level pilihan desain, bukan hasil ukur). Potret close-up di cyc.",
+  "location": "studio-cyc",
+  "cast": [
+   {
+    "model": "Female_Adult_05",
+    "position": [
+     0.0,
+     0.0
+    ],
+    "yawDeg": 8,
+    "pose": "standing"
+   }
+  ],
+  "camera": {
+   "position": [
+    0.0,
+    1.55,
+    2.3
+   ],
+   "aim": [
+    0.0,
+    1.55,
+    0.0
+   ],
+   "focalMm": 85,
+   "tStop": 2.8,
+   "iso": 800
+  },
+  "setups": [
+   {
+    "id": "beauty",
+    "name": "Beauty clamshell",
+    "note": "Key lembut tinggi depan, fill dari bawah.",
+    "lights": [
+     {
+      "fixture": "amaran-halo-200x",
+      "name": "Key atas",
+      "position": [
+       0.0,
+       2.3,
+       1.2
+      ],
+      "lux": 100,
+      "cct": 5600,
+      "modifiers": [
+       "light-dome-90"
+      ],
+      "stand": false
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill bawah",
+      "position": [
+       -0.8,
+       0.7,
+       1.2
+      ],
+      "lux": 35,
+      "cct": 5600
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Latar",
+      "position": [
+       0.0,
+       3.5,
+       -1.5
+      ],
+      "lux": 200,
+      "aim": [
+       0.0,
+       1.2,
+       -3.9
+      ],
+      "cct": 5600,
+      "stand": false
+     }
+    ]
+   },
+   {
+    "id": "rembrandt",
+    "name": "Rembrandt",
+    "note": "Key 45° tinggi, fill sangat lemah, latar gelap.",
+    "lights": [
+     {
+      "fixture": "amaran-halo-200x",
+      "name": "Key",
+      "position": [
+       -1.3,
+       2.4,
+       0.9
+      ],
+      "lux": 155,
+      "cct": 5600,
+      "modifiers": [
+       "light-dome-90"
+      ]
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill",
+      "position": [
+       1.8,
+       1.5,
+       1.5
+      ],
+      "lux": 10,
+      "cct": 5600
+     },
+     {
+      "fixture": "aputure-ls-300x",
+      "name": "Hair",
+      "position": [
+       1.0,
+       2.8,
+       -1.6
+      ],
+      "lux": 90,
+      "cct": 4300
+     }
+    ],
+    "grips": [
+     {
+      "modifier": "solid-4x4",
+      "position": [
+       1.3,
+       1.4,
+       0.3
+      ]
+     }
+    ]
+   },
+   {
+    "id": "split",
+    "name": "Split low key",
+    "note": "Satu sumber dari samping, separuh wajah gelap. Sengaja di bawah middle grey.",
+    "lowKey": true,
+    "lights": [
+     {
+      "fixture": "amaran-halo-300x",
+      "name": "Key samping",
+      "position": [
+       -1.8,
+       1.8,
+       0.15
+      ],
+      "lux": 220,
+      "cct": 5600
+     },
+     {
+      "fixture": "aputure-ls-300x",
+      "name": "Rim",
+      "position": [
+       1.5,
+       2.4,
+       -1.4
+      ],
+      "lux": 90,
+      "cct": 6500
+     }
+    ],
+    "grips": [
+     {
+      "modifier": "solid-4x4",
+      "position": [
+       1.1,
+       1.4,
+       0.2
+      ]
+     }
+    ]
+   },
+   {
+    "id": "high-key",
+    "name": "High key latar putih",
+    "note": "Latar dibanjiri, depan terang dan rata.",
+    "lights": [
+     {
+      "fixture": "amaran-halo-200x",
+      "name": "Key",
+      "position": [
+       -0.8,
+       2.1,
+       1.6
+      ],
+      "lux": 95,
+      "cct": 5600,
+      "modifiers": [
+       "light-dome-90"
+      ]
+     },
+     {
+      "fixture": "nanlite-pavoslim-240c",
+      "name": "Fill",
+      "position": [
+       1.2,
+       1.6,
+       1.7
+      ],
+      "lux": 60,
+      "cct": 5600
+     },
+     {
+      "fixture": "aputure-ls-600c-pro-ii",
+      "name": "Latar kiri",
+      "position": [
+       -2.5,
+       3.0,
+       -1.8
+      ],
+      "lux": 420,
+      "aim": [
+       -0.8,
+       1.2,
+       -3.9
+      ],
+      "cct": 5600
+     },
+     {
+      "fixture": "aputure-ls-600c-pro-ii",
+      "name": "Latar kanan",
+      "position": [
+       2.5,
+       3.0,
+       -1.8
+      ],
+      "lux": 420,
+      "aim": [
+       0.8,
+       1.2,
+       -3.9
+      ],
+      "cct": 5600
+     }
+    ]
+   }
+  ]
+ }
+]

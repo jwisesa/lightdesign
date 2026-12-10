@@ -21,6 +21,7 @@ public enum SceneFile {
             orbit: loose.orbit ?? OrbitState(), falseColor: loose.falseColor ?? false, bounce: loose.bounce)
         (scene.hidden, scene.names, scene.props, scene.location) = (loose.hidden, loose.names, loose.props, loose.location)
         (scene.slate, scene.grip) = (loose.slate, loose.grip)
+        (scene.preset, scene.setup) = (loose.preset, loose.setup)
         scene.animation = loose.animation?.sanitised
         scene.sun = loose.sun
         scene.environment = loose.environment
@@ -194,6 +195,8 @@ public enum SceneFile {
         var names: [String: String]?
         var props: [PropInstance]?
         var location: String?
+        var preset: String?
+        var setup: String?
         var slate: Slate?
         var grip: [GripInstance]?
         var animation: Animation?

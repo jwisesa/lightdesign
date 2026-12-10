@@ -222,6 +222,10 @@ public extension Catalog {
         if FileManager.default.fileExists(atPath: dataDir.appending(path: locationFile).path) {
             catalog.locations = readArray(LocationPreset.self, dataDir.appending(path: locationFile), file: locationFile, &catalog.issues)
         }
+        let sceneFile = "scenes.json"
+        if FileManager.default.fileExists(atPath: dataDir.appending(path: sceneFile).path) {
+            catalog.scenes = readArray(ScenePreset.self, dataDir.appending(path: sceneFile), file: sceneFile, &catalog.issues)
+        }
         let modifierFile = "modifiers.json"
         if FileManager.default.fileExists(atPath: dataDir.appending(path: modifierFile).path) {
             catalog.modifiers = readArray(Modifier.self, dataDir.appending(path: modifierFile), file: modifierFile, &catalog.issues)

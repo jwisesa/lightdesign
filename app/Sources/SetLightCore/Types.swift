@@ -137,6 +137,7 @@ public struct Catalog: Sendable {
     public var characters: [CharacterAsset] = []   // data/characters; empty = mannequin only
     public var props: [PropAsset] = []             // data/props; missing = fallback boxes
     public var locations: [LocationPreset] = []    // data/locations.json
+    public var scenes: [ScenePreset] = []          // data/scenes.json
     public var modifiers: [Modifier] = []          // data/modifiers.json
     public var stands: [Stand] = []                // data/stands.json
     public var gear: [GearItem] = []               // data/gear.json
@@ -298,6 +299,7 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var names: [String: String]? // Selection key -> name, for camera, character, room and props
     public var props: [PropInstance]?
     public var location: String?        // LocationPreset id last applied
+    public var preset, setup: String?   // ScenePreset and lighting setup ids last applied
     public var slate: Slate?            // production/scene/shot/take for exported stills
     public var grip: [GripInstance]?    // frames, flags, boards
     public var animation: Animation?    // camera and character keys; nil = a static scene

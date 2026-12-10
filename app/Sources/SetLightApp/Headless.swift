@@ -1,5 +1,6 @@
 import Foundation
 import Metal
+import simd
 import SetLightCore
 import SetLightRender
 
@@ -26,7 +27,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--display", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--display", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades", "--scene", "--setup"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -51,14 +52,25 @@ enum Headless {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             try SceneFile.encode(SceneFile.defaultScene(catalog)).write(to: url)
         }
-        guard let scenePath = options["--render"] else { return }
-        var scene = try SceneFile.decode(Data(contentsOf: URL(fileURLWithPath: scenePath)))
+        // --scene <id> [--setup <id>] works on the default scene, or on top of a --render file
+        let scenePath = options["--render"]
+        guard scenePath != nil || options["--scene"] != nil || options["--setup"] != nil else { return }
+        var scene = try scenePath.map { try SceneFile.decode(Data(contentsOf: URL(fileURLWithPath: $0))) } ?? SceneFile.defaultScene(catalog)
         if let id = options["--location"] {
             guard let preset = catalog.locations.first(where: { $0.id == id }) else { throw Failure(description: "no location \(id)") }
             scene.apply(preset)
         }
+        if let id = options["--scene"] {
+            guard let preset = catalog.scenes.first(where: { $0.id == id }) else { throw Failure(description: "no scene \(id); have \(catalog.scenes.map(\.id).joined(separator: ", "))") }
+            scene.apply(preset, catalog)
+        }
+        if let id = options["--setup"] {
+            guard let preset = catalog.scenes.first(where: { $0.id == scene.preset }) else { throw Failure(description: "--setup needs --scene") }
+            guard let setup = preset.setups.first(where: { $0.id == id }) else { throw Failure(description: "no setup \(id); have \(preset.setups.map(\.id).joined(separator: ", "))") }
+            scene.apply(setup, of: preset, catalog)
+        }
         if let plan = options["--plan"] {
-            let title = URL(fileURLWithPath: scenePath).lastPathComponent
+            let title = scenePath.map { URL(fileURLWithPath: $0).lastPathComponent } ?? scene.preset ?? "scene"
             try PlanExport.write(FloorPlan(scene, catalog, title: title), to: URL(fileURLWithPath: plan))
         }
         if let path = options["--equipment"] {
@@ -147,6 +159,7 @@ enum Headless {
         } else if let out = options["--out"] {
             let image = try renderer.renderImage(scene, catalog, view: view, width: size[0], height: size[1])
             try ImageExport.writePNG(image, to: URL(fileURLWithPath: out))
+            if options["--scene"] != nil { print(faceMeter(scene, catalog, renderer)) }
         }
         if let still = options["--still"] {
             if let cap = realistic {
@@ -162,6 +175,14 @@ enum Headless {
                 try ImageExport.writeStill(image, scene, catalog, to: URL(fileURLWithPath: still))
             }
         }
+    }
+
+    /// The light meter at the subject's face, dome to the camera (as the app's readout: direct unoccluded, plus bounce and sky).
+    private static func faceMeter(_ s: SceneDocument, _ c: Catalog, _ renderer: Renderer) -> String {
+        let point = s.subjectCharacter.facePoint(c), normal = simd_normalize(s.camera.position - point)
+        let bounce = s.bounce ?? true ? renderer.bounceLux(at: point, normal: normal) : 0
+        let lux = Photometry.illuminance(at: point, normal: normal, s, c).reduce(bounce + s.skyFill(normal)) { $0 + $1.1 }
+        return String(format: "face %.1f lx, %+.2f stop", lux, s.stops(lux: lux))
     }
 
     /// Search upward from the current directory for data/fixtures.

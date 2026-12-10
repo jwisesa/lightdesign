@@ -232,6 +232,7 @@ public extension SceneDocument {
             return p
         }
         (location, sun) = (l.id, l.sun)
+        (preset, setup) = (nil, nil)
         if let iso = l.iso { camera.iso = iso }
         if let t = l.tStop { camera.tStop = t }
         // the furniture is replaced: nobody stays on a removed seat

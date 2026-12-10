@@ -60,7 +60,8 @@ Masukan pemilik setelah pemakaian GUI pertama (2026-12-10). Masukan ini berjumla
 
 1. [done, UI belum dicek tangan] Banyak karakter: tambah, pilih, geser, putar, duplikat, hapus, beri nama; model/tinggi/kulit/pose per karakter; tampil di denah, bayangan, oklusi, path tracer, export; fokus/metering memakai "subject" pilihan (default yang pertama). Menaruh karakter kedua tidak boleh menimpa yang pertama.
 2. [done, UI belum dicek tangan] Karakter didekatkan ke kursi/bangku/sofa: tawarkan duduk (dan berdiri lagi), posisi/tinggi/arah mengikuti kursi.
-3. Selain opsi lokasi, perlu opsi scene dan beberapa lighting setup default per scene
+3. [done, UI belum dicek tangan] Selain opsi lokasi, perlu opsi scene dan beberapa lighting setup default per scene (`data/scenes.json`)
+   - Ditemukan: sebagian fixture di katalog tidak mengeluarkan cahaya tanpa modifier karena baris fotometrinya berlabel "unspecified", "Fresnel ...", "Standard Diffusion" dll. (mis. Nova P300c, L5-C, SkyPanel S30-C); `Photometry.resolve` hanya memakai baris bare/reflector. Belum diperbaiki.
 4. [done sebagian] Pan karakter ("Facing") dibuat mudah ditemukan: knob PAN di mode E, [ ] 15°, keterangan di inspector. Nama kolom "Pan (hadap)" (disetujui pemilik).
 5. [done, dicek lewat render headless; belum di GUI] Bokeh blurnya jelek banget. Pass DOF ditulis ulang (lapisan depan/belakang terpisah, linear HDR). Batas yang tersisa: di tepi foreground yang buram, latar di baliknya ditebak (sedikit pucat); foreground tidak menutupi sebagian disc bokeh seperti path tracer.
 6. [done, UI belum dicek tangan] Foto di background perlu bisa diatur terang gelapnya. "Exposure" (stop, -8...8) per backdrop di inspector; JSON `backdrop.exposureStops`.

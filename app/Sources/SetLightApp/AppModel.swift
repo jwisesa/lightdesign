@@ -471,6 +471,20 @@ final class AppModel {
         dropStaleSelection()
     }
 
+    /// The scene preset last applied, if any.
+    var scenePreset: ScenePreset? { catalog.scenes.first { $0.id == panelDocument.preset } }
+
+    func applyScene(_ preset: ScenePreset) {
+        step { document.apply(preset, catalog) }
+        dropStaleSelection()
+    }
+
+    func applySetup(_ setup: ScenePreset.Setup) {
+        guard let preset = scenePreset else { return }
+        step { document.apply(setup, of: preset, catalog) }
+        dropStaleSelection()
+    }
+
     /// At the room centre, or on the dropped floor point.
     func addProp(_ asset: String, at floor: SIMD3<Double>? = nil) {
         step {

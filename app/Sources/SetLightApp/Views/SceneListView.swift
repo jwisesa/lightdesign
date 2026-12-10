@@ -27,6 +27,18 @@ struct SceneListView: View {
                     }
                     row(.room, "square.split.bottomrightquarter")
                 }
+                TapeSection("Scene preset") {
+                    Menu(model.scenePreset?.name ?? "Pilih scene") {
+                        ForEach(model.catalog.scenes) { p in Button(p.name) { model.applyScene(p) } }
+                    }
+                    .help("Mengganti lokasi, pemain, kamera, dan lampu (preset rancangan, bukan hasil ukur). Bisa di-undo")
+                    if let p = model.scenePreset {
+                        Menu(p.setups.first { $0.id == model.panelDocument.setup }?.name ?? "Pilih setup lampu") {
+                            ForEach(p.setups) { s in Button(s.name) { model.applySetup(s) }.help(s.note) }
+                        }
+                        .help("Hanya mengganti lampu, grip, cahaya jendela, ISO dan T-stop")
+                    }
+                }
                 TapeSection("Location") {
                     Menu(model.catalog.locations.first { $0.id == model.panelDocument.location }?.name ?? "Choose preset") {
                         ForEach(model.catalog.locations) { preset in
