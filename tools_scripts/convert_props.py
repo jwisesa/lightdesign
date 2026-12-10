@@ -68,18 +68,22 @@ NAMES = {"GothicBed_01": "Bed", "ClassicNightstand_01": "Nightstand", "painted_w
          "drill_press_01": "Drill press", "steel_frame_shelves_02": "Narrow steel shelves", "portable_generator": "Portable generator",
          "barrel_stove": "Barrel stove", "utility_box_02": "Utility box 2", "concrete_road_barrier_02": "Tall road barrier",
          "chinese_tea_table": "Tea table", "chinese_armchair": "Chinese armchair", "chinese_stool": "Chinese stool",
-         "chinese_cabinet": "Chinese cabinet", "chinese_console_table": "Chinese console table"}
+         "chinese_cabinet": "Chinese cabinet", "chinese_console_table": "Chinese console table",
+         # data/models (second source, same Poly Haven licence): bake with `-- data/models data/props`
+         "large_castle_door": "Castle door", "rollershutter_window_02": "Roller shutter window", "industrial_coffee_table": "Industrial table",
+         "vintage_cabinet_01": "Vintage hutch", "caged_hanging_light": "Caged work light", "wooden_stool_01": "Wooden stool",
+         "WoodenTable_01": "Long wooden table", "metal_toolbox": "Metal toolbox"}
 # classic_laptop is not baked: 0.65 x 0.54 x 0.49 m, in the glTF as in the API, is not a laptop.
 # Catalog sections. Anything not listed shows under "Other".
 CATEGORIES = {
-    "Seating": "ArmChair_01 dining_chair_02 Sofa_01 modern_arm_chair_01 metal_stool_01 bar_chair_round_01 gallinera_chair "
+    "Seating": "wooden_stool_01 ArmChair_01 dining_chair_02 Sofa_01 modern_arm_chair_01 metal_stool_01 bar_chair_round_01 gallinera_chair "
                "painted_wooden_chair_01 painted_wooden_chair_02 plastic_monobloc_chair_01 SchoolChair_01 BarberShopChair_01 GreenChair_01 "
                "Ottoman_01 Rockingchair_01 mid_century_lounge_chair sofa_02 sofa_03 chinese_sofa painted_wooden_bench painted_wooden_sofa "
                "painted_wooden_stool metal_stool_02 metal_stool_03 folding_wooden_stool wheelchair_01 chinese_armchair chinese_stool",
-    "Tables": "dining_table CoffeeTable_01 metal_office_desk round_wooden_table_02 outdoor_table_chair_set_01 SchoolDesk_01 ClassicConsole_01 "
+    "Tables": "industrial_coffee_table WoodenTable_01 dining_table CoffeeTable_01 metal_office_desk round_wooden_table_02 outdoor_table_chair_set_01 SchoolDesk_01 ClassicConsole_01 "
               "modern_coffee_table_01 coffee_table_round_01 painted_wooden_table side_table_01 side_table_tall_01 small_wooden_table_01 "
               "wooden_table_02 wooden_picnic_table round_wooden_table_01 chinese_tea_table chinese_console_table",
-    "Storage": "painted_wooden_cabinet ClassicNightstand_01 Shelf_01 steel_frame_shelves_01 drawer_cabinet steel_frame_shelves_03 worn_metal_rack "
+    "Storage": "vintage_cabinet_01 metal_toolbox painted_wooden_cabinet ClassicNightstand_01 Shelf_01 steel_frame_shelves_01 drawer_cabinet steel_frame_shelves_03 worn_metal_rack "
                "plastic_crate_02 cardboard_box_01 wooden_display_shelves_01 wooden_bookshelf_worn GothicCommode_01 painted_wooden_nightstand "
                "painted_wooden_shelves vintage_wooden_drawer_01 wooden_crate_01 modern_wooden_cabinet painted_wooden_cabinet_02 "
                "steel_frame_shelves_02 chinese_cabinet",
@@ -87,13 +91,13 @@ CATEGORIES = {
                  "ornate_mirror_01 potted_plant_04 throw_pillows_01 vintage_grandfather_clock_01 wall_clock",
     "Practicals": "hanging_industrial_lamp modern_ceiling_lamp_01 industrial_wall_lamp industrial_wall_sconce industrial_pipe_lamp desk_lamp_arm_01 "
                   "vintage_oil_lamp lantern_chandelier_01 chinese_chandelier security_light street_lamp_01 street_lamp_02 mounted_fluorescent_lights "
-                  "wooden_lantern_01",
+                  "wooden_lantern_01 caged_hanging_light",
     "Appliances": "electric_stove exterior_aircon_unit CoffeeCart_01 Television_01 television_02 ceiling_fan vintage_microwave boombox "
                   "projector_screen scandinavian_masonry_heater",
     "Vehicles": "covered_car",
     "Street": "fire_hydrant metal_trash_can utility_box_01 utility_box_02 modular_street_seating concrete_road_barrier concrete_road_barrier_02 "
               "barrel_03 WetFloorSign_01 trashbag standing_chalkboard_01",
-    "Workshop": "hand_truck industrial_storage_cart rollershutter_door wooden_ladder tool_cart korean_fire_extinguisher_01 old_tyre drill_press_01 "
+    "Workshop": "large_castle_door rollershutter_window_02 hand_truck industrial_storage_cart rollershutter_door wooden_ladder tool_cart korean_fire_extinguisher_01 old_tyre drill_press_01 "
                 "portable_generator barrel_stove",
 }
 CATEGORY = {i: c for c, ids in CATEGORIES.items() for i in ids.split()}

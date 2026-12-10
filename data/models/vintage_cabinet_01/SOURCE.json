@@ -1,0 +1,55 @@
+{
+  "id": "vintage_cabinet_01",
+  "page": "https://polyhaven.com/a/vintage_cabinet_01",
+  "api": "https://api.polyhaven.com/files/vintage_cabinet_01",
+  "files": {
+    "vintage_cabinet_01_1k.gltf": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_cabinet_01/vintage_cabinet_01_1k.gltf",
+      "md5": "754cfb6f79559dbd0eb3c1ccbf364e3b",
+      "size": 22562
+    },
+    "textures/vintage_cabinet_01_a_rough_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_cabinet_01/vintage_cabinet_01_a_rough_1k.jpg",
+      "md5": "183215e644cd0f74b426121b49e9a411",
+      "size": 133697
+    },
+    "textures/vintage_cabinet_01_a_arm_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_cabinet_01/vintage_cabinet_01_a_arm_1k.jpg",
+      "md5": "9b4581b935f69907fc1bc93d5bc07ed6",
+      "size": 157915
+    },
+    "textures/vintage_cabinet_01_a_nor_gl_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_cabinet_01/vintage_cabinet_01_a_nor_gl_1k.jpg",
+      "md5": "5f0f1319da94f89c1111f6484839d266",
+      "size": 109236
+    },
+    "textures/vintage_cabinet_01_b_rough_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_cabinet_01/vintage_cabinet_01_b_rough_1k.jpg",
+      "md5": "e858bf92185d817f993dafcf21b9be18",
+      "size": 155539
+    },
+    "vintage_cabinet_01.bin": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/vintage_cabinet_01/vintage_cabinet_01.bin",
+      "md5": "9048b5c9e35ab9d2e2732cf738b7fcb8",
+      "size": 1995776
+    },
+    "textures/vintage_cabinet_01_b_nor_gl_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_cabinet_01/vintage_cabinet_01_b_nor_gl_1k.jpg",
+      "md5": "492c300d382219c0cd696cf11c6dbc26",
+      "size": 52162
+    },
+    "textures/vintage_cabinet_01_a_diff_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_cabinet_01/vintage_cabinet_01_a_diff_1k.jpg",
+      "md5": "fdb450df01c024a7f86f0719c23b63de",
+      "size": 119782
+    },
+    "textures/vintage_cabinet_01_b_diff_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_cabinet_01/vintage_cabinet_01_b_diff_1k.jpg",
+      "md5": "7bd4316d7c8997626de05fe9e149e4d5",
+      "size": 124307
+    }
+  },
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "accessed": "2026-12-10"
+}

@@ -436,3 +436,22 @@ tools_scripts/add_fixtures_batch4.py. PDFs were kept only in the session scratch
 - https://www.fiilex.com/downloads/<model>/ datasheets (Q10 2.0 MB, Q8, Q6, Q5, Q3, P3 about 1 MB each): spot/flood photometric tables. K40 (44 MB), K10, Matrix, G3/G6/G9 were downloaded and not used (lens-tube or fresnel-option tables not cleanly mappable).
 - Page text only: creamsource.com product pages (C3, Vortex2/4/8/24, Micro, SpaceX), litepanels.com Gemini and Studio X pages, zhiyun-tech.com product details 1077 (X100), 1099 (X200), 1121 (M40 SE), 1132 (M60 Ultra).
 - Not usable: quasarscience.com product pages (rate limited, not retried), chroma-q.com (pages hold no spec figures, no datasheet link), intellytech/Digital Sputnik/Cineo/Lightbridge (site not reachable or not the lighting maker), kinoflo.com 403 and aputure.com 429 (blocked, not retried). Nanlux/Nanlite and ARRI were already complete for the named models (S30/S120/S360-C, L5/L7-C Plus, Orbiter present); nothing added.
+
+# Poly Haven models, second batch (data/models/<id>/, tracked in git)
+
+CC0-1.0 (https://polyhaven.com/license). Same API, User-Agent and md5/size checks as above (script kept out of the repo;
+it wrote each id into a new folder, with SOURCE.json for per-file urls and md5s). Each folder holds the glTF 1k, its .bin and
+textures/, plus LICENSE (the CC0 1.0 legal code from https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt and the asset page url).
+No other source was used: Khronos glTF-Sample-Assets carry per-model licences (mostly CC-BY or custom) that were not checked one by one,
+and Kenney's download links were not tried, so neither is included. Baked into data/props (gitignored) with tools_scripts/convert_props.py `-- data/models data/props`.
+
+| Asset | Page | Bytes | Date |
+|---|---|---|---|
+| large_castle_door | https://polyhaven.com/a/large_castle_door | 3271006 | 2026-12-10 |
+| rollershutter_window_02 | https://polyhaven.com/a/rollershutter_window_02 | 2124903 | 2026-12-10 |
+| industrial_coffee_table | https://polyhaven.com/a/industrial_coffee_table | 3244721 | 2026-12-10 |
+| vintage_cabinet_01 | https://polyhaven.com/a/vintage_cabinet_01 | 2870976 | 2026-12-10 |
+| caged_hanging_light | https://polyhaven.com/a/caged_hanging_light | 3066504 | 2026-12-10 |
+| wooden_stool_01 | https://polyhaven.com/a/wooden_stool_01 | 961720 | 2026-12-10 |
+| WoodenTable_01 | https://polyhaven.com/a/WoodenTable_01 | 554348 | 2026-12-10 |
+| metal_toolbox | https://polyhaven.com/a/metal_toolbox | 2746835 | 2026-12-10 |

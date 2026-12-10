@@ -1,0 +1,35 @@
+{
+  "id": "metal_toolbox",
+  "page": "https://polyhaven.com/a/metal_toolbox",
+  "api": "https://api.polyhaven.com/files/metal_toolbox",
+  "files": {
+    "metal_toolbox_1k.gltf": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_toolbox/metal_toolbox_1k.gltf",
+      "md5": "bffa3fc13c4599e731df432257f11e3a",
+      "size": 10717
+    },
+    "textures/metal_toolbox_nor_gl_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_toolbox/metal_toolbox_nor_gl_1k.jpg",
+      "md5": "3e06f4331bd197819713b359af2b3eec",
+      "size": 572273
+    },
+    "textures/metal_toolbox_diff_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_toolbox/metal_toolbox_diff_1k.jpg",
+      "md5": "63f1832b685c2e55594b6bb82739dacb",
+      "size": 661804
+    },
+    "textures/metal_toolbox_arm_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_toolbox/metal_toolbox_arm_1k.jpg",
+      "md5": "56cabca578fbafd172ab31b8f0a67a49",
+      "size": 1033149
+    },
+    "metal_toolbox.bin": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/metal_toolbox/metal_toolbox.bin",
+      "md5": "0a7b37a276056e8c1c714dd4af0351f9",
+      "size": 468892
+    }
+  },
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "accessed": "2026-12-10"
+}

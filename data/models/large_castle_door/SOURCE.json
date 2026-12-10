@@ -1,0 +1,35 @@
+{
+  "id": "large_castle_door",
+  "page": "https://polyhaven.com/a/large_castle_door",
+  "api": "https://api.polyhaven.com/files/large_castle_door",
+  "files": {
+    "large_castle_door_1k.gltf": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/large_castle_door/large_castle_door_1k.gltf",
+      "md5": "40c7debfb0e9f51826b294d642bc0bfe",
+      "size": 6111
+    },
+    "large_castle_door.bin": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/large_castle_door/large_castle_door.bin",
+      "md5": "ed0cee2626677b1a520de7bd868d09cc",
+      "size": 422436
+    },
+    "textures/large_castle_door_nor_gl_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/large_castle_door/large_castle_door_nor_gl_1k.jpg",
+      "md5": "4a0e452157d95c0d18a2f79429ec471d",
+      "size": 1023095
+    },
+    "textures/large_castle_door_arm_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/large_castle_door/large_castle_door_arm_1k.jpg",
+      "md5": "e742bcceba429ca946edc788dac922ff",
+      "size": 1016111
+    },
+    "textures/large_castle_door_diff_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/large_castle_door/large_castle_door_diff_1k.jpg",
+      "md5": "641c090895f68f3be02f8db278385174",
+      "size": 803253
+    }
+  },
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "accessed": "2026-12-10"
+}

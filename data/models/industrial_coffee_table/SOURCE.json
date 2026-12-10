@@ -1,0 +1,35 @@
+{
+  "id": "industrial_coffee_table",
+  "page": "https://polyhaven.com/a/industrial_coffee_table",
+  "api": "https://api.polyhaven.com/files/industrial_coffee_table",
+  "files": {
+    "industrial_coffee_table_1k.gltf": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/industrial_coffee_table/industrial_coffee_table_1k.gltf",
+      "md5": "d6ca679d734d048126e431841052259d",
+      "size": 2993
+    },
+    "textures/industrial_coffee_table_nor_gl_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_coffee_table/industrial_coffee_table_nor_gl_1k.jpg",
+      "md5": "1687add9668f8d58742a0067b065c2d7",
+      "size": 531606
+    },
+    "textures/industrial_coffee_table_diff_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_coffee_table/industrial_coffee_table_diff_1k.jpg",
+      "md5": "166f1baae88b779ea5b4bc2be1a54d60",
+      "size": 574858
+    },
+    "textures/industrial_coffee_table_arm_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_coffee_table/industrial_coffee_table_arm_1k.jpg",
+      "md5": "4af902436180f17a44dae2fb5dee58f6",
+      "size": 800264
+    },
+    "industrial_coffee_table.bin": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/industrial_coffee_table/industrial_coffee_table.bin",
+      "md5": "e6cc0b48e09c9b4aea5bd477ebda08a7",
+      "size": 1335000
+    }
+  },
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "accessed": "2026-12-10"
+}

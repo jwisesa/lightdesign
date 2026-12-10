@@ -1,0 +1,40 @@
+{
+  "id": "rollershutter_window_02",
+  "page": "https://polyhaven.com/a/rollershutter_window_02",
+  "api": "https://api.polyhaven.com/files/rollershutter_window_02",
+  "files": {
+    "rollershutter_window_02_1k.gltf": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rollershutter_window_02/rollershutter_window_02_1k.gltf",
+      "md5": "21772d54b7b6a8c2c109c50bd82c80e4",
+      "size": 4994
+    },
+    "textures/rollershutter_window_02_nor_gl_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rollershutter_window_02/rollershutter_window_02_nor_gl_1k.jpg",
+      "md5": "a033243b82c45f26aa959db0ac61c7f8",
+      "size": 377612
+    },
+    "textures/rollershutter_window_02_graffiti_diff_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rollershutter_window_02/rollershutter_window_02_graffiti_diff_1k.jpg",
+      "md5": "2a0b7d2aef4eccf34632287e8b91c4a6",
+      "size": 577110
+    },
+    "textures/rollershutter_window_02_arm_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rollershutter_window_02/rollershutter_window_02_arm_1k.jpg",
+      "md5": "e3d3120e45b315e783e3b20598b7fd56",
+      "size": 592868
+    },
+    "rollershutter_window_02.bin": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rollershutter_window_02/rollershutter_window_02.bin",
+      "md5": "344eb7276920e1fafb9a91c32bc376fe",
+      "size": 49728
+    },
+    "textures/rollershutter_window_02_diff_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rollershutter_window_02/rollershutter_window_02_diff_1k.jpg",
+      "md5": "6acc1f8335d675461ae973d490003064",
+      "size": 522591
+    }
+  },
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "accessed": "2026-12-10"
+}

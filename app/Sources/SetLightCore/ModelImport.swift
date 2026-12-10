@@ -375,7 +375,12 @@ private enum GLTF {
     struct File: Decodable {
         struct Buffer: Decodable { var uri: String?; var byteLength: Int }
         struct View: Decodable { var buffer: Int; var byteOffset: Int?; var byteLength: Int; var byteStride: Int? }
-        struct Accessor: Decodable { var bufferView: Int?; var byteOffset: Int?; var componentType: Int; var count: Int; var type: String }
+        struct Sparse: Decodable {
+            struct Indices: Decodable { var bufferView: Int; var byteOffset: Int?; var componentType: Int }
+            struct Values: Decodable { var bufferView: Int; var byteOffset: Int? }
+            var count: Int; var indices: Indices; var values: Values
+        }
+        struct Accessor: Decodable { var bufferView: Int?; var byteOffset: Int?; var componentType: Int; var count: Int; var type: String; var sparse: Sparse? }
         struct Texture: Decodable { var source: Int? }
         struct Image: Decodable { var uri: String?; var bufferView: Int? }
         struct Primitive: Decodable { var attributes: [String: Int]; var indices: Int?; var material: Int?; var mode: Int? }
@@ -385,7 +390,10 @@ private enum GLTF {
         struct Material: Decodable {
             struct Info: Decodable { var index: Int; var texCoord: Int? }
             struct PBR: Decodable { var baseColorFactor: [Float]?; var baseColorTexture: Info? }
+            struct SpecGloss: Decodable { var diffuseFactor: [Float]? }
+            struct Extensions: Decodable { var KHR_materials_pbrSpecularGlossiness: SpecGloss? }
             var pbrMetallicRoughness: PBR?
+            var extensions: Extensions?
         }
         var buffers: [Buffer]?; var bufferViews: [View]?; var accessors: [Accessor]?; var meshes: [MeshDef]?
         var nodes: [Node]?; var scenes: [Scene]?; var scene: Int?; var materials: [Material]?
@@ -413,7 +421,7 @@ private enum GLTF {
             while offset <= data.count - 8 {
                 let length = try word(offset), type = try word(offset + 4)
                 guard length <= data.count - offset - 8 else { throw damaged }
-                chunks[type] = Data(data.dropFirst(offset + 8).prefix(length))
+                chunks[type] = data[(data.startIndex + offset + 8)..<(data.startIndex + offset + 8 + length)]   // a slice: no copy of a big binary chunk
                 offset += 8 + length
             }
             guard let j = chunks[0x4E4F_534A] else { throw damaged }
@@ -451,19 +459,53 @@ private enum GLTF {
             return d
         }
 
-        /// Elements of an accessor, `n` components each.
+        /// start + length inside `total` bytes, without overflow.
+        func region(_ start: Int?, _ more: Int?, _ length: Int, in total: Int) throws -> Int {
+            let (at, over) = (start ?? 0).addingReportingOverflow(more ?? 0)
+            guard !over, at >= 0, length >= 0, at <= total, length <= total - at else { throw damaged }
+            return at
+        }
+
+        /// Elements of an accessor, `n` components each. No buffer view: zeros (sparse accessors start from there).
         func elements<T>(_ index: Int, _ n: Int, types: [Int: Int], _ value: (UnsafeRawBufferPointer, Int, Int) -> T) throws -> [T] {
             let a = try at(file.accessors, index)
-            guard let size = types[a.componentType], let v = a.bufferView else { throw damaged }
-            let view = try at(file.bufferViews, v)
-            let bytes = try buffer(view.buffer)
-            let element = size * n, stride = view.byteStride ?? element
-            let start = view.byteOffset ?? 0, inner = a.byteOffset ?? 0
-            guard a.count >= 0, a.count <= 3 * ImportedModel.maxSource, start >= 0, start <= bytes.count,
-                  view.byteLength >= 0, view.byteLength <= bytes.count - start, stride >= element, stride <= 1024,
-                  inner >= 0, inner <= view.byteLength,
-                  a.count == 0 || (a.count - 1) * stride + element <= view.byteLength - inner else { throw damaged }
-            return bytes.withUnsafeBytes { raw in (0..<a.count).map { value(raw, start + inner + $0 * stride, a.componentType) } }
+            guard let size = types[a.componentType], a.count >= 0, a.count <= 3 * ImportedModel.maxSource else { throw damaged }
+            let element = size * n
+            var out: [T]
+            if let v = a.bufferView {
+                let view = try at(file.bufferViews, v)
+                let bytes = try buffer(view.buffer)
+                let stride = view.byteStride ?? element
+                let start = try region(view.byteOffset, nil, view.byteLength, in: bytes.count)
+                guard stride >= element, stride <= 1024 else { throw damaged }
+                let inner = try region(nil, a.byteOffset, 0, in: view.byteLength)
+                guard a.count == 0 || (a.count - 1) * stride + element <= view.byteLength - inner else { throw damaged }
+                out = bytes.withUnsafeBytes { raw in (0..<a.count).map { value(raw, start + inner + $0 * stride, a.componentType) } }
+            } else {
+                let zero = [UInt8](repeating: 0, count: max(element, 1))
+                out = zero.withUnsafeBytes { raw in (0..<a.count).map { _ in value(raw, 0, a.componentType) } }
+            }
+            if let s = a.sparse {
+                guard s.count >= 0, s.count <= a.count, let width = [5121: 1, 5123: 2, 5125: 4][s.indices.componentType] else { throw damaged }
+                let iv = try at(file.bufferViews, s.indices.bufferView), vv = try at(file.bufferViews, s.values.bufferView)
+                let ib = try buffer(iv.buffer), vb = try buffer(vv.buffer)
+                _ = try region(iv.byteOffset, nil, iv.byteLength, in: ib.count)
+                _ = try region(vv.byteOffset, nil, vv.byteLength, in: vb.count)
+                let iStart = try region(iv.byteOffset, s.indices.byteOffset, s.count * width, in: ib.count)
+                let vStart = try region(vv.byteOffset, s.values.byteOffset, s.count * element, in: vb.count)
+                _ = try region(nil, s.indices.byteOffset, s.count * width, in: iv.byteLength)
+                _ = try region(nil, s.values.byteOffset, s.count * element, in: vv.byteLength)
+                let slots: [Int] = ib.withUnsafeBytes { raw in
+                    (0..<s.count).map { k in
+                        let o = iStart + k * width
+                        return width == 1 ? Int(raw[o]) : width == 2 ? Int(raw.loadUnaligned(fromByteOffset: o, as: UInt16.self))
+                            : Int(raw.loadUnaligned(fromByteOffset: o, as: UInt32.self))
+                    }
+                }
+                guard slots.allSatisfy({ $0 < a.count }) else { throw damaged }
+                vb.withUnsafeBytes { raw in for (k, slot) in slots.enumerated() { out[slot] = value(raw, vStart + k * element, a.componentType) } }
+            }
+            return out
         }
         func vectors(_ index: Int) throws -> [SIMD3<Float>] {
             guard try at(file.accessors, index).type == "VEC3" else { throw damaged }
@@ -522,22 +564,30 @@ private enum GLTF {
         }
 
         func mesh(_ i: Int, _ world: simd_float4x4) throws {
-            for p in try at(file.meshes, i).primitives where p.mode ?? 4 == 4 {   // triangle lists only
+            for p in try at(file.meshes, i).primitives where [4, 5, 6].contains(p.mode ?? 4) {   // triangles, strips and fans
                 guard let pos = p.attributes["POSITION"] else { continue }
                 let positions = try vectors(pos)
                 let normals = try p.attributes["NORMAL"].map(vectors)
-                let indices: [UInt32] = try p.indices.map {
+                var indices: [UInt32] = try p.indices.map {
                     try elements($0, 1, types: [5121: 1, 5123: 2, 5125: 4]) { raw, o, type in
                         type == 5121 ? UInt32(raw[o]) : type == 5123 ? UInt32(raw.loadUnaligned(fromByteOffset: o, as: UInt16.self))
                             : raw.loadUnaligned(fromByteOffset: o, as: UInt32.self)
                     }
                 } ?? (0..<UInt32(positions.count)).map { $0 }
+                if p.mode == 5 || p.mode == 6 {
+                    let k = indices, fan = p.mode == 6
+                    indices = k.count < 3 ? [] : (0..<(k.count - 2)).flatMap { i -> [UInt32] in
+                        fan ? [k[0], k[i + 1], k[i + 2]] : i % 2 == 0 ? [k[i], k[i + 1], k[i + 2]] : [k[i + 1], k[i], k[i + 2]]
+                    }
+                }
                 let colors = p.attributes["COLOR_0"].flatMap(vertexColors)
                 var albedo = colors == nil ? ImportedModel.grey : SIMD3<Float>(repeating: 1)
                 var uvs: [SIMD2<Float>]?, texture: ModelTexture?
                 if let m = p.material {
-                    let pbr = try at(file.materials, m).pbrMetallicRoughness
-                    let c = pbr?.baseColorFactor ?? [1, 1, 1]
+                    let material = try at(file.materials, m)
+                    let pbr = material.pbrMetallicRoughness
+                    // KHR_materials_pbrSpecularGlossiness: its diffuse colour is the base colour (no texture)
+                    let c = pbr?.baseColorFactor ?? material.extensions?.KHR_materials_pbrSpecularGlossiness?.diffuseFactor ?? [1, 1, 1]
                     if let info = pbr?.baseColorTexture {
                         uvs = p.attributes["TEXCOORD_\(info.texCoord ?? 0)"].flatMap(coordinates)
                         if uvs?.count == positions.count, let source = (try? at(file.textures, info.index))?.source {
@@ -563,7 +613,9 @@ private enum GLTF {
             } else {
                 if let r = n.rotation {
                     guard r.count == 4 else { throw damaged }
-                    local = simd_float4x4(simd_quatf(ix: r[0], iy: r[1], iz: r[2], r: r[3]))
+                    let q = simd_quatf(ix: r[0], iy: r[1], iz: r[2], r: r[3])
+                    guard q.length > 0, q.length.isFinite else { throw damaged }
+                    local = simd_float4x4(simd_normalize(q))   // not every exporter writes a unit quaternion
                 }
                 if let s = n.scale {
                     guard s.count == 3 else { throw damaged }

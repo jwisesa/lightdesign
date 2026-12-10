@@ -1,0 +1,40 @@
+{
+  "id": "caged_hanging_light",
+  "page": "https://polyhaven.com/a/caged_hanging_light",
+  "api": "https://api.polyhaven.com/files/caged_hanging_light",
+  "files": {
+    "caged_hanging_light_1k.gltf": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/caged_hanging_light/caged_hanging_light_1k.gltf",
+      "md5": "7d2c05208f5106e55d4110bb703ef54f",
+      "size": 3098
+    },
+    "textures/caged_hanging_light_emissive_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/caged_hanging_light/caged_hanging_light_emissive_1k.jpg",
+      "md5": "b2dcea07375dc5ace5819e9077e029e4",
+      "size": 64111
+    },
+    "textures/caged_hanging_light_nor_gl_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/caged_hanging_light/caged_hanging_light_nor_gl_1k.jpg",
+      "md5": "8f07935f84220fc22f97062b31cd7e54",
+      "size": 723864
+    },
+    "textures/caged_hanging_light_diff_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/caged_hanging_light/caged_hanging_light_diff_1k.jpg",
+      "md5": "22233dfbdc8339a55c04b230b6cf2668",
+      "size": 606043
+    },
+    "textures/caged_hanging_light_arm_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/caged_hanging_light/caged_hanging_light_arm_1k.jpg",
+      "md5": "925175c279b908dfe65e071e0e0adbbb",
+      "size": 958332
+    },
+    "caged_hanging_light.bin": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/caged_hanging_light/caged_hanging_light.bin",
+      "md5": "73e9a79c4971df680e554bc5aeac30da",
+      "size": 711056
+    }
+  },
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "accessed": "2026-12-10"
+}

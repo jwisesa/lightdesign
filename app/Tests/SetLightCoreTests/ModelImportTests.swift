@@ -204,3 +204,138 @@ private func textured(image: String, index: Int = 0) -> Data {
     #expect(wood.mesh.uvs[corner] == SIMD2(0, 1))
     #expect(m.parts.contains { $0.texture == nil && simd_distance($0.albedo, SIMD3(0.2, 0.3, 0.4)) < 1e-3 })
 }
+
+// MARK: glTF details: sparse accessors, strips and fans, hierarchy, materials
+
+private func floats(_ v: [Float]) -> Data { var d = Data(); for x in v { withUnsafeBytes(of: x) { d.append(contentsOf: $0) } }; return d }
+private func u16(_ v: [UInt16]) -> Data { var d = Data(); for x in v { withUnsafeBytes(of: x) { d.append(contentsOf: $0) } }; return d }
+
+@Test func gltfSparseStripFanHierarchyAndMaterials() throws {
+    let dir = try folder()
+    defer { try? FileManager.default.removeItem(at: dir) }
+    func load(_ name: String, _ t: (json: String, bin: Data)) throws -> ImportedModel {
+        try glb(t).write(to: dir.appending(path: name))
+        return try ImportedModel.load(dir.appending(path: name))
+    }
+    // Sparse: no buffer view (all zero), then vertices 1 and 2 are set. Triangle (0,0,0) (4,0,0) (0,2,0).
+    var bin = floats([4, 0, 0, 0, 2, 0])
+    let idxAt = bin.count
+    bin += u16([1, 2])
+    let sparse: (json: String, bin: Data) = ("""
+    {"asset":{"version":"2.0"},"scenes":[{"nodes":[0]}],"nodes":[{"mesh":0}],
+    "meshes":[{"primitives":[{"attributes":{"POSITION":0}}]}],
+    "accessors":[{"componentType":5126,"count":3,"type":"VEC3","sparse":{"count":2,"indices":{"bufferView":1,"componentType":5123},"values":{"bufferView":0}}}],
+    "bufferViews":[{"buffer":0,"byteLength":24},{"buffer":0,"byteOffset":\(idxAt),"byteLength":4}],"buffers":[{"byteLength":\(bin.count)}]}
+    """, bin)
+    let m = try load("sparse.glb", sparse)
+    #expect(m.triangles == 1 && simd_distance(m.size, SIMD3(4, 2, 0)) < 1e-6)
+    // sparse index past the accessor, and a sparse region outside its buffer
+    #expect(throws: (any Error).self) { try load("s2.glb", (sparse.json.replacingOccurrences(of: "\"count\":3,\"type\"", with: "\"count\":2,\"type\""), bin)) }
+    #expect(throws: (any Error).self) { try load("s3.glb", (sparse.json.replacingOccurrences(of: "\"byteLength\":4}", with: "\"byteLength\":400}"), bin)) }
+
+    // One strip of 4 vertices = 2 triangles, one fan of 4 = 2 triangles; a second material and a node chain
+    // (parent scale 2 and a 90 degree turn about z with a non unit quaternion, child 1 m up).
+    let v: [Float] = [0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0]
+    let two = floats(v) + u16([0, 1, 2, 3])
+    func tree(mode: Int) -> (json: String, bin: Data) {
+        ("""
+        {"asset":{"version":"2.0"},"scenes":[{"nodes":[0]}],
+        "nodes":[{"children":[1],"scale":[2,2,2],"rotation":[0,0,0.7071068,0.7071068]},{"mesh":0,"translation":[0,1,0]}],
+        "meshes":[{"primitives":[{"attributes":{"POSITION":0},"indices":1,"mode":\(mode),"material":0}]}],
+        "materials":[{"extensions":{"KHR_materials_pbrSpecularGlossiness":{"diffuseFactor":[0.4,0.3,0.2,1]}}}],
+        "accessors":[{"bufferView":0,"componentType":5126,"count":4,"type":"VEC3"},{"bufferView":1,"componentType":5123,"count":4,"type":"SCALAR"}],
+        "bufferViews":[{"buffer":0,"byteLength":48},{"buffer":0,"byteOffset":48,"byteLength":8}],"buffers":[{"byteLength":56}]}
+        """, two)
+    }
+    for mode in [5, 6] {
+        let t = try load("m\(mode).glb", tree(mode: mode))
+        #expect(t.triangles == 2, "mode \(mode)")
+        // unit square scaled 2 and turned 90 degrees about z: still 2 x 2, and the 0.4 0.3 0.2 diffuse colour is read
+        #expect(simd_distance(t.size, SIMD3(2, 2, 0)) < 1e-4, "mode \(mode)")
+        #expect(simd_distance(t.parts[0].albedo, SIMD3(0.4, 0.3, 0.2)) < 1e-4)
+    }
+    // lowest point stays at y = 0 whatever the parent did; a zero quaternion and a bad material index are damaged files
+    #expect(throws: (any Error).self) { try load("q.glb", (tree(mode: 4).json.replacingOccurrences(of: "[0,0,0.7071068,0.7071068]", with: "[0,0,0,0]"), two)) }
+    #expect(throws: (any Error).self) { try load("mat.glb", (tree(mode: 4).json.replacingOccurrences(of: "\"material\":0", with: "\"material\":5"), two)) }
+    // a strip or fan with too few indices is not a model
+    #expect(throws: (any Error).self) { try load("short.glb", (tree(mode: 5).json.replacingOccurrences(of: "\"count\":4,\"type\":\"SCALAR\"", with: "\"count\":2,\"type\":\"SCALAR\""), two)) }
+}
+
+@Test func meshesAndMaterialsStayApart() throws {
+    let dir = try folder()
+    defer { try? FileManager.default.removeItem(at: dir) }
+    // two meshes on two nodes, two materials, 1 m apart, shared buffer
+    let bin = floats([0, 0, 0, 1, 0, 0, 0, 1, 0])
+    let json = """
+    {"asset":{"version":"2.0"},"scenes":[{"nodes":[0,1]}],
+    "nodes":[{"mesh":0},{"mesh":1,"translation":[3,0,0]}],
+    "meshes":[{"primitives":[{"attributes":{"POSITION":0},"material":0}]},{"primitives":[{"attributes":{"POSITION":0},"material":1}]}],
+    "materials":[{"pbrMetallicRoughness":{"baseColorFactor":[0.8,0.1,0.1,1]}},{"pbrMetallicRoughness":{"baseColorFactor":[0.1,0.1,0.8,1]}}],
+    "accessors":[{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3"}],
+    "bufferViews":[{"buffer":0,"byteLength":36}],"buffers":[{"byteLength":36}]}
+    """
+    try glb((json, bin)).write(to: dir.appending(path: "two.glb"))
+    let m = try ImportedModel.load(dir.appending(path: "two.glb"))
+    #expect(m.parts.count == 2 && m.triangles == 2 && simd_distance(m.size, SIMD3(4, 1, 0)) < 1e-6)
+    #expect(Set(m.parts.map { $0.albedo.x > 0.5 }) == [true, false])
+}
+
+@Test func hostileFilesDoNotCrash() throws {
+    let dir = try folder()
+    defer { try? FileManager.default.removeItem(at: dir) }
+    var cases: [(String, Data)] = [
+        // only degenerate triangles, only NaN, infinities, a lone vertex, no faces
+        ("flat.obj", Data("v 1 1 1\nv 1 1 1\nv 1 1 1\nf 1 2 3\n".utf8)),
+        ("big.obj", Data("v 1e30 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n".utf8)),
+        ("nofaces.obj", Data("v 0 0 0\nv 1 0 0\n".utf8)),
+        ("zero.glb", glb(("{\"asset\":{\"version\":\"2.0\"},\"scenes\":[{\"nodes\":[]}]}", Data()))),
+        ("noscene.gltf", Data("{\"asset\":{\"version\":\"2.0\"},\"meshes\":[{\"primitives\":[]}]}".utf8)),
+        ("deep.gltf", Data("[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[".utf8)),
+        ("stride.glb", glb((triangle().json.replacingOccurrences(of: "\"byteLength\":36}", with: "\"byteLength\":36,\"byteStride\":9999999999999}"), triangle().bin))),
+        ("offset.glb", glb((triangle().json.replacingOccurrences(of: "\"byteLength\":36}", with: "\"byteLength\":36,\"byteOffset\":9223372036854775807}"), triangle().bin))),
+        ("ctype.glb", glb((triangle().json.replacingOccurrences(of: "\"componentType\":5126", with: "\"componentType\":1"), triangle().bin))),
+        ("mode.glb", glb((triangle().json.replacingOccurrences(of: "\"material\":0", with: "\"material\":0,\"mode\":99"), triangle().bin))),
+    ]
+    // header lies about every length
+    var lie = glb(triangle())
+    lie.replaceSubrange(12..<16, with: Data([0xFF, 0xFF, 0xFF, 0x7F]))
+    cases.append(("lie.glb", lie))
+    for (name, data) in cases {
+        let url = dir.appending(path: name)
+        try data.write(to: url)
+        #expect(throws: (any Error).self, "\(name)") { try ImportedModel.load(url) }
+    }
+}
+
+/// Model I/O accepts these OBJ lines (nan reads as a number or is dropped): either way no crash, and what loads is finite.
+@Test func oddObjNumbersLoadFiniteOrThrow() throws {
+    let dir = try folder()
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let cases = [
+        "v nan 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n", "v inf 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n",
+        "v 0 0 0\nv 1 0 0\nv 0 1 0\nf -1 -2 -3\nf 0 0 0\nf -9 -9 -9\n",
+    ]
+    for (i, text) in cases.enumerated() {
+        let url = dir.appending(path: "o\(i).obj")
+        try Data(text.utf8).write(to: url)
+        if let m = try? ImportedModel.load(url) {
+            #expect(m.parts.allSatisfy { $0.mesh.positions.allSatisfy { $0.x.isFinite && $0.y.isFinite && $0.z.isFinite } }, "\(i)")
+            #expect(m.size.x.isFinite && m.size.y.isFinite && m.size.z.isFinite, "\(i)")
+        }
+    }
+}
+
+@Test func userScaleOverridesTheGuess() throws {
+    let dir = try folder()
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let url = dir.appending(path: "a.glb")
+    try glb(triangle()).write(to: url)
+    let c = Catalog()
+    var s = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: ""))
+    let a = try s.importModel(url, scale: 0.001, c)
+    #expect(s.prop(a)?.scale == 0.001)
+    for bad in [0.0, -2, .nan, .infinity] {
+        let b = try s.importModel(url, scale: bad, c)
+        #expect(s.prop(b)?.scale == 0.01, "\(bad)")
+    }
+}

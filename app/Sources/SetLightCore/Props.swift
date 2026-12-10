@@ -277,14 +277,15 @@ public extension SceneDocument {
     }
 
     /// Reads the file (throws on a bad one) and adds it with a guessed unit scale. Returns the new id.
-    mutating func importModel(_ url: URL, at floor: SIMD3<Double> = .zero, _ c: Catalog) throws -> UUID {
-        try addModel(url, ImportedModel.load(url), at: floor, c)
+    mutating func importModel(_ url: URL, at floor: SIMD3<Double> = .zero, scale: Double? = nil, _ c: Catalog) throws -> UUID {
+        try addModel(url, ImportedModel.load(url), at: floor, scale: scale, c)
     }
 
     /// The same for a file already read.
-    mutating func addModel(_ url: URL, _ model: ImportedModel, at floor: SIMD3<Double> = .zero, _ c: Catalog) throws -> UUID {
+    /// `scale` (metres per file unit) overrides the guess; a bad value (<= 0, not finite) falls back to the guess.
+    mutating func addModel(_ url: URL, _ model: ImportedModel, at floor: SIMD3<Double> = .zero, scale: Double? = nil, _ c: Catalog) throws -> UUID {
         var p = PropInstance(asset: ImportedModel.prefix + url.standardizedFileURL.path, position: SIMD3(floor.x, 0, floor.z),
-                             scale: ImportedModel.guessScale(model.size))
+                             scale: scale.flatMap { $0.isFinite && $0 > 0 ? $0 : nil } ?? ImportedModel.guessScale(model.size))
         p.position = c.clamped(p, in: room)
         props = (props ?? []) + [p]
         return p.id
