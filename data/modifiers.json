@@ -826,13 +826,13 @@
   "miredShift": null,
   "datasheetNames": [],
   "source_url": "https://leefilters.com/colour/224-daylight-blue-frost/",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-10",
   "status": "current",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "224",
   "transmissionTungsten": 0.22,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page prints Y 22.6 daylight, 22 tungsten; matches. Older 0.316/0.219 came from the LDI table, not used.",
   "frameOnly": true
  },
  {
@@ -1112,13 +1112,13 @@
   "miredShift": null,
   "datasheetNames": [],
   "source_url": "https://leefilters.com/colour/221-blue-frost/",
-  "accessed": "2026-12-08",
+  "accessed": "2026-12-10",
   "status": "current",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "221",
   "transmissionTungsten": 0.42,
-  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement",
+  "note": "Frames and fixtures; page Y is not an on-set beam-centre measurement Rechecked 2026-12-10: colour page prints Y 42 daylight and tungsten; matches. Older 0.316/0.219 came from the LDI table, not used.",
   "frameOnly": true
  },
  {
@@ -8247,9 +8247,9 @@
   "source_url": "https://aputure.com/products/light-dome-se",
   "accessed": "2026-12-09",
   "status": "current",
-  "confidence": "assumed",
+  "confidence": "datasheet",
   "brand": "Aputure",
-  "note": "Face size from the official product page (front diffusion Ø82.0 cm, depth 45 cm); faceM is diameter x diameter. Transmission and output not published. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09. Aputure help page (2026-12-10) prints 85 cm diameter x 45 cm deep (product page above says 82.0 cm); conflict not resolved, faceM unchanged. Front diffusion 1.5 and 2.5 stops, inner baffle 1.5 stops."
+  "note": "Face size from the official product page (front diffusion Ø82.0 cm, depth 45 cm); faceM is diameter x diameter. Transmission and output not published. Transmission null: manufacturer publishes this accessory only as rows in the fixture photometry tables (lux with accessory), not as a transmission/stop-loss figure; deriving one from a product name would be a guess. Checked 2026-12-09. Aputure help page (2026-12-10) prints 85 cm diameter x 45 cm deep (product page above says 82.0 cm); conflict resolved 2026-12-10: both official pages print built 85.0 x 85.0 x 45.0 cm (outer shell) and front fabric diffusion diameter 82.0 cm; faceM = 0.82 front diffusion, correct. Front diffusion 1.5 and 2.5 stops, inner baffle 1.5 stops."
  },
  {
   "id": "aputure-light-dome-150",
@@ -14768,14 +14768,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.328,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.586,
+  "source_url": "https://leefilters.com/colour/184-cosmetic-peach/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "184",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.6,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.328 and light loss 1 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 58.6 (Source C daylight) and 60 (tungsten). Old value 0.328 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -14790,14 +14790,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.308,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.597,
+  "source_url": "https://leefilters.com/colour/186-cosmetic-silver-rose/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "186",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.601,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.308 and light loss 2/3 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 59.7 (Source C daylight) and 60.1 (tungsten). Old value 0.308 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -14812,14 +14812,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.328,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.588,
+  "source_url": "https://leefilters.com/colour/187-cosmetic-rouge/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "187",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.583,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.328 and light loss 1 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 58.8 (Source C daylight) and 58.3 (tungsten). Old value 0.328 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -14834,14 +14834,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.327,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.663,
+  "source_url": "https://leefilters.com/colour/188-cosmetic-highlight/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "188",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.657,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.327 and light loss 2/3 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 66.3 (Source C daylight) and 65.7 (tungsten). Old value 0.327 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -14856,14 +14856,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.347,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.717,
+  "source_url": "https://leefilters.com/colour/189-cosmetic-silver-moss/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "189",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.694,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.347 and light loss 2/3 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 71.7 (Source C daylight) and 69.4 (tungsten). Old value 0.347 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -14878,14 +14878,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.318,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.658,
+  "source_url": "https://leefilters.com/colour/191-cosmetic-aqua-blue/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "191",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.642,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.318 and light loss 2/3 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 65.8 (Source C daylight) and 64.2 (tungsten). Old value 0.318 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -14900,14 +14900,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.317,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.36,
+  "source_url": "https://leefilters.com/colour/217-blue-diffusion/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "217",
   "transmissionTungsten": null,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.317 and light loss 1 1/2 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 36 (Source C daylight); tungsten Y not printed. Old value 0.317 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -14922,14 +14922,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.217,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.385,
+  "source_url": "https://leefilters.com/colour/705-lily-frost/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "705",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.379,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.217 and light loss 1 1/3 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 38.5 (Source C daylight) and 37.9 (tungsten). Old value 0.217 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -14944,14 +14944,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.225,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.376,
+  "source_url": "https://leefilters.com/colour/717-shanklin-frost/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "717",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.32,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.225 and light loss 1 2/3 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 37.6 (Source C daylight) and 32 (tungsten). Old value 0.225 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -14966,14 +14966,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.27,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.563,
+  "source_url": "https://leefilters.com/colour/718-half-shanklin-frost/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "718",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.512,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.27 and light loss 3/4 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 56.3 (Source C daylight) and 51.2 (tungsten). Old value 0.27 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -14988,14 +14988,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.209,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.323,
+  "source_url": "https://leefilters.com/colour/720-durham-daylight-frost/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "720",
   "transmissionTungsten": null,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.209 and light loss 1 2/3 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 32.3 (Source C daylight); tungsten Y not printed. Old value 0.209 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -15010,14 +15010,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.318,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.74,
+  "source_url": "https://leefilters.com/colour/749-hampshire-rose/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "749",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.768,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.318 and light loss 1/2 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 74 (Source C daylight) and 76.8 (tungsten). Old value 0.318 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -15032,14 +15032,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.348,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.706,
+  "source_url": "https://leefilters.com/colour/774-soft-amber-key-1/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "774",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.628,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.348 and light loss 2/3 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 70.6 (Source C daylight) and 62.8 (tungsten). Old value 0.348 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
@@ -15076,14 +15076,14 @@
   "type": "gel",
   "category": "diffusion_material",
   "faceM": null,
-  "transmission": 0.322,
-  "source_url": "https://leefilters.com/lighting/diffusion-index-ldi/",
+  "transmission": 0.572,
+  "source_url": "https://leefilters.com/colour/791-moroccan-frost/",
   "confidence": "datasheet",
   "brand": "LEE",
   "code": "791",
-  "transmissionTungsten": null,
+  "transmissionTungsten": 0.62,
   "frameOnly": true,
-  "note": "Lee Diffusion Index page prints Y 0.322 and light loss 1 stop(s); transmission = Y as printed (source illuminant not stated on the page). Frames and fixtures; not an on-set beam-centre measurement."
+  "note": "Corrected on 2026-12-10: colour page prints Transmission Y 57.2 (Source C daylight) and 62 (tungsten). Old value 0.322 came from the Diffusion Index (LDI) table, whose Y% column is undefined on the page and inconsistent with the printed stops. Frames and fixtures; not an on-set beam-centre measurement."
  },
  {
   "fits": "any",
