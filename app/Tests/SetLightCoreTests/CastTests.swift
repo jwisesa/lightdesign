@@ -118,6 +118,11 @@ private func scene() -> SceneDocument { SceneDocument(camera: CameraRig(bodyId: 
             free.seatProp = nil
             #expect(SceneMeshes.characterItems(free, c).count == SceneMeshes.characterItems(s.character, c).count + 1)
             #expect(s.seatOffer(.character, c) == nil)
+            // a seated pose that is not on the chair yet is still offered it
+            var loose = s
+            loose.character.seatProp = nil
+            loose.character.position = SIMD3(0, 0, 0.3)
+            #expect(loose.seatOffer(.character, c) != nil, "\(asset)")
             s.standUp(.character)
             #expect(s.character.pose == nil && s.character.seatProp == nil && s.character.position.y == 0)
         }

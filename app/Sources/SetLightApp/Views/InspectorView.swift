@@ -129,6 +129,8 @@ struct InspectorView: View {
                                               set: { new in
                                                   if !new.hasPrefix("seated"), who.seatProp != nil { model.standUp(s) }
                                                   model.document.updateCharacter(s) { $0.pose = new == "standing" ? nil : new }
+                                                  // picking a seated pose next to a free chair means sitting on that chair
+                                                  if new.hasPrefix("seated"), let seat = model.document.seatOffer(s, model.catalog) { model.sit(s, on: seat) }
                                               })) {
                 ForEach(Pose.all.filter { asset == nil ? $0.id != "lean" : asset?.poses[$0.id] != nil }, id: \.id) { Text($0.name).tag($0.id) }
             }

@@ -198,9 +198,9 @@ public extension Catalog {
 public extension SceneDocument {
     static let seatOfferM = 0.5   // how near a seat's footprint counts (assumed)
 
-    /// The free seat to offer a standing character.
+    /// The free seat to offer a character that is not on one yet (standing, or in a seated pose on the stand-in box).
     func seatOffer(_ s: Selection, _ c: Catalog) -> Seat? {
-        guard let m = who(s), !m.isSeated else { return nil }
+        guard let m = who(s), m.seatProp == nil else { return nil }
         return visibleProps.compactMap { c.seat($0, near: m.position) }
             .filter { $0.distance <= Self.seatOfferM }.min { $0.distance < $1.distance }?.seat
     }
@@ -208,7 +208,7 @@ public extension SceneDocument {
     // ponytail: the sitter does not follow a seat that is moved afterwards; sit again.
     mutating func sit(_ s: Selection, on seat: Seat, _ c: Catalog) {
         updateCharacter(s) { m in
-            (m.pose, m.seatProp) = (m.pose == "talk" ? "seated_talk" : "seated", seat.prop)
+            (m.pose, m.seatProp) = (m.pose == "talk" || m.pose == "seated_talk" ? "seated_talk" : "seated", seat.prop)
             if let yaw = seat.yawDeg { m.yawDeg = yaw }
             m.position = SIMD3(seat.position.x, seat.position.y - m.seatHeight(c), seat.position.z)
         }
