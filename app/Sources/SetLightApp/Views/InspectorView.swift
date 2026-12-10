@@ -153,8 +153,8 @@ struct InspectorView: View {
                 NumberRow(title: "Albedo", value: m.albedo, range: 0.02...0.95, step: 0.01)
                     .help("Assumed skin and wardrobe average")
             }
-            NumberRow(title: "Facing", value: m.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1)
-            Text("Facing is the character's pan: press E and drag the ring or PAN knob, or [ ] for 15° steps").font(.caption).foregroundStyle(.secondary)
+            NumberRow(title: "Pan (hadap)", value: m.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1)
+            Text("Pan (hadap) is where the character faces: press E and drag the ring or PAN knob, or [ ] for 15° steps").font(.caption).foregroundStyle(.secondary)
             if asset != nil {
                 NumberRow(title: "Head turn", value: Binding(get: { m.wrappedValue.lookYawDeg ?? 0 },
                                                               set: { m.wrappedValue.lookYawDeg = $0 == 0 ? nil : $0 }),

@@ -77,11 +77,11 @@ final class FakeDrag: NSObject, NSDraggingInfo {
         let asset = try #require(model.catalog.propIds.first)
         try await drop("prop:\(asset)" as NSString)
         #expect(model.document.props?.count == props + 1 && model.selectedProp?.asset == asset)
-        let before = model.document.character.position
+        let before = model.document
         try await drop("char:" as NSString)
-        #expect(model.selection == .character && model.document.character.position != before)
+        #expect(model.document.cast.count == before.cast.count + 1 && model.selection == model.document.cast.last?.0)
         model.undo()
-        #expect(model.document.character.position == before)
+        #expect(model.document.cast.count == before.cast.count && model.document.character == before.character && model.document.others == before.others)
     }
 
     /// The third eye's own mouse handlers: nothing reaches the document until release, then one undo step.
@@ -116,7 +116,7 @@ final class FakeDrag: NSObject, NSDraggingInfo {
         let cases: [(Selection, AnyView, Double, [String])] = [
             (.light(light.id), AnyView(InspectorView(model: model)), 2400, ["Dimmer percent", "X", "Head height", "Z", "Pan", "Tilt"]),
             (.camera, AnyView(InspectorView(model: model)), 2400, ["Focal length", "T-stop", "Focus distance", "Shutter angle", "Frame rate", "ISO", "Pan", "Roll"]),
-            (.character, AnyView(InspectorView(model: model)), 2400, ["Facing", "X", "Z"]),
+            (.character, AnyView(InspectorView(model: model)), 2400, ["Pan (hadap)", "X", "Z"]),
             (.light(light.id), AnyView(LightSchedule(model: model)), 250, ["\(light.name) dimmer percent", "\(light.name) CCT", "\(light.name) head height"]),
             (.camera, AnyView(Timeline(model: model)), 60, ["Length"]),
         ]
