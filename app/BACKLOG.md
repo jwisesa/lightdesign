@@ -43,7 +43,7 @@ Camera colour pipeline (done, see README "Warna kamera"):
 - [done] guessScale: glTF/GLB dianggap meter oleh spesifikasi (`ImportedModel.unitsAreMetres`), skala 1 tanpa tebakan; tebakan cm/mm hanya untuk OBJ, PLY, USD.
 
 - [done] Path tracer ditinjau terhadap raster (kode saja). Bug nyata: net hanya meredam dari satu sisi karena dua muka net sebidang (hit seri, muka yang menghadap pergi mengalahkan muka depan); kini dua muka berjarak 2 mm (`PathTracer.netFaces`). `run(cap:)` tidak lagi berputar tanpa akhir sebelum `start`. Tes baru: `PathTracerMathTests` (layout struct vs MSL, clamp firefly, estimasi noise, harapan kartu abu dari rumus bersama, geometri net, net dari dua sisi di GPU RT).
-- [open] Selisih path tracer vs raster yang disengaja atau belum diselesaikan: normal map tidak dipakai; false colour selalu mati di still realistis; langit seragam ke semua arah (raster: setengah bola atas, `0.5 + 0.5 n.y`) jadi sinar ke bawah tanpa lantai mendapat cahaya langit; bounce di dalam ruang tidak diredam haze; sinar NaN dibuang jadi nol tetapi tetap dihitung sebagai sample (sedikit lebih gelap); T-stop dipakai sebagai f-stop untuk DOF (ASSUMED).
+- [open] Selisih path tracer vs raster yang disengaja atau belum diselesaikan: normal map tidak dipakai; false colour selalu mati di still realistis; bounce di dalam ruang tidak diredam haze; sinar NaN dibuang jadi nol tetapi tetap dihitung sebagai sample (sedikit lebih gelap); T-stop dipakai sebagai f-stop untuk DOF (ASSUMED).
 - [open] Checklist verifikasi pemilik di Mac dengan Metal ray tracing (Apple M1 Pro sudah cukup: tes dijalankan di sini dan lulus; Mac tanpa RT hanya perlu cek pesan penolakan). Semua perintah dari folder `app/`:
   1. `swift build -c release`
   2. Tes GPU: `swift test --filter "pathTraced|pathTracerUnsupported|iesInThePathTracer"` (jangan `swift test` penuh: menggantung di SetLightRenderTests). Harus lulus semua; `pathTracerPerformance` hanya menegakkan batas di build release.
@@ -53,3 +53,5 @@ Camera colour pipeline (done, see README "Warna kamera"):
   6. Scene dengan haze, LUT (`--lut file.cube --view-mode lut`), dan grade: pastikan hasil still realistis sama arah dengan raster.
   7. Performa dining-living 1920x1080: README mencatat 194 detik untuk 256 sample dengan noise 6,6% (target 120 detik belum tercapai); ukur ulang di mesin Anda.
   8. Mac tanpa RT: `--realistic 8` harus keluar dengan kode 2 dan pesan "this GPU does not support Metal ray tracing"; tes `realisticWithoutRayTracingExitsWithCode2` memaksanya.
+
+- [done] Langit path tracer disamakan dengan raster: cahaya langit hanya dari setengah bola atas (sinar ke bawah tanpa lantai tidak mendapat cahaya langit). Keputusan pemilik 2026-12-10. Tes PathTracer lulus (14).

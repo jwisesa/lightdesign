@@ -214,7 +214,7 @@ enum PathShaders {
             float3 add = 0;
             if (hit.type == intersection_type::none) {
                 if (u.env.z > 0.5 && (bounce == 0 || u.sky.w > 0.5)) add = environment(dir, u, env);
-                else add = u.sky.rgb;
+                else add = dir.y > 0 ? u.sky.rgb : float3(0);   // upper hemisphere only, as the raster's sky * (0.5 + 0.5 n.y)
                 add *= through;
                 if (bounce > 0) add *= min(1.0, u.iris.w / max(dot(add, float3(0.2126, 0.7152, 0.0722)), 1e-9));
                 radiance += add;
