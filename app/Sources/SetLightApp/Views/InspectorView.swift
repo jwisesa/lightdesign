@@ -548,7 +548,7 @@ struct InspectorView: View {
             Toggle("Bounce", isOn: Binding(get: { model.document.bounce ?? true }, set: { model.document.bounce = $0 }))
                 .help("Diffuse light reflected by floor, walls and ceiling")
         }
-        TapeSection("Reflectance (assumed)") {
+        TapeSection("Reflectance (assumed)", folds: true) {
             NumberRow(title: "Walls", value: $model.document.room.wallAlbedo, range: 0...0.95, step: 0.05, reset: Room().wallAlbedo)
             NumberRow(title: "Floor", value: $model.document.room.floorAlbedo, range: 0...0.95, step: 0.05, reset: Room().floorAlbedo)
             NumberRow(title: "Ceiling", value: $model.document.room.ceilingAlbedo, range: 0...0.95, step: 0.05, reset: Room().ceilingAlbedo)
@@ -661,7 +661,7 @@ private struct CameraSections: View {
     @ViewBuilder private func lensCharacter(_ lens: LensSeries) -> some View {
         let c = lens.character, setup = model.document.lensSetup ?? LensSetup()
         let on = setup.enabled ?? c.characterised
-        TapeSection("Lens character") {
+        TapeSection("Lens character", folds: true) {
             Toggle("Lens character", isOn: Binding(get: { on }, set: { v in
                 var n = model.document.lensSetup ?? LensSetup(); n.enabled = v; model.document.lensSetup = n }))
             if !c.characterised { assumed("Uncharacterised lens: off by default; values ASSUMED") }
@@ -774,7 +774,7 @@ private struct SlateSection: View {
     let model: AppModel
 
     var body: some View {
-        TapeSection("Slate") {
+        TapeSection("Slate", folds: true) {
             field("Production", \.production)
             field("Scene", \.scene)
             field("Shot", \.shot)

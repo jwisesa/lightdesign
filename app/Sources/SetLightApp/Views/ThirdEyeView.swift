@@ -222,7 +222,11 @@ struct ThirdEyeView: View {
     /// What the lens holds sharp: frames across the view at the near limit, the focus and the far limit.
     private func depthPlanes(_ size: CGSize) -> some View {
         let doc = model.shown
-        return Canvas { context, _ in
+        // a picked focus glides; a drag or playback already moves it
+        let glide: SwiftUI.Animation? = model.interacting || model.playing ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.2)
+        return Gliding(value: doc.camera.focusM) { focus in Canvas { context, _ in
+            var doc = doc
+            doc.camera.focusM = focus
             guard showDOF, !doc.isHidden(.camera) else { return }
             let sensor = model.catalog.imageSensor(doc.camera), limit = doc.depthOfField(model.catalog)
             let forward = ViewMath.forward(yawDeg: doc.camera.yawDeg, tiltDeg: doc.camera.pitchDeg)
@@ -241,7 +245,8 @@ struct ThirdEyeView: View {
             plane(limit.nearM, .white.opacity(0.7), "Near", dash: [4, 4])
             plane(doc.camera.focusM, .yellow, "Focus", dash: [])
             plane(limit.farM, .white.opacity(0.7), "Far", dash: [4, 4])
-        }
+        } }
+        .animation(glide, value: doc.camera.focusM)
         .allowsHitTesting(false)
     }
 
@@ -600,4 +605,15 @@ private final class ClosureItem: NSMenuItem {
     @available(*, unavailable)
     required init(coder: NSCoder) { fatalError() }
     @objc private func fire() { run() }
+}
+
+/// Redraws its content at every in-between value, which a Canvas does not do by itself.
+private struct Gliding<Content: View>: View, @preconcurrency Animatable {
+    var value: Double
+    @ViewBuilder let content: (Double) -> Content
+    var animatableData: Double {
+        get { value }
+        set { value = newValue }
+    }
+    var body: some View { content(value) }
 }

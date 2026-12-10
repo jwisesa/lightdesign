@@ -93,6 +93,7 @@ struct SceneListView: View {
             }
             .scrollContentBackground(.hidden)
             .background(Theme.ground)
+            .animation(.easeOut(duration: 0.15), value: [model.panelDocument.lights.count, model.panelDocument.shotCount])
             .contextMenu(forSelectionType: Selection.self) { items in
                 if let item = items.first {
                     Button("Rename") { model.renaming = item }

@@ -24,7 +24,7 @@ struct StillSheet: View {
                 StillOptions(realistic: $realistic, cap: $cap, width: $width, slate: $slate, supported: supported)
             } else {
                 if let preview {
-                    Image(decorative: preview, scale: 1).resizable().aspectRatio(contentMode: .fit)
+                    Image(decorative: preview, scale: 1).resizable().aspectRatio(contentMode: .fit).transition(.opacity)
                 } else {
                     ProgressView().frame(maxWidth: .infinity, minHeight: 200)
                 }
@@ -46,6 +46,7 @@ struct StillSheet: View {
             }
         }
         .padding(20)
+        .animation(.easeOut(duration: 0.2), value: preview == nil)
         .frame(width: work == nil ? 380 : 760)
         .onDisappear { work?.cancel() }
     }

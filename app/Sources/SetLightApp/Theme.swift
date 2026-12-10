@@ -64,16 +64,37 @@ struct TapeLabel: View {
     }
 }
 
-/// A form or list section headed by a tape label.
+/// A form or list section headed by a tape label. A `folds` section closes on its header and stays closed.
 struct TapeSection<Content: View>: View {
     let title: String
+    let folds: Bool
     @ViewBuilder let content: Content
-    init(_ title: String, @ViewBuilder content: () -> Content) {
+    @AppStorage private var closed: Bool
+    init(_ title: String, folds: Bool = false, @ViewBuilder content: () -> Content) {
         self.title = title
+        self.folds = folds
         self.content = content()
+        _closed = AppStorage(wrappedValue: false, "fold.\(title)")
     }
     var body: some View {
-        Section { content } header: { TapeLabel(title) }
+        Section {
+            if !(folds && closed) { content }
+        } header: {
+            if folds {
+                Button { closed.toggle() } label: {
+                    HStack {
+                        TapeLabel(title)
+                        Spacer()
+                        Image(systemName: "chevron.right").rotationEffect(.degrees(closed ? 0 : 90)).foregroundStyle(.secondary)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityValue(closed ? "Collapsed" : "Expanded")
+            } else {
+                TapeLabel(title)
+            }
+        }
     }
 }
 

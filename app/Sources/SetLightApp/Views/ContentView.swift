@@ -32,6 +32,7 @@ struct ContentView: View {
                 InspectorView(model: model).inspectorColumnWidth(min: 260, ideal: 280, max: 380)
             }
         }
+        .overlay(alignment: .bottom) { SavedToast(model: model) }
         .navigationTitle(model.title)
         .modifier(EditedSubtitle(model: model))
         .toolbar {
@@ -43,16 +44,26 @@ struct ContentView: View {
                 .help("Select (Q), Move (W), Rotate (E), Scale (R: character, room and imported models)")
                 Toggle(isOn: $model.snapping) { Label("Snap", systemImage: "grid") }
                     .help("Snap 0.10 m, 15°, 0.05 (⇧Tab); hold ⌘ while dragging to invert")
+            }
+            ToolbarItemGroup {
                 if !model.catalog.issues.isEmpty {
                     Button { model.showIssues = true } label: {
                         Label("\(model.catalog.issues.count) catalog issues", systemImage: "exclamationmark.triangle")
                     }
                     .help("\(model.catalog.issues.count) catalog issues")
                 }
-                Button { model.exportPlan() } label: { Label("Export Floor Plan", systemImage: "map") }
-                    .help("Export floor plan and light schedule (⇧⌘E)")
-                Button { model.exportStill() } label: { Label("Export Still", systemImage: "camera") }
-                    .help("Export still with slate (⌥⌘E)").disabled(model.device == nil)
+                Menu {
+                    Button("Still…") { model.exportStill() }.disabled(model.device == nil)
+                    Button("Shots…") { model.exportShots() }.disabled(model.device == nil)
+                    Button("Animatic Video…") { model.showAnimaticSheet = true }.disabled(model.device == nil || model.document.animation == nil)
+                    Divider()
+                    Button("Floor Plan…") { model.exportPlan() }
+                    Button("Shot List…") { model.exportShotList() }
+                    Button("Equipment List…") { model.exportEquipment() }
+                } label: { Label("Export", systemImage: "square.and.arrow.up") }
+                    .help("Export stills, video, plan and lists")
+            }
+            ToolbarItemGroup {
                 Button { model.undo() } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
                     .help("Undo (⌘Z)").disabled(!model.canUndo)
                 Button { model.undo(redo: true) } label: { Label("Redo", systemImage: "arrow.uturn.forward") }
@@ -86,6 +97,7 @@ struct ContentView: View {
             get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } }
         )) {} message: { Text(model.errorMessage ?? "") }
         .sheet(isPresented: $model.showNewLocation) { NewLocationSheet(model: model) }
+        .sheet(isPresented: $model.showAnimaticSheet) { AnimaticSheet(model: model) }
         .sheet(isPresented: $model.showIssues) { IssuesView(issues: model.catalog.issues) }
         .sheet(isPresented: $model.showStillSheet) { StillSheet(model: model) }
         .sheet(isPresented: $model.showBatchSheet) { BatchSheet(model: model) }
@@ -105,6 +117,34 @@ private struct FalseColorToggle: View {
     var body: some View {
         Toggle(isOn: Binding(get: { model.panelDocument.falseColor }, set: { model.document.falseColor = $0 })) { Label("False Color", systemImage: "circle.lefthalf.filled") }
             .help("False color (X)")
+    }
+}
+
+/// Says that an export landed, then leaves the way it came.
+private struct SavedToast: View {
+    let model: AppModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            if let url = model.saved {
+                HStack(spacing: 10) {
+                    Text("Saved \(url.lastPathComponent)").lineLimit(1).truncationMode(.middle)
+                    Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([url]) }.controlSize(.small)
+                }
+                .padding(.horizontal, 12).padding(.vertical, 8)
+                .background(Theme.panel, in: RoundedRectangle(cornerRadius: 8))
+                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.edge))
+                .shadow(color: .black.opacity(0.5), radius: 10, y: 4)
+                .padding(.bottom, 16)
+                .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 8)))
+                .task(id: url) {
+                    try? await Task.sleep(for: .seconds(5))
+                    if !Task.isCancelled { model.saved = nil }
+                }
+            }
+        }
+        .animation(.timingCurve(0.23, 1, 0.32, 1, duration: 0.2), value: model.saved)
     }
 }
 

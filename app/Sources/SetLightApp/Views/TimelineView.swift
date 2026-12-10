@@ -42,7 +42,8 @@ struct Timeline: View {
                         .help("Camera move from this key to the next")
                     }
                 } else {
-                    Text("K keys the camera or character").font(.caption).foregroundStyle(.secondary)
+                    Button("Add Camera Key", systemImage: "diamond") { model.selection = .camera; _ = model.recordKey() }
+                        .help("Starts the animation here. K keys the selected camera or character")
                 }
             }
             .controlSize(.small)

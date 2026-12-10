@@ -730,8 +730,12 @@ final class AppModel {
         panel.allowedContentTypes = types
         panel.showsContentTypes = types.count > 1   // format pop-up
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        do { try write(url) } catch { errorMessage = "Export failed: \(error)" }
+        do { try write(url); saved = url } catch { errorMessage = "Export failed: \(error)" }
     }
+
+    /// The last exported file, shown briefly.
+    var saved: URL?
+    var showAnimaticSheet = false
 
     private var baseName: String { fileURL.map { ($0.lastPathComponent as NSString).deletingPathExtension } ?? "Untitled" }
 

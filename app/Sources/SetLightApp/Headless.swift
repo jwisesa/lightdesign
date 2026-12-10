@@ -27,7 +27,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--display", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades", "--scene", "--setup", "--batch", "--width", "--info-bar", "--shot-list"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--display", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades", "--scene", "--setup", "--batch", "--width", "--info-bar", "--shot-list", "--animatic"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -113,7 +113,7 @@ enum Headless {
             guard options["--out"] != nil else { throw Failure(description: "--frames needs --out <dir>") }
             frames = a...b
         }
-        guard options["--out"] != nil || options["--still"] != nil || options["--batch"] != nil else { throw Failure(description: "--out, --still or --batch is required") }
+        guard options["--out"] != nil || options["--still"] != nil || options["--batch"] != nil || options["--animatic"] != nil else { throw Failure(description: "--out, --still, --batch or --animatic is required") }
         let infoBar = options["--info-bar"] ?? "on"
         guard ["on", "off"].contains(infoBar) else { throw Failure(description: "--info-bar must be on or off") }
         var realistic: Int?
@@ -181,6 +181,17 @@ enum Headless {
             let image = try renderer.renderImage(scene, catalog, view: view, width: size[0], height: size[1])
             try ImageExport.writePNG(image, to: URL(fileURLWithPath: out))
             if options["--scene"] != nil { print(faceMeter(scene, catalog, renderer)) }
+        }
+        // --animatic <file.mp4>: the timeline as a movie, --width wide
+        if let path = options["--animatic"] {
+            guard let width = Int(options["--width"] ?? "1280"), (64...3840).contains(width) else { throw Failure(description: "--width must be 64...3840") }
+            var done: Result<Void, any Error>?
+            Task {
+                do { try await Animatic.write(scene, catalog, device: device, lut: cube, width: width, to: URL(fileURLWithPath: path)); done = .success(()) }
+                catch { done = .failure(error) }
+            }
+            while done == nil { RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05)) }
+            try done!.get()
         }
         // --batch <dir>: every shot of the scene to its own file
         if let dir = options["--batch"] {

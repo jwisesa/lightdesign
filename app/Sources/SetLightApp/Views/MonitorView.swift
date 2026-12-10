@@ -111,17 +111,15 @@ struct MonitorView: View {
     private var cameras: some View {
         let doc = model.document
         return Menu {
-            Picker("Camera", selection: Binding(get: { doc.activeCamera }, set: { model.switchCamera($0) })) {
-                ForEach(0..<doc.cameraCount, id: \.self) { Text("Camera \(SceneDocument.cameraLetter($0))").tag($0) }
-            }
-            .pickerStyle(.inline)
             Button("Add Camera") { model.document.addCamera() }
-            Button("Remove This Camera", role: .destructive) { model.document.removeCamera() }.disabled(doc.cameraCount == 1)
+            Button("Remove Camera \(SceneDocument.cameraLetter(doc.activeCamera))", role: .destructive) { model.document.removeCamera() }
+                .disabled(doc.cameraCount == 1)
         } label: {
-            Label("Cam \(SceneDocument.cameraLetter(doc.activeCamera))", systemImage: "video")
+            Label(doc.cameraCount > 1 ? "Cameras" : "Cam A", systemImage: "video.badge.plus")
+                .labelStyle(.iconOnly)
         }
         .menuStyle(.button).controlSize(.small).fixedSize()
-        .help("Cameras on this set, each with its own keys. The monitor and stills show the one picked.")
+        .help("Add or remove a camera. Each has its own keys; the monitor and stills show the one picked.")
     }
 
     private var tools: some View {

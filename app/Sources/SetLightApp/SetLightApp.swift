@@ -63,6 +63,7 @@ struct SetLightApp: App {
                 Button("Export Shot List…") { model.exportShotList() }
                 Button("Export Equipment List…") { model.exportEquipment() }.keyboardShortcut("l", modifiers: [.command, .shift])
                 Button("Export Still…") { model.exportStill() }.keyboardShortcut("e", modifiers: [.command, .option])
+                Button("Export Animatic…") { model.showAnimaticSheet = true }.disabled(model.device == nil || model.document.animation == nil)
                 Button("Export Shots…") { model.exportShots() }.keyboardShortcut("e", modifiers: [.command, .option, .shift])
             }
             CommandGroup(replacing: .undoRedo) {

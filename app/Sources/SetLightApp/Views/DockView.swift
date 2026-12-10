@@ -56,6 +56,8 @@ struct Stage: View {
         .clipped()
     }
 
+    private var glide: SwiftUI.Animation? { reduceMotion ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.26) }
+
     private func pane(_ title: String, isInset: Bool, area: CGSize, layout: DockLayout,
                       @ViewBuilder content: () -> some View) -> some View {
         let floating = isInset && (model.dock.floating || drag != nil)
@@ -80,7 +82,7 @@ struct Stage: View {
                         .accessibilityAddTraits(model.dock.size == size ? .isSelected : [])
                 }
             }
-            Button(model.dock.floating ? "Dock" : "Float") { model.dock.floating.toggle() }
+            Button(model.dock.floating ? "Dock" : "Float") { withAnimation(glide) { model.dock.floating.toggle() } }
             if !model.swapped {
                 Button { model.toggleMonitor() } label: { Image(systemName: "xmark") }
                     .accessibilityLabel("Hide monitor")
@@ -109,7 +111,7 @@ struct Stage: View {
             }
             .onEnded { _ in
                 guard let end = drag?.now else { return }
-                withAnimation(reduceMotion ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.26)) {
+                withAnimation(glide) {
                     if end.minY + DockLayout.header / 2 > layout.main.maxY {
                         model.dock.floating = false
                     } else {
@@ -152,7 +154,11 @@ struct LightSchedule: View {
             }
             .padding(.horizontal, 12).padding(.top, 8)
             if rows.isEmpty {
-                Text("No lights").font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("No lights on this set yet.").font(.callout).foregroundStyle(.secondary)
+                    Button("Find a Fixture") { model.searchFocusRequest += 1 }.help("Search the catalog (⌘F)")
+                }
+                .padding(.horizontal, 12)
                 Spacer()
             } else {
                 GeometryReader { geo in
@@ -162,8 +168,9 @@ struct LightSchedule: View {
                                  cells: ["Dimmer %", "CCT K", "Height m", "Lux to light", "W", "A", "Circuit", "Basis"].map { AnyView(label($0)) })
                                 .foregroundStyle(.secondary)
                                 .help("Lux to light: at the face, meter dome pointed at that light, occlusion not considered. The monitor readout holds the dome toward the camera, so its numbers differ.")
-                            ForEach(rows, id: \.id) { row($0) }
+                            ForEach(rows, id: \.id) { row($0).transition(.opacity) }
                         }
+                        .animation(.easeOut(duration: 0.15), value: rows.map(\.id))
                         .frame(width: max(geo.size.width, 660))
                         .frame(minHeight: geo.size.height, alignment: .top)
                     }
