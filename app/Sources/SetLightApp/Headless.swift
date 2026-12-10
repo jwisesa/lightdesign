@@ -26,7 +26,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--display", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -100,6 +100,10 @@ enum Headless {
         if let n = options["--noise"] {
             guard ["on", "off"].contains(n) else { throw Failure(description: "--noise must be on or off") }
             colour.noise = n == "on"
+        }
+        if let d = options["--display"] {
+            guard DisplayPrimaries(rawValue: d) != nil else { throw Failure(description: "--display must be srgb, p3 or rec2020") }
+            colour.display = d == DisplayPrimaries.srgb.rawValue ? nil : d
         }
         if let l = options["--lut"] { colour.lutPath = l }
         // Lens character: --lens-character on|off|auto, --flare 0...1, --blades N (comparison renders: straight blades, always shown)

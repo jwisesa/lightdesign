@@ -306,7 +306,7 @@ public final class PathTracer {
     /// Through the raster's post pass (tone map, vignette, haze). Pixels not yet sampled are black.
     public func image() throws -> CGImage {
         let p: (pixels: [UInt8], width: Int, height: Int) = try picture(.rgba8Unorm)
-        return try Renderer.cgImage(p.pixels, width: p.width, height: p.height)
+        return try Renderer.cgImage(p.pixels, width: p.width, height: p.height, display: job?.input.display ?? .srgb)
     }
 
     /// As `Renderer.renderLinear`: exposed, before the tone curve.

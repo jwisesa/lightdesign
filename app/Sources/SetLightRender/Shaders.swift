@@ -526,6 +526,9 @@ enum Shaders {
         float4 flare2;                // streak rgb, length
         float4 grade;                 // Colour page: x on, y table size
         float4 g0, g1, g2;            // Colour page primaries, linear working -> graded, rows
+        float4 lift, gam, gain;       // Colour page style: lift + saturation, 1/gamma + vectors on, gain
+        float4 hueA, hueB, satA, satB, lumA, lumB;   // six colour vectors R,Y,G,C | B,M
+        float4 dispV, d0, d1, d2;     // display primaries: x on, y transfer; linear Rec.709 -> display rows
     };
     // rect: viewport origin xy, size zw (px). p: exposure k, coc at infinity px (diameter, source px), focus m,
     // source px per output px (0: same size, read texel for texel; < 1: a reduced moving frame, filtered up). flags: thirdEye, falseColor, linearOut, encodeSRGB
@@ -785,6 +788,39 @@ enum Shaders {
 
     // Colour page (ColourGrade.swift): levels + curves as one baked per-channel table on the sRGB-encoded value, then the primaries matrix in linear.
     // Off (grade.x = 0) = this is never called, so the picture is unchanged bit for bit.
+    // The style stage (ColourGrade.style is the CPU reference): 3-way, saturation, six colour vectors, on the encoded value.
+    static float3 gradeStyle(float3 c, constant Post& u) {
+        float3 v = pow(max(c * u.gain.xyz + u.lift.xyz * (1.0 - c), 0.0), u.gam.xyz);
+        float y = dot(v, float3(0.2126, 0.7152, 0.0722));
+        v = y + (v - y) * u.lift.w;
+        if (u.gam.w < 0.5) return max(v, 0.0);
+        float m = (v.x + v.y + v.z) / 3.0, a = v.x - 0.5 * (v.y + v.z), b = 0.8660254 * (v.y - v.z);
+        float mx = max(v.x, max(v.y, v.z));
+        float s = clamp(sqrt(a * a + b * b) / max(mx, 1e-4), 0.0, 1.0);
+        float hue = atan2(b, a) * 57.29577951;
+        if (hue < 0.0) hue += 360.0;
+        float hv[6] = {u.hueA.x, u.hueA.y, u.hueA.z, u.hueA.w, u.hueB.x, u.hueB.y};
+        float sv[6] = {u.satA.x, u.satA.y, u.satA.z, u.satA.w, u.satB.x, u.satB.y};
+        float lv[6] = {u.lumA.x, u.lumA.y, u.lumA.z, u.lumA.w, u.lumB.x, u.lumB.y};
+        float th = 0.0, f = 1.0, lum = 0.0;
+        for (int k = 0; k < 6; k++) {
+            float d = abs(hue - 60.0 * float(k));
+            if (d > 180.0) d = 360.0 - d;
+            float w = max(0.0, 1.0 - d / 60.0);
+            th += w * hv[k]; f += w * sv[k]; lum += w * lv[k];
+        }
+        th *= 0.5235987756;   // 30 degrees
+        float a2 = f * (a * cos(th) - b * sin(th)), b2 = f * (a * sin(th) + b * cos(th)), d = b2 / 0.8660254;
+        return max(float3(m + a2 * 2.0 / 3.0, m - a2 / 3.0 + d / 2.0, m - a2 / 3.0 - d / 2.0) * (1.0 + s * lum), 0.0);
+    }
+
+    // Output encoding: display-linear Rec.709 primaries -> chosen display primaries -> code value (ITU-R BT.2020-2 Table 4 for transfer 1).
+    static float3 displayEncode(float3 lin, constant Post& u) {
+        float3 d = max(rows3(u.d0, u.d1, u.d2, lin), 0.0);
+        if (u.dispV.y > 0.5) return saturate(select(1.099 * pow(d, float3(0.45)) - 0.099, 4.5 * d, d < 0.018));
+        return saturate(srgbEncode(d));
+    }
+
     static float3 gradeApply(float3 c, constant Post& u, texture1d<float> g) {
         float3 e = srgbEncode(max(c, 0.0)), r = e;
         uint n = uint(u.grade.y);
@@ -793,6 +829,7 @@ enum Shaders {
             uint i0 = min(uint(q), n - 1), i1 = min(i0 + 1, n - 1);
             r[k] = mix(g.read(i0)[k], g.read(i1)[k], q - float(i0)) + max(e[k] - 1.0, 0.0);
         }
+        if (u.grade.z > 0.5) r = gradeStyle(r, u);
         return rows3(u.g0, u.g1, u.g2, srgbDecode(r));
     }
 
@@ -989,6 +1026,10 @@ enum Shaders {
                 }
                 out = signal;   // encoded; converted below
             }
+        }
+        if (u.dispV.x > 0.5 && u.flags.x < 0.5 && (!direct || (u.view.x > 1.5 && u.view.x < 2.5))) {   // not for log codes or LUT output
+            signal = displayEncode(direct ? srgbDecode(signal) : out, u);
+            direct = true;
         }
         if (u.flags.w > 0.5) {
             float dither = fract(52.9829189 * fract(dot(pos.xy, float2(0.06711056, 0.00583715)))) - 0.5;

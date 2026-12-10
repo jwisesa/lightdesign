@@ -24,7 +24,7 @@ private let renders = appDir.appendingPathComponent("renders")
     }
 
     /// Runs the final pass over `pixels` (width x height, RGB scene linear, exposure 1) and returns RGB of the output (float, no sRGB encode).
-    func run(_ pixels: [SIMD3<Float>], width: Int, height: Int, _ colour: ColourFrame, lut: CubeLUT? = nil, falseColor: Bool = false, grade: GradeBake? = nil) throws -> [SIMD3<Float>] {
+    func run(_ pixels: [SIMD3<Float>], width: Int, height: Int, _ colour: ColourFrame, lut: CubeLUT? = nil, falseColor: Bool = false, grade: GradeBake? = nil, display: DisplayPrimaries? = nil) throws -> [SIMD3<Float>] {
         let src = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba16Float, width: width, height: height, mipmapped: false)
         src.usage = .shaderRead
         let source = try #require(device.makeTexture(descriptor: src))
@@ -39,6 +39,7 @@ private let renders = appDir.appendingPathComponent("renders")
         var u = PostUniforms(rect: [0, 0, Float(width), Float(height)], p: [1, 0, 1, 0], flags: [0, falseColor ? 1 : 0, 0, 0])
         u.apply(colour, lut: lut)
         u.apply(grade)
+        u.apply(display)
         let lutTex = lut.flatMap { LUTTextures.make(device, $0) }
         let cb = try #require(queue.makeCommandBuffer())
         post.encode(u, source: source, pass: pass, lut: lutTex, grade: grade.flatMap { GradeTexture.make(device, $0) }, commandBuffer: cb)

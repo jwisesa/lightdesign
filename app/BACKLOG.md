@@ -28,3 +28,6 @@ Camera colour pipeline (done, see README "Warna kamera"):
 - Lens character, not done: measured MTF/shading maps, per-lens ghost positions from a ray trace, real distortion
   numbers (k1 = 0 everywhere), more measured blade counts (most are DESCRIBED or ASSUMED), edge profile (onion rings)
   for aspherical lenses, flare beyond 6 sources, bokeh vertices are softened by the half-res highlight gather.
+
+- Colour page, second part: [done] per-vector hue/sat/lum, master saturation, lift/gamma/gain, display primaries (sRGB / Display P3 / Rec.2020).
+  [open] check the BT.2020 transfer function for display use (BT.1886 viewers), wide-gamut content beyond Rec.709 (tone map still clips), UI only checked through headless renders.

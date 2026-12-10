@@ -56,6 +56,7 @@ public struct SlateInfo: Encodable, Sendable {
         if setup?.noise == true, c.colour.noiseModel(body: doc.camera.bodyId, recording: profile, ei: doc.camera.iso, sensorWidthMm: c.sensor(doc.camera).widthMm) != nil {
             parts.append("sensor noise model (ASSUMED)")
         }
+        if setup?.displayPrimaries != .srgb, let d = setup?.displayPrimaries { parts.append("display \(d.label)") }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 

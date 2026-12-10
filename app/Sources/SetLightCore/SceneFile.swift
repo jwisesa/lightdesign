@@ -46,6 +46,7 @@ public enum SceneFile {
         if let k = s.room.cycColor { s.room.cycColor = k.count == 3 ? k.map { min(max($0, 0), 1) } : nil }
         if s.environment != nil { c(&s.environment!.rotationDeg, -360...360) }
         if let g = s.colour?.grade { s.colour?.grade = g.isIdentity ? nil : g.clamped() }
+        if let d = s.colour?.display { s.colour?.display = DisplayPrimaries(stored: d) == .srgb ? nil : d }   // unknown or default: not stored
         if var l = s.lensSetup {
             l.flare = l.flare.map { $0.isFinite ? min(max($0, 0), 1) : LensSetup.defaultFlare }
             l.blades = l.blades.map { min(max($0, 3), 24) }

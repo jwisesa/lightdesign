@@ -23,13 +23,36 @@ struct PostUniforms {
     // Colour page (ColourGrade.swift): on, table size; primaries matrix rows.
     var grade: SIMD4<Float> = .zero
     var g0: SIMD4<Float> = .zero, g1: SIMD4<Float> = .zero, g2: SIMD4<Float> = .zero
+    // Colour page style (ColourGrade.style): lift + saturation, 1/gamma + vectors on, gain + style on, vector hue / sat / lum (R,Y,G,C | B,M).
+    var lift: SIMD4<Float> = [0, 0, 0, 1], gam: SIMD4<Float> = [1, 1, 1, 0], gain: SIMD4<Float> = [1, 1, 1, 0]
+    var hueA: SIMD4<Float> = .zero, hueB: SIMD4<Float> = .zero, satA: SIMD4<Float> = .zero, satB: SIMD4<Float> = .zero
+    var lumA: SIMD4<Float> = .zero, lumB: SIMD4<Float> = .zero
+    // Display primaries: x on, y transfer (0 sRGB, 1 BT.2020); linear Rec.709 -> display primaries rows.
+    var dispV: SIMD4<Float> = .zero
+    var d0: SIMD4<Float> = .zero, d1: SIMD4<Float> = .zero, d2: SIMD4<Float> = .zero
+}
+
+extension PostUniforms {
+    /// nil or sRGB = the shader leaves the encoding alone (what every earlier version did).
+    mutating func apply(_ d: DisplayPrimaries?) {
+        guard let d, d != .srgb else { return }
+        dispV = [1, d.transferIndex, 0, 0]
+        let m = d.matrix
+        func row(_ r: Int) -> SIMD4<Float> { [Float(m[0][r]), Float(m[1][r]), Float(m[2][r]), 0] }
+        (d0, d1, d2) = (row(0), row(1), row(2))
+    }
 }
 
 extension PostUniforms {
     /// nil = no grade: the shader skips the stage.
     mutating func apply(_ g: GradeBake?) {
         guard let g else { return }
-        grade = [1, Float(GradeBake.size), 0, 0]
+        let q = g.grade
+        grade = [1, Float(GradeBake.size), q.styleOn ? 1 : 0, 0]
+        func f3(_ a: [Double], _ w: Float) -> SIMD4<Float> { [Float(a[0]), Float(a[1]), Float(a[2]), w] }
+        func f4(_ a: [Double], _ o: Int) -> SIMD4<Float> { SIMD4((0..<4).map { o + $0 < 6 ? Float(a[o + $0]) : 0 }) }
+        lift = f3(q.lift, Float(q.sat)); gam = f3(q.gamma.map { 1 / $0 }, q.vectorsOn ? 1 : 0); gain = f3(q.gain, 0)
+        (hueA, hueB, satA, satB, lumA, lumB) = (f4(q.vecHue, 0), f4(q.vecHue, 4), f4(q.vecSat, 0), f4(q.vecSat, 4), f4(q.vecLum, 0), f4(q.vecLum, 4))
         func row(_ r: Int) -> SIMD4<Float> { [Float(g.matrix[0][r]), Float(g.matrix[1][r]), Float(g.matrix[2][r]), 0] }
         (g0, g1, g2) = (row(0), row(1), row(2))
     }

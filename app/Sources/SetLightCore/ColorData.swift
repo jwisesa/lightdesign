@@ -27,9 +27,11 @@ public struct ColourSetup: Codable, Equatable, Sendable {
     public var lutPath: String?     // the .cube the user loaded; the file stays where it is (never in data/)
     public var noise: Bool?         // sensor noise model on; nil = off
     public var grade: ColourGrade?  // Colour page: levels, curves, primaries (before the LUT); nil = none
-    public init(recording: String? = nil, view: String? = nil, lutPath: String? = nil, noise: Bool? = nil, grade: ColourGrade? = nil) {
-        (self.recording, self.view, self.lutPath, self.noise, self.grade) = (recording, view, lutPath, noise, grade)
+    public var display: String?     // DisplayPrimaries.rawValue of the output encoding; nil = sRGB (what older scenes got)
+    public init(recording: String? = nil, view: String? = nil, lutPath: String? = nil, noise: Bool? = nil, grade: ColourGrade? = nil, display: String? = nil) {
+        (self.recording, self.view, self.lutPath, self.noise, self.grade, self.display) = (recording, view, lutPath, noise, grade, display)
     }
+    public var displayPrimaries: DisplayPrimaries { DisplayPrimaries(stored: display) }
     public var mode: ColourView { view.flatMap(ColourView.init(rawValue:)) ?? .scene }
 }
 

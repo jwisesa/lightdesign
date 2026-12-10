@@ -49,6 +49,7 @@ struct FrameInput {
     var hazeG = Float(Haze.g)            // tests set 0
     var hazeAmbient: SIMD3<Float>? = nil // outdoor cd/m² all round; nil = the room's mean bounce
     var colour: ColourFrame? = nil       // camera colour pipeline of the monitor and stills; nil = Scene look, no noise
+    var display: DisplayPrimaries? = nil // output encoding of the monitor and stills; nil = sRGB
     var grade: GradeBake? = nil          // Colour page: levels, curves, primaries; nil = none
     var fx: LensFrame? = nil             // lens character (bokeh shape, cat-eye, falloff, flare); nil = the plain lens
 }
@@ -343,7 +344,7 @@ public final class Renderer {
             var f = f
             (f.openWindows, f.environment, f.skyFill) = (open, env, fill)
             f.haze = s.haze
-            if view == .monitor { f.colour = ColourFrame.make(s, c, lutLoaded: lut != nil); f.grade = GradeBake.make(s.colour?.grade) }
+            if view == .monitor { f.colour = ColourFrame.make(s, c, lutLoaded: lut != nil); f.grade = GradeBake.make(s.colour?.grade); f.display = s.colour?.displayPrimaries }
             f.hazeAmbient = s.room.outdoor.map { ViewMath.f3(Haze.outdoorAmbient($0, floorAlbedo: s.room.floorAlbedo)) }
             return f
         }
@@ -502,12 +503,15 @@ public final class Renderer {
 
     func image(_ input: FrameInput, rect: (x: Int, y: Int, w: Int, h: Int), width: Int, height: Int) throws -> CGImage {
         let bytes: [UInt8] = try offscreen(input, rect: rect, width: width, height: height, format: .rgba8Unorm, linear: false)
-        return try Self.cgImage(bytes, width: width, height: height)
+        return try Self.cgImage(bytes, width: width, height: height, display: input.display ?? .srgb)
     }
 
-    static func cgImage(_ bytes: [UInt8], width: Int, height: Int) throws -> CGImage {
+    /// Tagged with the output encoding's colour space, so a P3 or Rec.2020 picture is read back correctly.
+    /// Rec.2020 uses ColorSync's ITU-R 2020 space; that its curve is the BT.2020 one used in the shader is ASSUMED.
+    static func cgImage(_ bytes: [UInt8], width: Int, height: Int, display: DisplayPrimaries = .srgb) throws -> CGImage {
+        let name = switch display { case .srgb: CGColorSpace.sRGB; case .p3: CGColorSpace.displayP3; case .rec2020: CGColorSpace.itur_2020 }
         guard let provider = CGDataProvider(data: Data(bytes) as CFData),
-              let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let space = CGColorSpace(name: name),
               let img = CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4,
                                 space: space, bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
                                 provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
@@ -565,6 +569,7 @@ public final class Renderer {
                                  flags: [0, input.falseColor ? 1 : 0, format == .rgba16Float ? 1 : 0, 1], lens: input.lens, vignette: input.vignette)
             u.apply(input.colour, lut: lut)
             u.apply(input.grade)
+            u.apply(input.display)
             u.apply(input.fx)
             post.encode(u, source: shown, pass: pass, lut: lutTextures(), grade: gradeTexture(input.grade), commandBuffer: cb)
         }
@@ -751,6 +756,7 @@ public final class Renderer {
                                  lens: input.lens, vignette: input.vignette)
         uniforms.apply(input.colour, lut: lut)
         uniforms.apply(input.grade)
+        uniforms.apply(input.display)
         uniforms.apply(input.fx)
         let gradeTex = gradeTexture(input.grade)
         if input.kind == .monitor { lastMonitor = (uniforms, shown); lastGrade = gradeTex }

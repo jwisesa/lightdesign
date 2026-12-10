@@ -90,6 +90,10 @@ final class ViewportView: MTKView, MTKViewDelegate {
         guard let model, let scene3D, let renderer = model.renderer,
               let pass = currentRenderPassDescriptor, let drawable = currentDrawable,
               let buffer = queue?.makeCommandBuffer() else { return }
+        if kind == .monitor, let layer = layer as? CAMetalLayer {   // the monitor picture is encoded for the chosen display primaries (default sRGB)
+            let name = switch scene3D.colour?.displayPrimaries ?? .srgb { case .srgb: CGColorSpace.sRGB; case .p3: CGColorSpace.displayP3; case .rec2020: CGColorSpace.itur_2020 }
+            if layer.colorspace?.name as String? != name as String { layer.colorspace = CGColorSpace(name: name) }
+        }
         renderer.gizmos = gizmos
         renderer.deferBounce = interacting
         renderer.draw(scene3D, model.catalog, view: kind, into: pass, size: drawableSize, commandBuffer: buffer)

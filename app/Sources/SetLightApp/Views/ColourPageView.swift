@@ -1,13 +1,14 @@
 import SetLightCore
 import SwiftUI
 
-/// Halaman Warna: level, kurva, primer. Dijalankan sebelum pipeline warna kamera (dan LUT); urutan dan ruang kerjanya ada di ColourGrade.swift.
+/// Halaman Warna: level, kurva, primer, gaya (saturasi, lift/gamma/gain), vektor warna, primer layar. Dijalankan sebelum pipeline warna kamera (dan LUT); urutan dan ruang kerjanya ada di ColourGrade.swift.
 struct ColourPageView: View {
     @Bindable var model: AppModel
     @State private var tab = 0
     @State private var channel = 0   // 0 master, 1 R, 2 G, 3 B
+    @State fileprivate var vector = 0    // 0...5 = R, Y, G, C, B, M
 
-    private var grade: Binding<ColourGrade> {
+    fileprivate var grade: Binding<ColourGrade> {
         Binding(get: { model.document.colour?.grade ?? ColourGrade() }, set: { v in
             var c = model.document.colour ?? ColourSetup()
             c.grade = v.isIdentity ? nil : v.clamped()
@@ -15,16 +16,25 @@ struct ColourPageView: View {
         })
     }
     private static let channels = ["Master", "R", "G", "B"]
+    fileprivate static let vectors = ["Merah", "Kuning", "Hijau", "Cyan", "Biru", "Magenta"]
+    fileprivate var display: Binding<String> {
+        Binding(get: { model.document.colour?.displayPrimaries.rawValue ?? DisplayPrimaries.srgb.rawValue }, set: { v in
+            var c = model.document.colour ?? ColourSetup()
+            c.display = v == DisplayPrimaries.srgb.rawValue ? nil : v
+            model.document.colour = c
+        })
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Warna").font(.headline)
                 Spacer()
-                Button("Reset semua") { grade.wrappedValue = ColourGrade() }.disabled(grade.wrappedValue.isIdentity)
+                Button("Reset semua") { grade.wrappedValue = ColourGrade(); display.wrappedValue = DisplayPrimaries.srgb.rawValue }
+                    .disabled(grade.wrappedValue.isIdentity && display.wrappedValue == DisplayPrimaries.srgb.rawValue)
             }
             Picker("", selection: $tab) {
-                Text("Level").tag(0); Text("Kurva").tag(1); Text("Primer").tag(2)
+                Text("Level").tag(0); Text("Kurva").tag(1); Text("Primer").tag(2); Text("Gaya").tag(3); Text("Vektor").tag(4); Text("Layar").tag(5)
             }.pickerStyle(.segmented).labelsHidden()
             if tab < 2 {
                 Picker("Kanal", selection: $channel) { ForEach(0..<4, id: \.self) { Text(Self.channels[$0]).tag($0) } }
@@ -33,14 +43,17 @@ struct ColourPageView: View {
             switch tab {
             case 0: levels
             case 1: curves
-            default: primaries
+            case 2: primaries
+            case 3: style
+            case 4: vectors
+            default: displayPage
             }
-            Text("Urutan: level, kurva, primer, lalu pipeline kamera (noise, gamut, log, LUT). Level dan kurva bekerja pada nilai sRGB-encoded dari sinyal linear Rec.709; primer pada cahaya linear. Pengaturan identitas = gambar tidak berubah.")
+            Text("Urutan: level, kurva, gaya dan vektor, primer, lalu pipeline kamera (noise, gamut, log, LUT). Level, kurva, gaya, dan vektor bekerja pada nilai sRGB-encoded dari sinyal linear Rec.709; primer pada cahaya linear. Layar = encoding keluaran akhir. Pengaturan identitas = gambar tidak berubah.")
                 .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack { Spacer(); Button("Selesai") { model.showColourPage = false }.keyboardShortcut(.defaultAction) }
         }
         .padding(20)
-        .frame(width: 420)
+        .frame(width: 480)
     }
 
     // MARK: Level
@@ -65,7 +78,7 @@ struct ColourPageView: View {
         }
     }
 
-    private func row(_ title: String, _ b: Binding<Double>, _ r: ClosedRange<Double>, digits: Int = 3) -> some View {
+    fileprivate func row(_ title: String, _ b: Binding<Double>, _ r: ClosedRange<Double>, digits: Int = 3) -> some View {
         HStack { Text(title); Spacer(); ScrubField(title: title, value: b, range: r, step: 0.005, digits: digits) }
     }
 
@@ -114,6 +127,77 @@ struct ColourPageView: View {
                 }
             }
             Button("Reset primer") { var n = grade.wrappedValue; (n.mix, n.space) = (ColourGrade.identityMix, Gamut.rec709.id); grade.wrappedValue = n }
+        }
+    }
+}
+
+extension ColourPageView {
+    // MARK: Gaya (saturasi master, lift / gamma / gain)
+
+    private func rgbRow(_ title: String, _ key: WritableKeyPath<ColourGrade, [Double]>, _ r: ClosedRange<Double>) -> some View {
+        HStack {
+            Text(title).frame(width: 70, alignment: .leading)
+            ForEach(0..<3, id: \.self) { i in
+                ScrubField(title: title, value: Binding(get: { grade.wrappedValue[keyPath: key][i] }, set: { v in
+                    var n = grade.wrappedValue; n[keyPath: key][i] = v; grade.wrappedValue = n }), range: r, step: 0.005, digits: 3)
+            }
+        }
+    }
+
+    var style: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            row("Saturasi master", Binding(get: { grade.wrappedValue.sat }, set: { v in var n = grade.wrappedValue; n.sat = v; grade.wrappedValue = n }), 0...2, digits: 2)
+            HStack { Text("").frame(width: 70); Text("R").frame(maxWidth: .infinity); Text("G").frame(maxWidth: .infinity); Text("B").frame(maxWidth: .infinity) }
+                .font(.caption).foregroundStyle(.secondary)
+            rgbRow("Lift", \.lift, -0.5...0.5)
+            rgbRow("Gamma", \.gamma, 0.2...5)
+            rgbRow("Gain", \.gain, 0...4)
+            Text("Lift menaikkan hitam, gain mengatur putih, gamma > 1 mencerahkan tengah (definisi sendiri, tertulis di ColourGrade.swift). Saturasi memakai luma Rec.709.")
+                .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Button("Reset gaya") {
+                var n = grade.wrappedValue
+                (n.sat, n.lift, n.gamma, n.gain) = (1, [0, 0, 0], [1, 1, 1], [1, 1, 1])
+                grade.wrappedValue = n
+            }
+        }
+    }
+
+    // MARK: Vektor warna (hue / saturasi / luminans per primer)
+
+    private func vecRow(_ title: String, _ key: WritableKeyPath<ColourGrade, [Double]>) -> some View {
+        row(title, Binding(get: { grade.wrappedValue[keyPath: key][vector] }, set: { v in
+            var n = grade.wrappedValue; n[keyPath: key][vector] = v; grade.wrappedValue = n }), -1...1, digits: 2)
+    }
+
+    var vectors: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Picker("Vektor", selection: $vector) { ForEach(0..<6, id: \.self) { Text(Self.vectors[$0]).tag($0) } }.pickerStyle(.segmented)
+            vecRow("Hue (±30°)", \.vecHue)
+            vecRow("Saturasi", \.vecSat)
+            vecRow("Luminans", \.vecLum)
+            Text("Tiap piksel memakai bobot segitiga di sekitar sudut hue vektor (0, 60, ... 300°; bobot menjumlah 1). Abu-abu tidak berubah.")
+                .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Button("Reset \(Self.vectors[vector])") {
+                    var n = grade.wrappedValue; (n.vecHue[vector], n.vecSat[vector], n.vecLum[vector]) = (0, 0, 0); grade.wrappedValue = n
+                }
+                Button("Reset semua vektor") {
+                    var n = grade.wrappedValue
+                    (n.vecHue, n.vecSat, n.vecLum) = ([Double](repeating: 0, count: 6), [Double](repeating: 0, count: 6), [Double](repeating: 0, count: 6))
+                    grade.wrappedValue = n
+                }
+            }
+        }
+    }
+
+    // MARK: Layar
+
+    var displayPage: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Picker("Primer layar", selection: display) { ForEach(DisplayPrimaries.allCases, id: \.rawValue) { Text($0.label).tag($0.rawValue) } }
+            Text("Encoding keluaran monitor dan Export Still (PNG diberi profil warna yang sesuai). Bawaan sRGB: gambar sama persis seperti sebelumnya. Warna di dalam gamut Rec.709 tampak sama; yang berubah nilai kodenya dan profilnya. Tampilan Log dan LUT tidak diubah (bukan sinyal tampilan); denah/PDF tetap sRGB.")
+                .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Button("Reset layar") { display.wrappedValue = DisplayPrimaries.srgb.rawValue }.disabled(display.wrappedValue == DisplayPrimaries.srgb.rawValue)
         }
     }
 }
