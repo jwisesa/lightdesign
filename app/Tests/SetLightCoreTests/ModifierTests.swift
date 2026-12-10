@@ -15,9 +15,9 @@ import Testing
     }
 
     @Test func everyEntryLoads() {
-        #expect(Self.catalog.modifiers.count == 644)
+        #expect(Self.catalog.modifiers.count == 665)
         #expect(!Self.catalog.issues.contains { $0.file == "modifiers.json" })
-        #expect(Set(Self.catalog.modifiers.map(\.id)).count == 644)
+        #expect(Set(Self.catalog.modifiers.map(\.id)).count == 665)
     }
 
     @Test func datasheetRowsWin() throws {
