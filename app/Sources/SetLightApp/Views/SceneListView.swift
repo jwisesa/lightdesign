@@ -224,7 +224,7 @@ struct PeoplePropsView: View {
                     if matches(query, "Mannequin") { Label("Mannequin", systemImage: "figure.stand").modifier(Draggable(payload: "char:")) }
                 }
                 let people = model.catalog.people.filter { matches(query, "\($0[0].name) \($0[0].person) \($0[0].group)") }
-                ForEach(["Adults", "Professions", "Children"], id: \.self) { group in
+                ForEach(["Custom", "Adults", "Professions", "Children"], id: \.self) { group in
                     let shown = people.filter { $0[0].group == group }
                     if !shown.isEmpty {
                         Section("Characters: \(group)") {

@@ -123,7 +123,7 @@ struct InspectorView: View {
             let people = model.catalog.people.map { outfits in outfits.first { $0.id == asset?.id } ?? outfits[0] }
             Picker("Model", selection: m.characterId) {
                 Text("Mannequin").tag(String?.none)
-                ForEach(["Adults", "Professions", "Children"], id: \.self) { group in
+                ForEach(["Custom", "Adults", "Professions", "Children"], id: \.self) { group in
                     Section(group) {
                         ForEach(people.filter { $0.group == group }) { Text($0.outfit == nil ? $0.name : $0.person).tag(String?.some($0.id)) }
                     }
@@ -132,6 +132,7 @@ struct InspectorView: View {
                     Text("\(id) (files missing)").tag(String?.some(id))
                 }
             }
+            Button(asset?.id.hasPrefix("Custom_") == true ? "Edit as New Character…" : "Character Builder…") { model.openBuilder() }
             if let asset, let outfits = model.catalog.people.first(where: { $0.contains { $0.id == asset.id } }), outfits.count > 1 {
                 Picker("Outfit", selection: m.characterId) {
                     ForEach(outfits) { Text($0.outfit ?? $0.name).tag(String?.some($0.id)) }

@@ -221,3 +221,9 @@ import Testing
     #expect(abs(d - 3) < 1e-6)
     #expect(s.focusDistance(for: [[0, 1.5, 2]]) == nil)
 }
+
+@Test func characterSpecSurvivesSaving() throws {
+    var s = CharacterSpec(); s.face["chin"] = -0.5
+    #expect(try JSONDecoder().decode(CharacterSpec.self, from: JSONEncoder().encode(s)) == s)
+    #expect(Set(s.face.keys) == Set(CharacterSpec.faceKeys.map(\.key)))
+}

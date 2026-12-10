@@ -22,7 +22,7 @@ enum PendingAction { case new, open }
 
 @MainActor @Observable
 final class AppModel {
-    let catalog: Catalog
+    private(set) var catalog: Catalog       // reloaded after a character is built
     let dataDir: URL?
     let device: (any MTLDevice)?
     let renderer: Renderer?
@@ -675,6 +675,43 @@ final class AppModel {
     private var baseName: String { fileURL.map { ($0.lastPathComponent as NSString).deletingPathExtension } ?? "Untitled" }
 
     var showStillSheet = false
+    var builderSpec: CharacterSpec?     // the character builder sheet, when open
+    private(set) var building = false
+
+    func openBuilder() {
+        let asset = document.who(selection ?? .character)?.characterId.flatMap { id in catalog.characters.first { $0.id == id } }
+        var spec = asset.flatMap { CharacterSpec.load(folder: $0.folder) } ?? CharacterSpec()
+        if asset?.id.hasPrefix("MH_Adult_Male") == true, spec.id == "Custom_0" {
+            (spec.gender, spec.heightM, spec.hair, spec.outfit) = (1, 1.75, "short01", "male_casualsuit04")
+        }
+        builderSpec = spec
+    }
+
+    /// Bakes `spec` as a new character (older scenes keep the one they used) and casts it.
+    func build(_ spec: CharacterSpec) {
+        guard let dataDir, !building else { return }
+        var named = spec
+        named.id = "Custom_" + String(UUID().uuidString.prefix(8)).lowercased()
+        let spec = named
+        building = true
+        let cast = selection ?? .character
+        Task {
+            let result = await Task.detached { () -> Result<Catalog, any Error> in
+                Result { try spec.bake(dataDir: dataDir); return Catalog.load(dataDir: dataDir) }
+            }.value
+            building = false
+            switch result {
+            case .success(let new):
+                catalog = new
+                step { document.updateCharacter(cast) { ($0.characterId, $0.heightScale, $0.skinTone) = (spec.id, nil, nil) } }
+                builderSpec = nil
+            case .failure(let error):
+                errorMessage = error.localizedDescription
+                builderSpec = nil
+            }
+        }
+    }
+
     var showColourPage = false   // Halaman Warna (level, kurva, primer)
     func exportStill() { if device != nil { showStillSheet = true } }
 

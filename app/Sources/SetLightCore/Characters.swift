@@ -22,7 +22,7 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
 
     /// Picker section, from the Rocketbox id.
     public var group: String {
-        id.contains("_Child_") ? "Children" : id.contains("_Adult_") || id.contains("_Party_") ? "Adults" : "Professions"
+        id.hasPrefix("Custom_") ? "Custom" : id.contains("_Child_") ? "Children" : id.contains("_Adult_") || id.contains("_Party_") ? "Adults" : "Professions"
     }
 
     public struct Group: Sendable { public var material: Int; public var mesh: Mesh }
@@ -33,7 +33,8 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
         var materials: [Material]
         var poses: [String: Pose]
         var person, outfit, skinTone: String?
-        enum CodingKeys: String, CodingKey { case id, name, source, license, heightM = "height_m", materials, poses, person, outfit, skinTone = "skin_tone" }
+        var standsM: Double?        // custom characters: the height asked for
+        enum CodingKeys: String, CodingKey { case id, name, source, license, heightM = "height_m", materials, poses, person, outfit, skinTone = "skin_tone", standsM = "stands_m" }
     }
 
     /// Every <dir>/<id>/manifest.json whose files all exist. A missing folder is not an issue: the mannequin is used.
@@ -54,10 +55,11 @@ public struct CharacterAsset: Equatable, Sendable, Identifiable {
                 }
                 // MakeHuman's own defaults differ by ethnicity (1.50 m to 1.85 m); start everyone of a sex level.
                 // 1.65 m and 1.75 m are ASSUMED casting defaults, not population figures; the inspector sets the real height.
-                let level = m.id.hasPrefix("MH_Adult_Female") ? 1.65 : m.id.hasPrefix("MH_Adult_Male") ? 1.75 : m.heightM
+                let level = m.standsM ?? (m.id.hasPrefix("MH_Adult_Female") ? 1.65 : m.id.hasPrefix("MH_Adult_Male") ? 1.75 : m.heightM)
                 out.append(CharacterAsset(id: m.id, name: m.name, source: m.source, license: m.license,
                                           heightM: level, materials: m.materials, poses: m.poses.mapValues { $0.scaled(level / m.heightM) }, folder: folder,
-                                          person: m.person ?? m.id, outfit: m.outfit,
+                                          // each custom character is its own entry, shown by its name
+                                          person: m.id.hasPrefix("Custom_") ? m.id : m.person ?? m.id, outfit: m.id.hasPrefix("Custom_") ? nil : m.outfit,
                                           skinTone: m.skinTone.flatMap { SkinTone(name: $0) }, fit: level / m.heightM))
             } catch {
                 issues.append(CatalogIssue(file: "characters/\(name)", message: "bad manifest: \(error)"))

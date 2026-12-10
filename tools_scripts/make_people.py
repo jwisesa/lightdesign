@@ -98,6 +98,13 @@ def darken(path, factor):
 
 
 def build(root, out_root, sex, spec, outfit, garment):
+    bake_character(root, os.path.join(out_root, f"MH_Adult_{sex}_{outfit}"), f"MH_Adult_{sex}_{outfit}", spec, outfit, garment,
+                   f"{spec['person']}, {outfit}")
+
+
+def bake_character(root, out, cid, spec, outfit, garment, title, extra=None, limit=LIMIT):
+    """One person into the folder `out`. Optional spec keys: macro, targets [(path, weight)], eyes, eyebrows,
+    recolor(path); "hair" may be "none"; `extra` is added to the manifest."""
     from bl_ext.user_default.mpfb.services.humanservice import HumanService
     from bl_ext.user_default.mpfb.services.targetservice import TargetService
 
@@ -106,25 +113,29 @@ def build(root, out_root, sex, spec, outfit, garment):
     macro = TargetService.get_default_macro_info_dict()
     macro["gender"] = spec["gender"]
     macro["race"] = {r: spec["race"].get(r, 0.0) for r in ("asian", "caucasian", "african")}
+    macro.update(spec.get("macro", {}))
     body = HumanService.create_human(macro_detail_dict=macro)
+    for path, weight in spec.get("targets", ()):   # before the rig and clothes, which fit to the shape
+        TargetService.load_target(body, path, weight=weight)
     arm = HumanService.add_builtin_rig(body, "game_engine")
 
     skin = os.path.join(root, "skins", spec["skin"], spec["skin"] + ".mhmat")
-    eye_mat = os.path.join(root, "eyes", "materials", "brown.mhmat")
+    eye_mat = os.path.join(root, "eyes", "materials", spec.get("eyes", "brown") + ".mhmat")
     used = [skin, eye_mat]
     parts = [("body", body, mhmat(skin), False, True)]   # name, object, textures, alpha, skin
     for name, kind, kind_name, atype, alpha in (("eyes", "eyes", "low-poly", "Eyes", True),
                                                 ("hair", "hair", spec["hair"], "Hair", True),
                                                 ("outfit", "clothes", garment, "Clothes", False),
                                                 ("shoes", "clothes", spec["shoes"], "Clothes", False),
-                                                ("eyebrows", "eyebrows", "eyebrow001", "Eyebrows", True)):
+                                                ("eyebrows", "eyebrows", spec.get("eyebrows", "eyebrow001"), "Eyebrows", True)):
+        if name == "hair" and kind_name == "none":
+            continue
         path = asset(root, kind, kind_name)
         obj = HumanService.add_mhclo_asset(path, body, asset_type=atype, subdiv_levels=0, material_type="NONE")
         mat = eye_mat if name == "eyes" else os.path.splitext(path)[0] + ".mhmat"
         used += [path, os.path.splitext(path)[0] + ".obj"] + ([] if name == "eyes" else [mat])
         parts.append((name, obj, mhmat(mat), alpha, False))
 
-    out = os.path.join(out_root, f"MH_Adult_{sex}_{outfit}")
     os.makedirs(out, exist_ok=True)
     materials = []
     for name, _, tex, alpha, is_skin in parts:
@@ -133,6 +144,8 @@ def build(root, out_root, sex, spec, outfit, garment):
         used.append(tex["diffuseTexture"])
         if spec["hair_dark"] and name in ("hair", "eyebrows"):
             darken(os.path.join(out, entry["albedo"]), spec["hair_dark"])
+        if "recolor" in spec and name in ("hair", "eyebrows"):
+            spec["recolor"](os.path.join(out, entry["albedo"]))
         if "normalmapTexture" in tex:
             entry["normal"] = name + "_normal.png"
             convert_texture(tex["normalmapTexture"], os.path.join(out, entry["normal"]))
@@ -150,21 +163,21 @@ def build(root, out_root, sex, spec, outfit, garment):
                 elif side == "l":
                     aim(arm, BONES[bone], BONES[child], target(s))
         bpy.context.view_layer.update()
-        poses[pose] = bake(arm, parts, os.path.join(out, pose + ".mesh"), pose)
+        poses[pose] = bake(arm, parts, os.path.join(out, pose + ".mesh"), pose, limit)
 
     with open(os.path.join(out, "manifest.json"), "w") as f:
-        json.dump({"id": os.path.basename(out), "name": f"{spec['person']}, {outfit}", "person": spec["person"], "outfit": outfit,
+        json.dump({"id": cid, "name": title, "person": spec["person"], "outfit": outfit,
                    **({"skin_tone": spec["tone"]} if spec["tone"] else {}),
                    "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
                    "license": "CC0-1.0", "license_note": LICENSE, "height_m": poses["standing"]["height"],
-                   "materials": materials, "poses": poses}, f, indent=2)
+                   "materials": materials, "poses": poses, **(extra or {})}, f, indent=2)
     with open(os.path.join(out, "SOURCE.json"), "w") as f:
-        json.dump({"id": os.path.basename(out), "license": "CC0-1.0", "pack": "makehuman_system_assets", "pack_url": PACK_URL,
+        json.dump({"id": cid, "license": "CC0-1.0", "pack": "makehuman_system_assets", "pack_url": PACK_URL,
                    "mpfb_version": "2.0.18 (nightly mpfb2-20261207)",
                    "files": {os.path.relpath(p, root): {"sha256": sha256(p), "size": os.path.getsize(p)} for p in used}}, f, indent=2)
 
 
-def bake(arm, parts, path, pose):
+def bake(arm, parts, path, pose, limit=LIMIT):
     """All parts into one mesh, one group per material, as convert_characters.bake does for one object."""
     graph = bpy.context.evaluated_depsgraph_get()
     meshes = []
@@ -196,7 +209,7 @@ def bake(arm, parts, path, pose):
                     verts.append((app(pts[vi]), (n.x, n.z, -n.y), (uv.x, 1 - uv.y)))
                 out.append(i)
 
-    eyes = meshes[1][2]
+    eyes = meshes[1][2]   # parts[1], whether or not there is hair
     face = app(Vector((sum(p.x for p in eyes) / len(eyes), min(p.y for p in eyes),
                        sum(p.z for p in eyes) / len(eyes))))   # front of the eyeballs
     seat = None
@@ -207,20 +220,26 @@ def bake(arm, parts, path, pose):
     triangles = sum(len(g) for g in groups.values()) // 3
     print(f"BAKED {path}: {triangles} tris, height {top - floor:.3f}, face {face}, seat {seat}, "
           f"per part {[len(groups[i]) // 3 for i in range(len(parts))]}")
-    if triangles > LIMIT:
-        raise RuntimeError(f"{path}: over {LIMIT} triangles")
+    if triangles > limit:
+        raise RuntimeError(f"{path}: over {limit} triangles")
     write_mesh(path, verts, groups)
     for ev, _, _ in meshes:
         ev.to_mesh_clear()
     return {"file": os.path.basename(path), "face": [round(x, 4) for x in face], "seat_height": seat, "height": round(top - floor, 4)}
 
 
-args = sys.argv[sys.argv.index("--") + 1:]
-addon_utils.enable("bl_ext.user_default.mpfb", default_set=True, handle_error=None)
-root_dir = os.path.abspath(args[0])
-for key, entry in json.load(open(os.path.join(root_dir, "packs", "makehuman_system_assets.json"))).items():
-    if entry["license"] != "CC0":
-        raise RuntimeError(f"pack entry {key} is not CC0")
-for sex_name, person_spec in PEOPLE.items():
-    for outfit_name, garment_name in person_spec["outfits"].items():
-        build(root_dir, os.path.abspath(args[1]), sex_name, person_spec, outfit_name, garment_name)
+def setup(root):
+    """Enable MPFB and check that the asset pack is CC0."""
+    addon_utils.enable("bl_ext.user_default.mpfb", default_set=True, handle_error=None)
+    for key, entry in json.load(open(os.path.join(root, "packs", "makehuman_system_assets.json"))).items():
+        if entry["license"] != "CC0":
+            raise RuntimeError(f"pack entry {key} is not CC0")
+
+
+if __name__ == "__main__":   # build_character.py imports bake_character
+    args = sys.argv[sys.argv.index("--") + 1:]
+    root_dir = os.path.abspath(args[0])
+    setup(root_dir)
+    for sex_name, person_spec in PEOPLE.items():
+        for outfit_name, garment_name in person_spec["outfits"].items():
+            build(root_dir, os.path.abspath(args[1]), sex_name, person_spec, outfit_name, garment_name)
