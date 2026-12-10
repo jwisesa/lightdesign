@@ -90,6 +90,35 @@ public enum Photometry {
         public var cctK: Double
         public var rgb = SIMD3<Double>(repeating: 1)   // linear, luminance 1
         public var hsi: HSIColor?; public var tintGM: Double?   // as applied: nil when the fixture does not offer it
+        public var row: String?                  // which datasheet row the candela starts from
+    }
+
+    /// The datasheet rows of the fixture as it comes: the bare or reflector rows, else the rows of the one label
+    /// that best matches its default configuration (`defaultRank`). Rows are never made up or converted.
+    static func baseRows(_ f: FixtureSpec) -> [PhotometryPoint] {
+        let rows = (f.photometry ?? []).filter { $0.lux > 0 && $0.distanceM > 0 }
+        let plain = rows.filter { usableModifiers.contains(($0.modifier ?? "").lowercased()) }
+        if !plain.isEmpty { return plain }
+        guard let best = rows.map({ $0.modifier ?? "" }).min(by: { defaultRank($0) < defaultRank($1) }) else { return [] }
+        return rows.filter { $0.modifier == best }
+    }
+
+    /// Lower is closer to the default: no boost mode; then (0) open or unstated native optic, (1) standard diffusion,
+    /// (2) the flood end of a lens, (3) a supplied reflector or hard face, (4) any other accessory; then the widest.
+    // ponytail: read from the row labels; a "default" flag in the fixture data if a label ever misleads
+    static func defaultRank(_ label: String) -> (Int, Int, Int) {
+        let l = label.lowercased()
+        func has(_ words: String...) -> Bool { words.contains { l.contains($0) } }
+        let boost = has("boost", "hiout", "max lux") ? 1 : 0
+        let width = l.firstMatch(of: /(\d+)\s*(?:deg|°)/).flatMap { Int($0.1) } ?? 0
+        let tier: Int
+        if l == "soft" || l == "hard" || has("bare", "naked", "no modifier", "no diffus", "open face", "native", "unspecified", "not stated",
+                                           "none stated", "daylight", "tungsten", "light body", "lower bound") { tier = 0 }
+        else if has("standard diffus", "soft light") || l == "diffuser" || l == "dome" || l == "with diffuser" { tier = 1 }
+        else if has("flood", "wide") || l.hasPrefix("fresnel ") { tier = 2 }
+        else if has("reflector", "hard light", "medium") { tier = 3 }
+        else { tier = 4 }
+        return (boost, tier, -width)
     }
 
     /// Candela = lux·d² from the usable point with the closest CCT. Never invents photometry.
@@ -123,12 +152,18 @@ public enum Photometry {
                 break
             }
         }
+        var row = point.map { "'\($0.modifier ?? "")' (attached modifier)" }
         if point == nil {
-            point = (f.photometry ?? []).filter {
-                usableModifiers.contains(($0.modifier ?? "").lowercased()) && $0.lux > 0 && $0.distanceM > 0
-            }.min { gap($0) < gap($1) }
+            // equal CCT distance: the dimmer row
+            point = baseRows(f).min { (gap($0), $0.lux) < (gap($1), $1.lux) }
             beam = point?.beamDeg
+            row = point.map { p in
+                let label = p.modifier ?? ""
+                return usableModifiers.contains(label.lowercased()) ? (label.isEmpty ? "unlabelled" : "'\(label)'")
+                    : "'\(label)' (default configuration, no bare or reflector row)"
+            }
         }
+        if let p = point { row = row.map { "\($0): \(Int(p.lux)) lx at \(String(format: "%g", p.distanceM)) m" } }
         let beamFallback = beamDefault(kind)
         var candela = point.map { $0.lux * $0.distanceM * $0.distanceM } ?? 0
         var beamDeg = l.beamDegOverride ?? beam ?? beamFallback
@@ -202,7 +237,7 @@ public enum Photometry {
             basis = .datasheet(point!)
         }
         return Resolved(candela: candela, beamDeg: beamDeg, basis: basis, steps: steps, kind: kind,
-                        panelSizeM: size, exponent: exponent, cctK: colour, rgb: rgb, hsi: applied.hsi, tintGM: applied.tint)
+                        panelSizeM: size, exponent: exponent, cctK: colour, rgb: rgb, hsi: applied.hsi, tintGM: applied.tint, row: l.candelaOverride == nil ? row : nil)
     }
 
     /// Lumens of the spot model, 2π·I0·∫₀^1.5β exp(−ln2(θ/(β/2))²) sinθ dθ (Simpson).

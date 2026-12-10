@@ -985,6 +985,9 @@ private struct LightIdentity: View {
                     .foregroundStyle(Theme.assumed)
             }
             LabeledContent("Photometry") { Badge(basis: basis) }
+            if let row = resolved?.row, held.iesText == nil {
+                Text("Datasheet row \(row)").font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+            }
             if let resolved {
                 LabeledContent("Intensity") {
                     Text("\(num(resolved.candela, 0)) \(Text("cd").foregroundStyle(.secondary))").monospacedDigit()
