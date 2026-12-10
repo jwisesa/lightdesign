@@ -375,7 +375,7 @@
   "brand": "LEE",
   "code": "207",
   "transmissionTungsten": 0.326,
-  "note": "Rechecked 2026-12-10: colour page printed values match. Page text says \"reduces light 1 stop(s)\" but printed Y differs from 2^-stop; Y kept. Page text says \"reduces light 1 stop(s)\" but printed Y differs from 2^-stop; Y kept."
+  "note": "Rechecked 2026-12-10: colour page printed values match. Page text says \"reduces light 1 stop(s)\" but printed Y differs from 2^-stop; Y kept."
  },
  {
   "id": "lee-208",
@@ -396,7 +396,7 @@
   "brand": "LEE",
   "code": "208",
   "transmissionTungsten": 0.164,
-  "note": "Rechecked 2026-12-10: colour page printed values match. Page text says \"reduces light 2 stop(s)\" but printed Y differs from 2^-stop; Y kept. Page text says \"reduces light 2 stop(s)\" but printed Y differs from 2^-stop; Y kept."
+  "note": "Rechecked 2026-12-10: colour page printed values match. Page text says \"reduces light 2 stop(s)\" but printed Y differs from 2^-stop; Y kept."
  },
  {
   "id": "lee-241",
