@@ -12,9 +12,9 @@ private func folder() throws -> URL {
 }
 
 /// One triangle, 200 x 100 units, on a node moved 10 units along x.
-private func triangle(accessorCount: Int = 3, index: UInt16 = 2, children: String = "[]", uri: String? = nil, x: Float = 200) -> (json: String, bin: Data) {
+private func triangle(accessorCount: Int = 3, index: UInt16 = 2, children: String = "[]", uri: String? = nil, x: Float = 200, unit: Float = 1) -> (json: String, bin: Data) {
     var bin = Data()
-    for v: Float in [0, 0, 0, x, 0, 0, 0, 100, 0] { withUnsafeBytes(of: v) { bin.append(contentsOf: $0) } }
+    for v: Float in [0, 0, 0, x, 0, 0, 0, 100, 0].map({ $0 * unit }) { withUnsafeBytes(of: v) { bin.append(contentsOf: $0) } }
     for i: UInt16 in [0, 1, index, 0] { withUnsafeBytes(of: i) { bin.append(contentsOf: $0) } }
     let source = uri.map { "\"uri\":\"\($0)\"," } ?? ""
     return ("""
@@ -106,12 +106,12 @@ private func glb(_ t: (json: String, bin: Data)) -> Data {
     let dir = try folder()
     defer { try? FileManager.default.removeItem(at: dir) }
     let url = dir.appending(path: "My Set.glb")
-    try glb(triangle()).write(to: url)
+    try glb(triangle(unit: 0.01)).write(to: url)   // native metres: 2 x 1 m
     let c = Catalog()
     var s = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: ""))
     let id = try s.importModel(url, at: SIMD3(0.5, 3, 0.25), c)
     let p = try #require(s.prop(id))
-    #expect(p.scale == 0.01 && p.position == SIMD3(0.5, 0, 0.25))
+    #expect(p.scale == 1 && p.position == SIMD3(0.5, 0, 0.25))
     #expect(c.propName(p.asset) == "My Set")
     #expect(simd_distance(c.propSize(p), SIMD3(2, 1, 0.01)) < 1e-6)
     let item = try #require(SceneMeshes.build(prop: p, c).first)
@@ -122,10 +122,10 @@ private func glb(_ t: (json: String, bin: Data)) -> Data {
     // scale gizmo: pulling up by half the height scales by 1.5
     func level(_ y: Double) -> Ray { Ray(origin: SIMD3(0.5, y, 5), direction: SIMD3(0, 0, -1)) }
     let bigger = Gizmo.drag(.scale(1), .prop(id), from: level(1), to: level(1.5), start: s, snap: false, catalog: c)
-    #expect(abs(bigger.prop(id)!.scale! - 0.015) < 1e-9)
+    #expect(abs(bigger.prop(id)!.scale! - 1.5) < 1e-9)
     let duplicated = s.duplicateProp(id)
     let copy = try #require(duplicated)
-    #expect(s.prop(copy)?.scale == 0.01 && s.prop(copy)?.asset == p.asset)
+    #expect(s.prop(copy)?.scale == 1 && s.prop(copy)?.asset == p.asset)
     s.deleteProp(copy)
     #expect(try SceneFile.decode(SceneFile.encode(s)) == s)
     var broken = s
@@ -329,13 +329,24 @@ private func u16(_ v: [UInt16]) -> Data { var d = Data(); for x in v { withUnsaf
     let dir = try folder()
     defer { try? FileManager.default.removeItem(at: dir) }
     let url = dir.appending(path: "a.glb")
-    try glb(triangle()).write(to: url)
+    try glb(triangle()).write(to: url)   // 200 units wide, but glTF is metres: no guess
+    let obj = dir.appending(path: "a.obj")
+    try Data("newmtl red\nKd 0.5 0.2 0.1\n".utf8).write(to: dir.appending(path: "m.mtl"))
+    try Data("mtllib m.mtl\nv 10 0 0\nv 210 0 0\nv 10 100 0\nusemtl red\nf 1 2 3\n".utf8).write(to: obj)
     let c = Catalog()
     var s = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: ""))
     let a = try s.importModel(url, scale: 0.001, c)
     #expect(s.prop(a)?.scale == 0.001)
+    let g = try s.importModel(url, c)
+    #expect(s.prop(g)?.scale == 1)       // 200-unit GLB stays metres
+    let o1 = try s.importModel(obj, c)
+    #expect(s.prop(o1)?.scale == 0.01)   // OBJ still gets the guess
+    let o2 = try s.importModel(obj, scale: 0.5, c)
+    #expect(s.prop(o2)?.scale == 0.5)
     for bad in [0.0, -2, .nan, .infinity] {
         let b = try s.importModel(url, scale: bad, c)
-        #expect(s.prop(b)?.scale == 0.01, "\(bad)")
+        #expect(s.prop(b)?.scale == 1, "\(bad)")
+        let o = try s.importModel(obj, scale: bad, c)
+        #expect(s.prop(o)?.scale == 0.01, "obj \(bad)")
     }
 }

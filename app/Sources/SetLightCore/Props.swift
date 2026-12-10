@@ -282,10 +282,10 @@ public extension SceneDocument {
     }
 
     /// The same for a file already read.
-    /// `scale` (metres per file unit) overrides the guess; a bad value (<= 0, not finite) falls back to the guess.
+    /// `scale` (metres per file unit) overrides the default; a bad value (<= 0, not finite) falls back to it. The default is 1 for glTF/GLB (metres by spec), else the guess.
     mutating func addModel(_ url: URL, _ model: ImportedModel, at floor: SIMD3<Double> = .zero, scale: Double? = nil, _ c: Catalog) throws -> UUID {
         var p = PropInstance(asset: ImportedModel.prefix + url.standardizedFileURL.path, position: SIMD3(floor.x, 0, floor.z),
-                             scale: scale.flatMap { $0.isFinite && $0 > 0 ? $0 : nil } ?? ImportedModel.guessScale(model.size))
+                             scale: scale.flatMap { $0.isFinite && $0 > 0 ? $0 : nil } ?? (model.unitsAreMetres ? 1 : ImportedModel.guessScale(model.size)))
         p.position = c.clamped(p, in: room)
         props = (props ?? []) + [p]
         return p.id

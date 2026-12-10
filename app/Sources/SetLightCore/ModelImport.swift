@@ -27,6 +27,7 @@ public struct ImportedModel: Sendable {
     }
     public var parts: [Part]          // file units, footprint centred on the origin, lowest point at y = 0
     public var size: SIMD3<Double>    // file units
+    public var unitsAreMetres = false // glTF/GLB: metres by spec, so no unit guess (OBJ, PLY, USD: guessed)
     public var proxy: Mesh? = nil     // above `proxyTriangles`: what the shadow passes draw instead
     public var triangles: Int { parts.reduce(0) { $0 + $1.mesh.indices.count / 3 } }
 
@@ -97,6 +98,9 @@ public struct ImportedModel: Sendable {
         var build = Builder()
         if ext == "glb" || ext == "gltf" {
             try GLTF.read(url, into: &build)
+            var model = try build.finish()
+            model.unitsAreMetres = true
+            return model
         } else if ext == "ply" {
             try PLY.read(url, into: &build)
         } else {
