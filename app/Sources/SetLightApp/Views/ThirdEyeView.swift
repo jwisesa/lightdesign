@@ -224,30 +224,46 @@ struct ThirdEyeView: View {
         let doc = model.shown
         // a picked focus glides; a drag or playback already moves it
         let glide: SwiftUI.Animation? = model.interacting || model.playing ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.2)
-        return Gliding(value: doc.camera.focusM) { focus in Canvas { context, _ in
-            var doc = doc
-            doc.camera.focusM = focus
-            guard showDOF, !doc.isHidden(.camera) else { return }
-            let sensor = model.catalog.imageSensor(doc.camera), limit = doc.depthOfField(model.catalog)
-            let forward = ViewMath.forward(yawDeg: doc.camera.yawDeg, tiltDeg: doc.camera.pitchDeg)
-            let a = doc.camera.yawDeg * .pi / 180, right = SIMD3(cos(a), 0, sin(a)), up = simd_cross(right, forward)
-            func plane(_ d: Double, _ color: Color, _ name: String, dash: [CGFloat]) {
-                guard d.isFinite, d > 0, d < 100 else { return }
-                let k = d / doc.camera.focalMm / 2
-                let c = doc.camera.position + forward * d, x = right * (sensor.widthMm * k), y = up * (sensor.heightMm * k)
-                let corners = [c - x - y, c + x - y, c + x + y, c - x + y].compactMap { screen($0, size) }
-                guard corners.count == 4 else { return }
-                var path = Path()
-                path.addLines(corners + [corners[0]])
-                context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: 1.5, dash: dash))
-                context.draw(Text("\(name) \(num(d)) m").font(.caption2.bold()).foregroundStyle(color), at: corners[3], anchor: .bottomLeading)
+        return Gliding(value: doc.camera.focusM) { focus in
+            var at = doc
+            at.camera.focusM = focus
+            let planes = focusFrames(at, size)   // projected here: the Canvas closure is off the main actor
+            return Canvas { context, _ in
+                for plane in planes {
+                    var path = Path()
+                    path.addLines(plane.corners + [plane.corners[0]])
+                    context.stroke(path, with: .color(plane.color), style: StrokeStyle(lineWidth: 1.5, dash: plane.dash))
+                    context.draw(Text(plane.label).font(.caption2.bold()).foregroundStyle(plane.color), at: plane.corners[3], anchor: .bottomLeading)
+                }
             }
-            plane(limit.nearM, .white.opacity(0.7), "Near", dash: [4, 4])
-            plane(doc.camera.focusM, .yellow, "Focus", dash: [])
-            plane(limit.farM, .white.opacity(0.7), "Far", dash: [4, 4])
-        } }
+        }
         .animation(glide, value: doc.camera.focusM)
         .allowsHitTesting(false)
+    }
+
+    private struct FocusFrame {
+        var corners: [CGPoint], color: Color, label: String, dash: [CGFloat]
+    }
+
+    private func focusFrames(_ doc: SceneDocument, _ size: CGSize) -> [FocusFrame] {
+        guard showDOF, !doc.isHidden(.camera) else { return [] }
+        let sensor = model.catalog.imageSensor(doc.camera), limit = doc.depthOfField(model.catalog)
+        let forward = ViewMath.forward(yawDeg: doc.camera.yawDeg, tiltDeg: doc.camera.pitchDeg)
+        let a = doc.camera.yawDeg * .pi / 180, right = SIMD3(cos(a), 0, sin(a)), up = simd_cross(right, forward)
+        var out: [FocusFrame] = []
+        func add(_ d: Double, _ color: Color, _ name: String, _ dash: [CGFloat]) {
+            guard d.isFinite, d > 0, d < 100 else { return }
+            let k = d / doc.camera.focalMm / 2
+            let c: SIMD3<Double> = doc.camera.position + forward * d
+            let x: SIMD3<Double> = right * (sensor.widthMm * k), y: SIMD3<Double> = up * (sensor.heightMm * k)
+            let world: [SIMD3<Double>] = [c - x - y, c + x - y, c + x + y, c - x + y]
+            let corners = world.compactMap { screen($0, size) }
+            if corners.count == 4 { out.append(FocusFrame(corners: corners, color: color, label: "\(name) \(num(d)) m", dash: dash)) }
+        }
+        add(limit.nearM, .white.opacity(0.7), "Near", [4, 4])
+        add(doc.camera.focusM, .yellow, "Focus", [])
+        add(limit.farM, .white.opacity(0.7), "Far", [4, 4])
+        return out
     }
 
     /// The keyed camera move, with a dot per key.
