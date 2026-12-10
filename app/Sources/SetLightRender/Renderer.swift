@@ -419,7 +419,9 @@ public final class Renderer {
             }
             if let t = item.image {
                 if mesh.uvs.count == mesh.positions.count, let albedo = texture(t), let uv = buffer(mesh.uvs) {
-                    (d.uv, d.albedo, d.u.info.z) = (uv, albedo, 1)
+                    (d.uv, d.albedo, d.u.info.z) = (uv, albedo, t.hasAlpha ? 2 : 1)   // 2: opacity cuts the surface and its shadow
+                    d.normalMap = item.imageNormal.flatMap { texture($0, srgb: false) }
+                    d.u.info.w = d.normalMap == nil ? 0 : 1
                 } else {
                     d.u.color = [0.18, 0.18, 0.18, 1]
                 }
@@ -445,19 +447,21 @@ public final class Renderer {
     }
 
     // ponytail: kept for the renderer's life; a model file edited many times leaves its old textures behind
-    private func texture(_ t: ModelTexture) -> MTLTexture? {
-        if let hit = modelTextures[t.id] { return hit }
+    private func texture(_ t: ModelTexture, srgb: Bool = true) -> MTLTexture? {
+        // a normal map is data, not colour: the same image id may be read both ways
+        let key = srgb ? t.id : UUID(uuid: { var u = t.id.uuid; u.0 ^= 0xFF; return u }())
+        if let hit = modelTextures[key] { return hit }
         let made = try? MTKTextureLoader(device: device).newTexture(cgImage: t.image, options: [
             .SRGB: true, .generateMipmaps: true,
             .textureStorageMode: MTLStorageMode.private.rawValue, .textureUsage: MTLTextureUsage.shaderRead.rawValue,
         ])
         // The loader ignores .SRGB for a CGImage: read the texels as sRGB through a view.
-        let decoded = switch made?.pixelFormat {
-        case .rgba8Unorm: made?.makeTextureView(pixelFormat: .rgba8Unorm_srgb)
-        case .bgra8Unorm: made?.makeTextureView(pixelFormat: .bgra8Unorm_srgb)
+        let decoded = switch (srgb, made?.pixelFormat) {
+        case (true, .rgba8Unorm): made?.makeTextureView(pixelFormat: .rgba8Unorm_srgb)
+        case (true, .bgra8Unorm): made?.makeTextureView(pixelFormat: .bgra8Unorm_srgb)
         default: made
         }
-        modelTextures[t.id] = decoded
+        modelTextures[key] = decoded
         return decoded
     }
 

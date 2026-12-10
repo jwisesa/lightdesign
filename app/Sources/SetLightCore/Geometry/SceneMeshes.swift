@@ -246,10 +246,14 @@ public enum SceneMeshes {
         } else if let path = ImportedModel.path(p.asset), let model = ImportedModel.cached(path) {
             // placed by the item's transform: a drag does not rewrite the vertices
             let place = modelTransform(p, model, path: path)
-            items = model.parts.map {
-                var i = item($0.mesh, .diffuse(albedo: $0.albedo), both, shadow: model.proxy == nil)
+            items = model.parts.map { part in
+                // emissive factor: glows (no light is cast on the set); a textured part stays lit, since one surface has one material
+                var mat = Material.diffuse(albedo: part.albedo)
+                if let e = part.emissive, part.texture == nil { mat = .emissive(nits: ImportedModel.emissiveNits, rgb: e) }
+                var i = item(part.mesh, mat, both, shadow: model.proxy == nil)
                 i.transform = place
-                i.image = $0.texture
+                i.image = part.texture
+                i.imageNormal = part.normal
                 return i
             }
             if let proxy = model.proxy {   // seen by no view, only by the shadow passes

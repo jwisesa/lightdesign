@@ -9,16 +9,22 @@ import simd
 public final class ModelTexture: Sendable {
     public let id = UUID()
     public let image: CGImage
-    init(_ image: CGImage) { self.image = image }
+    /// RGBA, premultiplied; the alpha is coverage (glTF MASK is baked to 0 or 1 at import). Otherwise opaque.
+    public let hasAlpha: Bool
+    init(_ image: CGImage, hasAlpha: Bool = false) { (self.image, self.hasAlpha) = (image, hasAlpha) }
 }
 
 /// A user's own set or prop: GLB/glTF (parsed here), OBJ and USD(Z) (Model I/O). It is a PropInstance whose
 /// asset is "file:<absolute path>"; the scene stores the path only. Geometry, base colour
 /// factors, vertex colours and base colour textures. A texture that cannot be read leaves grey. PLY is parsed here too.
-// ponytail: opaque base colour only (no alpha, normal or roughness maps, no texture transforms or wrap
-// modes: always repeat).
+// ponytail: base colour (with MASK/BLEND alpha as coverage), normal map and emissive factor only; no roughness,
+// metallic, occlusion or transmission, no wrap modes (always repeat). KHR_texture_transform is baked into the UVs.
 public struct ImportedModel: Sendable {
-    public struct Part: Sendable { public var albedo: SIMD3<Float>; public var mesh: Mesh; public var texture: ModelTexture? }
+    public struct Part: Sendable {
+        public var albedo: SIMD3<Float>; public var mesh: Mesh; public var texture: ModelTexture?
+        public var normal: ModelTexture? = nil       // tangent space, +Y up; needs `texture` (same UVs)
+        public var emissive: SIMD3<Float>? = nil     // linear factor times KHR_materials_emissive_strength; nil: not emissive
+    }
     public var parts: [Part]          // file units, footprint centred on the origin, lowest point at y = 0
     public var size: SIMD3<Double>    // file units
     public var proxy: Mesh? = nil     // above `proxyTriangles`: what the shadow passes draw instead
@@ -39,6 +45,8 @@ public struct ImportedModel: Sendable {
     static let textureSide = 4096, maxTextures = 32
     static let textureBytes = 256 << 20   // all of a model's textures on the GPU, mipmaps included
     static let grey = SIMD3<Float>(repeating: 0.35)   // assumed, where the file gives no colour
+    /// Nits for an emissive factor of 1 (ASSUMED: glTF gives no photometric unit).
+    public static let emissiveNits: Float = 100
 
     public static func path(_ asset: String) -> String? { asset.hasPrefix(prefix) ? String(asset.dropFirst(prefix.count)) : nil }
 
@@ -107,7 +115,7 @@ public struct ImportedModel: Sendable {
     }
 
     /// PNG or JPEG only, size checked from the header before any pixel is decoded, then scaled down. nil if unusable.
-    static func decode(_ data: Data) -> ModelTexture? {
+    static func decode(_ data: Data, alpha: AlphaMode = .opaque) -> ModelTexture? {
         guard data.count <= maxImageBytes,
               let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
               let type = CGImageSourceGetType(source) as String?, type == "public.png" || type == "public.jpeg",
@@ -117,20 +125,49 @@ public struct ImportedModel: Sendable {
               let small = CGImageSourceCreateThumbnailAtIndex(source, 0, [
                   kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: textureSide,
               ] as CFDictionary) else { return nil }
-        return redraw(small, width: small.width, height: small.height)
+        return redraw(small, width: small.width, height: small.height, alpha: alpha)
+    }
+
+    /// glTF alphaMode. `factor` is baseColorFactor's alpha; MASK compares texture alpha times factor with `cutoff`.
+    enum AlphaMode: Hashable {
+        case opaque, mask(cutoff: Float, factor: Float), blend(factor: Float)
     }
 
     /// One known layout whatever the source was; see-through texels land on mid grey.
-    static func redraw(_ image: CGImage, width: Int, height: Int) -> ModelTexture? {
+    static func redraw(_ image: CGImage, width: Int, height: Int, alpha: AlphaMode = .opaque) -> ModelTexture? {
+        let keep = alpha != .opaque
         guard let space = CGColorSpace(name: CGColorSpace.sRGB),
-              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
-                                      space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
+              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: space,
+                                      bitmapInfo: (keep ? CGImageAlphaInfo.premultipliedLast : .noneSkipLast).rawValue) else { return nil }
         let all = CGRect(x: 0, y: 0, width: width, height: height)
-        context.setFillColor(gray: 0.5, alpha: 1)
-        context.fill(all)
+        if !keep {
+            context.setFillColor(gray: 0.5, alpha: 1)
+            context.fill(all)
+        }
         context.interpolationQuality = .high
         context.draw(image, in: all)
-        return context.makeImage().map(ModelTexture.init)
+        if keep, let base = context.data {
+            let row = context.bytesPerRow
+            let px = base.assumingMemoryBound(to: UInt8.self)
+            for y in 0..<height {
+                for x in 0..<width {
+                    let q = px + y * row + x * 4
+                    let a = Float(q[3]) / 255
+                    switch alpha {
+                    case .mask(let cutoff, let factor):
+                        // straight colour back, so the cut edge has no dark fringe; coverage becomes 0 or 1
+                        if a * factor >= cutoff {
+                            if q[3] > 0 && q[3] < 255 { for k in 0..<3 { q[k] = UInt8(min(255, Int(q[k]) * 255 / Int(q[3]))) } }
+                            q[3] = 255
+                        } else { (q[0], q[1], q[2], q[3]) = (0, 0, 0, 0) }
+                    case .blend(let factor):
+                        for k in 0..<4 { q[k] = UInt8(Float(q[k]) * min(max(factor, 0), 1)) }   // premultiplied: all four scale
+                    case .opaque: break
+                    }
+                }
+            }
+        }
+        return context.makeImage().map { ModelTexture($0, hasAlpha: keep) }
     }
 
     /// A file named by the model: relative, inside the model's folder.
@@ -244,16 +281,16 @@ public struct ImportedModel: Sendable {
 
     /// Collects triangles in world space, one part per colour.
     struct Builder {
-        private struct Key: Hashable { var color: SIMD3<Float>; var texture: UUID? }
+        private struct Key: Hashable { var color: SIMD3<Float>; var texture: UUID?; var normal: UUID?; var emissive: SIMD3<Float>? }
         private var parts: [Key: Mesh] = [:]
         private var order: [Key] = []
         private var triangles = 0
         private var textures: [UUID: ModelTexture] = [:]
 
         /// Decodes while the model is under its texture budget.
-        mutating func texture(_ data: () -> Data?) -> ModelTexture? {
+        mutating func texture(_ data: () -> Data?, alpha: AlphaMode = .opaque) -> ModelTexture? {
             guard textures.count < maxTextures else { return nil }
-            return keep(data().flatMap(decode))
+            return keep(data().flatMap { decode($0, alpha: alpha) })
         }
 
         mutating func keep(_ t: ModelTexture?) -> ModelTexture? {
@@ -265,7 +302,8 @@ public struct ImportedModel: Sendable {
         /// `normals` nil or of the wrong length: flat normals are made.
         mutating func add(_ positions: [SIMD3<Float>], _ normals: [SIMD3<Float>]?, _ indices: [UInt32],
                           _ world: simd_float4x4, _ albedo: SIMD3<Float>,
-                          uvs: [SIMD2<Float>]? = nil, texture: ModelTexture? = nil, colors: [SIMD3<Float>]? = nil) throws {
+                          uvs: [SIMD2<Float>]? = nil, texture: ModelTexture? = nil, colors: [SIMD3<Float>]? = nil,
+                          normal: ModelTexture? = nil, emissive: SIMD3<Float>? = nil) throws {
             let count = indices.count / 3 * 3
             triangles += count / 3
             guard triangles <= maxSource else { throw Failure("The model has more than \(maxSource) triangles.") }
@@ -277,7 +315,8 @@ public struct ImportedModel: Sendable {
             let color = albedo.x.isFinite && albedo.y.isFinite && albedo.z.isFinite
                 ? simd_clamp(albedo, SIMD3(repeating: 0.02), SIMD3(repeating: 0.9)) : grey
             let usable = uvs?.count == positions.count ? texture : nil
-            let key = Key(color: color, texture: usable?.id)
+            let emit = emissive.flatMap { $0.x.isFinite && $0.y.isFinite && $0.z.isFinite && simd_reduce_max($0) > 0 ? simd_min($0, SIMD3(repeating: 1e4)) : nil }
+            let key = Key(color: color, texture: usable?.id, normal: usable == nil ? nil : normal?.id, emissive: emit)
             let safe: [SIMD2<Float>] = usable == nil ? [] : uvs!.map { $0.x.isFinite && $0.y.isFinite && abs($0.x) < 1e4 && abs($0.y) < 1e4 ? $0 : .zero }
             var mesh: Mesh
             if let m = parts[key] {
@@ -326,18 +365,22 @@ public struct ImportedModel: Sendable {
 
         /// One common factor, so that all textures fit the GPU budget.
         private func shrinkTextures(_ parts: inout [Part]) {
-            let all = Dictionary(parts.compactMap { $0.texture.map { ($0.id, $0) } }, uniquingKeysWith: { a, _ in a })
+            let all = Dictionary(parts.flatMap { [$0.texture, $0.normal].compactMap { $0 }.map { ($0.id, $0) } }, uniquingKeysWith: { a, _ in a })
             let bytes = all.values.reduce(0) { $0 + $1.image.width * $1.image.height * 4 * 4 / 3 }
             guard bytes > textureBytes else { return }
             let k = (Double(textureBytes) / Double(bytes)).squareRoot()
             let small = all.mapValues { t in
-                redraw(t.image, width: max(1, Int(Double(t.image.width) * k)), height: max(1, Int(Double(t.image.height) * k)))
+                redraw(t.image, width: max(1, Int(Double(t.image.width) * k)), height: max(1, Int(Double(t.image.height) * k)),
+                       alpha: t.hasAlpha ? .blend(factor: 1) : .opaque)   // already baked: factor 1 keeps coverage
             }
-            for i in parts.indices { if let t = parts[i].texture { parts[i].texture = small[t.id] ?? nil } }
+            for i in parts.indices {
+                if let t = parts[i].texture { parts[i].texture = small[t.id] ?? nil }
+                if let t = parts[i].normal { parts[i].normal = small[t.id] ?? nil }
+            }
         }
 
         func finish() throws -> ImportedModel {
-            var out = order.compactMap { k in parts[k].map { Part(albedo: k.color, mesh: $0, texture: k.texture.flatMap { textures[$0] }) } }.filter { !$0.mesh.indices.isEmpty }
+            var out = order.compactMap { k in parts[k].map { Part(albedo: k.color, mesh: $0, texture: k.texture.flatMap { textures[$0] }, normal: k.normal.flatMap { textures[$0] }, emissive: k.emissive) } }.filter { !$0.mesh.indices.isEmpty }
             guard let first = out.first?.mesh.positions.first else { throw Failure("No triangles found. The file may be damaged.") }
             var lo = first, hi = first
             for part in out { for p in part.mesh.positions { lo = simd_min(lo, p); hi = simd_max(hi, p) } }
@@ -374,30 +417,43 @@ public struct ImportedModel: Sendable {
 private enum GLTF {
     struct File: Decodable {
         struct Buffer: Decodable { var uri: String?; var byteLength: Int }
-        struct View: Decodable { var buffer: Int; var byteOffset: Int?; var byteLength: Int; var byteStride: Int? }
+        struct Present: Decodable {}   // an extension object whose content is not read
+        struct ViewExtensions: Decodable { var EXT_meshopt_compression: Present? }
+        struct View: Decodable { var buffer: Int; var byteOffset: Int?; var byteLength: Int; var byteStride: Int?; var extensions: ViewExtensions? }
         struct Sparse: Decodable {
             struct Indices: Decodable { var bufferView: Int; var byteOffset: Int?; var componentType: Int }
             struct Values: Decodable { var bufferView: Int; var byteOffset: Int? }
             var count: Int; var indices: Indices; var values: Values
         }
-        struct Accessor: Decodable { var bufferView: Int?; var byteOffset: Int?; var componentType: Int; var count: Int; var type: String; var sparse: Sparse? }
+        struct Accessor: Decodable { var bufferView: Int?; var byteOffset: Int?; var componentType: Int; var normalized: Bool?; var count: Int; var type: String; var sparse: Sparse? }
         struct Texture: Decodable { var source: Int? }
         struct Image: Decodable { var uri: String?; var bufferView: Int? }
-        struct Primitive: Decodable { var attributes: [String: Int]; var indices: Int?; var material: Int?; var mode: Int? }
+        struct PrimitiveExtensions: Decodable { var KHR_draco_mesh_compression: Present? }
+        struct Primitive: Decodable { var attributes: [String: Int]; var indices: Int?; var material: Int?; var mode: Int?; var extensions: PrimitiveExtensions? }
         struct MeshDef: Decodable { var primitives: [Primitive] }
         struct Node: Decodable { var mesh: Int?; var children: [Int]?; var matrix, translation, rotation, scale: [Float]? }
         struct Scene: Decodable { var nodes: [Int]? }
         struct Material: Decodable {
-            struct Info: Decodable { var index: Int; var texCoord: Int? }
+            struct Transform: Decodable, Equatable { var offset: [Float]?; var rotation: Float?; var scale: [Float]?; var texCoord: Int? }
+            struct InfoExtensions: Decodable { var KHR_texture_transform: Transform? }
+            struct Info: Decodable { var index: Int; var texCoord: Int?; var extensions: InfoExtensions? }
             struct PBR: Decodable { var baseColorFactor: [Float]?; var baseColorTexture: Info? }
             struct SpecGloss: Decodable { var diffuseFactor: [Float]? }
-            struct Extensions: Decodable { var KHR_materials_pbrSpecularGlossiness: SpecGloss? }
+            struct Strength: Decodable { var emissiveStrength: Float? }
+            struct Extensions: Decodable {
+                var KHR_materials_pbrSpecularGlossiness: SpecGloss?
+                var KHR_materials_emissive_strength: Strength?
+            }
             var pbrMetallicRoughness: PBR?
+            var normalTexture: Info?
+            var emissiveFactor: [Float]?
+            var alphaMode: String?
+            var alphaCutoff: Float?
             var extensions: Extensions?
         }
         var buffers: [Buffer]?; var bufferViews: [View]?; var accessors: [Accessor]?; var meshes: [MeshDef]?
         var nodes: [Node]?; var scenes: [Scene]?; var scene: Int?; var materials: [Material]?
-        var extensionsRequired: [String]?; var textures: [Texture]?; var images: [Image]?
+        var extensionsRequired, extensionsUsed: [String]?; var textures: [Texture]?; var images: [Image]?
     }
 
     private static let damaged = ImportedModel.Failure("The glTF file is damaged.")
@@ -430,8 +486,20 @@ private enum GLTF {
         }
         let file: File
         do { file = try JSONDecoder().decode(File.self, from: json) } catch { throw damaged }
-        if let need = file.extensionsRequired?.first(where: { $0.contains("compression") || $0.contains("quantization") }) {
-            throw ImportedModel.Failure("This glTF needs \(need), which is not supported. Export it uncompressed.")
+        // required extensions this reader handles; the rest are refused rather than drawn wrong
+        let known: Set = ["KHR_mesh_quantization", "KHR_texture_transform", "KHR_materials_emissive_strength", "KHR_materials_pbrSpecularGlossiness",
+                          "KHR_materials_transmission"]
+        if let need = file.extensionsRequired?.first(where: { !known.contains($0) }) {
+            let how = need.contains("draco") || need.contains("meshopt") || need.contains("compression")
+                ? "Export it without mesh compression (Blender: untick Compression; gltf-transform: decompress or `gltf-transform copy`)." : "Export it without that extension."
+            throw ImportedModel.Failure("This glTF needs \(need), which is not supported. \(how)")
+        }
+        // optional compression is refused too: its plain accessors are only a fallback, usually empty
+        if file.meshes?.contains(where: { $0.primitives.contains { $0.extensions?.KHR_draco_mesh_compression != nil } }) == true {
+            throw ImportedModel.Failure("This glTF is Draco-compressed (KHR_draco_mesh_compression), which is not supported. Export it without mesh compression.")
+        }
+        if file.bufferViews?.contains(where: { $0.extensions?.EXT_meshopt_compression != nil }) == true {
+            throw ImportedModel.Failure("This glTF uses meshopt compression (EXT_meshopt_compression), which is not supported. Export it without mesh compression.")
         }
 
         var loaded: [Int: Data] = [:]
@@ -507,11 +575,25 @@ private enum GLTF {
             }
             return out
         }
+        let widths = [5120: 1, 5121: 1, 5122: 2, 5123: 2, 5126: 4]
+        /// One component as a float; integers are divided to -1...1 or 0...1 when the accessor says normalized
+        /// (KHR_mesh_quantization: otherwise the integer itself, the node transform scales it back).
+        func component(_ raw: UnsafeRawBufferPointer, _ o: Int, _ type: Int, _ normalized: Bool) -> Float {
+            switch type {
+            case 5120: let v = Float(Int8(bitPattern: raw[o])); return normalized ? max(v / 127, -1) : v
+            case 5121: let v = Float(raw[o]); return normalized ? v / 255 : v
+            case 5122: let v = Float(raw.loadUnaligned(fromByteOffset: o, as: Int16.self)); return normalized ? max(v / 32767, -1) : v
+            case 5123: let v = Float(raw.loadUnaligned(fromByteOffset: o, as: UInt16.self)); return normalized ? v / 65535 : v
+            default: return raw.loadUnaligned(fromByteOffset: o, as: Float.self)
+            }
+        }
         func vectors(_ index: Int) throws -> [SIMD3<Float>] {
-            guard try at(file.accessors, index).type == "VEC3" else { throw damaged }
-            return try elements(index, 3, types: [5126: 4]) { raw, o, _ in
-                SIMD3(raw.loadUnaligned(fromByteOffset: o, as: Float.self), raw.loadUnaligned(fromByteOffset: o + 4, as: Float.self),
-                      raw.loadUnaligned(fromByteOffset: o + 8, as: Float.self))
+            let a = try at(file.accessors, index)
+            guard a.type == "VEC3" else { throw damaged }
+            let norm = a.normalized == true
+            return try elements(index, 3, types: widths) { raw, o, type in
+                let w = widths[type] ?? 4
+                return SIMD3(component(raw, o, type, norm), component(raw, o + w, type, norm), component(raw, o + 2 * w, type, norm))
             }
         }
 
@@ -533,18 +615,26 @@ private enum GLTF {
             guard let path = uri.removingPercentEncoding.flatMap({ ImportedModel.sibling($0, of: url) }) else { return nil }
             return try? ImportedModel.read(path)
         }
-        var decoded: [Int: ModelTexture?] = [:]
+        struct DecodeKey: Hashable { var source: Int; var mode: ImportedModel.AlphaMode }
+        var decoded: [DecodeKey: ModelTexture?] = [:]
+        /// KHR_texture_transform: scale, then rotate (counter-clockwise in UV space), then offset.
+        func transform(_ uv: SIMD2<Float>, _ t: File.Material.Transform) -> SIMD2<Float> {
+            let o = t.offset?.count == 2 ? SIMD2(t.offset![0], t.offset![1]) : .zero
+            let k = t.scale?.count == 2 ? SIMD2(t.scale![0], t.scale![1]) : SIMD2(1, 1)
+            let r = t.rotation ?? 0, c = cos(r), s = sin(r)
+            let m = uv * k
+            return SIMD2(c * m.x + s * m.y, -s * m.x + c * m.y) + o
+        }
 
         /// TEXCOORD_n as floats or normalised integers; nil if unreadable.
         func coordinates(_ index: Int) -> [SIMD2<Float>]? {
-            guard (try? at(file.accessors, index).type) == "VEC2" else { return nil }
-            return try? elements(index, 2, types: [5121: 1, 5123: 2, 5126: 4]) { raw, o, type -> SIMD2<Float> in
-                switch type {
-                case 5121: SIMD2(Float(raw[o]), Float(raw[o + 1])) / 255
-                case 5123: SIMD2(Float(raw.loadUnaligned(fromByteOffset: o, as: UInt16.self)),
-                                 Float(raw.loadUnaligned(fromByteOffset: o + 2, as: UInt16.self))) / 65535
-                default: SIMD2(raw.loadUnaligned(fromByteOffset: o, as: Float.self), raw.loadUnaligned(fromByteOffset: o + 4, as: Float.self))
-                }
+            guard let a = try? at(file.accessors, index), a.type == "VEC2" else { return nil }
+            // core spec: integer UVs are normalized (older files may omit the flag); with KHR_mesh_quantization the flag decides
+            let quant = file.extensionsUsed?.contains("KHR_mesh_quantization") == true
+            let norm = a.normalized == true || (!quant && (a.componentType == 5121 || a.componentType == 5123))
+            return try? elements(index, 2, types: widths) { raw, o, type -> SIMD2<Float> in
+                let w = widths[type] ?? 4
+                return SIMD2(component(raw, o, type, norm), component(raw, o + w, type, norm))
             }
         }
 
@@ -582,23 +672,45 @@ private enum GLTF {
                 }
                 let colors = p.attributes["COLOR_0"].flatMap(vertexColors)
                 var albedo = colors == nil ? ImportedModel.grey : SIMD3<Float>(repeating: 1)
-                var uvs: [SIMD2<Float>]?, texture: ModelTexture?
+                var uvs: [SIMD2<Float>]?, texture: ModelTexture?, normalMap: ModelTexture?, emissive: SIMD3<Float>?
                 if let m = p.material {
                     let material = try at(file.materials, m)
                     let pbr = material.pbrMetallicRoughness
                     // KHR_materials_pbrSpecularGlossiness: its diffuse colour is the base colour (no texture)
                     let c = pbr?.baseColorFactor ?? material.extensions?.KHR_materials_pbrSpecularGlossiness?.diffuseFactor ?? [1, 1, 1]
+                    let factorAlpha = c.count >= 4 && c[3].isFinite ? min(max(c[3], 0), 1) : 1
+                    let mode: ImportedModel.AlphaMode = switch material.alphaMode {
+                    case "MASK": .mask(cutoff: material.alphaCutoff.flatMap { $0.isFinite ? $0 : nil } ?? 0.5, factor: factorAlpha)
+                    case "BLEND": .blend(factor: factorAlpha)
+                    default: .opaque
+                    }
+                    // MASK without a picture is all or nothing; BLEND without one stays opaque (there is no UV to carry coverage)
+                    if case .mask(let cutoff, let factor) = mode, pbr?.baseColorTexture == nil, factor < cutoff { continue }
                     if let info = pbr?.baseColorTexture {
-                        uvs = p.attributes["TEXCOORD_\(info.texCoord ?? 0)"].flatMap(coordinates)
+                        let t = info.extensions?.KHR_texture_transform
+                        uvs = p.attributes["TEXCOORD_\(t?.texCoord ?? info.texCoord ?? 0)"].flatMap(coordinates)
                         if uvs?.count == positions.count, let source = (try? at(file.textures, info.index))?.source {
-                            texture = decoded[source] ?? build.texture { imageData(source) }
-                            decoded[source] = texture
+                            let key = DecodeKey(source: source, mode: mode)
+                            texture = decoded[key] ?? build.texture({ imageData(source) }, alpha: mode)
+                            decoded[key] = texture
+                            if let t, texture != nil { uvs = uvs.map { $0.map { transform($0, t) } } }
+                        }
+                        // the normal map shares the UV set and its transform; if it does not, it is left out
+                        if texture != nil, let n = material.normalTexture, n.texCoord == info.texCoord,
+                           n.extensions?.KHR_texture_transform == t, let source = (try? at(file.textures, n.index))?.source {
+                            let key = DecodeKey(source: source, mode: .opaque)
+                            normalMap = decoded[key] ?? build.texture { imageData(source) }
+                            decoded[key] = normalMap
                         }
                     }
                     // a texture that cannot be used leaves grey, not the bare factor
                     if pbr?.baseColorTexture == nil || texture != nil, c.count >= 3 { albedo = SIMD3(c[0], c[1], c[2]) }
+                    if let e = material.emissiveFactor, e.count == 3 {
+                        let strength = material.extensions?.KHR_materials_emissive_strength?.emissiveStrength ?? 1
+                        emissive = SIMD3(e[0], e[1], e[2]) * (strength.isFinite && strength >= 0 ? strength : 1)
+                    }
                 }
-                try build.add(positions, normals, indices, world, albedo, uvs: uvs, texture: texture, colors: colors)
+                try build.add(positions, normals, indices, world, albedo, uvs: uvs, texture: texture, colors: colors, normal: normalMap, emissive: emissive)
             }
         }
 

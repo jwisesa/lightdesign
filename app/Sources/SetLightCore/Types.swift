@@ -386,6 +386,7 @@ public struct DrawItem {               // not Sendable: built and used on the ma
     public var receivesBounce: Bool     // room, character
     public var maps: SurfaceMaps?       // textured albedo; the diffuse albedo then multiplies it
     public var image: ModelTexture?     // the same, for an imported model's decoded base colour
+    public var imageNormal: ModelTexture?   // its tangent-space normal map
     public var surface: Surface = .matte
     public var cubeCentre: SIMD3<Float>?   // props: where the ambient bounce cube is gathered
 
