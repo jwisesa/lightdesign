@@ -461,7 +461,7 @@ and Kenney's download links were not tried, so neither is included. Baked into d
 - Conversion, in a scratch folder: the .vwx is Snappy-compressed and embeds Parasolid XT bodies; read with xtopen (MIT, https://github.com/41Opty41/xtopen), tessellated with cadquery-ocp (PyPI). Neither is a dependency of the app.
 - Result: `data/fixture_meshes/<fixture id>.obj` for STORM 80c, 400x, 700x, 1000c, XT52, CS32. Fixture-to-body mapping is by size. The head barrel on all but the CS32 is not in the Parasolid data and was added as a cylinder (ASSUMED). STORM 1200x not converted: no body group matched its size with confidence.
 
-# HSRD-100 photogrammetry people (data/props/person_hsr*/, gitignored, CC BY 4.0)
+# HSRD-100 photogrammetry people (data/people_scans/, gitignored, CC BY 4.0)
 
 Licence read 2026-12-17 at https://huggingface.co/datasets/digitalrealitylab/HSRD-100 (no login). Fetched with tools_scripts/fetch_hsrd.py: one LOD1 scan per person, each zip checked against its sha256; per-file url in SOURCE.json.
 Required credit: "HSRD-100 by Digital Reality Lab, licensed under CC BY 4.0, modified". The dataset card excludes biometric identification, surveillance and medical diagnosis.

@@ -37,7 +37,7 @@ import Testing
     private static let stands = Catalog.load(dataDir: URL(filePath: #filePath).appending(path: "../../../../data").standardized).stands
 
     @Test func standsFollowTheData() throws {
-        #expect(Self.stands.count == 5)
+        #expect(Self.stands.count == 8)
         for s in Self.stands where !s.isBoom {
             let kind: StandKind = s.kind == "combo" ? .comboStand : .cStand
             for h in [0.5, 2.0, 3.5, 4.0] {
@@ -71,6 +71,12 @@ import Testing
         #expect(abs(l.position.y - (1.34 + drop)) < 1e-6)
         l.stand = .none; l.position.y = 9; c.clampToStand(&l)
         #expect(l.position.y == 9)
+    }
+
+    @Test func overloadNeedsBothNumbersAndAnExcess() throws {
+        let baby = try #require(Self.stands.first { $0.kind == "baby" })
+        #expect(baby.overload(5.15) == "Too heavy: 5.2 kg on a stand rated 4.0 kg" || baby.overload(5.15) == "Too heavy: 5.1 kg on a stand rated 4.0 kg")
+        #expect(baby.overload(3.95) == nil && baby.overload(nil) == nil)
     }
 
     @Test func oldComboFileDrawsACombo() throws {

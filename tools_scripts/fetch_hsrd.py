@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch 10 photogrammetry people from HSRD-100 (Digital Reality Lab, CC BY 4.0) into data/props/ as catalog props.
+"""Fetch 10 photogrammetry people from HSRD-100 (Digital Reality Lab, CC BY 4.0) into data/people_scans/, listed with the props.
 One pose per person, LOD1 (100k triangles). About 750 MB to download. Safe to re-run; needs macOS sips.
 https://huggingface.co/datasets/digitalrealitylab/HSRD-100"""
 import array, hashlib, json, math, os, struct, subprocess, sys, tempfile, urllib.request, zipfile
@@ -8,7 +8,7 @@ RAW = 'https://huggingface.co/datasets/digitalrealitylab/HSRD-100/resolve/main/'
 PICK = [('HSR0015-Body-023', 'Woman, striped top'), ('HSR0023-Body-017', 'Man, blue sweater'), ('HSR0027', 'Woman, striped hoodie', 3),
         ('HSR0028-Body-010', 'Woman, grey coat'), ('HSR0040', 'Man, arms crossed', 2), ('HSR0042-Body-002', 'Man, green jacket'),
         ('HSR0081', 'Woman, floral shirt', 3), ('HSR0102', 'Woman, purple shirt', 3), ('HSR0112', 'Woman, grey cardigan', 3), ('HSR0161', 'Man, black hoodie', 0)]
-out_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'props')
+out_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'people_scans')
 
 def bake(obj, path):
     """OBJ (Z up) -> SLCH mesh, Y up, facing +Z, feet at y = 0, footprint centred, smooth normals. Returns the bbox."""

@@ -151,7 +151,7 @@ public extension Catalog {
     private func presetItem(_ asset: String) -> LocationPreset.Item? {
         locations.lazy.flatMap(\.props).first { $0.asset == asset }
     }
-    func prop(_ asset: String) -> PropAsset? { props.first { $0.id == asset } }
+    func prop(_ asset: String) -> PropAsset? { props.first { $0.id == asset } ?? scans.first { $0.id == asset } }
     /// nil for anything but a known "gear:<id>".
     func gearItem(_ asset: String) -> GearItem? {
         asset.hasPrefix(GearItem.prefix) ? gear.first { $0.asset == asset } : nil

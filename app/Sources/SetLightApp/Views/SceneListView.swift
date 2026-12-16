@@ -281,7 +281,7 @@ struct PeoplePropsView: View {
                                      "Workshop", "Other", "Built-in box", "Not downloaded (box)"]
 
     var body: some View {
-        let ids = model.catalog.propIds.filter { !$0.hasPrefix(GearItem.prefix) && matches(query, "\(model.catalog.propName($0)) \(model.catalog.propCategory($0))") }
+        let ids = (model.catalog.propIds + model.catalog.scans.map(\.id)).filter { !$0.hasPrefix(GearItem.prefix) && matches(query, "\(model.catalog.propName($0)) \(model.catalog.propCategory($0))") }
         let grouped = Dictionary(grouping: ids) { model.catalog.propCategory($0) }
         VStack(spacing: 0) {
             TextField("Search people and props", text: $query)

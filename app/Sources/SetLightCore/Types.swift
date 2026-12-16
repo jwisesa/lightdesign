@@ -137,6 +137,7 @@ public struct Catalog: Sendable {
     public var issues: [CatalogIssue]  // shown in the UI, never silently dropped
     public var characters: [CharacterAsset] = []   // data/characters; empty = mannequin only
     public var props: [PropAsset] = []             // data/props; missing = fallback boxes
+    public var scans: [PropAsset] = []             // data/people_scans: photogrammetry people, placed like props
     public var locations: [LocationPreset] = []    // data/locations.json
     public var scenes: [ScenePreset] = []          // data/scenes.json
     public var modifiers: [Modifier] = []          // data/modifiers.json

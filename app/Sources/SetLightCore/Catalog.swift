@@ -219,6 +219,7 @@ public extension Catalog {
         catalog.characters = characters
         catalog.colour = ColorData.load(dataDir: dataDir, issues: &catalog.issues)
         catalog.props = PropAsset.load(dir: dataDir.appending(path: "props"), &catalog.issues)
+        catalog.scans = PropAsset.load(dir: dataDir.appending(path: "people_scans"), &catalog.issues)
         let locationFile = "locations.json"
         if FileManager.default.fileExists(atPath: dataDir.appending(path: locationFile).path) {
             catalog.locations = readArray(LocationPreset.self, dataDir.appending(path: locationFile), file: locationFile, &catalog.issues)
