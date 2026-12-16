@@ -294,7 +294,10 @@ public struct FloorPlan: Sendable {
             let lensAt = SIMD3(p.x + f.x * 9 * m, 0, p.z + f.z * 9 * m)
             var support: [PlanPrimitive] = []
             switch rig.supportKind {
-            case .tripod:   // leg tips as in the 3D model
+            case .slider:
+                let d = ViewMath.forward(yawDeg: rig.yawDeg + 90, tiltDeg: 0)
+                support = [line([at(p.x - d.x * 0.6, p.z - d.z * 0.6), at(p.x + d.x * 0.6, p.z + d.z * 0.6)], 0.35, 1.5)]
+            case .tripod, .hiHat, .jib:   // leg tips as in the 3D model
                 let reach = min(0.55, max(0.22, p.y * 0.4))
                 support = [0.0, 120, 240].map { a in
                     let d = ViewMath.forward(yawDeg: rig.yawDeg + a, tiltDeg: 0)
@@ -312,7 +315,7 @@ public struct FloorPlan: Sendable {
                     let a = mid + along * z - side * 0.35, b = mid + along * z + side * 0.35
                     return line([at(a), at(b)], 0.55, 0.75)
                 }
-            case .handheld:
+            case .handheld, .gimbal, .steadicam:
                 let d = ViewMath.forward(yawDeg: rig.yawDeg, tiltDeg: 0)
                 support = [.circle(at(p.x - d.x * 0.45, p.z - d.z * 0.45), radius: 0.22 * k, stroke: 0.4, fill: nil, width: 0.75)]
             case nil: break

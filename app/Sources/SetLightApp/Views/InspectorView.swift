@@ -633,6 +633,9 @@ private struct CameraSections: View {
                 ForEach(CameraSupport.allCases, id: \.self) { Text($0.label).tag(CameraSupport?.some($0)) }
             }
             .help("Stands on the set, follows the lens height, casts shadows and appears in the plan and equipment list")
+            if let warning = model.document.camera.supportKind?.warning(model.document) {
+                Label(warning, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
+            }
             if model.document.camera.supportKind == .dolly {
                 NumberRow(title: "Track direction", value: Binding(get: { model.document.camera.trackYawDeg ?? model.document.camera.yawDeg },
                                                                    set: { model.document.camera.trackYawDeg = $0 }),

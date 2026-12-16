@@ -37,8 +37,57 @@ public struct CameraShape: Decodable, Hashable, Sendable {
 }
 
 public enum CameraSupport: String, CaseIterable, Sendable {
-    case tripod, dolly, handheld
-    public var label: String { switch self { case .tripod: "Tripod"; case .dolly: "Dolly + track"; case .handheld: "Handheld / shoulder" } }
+    case tripod, hiHat, slider, dolly, jib, gimbal, steadicam, handheld
+    public var label: String {
+        switch self {
+        case .tripod: "Tripod"
+        case .hiHat: "Hi-hat"
+        case .slider: "Slider"
+        case .dolly: "Dolly + track"
+        case .jib: "Jib arm"
+        case .gimbal: "Gimbal"
+        case .steadicam: "Steadicam"
+        case .handheld: "Handheld / shoulder"
+        }
+    }
+
+    /// Lens heights the rig can work at, m. Typical values, ASSUMED: no maker's model is implied.
+    public var lensHeightM: ClosedRange<Double> {
+        switch self {
+        case .tripod: 0.6...2.0
+        case .hiHat: 0.15...0.6
+        case .slider: 0.2...1.9
+        case .dolly: 0.6...1.9
+        case .jib: 0.3...3.0
+        case .gimbal: 0.4...2.1
+        case .steadicam: 0.6...2.0
+        case .handheld: 0.4...2.0
+        }
+    }
+
+    /// Longest straight move between two camera keys, m (ASSUMED typical). nil: not limited by the rig.
+    public var travelM: Double? {
+        switch self {
+        case .tripod, .hiHat: 0.05
+        case .slider: 1.0
+        case .jib: 3.0
+        case .dolly, .gimbal, .steadicam, .handheld: nil
+        }
+    }
+
+    /// What a grip would object to before the take. nil when the shot is within the rig's range.
+    public func warning(_ doc: SceneDocument) -> String? {
+        let keys = [doc.camera.position] + (doc.animation?.camera ?? []).map(\.position)
+        let r = lensHeightM
+        if let y = keys.map(\.y).first(where: { !r.contains($0) }) {
+            return String(format: "Lens at %.2f m. %@ works at about %.2f to %.2f m.", y, label, r.lowerBound, r.upperBound)
+        }
+        guard let limit = travelM else { return nil }
+        let far = keys.flatMap { a in keys.map { simd_distance(a, $0) } }.max() ?? 0
+        guard far > limit else { return nil }
+        return limit < 0.1 ? String(format: "The camera moves %.2f m, but a %@ only pans and tilts.", far, label.lowercased())
+            : String(format: "The move is %.2f m. %@ covers about %.1f m.", far, label, limit)
+    }
 }
 
 public extension CameraRig {
@@ -139,17 +188,67 @@ enum CameraShapes {
         let apex = V3(top.x, max(0.02, top.y - 0.09), top.z)
         let head: [Mesh] = [box(V3(0.11, max(0.02, top.y - apex.y), 0.11), (top + apex) / 2),
                             rod(apex + V3(0, 0.03, 0), apex - fwd * 0.38 - right * 0.1 - V3(0, 0.08, 0), 0.012)]   // pan handle
-        switch kind {
-        case .tripod:
-            var legs: [Mesh] = []
-            let reach = min(0.55, max(0.22, apex.y * 0.4))
+        func legs(at apex: V3, spread: Float = 0.4) -> Mesh {
+            var parts: [Mesh] = []
+            let reach = min(0.55, max(0.22, apex.y * spread))
             for k in 0..<3 {
                 let a = yaw + Float(k) * 2 * .pi / 3
                 let foot = V3(apex.x + sin(a) * reach, 0, apex.z + cos(a) * reach)
-                legs.append(rod(foot, apex, 0.022))
-                legs.append(rod(simd_mix(foot, apex, V3(repeating: 0.2)), V3(apex.x, apex.y * 0.2, apex.z), 0.008))   // spreader
+                parts.append(rod(foot, apex, 0.022))
+                parts.append(rod(simd_mix(foot, apex, V3(repeating: 0.2)), V3(apex.x, apex.y * 0.2, apex.z), 0.008))   // spreader
             }
-            return [(.merged(head), 0.1), (.merged(legs), 0.2)]
+            return .merged(parts)
+        }
+        /// An operator behind the camera; below standing height, only braced legs.
+        func operatorMesh(back: Float) -> Mesh {
+            let at = top - fwd * back
+            guard rig.position.y >= 1 else {
+                let hip = V3(at.x, max(0.1, top.y * 0.8), at.z)
+                return .merged([-1, 1].map { rod(V3(at.x, 0, at.z) + right * ($0 * 0.18), hip, 0.06) })
+            }
+            var m = Mannequin()
+            m.heightM = min(2, max(1.4, rig.position.y / 0.93))
+            m.yawDeg = Double(yaw) * 180 / .pi
+            m.position = SIMD3(Double(at.x), 0, Double(at.z))
+            return SceneMeshes.mannequinMesh(m)
+        }
+        switch kind {
+        case .tripod:
+            return [(.merged(head), 0.1), (legs(at: apex), 0.2)]
+        case .hiHat:
+            // a plate on three short legs; anything higher stands on boxes
+            let plate = min(apex.y, 0.16)
+            var parts = [legs(at: V3(apex.x, plate, apex.z), spread: 1.4)]
+            if apex.y > plate + 0.02 { parts.append(box(V3(0.3, apex.y - plate, 0.3), V3(apex.x, (apex.y + plate) / 2, apex.z))) }
+            return [(.merged(head), 0.1), (.merged(parts), 0.25)]
+        case .slider:
+            let y = max(0.03, apex.y - 0.03), c = V3(apex.x, y, apex.z)
+            var rails: [Mesh] = [-1, 1].map { rod(c - right * 0.6 + fwd * ($0 * 0.05), c + right * 0.6 + fwd * ($0 * 0.05), 0.012) }
+            for end: Float in [-1, 1] {
+                let e = c + right * (end * 0.6)
+                rails += [rod(e - fwd * 0.07, e + fwd * 0.07, 0.02), rod(V3(e.x, 0, e.z), e, 0.016)]
+            }
+            return [(.merged(head), 0.1), (.merged(rails), 0.2)]
+        case .jib:
+            let pivot = V3(top.x, min(max(apex.y, 0.3), 1.2), top.z) - fwd * 1.6
+            let rear = pivot - (apex - pivot) * 0.35
+            let low = V3(rear.x, max(0.15, rear.y), rear.z)
+            let arm: [Mesh] = [rod(low, apex, 0.03), box(V3(0.22, 0.22, 0.22), low)]
+            return [(.merged(head + arm), 0.12), (legs(at: pivot), 0.2)]
+        case .gimbal:
+            let grip = top - V3(0, 0.06, 0), w = shape.size.x / 2 + 0.07
+            var parts: [Mesh] = [rod(grip - right * w, grip + right * w, 0.012)]
+            for side: Float in [-1, 1] {
+                let h = grip + right * (side * w)
+                parts.append(rod(h - V3(0, 0.07, 0), h + V3(0, 0.08, 0), 0.02))
+                if rig.position.y >= 1 { parts.append(rod(h, top - fwd * 0.42 + right * (side * 0.2) - V3(0, 0.18, 0), 0.03)) }   // the operator's arm
+            }
+            return [(.merged(parts), 0.08), (operatorMesh(back: 0.45), 0.12)]
+        case .steadicam:
+            let foot = V3(top.x, max(0.08, top.y - 0.6), top.z), vest = V3(top.x, max(0.1, top.y - 0.35), top.z)
+            let parts: [Mesh] = [rod(top, foot, 0.016), box(V3(0.18, 0.1, 0.12), foot),
+                                 rod(vest, vest - fwd * 0.2 + right * 0.12, 0.022), rod(vest - fwd * 0.2 + right * 0.12, vest - fwd * 0.38, 0.022)]
+            return [(.merged(parts), 0.08), (operatorMesh(back: 0.48), 0.12)]
         case .dolly:
             let t = track(doc, shape)
             let side = V3(t.axis.z, 0, -t.axis.x)

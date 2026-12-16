@@ -40,6 +40,11 @@ public enum Equipment {
                     note: String(format: "lens at %.2f m%@", one.camera.position.y, CameraShapes.mount(one.camera, shape).y < 0.42 ? ", too low for the dolly" : ""))
                 add("Camera support", "Dolly track 8 ft", Int((CameraShapes.track(one, shape).length / 2.438 - 0.01).rounded(.up)), basis: "ASSUMED")
             case .handheld: add("Camera support", "Shoulder rig with handgrips", basis: "ASSUMED")
+            case .hiHat: add("Camera support", "Hi-hat with head", basis: "ASSUMED")
+            case .slider: add("Camera support", "Slider 1.2 m with head and end stands", basis: "ASSUMED")
+            case .jib: add("Camera support", "Jib arm with tripod, head and counterweights", basis: "ASSUMED")
+            case .gimbal: add("Camera support", "Handheld gimbal stabiliser", basis: "ASSUMED")
+            case .steadicam: add("Camera support", "Steadicam with vest, arm and sled", basis: "ASSUMED")
             case nil: break
             }
         }
