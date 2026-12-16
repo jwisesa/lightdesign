@@ -505,18 +505,23 @@ public enum SceneMeshes {
     /// Base at the origin; the top is at headHeightM, held inside the stand's own range. Tube sizes ASSUMED. Empty mesh for .none.
     static func standMesh(_ kind: StandKind, headHeightM: Double, spec: Stand? = nil) -> Mesh {
         guard kind != .none else { return Mesh(positions: [], normals: [], indices: []) }
-        let combo = spec.map { $0.kind == "combo" } ?? (kind == .comboStand)
+        let combo = spec?.isCombo ?? (kind == .comboStand)
         let H = Float(spec?.height(headHeightM) ?? headHeightM)
         let foot = Float(spec?.footprint ?? (combo ? 1.2 : 0.9)) / 2
         let minH = min(Float(spec?.minHeightM ?? (combo ? 1.4 : 1.34)), H)
-        let hubY = min(combo ? 0.55 : 0.10, H * 0.4)
+        let wheel: Float = spec?.kind == "lowBoy" || spec?.kind == "roller" ? 0.05 : 0
+        let hubY = min(combo ? 0.55 : 0.10, H * 0.4) + wheel
         var parts: [Mesh] = []
         func rod(_ a: V3, _ b: V3, _ r: Float) { parts.append(Prim.cylinder(from: a, to: b, radius: r)) }
         for k in 0..<3 {
             let a = Float(k) * 2 * .pi / 3 + .pi / 2, out = V3(cos(a), 0, sin(a))
             // turtle base: each leg plugs in a little higher than the last
             let y = combo ? hubY : min(hubY + Float(2 - k) * 0.045, H * 0.8)
-            let tip = out * foot, hub = V3(0, y, 0)
+            let tip = out * (wheel > 0 ? foot - wheel : foot) + V3(0, wheel * 2, 0), hub = V3(0, y, 0)
+            if wheel > 0 {   // caster: the tyre's outer edge sits on the footprint circle
+                let side = V3(-out.z, 0, out.x) * 0.018, axle = tip - V3(0, wheel, 0)
+                parts.append(Prim.cylinder(from: axle - side, to: axle + side, radius: wheel))
+            }
             if combo {
                 rod(tip, hub, 0.0125)
                 rod(tip + (hub - tip) * 0.5, V3(0, hubY * 0.42, 0), 0.008)   // brace to the sliding collar

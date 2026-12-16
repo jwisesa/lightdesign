@@ -73,6 +73,12 @@ import Testing
         #expect(l.position.y == 9)
     }
 
+    @Test func overloadNeedsBothNumbersAndAnExcess() throws {
+        let baby = try #require(Self.stands.first { $0.kind == "baby" })
+        #expect(baby.overload(5.15) == "Too heavy: 5.2 kg on a stand rated 4.0 kg" || baby.overload(5.15) == "Too heavy: 5.1 kg on a stand rated 4.0 kg")
+        #expect(baby.overload(3.95) == nil && baby.overload(nil) == nil)
+    }
+
     @Test func oldComboFileDrawsACombo() throws {
         var c = Catalog()
         c.stands = Self.stands

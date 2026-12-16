@@ -8,8 +8,15 @@ public struct Stand: Decodable, Hashable, Sendable, Identifiable {
     public var sourceUrl, accessed, status, note: String?
 
     /// Leg-tip circle diameter. Assumed when the data has none: combo 1.2 m, others 0.9 m.
-    public var footprint: Double { footprintM ?? (kind == "combo" ? 1.2 : 0.9) }
+    public var footprint: Double { footprintM ?? (isCombo ? 1.2 : 0.9) }
     public var isBoom: Bool { kind == "boom" }
+    /// Heavy stands, saved as `.comboStand`.
+    public var isCombo: Bool { ["combo", "lowBoy", "roller"].contains(kind) }
+    /// What to say when a head of this weight is over the stand's rating; nil when it is within it or either is unknown.
+    public func overload(_ headKg: Double?) -> String? {
+        guard let w = headKg, let max = maxLoadKg, w > max else { return nil }
+        return String(format: "Too heavy: %.1f kg on a stand rated %.1f kg", w, max)
+    }
     public func height(_ head: Double) -> Double { min(max(head, minHeightM ?? 0), maxHeightM ?? .infinity) }
     public func outOfRange(_ head: Double) -> Bool { abs(height(head) - head) > 0.001 }
 }

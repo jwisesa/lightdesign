@@ -21,6 +21,7 @@ public struct FixtureSpec: Codable, Hashable, Sendable, Identifiable {
     public var kind: String           // free text from data; mapped with FixtureKind(kindString:)
     public var watts: Double?; public var cct: [Double?]?   // [min, max]; data has nulls
     public var rgb: Bool?; public var photometry: [PhotometryPoint]?
+    public var weightKg: Double?       // head with yoke; see data/FIXTURE_FIELDS.md
     public var sizeMm: [Double?]?     // [w, h] or [w, h, d]; data has nulls; unusable -> default + CatalogIssue
     public var mount: String?; public var status: String?; public var sourceUrl: String?
     public var accessed: String?; public var confidence: String?
@@ -275,6 +276,7 @@ public struct LightInstance: Codable, Equatable, Sendable, Identifiable {
     public var gelIds: [String]?
     public var standId: String?                                 // nil = first entry of `stand`'s kind
     public var boomArmM: Double?
+    public var headWeightKg: Double?                            // typed in where the catalog has no weight
     public var hsi: HSIColor?                                   // set = HSI mode; nil = CCT mode. Intensity is `dimmer`
     public var tintGM: Double?                                  // CCT mode: -100 magenta ... +100 green; nil = none
     public var iesName: String?, iesText: String?               // an IES LM-63 file embedded in the scene; replaces the fixture's beam shape and peak

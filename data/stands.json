@@ -75,5 +75,50 @@
   "accessed": "2026-12-08",
   "status": "third_party",
   "note": "Rental-house figures via search summary: arm 1.14 to 2.03 m, load 8 lb. Stand heights and footprint not stated, 0.9 m footprint assumed."
+ },
+ {
+  "id": "avenger-a625b",
+  "name": "Avenger A625B Baby Stand",
+  "kind": "baby",
+  "minHeightM": 0.734,
+  "maxHeightM": 2.36,
+  "footprintM": null,
+  "armLengthM": null,
+  "maxLoadKg": 4,
+  "weightKg": 1.1,
+  "sourceUrl": "https://www.manfrotto.com/us-en/635-maxi-kit-stand-black-a625b/",
+  "accessed": "2026-12-17",
+  "status": "third_party",
+  "note": "Manufacturer figures read through a search summary, matching Full Compass. Footprint not stated, 0.9 m assumed."
+ },
+ {
+  "id": "matthews-low-boy-junior",
+  "name": "Matthews Low Boy Junior, wheeled",
+  "kind": "lowBoy",
+  "minHeightM": 0.991,
+  "maxHeightM": 1.905,
+  "footprintM": 0.952,
+  "armLengthM": null,
+  "maxLoadKg": 25,
+  "weightKg": 11,
+  "sourceUrl": "https://www.bhphotovideo.com/c/product/33088-REG/Matthews_H386021_Low_Boy_Junior_Steel.html",
+  "accessed": "2026-12-17",
+  "status": "third_party",
+  "note": "Retailer figures read through a search summary. One retailer FAQ gives a 6 ft maximum instead."
+ },
+ {
+  "id": "matthews-hi-hi-roller",
+  "name": "Matthews Hi-Hi Overhead Roller",
+  "kind": "roller",
+  "minHeightM": 2.1,
+  "maxHeightM": 6.3,
+  "footprintM": 1.5,
+  "armLengthM": null,
+  "maxLoadKg": 40,
+  "weightKg": 20,
+  "sourceUrl": "https://www.adorama.com/mth377574.html",
+  "accessed": "2026-12-17",
+  "status": "third_party",
+  "note": "Retailer figures read through a search summary. Footprint from one retailer only (Studio Depot)."
  }
 ]

@@ -945,7 +945,7 @@ private struct LightSections: View {
         Picker("Stand", selection: Binding(get: { stand?.id ?? "" }, set: { id in
             let s = model.catalog.stands.first { $0.id == id }
             light.standId = s?.id
-            light.stand = s.map { $0.kind == "combo" ? .comboStand : .cStand } ?? .none
+            light.stand = s.map { $0.isCombo ? .comboStand : .cStand } ?? .none
         })) {
             Text("None").tag("")
             ForEach(model.catalog.stands) { Text($0.name).tag($0.id) }
@@ -967,6 +967,17 @@ private struct LightSections: View {
                           unit: "m", range: 0.1...(stand.armLengthM ?? 2))
             }
             LabeledContent("Max load", value: stand.maxLoadKg.map { "\(num($0, 1)) kg" } ?? "unknown")
+            let listed = model.catalog.fixtures.first { $0.id == light.fixtureId }?.weightKg
+            if let listed {
+                LabeledContent("Head weight", value: "\(num(listed, 2)) kg")
+            } else {
+                NumberRow(title: "Head weight", value: Binding(get: { light.headWeightKg ?? 0 }, set: { light.headWeightKg = $0 > 0 ? $0 : nil }),
+                          unit: "kg", range: 0...200, step: 0.1)
+                    .help("Not in the catalog. Enter it from the maker's spec sheet to check the stand's load; 0 = unknown.")
+            }
+            if let warning = stand.overload(listed ?? light.headWeightKg) {
+                Label(warning, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
+            }
             LabeledContent("Confidence") {
                 Text((stand.status ?? "assumed").replacingOccurrences(of: "_", with: " ").uppercased())
                     .foregroundStyle(stand.status == "datasheet" ? Color.secondary : Theme.assumed)

@@ -55,6 +55,7 @@
     "beam_deg": null
    }
   ],
+  "weight_kg": 1.35,
   "size_mm": [
    101,
    104,
@@ -138,6 +139,7 @@
     "beam_deg": 40
    }
   ],
+  "weight_kg": 3.95,
   "size_mm": [
    239,
    253,
@@ -241,6 +243,7 @@
     "beam_deg": 40
    }
   ],
+  "weight_kg": 5.15,
   "size_mm": [
    274,
    272,
@@ -330,6 +333,7 @@
     "beam_deg": 45
    }
   ],
+  "weight_kg": 9.66,
   "size_mm": [
    335,
    338,
@@ -572,6 +576,7 @@
     "beam_deg": 18
    }
   ],
+  "weight_kg": 31.3,
   "size_mm": [
    550,
    353,
@@ -627,6 +632,7 @@
     "beam_deg": 30
    }
   ],
+  "weight_kg": 19.8,
   "size_mm": [
    529,
    772,
