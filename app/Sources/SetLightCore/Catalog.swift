@@ -183,6 +183,7 @@ public extension Catalog {
 
         var fixtures: [FixtureSpec] = []
         let fixtureDir = dataDir.appending(path: "fixtures")
+        FixtureShape.meshDir = dataDir.appending(path: "fixture_meshes")
         let names = ((try? FileManager.default.contentsOfDirectory(atPath: fixtureDir.path)) ?? [])
             .filter { $0.hasSuffix(".json") }.sorted()
         if names.isEmpty { issues.append(CatalogIssue(file: "fixtures", message: "no fixture files found")) }

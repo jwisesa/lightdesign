@@ -77,6 +77,40 @@ struct ModelDetail {
 public enum FixtureShape {
     public enum Role: Sendable { case body, metal, face }
 
+    /// `data/fixture_meshes`, set by Catalog.load. `<fixture id>.obj` there replaces the procedural head.
+    nonisolated(unsafe) static var meshDir: URL?
+
+    /// OBJ with `v`, triangular `f` and `g face` for the emitting part, already in the head frame in metres.
+    static func meshParts(_ obj: String) -> [(mesh: Mesh, role: Role)] {
+        var v: [V3] = [], out: [(mesh: Mesh, role: Role)] = []
+        var m = Mesh(positions: [], normals: [], indices: []), role = Role.body
+        func flush() {
+            if !m.indices.isEmpty { out.append((m, role)) }
+            m = Mesh(positions: [], normals: [], indices: [])
+        }
+        for line in obj.split(whereSeparator: \.isNewline) {
+            let t = line.split(separator: " ")
+            switch t.first {
+            case "v":
+                let p = t.dropFirst().compactMap { Float($0) }
+                guard p.count == 3, p.allSatisfy(\.isFinite) else { return [] }
+                v.append(V3(p[0], p[1], p[2]))
+            case "g":
+                flush(); role = t.count > 1 && t[1] == "face" ? .face : .body
+            case "f":
+                let i = t.dropFirst().compactMap { Int($0) }
+                guard i.count == 3, i.allSatisfy({ $0 >= 1 && $0 <= v.count }) else { return [] }
+                let a = v[i[0] - 1], b = v[i[1] - 1], c = v[i[2] - 1], cr = simd_cross(b - a, c - a)
+                guard simd_length_squared(cr) > 1e-20 else { continue }
+                let n = simd_normalize(cr), k = UInt32(m.positions.count)
+                m.positions += [a, b, c]; m.normals += [n, n, n]; m.indices += [k, k + 1, k + 2]
+            default: break
+            }
+        }
+        flush()
+        return out
+    }
+
     /// Head size in metres (x width, y height, z depth). `assumed` names the dimensions not taken from `size_mm`.
     public static func size(_ f: FixtureSpec?) -> (m: SIMD3<Float>, assumed: [String]) {
         let form = f.map(FormFactor.init) ?? .cob
@@ -97,6 +131,10 @@ public enum FixtureShape {
     }
 
     public static func parts(_ f: FixtureSpec?) -> [(mesh: Mesh, role: Role)] {
+        if let f, let url = meshDir?.appending(path: "\(f.id).obj"), let text = try? String(contentsOf: url, encoding: .utf8) {
+            let parts = meshParts(text)
+            if !parts.isEmpty { return parts }
+        }
         let form = f.map(FormFactor.init) ?? .cob
         let det = ModelDetail.of(f)
         let s = size(f).m, w = s.x, h = s.y, d = s.z
