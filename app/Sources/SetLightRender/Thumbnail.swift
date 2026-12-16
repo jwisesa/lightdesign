@@ -10,7 +10,7 @@ public extension Renderer {
             case .body: .diffuse(albedo: SIMD3(repeating: 0.16))
             case .metal: .diffuse(albedo: SIMD3(repeating: 0.42))
             case .face: .emissive(nits: 70, rgb: [1, 0.86, 0.62])
-            case .accent: .diffuse(albedo: SIMD3(0.55, 0.04, 0.04))
+            case .accent: .diffuse(albedo: FixtureShape.accent(f) * 2)
             case .silver: .diffuse(albedo: SIMD3(repeating: 0.7))
             }
             return DrawItem(mesh: part.mesh, transform: matrix_identity_float4x4, material: material, views: [.thirdEye], castsShadow: false)

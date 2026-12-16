@@ -108,11 +108,11 @@ public enum SceneMeshes {
             let top = p - f * setBack
             let spec = c.stand(for: l)
             let m: Mesh
+            let sp = FixtureShape.standPoint(fixture, tiltDeg: Float(l.tiltDeg))
+            let foot = top + right * sp.x + simd_cross(right, f) * sp.y + f * sp.z
             if let spec, spec.isBoom {
-                m = boomMesh(spec, head: top, yawDeg: l.yawDeg, arm: Float(l.boomArm(spec)))
+                m = boomMesh(spec, head: foot, yawDeg: l.yawDeg, arm: Float(l.boomArm(spec)))
             } else {
-                let sp = FixtureShape.standPoint(fixture, tiltDeg: Float(l.tiltDeg))
-                let foot = top + right * sp.x + simd_cross(right, f) * sp.y + f * sp.z
                 m = standMesh(l.stand, headHeightM: Double(max(foot.y, 0.2)), spec: spec)
                     .transformed(by: Prim.translation(V3(foot.x, 0, foot.z)))
             }
@@ -124,7 +124,7 @@ public enum SceneMeshes {
             case .body: .diffuse(albedo: V3(repeating: 0.04))
             case .metal: .diffuse(albedo: V3(repeating: 0.1))
             case .face: lens
-            case .accent: .diffuse(albedo: V3(0.30, 0.012, 0.012))
+            case .accent: .diffuse(albedo: FixtureShape.accent(fixture))
             case .silver: .diffuse(albedo: V3(repeating: 0.45))
             }
             add(part.mesh.transformed(by: Prim.affine(x: right, y: simd_cross(right, f), z: f, origin: p)), mat, both, shadow: false)
@@ -135,7 +135,7 @@ public enum SceneMeshes {
             case .body: .diffuse(albedo: V3(repeating: 0.04))
             case .metal: .diffuse(albedo: V3(repeating: 0.1))
             case .face: lens
-            case .accent: .diffuse(albedo: V3(0.30, 0.012, 0.012))
+            case .accent: .diffuse(albedo: FixtureShape.accent(fixture))
             case .silver: .diffuse(albedo: V3(repeating: 0.45))
             }
             add(part.mesh.transformed(by: place), mat, both, shadow: false)
@@ -501,27 +501,47 @@ public enum SceneMeshes {
 
     // MARK: Stands
 
-    /// C-stand: turtle base with one raised leg and two risers. Combo: three legs and one heavier riser.
-    /// Base at the origin; the top is at headHeightM, held inside the stand's own range. Empty mesh for .none.
+    /// C-stand: turtle base, legs joining at three heights, three telescoping risers. Combo: braced legs, two risers.
+    /// Base at the origin; the top is at headHeightM, held inside the stand's own range. Tube sizes ASSUMED. Empty mesh for .none.
     static func standMesh(_ kind: StandKind, headHeightM: Double, spec: Stand? = nil) -> Mesh {
         guard kind != .none else { return Mesh(positions: [], normals: [], indices: []) }
         let combo = spec.map { $0.kind == "combo" } ?? (kind == .comboStand)
         let H = Float(spec?.height(headHeightM) ?? headHeightM)
         let foot = Float(spec?.footprint ?? (combo ? 1.2 : 0.9)) / 2
-        let hubY = min(0.12, H * 0.5)
-        var parts: [Mesh] = (0..<3).map { k in
-            let a = Float(k) * 2 * .pi / 3 + .pi / 2
-            // the C-stand's sliding leg joins higher up
-            let y = !combo && k == 0 ? min(hubY * 2.2, H * 0.8) : hubY
-            return Prim.cylinder(from: V3(foot * cos(a), 0, foot * sin(a)), to: V3(0, y, 0), radius: 0.015)
+        let minH = min(Float(spec?.minHeightM ?? (combo ? 1.4 : 1.34)), H)
+        let hubY = min(combo ? 0.55 : 0.10, H * 0.4)
+        var parts: [Mesh] = []
+        func rod(_ a: V3, _ b: V3, _ r: Float) { parts.append(Prim.cylinder(from: a, to: b, radius: r)) }
+        for k in 0..<3 {
+            let a = Float(k) * 2 * .pi / 3 + .pi / 2, out = V3(cos(a), 0, sin(a))
+            // turtle base: each leg plugs in a little higher than the last
+            let y = combo ? hubY : min(hubY + Float(2 - k) * 0.045, H * 0.8)
+            let tip = out * foot, hub = V3(0, y, 0)
+            if combo {
+                rod(tip, hub, 0.0125)
+                rod(tip + (hub - tip) * 0.5, V3(0, hubY * 0.42, 0), 0.008)   // brace to the sliding collar
+            } else {
+                let knee = out * (foot * 0.42) + V3(0, y, 0)
+                rod(hub, knee, 0.0125)
+                rod(knee, tip, 0.0125)
+            }
         }
-        let hub = V3(0, hubY, 0)
-        if combo {
-            parts.append(Prim.cylinder(from: hub, to: V3(0, H, 0), radius: 0.025))
-        } else {
-            let split = hubY + (H - hubY) * 0.5
-            parts.append(Prim.cylinder(from: hub, to: V3(0, split, 0), radius: 0.02))
-            parts.append(Prim.cylinder(from: V3(0, split, 0), to: V3(0, H, 0), radius: 0.016))
+        // Telescoping risers: each one is as long as the closed stand allows.
+        let radii: [Float] = combo ? [0.0175, 0.0145] : [0.0175, 0.0145, 0.0115]
+        let bottom = combo ? hubY * 0.3 : min(0.06, H * 0.2)
+        let closed = max(minH - bottom, 0.05)
+        let step = (H - bottom - closed) / Float(max(radii.count - 1, 1))
+        var y0 = bottom
+        for (i, r) in radii.enumerated() {
+            let last = i == radii.count - 1
+            let y1 = last ? H : min(bottom + closed + step * Float(i), H)
+            rod(V3(0, y0, 0), V3(0, y1, 0), r)
+            if !last {   // lock collar and T-handle
+                rod(V3(0, y1 - 0.035, 0), V3(0, y1, 0), r + 0.006)
+                rod(V3(0, y1 - 0.018, 0), V3(r + 0.045, y1 - 0.018, 0), 0.004)
+                rod(V3(r + 0.045, y1 - 0.018, -0.022), V3(r + 0.045, y1 - 0.018, 0.022), 0.005)
+            }
+            y0 = max(y1 - 0.12, bottom)
         }
         return Mesh.merged(parts)
     }
@@ -531,18 +551,22 @@ public enum SceneMeshes {
         head - ViewMath.forward(yawDeg: yawDeg, tiltDeg: 0) * arm
     }
 
-    /// World space: C-stand style base and riser, a level arm to the head, and a counterweight 0.4 arm behind.
+    /// World space: C-stand style base and riser, grip head, a level two-section arm to the head and a counterweight behind.
+    /// The arm is drawn at its real length: reach plus 40% for the weight side, held between the arm's closed and open length.
     static func boomMesh(_ spec: Stand, head: V3, yawDeg: Double, arm: Float) -> Mesh {
         let back = -lightForward(yawDeg: yawDeg, tiltDeg: 0)
         let y = max(Float(spec.height(Double(head.y))), 0.2)
         let top = V3(head.x, y, head.z) + back * arm
-        let weight = top + back * (0.4 * arm)
+        let length = min(max(arm * 1.4, Float(spec.armMinM ?? 0)), max(Float(spec.armLengthM ?? 2), arm))
+        let tip = V3(head.x, y, head.z), end = tip + back * length
         var base = spec
-        base.kind = "cStand"
+        (base.kind, base.minHeightM, base.maxHeightM) = ("cStand", nil, nil)
         return .merged([
             standMesh(.cStand, headHeightM: Double(y), spec: base).transformed(by: Prim.translation(V3(top.x, 0, top.z))),
-            Prim.cylinder(from: weight, to: V3(head.x, y, head.z), radius: 0.016),
-            Prim.sphere(center: weight, radius: 0.08),
+            Prim.cylinder(from: top - V3(0, 0.03, 0), to: top + V3(0, 0.03, 0), radius: 0.035),   // grip head
+            Prim.cylinder(from: end, to: tip + back * (length * 0.45), radius: 0.016),
+            Prim.cylinder(from: tip + back * (length * 0.5), to: tip, radius: 0.012),
+            Prim.sphere(center: end, radius: 0.08),
         ])
     }
 

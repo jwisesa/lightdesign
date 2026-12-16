@@ -46,6 +46,15 @@ import Testing
         }
     }
 
+    @Test func yokedHeadsFillTheDatasheetBox() {
+        for kind in ["cob", "fresnel", "open face", "par", "panel"] {
+            let s = SIMD3<Float>(0.239, 0.253, 0.424)
+            let p = FixtureShape.yoked(nil, kind, size: s, tiltDeg: 0).parts.dropLast().flatMap(\.mesh.positions)
+            let span = p.reduce(p[0]) { simd_max($0, $1) } - p.reduce(p[0]) { simd_min($0, $1) }
+            #expect(simd_reduce_max(simd_abs(span - s)) < 0.001, "\(kind) \(span)")
+        }
+    }
+
     @Test func dropRayToFloor() throws {
         let room = Room()   // 6 x 5 m
         let p = try #require(Placement.floorPoint(Ray(origin: [0, 2, 2], direction: [0.5, -1, -1]), room: room))

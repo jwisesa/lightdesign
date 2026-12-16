@@ -458,7 +458,7 @@ public enum Gizmo {
             case .character, .person: doc.moveCharacter(s, to: p)
             case .light(let id):
                 p.y = max(0, p.y)
-                if let i = doc.lights.firstIndex(where: { $0.id == id }) { doc.lights[i].position = p }
+                if let i = doc.lights.firstIndex(where: { $0.id == id }) { doc.lights[i].position = p; if p.y != o.y { catalog.clampToStand(&doc.lights[i]) } }
             case .room: break
             case .grip(let id):
                 p.y = max(0, p.y)

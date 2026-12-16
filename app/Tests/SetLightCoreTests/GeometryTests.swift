@@ -59,6 +59,20 @@ import Testing
         #expect(z.max()! > 1.4 && z.min()! > -0.1)
     }
 
+    @Test func lightHeightIsHeldToTheStandsRange() {
+        var c = Catalog()
+        c.stands = Self.stands
+        var l = LightInstance(fixtureId: "x", name: "x", position: [0, 9, 0])   // unknown fixture: a yoked COB
+        l.standId = "avenger-a2033f"
+        let drop = -Double(FixtureShape.standPoint(nil, tiltDeg: 0).y)
+        c.clampToStand(&l)
+        #expect(abs(l.position.y - (3.28 + drop)) < 1e-6)
+        l.position.y = 0.1; c.clampToStand(&l)
+        #expect(abs(l.position.y - (1.34 + drop)) < 1e-6)
+        l.stand = .none; l.position.y = 9; c.clampToStand(&l)
+        #expect(l.position.y == 9)
+    }
+
     @Test func oldComboFileDrawsACombo() throws {
         var c = Catalog()
         c.stands = Self.stands

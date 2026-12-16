@@ -898,7 +898,12 @@ final class AppModel {
 
     func updateLight(_ id: UUID, _ change: (inout LightInstance) -> Void) {
         guard let i = document.lights.firstIndex(where: { $0.id == id }) else { return }
-        change(&document.lights[i])
+        var l = document.lights[i]
+        change(&l)
+        // only an edit of the height or the stand is held to the stand's range, so older scenes open as saved
+        let old = document.lights[i]
+        if l.position.y != old.position.y || l.standId != old.standId || l.stand != old.stand { catalog.clampToStand(&l) }
+        document.lights[i] = l
     }
 
     func addLight(_ f: FixtureSpec) {
