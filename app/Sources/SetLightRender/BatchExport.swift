@@ -88,6 +88,7 @@ public enum BatchExport {
                 // a fresh renderer per shot: nothing piles up across a long batch
                 if let cap = settings.samples {
                     let tracer = try PathTracer(device: device)
+                    tracer.finish = true
                     tracer.lut = cube
                     try autoreleasepool { try tracer.start(shot, c, width: width, height: height) }
                     while true {

@@ -478,7 +478,7 @@ public final class Renderer {
         return decoded
     }
 
-    private func texture(_ url: URL, srgb: Bool) -> MTLTexture? {
+    func texture(_ url: URL, srgb: Bool) -> MTLTexture? {
         if let t = textures[url] { return t }
         let t = Self.load(url, srgb: srgb, device: device)
         textures[url] = t
@@ -866,11 +866,11 @@ public final class Renderer {
             if l.castsShadows && slices < ShadowMaps.maxLights { slice = Float(slices); slices += 1 }
             let beam = max(1, l.beamDeg) * .pi / 180
             let panel = l.kind == .panel
-            // source size for the penumbra: panel or softbox face; spot reflector opening 0.10 m (ASSUMED)
+            // source size for the penumbra: panel or softbox face; a spot's reflector mouth or lens
             // ponytail: one number for both axes, so a strip softens as much across as along
             // sun: 0.53 degrees across, seen from the shadow camera
             let size: Float = l.directional ? 2 * tan(0.265 * .pi / 180) * Photometry.sunStandOffM
-                : panel ? max(l.panelSizeM.x, l.panelSizeM.y) : 0.10
+                : panel ? max(l.panelSizeM.x, l.panelSizeM.y) : l.sourceM
             var out = LightUniforms(
                 shadowVP: ShadowMaps.viewProjection(l),
                 pos: SIMD4(l.position, l.directional ? 2 : panel ? 1 : 0),

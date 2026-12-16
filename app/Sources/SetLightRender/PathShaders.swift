@@ -14,7 +14,7 @@ enum PathShaders {
     // sky: rgb cd/m2 of a miss, w 1 = the environment lights the set. env: cd/m2 per unit, rotation, present
     struct Trace { float4x4 camera; float4 lens; float4 iris; float4 sky; float4 env; uint4 size; uint4 counts; };
     // size: width, height, first row, probe rays. counts: lights, apertures, open windows
-    struct Bump { texture2d<float> map; };   // normal maps, one per instance, beside the instance table
+    struct Bump { texture2d<float> map; texture2d<float> surf; };   // normal and roughness maps per instance; flags.y says what surf is
     struct Probe { float4 origin; float4 direction; };
 
     struct Rng {
@@ -34,7 +34,7 @@ enum PathShaders {
     constexpr sampler albedoSampler(filter::linear, mip_filter::linear, address::repeat);
 
     struct Hit {
-        float t; float3 p, ng, n, ns, smooth, albedo; float4 shade; float4 grip; uint flags; float kind; float alpha; bool textured; float shine; float2 uv; float3 tu, tv; bool mapped;
+        float t; float3 p, ng, n, ns, smooth, albedo; float4 shade; float4 grip; uint flags; float kind; float alpha; bool textured; bool cutout; float shine; float2 uv; float3 tu, tv; bool mapped;
     };
 
     // Skin micro-relief: value noise on the mesh itself, cells about 1.2 mm (ASSUMED look, not a measured skin).
@@ -68,7 +68,7 @@ enum PathShaders {
         h.albedo = it.color.rgb;
         if (it.color.w > 1.5) h.albedo *= it.colors[i.x] * w.x + it.colors[i.y] * w.y + it.colors[i.z] * w.z;
         h.alpha = 1;
-        h.textured = it.info.z > 0.5;
+        h.textured = it.info.z > 0.5; h.cutout = it.info.z > 1.5;
         if (h.textured) {
             float2 uv = it.uvs[i.x] * w.x + it.uvs[i.y] * w.y + it.uvs[i.z] * w.z;
             float4 tex = it.albedo.sample(albedoSampler, uv, level(0));
@@ -137,6 +137,7 @@ enum PathShaders {
             }
             if ((h.flags & 1) && inAperture(h.p, holes, apertures)) continue;
             if (h.alpha < 1 && rng.next() >= h.alpha) continue;
+            if (h.textured && !h.cutout && hit.distance < 0.008 && dot(dir, h.n) > 0) continue;   // leaving through that same inner layer
             return 0;
         }
         return 0;
@@ -167,9 +168,9 @@ enum PathShaders {
                     float3 right = normalize(cross(axis, up));
                     up = cross(right, axis);
                     sp = l.pos.xyz + right * (rng.next() - 0.5) * l.params.y + up * (rng.next() - 0.5) * l.params.z;
-                } else {               // spot: a disc of 5 cm radius (ASSUMED, the raster's 0.10 m opening)
+                } else {               // spot: a disc the size of its reflector mouth or lens
                     basis(axis, t, b);
-                    float r = 0.05 * sqrt(rng.next()), a = 2 * M_PI_F * rng.next();
+                    float r = 0.5 * l.shadow.x * sqrt(rng.next()), a = 2 * M_PI_F * rng.next();
                     sp = l.pos.xyz + (t * cos(a) + b * sin(a)) * r;
                 }
                 float3 d = sp - h.p;
@@ -210,7 +211,8 @@ enum PathShaders {
                            constant Light* lights [[buffer(3)]], constant Aperture* holes [[buffer(4)]],
                            device float4* accum [[buffer(5)]], device float2* stats [[buffer(6)]],
                            const device Probe* probes [[buffer(7)]], texture2d<float> env [[texture(0)]],
-                           texture2d_array<float> ies [[texture(6)]], const device Bump* bumps [[buffer(8)]]) {
+                           texture2d_array<float> ies [[texture(6)]], const device Bump* bumps [[buffer(8)]],
+                           device float4* guide [[buffer(9)]]) {
         uint2 px = uint2(id.x, id.y + u.size.z);
         uint index = px.y * u.size.x + px.x;
         Rng rng = { hash(index ^ hash(uint(stats[index].y) * 0x9e3779b9u + 1u)) };
@@ -241,6 +243,7 @@ enum PathShaders {
         isect.force_opacity(forced_opacity::opaque);
         float3 radiance = 0, through = 1;
         float depth = 1000, near = 0.05;
+        float3 firstAlbedo = 1, firstNormal = 0;   // what the denoiser steers by
         int bounce = 0;
         bool first = true;
         for (int step = 0; step < 24; step++) {
@@ -271,8 +274,28 @@ enum PathShaders {
                 pass = dot(v, h.n) < -0.05 || inAperture(h.p, holes, u.counts.z);
             } else if (h.alpha < 1) {
                 pass = rng.next() >= h.alpha;
+            } else if (h.textured && !h.cutout && h.shade.z < 0.5 && bounce == 0 && dot(v, h.n) < -0.35) {
+                pass = true;   // an inner layer of cloth poking through when the mesh is rounded
             } else if (!h.textured && bounce == 0 && h.kind < 0.5) {
                 pass = dot(v, h.n) < -0.05;   // as the raster: back faces do not hide the set from the camera
+            }
+            uint surf = all[hit.instance_id].flags.y;
+            if (surf > 0 && h.textured) {
+                float2 uv = h.mapped ? h.uv : float2(0);
+                float4 s = bumps[hit.instance_id].surf.sample(albedoSampler, uv, level(0));
+                if (surf == 1) {   // Poly Haven ARM: occlusion, roughness, metal
+                    h.shade.x = clamp(s.g, 0.12, 1.0);
+                    // a metal reflects its own colour: black steel stays black
+                    h.shade.y = mix(0.04, dot(h.albedo, float3(0.2126, 0.7152, 0.0722)), s.b);
+                } else {           // Rocketbox specular map: how much this texel shines
+                    h.shine *= saturate(s.r * 2.2);
+                    if (h.shade.z < 0.5) { h.shade.x = mix(0.75, 0.4, s.r); h.shade.y = 0.035; }
+                }
+            }
+            // finish: painted walls and floors are never one flat value (ASSUMED +-7% over 10 cm to 1 m)
+            if (u.counts.w > 0 && (h.flags & 1) && !h.textured) {
+                float m = noise3(h.p * 1.3) * 0.55 + noise3(h.p * 4.7) * 0.3 + noise3(h.p * 17.0) * 0.15;
+                h.albedo *= 1 + (m - 0.5) * 0.28;
             }
             if (pass) {
                 near = hit.distance + 1e-4;
@@ -281,6 +304,8 @@ enum PathShaders {
             if (first) {
                 first = false;
                 depth = min(dot(h.p - u.camera[3].xyz, forward), 1000.0);
+                if (h.kind < 0.5 && h.grip.x < 0.5) firstAlbedo = h.albedo;
+                firstNormal = dot(h.n, dir) > 0 ? -h.n : h.n;
             }
             if (h.kind > 0.5) {   // emissive; indirect rays skip what is already a light
                 if (bounce == 0 || !(h.flags & 4)) {
@@ -346,7 +371,67 @@ enum PathShaders {
         if (!isfinite(radiance.x + radiance.y + radiance.z)) radiance = 0;
         float y = dot(radiance, float3(0.2126, 0.7152, 0.0722));
         accum[index] += float4(radiance, depth);
+        guide[2 * index] += float4(firstAlbedo, 0);
+        guide[2 * index + 1] += float4(firstNormal, 0);
         stats[index] += float2(y * y, 1);
+    }
+
+    // Edge-avoiding a-trous filter (Dammertz 2010) on the light with the surface colour divided out, so textures stay sharp.
+    // step: pixel spacing of this pass. rgb = light, w = variance of its mean.
+    static float3 guideAlbedo(const device float4* guide, uint i, float n) { return max(guide[2 * i].rgb / n, float3(0.02)); }
+    kernel void pathDemodulate(uint2 id [[thread_position_in_grid]], constant uint2& size [[buffer(0)]],
+                               const device float4* accum [[buffer(1)]], const device float2* stats [[buffer(2)]],
+                               const device float4* guide [[buffer(3)]], device float4* out [[buffer(4)]]) {
+        if (any(id >= size)) return;
+        uint i = id.y * size.x + id.x;
+        float n = max(stats[i].y, 1.0);
+        float3 c = accum[i].rgb / n, a = guideAlbedo(guide, i, n);
+        float y = dot(c, float3(0.2126, 0.7152, 0.0722)), al = dot(a, float3(0.2126, 0.7152, 0.0722));
+        out[i] = float4(c / a, max(stats[i].x / n - y * y, 0.0) / n / (al * al));
+    }
+    kernel void pathDenoise(uint2 id [[thread_position_in_grid]], constant uint2& size [[buffer(0)]], constant int& step [[buffer(1)]],
+                            const device float4* accum [[buffer(2)]], const device float2* stats [[buffer(3)]],
+                            const device float4* guide [[buffer(4)]], const device float4* src [[buffer(5)]], device float4* out [[buffer(6)]]) {
+        if (any(id >= size)) return;
+        uint i = id.y * size.x + id.x;
+        float n = max(stats[i].y, 1.0), z = accum[i].w / n;
+        float3 nrm = guide[2 * i + 1].xyz / n, L = float3(0.2126, 0.7152, 0.0722);
+        float4 c = src[i];
+        float var = 0;   // a 3x3 mean: one pixel's own variance is itself noisy
+        for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+            int2 q = clamp(int2(id) + int2(x, y), int2(0), int2(size) - 1);
+            var += src[q.y * size.x + q.x].w / 9;
+        }
+        float sigma = 3 * sqrt(var) + 1e-4 * dot(c.rgb, L) + 1e-12;
+        const float k[3] = { 0.375, 0.25, 0.0625 };
+        float3 sum = 0;
+        float vs = 0, ws = 0;
+        for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
+            int2 q = int2(id) + int2(x, y) * step;
+            if (any(q < 0) || any(q >= int2(size))) continue;
+            uint j = q.y * size.x + q.x;
+            float m = max(stats[j].y, 1.0);
+            float3 on = guide[2 * j + 1].xyz / m;
+            float w = k[abs(x)] * k[abs(y)];
+            if (j != i) {
+                float nn = length(nrm) * length(on);
+                w *= nn > 1e-6 ? pow(saturate(dot(nrm, on) / nn), 64.0) : (length(nrm) + length(on) < 1e-3 ? 1.0 : 0.0);
+                w *= exp(-abs(z - accum[j].w / m) / (0.02 * z * step + 1e-3));
+                w *= exp(-abs(dot(c.rgb - src[j].rgb, L)) / sigma);
+            }
+            sum += src[j].rgb * w;
+            vs += src[j].w * w * w;
+            ws += w;
+        }
+        out[i] = float4(sum / ws, vs / (ws * ws));
+    }
+    kernel void pathRemodulate(uint2 id [[thread_position_in_grid]], const device float4* accum [[buffer(0)]],
+                               const device float2* stats [[buffer(1)]], const device float4* guide [[buffer(2)]],
+                               const device float4* src [[buffer(3)]], texture2d<float, access::write> out [[texture(0)]]) {
+        if (id.x >= out.get_width() || id.y >= out.get_height()) return;
+        uint i = id.y * out.get_width() + id.x;
+        float n = max(stats[i].y, 1.0);
+        out.write(float4(min(src[i].rgb * guideAlbedo(guide, i, n), float3(60000)), accum[i].w / n), id);
     }
 
     kernel void pathResolve(uint2 id [[thread_position_in_grid]], const device float4* accum [[buffer(0)]],

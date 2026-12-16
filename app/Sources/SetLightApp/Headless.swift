@@ -208,6 +208,7 @@ enum Headless {
         if let still = options["--still"] {
             if let cap = realistic {
                 let tracer = try PathTracer(device: device)
+                tracer.finish = true
                 tracer.lut = cube
                 try tracer.start(scene, catalog, width: size[0], height: size[1])
                 let began = Date()

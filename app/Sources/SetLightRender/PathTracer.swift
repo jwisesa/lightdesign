@@ -48,7 +48,10 @@ public final class PathTracer {
 
     private let device: MTLDevice
     private let queue: MTLCommandQueue
-    private let trace, resolve: MTLComputePipelineState
+    private let trace, resolve, demodulate, atrous, remodulate: MTLComputePipelineState
+    /// For pictures a person will look at: denoised, with slightly uneven paint on walls and floors. Set before `start`.
+    /// Off by default, so measurements read the raw estimate.
+    public var finish = false
     private let renderer: Renderer
     /// The .cube for the LUT view of the traced picture.
     public var lut: CubeLUT? { get { renderer.lut } set { renderer.lut = newValue } }
@@ -59,7 +62,7 @@ public final class PathTracer {
         var scene: MTLAccelerationStructure
         var primitives: [MTLAccelerationStructure]
         var instances, lights, holes, accum, stats: MTLBuffer
-        var bumps: MTLBuffer
+        var bumps, guide: MTLBuffer
         var probes: MTLBuffer?
         var resources: [MTLResource]
         var env: MTLTexture
@@ -84,6 +87,7 @@ public final class PathTracer {
             return try device.makeComputePipelineState(function: f)
         }
         (trace, resolve) = (try pipeline("pathKernel"), try pipeline("pathResolve"))
+        (demodulate, atrous, remodulate) = (try pipeline("pathDemodulate"), try pipeline("pathDenoise"), try pipeline("pathRemodulate"))
         renderer = try Renderer(device: device)
         renderer.gizmos = Gizmos(camera: false, lights: [])
     }
@@ -127,6 +131,20 @@ public final class PathTracer {
         var table: [Instance] = [], primitives: [MTLAccelerationStructure] = [], descriptors: [MTLAccelerationStructureInstanceDescriptor] = []
         var scratches: [MTLBuffer] = []
         var bumps: [MTLResourceID] = []
+        var surfaces: [URL: MTLTexture] = [:]
+        /// The roughness map beside an albedo texture, if tools_scripts/surface_maps.py has put one there. 1: ARM, 2: specular.
+        func surfaceMap(_ albedo: URL?) -> (MTLTexture, UInt32)? {
+            guard let albedo else { return nil }
+            let name = albedo.lastPathComponent
+            for (from, to, kind) in [("_diff_1k", "_arm_1k", UInt32(1)), ("_color", "_specular", 2)] where name.contains(from) {
+                let url = albedo.deletingLastPathComponent().appending(path: name.replacingOccurrences(of: from, with: to))
+                if let t = surfaces[url] { return (t, kind) }
+                guard FileManager.default.fileExists(atPath: url.path), let t = renderer.texture(url, srgb: false) else { continue }
+                surfaces[url] = t
+                return (t, kind)
+            }
+            return nil
+        }
         guard let build = cb.makeAccelerationStructureCommandEncoder() else { throw RendererError.allocation }
         func structure(_ d: MTLAccelerationStructureDescriptor) throws -> MTLAccelerationStructure {
             let size = device.accelerationStructureSizes(descriptor: d)
@@ -174,15 +192,17 @@ public final class PathTracer {
             if d.item.lightId != nil { flags |= 4 }
             var shade = d.u.shade
             shade.w = 0
+            let surface = d.albedo == nil ? nil : surfaceMap(d.item.maps?.albedo)
             table.append(Instance(positions: d.p.gpuAddress, normals: d.n.gpuAddress, uvs: (d.uv ?? d.p).gpuAddress,
                                   colors: (d.colors ?? d.p).gpuAddress, indices: d.i.gpuAddress,
                                   albedo: d.albedo.map(\.gpuResourceID) ?? blankID, model: d.u.model, normal: d.u.normal,
-                                  color: d.u.color, info: d.u.info, shade: shade, grip: grip, flags: [flags, 0, 0, 0]))
+                                  color: d.u.color, info: d.u.info, shade: shade, grip: grip, flags: [flags, surface?.1 ?? 0, 0, 0]))
             resources += [d.p, d.n, d.i]
             resources += [d.uv, d.colors].compactMap { $0 }
             if let t = d.albedo { resources.append(t) }
             if let t = d.normalMap { resources.append(t) }
-            bumps.append(d.normalMap.map(\.gpuResourceID) ?? blankID)
+            if let t = surface?.0 { resources.append(t) }
+            bumps += [d.normalMap.map(\.gpuResourceID) ?? blankID, surface?.0.gpuResourceID ?? blankID]
         }
         guard !primitives.isEmpty else { build.endEncoding(); throw RendererError.export("nothing to trace") }
         build.endEncoding()
@@ -226,9 +246,11 @@ public final class PathTracer {
               let holeBuffer = device.makeBuffer(bytes: holes, length: holes.count * 16),
               let bumpBuffer = device.makeBuffer(bytes: bumps, length: bumps.count * MemoryLayout<MTLResourceID>.stride),
               let accum = device.makeBuffer(length: w * h * 16), let stats = device.makeBuffer(length: w * h * 8),
+              let guide = device.makeBuffer(length: w * h * 32),
               let target = device.makeTexture(descriptor: t) else { throw RendererError.allocation }
         memset(accum.contents(), 0, accum.length)
         memset(stats.contents(), 0, stats.length)
+        memset(guide.contents(), 0, guide.length)
 
         let clamp = Self.fireflyClamp(exposure: input.exposure)
         let inverse = input.view.inverse
@@ -239,9 +261,9 @@ public final class PathTracer {
             sky: SIMD4(input.sky / .pi, input.skyFill != nil ? 1 : 0),
             env: [input.environment?.light.scale ?? 0, input.environment?.rotation ?? 0, envMap != nil ? 1 : 0, 0],
             size: [UInt32(w), UInt32(h), 0, probes != nil ? 1 : 0],
-            counts: [UInt32(source.count), UInt32(input.apertures.count / 3), UInt32(input.openWindows), 0])
+            counts: [UInt32(source.count), UInt32(input.apertures.count / 3), UInt32(input.openWindows), finish ? 1 : 0])
         job = Job(input: input, rect: rect, width: width, height: height, scene: scene, primitives: primitives, instances: instances,
-                  lights: lightBuffer, holes: holeBuffer, accum: accum, stats: stats, bumps: bumpBuffer,
+                  lights: lightBuffer, holes: holeBuffer, accum: accum, stats: stats, bumps: bumpBuffer, guide: guide,
                   probes: probes.flatMap { device.makeBuffer(bytes: $0, length: $0.count * MemoryLayout<PathProbe>.stride) },
                   resources: resources, env: envMap == nil ? blank : envMap!, uniforms: uniforms, target: target, ies: renderer.iesAtlas(source))
     }
@@ -267,6 +289,7 @@ public final class PathTracer {
         e.setTexture(j.env, index: 0)
         e.setTexture(j.ies, index: 6)
         e.setBuffer(j.bumps, offset: 0, index: 8)
+        e.setBuffer(j.guide, offset: 0, index: 9)
         e.useResources(j.resources, usage: .read)
         e.useResources(j.primitives, usage: .read)
         e.dispatchThreads(MTLSize(width: j.rect.w, height: rows, depth: 1),
@@ -314,12 +337,35 @@ public final class PathTracer {
 
     private func picture<T>(_ format: MTLPixelFormat) throws -> (pixels: [T], width: Int, height: Int) {
         guard let j = job, let cb = queue.makeCommandBuffer(), let e = cb.makeComputeCommandEncoder() else { throw RendererError.allocation }
-        e.setComputePipelineState(resolve)
-        e.setBuffer(j.accum, offset: 0, index: 0)
-        e.setBuffer(j.stats, offset: 0, index: 1)
+        let grid = MTLSize(width: j.rect.w, height: j.rect.h, depth: 1)
+        let group = MTLSize(width: resolve.threadExecutionWidth, height: 4, depth: 1)
+        if finish, j.samples >= 16 {
+            let bytes = j.rect.w * j.rect.h * 16
+            guard var a = device.makeBuffer(length: bytes, options: .storageModePrivate),
+                  var b = device.makeBuffer(length: bytes, options: .storageModePrivate) else { e.endEncoding(); throw RendererError.allocation }
+            var size = SIMD2<UInt32>(UInt32(j.rect.w), UInt32(j.rect.h))
+            e.setComputePipelineState(demodulate)
+            e.setBytes(&size, length: 8, index: 0)
+            for (i, buffer) in [j.accum, j.stats, j.guide, a].enumerated() { e.setBuffer(buffer, offset: 0, index: i + 1) }
+            e.dispatchThreads(grid, threadsPerThreadgroup: group)
+            e.setComputePipelineState(atrous)
+            for spacing in [Int32(1), 2, 4, 8] {
+                var s = spacing
+                e.setBytes(&size, length: 8, index: 0)
+                e.setBytes(&s, length: 4, index: 1)
+                for (i, buffer) in [j.accum, j.stats, j.guide, a, b].enumerated() { e.setBuffer(buffer, offset: 0, index: i + 2) }
+                e.dispatchThreads(grid, threadsPerThreadgroup: group)
+                swap(&a, &b)
+            }
+            e.setComputePipelineState(remodulate)
+            for (i, buffer) in [j.accum, j.stats, j.guide, a].enumerated() { e.setBuffer(buffer, offset: 0, index: i) }
+        } else {
+            e.setComputePipelineState(resolve)
+            e.setBuffer(j.accum, offset: 0, index: 0)
+            e.setBuffer(j.stats, offset: 0, index: 1)
+        }
         e.setTexture(j.target, index: 0)
-        e.dispatchThreads(MTLSize(width: j.rect.w, height: j.rect.h, depth: 1),
-                          threadsPerThreadgroup: MTLSize(width: resolve.threadExecutionWidth, height: 4, depth: 1))
+        e.dispatchThreads(grid, threadsPerThreadgroup: group)
         e.endEncoding()
         cb.commit()
         cb.waitUntilCompleted()

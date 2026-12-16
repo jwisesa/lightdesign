@@ -266,6 +266,7 @@ public enum Photometry {
                 rgb: SIMD3(Float(rgb.x), Float(rgb.y), Float(rgb.z)),
                 panelSizeM: r.panelSizeM, castsShadows: l.castsShadows)
             out.exponent = Float(r.exponent)
+            out.sourceM = sourceDiameterM(f, beamDeg: r.beamDeg)
             if let text = l.iesText, let ies = IESCache.profile(text, name: l.iesName ?? "IES") {
                 // the file's own shape and peak (MEASURED by whoever made it); an entered candela rescales the peak
                 out.ies = ies
@@ -275,6 +276,22 @@ public enum Photometry {
             }
             return out
         } + windowLights(s) + backdropLights(s)   // after the lights, so they take shadow slots last
+    }
+
+    /// Diameter of the opening a spot shines from: the reflector mouth or front lens. The fractions of the head's
+    /// front are ASSUMED; a COB running bare (beam 100 degrees or more) is its chip, ASSUMED 3 cm.
+    static func sourceDiameterM(_ f: FixtureSpec?, beamDeg: Double) -> Float {
+        guard let f else { return 0.10 }
+        let form = FormFactor(f)
+        if form == .cob, beamDeg >= 100 { return 0.03 }
+        let size = FixtureShape.size(f)
+        guard !size.assumed.contains("width"), !size.assumed.contains("height") else { return 0.10 }
+        let front = min(size.m.x, size.m.y)
+        return switch form {
+        case .bulb: front
+        case .cob: front * 0.65
+        default: front * 0.75
+        }
     }
 
     static func panelSize(_ f: FixtureSpec?, _ kind: FixtureKind) -> SIMD2<Float> {
