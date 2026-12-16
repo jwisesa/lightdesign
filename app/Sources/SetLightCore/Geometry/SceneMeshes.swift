@@ -111,8 +111,10 @@ public enum SceneMeshes {
             if let spec, spec.isBoom {
                 m = boomMesh(spec, head: top, yawDeg: l.yawDeg, arm: Float(l.boomArm(spec)))
             } else {
-                m = standMesh(l.stand, headHeightM: Double(max(top.y, 0.2)), spec: spec)
-                    .transformed(by: Prim.translation(V3(top.x, 0, top.z)))
+                let sp = FixtureShape.standPoint(fixture, tiltDeg: Float(l.tiltDeg))
+                let foot = top + right * sp.x + simd_cross(right, f) * sp.y + f * sp.z
+                m = standMesh(l.stand, headHeightM: Double(max(foot.y, 0.2)), spec: spec)
+                    .transformed(by: Prim.translation(V3(foot.x, 0, foot.z)))
             }
             add(m, .diffuse(albedo: V3(repeating: 0.2)), both, shadow: true)
         }
@@ -122,15 +124,19 @@ public enum SceneMeshes {
             case .body: .diffuse(albedo: V3(repeating: 0.04))
             case .metal: .diffuse(albedo: V3(repeating: 0.1))
             case .face: lens
+            case .accent: .diffuse(albedo: V3(0.30, 0.012, 0.012))
+            case .silver: .diffuse(albedo: V3(repeating: 0.45))
             }
             add(part.mesh.transformed(by: Prim.affine(x: right, y: simd_cross(right, f), z: f, origin: p)), mat, both, shadow: false)
         }
-        for part in FixtureShape.parts(fixture) {
+        for part in FixtureShape.parts(fixture, tiltDeg: Float(l.tiltDeg)) {
             let mat: Material = switch part.role {
             // black powder coat and dark metal (ASSUMED albedos)
             case .body: .diffuse(albedo: V3(repeating: 0.04))
             case .metal: .diffuse(albedo: V3(repeating: 0.1))
             case .face: lens
+            case .accent: .diffuse(albedo: V3(0.30, 0.012, 0.012))
+            case .silver: .diffuse(albedo: V3(repeating: 0.45))
             }
             add(part.mesh.transformed(by: place), mat, both, shadow: false)
         }

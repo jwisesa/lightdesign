@@ -75,7 +75,7 @@ struct ModelDetail {
 }
 
 public enum FixtureShape {
-    public enum Role: Sendable { case body, metal, face }
+    public enum Role: Sendable { case body, metal, face, accent, silver }
 
     /// `data/fixture_meshes`, set by Catalog.load. `<fixture id>.obj` there replaces the procedural head.
     nonisolated(unsafe) static var meshDir: URL?
@@ -130,7 +130,21 @@ public enum FixtureShape {
         return (m, zip(["width", "height", "depth"], v).filter { $0.1 == nil }.map(\.0))
     }
 
-    public static func parts(_ f: FixtureSpec?) -> [(mesh: Mesh, role: Role)] {
+    /// Where the stand enters the head, in the head frame. Generic shapes keep the stand at the origin.
+    static func standPoint(_ f: FixtureSpec?, tiltDeg: Float) -> V3 {
+        guard f?.id == "aputure-storm-400x" else { return .zero }
+        let p = level(tiltDeg) * SIMD4<Float>(0, -0.285, -0.130, 1)
+        return V3(p.x, p.y, p.z)
+    }
+
+    /// Keeps a yoke plumb while its head tilts: rotation about the 400x tilt axis, in the head frame.
+    static func level(_ tiltDeg: Float) -> simd_float4x4 {
+        let t = tiltDeg * .pi / 180, pivot = V3(0, 0, -0.072)
+        let y = V3(0, cos(t), sin(t)), z = V3(0, -sin(t), cos(t))
+        return Prim.affine(x: [1, 0, 0], y: y, z: z, origin: pivot - z * pivot.z)
+    }
+
+    public static func parts(_ f: FixtureSpec?, tiltDeg: Float = 0) -> [(mesh: Mesh, role: Role)] {
         if let f, let url = meshDir?.appending(path: "\(f.id).obj"), let text = try? String(contentsOf: url, encoding: .utf8) {
             let parts = meshParts(text)
             if !parts.isEmpty { return parts }
@@ -188,6 +202,53 @@ public enum FixtureShape {
             let bs = V3(Float(b.x), Float(b.y), Float(b.z)) / 1000, at = V3(0, -h / 2 - bs.y / 2 - 0.03, -d / 2 - bs.z / 2 - 0.02)
             box(bs, at, .body)
             rod([0, -h / 2 + 0.02, -d * 0.3], [0, at.y + bs.y / 2, at.z], 0.006, .metal)
+        }
+        if f?.id == "aputure-storm-400x" { storm400x(); return out }
+        /// STORM 400x. Overall size from the datasheet; every proportion ASSUMED, read off Aputure's side and rear product photos.
+        func storm400x() {
+            func bar(_ x: Float, _ a: SIMD2<Float>, _ b: SIMD2<Float>, width: Float, _ r: Role) {   // flat bar in a YZ plane, a and b are (z, y)
+                let v = b - a, L = simd_length(v), dir = V3(0, v.y, v.x) / L
+                add(Prim.box(size: [0.012, width, L + width * 0.6])
+                    .transformed(by: Prim.affine(x: [1, 0, 0], y: simd_cross(dir, [1, 0, 0]), z: dir, origin: [x, (a.y + b.y) / 2, (a.x + b.x) / 2])), r)
+            }
+            box([0.172, 0.150, 0.180], [0, 0, -0.094], .body)                       // housing
+            box([0.176, 0.026, 0.198], [0, 0.084, -0.101], .body)                   // top hood / handle
+            for i in 0..<9 {                                                        // side fins
+                let y = -0.062 + Float(i) * 0.011
+                for side: Float in [-1, 1] { box([0.006, 0.004, 0.158], [side * 0.088, y, -0.092], .metal) }
+            }
+            box([0.168, 0.150, 0.022], [0, 0.004, -0.194], .accent)                 // red rear cover
+            box([0.110, 0.040, 0.003], [0, 0.048, -0.206], .body)                   // rating label
+            rod([0, -0.028, -0.200], [0, -0.028, -0.220], 0.019, .silver)           // head cable socket
+            rod([0, -0.028, -0.218], [0, -0.028, -0.224], 0.021, .accent)
+            rod([0, 0, -0.004], [0, 0, 0.012], 0.080, .body)                        // mount base
+            cone(0.090, 0.004, 0.090, 0.022, .silver)                               // ProLock ring
+            disc(0.090, 0.008, .silver)
+            for a in [Float.pi / 2, -.pi / 6, -.pi * 5 / 6] {                       // ring lugs
+                rod([cos(a) * 0.088, sin(a) * 0.088, 0.013], [cos(a) * 0.102, sin(a) * 0.102, 0.013], 0.009, .silver)
+            }
+            rod([0, 0, 0.012], [0, 0, 0.058], 0.052, .body)                         // reflector neck
+            cone(0.052, 0.050, 0.063, 0.085, .body)                                 // Hyper reflector: short flare,
+            cone(0.063, 0.085, 0.090, 0.212, .body)                                 // then the long bell
+            cone(0.091, 0.206, 0.091, 0.212, .silver)                               // front rim
+            disc(0.046, 0.060, .face)
+            let pz: Float = -0.072, ax: Float = 0.108
+            for side: Float in [-1, 1] {
+                rod([side * 0.086, 0, pz], [side * 0.105, 0, pz], 0.041, .body)     // tilt disc
+                rod([side * 0.105, 0, pz], [side * 0.114, 0, pz], 0.031, .accent)   // red cap
+            }
+            let yokeStart = out.count
+            for side: Float in [-1, 1] {
+                bar(side * (ax + 0.010), [pz, -0.030], [-0.128, -0.090], width: 0.030, .body)
+                bar(side * (ax + 0.010), [-0.128, -0.090], [-0.138, -0.205], width: 0.030, .body)
+            }
+            box([0.228, 0.014, 0.038], [0, -0.212, -0.138], .body)                  // yoke crossbar
+            box([0.074, 0.032, 0.058], [0, -0.226, -0.130], .body)                  // pin block
+            rod([0, -0.242, -0.130], [0, -0.310, -0.130], 0.014, .silver)           // junior pin
+            box([0.030, 0.020, 0.008], [0.026, -0.272, -0.130], .body)              // pin lock
+            rod([0.114, 0, pz], [0.134, 0, pz], 0.013, .body)                       // brake handle
+            bar(0.134, [pz, 0.006], [pz, -0.098], width: 0.016, .body)
+            for i in yokeStart..<out.count { out[i].mesh = out[i].mesh.transformed(by: level(tiltDeg)) }
         }
         switch form {
         case .cob:
