@@ -34,9 +34,19 @@ public enum Equipment {
             }
             switch one.camera.supportKind {
             case .tripod: add("Camera support", "Tripod with fluid head", basis: "ASSUMED", note: String(format: "lens at %.2f m", one.camera.position.y))
-            case .dolly:
+            case .westernDolly: add("Camera support", "Western dolly with column and head", basis: "ASSUMED")
+            case .skater: add("Camera support", "Skater dolly with head", basis: "ASSUMED")
+            case .danaDolly: add("Camera support", "Dana dolly with 8 ft pipe, two stands and head", basis: "ASSUMED")
+            case .motorSlider: add("Camera support", "Motorized slider with controller and head", basis: "ASSUMED")
+            case .dolly, .fisher10, .peeWee, .motorDolly:
                 let shape = c.cameraShape(one.camera)
-                add("Camera support", "Doorway dolly with column and head", basis: "ASSUMED",
+                let name = switch one.camera.supportKind {
+                case .fisher10: "J.L. Fisher 10 dolly with head"
+                case .peeWee: "Chapman Super PeeWee III+ dolly with head"
+                case .motorDolly: "Motorized dolly with controller, column and head"
+                default: "Doorway dolly with column and head"
+                }
+                add("Camera support", name, basis: "ASSUMED",
                     note: String(format: "lens at %.2f m%@", one.camera.position.y, CameraShapes.mount(one.camera, shape).y < 0.42 ? ", too low for the dolly" : ""))
                 add("Camera support", "Dolly track 8 ft", Int((CameraShapes.track(one, shape).length / 2.438 - 0.01).rounded(.up)), basis: "ASSUMED")
             case .handheld: add("Camera support", "Shoulder rig with handgrips", basis: "ASSUMED")

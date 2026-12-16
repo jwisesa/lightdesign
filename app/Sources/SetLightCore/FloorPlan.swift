@@ -294,7 +294,7 @@ public struct FloorPlan: Sendable {
             let lensAt = SIMD3(p.x + f.x * 9 * m, 0, p.z + f.z * 9 * m)
             var support: [PlanPrimitive] = []
             switch rig.supportKind {
-            case .slider:
+            case .slider, .motorSlider, .danaDolly:
                 let d = ViewMath.forward(yawDeg: rig.yawDeg + 90, tiltDeg: 0)
                 support = [line([at(p.x - d.x * 0.6, p.z - d.z * 0.6), at(p.x + d.x * 0.6, p.z + d.z * 0.6)], 0.35, 1.5)]
             case .tripod, .hiHat, .jib:   // leg tips as in the 3D model
@@ -303,7 +303,7 @@ public struct FloorPlan: Sendable {
                     let d = ViewMath.forward(yawDeg: rig.yawDeg + a, tiltDeg: 0)
                     return line([at(p), at(p.x + d.x * reach, p.z + d.z * reach)], 0.2, 1)
                 }
-            case .dolly:
+            case .dolly, .fisher10, .peeWee, .motorDolly:
                 let t = CameraShapes.track(doc, c.cameraShape(rig))
                 let along = SIMD3<Double>(t.axis), side = SIMD3(along.z, 0, -along.x), mid = SIMD3<Double>(t.centre)
                 let half = Double(t.length) / 2
@@ -315,7 +315,7 @@ public struct FloorPlan: Sendable {
                     let a = mid + along * z - side * 0.35, b = mid + along * z + side * 0.35
                     return line([at(a), at(b)], 0.55, 0.75)
                 }
-            case .handheld, .gimbal, .steadicam:
+            case .handheld, .gimbal, .steadicam, .westernDolly, .skater:
                 let d = ViewMath.forward(yawDeg: rig.yawDeg, tiltDeg: 0)
                 support = [.circle(at(p.x - d.x * 0.45, p.z - d.z * 0.45), radius: 0.22 * k, stroke: 0.4, fill: nil, width: 0.75)]
             case nil: break

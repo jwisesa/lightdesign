@@ -30,7 +30,7 @@ public enum ShotList {
                 one.selectCamera(i)
                 let r = one.camera, limit = one.depthOfField(c), keys = one.cameraKeys
                 var support = r.supportKind?.label ?? "Not set"
-                if r.supportKind == .dolly { support += String(format: " (track %.1f m)", CameraShapes.track(one, c.cameraShape(r)).length) }
+                if r.supportKind?.usesTrack == true { support += String(format: " (track %.1f m)", CameraShapes.track(one, c.cameraShape(r)).length) }
                 let move = keys.count > 1 ? String(format: "%d keys over %.1f s", keys.count, (keys.last?.t ?? 0) - (keys.first?.t ?? 0)) : "Static"
                 return Entry(
                     shot: s, camera: i, name: doc.shotName(s), cam: SceneDocument.cameraLetter(i),

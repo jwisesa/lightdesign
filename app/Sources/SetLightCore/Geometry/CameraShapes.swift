@@ -37,13 +37,20 @@ public struct CameraShape: Decodable, Hashable, Sendable {
 }
 
 public enum CameraSupport: String, CaseIterable, Sendable {
-    case tripod, hiHat, slider, dolly, jib, gimbal, steadicam, handheld
+    case tripod, hiHat, slider, motorSlider, dolly, fisher10, peeWee, motorDolly, danaDolly, westernDolly, skater, jib, gimbal, steadicam, handheld
     public var label: String {
         switch self {
         case .tripod: "Tripod"
         case .hiHat: "Hi-hat"
         case .slider: "Slider"
-        case .dolly: "Dolly + track"
+        case .dolly: "Doorway dolly + track"
+        case .fisher10: "Fisher 10 (lift) + track"
+        case .peeWee: "Super PeeWee III+ (lift) + track"
+        case .motorDolly: "Motorized dolly + track"
+        case .danaDolly: "Dana dolly"
+        case .westernDolly: "Western dolly"
+        case .skater: "Skater dolly"
+        case .motorSlider: "Motorized slider"
         case .jib: "Jib arm"
         case .gimbal: "Gimbal"
         case .steadicam: "Steadicam"
@@ -57,7 +64,13 @@ public enum CameraSupport: String, CaseIterable, Sendable {
         case .tripod: 0.6...2.0
         case .hiHat: 0.15...0.6
         case .slider: 0.2...1.9
-        case .dolly: 0.6...1.9
+        case .dolly, .motorDolly, .westernDolly: 0.6...1.9
+        // published camera mount range (0.35-1.59 m, 0.75-1.51 m) plus head and camera to the lens, 0.25 m ASSUMED
+        case .fisher10: 0.6...1.84
+        case .peeWee: 1.0...1.76
+        case .danaDolly: 0.3...2.0
+        case .skater: 0.1...0.6
+        case .motorSlider: 0.2...1.9
         case .jib: 0.3...3.0
         case .gimbal: 0.4...2.1
         case .steadicam: 0.6...2.0
@@ -69,11 +82,33 @@ public enum CameraSupport: String, CaseIterable, Sendable {
     public var travelM: Double? {
         switch self {
         case .tripod, .hiHat: 0.05
-        case .slider: 1.0
+        case .slider, .motorSlider: 1.0
+        case .danaDolly: 2.2   // on 8 ft pipe, less the carriage (ASSUMED)
         case .jib: 3.0
-        case .dolly, .gimbal, .steadicam, .handheld: nil
+        case .dolly, .fisher10, .peeWee, .motorDolly, .westernDolly, .skater, .gimbal, .steadicam, .handheld: nil
         }
     }
+
+    /// How far the rig can raise or lower the lens during a take, m. nil: not limited by the rig.
+    public var riseM: Double? {
+        switch self {
+        case .fisher10: 1.19   // beam travel, spec sheet as listed by rental houses
+        case .peeWee: 0.77     // boom travel, chapman-leonard.com, 90 degree position
+        case .dolly, .motorDolly, .danaDolly, .westernDolly, .skater, .slider, .motorSlider: 0.05
+        case .tripod, .hiHat, .jib, .gimbal, .steadicam, .handheld: nil
+        }
+    }
+
+    /// Top speed of the motor, m/s. ASSUMED typical: no maker's figure was found.
+    public var maxSpeedMS: Double? {
+        switch self {
+        case .motorSlider: 0.5
+        case .motorDolly: 1.5
+        default: nil
+        }
+    }
+
+    public var usesTrack: Bool { [.dolly, .fisher10, .peeWee, .motorDolly].contains(self) }
 
     /// What a grip would object to before the take. nil when the shot is within the rig's range.
     public func warning(_ doc: SceneDocument) -> String? {
@@ -81,6 +116,17 @@ public enum CameraSupport: String, CaseIterable, Sendable {
         let r = lensHeightM
         if let y = keys.map(\.y).first(where: { !r.contains($0) }) {
             return String(format: "Lens at %.2f m. %@ works at about %.2f to %.2f m.", y, label, r.lowerBound, r.upperBound)
+        }
+        let ys = keys.map(\.y), rise = ys.max()! - ys.min()!
+        if let most = riseM, rise > most {
+            return most < 0.1 ? String(format: "The lens changes height by %.2f m, but a %@ cannot go up or down during the take.", rise, label)
+                : String(format: "The lens rises %.2f m. %@ lifts about %.2f m.", rise, label, most)
+        }
+        let moves = doc.animation?.camera ?? []
+        if let top = maxSpeedMS, let v = zip(moves, moves.dropFirst()).map({ a, b in
+            simd_distance(a.position, b.position) / max(b.t - a.t, 0.001) * (a.ease == .smooth ? 1.5 : 1)   // a smooth ease peaks at 1.5x the average
+        }).max(), v > top {
+            return String(format: "The move peaks at about %.1f m/s. %@ does about %.1f m/s (ASSUMED). Give it more time.", v, label, top)
         }
         guard let limit = travelM else { return nil }
         let far = keys.flatMap { a in keys.map { simd_distance(a, $0) } }.max() ?? 0
@@ -221,11 +267,16 @@ enum CameraShapes {
             var parts = [legs(at: V3(apex.x, plate, apex.z), spread: 1.4)]
             if apex.y > plate + 0.02 { parts.append(box(V3(0.3, apex.y - plate, 0.3), V3(apex.x, (apex.y + plate) / 2, apex.z))) }
             return [(.merged(head), 0.1), (.merged(parts), 0.25)]
-        case .slider:
-            let y = max(0.03, apex.y - 0.03), c = V3(apex.x, y, apex.z)
-            var rails: [Mesh] = [-1, 1].map { rod(c - right * 0.6 + fwd * ($0 * 0.05), c + right * 0.6 + fwd * ($0 * 0.05), 0.012) }
+        case .slider, .motorSlider, .danaDolly:
+            let y = max(0.03, apex.y - 0.03), c = V3(apex.x, y, apex.z), half: Float = kind == .danaDolly ? 1.22 : 0.6
+            let gauge: Float = kind == .danaDolly ? 0.15 : 0.05
+            var rails: [Mesh] = [-1, 1].map { rod(c - right * half + fwd * ($0 * gauge), c + right * half + fwd * ($0 * gauge), kind == .danaDolly ? 0.021 : 0.012) }
+            if kind == .motorSlider {
+                let m = c + right * (half + 0.07)
+                rails += [rod(m - fwd * 0.05, m + fwd * 0.05, 0.04)]
+            }
             for end: Float in [-1, 1] {
-                let e = c + right * (end * 0.6)
+                let e = c + right * (end * half)
                 rails += [rod(e - fwd * 0.07, e + fwd * 0.07, 0.02), rod(V3(e.x, 0, e.z), e, 0.016)]
             }
             return [(.merged(head), 0.1), (.merged(rails), 0.2)]
@@ -249,7 +300,45 @@ enum CameraShapes {
             let parts: [Mesh] = [rod(top, foot, 0.016), box(V3(0.18, 0.1, 0.12), foot),
                                  rod(vest, vest - fwd * 0.2 + right * 0.12, 0.022), rod(vest - fwd * 0.2 + right * 0.12, vest - fwd * 0.38, 0.022)]
             return [(.merged(parts), 0.08), (operatorMesh(back: 0.48), 0.12)]
-        case .dolly:
+        case .westernDolly, .skater:
+            let western = kind == .westernDolly
+            let r: Float = western ? 0.13 : 0.035, deck = min(apex.y, western ? 0.33 : 0.1)
+            let w: Float = western ? 0.7 : 0.3, d: Float = western ? 1.1 : 0.35
+            let under = V3(top.x, 0, top.z)
+            var parts: [Mesh] = [Prim.box(size: V3(w, 0.04, d)).transformed(by: Prim.affine(x: right, y: V3(0, 1, 0), z: fwd, origin: under + V3(0, deck - 0.02, 0)))]
+            for x: Float in [-1, 1] {
+                for z: Float in [-1, 1] {
+                    let hub = under + right * (x * w / 2) + fwd * (z * (d / 2 - r)) + V3(0, r, 0)
+                    parts.append(rod(hub, hub + right * (x * (western ? 0.08 : 0.03)), r))
+                }
+            }
+            var column = head
+            if apex.y > deck + 0.02 { column.append(rod(V3(top.x, deck, top.z), apex, western ? 0.05 : 0.025)) }
+            return [(.merged(parts), 0.12), (.merged(column), 0.15)]
+        case .fisher10, .peeWee:
+            let t = track(doc, shape)
+            let side = V3(t.axis.z, 0, -t.axis.x)
+            func place(_ at: V3) -> simd_float4x4 { Prim.affine(x: side, y: V3(0, 1, 0), z: t.axis, origin: at) }
+            let rails = SceneMeshes.gearMesh(kind: .track, size: V3(0.7, 0.08, t.length)).transformed(by: place(t.centre))
+            let under = V3(top.x, 0, top.z)
+            let big = kind == .fisher10
+            let length: Float = big ? 1.41 : 1.0, width: Float = big ? 0.67 : 0.52   // Fisher: published; PeeWee ASSUMED
+            let onTrack = t.centre + t.axis * simd_dot(under - t.centre, t.axis)
+            let seat = onTrack - t.axis * (length * 0.35)
+            let deck: Float = min(apex.y, big ? 0.55 : 0.48)
+            var chassis: [Mesh] = [box(V3(width, deck - 0.14, length), V3(0, (deck + 0.14) / 2, 0)).transformed(by: place(seat))]
+            for x: Float in [-1, 1] {
+                for z: Float in [-1, 1] {
+                    let hub = seat + side * (x * 0.31) + t.axis * (z * length * 0.38) + V3(0, 0.17, 0)
+                    chassis.append(rod(hub, hub + side * (x * 0.07), 0.09))
+                }
+            }
+            let pivot = seat - t.axis * (length * 0.3) + V3(0, deck, 0)
+            var arm = head
+            arm += [rod(pivot, apex, big ? 0.07 : 0.055),
+                    rod(seat - t.axis * (length / 2) + V3(0, deck, 0), seat - t.axis * (length / 2 + 0.05) + V3(0, min(deck + 0.45, apex.y + 0.1), 0), 0.02)]   // push bar
+            return [(rails, 0.2), (.merged(chassis), big ? 0.12 : 0.08), (.merged(arm), 0.15)]
+        case .dolly, .motorDolly:
             let t = track(doc, shape)
             let side = V3(t.axis.z, 0, -t.axis.x)
             func place(_ at: V3) -> simd_float4x4 { Prim.affine(x: side, y: V3(0, 1, 0), z: t.axis, origin: at) }
@@ -258,6 +347,7 @@ enum CameraShapes {
             let seat = t.centre + t.axis * simd_dot(under - t.centre, t.axis)
             let platform = SceneMeshes.gearMesh(kind: .dolly, size: V3(0.76, 0.25, 1.22)).transformed(by: place(seat + V3(0, 0.08, 0)))
             var column = head
+            if kind == .motorDolly { column.append(box(V3(0.28, 0.16, 0.22), V3(0, 0.41, -0.45)).transformed(by: place(seat))) }
             if apex.y > 0.33 { column.append(rod(V3(seat.x, 0.33, seat.z), apex, 0.05)) }
             return [(rails, 0.2), (platform, 0.1), (.merged(column), 0.15)]
         case .handheld:
