@@ -578,7 +578,7 @@ private struct CameraSections: View {
                                selected: model.document.camera.lensId,
                                items: { model.catalog.lenses.map {
                                    DropItem(id: $0.id, group: $0.brand, name: $0.name,
-                                            detail: "\($0.squeeze == 1 ? "" : "\($0.squeeze.formatted())x · ")\($0.imageCircleMm.map { "\(num($0, 1)) mm" } ?? "circle unknown")")
+                                            detail: "\($0.squeeze == 1 ? "" : "\($0.squeeze.formatted())x · ")\($0.fStopsOnly ? "f-stops · " : "")\($0.imageCircleMm.map { "\(num($0, 1)) mm" } ?? "circle unknown")")
                                } }, choose: model.setLens)
             }
             if let lens = model.lens {
@@ -590,7 +590,14 @@ private struct CameraSections: View {
                 if lens.focalsAssumed { assumed("Focal lengths ASSUMED: generic set") }
                 if lens.tStopAssumed { assumed("Some or all T-stops of this series ASSUMED") }
                 if showSources, let status = lens.dataStatus { Text("Lens data: \(status)").font(.caption).foregroundStyle(.secondary) }
-                LabeledContent("Squeeze", value: "\(lens.squeeze.formatted())x")
+                if lens.fStopsOnly {
+                    Text("f-stops, not T-stops: transmission not published").foregroundStyle(Theme.assumed)
+                }
+                LabeledContent("Squeeze", value: lens.squeezeUnknown ? "unknown, shown as 1x" : "\(lens.squeeze.formatted())x")
+                    .foregroundStyle(lens.squeezeUnknown ? Theme.assumed : .primary)
+                LabeledContent("Mount", value: lens.mount ?? "unknown")
+                LabeledContent("Close focus", value: lens.closeFocus(atMm: model.document.camera.focalMm).map { "\(num($0)) m" } ?? "unknown")
+                    .help("Measured from: \(lens.closeFrom ?? "not stated by the source")")
                 LabeledContent("Image circle", value: lens.imageCircleMm.map { "\(num($0, 1)) mm" } ?? "unknown")
                     .help(lens.note ?? "")
                 if let warning = model.catalog.coverageWarning(model.document.camera) {
@@ -598,7 +605,7 @@ private struct CameraSections: View {
                 }
                 SourceLink(url: lens.sourceUrl)
             }
-            ValuePicker(title: "T-stop", value: rig.tStop, values: stopChoices) { "T\($0.formatted())" }
+            ValuePicker(title: model.lens?.fStopsOnly == true ? "f-stop" : "T-stop", value: rig.tStop, values: stopChoices) { "\(model.lens?.fStopsOnly == true ? "f/" : "T")\($0.formatted())" }
             focusSlider
             focusButtons
         }
@@ -717,7 +724,7 @@ private struct CameraSections: View {
     }
 
     private var focusSlider: some View {
-        let near = max(model.lens?.closeFocusM ?? 0.3, 0.05), far = 30.0
+        let near = max(model.lens?.closeFocus(atMm: model.document.camera.focalMm) ?? 0.3, 0.05), far = 30.0
         let position = Binding(
             get: { log(min(max(model.document.camera.focusM, near), far)) },
             set: { model.document.camera.focusM = (exp($0) * 100).rounded() / 100 })
@@ -749,7 +756,7 @@ private struct CameraBodySection: View {
                 SearchDropDown(title: body.map { "\($0.brand) \($0.model)" } ?? "Choose…", prompt: "Search \(model.catalog.cameras.count) cameras",
                                selected: camera.bodyId,
                                items: { model.catalog.cameras.map {
-                                   DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: "\($0.modes.count) modes")
+                                   DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: "\($0.mount.map { "\($0) · " } ?? "")\($0.modes.count) mode\($0.modes.count == 1 ? "" : "s")")
                                } }, choose: model.setBody)
             }
             if let body {
@@ -758,9 +765,26 @@ private struct CameraBodySection: View {
                 }
                 let s = model.catalog.sensor(camera)
                 LabeledContent("Sensor") { Text("\(num(s.widthMm)) × \(num(s.heightMm)) mm").monospacedDigit() }
+                if s.sizeAssumed == true {
+                    Text("Sensor area ASSUMED: derived or unverified in the source").font(.caption).foregroundStyle(Theme.assumed)
+                }
                 if let w = s.pxW, let h = s.pxH {
                     LabeledContent("Resolution") { Text("\(w) × \(h)").monospacedDigit() }
                 }
+                LabeledContent("Max frame rate") {
+                    Text(s.maxFps.map { "\($0.formatted()) fps\(s.maxFpsAssumed == true ? " ASSUMED" : "")" } ?? "unknown")
+                        .foregroundStyle(s.maxFpsAssumed == true || camera.fps > s.maxFps ?? .infinity ? Theme.assumed : .primary)
+                }
+                .help("Highest rate any codec records in this mode; the scene runs at \(camera.fps.formatted()) fps")
+                LabeledContent("Mount", value: body.mount ?? "unknown")
+                LabeledContent("Base ISO", value: body.baseIso.map { $0.map { num($0, 0) }.joined(separator: " / ") } ?? "unknown")
+                LabeledContent("Dynamic range", value: body.dynamicRangeStops.map { "\($0.formatted()) stops" } ?? "unknown")
+                    .help("As published; makers measure it differently")
+                LabeledContent("Log curve", value: body.logCurve ?? "unknown")
+                if body.infoConfidence == "third_party" {
+                    Text("Mount, ISO, range and curve from a third-party page").font(.caption).foregroundStyle(.secondary)
+                }
+                SourceLink(url: body.infoUrl)
                 if s.flagged == true {
                     LabeledContent("Database flag", value: "d")
                         .help("This mode carries the database's d flag, which is not explained there. Check the source.")

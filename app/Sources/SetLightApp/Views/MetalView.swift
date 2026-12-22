@@ -23,6 +23,8 @@ final class ViewportView: MTKView, MTKViewDelegate {
     /// Pointer moving with no button down; nil when it leaves.
     var onHover: ((CGPoint?) -> Void)?
     private var last = CGPoint.zero
+    /// The button that owns the gesture. Others are ignored until it is up, so every onDown gets its onUp.
+    private var pressed: Int?
     private lazy var queue = device?.makeCommandQueue()
 
     override var acceptsFirstResponder: Bool { true }
@@ -49,27 +51,47 @@ final class ViewportView: MTKView, MTKViewDelegate {
         return CGPoint(x: p.x, y: isFlipped ? p.y : bounds.height - p.y)
     }
     private func down(_ event: NSEvent, _ button: Int) {
+        if pressed == button { finish() }   // its mouse-up never arrived
+        guard pressed == nil else { return }
+        pressed = button
         window?.makeFirstResponder(self)
         last = point(event)
         onDown?(last, button, event.modifierFlags)
     }
-    private func dragged(_ event: NSEvent) {
+    private func dragged(_ event: NSEvent, _ button: Int) {
+        guard pressed == button else { return }
         let p = point(event)
         onDrag?(CGSize(width: p.x - last.x, height: p.y - last.y), p, event.modifierFlags)
         last = p
     }
-    private func up(_ event: NSEvent) {
+    private func up(_ event: NSEvent, _ button: Int) {
+        guard pressed == button else { return }
+        pressed = nil
         if let menu = onUp?(point(event)) { NSMenu.popUpContextMenu(menu, with: event, for: self) }
+    }
+    private func finish() {
+        guard pressed != nil else { return }
+        pressed = nil
+        _ = onUp?(last)
+    }
+    /// Hidden or removed mid-drag: end the gesture. Deferred, as this can happen during a SwiftUI view update.
+    override func viewDidHide() {
+        super.viewDidHide()
+        if pressed != nil { Task { finish() } }
+    }
+    override func viewWillMove(toWindow window: NSWindow?) {
+        super.viewWillMove(toWindow: window)
+        if window == nil, pressed != nil { Task { finish() } }
     }
     override func mouseDown(with event: NSEvent) { down(event, 0) }
     override func rightMouseDown(with event: NSEvent) { down(event, 1) }
     override func otherMouseDown(with event: NSEvent) { down(event, 2) }
-    override func mouseDragged(with event: NSEvent) { dragged(event) }
-    override func rightMouseDragged(with event: NSEvent) { dragged(event) }
-    override func otherMouseDragged(with event: NSEvent) { dragged(event) }
-    override func mouseUp(with event: NSEvent) { up(event) }
-    override func rightMouseUp(with event: NSEvent) { up(event) }
-    override func otherMouseUp(with event: NSEvent) { up(event) }
+    override func mouseDragged(with event: NSEvent) { dragged(event, 0) }
+    override func rightMouseDragged(with event: NSEvent) { dragged(event, 1) }
+    override func otherMouseDragged(with event: NSEvent) { dragged(event, 2) }
+    override func mouseUp(with event: NSEvent) { up(event, 0) }
+    override func rightMouseUp(with event: NSEvent) { up(event, 1) }
+    override func otherMouseUp(with event: NSEvent) { up(event, 2) }
     override func scrollWheel(with event: NSEvent) {
         guard let onScroll else { return super.scrollWheel(with: event) }
         guard event.momentumPhase.isEmpty else { return }   // no drift after the fingers lift

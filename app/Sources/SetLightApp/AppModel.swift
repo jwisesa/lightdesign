@@ -105,7 +105,7 @@ final class AppModel {
 
     init(arguments: [String]) {
         let dir = Self.findDataDir(arguments: arguments)
-        var catalog = dir.map { Catalog.load(dataDir: $0) } ?? Catalog()
+        var catalog = dir.map { Catalog.loadExtended(dataDir: $0) } ?? Catalog()
         do { catalog.locations += try UserLocations.load() }
         catch { errorMessage = "Saved locations are unreadable (\(UserLocations.url.path)): \(error.localizedDescription)" }
         self.catalog = catalog
@@ -177,6 +177,8 @@ final class AppModel {
     private func replace(with scene: SceneDocument, url: URL?) {
         pause()
         playhead = 0
+        (press, monitorDrag, activeHandle) = (nil, nil, nil)   // a drag in progress was of the old scene
+        editGesture(false)
         restoring = true
         document = scene
         restoring = false
@@ -202,6 +204,8 @@ final class AppModel {
             replace(with: scene, url: url)
             if !catalog.cameras.isEmpty, catalog.body(scene.camera) == nil {
                 errorMessage = "Camera '\(scene.camera.bodyId)' is not in the camera database. The view uses another sensor until you choose a camera."
+            } else if !catalog.lenses.isEmpty, catalog.lens(scene.camera) == nil {
+                errorMessage = "Lens '\(scene.camera.lensId)' is not in the lens database. The view shows \(num(scene.camera.focalMm, 0)) mm without squeeze until you choose a lens."
             }
         } catch {
             errorMessage = "Could not open \(url.lastPathComponent): \(error.localizedDescription)"
@@ -785,7 +789,7 @@ final class AppModel {
         let cast = selection ?? .character
         Task {
             let result = await Task.detached { () -> Result<Catalog, any Error> in
-                Result { try spec.bake(dataDir: dataDir); return Catalog.load(dataDir: dataDir) }
+                Result { try spec.bake(dataDir: dataDir); return Catalog.loadExtended(dataDir: dataDir) }
             }.value
             building = false
             switch result {
@@ -879,10 +883,14 @@ final class AppModel {
 
     func setBody(_ id: String) {
         guard let body = catalog.cameras.first(where: { $0.id == id }) else { return }
-        document.camera.bodyId = id
-        if !body.modes.contains(where: { $0.name == document.camera.sensorMode }) {
-            document.camera.sensorMode = body.modes.first?.name ?? ""
+        var camera = document.camera
+        // an ISO still at the old body's default moves to the new one's; 800 stands in for an unknown base ISO, ASSUMED
+        if camera.iso == self.body?.baseIso?.first ?? 800 { camera.iso = body.baseIso?.first ?? 800 }
+        camera.bodyId = id
+        if !body.modes.contains(where: { $0.name == camera.sensorMode }) {
+            camera.sensorMode = body.modes.first?.name ?? ""
         }
+        document.camera = camera
     }
 
     func setLens(_ id: String) {
@@ -893,6 +901,7 @@ final class AppModel {
             camera.focalMm = lens.focalsMm.min { abs($0 - camera.focalMm) < abs($1 - camera.focalMm) } ?? camera.focalMm
         }
         camera.tStop = max(camera.tStop, lens.widest(atMm: camera.focalMm))
+        camera.focusM = max(camera.focusM, lens.closeFocus(atMm: camera.focalMm) ?? 0)
         document.camera = camera
     }
 

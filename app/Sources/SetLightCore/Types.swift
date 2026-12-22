@@ -65,6 +65,9 @@ public struct SensorMode: Codable, Hashable, Sendable {
     public var pxW: Int?; public var pxH: Int?
     public var sourceUrl: String?
     public var flagged: Bool?          // the database's "d" flag; its meaning is not documented there
+    public var sizeAssumed: Bool?      // the source marks the sensor area as derived or unverified
+    public var maxFps: Double?         // highest rate any codec records in this mode; nil = not known
+    public var maxFpsAssumed: Bool?
 
     public init(name: String, widthMm: Double, heightMm: Double, pxW: Int? = nil, pxH: Int? = nil, sourceUrl: String? = nil, flagged: Bool? = nil) {
         self.name = name
@@ -81,7 +84,9 @@ public struct CameraBody: Hashable, Sendable, Identifiable {
     public var id: String; public var brand: String; public var model: String
     public var modes: [SensorMode]          // usable modes only (both sensor dimensions present)
     public var unusableModes: [String]      // dropped mode names; Catalog.load reports each as a CatalogIssue
-    public var baseIso: [Double]?           // not in the current database
+    public var baseIso: [Double]?           // nil = no source read
+    public var mount: String?, dynamicRangeStops: Double?, logCurve: String?   // information only; nil = not known
+    public var infoUrl: String?, infoConfidence: String?                       // where those four come from
 
     public init(id: String, brand: String, model: String, modes: [SensorMode], unusableModes: [String] = [], baseIso: [Double]? = nil) {
         self.id = id
@@ -103,7 +108,20 @@ public struct LensSeries: Hashable, Sendable, Identifiable {
     public var focalsAssumed = false, tStopAssumed = false
     public var stopsByFocal: [Double: Double] = [:]       // widest T per focal length; empty = `tStop` for all
     public var dataStatus: String?                        // how far the focal and T-stop list was checked
-    public func widest(atMm focal: Double) -> Double { stopsByFocal[focal] ?? tStop }
+    public func widest(atMm focal: Double) -> Double {
+        stopsByFocal[focal] ?? zooms.filter { $0.range.contains(focal) }.compactMap(\.tStop).min() ?? tStop
+    }
+    public struct Zoom: Hashable, Sendable { public var range: ClosedRange<Double>; public var tStop, closeM: Double? }
+    public var zooms: [Zoom] = []
+    public var closeByFocal: [Double: Double] = [:]
+    public var closeFrom: String?                         // what the close focus is measured from; nil = not stated
+    public var mount: String?                             // information only
+    public var fStopsOnly = false                         // the maker publishes f-stops: `tStop` holds those, transmission unknown
+    public var squeezeUnknown = false                     // anamorphic without a published squeeze, shown as 1x
+    /// nil = not known.
+    public func closeFocus(atMm focal: Double) -> Double? {
+        closeByFocal[focal] ?? zooms.filter { $0.range.contains(focal) }.compactMap(\.closeM).min() ?? closeFocusM
+    }
     public var apertureBlades: Int?                       // nil = round
     public var bladeRotationDeg: Double?
     public var character = LensCharacter.generic          // data/lens_character.json; the generic default is ASSUMED and flagged

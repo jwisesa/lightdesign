@@ -15,3 +15,5 @@ data/characters_extra/
 data/ies_samples/
 data/fixture_meshes/
 data/people_scans/
+# lens sets read from rental-house and other third-party compilations: this Mac only
+data/local/

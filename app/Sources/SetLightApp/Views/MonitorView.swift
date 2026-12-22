@@ -246,7 +246,7 @@ struct CameraReadout: View {
                     item("Sky", num(sky, 0), "lx", color: Theme.assumed, help: "ASSUMED sky fill at the face, dome to camera.")
                 }
                 item("Body", body.map { "\($0.brand) \($0.model)" } ?? "unknown",
-                     help: "From data/desqueeze/cameras.json")
+                     help: "From data/desqueeze/cameras.json and data/cameras_extended.json")
                 item("Mode", sensor?.name ?? "unknown")
                 item("Lens", lens.map { "\($0.brand) \($0.name)" } ?? "unknown", help: lens?.note ?? "")
                 if let squeeze = lens?.squeeze, squeeze != 1 {

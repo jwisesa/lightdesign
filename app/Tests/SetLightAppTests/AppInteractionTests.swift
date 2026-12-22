@@ -332,6 +332,61 @@ final class FakeDrag: NSObject, NSDraggingInfo {
         #expect(model.panelDocument == model.document)
     }
 
+    /// Real events through both viewports: a second button pressed mid-drag, and a mouse-up that never arrives.
+    @Test func aSecondMouseButtonDoesNotFreezeThePanels() async throws {
+        let model = makeModel()
+        let w = try await host(ContentView(model: model))
+        defer { w.orderOut(nil) }
+        for kind in [ViewKind.thirdEye, .monitor] {
+            let view = try #require(views(w.contentView!).compactMap { $0 as? ViewportView }.first { $0.kind == kind })
+            var at = NSPoint(x: view.bounds.midX, y: view.bounds.midY)
+            func event(_ type: NSEvent.EventType) -> NSEvent {
+                NSEvent.mouseEvent(with: type, location: view.convert(at, to: nil), modifierFlags: [], timestamp: 0, windowNumber: w.windowNumber,
+                                   context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
+            }
+            if kind == .thirdEye {   // start on something that a left drag moves, so the drag holds the panels
+                search: for x in stride(from: 20, to: view.bounds.width, by: 20) {
+                    for y in stride(from: 20, to: view.bounds.height, by: 20) {
+                        at = NSPoint(x: x, y: y)
+                        view.mouseDown(with: event(.leftMouseDown))
+                        at.x += 10
+                        view.mouseDragged(with: event(.leftMouseDragged))
+                        if model.interacting { break search }
+                        view.mouseUp(with: event(.leftMouseUp))
+                    }
+                }
+            } else {
+                view.mouseDown(with: event(.leftMouseDown))
+            }
+            #expect(model.interacting, "\(kind)")
+            view.rightMouseDown(with: event(.rightMouseDown))
+            view.rightMouseUp(with: event(.rightMouseUp))
+            #expect(model.interacting, "\(kind): the left button is still down")
+            view.mouseUp(with: event(.leftMouseUp))
+            #expect(!model.interacting, "\(kind)")
+            model.setBody("sony-venice1")
+            #expect(model.panelDocument.camera.bodyId == "sony-venice1")
+            model.setBody("arri-alexa35")
+        }
+        // New Scene during a drag
+        model.monitorDown(.zero)
+        model.perform(.new)
+        #expect(!model.interacting && model.monitorDrag == nil)
+        model.setBody("sony-venice1")
+        #expect(model.panelDocument.camera.bodyId == "sony-venice1")
+    }
+
+    @Test func aNewCameraBringsItsBaseISOUnlessOneWasSet() throws {
+        let model = makeModel()
+        model.setBody("bmd-pyxis-6k")
+        #expect(model.document.camera.iso == 400)
+        model.setBody("arri-alexa35")   // no base ISO in the data
+        #expect(model.document.camera.iso == 800)
+        model.document.camera.iso = 1600
+        model.setBody("bmd-pyxis-6k")
+        #expect(model.document.camera.iso == 1600)
+    }
+
     @Test func meterReadsAndMiddleGreyApplies() throws {
         let model = makeModel()
         let r = model.meterReading()

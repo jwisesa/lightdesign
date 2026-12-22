@@ -9,6 +9,7 @@ struct Timeline: View {
     private static let ruler = 14.0, names = 70.0
     @State private var held: (camera: Bool, t: Double)?
     @State private var dragStarted = false
+    @GestureState private var dragging = false   // also resets when the gesture is cancelled, which onEnded misses
 
     var body: some View {
         let animation = model.document.animation
@@ -55,6 +56,14 @@ struct Timeline: View {
         .environment(model)   // for ScrubField's one-drag-one-undo
     }
 
+    private func endDrag() {
+        if let h = held {
+            model.editGesture(false)
+            model.seek(h.t)
+        }
+        (held, dragStarted) = (nil, false)
+    }
+
     private func lanes(_ a: SetLightCore.Animation) -> some View {
         let tracks: [(name: String, times: [Double])] = [("Cam \(SceneDocument.cameraLetter(model.document.activeCamera))", model.document.cameraKeys.map(\.t)), ("Characters", a.character.map(\.t))]
         let playhead = model.playhead   // read here so the canvas redraws with it
@@ -96,7 +105,7 @@ struct Timeline: View {
                     context.fill(cap, with: .color(Theme.tape))
                 }
                 .contentShape(Rectangle())
-                .gesture(DragGesture(minimumDistance: 0).onChanged { v in
+                .gesture(DragGesture(minimumDistance: 0).updating($dragging) { _, on, _ in on = true }.onChanged { v in
                     model.pause()
                     let t = (v.location.x - inset) / width * a.durationS
                     if !dragStarted {   // pressing on a diamond picks it up; anywhere else scrubs
@@ -114,13 +123,9 @@ struct Timeline: View {
                     } else {
                         model.seek(t)
                     }
-                }.onEnded { v in
-                    if let h = held {
-                        model.editGesture(false)
-                        model.seek(h.t)
-                    }
-                    (held, dragStarted) = (nil, false)
                 })
+                .onChange(of: dragging) { if !dragging { endDrag() } }
+                .onDisappear(perform: endDrag)
                 .help("Drag a key to retime it; drag elsewhere to scrub")
                 .accessibilityElement()
                 .accessibilityLabel("Timeline")

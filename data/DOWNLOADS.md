@@ -465,3 +465,12 @@ and Kenney's download links were not tried, so neither is included. Baked into d
 
 Licence read 2026-12-17 at https://huggingface.co/datasets/digitalrealitylab/HSRD-100 (no login). Fetched with tools_scripts/fetch_hsrd.py: one LOD1 scan per person, each zip checked against its sha256; per-file url in SOURCE.json.
 Required credit: "HSRD-100 by Digital Reality Lab, licensed under CC BY 4.0, modified". The dataset card excludes biometric identification, surveillance and medical diagnosis.
+
+# Extended camera and lens tables (2026-12-23)
+
+Nothing downloaded: tools_scripts/build_extended_optics.py merges tables already on the owner's Mac. Every entry keeps its source URL (`src`).
+
+- `data/cameras_extended.json` (committed): facts from `data/cameras.json` (mount, base ISO, dynamic range, log curve) and the owner's desqueeze `color-cameras.json` (modes, highest frame rate). Values it flags U carry `swU`/`fpsU` and show as ASSUMED. 66 known bodies filled in, 49 new, 37 listed under `omitted` because no source gives a sensor size in mm. Full-sensor stills sizes are named as such.
+- `data/lenses_extended.json` (committed): 98 entries from the owner's `lens_research*.json` tables, only sets read from the lens maker's or rehouser's own site. Sony and Canon RF pages were read through web.archive.org snapshots and give f-stops (`"stop": "F"`). Numbers only, no page text.
+- `data/local/lenses.json` (gitignored, never published): 94 entries read from keslowcamera.com, Wikipedia or Panavision's listings of other makers' lenses, plus Zeiss CP.2, which was not checked against the maker. The app loads it when present.
+- Where a source row repeats the narrowest stop as the widest (Cooke S4/i FF, Panchro 65, AP3), the widest stop is left out as unknown. Image circles are given only where the maker states one for the set.

@@ -211,7 +211,7 @@ public struct LensFrame: Equatable, Sendable {
         // breathing: the FOV widens toward the closest focus as 1/(s - f), scaled to the family number at the closest focus
         var focal = f
         if let pct = c.breathingPct(atMm: f), pct != 0 {
-            let near = (lens.closeFocusM ?? 0.9) * 1000, s = camera.focusM * 1000
+            let near = (lens.closeFocus(atMm: f) ?? 0.9) * 1000, s = camera.focusM * 1000
             if s > f, near > f { focal = f * (1 - pct / 100 * min((1 / (s - f)) / (1 / (near - f)), 1)) }
         }
         let streak = lens.squeeze > 1.0001 ? c.streak : 0

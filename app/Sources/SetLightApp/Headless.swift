@@ -42,7 +42,7 @@ enum Headless {
         guard FileManager.default.fileExists(atPath: dataDir.path, isDirectory: &isDir), isDir.boolValue else {
             throw Failure(description: "no data folder at \(dataDir.path)")
         }
-        let catalog = Catalog.load(dataDir: dataDir)
+        let catalog = Catalog.loadExtended(dataDir: dataDir)
         for issue in catalog.issues {
             FileHandle.standardError.write(Data("catalog: \(issue.file): \(issue.message)\n".utf8))
         }
