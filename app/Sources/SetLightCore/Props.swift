@@ -272,9 +272,10 @@ public extension SceneDocument {
         }
     }
 
-    /// Drops the hidden flag and custom name of a removed object.
+    /// Drops the hidden and locked flags and custom name of a removed object.
     mutating func forget(_ s: Selection) {
         if isHidden(s) { toggleHidden(s) }
+        setLocked(s, false)
         names?[s.key] = nil
         if names?.isEmpty == true { names = nil }
     }
@@ -304,7 +305,7 @@ public extension SceneDocument {
     mutating func duplicateProp(_ id: UUID) -> UUID? {
         guard let i = props?.firstIndex(where: { $0.id == id }) else { return nil }
         var copy = props![i]
-        copy.id = UUID()
+        (copy.id, copy.locked) = (UUID(), nil)   // a copy is there to be moved
         copy.position.x += 0.3
         props!.insert(copy, at: i + 1)
         if let name = names?[Selection.prop(id).key] { names?[Selection.prop(copy.id).key] = name }

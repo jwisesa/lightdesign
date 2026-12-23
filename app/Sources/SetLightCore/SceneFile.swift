@@ -19,7 +19,7 @@ public enum SceneFile {
             schemaVersion: version, room: loose.room ?? Room(), camera: loose.camera,
             character: loose.character ?? Mannequin(), lights: loose.lights ?? [],
             orbit: loose.orbit ?? OrbitState(), falseColor: loose.falseColor ?? false, bounce: loose.bounce)
-        (scene.hidden, scene.names, scene.props, scene.location) = (loose.hidden, loose.names, loose.props, loose.location)
+        (scene.hidden, scene.locked, scene.names, scene.props, scene.location) = (loose.hidden, loose.locked, loose.names, loose.props, loose.location)
         (scene.slate, scene.grip) = (loose.slate, loose.grip)
         (scene.preset, scene.setup) = (loose.preset, loose.setup)
         scene.animation = loose.animation
@@ -233,6 +233,7 @@ public enum SceneFile {
         var falseColor: Bool?
         var bounce: Bool?
         var hidden: [String]?
+        var locked: [String]?
         var names: [String: String]?
         var props: [PropInstance]?
         var location: String?

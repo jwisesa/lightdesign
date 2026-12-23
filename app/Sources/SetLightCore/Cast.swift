@@ -82,9 +82,10 @@ public extension SceneDocument {
             var next = rest.removeFirst()
             let id = next.id!, old = Selection.person(id)
             next.id = nil
-            let (name, hid) = (names?[old.key], isHidden(old))
+            let (name, hid, fixed) = (names?[old.key], isHidden(old), isLocked(old))
             forget(.character); forget(old)
             if hid { toggleHidden(.character) }
+            if fixed { setLocked(.character, true) }
             if let name { names = (names ?? [:]).merging([Selection.character.key: name]) { _, new in new } }
             character = next
             if subject == id { subject = nil }

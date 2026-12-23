@@ -28,14 +28,14 @@ public struct DockLayout: Equatable, Sendable {
 
     public let main, slot, sheet, scope: CGRect
 
-    public init(_ size: CGSize, slotShown: Bool) {
-        let w = size.width, h = max(0, size.height - Self.dockHeight - Self.timelineHeight)
+    public init(_ size: CGSize, slotShown: Bool, dock: Double = Self.dockHeight, timeline: Double = Self.timelineHeight) {
+        let w = size.width, h = max(0, size.height - dock - timeline)
         let slotW = slotShown ? min(max(w * 0.3, 240), 390) : 0
         let scopeW = w < 720 ? 200.0 : 224
         main = CGRect(x: 0, y: 0, width: w, height: h)
-        slot = CGRect(x: 0, y: h, width: slotW, height: Self.dockHeight)
-        sheet = CGRect(x: slotW, y: h, width: max(0, w - slotW - scopeW), height: Self.dockHeight)
-        scope = CGRect(x: w - scopeW, y: h, width: scopeW, height: Self.dockHeight)
+        slot = CGRect(x: 0, y: h, width: slotW, height: dock)
+        sheet = CGRect(x: slotW, y: h, width: max(0, w - slotW - scopeW), height: dock)
+        scope = CGRect(x: w - scopeW, y: h, width: scopeW, height: dock)
     }
 
     /// The floating panel parked in a corner of the large view, shrunk to fit. Insets clear the view controls and hint line.

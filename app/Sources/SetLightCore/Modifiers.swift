@@ -291,9 +291,7 @@ public extension SceneDocument {
     }
 
     mutating func deleteGrip(_ id: UUID) {
-        if isHidden(.grip(id)) { toggleHidden(.grip(id)) }
-        names?[Selection.grip(id).key] = nil
-        if names?.isEmpty == true { names = nil }
+        forget(.grip(id))
         grip?.removeAll { $0.id == id }
         if grip?.isEmpty == true { grip = nil }
     }

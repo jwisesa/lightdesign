@@ -11,7 +11,7 @@ public enum Selection: Hashable, Sendable {
     /// The first character or one of the others.
     public var isCharacter: Bool { switch self { case .character, .person: true; default: false } }
 
-    /// Key into the document's `hidden` and `names`.
+    /// Key into the document's `hidden`, `locked` and `names`.
     public var key: String {
         switch self {
         case .camera: "camera"
@@ -30,6 +30,19 @@ public extension SceneDocument {
         var set = hidden ?? []
         if let i = set.firstIndex(of: s.key) { set.remove(at: i) } else { set.append(s.key) }
         hidden = set.isEmpty ? nil : set
+    }
+
+    /// Older files lock a prop on the prop itself.
+    func isLocked(_ s: Selection) -> Bool {
+        if locked?.contains(s.key) == true { return true }
+        if case .prop(let id) = s { return prop(id)?.locked == true }
+        return false
+    }
+
+    mutating func setLocked(_ s: Selection, _ on: Bool) {
+        var keys = (locked ?? []).filter { $0 != s.key }
+        if on { keys.append(s.key) } else if case .prop(let id) = s, prop(id)?.locked != nil { updateProp(id) { $0.locked = nil } }
+        locked = keys.isEmpty ? nil : keys
     }
 
     func name(of s: Selection) -> String {
@@ -71,7 +84,7 @@ public extension SceneDocument {
     }
 
     mutating func deleteLight(_ id: UUID) {
-        if isHidden(.light(id)) { toggleHidden(.light(id)) }
+        forget(.light(id))
         lights.removeAll { $0.id == id }
     }
 }
@@ -220,6 +233,33 @@ public enum Picking {
             + (doc.grip ?? []).map { Selection.grip($0.id) }).filter { !doc.isHidden($0) }
     }
 
+    /// Slab test of a ray against the mesh's box: most meshes are nowhere near the pointer.
+    private static func near(_ ray: Ray, _ mesh: Mesh) -> Bool {
+        guard var lo = mesh.positions.first else { return false }
+        var hi = lo
+        for p in mesh.positions { lo = simd_min(lo, p); hi = simd_max(hi, p) }
+        var enter = 0.0, leave = Double.infinity
+        for i in 0..<3 {
+            let o = ray.origin[i], d = ray.direction[i], a = Double(lo[i]) - 1e-4, b = Double(hi[i]) + 1e-4
+            if abs(d) < 1e-12 { if o < a || o > b { return false }; continue }
+            let t = ((a - o) / d, (b - o) / d)
+            enter = Swift.max(enter, Swift.min(t.0, t.1))
+            leave = Swift.min(leave, Swift.max(t.0, t.1))
+        }
+        return enter <= leave
+    }
+
+    /// Nearest triangle of `mesh` along the ray.
+    private static func hit(_ ray: Ray, _ mesh: Mesh) -> Double? {
+        guard !mesh.isLines, near(ray, mesh) else { return nil }
+        var best = Double.infinity
+        for i in stride(from: 0, to: mesh.indices.count - 2, by: 3) {
+            func v(_ k: Int) -> SIMD3<Double> { SIMD3<Double>(mesh.positions[Int(mesh.indices[i + k])]) }
+            if let t = hit(ray, v(0), v(1), v(2)), t < best { best = t }
+        }
+        return best.isFinite ? best : nil
+    }
+
     /// Möller–Trumbore, both sides. Distance along the ray, or nil.
     static func hit(_ ray: Ray, _ a: SIMD3<Double>, _ b: SIMD3<Double>, _ c: SIMD3<Double>) -> Double? {
         let e1 = b - a, e2 = c - a, p = simd_cross(ray.direction, e2), det = simd_dot(e1, p)
@@ -250,12 +290,7 @@ public enum Picking {
                 heads[s] = simd_dot(at - ray.origin, ray.direction)
                 offer(s, heads[s]!)
             }
-            for mesh in meshes(s, doc, c) where !mesh.isLines {
-                for i in stride(from: 0, to: mesh.indices.count - 2, by: 3) {
-                    let v = (0..<3).map { SIMD3<Double>(mesh.positions[Int(mesh.indices[i + $0])]) }
-                    if let t = hit(ray, v[0], v[1], v[2]) { offer(s, t) }
-                }
-            }
+            for mesh in meshes(s, doc, c) { if let t = hit(ray, mesh) { offer(s, t) } }
         }
         // grabbed by the icon: take the head's own depth, not the mesh face in front of it
         return best.map { ($0.0, ray.origin + ray.direction * (heads[$0.0] ?? $0.1)) }
@@ -267,12 +302,7 @@ public enum Picking {
         let ray = ViewMath.ray(p, view: m.view, proj: m.proj, size: size)
         var best = Double.infinity
         for s in objects(doc) where s != .camera {
-            for mesh in meshes(s, doc, c) where !mesh.isLines {
-                for i in stride(from: 0, to: mesh.indices.count - 2, by: 3) {
-                    let v = (0..<3).map { SIMD3<Double>(mesh.positions[Int(mesh.indices[i + $0])]) }
-                    if let t = hit(ray, v[0], v[1], v[2]) { best = min(best, t) }
-                }
-            }
+            for mesh in meshes(s, doc, c) { if let t = hit(ray, mesh) { best = min(best, t) } }
         }
         if best.isFinite { return ray.origin + ray.direction * best }
         return Placement.floorPoint(ray, room: doc.room)

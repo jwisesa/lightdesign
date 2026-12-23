@@ -102,6 +102,7 @@ public struct LensSeries: Hashable, Sendable, Identifiable {
     public var tStop: Double; public var fStop: Double?   // widest
     public var closeFocusM: Double?; public var status: String
     public var brand = "Generic"
+    public var title: String { name.hasPrefix(brand) ? name : "\(brand) \(name)" }
     public var squeeze = 1.0
     public var imageCircleMm: Double?                     // nil = unknown, no coverage check
     public var format: String?; public var kind: String?; public var note: String?; public var sourceUrl: String?
@@ -334,6 +335,7 @@ public struct SceneDocument: Codable, Equatable, Sendable {
     public var lights: [LightInstance] = []; public var orbit = OrbitState(); public var falseColor = false
     public var bounce: Bool?            // room bounce; nil = on, so old files still load
     public var hidden: [String]?        // Selection keys
+    public var locked: [String]?        // Selection keys: selectable, but not moved, turned or deleted. Shared by all shots
     public var names: [String: String]? // Selection key -> name, for camera, character, room and props
     public var props: [PropInstance]?
     public var location: String?        // LocationPreset id last applied
