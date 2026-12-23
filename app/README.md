@@ -19,23 +19,24 @@ Tes: `swift test -c release`. Tes render butuh GPU Metal dan menulis gambar ke `
 
 ## Area jendela
 
-- **Sidebar kiri, atas:** isi scene (Camera, Character, Room), preset lokasi, props, grip (frame, flag, board, net, silk), dan lampu.
-- **Sidebar kiri, bawah:** katalog. "Fixtures" untuk lampu; "Modifiers" untuk modifier, gel, grip, dan "Grip gear" (apple box, sandbag, track, dolly, tripod, tangga); "People, props" untuk karakter dan furnitur, dengan kolom cari, pengelompokan per kategori, dan thumbnail. Modifier dan gel dipasang pada lampu yang dipilih; grip ditaruh di set. Fixture, grip, grip gear, karakter, dan prop bisa diseret ke third eye. Setiap karakter yang diseret atau di-Add menambah orang baru (maksimum 32). Menu "Add Character" juga berisi "Two people talking". Satu karakter bisa dijadikan "Subject" (sasaran kamera dan meter). Karakter yang berdiri dekat kursi mendapat tawaran "Sit". Baris grip dan grip gear punya thumbnail 3D. "Simulated only" menyembunyikan item yang belum disimulasikan.
-- **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini. E: pan dan tilt lampu atau kamera. "Light meter": lux, foot-candle, T-stop di wajah atau titik yang diklik, tombol middle grey (C = 250, ASSUMED), dan rasio key:fill (key = sumber langsung terkuat di titik itu). "Swap fixture" di inspector mengganti jenis lampu.
+- **Kolom kiri:** menu Shot dan Set (preset scene, setup lampu, lokasi, "Two People Talking", import), kolom filter, lalu daftar layer: Lights, Grip, People, Props, Camera and room. Tiap baris punya gembok dan mata; "+" di judul membuka library yang sesuai. Menyeret baris ke third eye menambah satu lagi benda yang sama. Di bawahnya pengaturan benda yang dipilih: lampu mulai dari dimmer dan warna, lalu pan, tilt, tinggi; grip, prop, dan karakter mulai dari posisi dan yaw. Garis di antara keduanya bisa diseret.
+- **Lock (L):** benda terkunci tetap bisa dipilih, tetapi tidak bisa digeser, diputar, diarahkan, atau dihapus; seretan jadi orbit. Berlaku di semua shot, disimpan di scene (`locked`), dan bisa di-undo. Dimmer, warna, dan modifier lampu tetap bisa diubah.
+- **Library (dock bawah):** Fixtures, Modifiers, Grip (termasuk grip gear), People, Props; dengan kolom cari, tipe, merek, dan gambar. Seret ke third eye, klik dua kali, Return, atau "+". Modifier dan gel dipasang pada (atau dilepas dari) lampu yang dipilih. Yang belum disimulasikan disembunyikan sampai dinyalakan di menu filter. Maksimum 32 orang; satu bisa dijadikan "Subject" (sasaran kamera dan meter). Karakter yang berdiri dekat kursi mendapat tawaran "Sit". Tepi atas dock bisa diseret (klik dua kali: tinggi semula).
+- **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini. E: yaw, tilt, dan roll. Menu "View": dari kamera, ortho, cone, bingkai depth of field, timeline. "Meter": lux, foot-candle, T-stop di wajah atau titik yang diklik, tombol middle grey (C = 250, ASSUMED), dan rasio key:fill (key = sumber langsung terkuat di titik itu). Tombol "Fixture" di pengaturan lampu mengganti jenis lampu.
 - **Monitor:** gambar dari kamera film. Bisa di dock, float, disembunyikan, atau ditukar dengan third eye.
-- **Light schedule (dock bawah):** dimmer, CCT, tinggi, lux, watt, ampere, nomor sirkuit, dan label dasar angka tiap lampu. Ikon mata mematikan atau menyalakan lampu.
-- **Waveform dan readout:** waveform luminance, fokus, depth of field, perkiraan T-stop di wajah, dan lux tiap lampu. Light schedule mengarahkan dome meter ke lampu, readout mengarahkannya ke kamera, jadi angkanya berbeda.
+- **Lights (dock bawah):** dimmer, CCT, tinggi, lux, watt, ampere, nomor sirkuit, dan label dasar angka tiap lampu. Ikon mata mematikan atau menyalakan lampu.
+- **Scopes (dock bawah, juga di halaman kamera):** waveform luminance, fokus, depth of field, perkiraan T-stop di wajah, dan lux tiap lampu. Light schedule mengarahkan dome meter ke lampu, readout mengarahkannya ke kamera, jadi angkanya berbeda.
 - **Timeline:** keyframe kamera dan karakter.
-- **Inspector (kanan):** parameter objek yang dipilih, termasuk sumber data dan slate.
+- **Halaman Camera (⇧⌘C):** body dan mode sensor, seri lensa, shutter, recording, LUT, support, slate, dan tambah atau hapus kamera, di samping monitor yang tetap hidup. Di halaman Set, kamera hanya menampilkan fokal, T-stop, ISO, fokus, posisi, dan shutter.
 
 ## Shot, export, dan gerak
 
-- **Shots (sidebar):** beberapa shot dalam satu proyek, masing-masing dengan kamera, lampu, dan posisi orangnya sendiri. Set dipakai bersama.
+- **Shots (menu Shot):** beberapa shot dalam satu proyek, masing-masing dengan kamera, lampu, dan posisi orangnya sendiri. Set dipakai bersama.
 - **Export (toolbar atau menu File):** still, banyak shot sekaligus (batch), animatic MP4 (⇧: shot aktif, kamera aktif, lebar 1280 atau 1920), floor plan, shot list (PDF berisi frame, rigging, dan setting tiap shot per kamera; atau CSV), dan daftar alat. Setelah tersimpan muncul "Saved · Show in Finder".
 - **Gerak karakter:** karakter berjalan di antara dua key posisi (kaki menapak), berpindah pose dengan halus, dan menoleh. Gerakannya prosedural, bukan motion capture (ASSUMED). Karakter tanpa `skin.bin` tetap meluncur seperti dulu; `tools_scripts/add_skin.py` menambahkannya.
 - **Location > New Location…:** ruang dari ukuran sendiri (pintu, jendela), disimpan sebagai preset. "From Photo" hanya menaruh foto acuan di atas monitor dan mengambil warna; geometri tidak direkonstruksi, dan hanya ruang kotak.
 - **Match Room to Photo (New Location > From Photo):** klik 6 titik pada satu foto (4 sudut dinding jauh, 1 titik di tiap garis lantai samping), isi tinggi plafon. Aplikasi menghitung lebar dan jarak ruang, tinggi dan arah kamera, lalu menaruh foto di atas monitor untuk dicek. Perkiraan: foto tidak boleh di-crop, distorsi lensa diabaikan, panjang fokus dari EXIF (kalau tidak ada, 24 mm ASSUMED), perabot dan jendela tidak dibaca.
-- Section "Lens character", "Reflectance", dan "Slate" di inspector bisa dilipat.
+- Section dengan panah di inspector bisa dilipat.
 
 Tanpa jendela, tambahan opsi: `--shot-list daftar.pdf|.csv`, `--animatic film.mp4 [--width 1280]`, `--batch <folder>`.
 
@@ -56,8 +57,11 @@ Shortcut tanpa Command tidak berlaku saat sedang mengetik di kolom teks.
 | ⌘1 / ⌘2 | Fokus ke monitor / third eye |
 | ⌥⌘X | Tukar monitor dan third eye |
 | ⇧⌘M | Tampilkan atau sembunyikan monitor |
-| ⌥⌘I | Inspector |
-| ⌘F | Cari fixture |
+| ⌘3 / ⌘4 / ⌘5 | Dock: Library / Lights / Scopes |
+| ⇧⌘C | Halaman Camera (Esc kembali) |
+| ⌘F atau A | Cari di library |
+| L / H | Kunci / sembunyikan pilihan |
+| T | Tampilkan atau sembunyikan timeline |
 | ⌘D | Duplikat lampu, prop, atau grip |
 | ⇧⌘A | Arahkan lampu ke karakter |
 | Q / W / E / R | Tool Select / Move / Rotate / Scale |
@@ -78,7 +82,7 @@ Mouse dan trackpad di third eye:
 | Input | Fungsi |
 |---|---|
 | Klik | Pilih; klik ruang kosong menghapus pilihan |
-| Seret objek | Geser di bidang datar setinggi titik yang dipegang (tool apa pun; ⌘ membalik snap). Prop "Locked" tidak ikut: seretan jadi orbit |
+| Seret objek | Geser di bidang datar setinggi titik yang dipegang (tool apa pun; ⌘ membalik snap). Benda terkunci tidak ikut: seretan jadi orbit |
 | Seret handle gizmo | Gerak / putar / skala terbatas; ⌥ pada gizmo Move menyalin lampu, prop, atau grip |
 | Seret ruang kosong, tombol tengah, ⌥-seret kiri | Orbit mengelilingi titik di bawah pointer |
 | Seret kanan, ⇧ atau ⌥ tombol tengah, Space-seret | Pan |
@@ -177,7 +181,7 @@ Preset tambahan: Living room, Hotel room, Bar, Garage, Alley at night, Tea house
 
 ## Karakter
 
-Katalog "People, props" menampilkan karakter dengan thumbnail, dikelompokkan Adults, Professions, dan Children; picker "Model" di inspector memakai kelompok yang sama. Pakaian Rocketbox menyatu dengan avatarnya, jadi **tidak bisa ganti baju** pada orang yang sama: pilih avatar lain. Ganti baju ada pada delapan orang MakeHuman (aset CC0), di kelompok Adults: perempuan dan laki-laki **Southeast Asian**, **East Asian**, **African**, dan **Caucasian** (perempuan: casual, formal, sport, summer; laki-laki: casual, formal, jacket, work). Pilih di picker "Outfit"; posisi, arah, dan pose tetap. Semuanya dewasa muda. Wajah Southeast Asian adalah campuran preset MakeHuman yang diatur dengan mata, dan warna kulit default-nya "brown". Tampilannya kurang realistis dibanding Rocketbox; saat duduk, rok pada outfit formal tidak jatuh seperti kain asli. Semua orang MakeHuman juga punya slider **Skin tone** (0 paling terang, 1 paling gelap; 0,2 = tekstur asli; default Southeast Asian 0,6). Tombol "Default skin tone" mengembalikannya. Hanya warna kulit yang berubah (faktor perkiraan, bukan reflektansi terukur); bentuk wajah dan rambut tetap. Kulit lebih gelap memantulkan lebih sedikit cahaya, jadi terlihat juga di exposure frame. Avatar Rocketbox tidak punya picker ini karena kulit dan bajunya satu tekstur.
+Library, bagian People, menampilkan karakter dengan thumbnail, dikelompokkan Adults, Professions, dan Children; picker "Model" di inspector memakai kelompok yang sama. Pakaian Rocketbox menyatu dengan avatarnya, jadi **tidak bisa ganti baju** pada orang yang sama: pilih avatar lain. Ganti baju ada pada delapan orang MakeHuman (aset CC0), di kelompok Adults: perempuan dan laki-laki **Southeast Asian**, **East Asian**, **African**, dan **Caucasian** (perempuan: casual, formal, sport, summer; laki-laki: casual, formal, jacket, work). Pilih di picker "Outfit"; posisi, arah, dan pose tetap. Semuanya dewasa muda. Wajah Southeast Asian adalah campuran preset MakeHuman yang diatur dengan mata, dan warna kulit default-nya "brown". Tampilannya kurang realistis dibanding Rocketbox; saat duduk, rok pada outfit formal tidak jatuh seperti kain asli. Semua orang MakeHuman juga punya slider **Skin tone** (0 paling terang, 1 paling gelap; 0,2 = tekstur asli; default Southeast Asian 0,6). Tombol "Default skin tone" mengembalikannya. Hanya warna kulit yang berubah (faktor perkiraan, bukan reflektansi terukur); bentuk wajah dan rambut tetap. Kulit lebih gelap memantulkan lebih sedikit cahaya, jadi terlihat juga di exposure frame. Avatar Rocketbox tidak punya picker ini karena kulit dan bajunya satu tekstur.
 
 Membuat ulang datanya: lihat catatan di awal `tools_scripts/make_people.py` (Blender headless + MPFB 2; MPFB berlisensi GPL, hanya alat offline di `tools/`, tidak ikut aplikasi). Police_Male_05 ada di `data/characters_extra/` dan tidak dipakai: saat duduk tingginya tidak muat di bawah atap preset Car interior. Tekstur karakter yang tidak tampil dibuang dari memori GPU, dan dimuat lagi bila dipilih kembali.
 
@@ -190,11 +194,11 @@ Pilih model impor, bagian "Scan" di inspector:
 3. **Align wall:** klik dinding scan; scan diputar sejajar sumbu ruangan.
 4. **Set scale:** klik dua titik yang jarak aslinya diketahui, ketik jaraknya, Apply scale.
 5. **Fit room to scan:** ruangan menjadi kotak tak terlihat seukuran scan dan scan dikunci. Bounce hanya perkiraan dari kotak itu (ASSUMED); permukaan scan sendiri tidak memantulkan cahaya.
-6. **Locked** (di bagian Prop): klik tetap memilih, seret memutar pandangan.
+6. **Lock** (gembok di daftar layer, atau L): klik tetap memilih, seret memutar pandangan.
 
 ## Warna lampu (HSI dan tint)
 
-Hanya muncul bila data fixture menyatakannya (`hsi`, `gm_tint` di `data/FIXTURE_FIELDS.md`); kosong berarti belum diketahui, bukan pasti tidak bisa. Di inspector bagian Output: "Colour mode" CCT atau HSI (hue, saturation, intensity; intensity sama dengan dimmer), dan di mode CCT "Tint G/M" (+ hijau, - magenta). Semua bisa diseret, di-undo, disimpan, dan tampil di light schedule. Warna dan output warna jenuh ASSUMED: tidak ada fotometri per warna.
+Hanya muncul bila data fixture menyatakannya (`hsi`, `gm_tint` di `data/FIXTURE_FIELDS.md`); kosong berarti belum diketahui, bukan pasti tidak bisa. Di inspector bagian Output: "Colour mode" CCT atau HSI (hue dan saturation; intensity adalah dimmer), dan di mode CCT "Tint G/M" (+ hijau, - magenta). Semua bisa diseret, di-undo, disimpan, dan tampil di light schedule. Warna dan output warna jenuh ASSUMED: tidak ada fotometri per warna.
 
 ## Matahari (tanggal dan tempat)
 
@@ -216,7 +220,7 @@ Inspector kamera, bagian "Colour". Rumusnya diport dari proyek colour-science mi
 - **Ruang kerja renderer:** linear Rec.709/sRGB primaries, D65 (sesuai `RenderLight.rgb`), 0,18 = abu 18%. Matriks ke gamut kamera diturunkan dari primaries dengan adaptasi Bradford (bukan matriks resmi vendor; selisih dengan matriks ARRI sekitar 4e-3, diuji).
 - **View:** Scene (default, tidak berubah); Log (kode log kamera di gamut kamera, dipotong 0 sampai 1 seperti rekaman, tampak datar); Rec.709 (analytic) = decode log + matriks gamut + tone map app, hanya untuk kurva VERIFIED; Rec.709 LUT = kode log melalui `.cube` yang dimuat. Monitor dan Export Still (raster dan path traced) memakainya; denah/PDF tidak.
 - **LUT:** `.cube` 1D dan 3D (TITLE, DOMAIN_MIN/MAX, LUT_3D_SIZE sampai 65, LUT_1D_SIZE, LUT_1D_INPUT_RANGE). File 1D+3D dibaca seperti OpenColorIO (shaper 1D dulu; ASSUMED). Interpolasi 3D **tetrahedral** (tabel cabang OCIO; di catatan desqueeze tetrahedral tidak selalu lebih baik dari trilinear, tapi lebih umum di alat finishing). Input diasumsikan kode log dan gamut kamera (konvensi .cube), output ditampilkan apa adanya tanpa transform tampilan (ASSUMED). File yang rusak ditolak dengan pesan di inspector, tidak crash. File LUT tidak disalin dan tidak masuk git; scene hanya menyimpan path.
-- **Waveform dan readout:** judul waveform menyebut encoding (scene, kode log kurva X, output LUT). Angka Face/T-stop tetap scene (incident). **False color:** hidup di Scene dan Rec.709 (analytic); mati di Log dan LUT (tidak terdefinisi pada kode log).
+- **Scopes (dock bawah, juga di halaman kamera):** judul waveform menyebut encoding (scene, kode log kurva X, output LUT). Angka Face/T-stop tetap scene (incident). **False color:** hidup di Scene dan Rec.709 (analytic); mati di Log dan LUT (tidak terdefinisi pada kode log).
 - **Noise (opsional, "Sensor noise", default mati):** varians = read² + shot relatif terhadap titik clip kurva log (kode 1,0). Read noise = clip / 2^DR (DR dari `data/cameras.json`, bila ada), shot noise Poisson dengan full well dari luas sensor per piksel 1920 lebar (1500 e-/µm², ASSUMED). Di atas ISO native, noise naik satu stop per stop ISO (ASSUMED). ISO native ganda dari `data/cameras.json`, dengan koreksi di `noise.json` (Alexa 35 800, Venice 500/2500, FX3 800/4000 dari permintaan pengguna; datasheet belum dicek ulang). Tanpa data: DR 13 dan ISO 800 ASSUMED, dan tertulis di inspector. Kurang cahaya satu stop menaikkan noise. Tanpa fixed pattern, tanpa kontrol grain lama (aplikasi native tidak punya).
 - **Batas:** warna per kamera hanya gamut + kurva log; tanpa sensitivitas spektral buatan. Tidak ada kuantisasi 10 bit. ACES 2.0 Output Transform tidak diport (24 KB JavaScript dengan tabel hull, tidak kecil); Rec.709 analytic memakai tone map app.
 - **CLI:** `--view-mode scene|log|rec709|lut`, `--lut file.cube`, `--recording kurva/gamut` (mis. `slog3/sgamut3`), `--noise on|off`. Contoh LUT uji: `app/Tests/luts/`.
@@ -280,7 +284,7 @@ Tidak didukung atau perkiraan:
 - **Net** hanya meredupkan cahaya langsung. Bounce ruangan dan pandangan kamera yang menembus net tidak diredupkan, dan warna kain tidak dimodelkan.
 - **Bayangan:** maksimal 8 sumber berbayangan di raster (path tracer tanpa batas).
 - **Path tracer:** lambat (hitungan menit), tanpa denoiser, tanpa kaca; lembar progres dan alurnya belum dicoba di jendela.
-- **Saat menyeret:** bounce ruangan dan cahaya board memakai hasil terakhir, dihitung ulang setelah dilepas; panel samping diperbarui setelah dilepas. Saat slider atau kolom angka diseret, daftar scene, readout kamera, bagian lampu "Light" dan "Modifiers and gels", bagian "Camera" dan "Slate" juga baru diperbarui setelah dilepas.
+- **Saat menyeret:** bounce ruangan dan cahaya board memakai hasil terakhir, dihitung ulang setelah dilepas; panel samping diperbarui setelah dilepas. Saat slider atau kolom angka diseret, daftar scene, readout kamera, library, dan bagian lampu "Modifiers and gels" juga baru diperbarui setelah dilepas.
 - **Performa:** batas 33 ms per frame saat menyeret diuji di M1 Pro; scene yang lebih berat bisa lebih lambat.
 - **Resolusi saat bergerak:** selama lampu, prop, grip, atau matahari diseret (dan saat playback), scene dirender pada 75% resolusi lalu diperbesar, jadi tepi dan bayangan sedikit lebih lembut. Frame pertama setelah berhenti kembali ke resolusi penuh. Still dan export selalu resolusi penuh.
 
@@ -296,6 +300,6 @@ Data di `data/scenes.json`. Ini preset rancangan, bukan hasil ukur. `lux` per la
 
 ## Bentuk kamera dan penyangga
 
-Inspector kamera, bagian "Support": None (bawaan, juga untuk scene lama), Tripod, Dolly + track, atau Handheld / shoulder. Tinggi penyangga mengikuti "Lens height". Dolly punya "Track direction"; track memanjang mencakup semua keyframe kamera. Penyangga tampil di third eye, denah, daftar alat (CSV), bayangan, dan path tracer. Di JSON scene: `camera.support` (`tripod`, `dolly`, `handheld`) dan `camera.trackYawDeg`.
+Halaman Camera, bagian "Support": None (bawaan, juga untuk scene lama), Tripod, Dolly + track, atau Handheld / shoulder. Tinggi penyangga mengikuti "Lens height". Dolly punya "Track direction"; track memanjang mencakup semua keyframe kamera. Penyangga tampil di third eye, denah, daftar alat (CSV), bayangan, dan path tracer. Di JSON scene: `camera.support` (`tripod`, `dolly`, `handheld`) dan `camera.trackYawDeg`.
 
 Bentuk bodi (cinema, mirrorless, camcorder, film) dan ukurannya ada di `data/camera_bodies.json`, dengan sumber per bodi. `sizeMm: null` berarti memakai ukuran bawaan kelasnya (ASSUMED). Lensa, matte box, handle, dan ukuran penyangga semuanya ASSUMED.
