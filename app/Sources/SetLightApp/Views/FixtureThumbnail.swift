@@ -3,17 +3,24 @@ import SetLightCore
 import SetLightRender
 import SwiftUI
 
-/// Renders on first appearance and caches.
+let thumbnailSize = CGSize(width: 96, height: 72)
+
+/// Renders on first appearance, at 2x, and caches.
 @MainActor
 private enum Thumbnails {
-    static var cache: [String: NSImage] = [:]   // ponytail: never evicted; ~600 small images are ~25 MB
+    /// Bounded: 64 MB is about 600 pictures; an evicted one is drawn again when it scrolls in.
+    static let cache = { let c = NSCache<NSString, NSImage>(); c.totalCostLimit = 64 << 20; return c }()
+    static let width = Int(thumbnailSize.width) * 2, height = Int(thumbnailSize.height) * 2
     private static var renderer: Renderer?
 
     static func make(_ key: String, _ model: AppModel, _ render: (Renderer) throws -> CGImage) -> NSImage? {
         if renderer == nil, let device = model.device { renderer = try? Renderer(device: device) }
         guard let renderer, let cg = try? render(renderer) else { return nil }
-        let image = NSImage(cgImage: cg, size: NSSize(width: 40, height: 30))
-        cache[key] = image
+        return store(NSImage(cgImage: cg, size: thumbnailSize), key)
+    }
+
+    static func store(_ image: NSImage, _ key: String) -> NSImage {
+        cache.setObject(image, forKey: key as NSString, cost: width * height * 4)
         return image
     }
 }
@@ -25,21 +32,21 @@ private struct LazyThumbnail: View {
 
     var body: some View {
         Group {
-            if let image = image ?? Thumbnails.cache[key] {
-                Image(nsImage: image).resizable().scaledToFit()
+            if let image = image ?? Thumbnails.cache.object(forKey: key as NSString) {
+                Image(nsImage: image).resizable().scaledToFill()
             } else {
                 Color.secondary.opacity(0.15)
             }
         }
-        .frame(width: 40, height: 30)
+        .frame(maxWidth: .infinity).frame(height: thumbnailSize.height)
         .clipShape(.rect(cornerRadius: 3))
         .accessibilityHidden(true)
         .task(id: key) {
-            image = Thumbnails.cache[key]
+            image = Thumbnails.cache.object(forKey: key as NSString)
             guard image == nil else { return }
             // Rows scrolled past quickly are cancelled here and never render.
             guard (try? await Task.sleep(for: .milliseconds(60))) != nil else { return }
-            image = Thumbnails.cache[key] ?? make()
+            image = Thumbnails.cache.object(forKey: key as NSString) ?? make()
         }
     }
 }
@@ -52,10 +59,9 @@ struct FixtureThumbnail: View {
     var body: some View {
         LazyThumbnail(key: fixture.id) {
             if let url = model.dataDir?.appending(path: "fixture_photos/\(fixture.id).png"), let photo = NSImage(contentsOf: url) {
-                Thumbnails.cache[fixture.id] = photo
-                return photo
+                return Thumbnails.store(photo, fixture.id)
             }
-            return Thumbnails.make(fixture.id, model) { try $0.thumbnail(fixture, width: 112, height: 84) }
+            return Thumbnails.make(fixture.id, model) { try $0.thumbnail(fixture, width: Thumbnails.width, height: Thumbnails.height) }
         }
     }
 }
@@ -69,7 +75,7 @@ struct CatalogThumbnail: View {
 
     var body: some View {
         LazyThumbnail(key: key) {
-            Thumbnails.make(key, model) { try $0.thumbnail(items: items(), azimuthDeg: azimuthDeg, width: 112, height: 84) }
+            Thumbnails.make(key, model) { try $0.thumbnail(items: items(), azimuthDeg: azimuthDeg, width: Thumbnails.width, height: Thumbnails.height) }
         }
     }
 }

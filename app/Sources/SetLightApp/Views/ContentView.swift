@@ -15,6 +15,7 @@ struct SceneJSON: FileDocument {
 
 struct ContentView: View {
     @Bindable var model: AppModel
+    @State private var sidebar = NavigationSplitViewVisibility.all
 
     private var exportName: String {
         guard let name = model.fileURL?.lastPathComponent else { return "Untitled.setlight" }
@@ -22,28 +23,23 @@ struct ContentView: View {
     }
 
     var body: some View {
-        NavigationSplitView {
-            SceneListView(model: model)
-                .navigationSplitViewColumnWidth(min: 200, ideal: 230, max: 340)
+        NavigationSplitView(columnVisibility: $sidebar) {
+            SetColumn(model: model)
+                .navigationSplitViewColumnWidth(min: 300, ideal: 320, max: 420)
         } detail: {
             Stage(model: model)
-                .frame(minWidth: 600, minHeight: 560)
-            .inspector(isPresented: $model.showInspector) {
-                InspectorView(model: model).inspectorColumnWidth(min: 260, ideal: 280, max: 380)
-            }
+                .frame(minWidth: 860, minHeight: 620)
         }
+        .onChange(of: model.page) { sidebar = model.page == .camera ? .detailOnly : .all }
         .overlay(alignment: .bottom) { SavedToast(model: model) }
         .navigationTitle(model.title)
         .modifier(EditedSubtitle(model: model))
+        .modifier(SceneLUT(model: model))
         .toolbar {
-            ToolbarItemGroup {
-                Picker("Tool", selection: $model.tool) {
-                    ForEach(GizmoTool.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-                }
-                .pickerStyle(.segmented)
-                .help("Select (Q), Move (W), Rotate (E), Scale (R: character, room and imported models)")
-                Toggle(isOn: $model.snapping) { Label("Snap", systemImage: "grid") }
-                    .help("Snap 0.10 m, 15°, 0.05 (⇧Tab); hold ⌘ while dragging to invert")
+            ToolbarItem(placement: .principal) {
+                Picker("Page", selection: $model.page) { ForEach(Page.allCases, id: \.self) { Text($0.rawValue).tag($0) } }
+                    .pickerStyle(.segmented)
+                    .help("The set, or the camera's body, lens and recording settings (⇧⌘C)")
             }
             ToolbarItemGroup {
                 if !model.catalog.issues.isEmpty {
@@ -71,8 +67,7 @@ struct ContentView: View {
                 FalseColorToggle(model: model)
                 Button { model.swapped.toggle() } label: { Label("Swap Views", systemImage: "arrow.up.arrow.down") }
                     .help("Swap monitor and third eye (⌥⌘X)")
-                Button { model.showInspector.toggle() } label: { Label("Inspector", systemImage: "sidebar.right") }
-                    .help("Inspector (⌥⌘I)")
+                    .disabled(model.page == .camera)
             }
         }
         .fileImporter(isPresented: $model.showImporter, allowedContentTypes: [.json]) { result in
@@ -110,6 +105,12 @@ struct ContentView: View {
 private struct EditedSubtitle: ViewModifier {
     let model: AppModel
     func body(content: Content) -> some View { content.navigationSubtitle(model.differsFromSaved(model.panelDocument) ? "Edited" : "") }
+}
+
+/// Loads the .cube the shot names, whichever panels are open.
+private struct SceneLUT: ViewModifier {
+    let model: AppModel
+    func body(content: Content) -> some View { content.task(id: model.panelDocument.colour?.lutPath) { model.syncLUT() } }
 }
 
 private struct FalseColorToggle: View {

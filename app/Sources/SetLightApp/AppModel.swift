@@ -20,6 +20,10 @@ struct Press {
 
 enum PendingAction { case new, open }
 enum PhotoSurface { case wall, floor }
+/// Working on the set, or choosing the camera, lens and recording settings.
+enum Page: String, CaseIterable { case set = "Set", camera = "Camera" }
+enum DockTab: String, CaseIterable { case library = "Library", lights = "Lights", scopes = "Scopes" }
+enum LibraryKind: String, CaseIterable { case fixtures = "Fixtures", modifiers = "Modifiers", grip = "Grip", people = "People", props = "Props" }
 
 @MainActor @Observable
 final class AppModel {
@@ -37,8 +41,8 @@ final class AppModel {
             }
         }
     }
-    /// A viewport drag in progress. Only the two viewports read it (`shown`), so the sidebar, inspector,
-    /// schedule and toolbar are not rebuilt on every mouse event. Committed to `document` on release.
+    /// A viewport drag in progress, or the pose being played. Only the two viewports read it (`shown`, `filmed`), so the
+    /// panels and toolbar are not rebuilt on every mouse event or frame. Committed to `document` on release or pause.
     var live: SceneDocument?
     var liveOrbit: OrbitState?
     var shown: SceneDocument {
@@ -46,6 +50,8 @@ final class AppModel {
         if let liveOrbit { s.orbit = liveOrbit }
         return s
     }
+    /// What the monitor shows: it has no use for the third eye's orbit, which changes with every scroll.
+    var filmed: SceneDocument { live ?? document }
     /// A drag is held (viewport, slider or number field): bounce light waits for the release.
     private(set) var interacting = false
     /// The scene as it was when a slider or number drag started. Panels that need not follow the drag read
@@ -61,14 +67,19 @@ final class AppModel {
     /// Indirect lux at the face, reported by the monitor after each frame.
     var bounceLux = 0.0
 
-    var showInspector = true
+    var page = Page.set
+    var dockTab = DockTab.library
+    var library = LibraryKind.fixtures
+    var showTimeline = UserDefaults.standard.object(forKey: "showTimeline") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(showTimeline, forKey: "showTimeline") }
+    }
     var swapped = false
     /// Where the monitor sits: remembered across launches, not part of the scene.
     var dock = UserDefaults.standard.data(forKey: "monitorDock").flatMap { try? JSONDecoder().decode(MonitorDock.self, from: $0) } ?? MonitorDock() {
         didSet { UserDefaults.standard.set(try? JSONEncoder().encode(dock), forKey: "monitorDock") }
     }
-    /// Swapped, the monitor is the large view and cannot be hidden.
-    var monitorHidden: Bool { dock.hidden && !swapped }
+    /// Swapped, the monitor is the large view and cannot be hidden; nor on the camera page.
+    var monitorHidden: Bool { dock.hidden && !swapped && page == .set }
     /// Waveform counts of the last monitor frame, `Renderer.scopeSize.width` columns.
     private(set) var waveform: [Int] = []
     nonisolated static let waveformLevels = 64
@@ -80,7 +91,9 @@ final class AppModel {
     var errorMessage: String?
     var lutSummary: String?     // the loaded .cube, for the camera inspector
     var lutMessage: String?     // why the last .cube was refused
-    var searchFocusRequest = 0
+    private(set) var lutRevision = 0   // the renderer's LUT changed: the monitor must redraw
+    func setLUT(_ cube: CubeLUT?) { renderer?.lut = cube; lutRevision += 1 }
+    var searchWanted = false   // the library takes the keyboard when it next appears
     var tool = GizmoTool.move
     var snapping = false
     var renaming: Selection?
@@ -237,6 +250,7 @@ final class AppModel {
         guard let a = document.animation else { playhead = 0; return }
         playhead = a.snapped(t)
         let posed = document.sample(at: playhead)
+        if playing { live = posed; return }   // the panels stay still until it stops
         guard posed != document else { return }
         restoring = true
         document = posed
@@ -244,9 +258,12 @@ final class AppModel {
     }
 
     func pause() {
+        guard playing else { return }
         playback?.cancel()
         playback = nil
         playing = false
+        live = nil
+        seek(playhead)
     }
 
     /// Plays in real time from the playhead, or from the start when it sits at the end. Slow frames are skipped.
@@ -264,7 +281,7 @@ final class AppModel {
                 if t >= a.durationS { break }
                 try? await Task.sleep(for: .seconds(1 / a.fps))
             }
-            if !Task.isCancelled { self?.playing = false }
+            if !Task.isCancelled { self?.pause() }
         }
     }
 
@@ -351,7 +368,7 @@ final class AppModel {
     func commitLive() {
         framing?.cancel()
         orbitCommit?.cancel()
-        if let next = live { live = nil; document = next }
+        if !playing, let next = live { live = nil; document = next }
         if let o = liveOrbit { liveOrbit = nil; document.orbit = o }
     }
 
@@ -441,7 +458,7 @@ final class AppModel {
     var declinedSeats: Set<String> = []
 
     var seatOffer: (who: Selection, seat: Seat)? {
-        guard !interacting, let s = selection, !shown.isHidden(s), let seat = shown.seatOffer(s, catalog),
+        guard !interacting, let s = selection, !shown.isHidden(s), !shown.isLocked(s), let seat = shown.seatOffer(s, catalog),
               !declinedSeats.contains("\(s.key)|\(seat.prop)") else { return nil }
         return (s, seat)
     }
@@ -620,6 +637,42 @@ final class AppModel {
         }
     }
 
+    /// The library's double-click, + and Return: at the usual place. A light modifier goes on or off the selected light.
+    func add(_ payload: String) {
+        let (kind, id) = Self.split(payload)
+        switch kind {
+        case "mod":
+            guard let m = catalog.modifier(id) else { return }
+            if m.isGrip { addGrip(m) } else if let f = selectedFixtureId.flatMap(fixture), m.isForLight, m.fits(f) { toggleModifier(m) } else { NSSound.beep() }
+        case "prop":   // beside the subject, not on top of them
+            let yaw = document.camera.yawDeg * .pi / 180, p = document.subjectCharacter.position
+            addProp(id, at: SIMD3(p.x + 1.2 * cos(yaw), 0, p.z + 1.2 * sin(yaw)))
+        case "char": addCharacter(id)
+        default: if let f = fixture(id) { step { addLight(f) } }
+        }
+    }
+
+    /// What dragging a layer onto the set adds: another of the same.
+    func payload(_ s: Selection) -> String? {
+        let d = panelDocument
+        let p: String? = switch s {
+        case .light(let id): d.lights.first { $0.id == id }?.fixtureId
+        case .grip(let id): d.gripItem(id).map { "mod:\($0.modifierId)" }
+        case .prop(let id): d.prop(id).map { "prop:\($0.asset)" }
+        case .character, .person: d.who(s).map { "char:\($0.characterId ?? "")" }
+        case .camera, .room: nil
+        }
+        return p.flatMap { dropName($0) == nil ? nil : $0 }
+    }
+
+    // read from the snapshot, so a drag does not rebuild the library
+    private var heldLight: LightInstance? {
+        guard case .light(let id) = selection else { return nil }
+        return panelDocument.lights.first { $0.id == id }
+    }
+    var selectedFixtureId: String? { heldLight?.fixtureId }
+    var selectedModifiers: [String] { (heldLight?.modifierIds ?? []) + (heldLight?.gelIds ?? []) }
+
     private static func split(_ payload: String) -> (String, String) {
         for kind in ["mod", "prop", "char"] where payload.hasPrefix(kind + ":") { return (kind, String(payload.dropFirst(kind.count + 1))) }
         return ("", payload)
@@ -720,6 +773,13 @@ final class AppModel {
     }
 
     func toggleHidden(_ s: Selection) { step { document.toggleHidden(s) } }
+    func toggleLocked(_ s: Selection) { step { document.setLocked(s, !document.isLocked(s)) } }
+    var selectionLocked: Bool { selection.map(document.isLocked) ?? false }
+    /// For keys and commands that would move, turn or delete the selection: a locked one only beeps.
+    private func refusedByLock() -> Bool {
+        if selectionLocked { NSSound.beep() }
+        return selectionLocked
+    }
     func rename(_ s: Selection, to name: String) { step { document.rename(s, to: name) } }
 
     // MARK: View (never undoable)
@@ -937,6 +997,7 @@ final class AppModel {
     }
 
     func deleteSelected() {
+        if refusedByLock() { return }
         switch selection {
         case .light(let id): step { document.deleteLight(id) }
         case .prop(let id): step { document.deleteProp(id) }
@@ -1013,12 +1074,13 @@ final class AppModel {
     }
 
     func aimSelectedLight() {
-        guard case .light(let id) = selection else { return }
+        guard case .light(let id) = selection, !refusedByLock() else { return }
         let target = facePoint
         updateLight(id) { Self.aim(&$0, at: target) }
     }
 
     func aimCameraAtCharacter() {
+        guard !document.isLocked(.camera) else { return NSSound.beep() }
         let a = ViewMath.angles(from: document.camera.position, to: facePoint)
         document.camera.yawDeg = a.yaw
         document.camera.pitchDeg = a.pitch
@@ -1060,7 +1122,7 @@ final class AppModel {
 
     /// At most ten reads a second, and always one after the last frame.
     func scheduleScope() {
-        guard !scopePending else { return }
+        guard !scopePending, page == .camera || dockTab == .scopes else { return }   // nobody is looking
         scopePending = true
         Task { [self] in
             try? await Task.sleep(for: .milliseconds(100))
@@ -1075,7 +1137,16 @@ final class AppModel {
 
     // MARK: Keyboard
 
+    func show(_ tab: DockTab) { (page, dockTab) = (.set, tab) }
+    /// Opens the library, on one of its shelves if given, with the cursor in its search field.
+    func findInLibrary(_ kind: LibraryKind? = nil) {
+        show(.library)
+        if let kind { library = kind }
+        searchWanted = true
+    }
+
     func focus(_ kind: ViewKind) {
+        if kind == .thirdEye { page = .set }
         if kind == .monitor, monitorHidden {
             dock.hidden = false
             // the view is unhidden on the next update
@@ -1095,8 +1166,11 @@ final class AppModel {
         if code == 53, cancelDrag() { return true }   // Esc, even with a modifier held
         if framing != nil { commitLive(); framing = nil }
         guard flags.subtracting(.shift).isEmpty else { return false }
-        let shift = flags.contains(.shift), inThirdEye = focusedView == .thirdEye
+        let shift = flags.contains(.shift), inThirdEye = focusedView == .thirdEye && page == .set
+        // the set is out of sight on the camera page: only what shows there answers
+        if page == .camera, ![49, 53].contains(code), !["x", "c", "a"].contains(characters?.lowercased()) { return false }
         switch code {
+        case 53 where page == .camera: page = .set; return true
         case 53:   // Esc clears the selection
             guard selection != nil, focusedView != nil else { return false }
             selection = nil
@@ -1118,6 +1192,7 @@ final class AppModel {
         }
         switch characters?.lowercased() {
         case "[", "]":
+            if refusedByLock() { return true }
             let turn = characters == "[" ? -15.0 : 15
             if let prop = selectedProp {
                 updateProp(prop.id) { $0.yawDeg = ($0.yawDeg + turn).remainder(dividingBy: 360) }
@@ -1128,6 +1203,11 @@ final class AppModel {
             } else {
                 return false
             }
+        case "l", "h":
+            guard let s = selection else { return false }
+            if characters?.lowercased() == "l" { toggleLocked(s) } else { toggleHidden(s) }
+        case "a": findInLibrary()
+        case "t": showTimeline.toggle()
         case "k": return recordKey()
         case "c" where document.cameraCount > 1:
             switchCamera((document.activeCamera + 1) % document.cameraCount)
@@ -1150,6 +1230,8 @@ final class AppModel {
     /// Arrows move the selection on the floor, relative to the view but along a world axis so values stay round.
     /// Page Up and Down raise and lower lights, the camera, grips and props. 10 cm, Shift 1 cm.
     func nudge(code: UInt16, shift: Bool) -> Bool {
+        guard [116, 121, 123, 124, 125, 126].contains(code) else { return false }
+        if refusedByLock() { return true }
         let a = shown.orbit.azimuthDeg * .pi / 180
         let x = -sin(a), z = -cos(a)   // the view direction on the floor
         let away: SIMD3<Double> = abs(x) > abs(z) ? [x < 0 ? -1 : 1, 0, 0] : [0, 0, z < 0 ? -1 : 1]
@@ -1190,6 +1272,7 @@ final class AppModel {
     // MARK: Monitor (film camera) input: edits of the camera, so undoable
 
     func monitorDown(_ p: CGPoint) {
+        guard !document.isLocked(.camera) else { return }
         commitLive()
         pause()
         editGesture(true)
@@ -1222,6 +1305,7 @@ final class AppModel {
 
     /// Wheel or pinch on the monitor: `amount` in focal steps, whole steps are taken. Zooms move in 1 mm steps.
     func stepFocal(_ amount: Double) {
+        guard !document.isLocked(.camera) else { return }
         focalScroll += amount
         let steps = Int(focalScroll)
         guard steps != 0, let lens, let low = lens.focalsMm.min(), let high = lens.focalsMm.max() else { return }

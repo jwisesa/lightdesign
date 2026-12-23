@@ -23,7 +23,7 @@ struct ThirdEyeView: View {
             let size = geo.size
             let compact = size.width < 600   // in the dock or floating: picture only
             ZStack(alignment: .topLeading) {
-                MetalView(model: model, kind: .thirdEye, document: model.shown, interacting: model.interacting, gizmos: gizmos, loaded: model.modelsLoaded) { view in
+                MetalView(model: model, kind: .thirdEye, document: model.shown, interacting: model.interacting, gizmos: gizmos, hidden: model.page == .camera, loaded: model.modelsLoaded) { view in
                     view.onDown = { down($0, $1, $2, size) }
                     view.onDrag = { dragged($0, $1, $2, size) }
                     view.onUp = { up($0, size) }
@@ -84,24 +84,33 @@ struct ThirdEyeView: View {
 
     private var viewControls: some View {
         HStack(spacing: 8) {
-            Picker("Gizmo", selection: $model.tool) {
-                Text("Move (W)").tag(GizmoTool.move)
-                Text("Pan/Tilt (E)").tag(GizmoTool.rotate)
+            Picker("Tool", selection: $model.tool) {
+                Text("Select").tag(GizmoTool.select)
+                Text("Move").tag(GizmoTool.move)
+                Text("Rotate").tag(GizmoTool.rotate)
+                Text("Scale").tag(GizmoTool.scale)
             }
             .pickerStyle(.segmented).labelsHidden().fixedSize()
+            .help("Select (Q), Move (W), Rotate: yaw, tilt, roll (E), Scale: character, room and imported models (R)")
+            Toggle("Snap", isOn: $model.snapping).toggleStyle(.button)
+                .help("Snap 0.10 m, 15°, 0.05 (⇧Tab); hold ⌘ while dragging to invert")
+            Divider().frame(height: 16)
             ForEach(ViewPreset.allCases, id: \.self) { preset in
                 Button(preset.rawValue) { model.document.orbit = Navigate.preset(model.document.orbit, preset) }
             }
-            Toggle("Ortho", isOn: Binding(get: { model.document.orbit.ortho == true },
-                                          set: { model.document.orbit.ortho = $0 ? true : nil }))
-                .toggleStyle(.checkbox)
-            Button("From Camera") { model.document.orbit = Navigate.fromCamera(model.document.orbit, model.document.camera) }
-                .help("Move this view to the film camera")
-            Toggle("Light meter", isOn: $model.meterOn)
-                .toggleStyle(.checkbox)
-            Toggle("All cones", isOn: $allGizmos)
-                .toggleStyle(.checkbox)
-                .help("Off: beam cone or camera frustum for the selection only")
+            Button("Frame") { model.frameSelected() }.help("Frame the selection (F)")
+            Menu("View") {
+                Button("From Camera") { model.document.orbit = Navigate.fromCamera(model.document.orbit, model.document.camera) }
+                Button("Frame All (⇧F)") { model.frameAll() }
+                Divider()
+                Toggle("Orthographic (5)", isOn: Binding(get: { model.document.orbit.ortho == true },
+                                                     set: { model.document.orbit.ortho = $0 ? true : nil }))
+                Toggle("Cones of All Lights", isOn: $allGizmos)
+                Toggle("Depth of Field Frames", isOn: $showDOF)
+                Toggle("Timeline (T)", isOn: $model.showTimeline)
+            }
+            .fixedSize()
+            Toggle("Meter", isOn: $model.meterOn).toggleStyle(.button).help("Incident light meter")
         }
         .controlSize(.small)
         .padding(3)
@@ -127,7 +136,7 @@ struct ThirdEyeView: View {
     /// Screen polylines of the current tool's handles, about 80 pt long at any distance.
     private func handleLines(_ size: CGSize) -> [(GizmoHandle, [CGPoint])] {
         let doc = model.shown
-        guard let selection = model.selection, !doc.isHidden(selection),
+        guard let selection = model.selection, !doc.isHidden(selection), !doc.isLocked(selection),
               let origin = Gizmo.origin(selection, doc) else { return [] }
         let m = matrices(size)
         let length = 80 * ViewMath.metresPerPoint(at: origin, view: m.view, proj: m.proj, size: size)
@@ -154,7 +163,7 @@ struct ThirdEyeView: View {
 
     /// PAN and TILT knobs with their angles, where the light or camera points.
     private func knobs(_ size: CGSize) -> [(name: String, at: CGPoint, ring: Int)] {
-        guard let s = model.selection, model.tool == .rotate || aimsWhileMoving(s), !model.shown.isHidden(s) else { return [] }
+        guard let s = model.selection, model.tool == .rotate || aimsWhileMoving(s), !model.shown.isHidden(s), !model.shown.isLocked(s) else { return [] }
         let doc = model.shown, length = ringRadius(s, doc, size) / 0.8 * (aimsWhileMoving(s) ? Self.aimReach : 1)
         let angles: (Double, Double)? = switch s {
         case .camera: (doc.camera.yawDeg, doc.camera.pitchDeg)
@@ -263,6 +272,11 @@ struct ThirdEyeView: View {
         add(limit.nearM, .white.opacity(0.7), "Near", [4, 4])
         add(doc.camera.focusM, .yellow, "Focus", [])
         add(limit.farM, .white.opacity(0.7), "Far", [4, 4])
+        // shallow focus: the three labels would lie on top of each other
+        if out.count == 3, abs(out[0].corners[3].y - out[1].corners[3].y) < 12 || abs(out[2].corners[3].y - out[1].corners[3].y) < 12 {
+            out[1].label += "  (\(num(limit.nearM)) – \(num(limit.farM)))"
+            (out[0].label, out[2].label) = ("", "")
+        }
         return out
     }
 
@@ -286,34 +300,35 @@ struct ThirdEyeView: View {
             Color.clear
             ForEach(s.visibleLights) { light in
                 label("\(light.name)  \(num(light.position.y)) m", at: light.position, size,
-                      selected: model.selection == .light(light.id), spike: Theme.spike(light.id))
+                      selected: model.selection == .light(light.id), locked: s.isLocked(.light(light.id)), spike: Theme.spike(light.id))
             }
             ForEach(s.visibleGrips) { g in
                 label("\(s.names?[Selection.grip(g.id).key] ?? model.catalog.gripName(g))  \(num(g.position.y)) m", at: g.position, size,
-                      selected: model.selection == .grip(g.id), spike: nil)
+                      selected: model.selection == .grip(g.id), locked: s.isLocked(.grip(g.id)), spike: nil)
             }
             // names, once there is more than one to tell apart
             if s.others != nil {
                 ForEach(s.cast.map(\.0).filter { !s.isHidden($0) }, id: \.self) { who in
                     if let m = s.who(who) {
                         label(s.name(of: who) + (who == s.subjectSelection ? " (subject)" : ""), at: m.facePoint(model.catalog) + SIMD3(0, 0.25, 0), size,
-                              selected: model.selection == who, spike: nil)
+                              selected: model.selection == who, locked: s.isLocked(who), spike: nil)
                     }
                 }
             }
             if !s.isHidden(.camera) {
                 label("\(s.name(of: .camera))  \(num(s.camera.position.y)) m", at: s.camera.position, size,
-                      selected: model.selection == .camera, spike: nil)
+                      selected: model.selection == .camera, locked: s.isLocked(.camera), spike: nil)
             }
         }
         .allowsHitTesting(false)
     }
 
     @ViewBuilder
-    private func label(_ text: String, at p: SIMD3<Double>, _ size: CGSize, selected: Bool, spike: Color?) -> some View {
+    private func label(_ text: String, at p: SIMD3<Double>, _ size: CGSize, selected: Bool, locked: Bool, spike: Color?) -> some View {
         if let point = screen(p, size) {
             HStack(spacing: 4) {
                 if let spike { SpikeMark(color: spike, size: 10) }
+                if locked { Image(systemName: "lock.fill").font(.caption2) }
                 Text(text).font(.caption).monospacedDigit()
             }
             .padding(.horizontal, 4)
@@ -369,8 +384,7 @@ struct ThirdEyeView: View {
 
     private func draggable(_ p: CGPoint, _ size: CGSize) -> (selection: Selection, point: SIMD3<Double>)? {
         guard let hit = Picking.hit(p, size: size, model.shown, model.catalog) else { return nil }
-        if case .prop(let id) = hit.selection, model.shown.prop(id)?.locked == true { return nil }
-        return hit
+        return model.shown.isLocked(hit.selection) ? nil : hit
     }
 
     private func down(_ p: CGPoint, _ raw: Int, _ flags: NSEvent.ModifierFlags, _ size: CGSize) {
@@ -503,9 +517,10 @@ struct ThirdEyeView: View {
         if let hit { model.selection = hit }
         let menu = NSMenu()
         if hit != nil {
+            if let hit { menu.addItem(ClosureItem(model.document.isLocked(hit) ? "Unlock" : "Lock") { model.toggleLocked(hit) }) }
             if model.canDuplicate {
                 menu.addItem(ClosureItem("Duplicate") { model.duplicateSelected() })
-                menu.addItem(ClosureItem("Delete") { model.deleteSelected() })
+                if !model.selectionLocked { menu.addItem(ClosureItem("Delete") { model.deleteSelected() }) }
             }
             if let hit, let at = model.focusPoint(hit) { menu.addItem(ClosureItem("Focus Camera Here") { model.focus(on: [at]) }) }
             menu.addItem(ClosureItem("Frame Selection") { model.frameSelected() })

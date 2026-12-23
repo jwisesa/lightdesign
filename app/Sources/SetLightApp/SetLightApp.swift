@@ -83,16 +83,24 @@ struct SetLightApp: App {
                 }
                 // X, F and ⌫ are handled by the key monitor so they never steal typing from text fields.
                 Button("Toggle False Color (X)") { model.document.falseColor.toggle() }
-                Button("Toggle Inspector") { model.showInspector.toggle() }.keyboardShortcut("i", modifiers: [.command, .option])
+                Divider()
+                Button("Library") { model.show(.library) }.keyboardShortcut("3")
+                Button("Light Schedule") { model.show(.lights) }.keyboardShortcut("4")
+                Button("Scopes") { model.show(.scopes) }.keyboardShortcut("5")
+                Button(model.showTimeline ? "Hide Timeline (T)" : "Show Timeline (T)") { model.showTimeline.toggle() }
+                Button(model.page == .camera ? "Back to Set" : "Camera Page") { model.page = model.page == .camera ? .set : .camera }
+                    .keyboardShortcut("c", modifiers: [.command, .shift])
                 Divider()
             }
             CommandMenu("Scene") {
-                Button("Find Fixture") { model.searchFocusRequest += 1 }.keyboardShortcut("f")
+                Button("Search Library (A)") { model.findInLibrary() }.keyboardShortcut("f")
                 Button("Aim Light at Character") { model.aimSelectedLight() }
                     .keyboardShortcut("a", modifiers: [.command, .shift])
-                    .disabled(model.selectedLight == nil)
+                    .disabled(model.selectedLight == nil || model.selectionLocked)
                 Button("Duplicate") { model.duplicateSelected() }.keyboardShortcut("d")
                     .disabled(!model.canDuplicate)
+                Button(model.selectionLocked ? "Unlock (L)" : "Lock (L)") { if let s = model.selection { model.toggleLocked(s) } }.disabled(model.selection == nil)
+                Button("Hide or Show (H)") { if let s = model.selection { model.toggleHidden(s) } }.disabled(model.selection == nil)
                 Button("Frame Selection (F)") { model.frameSelected() }
                 Button("Frame All (⇧F)") { model.frameAll() }
                 Divider()
@@ -100,7 +108,7 @@ struct SetLightApp: App {
                 Button("Record Key (K)") { _ = model.recordKey() }
                     .disabled(model.selection != .camera && model.selection?.isCharacter != true)
                 Divider()
-                Button("Delete (⌫)") { model.deleteSelected() }.disabled(!model.canDuplicate)
+                Button("Delete (⌫)") { model.deleteSelected() }.disabled(!model.canDuplicate || model.selectionLocked)
             }
         }
 

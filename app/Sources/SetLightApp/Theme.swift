@@ -70,29 +70,50 @@ struct TapeSection<Content: View>: View {
     let folds: Bool
     @ViewBuilder let content: Content
     @AppStorage private var closed: Bool
-    init(_ title: String, folds: Bool = false, @ViewBuilder content: () -> Content) {
+    init(_ title: String, folds: Bool = false, startsClosed: Bool = false, @ViewBuilder content: () -> Content) {
         self.title = title
         self.folds = folds
         self.content = content()
-        _closed = AppStorage(wrappedValue: false, "fold.\(title)")
+        _closed = AppStorage(wrappedValue: startsClosed, "fold.\(title)")
     }
     var body: some View {
         Section {
             if !(folds && closed) { content }
         } header: {
             if folds {
-                Button { closed.toggle() } label: {
-                    HStack {
-                        TapeLabel(title)
-                        Spacer()
-                        Image(systemName: "chevron.right").rotationEffect(.degrees(closed ? 0 : 90)).foregroundStyle(.secondary)
-                    }
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityValue(closed ? "Collapsed" : "Expanded")
+                FoldHeader(title: title, closed: $closed)
             } else {
                 TapeLabel(title)
+            }
+        }
+    }
+}
+
+/// Tape label with a chevron: click to fold.
+struct FoldHeader: View {
+    let title: String
+    @Binding var closed: Bool
+    var count: Int?
+    var add: (() -> Void)?
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Button { closed.toggle() } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "chevron.right").font(.caption.bold()).rotationEffect(.degrees(closed ? 0 : 90)).foregroundStyle(.secondary).frame(width: 12)
+                    TapeLabel(title)
+                    if let count { Text("\(count)").font(Theme.label(12)).foregroundStyle(.secondary).monospacedDigit() }
+                    Spacer(minLength: 0)
+                }
+                .frame(minHeight: 28)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(closed ? "Collapsed" : "Expanded")
+            if let add {
+                Button(action: add) { Image(systemName: "plus").frame(width: 24, height: 24).contentShape(Rectangle()) }
+                    .buttonStyle(.plain).foregroundStyle(.secondary)
+                    .help("Add from the library").accessibilityLabel("Add to \(title)")
             }
         }
     }

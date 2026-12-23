@@ -20,7 +20,7 @@ struct MonitorView: View {
         let warning = model.catalog.coverageWarning(model.document.camera)
         ZStack {
                 Theme.viewportSurround
-                MetalView(model: model, kind: .monitor, document: model.shown, interacting: model.interacting, hidden: model.monitorHidden, loaded: model.modelsLoaded, zebra: zebra, peaking: peaking) { view in
+                MetalView(model: model, kind: .monitor, document: model.filmed, interacting: model.interacting, hidden: model.monitorHidden, loaded: model.modelsLoaded, zebra: zebra, peaking: peaking, lut: model.lutRevision) { view in
                     view.onDown = { p, button, _ in if button == 0 { model.monitorDown(p) } }
                     view.onDrag = { _, p, flags in model.monitorDragged(p, option: flags.contains(.option)) }
                     view.onUp = { _ in model.monitorUp(); return nil }
@@ -48,7 +48,7 @@ struct MonitorView: View {
                 photoBar
                     .frame(maxHeight: .infinity, alignment: .top)
                     .padding(6).padding(.top, warning == nil ? 0 : 32)   // under the coverage warning
-                HStack(spacing: 6) { quickCameras; cameras; tools }
+                HStack(spacing: 6) { quickCameras; tools; if model.document.isLocked(.camera) { unlock } }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(6)
                 if let message = model.rendererError {
@@ -104,22 +104,15 @@ struct MonitorView: View {
                 ForEach(0..<doc.cameraCount, id: \.self) { Text(SceneDocument.cameraLetter($0)).tag($0) }
             }
             .pickerStyle(.segmented).labelsHidden().controlSize(.small).fixedSize()
-.help("Switch camera (C)")
+            .help("Switch camera (C)")
         }
     }
 
-    private var cameras: some View {
-        let doc = model.document
-        return Menu {
-            Button("Add Camera") { model.document.addCamera() }
-            Button("Remove Camera \(SceneDocument.cameraLetter(doc.activeCamera))", role: .destructive) { model.document.removeCamera() }
-                .disabled(doc.cameraCount == 1)
-        } label: {
-            Label(doc.cameraCount > 1 ? "Cameras" : "Cam A", systemImage: "video.badge.plus")
-                .labelStyle(.iconOnly)
-        }
-        .menuStyle(.button).controlSize(.small).fixedSize()
-        .help("Add or remove a camera. Each has its own keys; the monitor and stills show the one picked.")
+    /// Why a drag or a swipe does nothing here.
+    private var unlock: some View {
+        Button("Camera Locked", systemImage: "lock.fill") { model.toggleLocked(.camera) }
+            .controlSize(.small).fixedSize()
+            .help("Dragging and zooming are off. Click to unlock")
     }
 
     private var tools: some View {
@@ -234,7 +227,7 @@ struct CameraReadout: View {
         let stop = total > 0 ? "T" + num(Exposure.incidentTStop(lux: total, shutterS: shutter, iso: camera.iso), 1) : "—"
 
         return ScrollView {
-            VStack(alignment: .leading, spacing: 2) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 12, alignment: .leading)], alignment: .leading, spacing: 4) {
                 item("Focus", num(camera.focusM), "m")
                 item("DOF", "\(near) – \(far)", "m", help: dofHelp)
                 item("Face", stop, help: "Incident T-stop from \(num(total, 0)) lx, dome to camera, C = 250 (assumed). Grip and people in the way count, props and walls do not. Bounce, sun and sky are included.")
@@ -248,7 +241,7 @@ struct CameraReadout: View {
                 item("Body", body.map { "\($0.brand) \($0.model)" } ?? "unknown",
                      help: "From data/desqueeze/cameras.json and data/cameras_extended.json")
                 item("Mode", sensor?.name ?? "unknown")
-                item("Lens", lens.map { "\($0.brand) \($0.name)" } ?? "unknown", help: lens?.note ?? "")
+                item("Lens", lens?.title ?? "unknown", help: lens?.note ?? "")
                 if let squeeze = lens?.squeeze, squeeze != 1 {
                     item("Squeeze", "\(squeeze.formatted())x", help: "Monitor shows the desqueezed picture")
                 }
@@ -257,20 +250,24 @@ struct CameraReadout: View {
                 item("Shutter", num(camera.shutterAngleDeg, 1), "°",
                      help: "1/\(num(1 / shutter, 0)) s at \(camera.fps.formatted()) fps")
                 item("ISO", num(camera.iso, 0))
-                ReadoutKey("Lux, dome to camera")
-                    .padding(.top, 4)
-                    .help("Each light at the face with the meter dome toward the camera, as the Face stop reads it. The light schedule instead points the meter at each light, so its numbers differ.")
-                ForEach(s.lights) { light in
-                    let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light, model.catalog.modifiers).basis } ?? .missing
-                    item(light.name, num(lux[light.id] ?? 0, 0), "lx", spike: Theme.spike(light.id), color: basis.label == "DATASHEET" ? nil : basis.color,
-                         help: "\(basis.explanation). At the face, dome to camera, behind grip and people; props and walls not considered.")
+                Section {
+                    ForEach(s.lights) { light in
+                        let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light, model.catalog.modifiers).basis } ?? .missing
+                        item(light.name, num(lux[light.id] ?? 0, 0), "lx", spike: Theme.spike(light.id), color: basis.label == "DATASHEET" ? nil : basis.color,
+                             help: "\(basis.explanation). At the face, dome to camera, behind grip and people; props and walls not considered.")
+                    }
+                } header: {
+                    ReadoutKey("Lux, dome to camera")
+                        .padding(.top, 6)
+                        .help("Each light at the face with the meter dome toward the camera, as the Face stop reads it. The light schedule instead points the meter at each light, so its numbers differ.")
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 12)
             .padding(.vertical, 4)
         }
-        .font(.caption)
+        .font(.callout)
     }
 
     private func item(_ label: String, _ value: String, _ unit: String = "", spike: Color? = nil, color: Color? = nil, help: String = "") -> some View {

@@ -2,19 +2,26 @@ import SetLightCore
 import SetLightRender
 import SwiftUI
 
-/// The centre column: large view, bottom dock, timeline. Both viewports are fixed siblings here and only
-/// their frames change, so docking, floating, hiding and swapping never rebuild a Metal view.
+/// The centre: large view, bottom dock, timeline; or the monitor beside the camera page. Both viewports are fixed
+/// siblings here and only their frames change, so docking, floating, hiding, swapping and the camera page never
+/// rebuild a Metal view.
 struct Stage: View {
     @Bindable var model: AppModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Panel frame while its header is dragged, and the frame it started from.
     @State private var drag: (from: CGRect, now: CGRect)?
+    @AppStorage("dockHeight") private var dockHeight = 300.0
 
     var body: some View {
         GeometryReader { geo in
             let swapped = model.swapped, hidden = model.monitorHidden
             let state = model.dock
-            let layout = DockLayout(geo.size, slotShown: !state.floating && !hidden)
+            let timeline = model.showTimeline ? DockLayout.timelineHeight : 0
+            let dock = min(max(dockHeight, 200), max(200, geo.size.height - timeline - 240))   // the large view keeps 240
+            let layout = DockLayout(geo.size, slotShown: !state.floating && !hidden, dock: dock, timeline: timeline)
+            let onCameraPage = model.page == .camera
+            let columns = min(max(geo.size.width * 0.62, 860), 1080)
+            let picture = CGRect(x: 0, y: 0, width: max(0, geo.size.width - columns), height: min((geo.size.width - columns) / aspect, geo.size.height * 0.6))
             let parked = state.floating ? layout.floating(state.size, corner: state.corner, aspect: aspect) : layout.slot
             // hidden and docked there is no slot: the hidden view waits at its floating spot
             let inset = drag?.now ?? (parked.width > 0 ? parked : layout.floating(state.size, corner: state.corner, aspect: aspect))
@@ -22,16 +29,24 @@ struct Stage: View {
 
             ZStack(alignment: .topLeading) {
                 Theme.panel
-                LightSchedule(model: model).placed(layout.sheet)
-                ScopeColumn(model: model).placed(layout.scope)
-                Timeline(model: model)
-                    .placed(CGRect(x: 0, y: layout.slot.maxY, width: geo.size.width, height: DockLayout.timelineHeight))
+                DockPanel(model: model).placed(layout.sheet.union(layout.scope))
+                    .opacity(onCameraPage ? 0 : 1).allowsHitTesting(!onCameraPage).accessibilityHidden(onCameraPage)
+                if onCameraPage {
+                    ScopeColumn(model: model).placed(CGRect(x: 0, y: picture.maxY, width: picture.width, height: geo.size.height - picture.maxY))
+                    CameraPage(model: model).placed(CGRect(x: picture.width, y: 0, width: columns, height: geo.size.height))
+                } else {
+                    if model.showTimeline {
+                        Timeline(model: model).placed(CGRect(x: 0, y: layout.slot.maxY, width: geo.size.width, height: timeline))
+                    }
+                    resizer(total: geo.size.height - timeline).placed(CGRect(x: 0, y: layout.main.maxY - 4, width: geo.size.width, height: 8)).zIndex(1)
+                }
 
-                pane("Third eye", isInset: swapped, area: geo.size, layout: layout) { ThirdEyeView(model: model) }
+                pane("Third eye", isInset: swapped && !onCameraPage, area: geo.size, layout: layout) { ThirdEyeView(model: model) }
                     .placed(swapped ? inset : layout.main)
+                    .opacity(onCameraPage ? 0 : 1).allowsHitTesting(!onCameraPage).accessibilityHidden(onCameraPage)
                     .zIndex(swapped ? 2 : 0)
-                pane("Monitor", isInset: !swapped, area: geo.size, layout: layout) { MonitorView(model: model) }
-                    .placed(swapped ? layout.main : inset)
+                pane("Monitor", isInset: !swapped && !onCameraPage, area: geo.size, layout: layout) { MonitorView(model: model) }
+                    .placed(onCameraPage ? picture : swapped ? layout.main : inset)
                     .opacity(hidden ? 0 : 1)
                     .allowsHitTesting(!hidden)
                     .accessibilityHidden(hidden)
@@ -39,7 +54,7 @@ struct Stage: View {
 
                 if overDock {
                     Rectangle().strokeBorder(Theme.tape, lineWidth: 2)
-                        .placed(DockLayout(geo.size, slotShown: true).slot)
+                        .placed(DockLayout(geo.size, slotShown: true, dock: dock, timeline: timeline).slot)
                         .allowsHitTesting(false)
                         .zIndex(3)
                 }
@@ -54,6 +69,16 @@ struct Stage: View {
             .coordinateSpace(.named("stage"))
         }
         .clipped()
+    }
+
+    /// The dock's upper edge: drag it for a bigger library or a bigger set; double-click for the usual height.
+    private func resizer(total: Double) -> some View {
+        Color.clear.contentShape(Rectangle())
+            .pointerStyle(.rowResize)
+            .gesture(DragGesture(minimumDistance: 1, coordinateSpace: .named("stage")).onChanged { dockHeight = min(max(total - $0.location.y, 200), max(200, total - 240)) })
+            .onTapGesture(count: 2) { dockHeight = 300 }
+            .help("Drag to resize")
+            .accessibilityHidden(true)
     }
 
     private var glide: SwiftUI.Animation? { reduceMotion ? nil : .timingCurve(0.23, 1, 0.32, 1, duration: 0.26) }
@@ -139,6 +164,50 @@ private extension View {
     }
 }
 
+/// The dock beside the monitor: library, light schedule or scopes.
+struct DockPanel: View {
+    @Bindable var model: AppModel
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 4) {
+                ForEach(Array(DockTab.allCases.enumerated()), id: \.element) { i, tab in
+                    Button { model.dockTab = tab } label: {
+                        Group {
+                            if model.dockTab == tab { TapeLabel(tab.rawValue) } else {
+                                Text(tab.rawValue.uppercased()).font(Theme.label(12)).tracking(Theme.labelTracking).foregroundStyle(.secondary).padding(.horizontal, 8).padding(.top, 2)
+                            }
+                        }
+                        .fixedSize().frame(height: 28).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .help("\(tab.rawValue) (⌘\(i + 3))")
+                    .accessibilityAddTraits(model.dockTab == tab ? .isSelected : [])
+                }
+                Spacer(minLength: 8)
+                if model.dockTab == .library {
+                    Picker("Shelf", selection: $model.library) { ForEach(LibraryKind.allCases, id: \.self) { Text($0.rawValue).tag($0) } }
+                        .pickerStyle(.segmented).labelsHidden().fixedSize()
+                }
+            }
+            .padding(.horizontal, 12).frame(height: 38)
+            ZStack {
+                // stays mounted, so its search and scroll position survive a look at the other tabs
+                LibraryView(model: model).opacity(model.dockTab == .library ? 1 : 0).allowsHitTesting(model.dockTab == .library).accessibilityHidden(model.dockTab != .library)
+                switch model.dockTab {
+                case .library: EmptyView()
+                case .lights: LightSchedule(model: model)
+                case .scopes: ScopeColumn(model: model, wide: true)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .background(Theme.panel)
+        .overlay(alignment: .top) { Theme.edge.frame(height: 1) }
+        .overlay(alignment: .leading) { Theme.edge.frame(width: 1) }
+    }
+}
+
 struct LightSchedule: View {
     let model: AppModel
     private static let widths = [58.0, 62, 56, 76, 44, 44, 50, 72]
@@ -147,19 +216,13 @@ struct LightSchedule: View {
     var body: some View {
         let rows = FloorPlan.schedule(model.panelDocument, model.catalog, includeHidden: true)
         VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                TapeLabel("Light schedule")
-                Spacer()
-                ReadoutKey("\(rows.count)")
-            }
-            .padding(.horizontal, 12).padding(.top, 8)
             if rows.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("No lights on this set yet.").font(.callout).foregroundStyle(.secondary)
-                    Button("Find a Fixture") { model.searchFocusRequest += 1 }.help("Search the catalog (⌘F)")
+                    Button("Find a Fixture") { model.findInLibrary(.fixtures) }.help("Search the catalog (⌘F)")
                 }
                 .padding(.horizontal, 12)
-                Spacer()
+                Spacer(minLength: 0)
             } else {
                 GeometryReader { geo in
                     ScrollView([.horizontal, .vertical]) {
@@ -178,8 +241,8 @@ struct LightSchedule: View {
                 footer
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Theme.panel)
-        .overlay(alignment: .top) { Theme.edge.frame(height: 1) }
         .environment(model)   // for ScrubField's one-drag-one-undo
     }
 
@@ -220,7 +283,8 @@ struct LightSchedule: View {
                  cells: [
                     field(light, "dimmer percent", 0, { $0.dimmer * 100 }, { $0.dimmer = $1 / 100 }, 0...100, 1, 1),
                     field(light, "CCT", 1, { Photometry.cct($0, fixture) }, { $0.cctK = $1 }, Photometry.cctRange(fixture), 100, 0),
-                    field(light, "head height", 2, { $0.position.y }, { $0.position.y = $1 }, 0...20, 0.05, 2),
+                    AnyView(field(light, "head height", 2, { $0.position.y }, { $0.position.y = $1 }, 0...20, 0.05, 2)
+                        .disabled(model.panelDocument.isLocked(.light(r.id)))),
                     AnyView(Text(on ? r.lux : "off")),
                     AnyView(Text(r.watts).help(Power.wattsHelp)),
                     AnyView(Text(r.amps)),
@@ -319,6 +383,7 @@ private struct ScheduleField: View {
 
 struct ScopeColumn: View {
     let model: AppModel
+    var wide = false   // in the dock: picture and numbers side by side
 
     /// Which encoding the scope shows: scene (display) or the recorded log codes.
     static func scopeTitle(_ model: AppModel) -> String {
@@ -329,8 +394,19 @@ struct ScopeColumn: View {
     }
 
     var body: some View {
+        let layout = wide ? AnyLayout(HStackLayout(alignment: .top, spacing: 0)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+        layout {
+            waveform.frame(maxWidth: wide ? 420 : .infinity)
+            CameraReadout(model: model)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(Theme.panel)
+        .onAppear { model.scheduleScope() }   // not read while nobody was looking
+    }
+
+    private var waveform: some View {
         VStack(alignment: .leading, spacing: 6) {
-            TapeLabel(Self.scopeTitle(model)).padding(.horizontal, 12).padding(.top, 8)
+            ReadoutKey(Self.scopeTitle(model))
             ZStack {
                 Theme.viewportSurround
                 if model.monitorHidden {
@@ -339,16 +415,12 @@ struct ScopeColumn: View {
                     Image(decorative: image, scale: 1).resizable().interpolation(.none)
                 }
             }
-            .frame(height: 72)
+            .frame(minHeight: 72, maxHeight: wide ? .infinity : 160)
             .overlay { Rectangle().strokeBorder(Theme.edge) }
-            .padding(.horizontal, 12)
             .accessibilityElement()
             .accessibilityLabel("Luminance waveform of the monitor picture")
-            CameraReadout(model: model)
         }
-        .background(Theme.panel)
-        .overlay(alignment: .top) { Theme.edge.frame(height: 1) }
-        .overlay(alignment: .leading) { Theme.edge.frame(width: 1) }
+        .padding(.horizontal, 12).padding(.top, wide ? 0 : 10).padding(.bottom, wide ? 12 : 0)
     }
 
     /// Tape-white dots, brighter where more pixels share a level.

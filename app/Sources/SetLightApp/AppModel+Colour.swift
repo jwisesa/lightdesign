@@ -9,7 +9,7 @@ extension AppModel {
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         do {
             let cube = try CubeLUT.load(url)
-            renderer?.lut = cube
+            setLUT(cube)
             loadedLUT = url.path
             lutSummary = cube.summary
             lutMessage = nil
@@ -22,7 +22,7 @@ extension AppModel {
     }
 
     func clearLUT() {
-        renderer?.lut = nil
+        setLUT(nil)
         lutSummary = nil
         lutMessage = nil
         guard var c = document.colour else { return }
@@ -34,19 +34,19 @@ extension AppModel {
     /// After a scene opens: load the LUT its file names, if it still exists.
     func syncLUT() {
         guard let path = document.colour?.lutPath else {
-            if renderer?.lut != nil { renderer?.lut = nil; lutSummary = nil }
+            if renderer?.lut != nil { setLUT(nil); lutSummary = nil }
             return
         }
         if loadedLUT == path, renderer?.lut != nil { return }
         do {
             let cube = try CubeLUT.load(URL(fileURLWithPath: path))
-            renderer?.lut = cube
+            setLUT(cube)
             loadedLUT = path
             lutSummary = cube.summary
             lutMessage = nil
         } catch {
             // never show another shot's LUT under this one's name
-            renderer?.lut = nil
+            setLUT(nil)
             (loadedLUT, lutSummary) = (nil, nil)
             lutMessage = "\(URL(fileURLWithPath: path).lastPathComponent): \(error)"
         }

@@ -12,6 +12,9 @@ final class ViewportView: MTKView, MTKViewDelegate {
     var gizmos = Gizmos.all
     var interacting = false
     var zebra = false, peaking = false
+    /// What the picture was last asked for, so that an unrelated SwiftUI update does not redraw it.
+    var shownFor: MetalView.Look?
+    var redraws = 0   // for the tests
     /// Mouse input for the third eye: button 0 left, 1 right, 2 other.
     var onDown: ((CGPoint, Int, NSEvent.ModifierFlags) -> Void)?
     var onDrag: ((CGSize, CGPoint, NSEvent.ModifierFlags) -> Void)?
@@ -155,6 +158,7 @@ struct MetalView: NSViewRepresentable {
     var hidden = false
     var loaded = 0   // changes when an imported file arrives
     var zebra = false, peaking = false   // monitor aids
+    var lut = 0   // changes with the LUT in the renderer
     var configure: (ViewportView) -> Void = { _ in }
 
     func makeNSView(context: Context) -> ViewportView {
@@ -170,6 +174,11 @@ struct MetalView: NSViewRepresentable {
         return view
     }
 
+    /// Everything that changes the picture.
+    struct Look: Equatable {
+        var document: SceneDocument, gizmos: Gizmos, interacting, hidden, zebra, peaking: Bool, loaded, lut: Int
+    }
+
     func updateNSView(_ view: ViewportView, context: Context) {
         view.scene3D = document
         view.gizmos = gizmos
@@ -177,7 +186,13 @@ struct MetalView: NSViewRepresentable {
         (view.zebra, view.peaking) = (zebra, peaking)
         configure(view)
         view.isHidden = hidden
-        view.needsDisplay = true
+        var look = Look(document: document, gizmos: gizmos, interacting: interacting, hidden: hidden, zebra: zebra, peaking: peaking, loaded: loaded, lut: lut)
+        if kind == .monitor { look.document.orbit = OrbitState() }
+        if view.shownFor != look {
+            view.shownFor = look
+            view.redraws += 1
+            view.needsDisplay = true
+        }
     }
 }
 

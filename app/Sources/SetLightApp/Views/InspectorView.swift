@@ -6,18 +6,35 @@ import simd
 /// Label, scrubbable number, unit. Values are clamped to `range`.
 struct NumberRow: View {
     let title: String
+    var field: String? = nil        // the field's accessibility name, when the label is too short
     @Binding var value: Double
     var unit = ""
     var range: ClosedRange<Double> = -100...100
     var step = 0.05
     var digits = 2
     var reset: Double? = nil        // double-click the label to go back to this
+    var slider = false              // a full-width slider under the number
+
+    @Environment(AppModel.self) private var model
 
     var body: some View {
+        if slider {
+            VStack(spacing: 4) {
+                row
+                Slider(value: Binding(get: { min(max(value, range.lowerBound), range.upperBound) }, set: { v in   // whole steps of 1, or the field's when finer or coarser
+                    let grid = step > 10 ? step : 1
+                    value = min(max((v / grid).rounded() * grid, range.lowerBound), range.upperBound)
+                }), in: range, onEditingChanged: model.editGesture) { Text(title) }
+                    .labelsHidden()
+            }
+        } else { row }
+    }
+
+    private var row: some View {
         LabeledContent {
             HStack(spacing: 4) {
-                ScrubField(title: title, value: $value, range: range, step: step, digits: digits)
-                Text(unit).foregroundStyle(.secondary).frame(width: 24, alignment: .leading)
+                ScrubField(title: field ?? title, value: $value, range: range, step: step, digits: digits)
+                Text(unit).foregroundStyle(.secondary).fixedSize().frame(minWidth: 24, alignment: .leading)
             }
         } label: {
             ResetLabel(title: title, reset: reset.map { v in { value = v } })
@@ -40,7 +57,7 @@ struct ResetLabel: View {
 }
 
 /// Standard values only; a value from an older file stays selectable. The number drags through them.
-private struct ValuePicker: View {
+struct ValuePicker: View {
     let title: String
     @Binding var value: Double
     let values: [Double]
@@ -49,7 +66,7 @@ private struct ValuePicker: View {
     var body: some View {
         LabeledContent(title) {
             HStack(spacing: 4) {
-                ScrubField(title: title, value: $value, range: 0...1_000_000, step: 1, digits: 3, width: 56, choices: values.sorted())
+                ScrubField(title: title, value: $value, range: 0...1_000_000, step: 1, digits: 3, width: 48, choices: values.sorted())
                 Picker(title, selection: $value) {
                     ForEach(Set(values + [value]).sorted(), id: \.self) { Text(label($0)).tag($0) }
                 }
@@ -95,7 +112,7 @@ struct InspectorView: View {
             case .grip:
                 if let g = model.selectedGrip { gripSections(g).id(g.id) }
             case nil:
-                Text("No selection").foregroundStyle(.secondary)
+                Text("Click something on the set or in the layers above. Add with the library below the set.").foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
@@ -116,6 +133,19 @@ struct InspectorView: View {
         // looks the character up each time, so a deleted one is never written back
         let m = Binding<Mannequin>(get: { model.document.who(s) ?? model.document.character },
                                    set: { new in model.document.updateCharacter(s) { $0 = new } })
+        let locked = model.document.isLocked(s)
+        TapeSection("Position and rotation") {
+            NumberRow(title: "Pan", value: m.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1, reset: 0, slider: true)
+                .help("Where the character faces: E and drag the PAN knob, or [ ] for 15° steps")
+            if m.wrappedValue.asset(model.catalog) != nil {
+                NumberRow(title: "Head turn", value: Binding(get: { m.wrappedValue.lookYawDeg ?? 0 },
+                                                              set: { m.wrappedValue.lookYawDeg = $0 == 0 ? nil : $0 }),
+                          unit: "°", range: -Mannequin.maxLookDeg...Mannequin.maxLookDeg, step: 5, digits: 0, reset: 0, slider: true)
+            }
+            NumberRow(title: "X", value: Binding(get: { m.wrappedValue.position.x }, set: { model.document.moveCharacter(s, to: SIMD3($0, m.wrappedValue.position.y, m.wrappedValue.position.z)) }), unit: "m")
+            NumberRow(title: "Z", value: Binding(get: { m.wrappedValue.position.z }, set: { model.document.moveCharacter(s, to: SIMD3(m.wrappedValue.position.x, m.wrappedValue.position.y, $0)) }), unit: "m")
+        }
+        .disabled(locked)
         TapeSection("Character") {
             let who = m.wrappedValue
             let asset = who.asset(model.catalog)
@@ -165,17 +195,17 @@ struct InspectorView: View {
             // a pose the model has no mesh for is not offered
             Picker("Pose", selection: Binding(get: { who.effectivePose(asset) },
                                               set: { new in
-                                                  if !new.hasPrefix("seated"), who.seatProp != nil { model.standUp(s) }
+                                                  if !locked, !new.hasPrefix("seated"), who.seatProp != nil { model.standUp(s) }
                                                   model.document.updateCharacter(s) { $0.pose = new == "standing" ? nil : new }
                                                   // picking a seated pose next to a free chair means sitting on that chair
-                                                  if new.hasPrefix("seated"), let seat = model.document.seatOffer(s, model.catalog) { model.sit(s, on: seat) }
+                                                  if !locked, new.hasPrefix("seated"), let seat = model.document.seatOffer(s, model.catalog) { model.sit(s, on: seat) }
                                               })) {
                 ForEach(Pose.all.filter { asset == nil ? $0.id != "lean" : asset?.poses[$0.id] != nil }, id: \.id) { Text($0.name).tag($0.id) }
             }
             if who.seatProp != nil {
-                Button("Stand up") { model.standUp(s) }
+                Button("Stand up") { model.standUp(s) }.disabled(locked)
             } else if let seat = model.document.seatOffer(s, model.catalog) {
-                Button("Sit on the seat next to them") { model.sit(s, on: seat) }
+                Button("Sit on the seat next to them") { model.sit(s, on: seat) }.disabled(locked)
             }
             if let asset {
                 NumberRow(title: "Height", value: Binding(get: { asset.heightM * (m.wrappedValue.heightScale ?? 1) },
@@ -193,19 +223,8 @@ struct InspectorView: View {
                 NumberRow(title: "Albedo", value: m.albedo, range: 0.02...0.95, step: 0.01, reset: 0.45)
                     .help("Assumed skin and wardrobe average")
             }
-            NumberRow(title: "Pan", value: m.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1, reset: 0)
-            Text("Pan is where the character faces: press E and drag the ring or PAN knob, or [ ] for 15° steps").font(.caption).foregroundStyle(.secondary)
-            if asset != nil {
-                NumberRow(title: "Head turn", value: Binding(get: { m.wrappedValue.lookYawDeg ?? 0 },
-                                                              set: { m.wrappedValue.lookYawDeg = $0 == 0 ? nil : $0 }),
-                          unit: "°", range: -Mannequin.maxLookDeg...Mannequin.maxLookDeg, step: 5, digits: 0, reset: 0)
-            }
             Toggle("Subject (camera and meter)", isOn: Binding(get: { model.document.subjectSelection == s },
                                                                set: { model.document.setSubject($0 ? s : .character) }))
-        }
-        TapeSection("Position") {
-            NumberRow(title: "X", value: Binding(get: { m.wrappedValue.position.x }, set: { model.document.moveCharacter(s, to: SIMD3($0, m.wrappedValue.position.y, m.wrappedValue.position.z)) }), unit: "m")
-            NumberRow(title: "Z", value: Binding(get: { m.wrappedValue.position.z }, set: { model.document.moveCharacter(s, to: SIMD3(m.wrappedValue.position.x, m.wrappedValue.position.y, $0)) }), unit: "m")
         }
     }
 
@@ -254,6 +273,15 @@ struct InspectorView: View {
     }
 
     @ViewBuilder private func propSections(_ p: PropInstance) -> some View {
+        TapeSection("Position and rotation") {
+            NumberRow(title: "Yaw", value: field(p, \.yawDeg), unit: "°", range: -180...180, step: 15, digits: 1, reset: 0, slider: true)
+            NumberRow(title: "X", value: field(p, \.position.x), unit: "m", range: -100...100)
+            NumberRow(title: "Z", value: field(p, \.position.z), unit: "m", range: -100...100)
+            if let lift = p.lift, p.backdrop == nil, !p.isImport {
+                LabeledContent("Above floor") { Text("\(num(lift)) m").monospacedDigit() }.help("Page Up and Down in the third eye")
+            }
+        }
+        .disabled(model.document.isLocked(.prop(p.id)))
         TapeSection("Prop") {
             LabeledContent("Model", value: model.catalog.propName(p.asset))
             if let gear = model.catalog.gearItem(p.asset) {
@@ -265,12 +293,6 @@ struct InspectorView: View {
             if model.catalog.propCategory(p.asset) == "Practicals" {
                 Text("Not a light: add a fixture for its output.").font(.caption).foregroundStyle(.secondary)
             }
-            if let lift = p.lift, p.backdrop == nil, !p.isImport {
-                LabeledContent("Above floor") { Text("\(num(lift)) m").monospacedDigit() }.help("Page Up and Down in the third eye")
-            }
-            Toggle("Locked", isOn: Binding(get: { model.document.prop(p.id)?.locked == true },
-                                           set: { v in model.step { model.updateProp(p.id) { $0.locked = v ? true : nil } } }))
-                .help("Click still selects; dragging it orbits the view")
             let size = model.catalog.propSize(p)
             if let path = Backdrop.path(p.asset), BackdropImage.cached(path) == nil {
                 Label("Picture missing or unreadable: grey sheet.", systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
@@ -301,15 +323,7 @@ struct InspectorView: View {
             }
         }
         if p.backdrop != nil { backdropSection(p) }
-        if p.isImport { scanSection(p) }
-        TapeSection("Position") {
-            NumberRow(title: "X", value: field(p, \.position.x), unit: "m", range: -100...100)
-            NumberRow(title: "Z", value: field(p, \.position.z), unit: "m", range: -100...100)
-            NumberRow(title: "Yaw", value: field(p, \.yawDeg), unit: "°", range: -180...180, step: 15, digits: 1, reset: 0)
-        }
-        Section {
-            Button("Delete Prop", role: .destructive) { model.deleteSelected() }
-        }
+        if p.isImport { scanSection(p).disabled(model.document.isLocked(.prop(p.id))) }
     }
 
     private func backdropValue<T>(_ p: PropInstance, _ path: WritableKeyPath<Backdrop, T>) -> Binding<T> {
@@ -364,6 +378,18 @@ struct InspectorView: View {
 
     @ViewBuilder private func gripSections(_ g: GripInstance) -> some View {
         let m = model.catalog.modifier(g.modifierId)
+        TapeSection("Position and rotation") {
+            NumberRow(title: "Yaw", value: gripField(g, \.yawDeg), unit: "°", range: -180...180, step: 5, digits: 1, reset: 0, slider: true)
+            NumberRow(title: "Tilt", value: gripField(g, \.tiltDeg), unit: "°", range: -90...90, step: 5, digits: 1, reset: 0, slider: true)
+            NumberRow(title: "Roll", value: Binding(get: { model.document.gripItem(g.id)?.rollDeg ?? 0 },
+                                                    set: { v in model.document.updateGrip(g.id) { $0.rollDeg = v == 0 ? nil : v } }),
+                      unit: "°", range: -180...180, step: 5, digits: 1, reset: 0, slider: true)
+                .help("Spins it in its own plane, as at the grip head")
+            NumberRow(title: "Centre height", value: gripField(g, \.position.y), unit: "m", range: 0...20)
+            NumberRow(title: "X", value: gripField(g, \.position.x), unit: "m")
+            NumberRow(title: "Z", value: gripField(g, \.position.z), unit: "m")
+        }
+        .disabled(model.document.isLocked(.grip(g.id)))
         TapeSection("Grip") {
             LabeledContent("Item", value: model.catalog.gripName(g))
             LabeledContent("Stands") { Text(standText(g)).help("Which stands hold it is ASSUMED rigging") }
@@ -392,20 +418,6 @@ struct InspectorView: View {
             } else {
                 Text("'\(g.modifierId)' is not in the catalog").foregroundStyle(Theme.missing)
             }
-        }
-        TapeSection("Position") {
-            NumberRow(title: "X", value: gripField(g, \.position.x), unit: "m")
-            NumberRow(title: "Centre height", value: gripField(g, \.position.y), unit: "m", range: 0...20)
-            NumberRow(title: "Z", value: gripField(g, \.position.z), unit: "m")
-            NumberRow(title: "Yaw", value: gripField(g, \.yawDeg), unit: "°", range: -180...180, step: 5, digits: 1, reset: 0)
-            NumberRow(title: "Tilt", value: gripField(g, \.tiltDeg), unit: "°", range: -90...90, step: 5, digits: 1, reset: 0)
-            NumberRow(title: "Roll", value: Binding(get: { model.document.gripItem(g.id)?.rollDeg ?? 0 },
-                                                    set: { v in model.document.updateGrip(g.id) { $0.rollDeg = v == 0 ? nil : v } }),
-                      unit: "°", range: -180...180, step: 5, digits: 1, reset: 0)
-                .help("Spins it in its own plane, as at the grip head")
-        }
-        Section {
-            Button("Delete", role: .destructive) { model.deleteSelected() }
         }
     }
 
@@ -551,9 +563,12 @@ struct InspectorView: View {
             }
         }
         TapeSection("Room") {
-            NumberRow(title: "Width", value: $model.document.room.width, unit: "m", range: 1...50)
-            NumberRow(title: "Depth", value: $model.document.room.depth, unit: "m", range: 1...50)
-            NumberRow(title: "Height", value: $model.document.room.height, unit: "m", range: 1...20)
+            Group {
+                NumberRow(title: "Width", value: $model.document.room.width, unit: "m", range: 1...50)
+                NumberRow(title: "Depth", value: $model.document.room.depth, unit: "m", range: 1...50)
+                NumberRow(title: "Height", value: $model.document.room.height, unit: "m", range: 1...20)
+            }
+            .disabled(model.document.isLocked(.room))
             Toggle("Ceiling", isOn: $model.document.room.hasCeiling)
             Toggle("Bounce", isOn: Binding(get: { model.document.bounce ?? true }, set: { model.document.bounce = $0 }))
                 .help("Diffuse light reflected by floor, walls and ceiling")
@@ -569,135 +584,39 @@ struct InspectorView: View {
     }
 }
 
+/// What is pulled on the set. Body, lens and recording settings are on the camera page.
 private struct CameraSections: View {
-    @AppStorage("showSources") private var showSources = false
     @Bindable var model: AppModel
-
-    /// Third-stop T-stop markings.
-    private static let angles = [11.25, 22.5, 45, 72, 90, 120, 144, 172.8, 180, 270, 360]
-    private static let rates = [23.976, 24, 25, 29.97, 30, 48, 50, 59.94, 60, 96, 100, 120]
 
     private var rig: Binding<CameraRig> { $model.document.camera }
 
     var body: some View {
-        CameraBodySection(model: model)
-        CameraColourSection(model: model)
-        TapeSection("Lens") {
-            LabeledContent("Series") {
-                SearchDropDown(title: model.lens.map { "\($0.brand) \($0.name)" } ?? "Choose…", prompt: "Search \(model.catalog.lenses.count) lens series",
-                               selected: model.document.camera.lensId,
-                               items: { model.catalog.lenses.map {
-                                   DropItem(id: $0.id, group: $0.brand, name: $0.name,
-                                            detail: "\($0.squeeze == 1 ? "" : "\($0.squeeze.formatted())x · ")\($0.fStopsOnly ? "f-stops · " : "")\($0.imageCircleMm.map { "\(num($0, 1)) mm" } ?? "circle unknown")")
-                               } }, choose: model.setLens)
+        TapeSection("Camera") {
+            LabeledContent("Body") { Text(model.body.map { "\($0.brand) \($0.model)" } ?? "Not in the database").lineLimit(1).truncationMode(.middle) }
+            LabeledContent("Lens") { Text(model.lens?.title ?? "Not in the database").lineLimit(1).truncationMode(.middle) }
+            if let warning = model.catalog.coverageWarning(model.document.camera) {
+                Label(warning, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
             }
-            if let lens = model.lens {
-                ValuePicker(title: "Focal length", value: rig.focalMm, values: lens.focalsMm) { "\(num($0, 0)) mm" }
-                .onChange(of: model.document.camera.focalMm) { _, focal in
-                    let widest = lens.widest(atMm: focal)
-                    if model.document.camera.tStop < widest { model.document.camera.tStop = widest }
-                }
-                if lens.focalsAssumed { assumed("Focal lengths ASSUMED: generic set") }
-                if lens.tStopAssumed { assumed("Some or all T-stops of this series ASSUMED") }
-                if showSources, let status = lens.dataStatus { Text("Lens data: \(status)").font(.caption).foregroundStyle(.secondary) }
-                if lens.fStopsOnly {
-                    Text("f-stops, not T-stops: transmission not published").foregroundStyle(Theme.assumed)
-                }
-                LabeledContent("Squeeze", value: lens.squeezeUnknown ? "unknown, shown as 1x" : "\(lens.squeeze.formatted())x")
-                    .foregroundStyle(lens.squeezeUnknown ? Theme.assumed : .primary)
-                LabeledContent("Mount", value: lens.mount ?? "unknown")
-                LabeledContent("Close focus", value: lens.closeFocus(atMm: model.document.camera.focalMm).map { "\(num($0)) m" } ?? "unknown")
-                    .help("Measured from: \(lens.closeFrom ?? "not stated by the source")")
-                LabeledContent("Image circle", value: lens.imageCircleMm.map { "\(num($0, 1)) mm" } ?? "unknown")
-                    .help(lens.note ?? "")
-                if let warning = model.catalog.coverageWarning(model.document.camera) {
-                    Label(warning, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
-                }
-                SourceLink(url: lens.sourceUrl)
-            }
-            ValuePicker(title: model.lens?.fStopsOnly == true ? "f-stop" : "T-stop", value: rig.tStop, values: stopChoices) { "\(model.lens?.fStopsOnly == true ? "f/" : "T")\($0.formatted())" }
+            Button("Open Camera Page") { model.page = .camera }.help("Body, lens, shutter, recording, support and slate (⇧⌘C)")
+        }
+        TapeSection("Lens and exposure") {
+            FocalPicker(model: model)
+            StopPicker(model: model)
+            ValuePicker(title: "ISO", value: rig.iso, values: Exposure.isos) { num($0, 0) }
             focusSlider
             focusButtons
         }
-        if let lens = model.lens { lensCharacter(lens) }
-        TapeSection("Exposure") {
-            ValuePicker(title: "Shutter angle", value: rig.shutterAngleDeg, values: Self.angles) { "\($0.formatted())°" }
-            ValuePicker(title: "Frame rate", value: rig.fps, values: Self.rates) { "\($0.formatted()) fps" }
-            ValuePicker(title: "ISO", value: rig.iso, values: Exposure.isos) { num($0, 0) }
-            Picker("Frame lines", selection: rig.frameLineAspect) {
-                Text("None").tag(Double?.none)
-                ForEach(CameraRig.frameAspects, id: \.ratio) { Text($0.name).tag(Double?.some($0.ratio)) }
-                if let a = model.document.camera.frameLineAspect, !CameraRig.frameAspects.contains(where: { $0.ratio == a }) {
-                    Text("\(num(a)):1").tag(Double?.some(a))
-                }
-            }
-        }
-        TapeSection("Position") {
+        TapeSection("Position and rotation") {
+            NumberRow(title: "Pan", value: rig.yawDeg, unit: "°", range: -180...180, step: 1, digits: 1, reset: 0, slider: true)
+            NumberRow(title: "Tilt", value: rig.pitchDeg, unit: "°", range: -90...90, step: 1, digits: 1, reset: 0, slider: true)
+            NumberRow(title: "Roll", value: rig.rollDeg, unit: "°", range: -180...180, step: 1, digits: 1, reset: 0, slider: true)
+            Button("Aim at Character") { model.aimCameraAtCharacter() }
             NumberRow(title: "X", value: rig.position.x, unit: "m")
             NumberRow(title: "Lens height", value: rig.position.y, unit: "m", range: 0...20, reset: 1.6)
             NumberRow(title: "Z", value: rig.position.z, unit: "m")
-            NumberRow(title: "Pan", value: rig.yawDeg, unit: "°", range: -180...180, step: 1, digits: 1, reset: 0)
-            NumberRow(title: "Tilt", value: rig.pitchDeg, unit: "°", range: -90...90, step: 1, digits: 1, reset: 0)
-            NumberRow(title: "Roll", value: rig.rollDeg, unit: "°", range: -180...180, step: 1, digits: 1, reset: 0)
-            Button("Aim at Character") { model.aimCameraAtCharacter() }
         }
-        TapeSection("Support") {
-            Picker("Camera support", selection: Binding(get: { model.document.camera.supportKind }, set: { v in
-                model.document.camera.support = v?.rawValue
-                model.document.camera.trackYawDeg = v?.usesTrack == true ? model.document.camera.yawDeg : nil
-            })) {
-                Text("None").tag(CameraSupport?.none)
-                ForEach(CameraSupport.allCases, id: \.self) { Text($0.label).tag(CameraSupport?.some($0)) }
-            }
-            .help("Stands on the set, follows the lens height, casts shadows and appears in the plan and equipment list")
-            if let warning = model.document.camera.supportKind?.warning(model.document) {
-                Label(warning, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
-            }
-            if model.document.camera.supportKind?.usesTrack == true {
-                NumberRow(title: "Track direction", value: Binding(get: { model.document.camera.trackYawDeg ?? model.document.camera.yawDeg },
-                                                                   set: { model.document.camera.trackYawDeg = $0 }),
-                          unit: "°", range: -180...180, step: 5, digits: 1)
-            }
-            let shape = model.catalog.cameraShape(model.document.camera)
-            Text("Body shape: \(shape.kind.rawValue)\(shape.isAssumedSize ? ", size ASSUMED" : ", \(shape.note?.contains("ASSUMED") == true ? "size partly ASSUMED" : "published size")"). Support sizes ASSUMED.")
-                .font(.caption).foregroundStyle(.secondary)
-        }
-        SlateSection(model: model)
-    }
-
-    @ViewBuilder private func assumed(_ text: String) -> some View {
-        if showSources {
-            Text(text).foregroundStyle(Theme.assumed)
-                .help("The lens database does not state this; it is a placeholder, not a datasheet value")
-        }
-    }
-
-    private var stopChoices: [Double] {
-        let widest = model.lens?.widest(atMm: model.document.camera.focalMm) ?? 0
-        return (Exposure.tStops.filter { $0 >= widest } + [widest]).filter { $0 > 0 }
-    }
-
-    /// Logarithmic, so close focus gets most of the travel.
-    @ViewBuilder private func lensCharacter(_ lens: LensSeries) -> some View {
-        let c = lens.character, setup = model.document.lensSetup ?? LensSetup()
-        let on = setup.enabled ?? c.characterised
-        TapeSection("Lens character", folds: true) {
-            Toggle("Lens character", isOn: Binding(get: { on }, set: { v in
-                var n = model.document.lensSetup ?? LensSetup(); n.enabled = v; model.document.lensSetup = n }))
-            if !c.characterised { assumed("Uncharacterised lens: off by default; values ASSUMED") }
-            if on {
-                let shape = c.rounded > 0.5 ? "rounded" : "straight"
-                LabeledContent("Bokeh", value: "\(c.blades) blades, \(shape), \(c.bokehModel.rawValue)\(lens.squeeze > 1 ? " (\(c.bokehModel == .rear ? "round" : "oval") discs)" : "")")
-                LabeledContent("Falloff", value: "cos\u{2074} + \(c.opticalVignetteStops ?? lens.vignetteCornerStops != nil ? "optical vignette" : "no optical number")")
-                HStack {
-                    ResetLabel(title: "Flare") { var n = model.document.lensSetup ?? LensSetup(); n.flare = nil; model.document.lensSetup = n }
-                    Slider(value: Binding(get: { setup.flare ?? LensSetup.defaultFlare }, set: { v in
-                        var n = model.document.lensSetup ?? LensSetup(); n.flare = v; model.document.lensSetup = n }),
-                           in: 0...1, onEditingChanged: model.editGesture) { Text("Flare") }.labelsHidden()
-                }
-            }
-            if showSources { Text(c.evidenceLine).font(.caption).foregroundStyle(.secondary) }
-        }
+        .disabled(model.document.isLocked(.camera))
+        TapeSection("Shutter") { ShutterRows(model: model) }
     }
 
     @ViewBuilder private var focusButtons: some View {
@@ -733,103 +652,56 @@ private struct CameraSections: View {
         }
     }
 
+    /// Logarithmic, so close focus gets most of the travel.
     private var focusSlider: some View {
         let near = max(model.lens?.closeFocus(atMm: model.document.camera.focalMm) ?? 0.3, 0.05), far = 30.0
         let position = Binding(
             get: { log(min(max(model.document.camera.focusM, near), far)) },
             set: { model.document.camera.focusM = (exp($0) * 100).rounded() / 100 })
-        return LabeledContent("Focus") {
-            HStack {
-                Slider(value: position, in: log(near)...log(far), onEditingChanged: model.editGesture) { Text("Focus") }
-                    .labelsHidden()
-                    .accessibilityValue("\(num(model.document.camera.focusM)) metres")
-                ScrubField(title: "Focus distance", value: $model.document.camera.focusM, range: near...1000, step: 0.05, width: 52)
-                Text("m").foregroundStyle(.secondary)
-            }
+        return VStack(spacing: 4) {
+            NumberRow(title: "Focus", field: "Focus distance", value: $model.document.camera.focusM, unit: "m", range: near...1000, step: 0.05)
+            Slider(value: position, in: log(near)...log(far), onEditingChanged: model.editGesture) { Text("Focus") }
+                .labelsHidden()
+                .accessibilityValue("\(num(model.document.camera.focusM)) metres")
         }
+    }
+}
+
+struct FocalPicker: View {
+    @Bindable var model: AppModel
+    var body: some View {
+        if let lens = model.lens {
+            ValuePicker(title: "Focal length", value: $model.document.camera.focalMm, values: lens.focalsMm) { "\(num($0, 0)) mm" }
+                .onChange(of: model.document.camera.focalMm) { _, focal in
+                    let widest = lens.widest(atMm: focal)
+                    if model.document.camera.tStop < widest { model.document.camera.tStop = widest }
+                }
+        }
+    }
+}
+
+/// Third-stop markings, from the widest the lens has at this focal length.
+struct StopPicker: View {
+    @Bindable var model: AppModel
+    var body: some View {
+        let f = model.lens?.fStopsOnly == true, widest = model.lens?.widest(atMm: model.document.camera.focalMm) ?? 0
+        ValuePicker(title: f ? "f-stop" : "T-stop", value: $model.document.camera.tStop,
+                    values: (Exposure.tStops.filter { $0 >= widest } + [widest]).filter { $0 > 0 }) { "\(f ? "f/" : "T")\($0.formatted())" }
+    }
+}
+
+struct ShutterRows: View {
+    @Bindable var model: AppModel
+    private static let angles = [11.25, 22.5, 45, 72, 90, 120, 144, 172.8, 180, 270, 360]
+    private static let rates = [23.976, 24, 25, 29.97, 30, 48, 50, 59.94, 60, 96, 100, 120]
+    var body: some View {
+        ValuePicker(title: "Shutter angle", value: $model.document.camera.shutterAngleDeg, values: Self.angles) { "\($0.formatted())°" }
+        ValuePicker(title: "Frame rate", value: $model.document.camera.fps, values: Self.rates) { "\($0.formatted()) fps" }
     }
 }
 
 struct DropItem: Identifiable {
     let id: String, group: String, name: String, detail: String
-}
-
-// Never dragged: like LightIdentity, these read `panelDocument` and are skipped during a drag.
-private struct CameraBodySection: View {
-    let model: AppModel
-
-    var body: some View {
-        let camera = model.panelDocument.camera
-        let body = model.catalog.body(camera)
-        TapeSection("Camera") {
-            LabeledContent("Body") {
-                SearchDropDown(title: body.map { "\($0.brand) \($0.model)" } ?? "Choose…", prompt: "Search \(model.catalog.cameras.count) cameras",
-                               selected: camera.bodyId,
-                               items: { model.catalog.cameras.map {
-                                   DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: "\($0.mount.map { "\($0) · " } ?? "")\($0.modes.count) mode\($0.modes.count == 1 ? "" : "s")")
-                               } }, choose: model.setBody)
-            }
-            if let body {
-                Picker("Sensor mode", selection: Binding(get: { camera.sensorMode }, set: { model.document.camera.sensorMode = $0 })) {
-                    ForEach(body.modes, id: \.name) { Text($0.name).tag($0.name) }
-                }
-                let s = model.catalog.sensor(camera)
-                LabeledContent("Sensor") { Text("\(num(s.widthMm)) × \(num(s.heightMm)) mm").monospacedDigit() }
-                if s.sizeAssumed == true {
-                    Text("Sensor area ASSUMED: derived or unverified in the source").font(.caption).foregroundStyle(Theme.assumed)
-                }
-                if let w = s.pxW, let h = s.pxH {
-                    LabeledContent("Resolution") { Text("\(w) × \(h)").monospacedDigit() }
-                }
-                LabeledContent("Max frame rate") {
-                    Text(s.maxFps.map { "\($0.formatted()) fps\(s.maxFpsAssumed == true ? " ASSUMED" : "")" } ?? "unknown")
-                        .foregroundStyle(s.maxFpsAssumed == true || camera.fps > s.maxFps ?? .infinity ? Theme.assumed : .primary)
-                }
-                .help("Highest rate any codec records in this mode; the scene runs at \(camera.fps.formatted()) fps")
-                LabeledContent("Mount", value: body.mount ?? "unknown")
-                LabeledContent("Base ISO", value: body.baseIso.map { $0.map { num($0, 0) }.joined(separator: " / ") } ?? "unknown")
-                LabeledContent("Dynamic range", value: body.dynamicRangeStops.map { "\($0.formatted()) stops" } ?? "unknown")
-                    .help("As published; makers measure it differently")
-                LabeledContent("Log curve", value: body.logCurve ?? "unknown")
-                if body.infoConfidence == "third_party" {
-                    Text("Mount, ISO, range and curve from a third-party page").font(.caption).foregroundStyle(.secondary)
-                }
-                SourceLink(url: body.infoUrl)
-                if s.flagged == true {
-                    LabeledContent("Database flag", value: "d")
-                        .help("This mode carries the database's d flag, which is not explained there. Check the source.")
-                }
-                SourceLink(url: s.sourceUrl)
-            } else {
-                Text("Camera '\(camera.bodyId)' is not in the database").foregroundStyle(Theme.missing)
-            }
-        }
-    }
-}
-
-private struct SlateSection: View {
-    let model: AppModel
-
-    var body: some View {
-        TapeSection("Slate", folds: true) {
-            field("Production", \.production)
-            field("Scene", \.scene)
-            field("Shot", \.shot)
-            field("Take", \.take)
-        }
-    }
-
-    /// An empty field is stored as absent, and so is an empty slate.
-    private func field(_ title: String, _ path: WritableKeyPath<Slate, String?>) -> some View {
-        TextField(title, text: Binding(
-            get: { model.panelDocument.slate?[keyPath: path] ?? "" },
-            set: {
-                var slate = model.document.slate ?? Slate()
-                slate[keyPath: path] = $0.isEmpty ? nil : $0
-                model.document.slate = slate == Slate() ? nil : slate
-            }))
-            .help("Printed on exported stills")
-    }
 }
 
 /// A drop-down with a search field: items grouped (by brand) in a popover.
@@ -840,45 +712,58 @@ private struct SearchDropDown: View {
     let items: () -> [DropItem]   // built only while the popover is open, not on every drag step
     let choose: (String) -> Void
     @State private var open = false
-    @State private var query = ""
-    @State private var picked: String?
-    @FocusState private var searching: Bool
 
     var body: some View {
-        Button {
-            (query, picked, open) = ("", nil, true)
-        } label: {
+        Button { open = true } label: {
             HStack(spacing: 4) {
                 Text(title).lineLimit(1).truncationMode(.middle)
                 Image(systemName: "chevron.up.chevron.down").font(.caption2)
             }
         }
         .help(title)
-        .popover(isPresented: $open, arrowEdge: .leading) { list }
+        .popover(isPresented: $open, arrowEdge: .trailing) {
+            SearchList(prompt: prompt, selected: selected, items: items()) { choose($0); open = false }
+                .frame(width: 380, height: 420)
+        }
     }
+}
 
-    private var list: some View {
-        let hits = items().filter { matches(query, "\($0.group) \($0.name) \($0.detail)") }
+/// A searchable list grouped by brand. In a popover a double-click or Return chooses; `live` chooses with every selection.
+struct SearchList: View {
+    let prompt: String
+    let selected: String
+    let items: [DropItem]
+    var live = false
+    let choose: (String) -> Void
+    @State private var query = ""
+    @State private var picked: String?
+    @FocusState private var searching: Bool
+
+    var body: some View {
+        let hits = items.filter { matches(query, "\($0.group) \($0.name) \($0.detail)") }
         let groups = Dictionary(grouping: hits, by: \.group).sorted { $0.key.localizedStandardCompare($1.key) == .orderedAscending }
-        return VStack(spacing: 0) {
+        VStack(spacing: 0) {
             TextField(prompt, text: $query)
                 .textFieldStyle(.roundedBorder)
                 .focused($searching)
                 .padding(8)
                 .onSubmit { pick(picked ?? groups.first?.value.first?.id) }
             ScrollViewReader { proxy in
-                List(selection: $picked) {
+                // headers are plain rows: a floating one would lie over the names here
+                List(selection: live ? Binding(get: { selected }, set: { if let id = $0, id != selected { choose(id) } }) : $picked) {
                     ForEach(groups, id: \.key) { group, rows in
-                        Section(group) {
-                            ForEach(rows) { item in
-                                HStack {
-                                    Text(item.name).lineLimit(1).help(item.name)
-                                    if item.id == selected { Image(systemName: "checkmark") }
-                                    Spacer()
-                                    Text(item.detail).font(.caption).foregroundStyle(.secondary)
-                                }
-                                .tag(item.id)
+                        Text(group).font(.caption.bold()).foregroundStyle(.secondary).padding(.top, 6).selectionDisabled().accessibilityAddTraits(.isHeader)
+                            .listRowSeparator(.hidden)
+                        ForEach(rows) { item in
+                            HStack {
+                                Text(item.name).lineLimit(1).truncationMode(.middle)
+                                if item.id == selected { Image(systemName: "checkmark") }
+                                Spacer(minLength: 8)
+                                Text(item.detail).font(.caption).foregroundStyle(.secondary).lineLimit(1).layoutPriority(live ? 0 : 1)
                             }
+                            .listRowSeparator(.hidden)
+                            .help("\(item.name) · \(item.detail)")
+                            .tag(item.id)
                         }
                     }
                 }
@@ -887,22 +772,35 @@ private struct SearchDropDown: View {
                     pick(picked)
                     return .handled
                 }
-                .onAppear { proxy.scrollTo(selected, anchor: .center) }
+                .scrollContentBackground(live ? .hidden : .automatic)
+                .overlay { if groups.isEmpty { ContentUnavailableView("Nothing Found", systemImage: "magnifyingglass") } }
+                .task { proxy.scrollTo(selected, anchor: .center) }
             }
         }
-        .frame(width: 380, height: 420)
-        .onAppear { searching = true }
+        .onAppear { if !live { searching = true } }
         .onChange(of: query) { picked = nil }
     }
 
     private func pick(_ id: String?) {
-        guard let id else { return }
-        choose(id)
-        open = false
+        if let id { choose(id) }
     }
 }
 
-private struct SourceLink: View {
+/// How far to trust a catalog value. Amber is anything not read from a maker's datasheet.
+struct ConfidenceBadge: View {
+    let modifier: Modifier
+    @AppStorage("showSources") private var showSources = false
+    var body: some View {
+        if showSources {
+            Text(modifier.confidenceLabel)
+                .font(Theme.label(11)).tracking(0.8)
+                .foregroundStyle(modifier.confidence == "datasheet" ? Color.secondary : Theme.assumed)
+                .help(modifier.note ?? "Confidence of this catalog entry")
+        }
+    }
+}
+
+struct SourceLink: View {
     let url: String?
     @AppStorage("showSources") private var showSources = false
 
@@ -930,18 +828,32 @@ private struct LightSections: View {
 
         LightIdentity(model: model, id: light.id)
         TapeSection("Output") {
-            LabeledContent {
-                HStack {
-                    Slider(value: $light.dimmer, in: 0...1, onEditingChanged: model.editGesture) { Text("Dimmer") }.labelsHidden()
-                    ScrubField(title: "Dimmer percent", value: Binding(get: { light.dimmer * 100 }, set: { light.dimmer = $0 / 100 }),
-                               range: 0...100, step: 1, digits: 1, width: 48)
-                    Text("%").foregroundStyle(.secondary)
-                }
-            } label: {
-                ResetLabel(title: "Dimmer") { light.dimmer = 1 }
+            VStack(spacing: 4) {
+                NumberRow(title: "Dimmer", field: "Dimmer percent", value: Binding(get: { light.dimmer * 100 }, set: { light.dimmer = $0 / 100 }),
+                          unit: "%", range: 0...100, step: 1, digits: 1, reset: 100)
+                Slider(value: $light.dimmer, in: 0...1, onEditingChanged: model.editGesture) { Text("Dimmer") }.labelsHidden()
             }
+            if let fixture { colour(fixture) }
+        }
+        TapeSection("Position and aim") {
+            Group {
+                NumberRow(title: "Pan", value: $light.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1, reset: 0, slider: true)
+                NumberRow(title: "Tilt", value: $light.tiltDeg, unit: "°", range: -90...90, step: 5, digits: 1, reset: -20, slider: true)
+                Button("Aim at Character") { model.aimSelectedLight() }
+                NumberRow(title: "Head height", value: $light.position.y, unit: "m", range: 0...20)
+                NumberRow(title: "X", value: $light.position.x, unit: "m")
+                NumberRow(title: "Z", value: $light.position.z, unit: "m")
+            }
+            .disabled(model.document.isLocked(.light(light.id)))
+            LabeledContent("Throw to face") {
+                Text("\(num(simd_distance(light.position, model.facePoint))) \(Text("m").foregroundStyle(.secondary))")
+                    .monospacedDigit()
+            }
+            warnings
+        }
+        LightModifiers(model: model, id: light.id)
+        TapeSection("Beam and shadow", folds: true, startsClosed: true) {
             if let fixture {
-                colour(fixture)
                 beam(resolved?.beamDeg ?? 0)
                 if let resolved, !resolved.steps.isEmpty {
                     LabeledContent("Resulting CCT") { Text("\(num(resolved.cctK, 0)) K").monospacedDigit() }
@@ -950,34 +862,19 @@ private struct LightSections: View {
             }
             Toggle("Casts shadows", isOn: $light.castsShadows)
                 .help("Up to 8 lights are shadowed")
-            if let load = Power.plan(model.panelDocument, model.catalog).loads.first(where: { $0.id == light.id }) {
-                LabeledContent("Power") {
-                    Text(load.watts.map { "\(num($0, 0)) W DATASHEET · \(num(load.amps)) A · circuit \(load.circuit ?? 0)" } ?? "MISSING, not counted")
-                        .foregroundStyle(load.watts == nil ? Theme.missing : .primary).monospacedDigit()
-                }
-                .help(Power.wattsHelp)
-            }
         }
-        LightModifiers(model: model, id: light.id)
-        TapeSection("Rigging") {
-            standRows
-            NumberRow(title: "X", value: $light.position.x, unit: "m")
-            NumberRow(title: "Head height", value: $light.position.y, unit: "m", range: 0...20)
-            NumberRow(title: "Z", value: $light.position.z, unit: "m")
-            NumberRow(title: "Pan", value: $light.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1, reset: 0)
-            NumberRow(title: "Tilt", value: $light.tiltDeg, unit: "°", range: -90...90, step: 5, digits: 1, reset: -20)
-            LabeledContent("Throw to face") {
-                Text("\(num(simd_distance(light.position, model.facePoint))) \(Text("m").foregroundStyle(.secondary))")
-                    .monospacedDigit()
-            }
-            if let warning = RigCheck.ceiling(model.document.room, light, model.catalog.fixtures.first { $0.id == light.fixtureId }) {
-                Label(warning, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
-            }
-            Button("Aim at Character") { model.aimSelectedLight() }
-        }
-        Section {
-            Button("Delete Light", role: .destructive) { model.deleteSelected() }
-        }
+        TapeSection("Stand", folds: true, startsClosed: true) { standRows }
+        LightPhotometry(model: model, id: light.id)
+    }
+
+    /// Never folded away.
+    @ViewBuilder private var warnings: some View {
+        let listed = model.catalog.fixtures.first { $0.id == light.fixtureId }
+        let stand = model.catalog.stand(for: light)
+        let all = [RigCheck.ceiling(model.document.room, light, listed),
+                   stand.flatMap { $0.outOfRange(light.position.y) ? "Head height out of range for \($0.name)" : nil },
+                   stand?.overload(listed?.weightKg ?? light.headWeightKg)].compactMap { $0 }
+        ForEach(all, id: \.self) { Label($0, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed) }
     }
 
     @ViewBuilder private var standRows: some View {
@@ -991,10 +888,6 @@ private struct LightSections: View {
             ForEach(model.catalog.stands) { Text($0.name).tag($0.id) }
         }
         if let stand {
-            if stand.outOfRange(light.position.y) {
-                Label("Head height out of range for \(stand.name)", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(Theme.assumed)
-            }
             LabeledContent("Height range") {
                 Text("\(stand.minHeightM.map { num($0) } ?? "unknown") to \(stand.maxHeightM.map { num($0) } ?? "unknown") m").monospacedDigit()
             }
@@ -1014,9 +907,6 @@ private struct LightSections: View {
                 NumberRow(title: "Head weight", value: Binding(get: { light.headWeightKg ?? 0 }, set: { light.headWeightKg = $0 > 0 ? $0 : nil }),
                           unit: "kg", range: 0...200, step: 0.1)
                     .help("Not in the catalog. Enter it from the maker's spec sheet to check the stand's load; 0 = unknown.")
-            }
-            if let warning = stand.overload(listed ?? light.headWeightKg) {
-                Label(warning, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
             }
             if stand.isBoom {
                 Label(RigCheck.counterweight(headKg: listed ?? light.headWeightKg, reachM: light.boomArm(stand)), systemImage: "scalemass")
@@ -1052,13 +942,10 @@ private struct LightSections: View {
         .help("On screen, brightness normalised")
         if f.hsi == true, light.hsi != nil {
             NumberRow(title: "Hue", value: Binding(get: { light.hsi?.hueDeg ?? 0 }, set: { light.hsi?.hueDeg = $0 }),
-                      unit: "°", range: 0...360, step: 1, digits: 0, reset: 0)
+                      unit: "°", range: 0...360, step: 1, digits: 0, reset: 0, slider: true)
             ramp((0...12).map { Colorimetry.hsi(HSIColor(hueDeg: Double($0) * 30, saturation: 1), white: Colorimetry.rgb(cctK: 6500)).rgb })
             NumberRow(title: "Saturation", value: Binding(get: { (light.hsi?.saturation ?? 0) * 100 }, set: { light.hsi?.saturation = $0 / 100 }),
-                      unit: "%", range: 0...100, step: 1, digits: 0, reset: 0)
-            NumberRow(title: "Intensity", value: Binding(get: { light.dimmer * 100 }, set: { light.dimmer = $0 / 100 }),
-                      unit: "%", range: 0...100, step: 1, digits: 1, reset: 100)
-                .help("The same value as Dimmer")
+                      unit: "%", range: 0...100, step: 1, digits: 0, reset: 0, slider: true)
             if showSources {
                 Label("Colour and output of HSI are ASSUMED: no per-colour photometry.", systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(Theme.assumed)
@@ -1097,7 +984,7 @@ private struct LightSections: View {
             .help(note + ". Off uses the fixture default.")
         if light.cctK != nil {
             NumberRow(title: "CCT", value: Binding(get: { light.cctK ?? 5600 }, set: { light.cctK = $0 }),
-                      unit: "K", range: range, step: 100, digits: 0, reset: min(max(5600, range.lowerBound), range.upperBound))
+                      unit: "K", range: range, step: 100, digits: 0, reset: min(max(5600, range.lowerBound), range.upperBound), slider: true)
                 .help(note)
             ramp((0...8).map { Colorimetry.rgb(cctK: range.lowerBound + (range.upperBound - range.lowerBound) * Double($0) / 8) })
         }
@@ -1142,44 +1029,77 @@ private struct LightIdentity: View {
 
     @ViewBuilder private func section(_ held: LightInstance) -> some View {
         let fixture = model.fixture(held.fixtureId)
-        let resolved = fixture.map { Photometry.resolve($0, held, model.catalog.modifiers) }
-        let basis = resolved?.basis ?? .missing
+        let basis = fixture.map { Photometry.resolve($0, held, model.catalog.modifiers).basis } ?? .missing
 
-        TapeSection("Light") {
-            HStack(spacing: 8) {
-                SpikeMark(color: Theme.spike(held.id), size: 18)
-                Text(held.name.uppercased()).font(Theme.label(24)).lineLimit(1)
-            }
+        Section {   // the header above names it
             TextField("Name", text: Binding(get: { held.name }, set: { v in model.updateLight(id) { $0.name = v } })).textFieldStyle(.roundedBorder)
             LabeledContent("Fixture") {
-                Text(fixture.map { "\($0.brand) \($0.model)" } ?? "Not in catalog: \(held.fixtureId)")
-            }
-            LabeledContent("Swap fixture") {
-                SearchDropDown(title: "Choose…", prompt: "Search \(model.catalog.listed.count) fixtures", selected: held.fixtureId,
+                SearchDropDown(title: fixture.map { "\($0.brand) \($0.model)" } ?? "Not in catalog: \(held.fixtureId)", prompt: "Search \(model.catalog.listed.count) fixtures", selected: held.fixtureId,
                                items: { model.catalog.listed.map { DropItem(id: $0.id, group: $0.brand, name: $0.model, detail: $0.kind) } }) { id in
                     if let f = model.fixture(id) { model.swapFixture(f) }
                 }
-                .help("Another fixture here: position, aim, name and dimmer stay")
+                .help("Swap for another fixture: position, aim, name and dimmer stay")
             }
             if let note = model.swapNote, note.light == held.id {
                 Label("Removed, does not fit: \(note.dropped.joined(separator: ", "))", systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(Theme.assumed)
             }
-            LabeledContent("Photometry") { Badge(basis: basis) }
-            if let row = resolved?.row, held.iesText == nil {
-                Text("Datasheet row \(row)").font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+            if basis == .missing { LabeledContent("Photometry") { Badge(basis: basis) } }
+            if let fixture, held.candelaOverride != nil || isMissing(fixture, held) { assumedCandela }
+        }
+    }
+
+    private func isMissing(_ f: FixtureSpec, _ light: LightInstance) -> Bool {
+        var plain = light
+        plain.candelaOverride = nil
+        return Photometry.resolve(f, plain, model.catalog.modifiers).basis == .missing
+    }
+
+    private var assumedCandela: some View {
+        LabeledContent("Assumed candela") {
+            HStack(spacing: 4) {
+                CandelaField(model: model, id: id)
+                Text("cd").foregroundStyle(.secondary)
             }
-            if let resolved {
-                LabeledContent("Intensity") {
-                    Text("\(num(resolved.candela, 0)) \(Text("cd").foregroundStyle(.secondary))").monospacedDigit()
+        }
+        .foregroundStyle(Theme.assumed)
+        .help("Your own value. Always labelled ASSUMED.")
+    }
+}
+
+/// Where the output comes from, and what it draws. Read from the snapshot, like `LightIdentity`.
+private struct LightPhotometry: View {
+    let model: AppModel
+    let id: UUID
+
+    var body: some View {
+        if let held = model.panelDocument.lights.first(where: { $0.id == id }) {
+            let fixture = model.fixture(held.fixtureId)
+            let resolved = fixture.map { Photometry.resolve($0, held, model.catalog.modifiers) }
+            let basis = resolved?.basis ?? .missing
+            TapeSection("Power and photometry", folds: true, startsClosed: true) {
+                if let load = Power.plan(model.panelDocument, model.catalog).loads.first(where: { $0.id == id }) {
+                    LabeledContent("Power") {
+                        Text(load.watts.map { "\(num($0, 0)) W DATASHEET · \(num(load.amps)) A · circuit \(load.circuit ?? 0)" } ?? "MISSING, not counted")
+                            .foregroundStyle(load.watts == nil ? Theme.missing : .primary).monospacedDigit()
+                    }
+                    .help(Power.wattsHelp)
                 }
-                .help(resolved.steps.isEmpty ? basis.explanation : resolved.steps.joined(separator: "\n"))
+                LabeledContent("Photometry") { Badge(basis: basis) }
+                if let row = resolved?.row, held.iesText == nil {
+                    Text("Datasheet row \(row)").font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+                }
+                if let resolved {
+                    LabeledContent("Intensity") {
+                        Text("\(num(resolved.candela, 0)) \(Text("cd").foregroundStyle(.secondary))").monospacedDigit()
+                    }
+                    .help(resolved.steps.isEmpty ? basis.explanation : resolved.steps.joined(separator: "\n"))
+                }
+                if let fixture {
+                    SourceRows(url: fixture.sourceUrl, accessed: fixture.accessed, confidence: fixture.confidence)
+                }
+                iesRows(held)
             }
-            if let fixture {
-                if held.candelaOverride != nil || isMissing(fixture, held) { assumedCandela }
-                SourceRows(url: fixture.sourceUrl, accessed: fixture.accessed, confidence: fixture.confidence)
-            }
-            iesRows(held)
         }
     }
 
@@ -1207,23 +1127,6 @@ private struct LightIdentity: View {
         panel.message = "Choose an IES (LM-63) photometric file"
         guard panel.runModal() == .OK, let url = panel.url, let text = try? String(contentsOf: url, encoding: .isoLatin1) else { return }
         model.updateLight(id) { $0.iesName = url.deletingPathExtension().lastPathComponent; $0.iesText = text }
-    }
-
-    private func isMissing(_ f: FixtureSpec, _ light: LightInstance) -> Bool {
-        var plain = light
-        plain.candelaOverride = nil
-        return Photometry.resolve(f, plain, model.catalog.modifiers).basis == .missing
-    }
-
-    private var assumedCandela: some View {
-        LabeledContent("Assumed candela") {
-            HStack(spacing: 4) {
-                CandelaField(model: model, id: id)
-                Text("cd").foregroundStyle(.secondary)
-            }
-        }
-        .foregroundStyle(Theme.assumed)
-        .help("Your own value. Always labelled ASSUMED.")
     }
 }
 
@@ -1295,69 +1198,5 @@ private struct LightModifiers: View {
                 }
             }
         }
-    }
-}
-
-/// Recording profile, monitor view, LUT, noise. Data: data/color (curve and gamut status copied from the colour-science project).
-private struct CameraColourSection: View {
-    let model: AppModel
-
-    var body: some View {
-        let doc = model.panelDocument
-        let id = doc.camera.bodyId
-        let data = model.catalog.colour
-        let profiles = data.profiles(id)
-        TapeSection("Colour") {
-            if profiles.isEmpty {
-                Text("No log data for this camera").foregroundStyle(Theme.missing)
-                    .help("Film cameras and bodies without a recording profile in data/color/camera_log.json: Scene view only.")
-            } else {
-                let current = data.profile(doc.colour?.recording, body: id)
-                Picker("Recording", selection: Binding(get: { current?.id ?? "" }, set: { v in
-                    var c = model.document.colour ?? ColourSetup(); c.recording = v; model.document.colour = c })) {
-                    ForEach(profiles) { Text($0.usable ? $0.title : $0.title + " (no formula)").tag($0.id) }
-                }
-                let view = data.effectiveView(doc.colour, body: id, lutLoaded: model.lutSummary != nil)
-                Picker("View", selection: Binding(get: { doc.colour?.mode ?? .scene }, set: { v in
-                    var c = model.document.colour ?? ColourSetup(); c.view = v == .scene ? nil : v.rawValue; model.document.colour = c })) {
-                    ForEach(ColourView.allCases, id: \.self) { Text($0.label).tag($0) }
-                }
-                if let current {
-                    let tag = current.status == .verified ? "VERIFIED" : current.status.rawValue
-                    Text("\(current.curveName) / \(current.gamut?.name ?? "no gamut"): \(tag)")
-                        .font(.caption).foregroundStyle(current.status == .verified ? Color.secondary : Theme.assumed)
-                        .help(current.curveSource + (current.note.isEmpty ? "" : "\n" + current.note))
-                }
-                if (doc.colour?.mode ?? .scene) != view {
-                    Text(doc.colour?.mode == .rec709 ? "Analytic Rec.709 needs a VERIFIED curve." : doc.colour?.mode == .lut ? "Load a .cube first." : "This profile has no formula.")
-                        .font(.caption).foregroundStyle(Theme.missing)
-                }
-                if view == .log || view == .lut { Text("False colour is off in this view.").font(.caption).foregroundStyle(.secondary) }
-                Button(doc.colour?.grade == nil ? "Colour Page…" : "Colour Page… (active)") { model.showColourPage = true }
-                    .help("Levels, curves, primaries: applied before the camera pipeline and LUT.")
-                HStack {
-                    Button("Load LUT…") { pickLUT() }
-                    Button("Clear") { model.clearLUT() }.disabled(model.lutSummary == nil && doc.colour?.lutPath == nil)
-                }
-                if let s = model.lutSummary { Text(s).font(.caption).foregroundStyle(.secondary)
-                    Text("Input assumed to be the camera's log and gamut (.cube convention); output shown as is. Tetrahedral interpolation.")
-                        .font(.caption2).foregroundStyle(.secondary) }
-                if let m = model.lutMessage { Text(m).font(.caption).foregroundStyle(Theme.missing) }
-                Toggle("Sensor noise", isOn: Binding(get: { doc.colour?.noise ?? false }, set: { v in
-                    var c = model.document.colour ?? ColourSetup(); c.noise = v ? true : nil; model.document.colour = c }))
-                if doc.colour?.noise == true, let n = data.noiseModel(body: id, recording: current, ei: doc.camera.iso, sensorWidthMm: model.catalog.sensor(doc.camera).widthMm) {
-                    Text("Native ISO \(Int(n.isoBranch)), \(String(format: "%.1f", n.dynamicRangeStops)) stops. ASSUMED: \(n.assumed.joined(separator: "; "))")
-                        .font(.caption2).foregroundStyle(Theme.assumed)
-                }
-            }
-        }
-        .task(id: doc.colour?.lutPath) { model.syncLUT() }
-    }
-
-    private func pickLUT() {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [UTType(filenameExtension: "cube") ?? .data]
-        panel.message = "Choose a .cube LUT (1D or 3D, up to 65 points)"
-        if panel.runModal() == .OK, let url = panel.url { model.loadLUT(url) }
     }
 }

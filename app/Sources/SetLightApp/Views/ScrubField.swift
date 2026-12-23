@@ -16,6 +16,7 @@ struct ScrubField: View {
 
     /// For `editGesture`: one drag is one undo step.
     @Environment(AppModel.self) private var model
+    @Environment(\.isEnabled) private var enabled
     @State private var typing = false
     @State private var raw = 0.0       // unrounded, so slow fine drags still accumulate
     @FocusState private var focused: Bool
@@ -42,8 +43,9 @@ struct ScrubField: View {
                     .padding(.vertical, 2)
                     .background(.quaternary, in: RoundedRectangle(cornerRadius: 4))
                     .contentShape(Rectangle())
-                    .overlay { ScrubSurface(title: title, begin: begin, move: move, end: { model.editGesture(false) }, click: { typing = true }) }
-                    .help("Drag to adjust (⇧ fine, ⌥ coarse). Click to type.")
+                    .overlay { if enabled { ScrubSurface(title: title, begin: begin, move: move, end: { model.editGesture(false) }, click: { typing = true }) } }
+                    .opacity(enabled ? 1 : 0.5)
+                    .help(enabled ? "Drag to adjust (⇧ fine, ⌥ coarse). Click to type." : "Locked. Press L to unlock")
                     .accessibilityElement()
                     .accessibilityLabel(title)
                     .accessibilityValue(format?(value) ?? value.formatted())
