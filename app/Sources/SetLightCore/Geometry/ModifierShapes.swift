@@ -145,35 +145,40 @@ extension SceneMeshes {
 
     /// A frame, flag or board on its stands: two faces 2 mm apart and an edge.
     public static func build(grip g: GripInstance, _ c: Catalog) -> [DrawItem] {
-        let m = c.modifier(g.modifierId), effect = m?.gripEffect ?? .inert("not in the catalog")
+        let m = c.modifier(g.modifierId), effect = m?.standingEffect ?? .inert("not in the catalog")
         let b = g.basis, s = g.size
         let n = f3(b.normal), u = f3(b.u * (s.x / 2)), v = f3(b.v * (s.y / 2)), p = f3(g.position)
         func face(_ side: Float) -> Mesh {
             let o = p + n * (0.001 * side)
             return Prim.quad(o - u - v, o + u - v, o + u + v, o - u + v, normal: n * side)
         }
-        func item(_ mesh: Mesh, _ albedo: Float, shadow: Bool) -> DrawItem {
+        // the faces take the room's bounce; their shadow comes from the quads the shader gets (GripSurface.net), not the maps
+        func item(_ mesh: Mesh, _ albedo: Float, bounce: Bool = false) -> DrawItem {
             DrawItem(mesh: mesh, transform: matrix_identity_float4x4, material: .diffuse(albedo: V3(repeating: albedo)),
-                     views: [.monitor, .thirdEye], castsShadow: shadow)
+                     views: [.monitor, .thirdEye], castsShadow: false, receivesBounce: bounce)
         }
-        let albedo: (front: Float, back: Float), shadow: Bool
+        let mirror = m?.type == "board" && m?.reflectance == nil
+        let cloth = mirror ? 0.2 : m?.reflectance ?? Modifier.blackCloth   // a mirror's grey is a stand-in: its reflection is not simulated
+        let albedo: (front: Float, back: Float)
         switch effect {
-        case .flag: (albedo, shadow) = ((Float(m?.reflectance ?? 0.03), Float(m?.reflectance ?? 0.03)), true)
-        case .board(let r): (albedo, shadow) = ((Float(r), r < 0.1 ? Float(r) : 0.5), true)
-        case .frame(let t): (albedo, shadow) = ((Float(t), Float(t)), true)
-        case .net, .inert: (albedo, shadow) = ((0.05, 0.05), false)
+        case .flag: albedo = (Float(cloth), Float(cloth))
+        case .board(let r): albedo = (Float(r), Float(m?.back ?? r))
+        case .frame(let t): albedo = (Float(Modifier.GripEffect.returned(t)), Float(Modifier.GripEffect.returned(t)))
+        case .net, .inert: albedo = (0.05, 0.05)
         }
+        let black: Bool = switch effect { case .flag: !mirror; case .board(let r): r < 0.1; default: false }
         var items: [DrawItem]
         switch effect {
-        // outline only, so it hides nothing; a net dims light in the shader, not in the shadow map
+        // outline only, so it hides nothing
         case .net, .inert: items = []
-        default: items = [item(face(1), albedo.front, shadow: shadow), item(face(-1), albedo.back, shadow: shadow)]
+        default: items = [item(face(1), albedo.front, bounce: true), item(face(-1), albedo.back, bounce: true)]
         }
         for i in items.indices { items[i].grip = effect }
         // Tube frame, extents exactly the grip size: thin flags get a thin rod, big frames a heavier tube.
         // Tube radii and the 6 cm corner collars are ASSUMED. Butterflies (and anything >= 6 ft) get a cross stiffener.
-        let thin = min(s.x, s.y) <= 0.3, big = max(s.x, s.y) >= 1.8
-        let rad: Float = thin ? 0.003 : big ? 0.016 : 0.012, jr = thin ? rad : rad * 1.35
+        // Black cloth is sewn round a wire or tied over its frame: a thin black edge (ASSUMED 8 mm).
+        let thin = min(s.x, s.y) <= 0.3 || black, big = max(s.x, s.y) >= 1.8
+        let rad: Float = black ? 0.004 : thin ? 0.003 : big ? 0.016 : 0.012, jr = thin ? rad : rad * 1.35
         let ui = u - simd_normalize(u) * jr, vi = v - simd_normalize(v) * jr
         let corners = [p - ui - vi, p + ui - vi, p + ui + vi, p - ui + vi]
         var frame = (0..<4).map { Prim.cylinder(from: corners[$0], to: corners[($0 + 1) % 4], radius: rad) }
@@ -187,7 +192,11 @@ extension SceneMeshes {
                 frame.append(Prim.cylinder(from: p - vi, to: p + vi, radius: rad * 0.6))
             }
         }
-        let side = f3(b.u)
+        if black {
+            items.append(item(.merged(frame), Float(cloth)))
+            frame = []
+        }
+        let side = f3(g.level)
         for support in g.supports(c) {
             let top = f3(support.top)
             // not clamped: the stand must meet the grip wherever it is
@@ -204,7 +213,7 @@ extension SceneMeshes {
                 frame.append(Prim.cylinder(from: top, to: edge, radius: 0.012))
             }
         }
-        items.append(item(.merged(frame), 0.2, shadow: false))
+        if !frame.isEmpty { items.append(item(.merged(frame), 0.2)) }
         return items
     }
 }

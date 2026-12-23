@@ -972,25 +972,27 @@ final class AppModel {
     struct MeterReading {
         var point: SIMD3<Double>
         var lights: [(name: String, lux: Double)]
-        var bounce = 0.0, total = 0.0
-        var key: (name: String, lux: Double)?   // the strongest direct source
+        var bounce = 0.0, total = 0.0          // bounce: the room only; boards and frames are in `lights`
+        var key: (name: String, lux: Double)?   // the strongest source
     }
 
-    /// Incident meter: direct (no occlusion) from every source, plus estimated room bounce and sky.
+    /// Incident meter: every source, board and frame behind the grips and people in its way, plus estimated room bounce and sky.
     func meterReading() -> MeterReading {
         let doc = shown, point = meterPoint ?? doc.subjectCharacter.facePoint(catalog)
         var toward = doc.camera.position - point
         if meterAim == .up { toward = SIMD3(0, 1, 0) }
         if case .light(let id) = meterAim, let l = doc.lights.first(where: { $0.id == id }) { toward = l.position - point }
         let normal = simd_length(toward) > 0 ? simd_normalize(toward) : SIMD3(0, 0, 1)
-        let direct = Photometry.illuminance(at: point, normal: normal, doc, catalog)
-        let bounce = doc.bounce ?? true ? renderer?.bounceLux(at: point, normal: normal) ?? 0 : 0
+        let grips = renderer?.gripLux(at: point, normal: normal) ?? []
+        let direct = Photometry.illuminance(at: point, normal: normal, doc, catalog, occluded: true) + grips
+        let bounce = doc.bounce ?? true ? max((renderer?.bounceLux(at: point, normal: normal) ?? 0) - grips.reduce(0) { $0 + $1.1 }, 0) : 0
         let sky = doc.skyFill(normal)
         let own = doc.lights.compactMap { l in direct.first { $0.0 == l.id }.map { (name: l.name, lux: $0.1) } }
         let key = direct.max { $0.1 < $1.1 }.map { top in
-            (name: doc.lights.first { $0.id == top.0 }?.name ?? "Sun or window", lux: top.1)
+            (name: doc.lights.first { $0.id == top.0 }?.name ?? doc.gripItem(top.0).map(catalog.gripName) ?? "Sun or window", lux: top.1)
         }
-        return MeterReading(point: point, lights: own, bounce: bounce, total: direct.reduce(bounce + sky) { $0 + $1.1 }, key: key)
+        let off = grips.compactMap { g in doc.gripItem(g.0).map { (name: catalog.gripName($0), lux: g.1) } }
+        return MeterReading(point: point, lights: own + off, bounce: bounce, total: direct.reduce(bounce + sky) { $0 + $1.1 }, key: key)
     }
 
     var shutterSeconds: Double { Exposure.shutterSeconds(angleDeg: document.camera.shutterAngleDeg, fps: document.camera.fps) }

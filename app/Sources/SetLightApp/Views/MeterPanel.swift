@@ -46,7 +46,7 @@ struct MeterPanel: View {
                 }
                 .help("Nearest marked setting; the lens and ISO range may not reach it")
             }
-            if UserDefaults.standard.bool(forKey: "showSources") { Text("ASSUMED C = 250. Direct light ignores occlusion and grip; bounce is estimated.")
+            if UserDefaults.standard.bool(forKey: "showSources") { Text("ASSUMED C = 250. Grip, barn doors and people block; walls and props do not. Bounce is estimated.")
                 .font(.caption2).foregroundStyle(Theme.assumed).fixedSize(horizontal: false, vertical: true) }
         }
         .font(.caption)

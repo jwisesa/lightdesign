@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 import simd
 
 // Procedural fixture heads. Local frame: +X right, +Y up, +Z along the beam; centred on the origin.
@@ -78,7 +79,12 @@ public enum FixtureShape {
     public enum Role: Sendable { case body, metal, face, accent, silver }
 
     /// `data/fixture_meshes`, set by Catalog.load. `<fixture id>.obj` there replaces the procedural head.
-    nonisolated(unsafe) static var meshDir: URL?
+    /// Set by every `Catalog.load`, which can run on several threads at once.
+    private static let meshDirStore = Mutex<URL?>(nil)
+    static var meshDir: URL? {
+        get { meshDirStore.withLock { $0 } }
+        set { meshDirStore.withLock { $0 = newValue } }
+    }
 
     /// OBJ with `v`, triangular `f` and `g face` for the emitting part, already in the head frame in metres.
     static func meshParts(_ obj: String) -> [(mesh: Mesh, role: Role)] {

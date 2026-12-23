@@ -298,6 +298,7 @@ public struct LightInstance: Codable, Equatable, Sendable, Identifiable {
     public var headWeightKg: Double?                            // typed in where the catalog has no weight
     public var hsi: HSIColor?                                   // set = HSI mode; nil = CCT mode. Intensity is `dimmer`
     public var tintGM: Double?                                  // CCT mode: -100 magenta ... +100 green; nil = none
+    public var barnDoors: [Double]?                             // leaf angles, see `doorAngles`; nil = default
     public var iesName: String?, iesText: String?               // an IES LM-63 file embedded in the scene; replaces the fixture's beam shape and peak
 
     public init(id: UUID = UUID(), fixtureId: String, name: String, position: SIMD3<Double>, yawDeg: Double = 0.0, tiltDeg: Double = -20.0, dimmer: Double = 1.0, cctK: Double? = nil, beamDegOverride: Double? = nil, candelaOverride: Double? = nil, stand: StandKind = .cStand, castsShadows: Bool = true) {
@@ -433,6 +434,7 @@ public struct RenderLight: Sendable {
     public var candela: Float; public var beamDeg: Float                   // on-axis, after dimmer
     public var rgb: SIMD3<Float>; public var panelSizeM: SIMD2<Float>      // linear Rec.709 lum 1; panel only
     public var castsShadows: Bool
+    public var shadowMap = true         // false: grips hold it back, but it gets none of the 8 shadow maps
     public var exponent: Float = 0      // grid: cos^n profile; 0 = the kind's own
     public var sourceM: Float = 0.10    // diameter of a spot's emitting opening: sets how soft its shadows are
     public var ies: IESProfile?         // measured web: `candela` is then the peak and the profile gives the shape

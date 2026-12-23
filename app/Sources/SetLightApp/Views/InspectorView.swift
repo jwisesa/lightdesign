@@ -305,7 +305,7 @@ struct InspectorView: View {
         TapeSection("Position") {
             NumberRow(title: "X", value: field(p, \.position.x), unit: "m", range: -100...100)
             NumberRow(title: "Z", value: field(p, \.position.z), unit: "m", range: -100...100)
-            NumberRow(title: "Turn", value: field(p, \.yawDeg), unit: "°", range: -180...180, step: 15, digits: 1, reset: 0)
+            NumberRow(title: "Yaw", value: field(p, \.yawDeg), unit: "°", range: -180...180, step: 15, digits: 1, reset: 0)
         }
         Section {
             Button("Delete Prop", role: .destructive) { model.deleteSelected() }
@@ -370,16 +370,22 @@ struct InspectorView: View {
             LabeledContent("Size w × h") { Text("\(num(g.size.x)) × \(num(g.size.y)) m").monospacedDigit() }
             if let m {
                 LabeledContent("Confidence") { ConfidenceBadge(modifier: m) }
+                if m.name.localizedCaseInsensitiveContains("floppy") {
+                    Toggle("Second leaf open", isOn: Binding(get: { g.isOpen(m) }, set: { on in
+                        model.step { model.document.updateGrip(g.id) { $0.setOpen(on, m) } }
+                    }))
+                }
                 switch m.gripEffect {
-                case .flag: Text("Blocks direct light.").foregroundStyle(.secondary)
+                case .flag: Text("Blocks light.").foregroundStyle(.secondary)
                 case .board(let r):
-                    Text("Reflects \(num(r)) of the direct light on its front, diffusely. Does not absorb room bounce.").foregroundStyle(.secondary)
+                    Text("Blocks light. Reflects \(num(r)) of what reaches its front and \(num(m.back)) on its back, diffusely.").foregroundStyle(.secondary)
                 case .frame(let t):
-                    Text("Passes \(num(t)) of the direct light, fully diffused.").foregroundStyle(.secondary)
+                    let hard = Modifier.GripEffect.direct(t)
+                    Text("Passes \(num(t)) of the light: \(num(hard)) straight on, \(num(t - hard)) diffused (split ASSUMED).").foregroundStyle(.secondary)
                 case .net(let t):
                     Text("Passes \(num(t)) of the direct light through, not diffused. Does not dim room bounce, and the camera sees through it unchanged.").foregroundStyle(.secondary)
                 case .inert(let why):
-                    Label("No effect on light: \(why)", systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
+                    Label(m.standingEffect == .flag ? "Blocks light; its reflection is not simulated: \(why)" : "No effect on light: \(why)", systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
                 }
                 if let note = m.note { Text(note).font(.caption).foregroundStyle(.secondary) }
                 SourceRows(url: m.sourceUrl, accessed: m.accessed, confidence: m.confidence)
@@ -391,8 +397,12 @@ struct InspectorView: View {
             NumberRow(title: "X", value: gripField(g, \.position.x), unit: "m")
             NumberRow(title: "Centre height", value: gripField(g, \.position.y), unit: "m", range: 0...20)
             NumberRow(title: "Z", value: gripField(g, \.position.z), unit: "m")
-            NumberRow(title: "Turn", value: gripField(g, \.yawDeg), unit: "°", range: -180...180, step: 5, digits: 1, reset: 0)
+            NumberRow(title: "Yaw", value: gripField(g, \.yawDeg), unit: "°", range: -180...180, step: 5, digits: 1, reset: 0)
             NumberRow(title: "Tilt", value: gripField(g, \.tiltDeg), unit: "°", range: -90...90, step: 5, digits: 1, reset: 0)
+            NumberRow(title: "Roll", value: Binding(get: { model.document.gripItem(g.id)?.rollDeg ?? 0 },
+                                                    set: { v in model.document.updateGrip(g.id) { $0.rollDeg = v == 0 ? nil : v } }),
+                      unit: "°", range: -180...180, step: 5, digits: 1, reset: 0)
+                .help("Spins it in its own plane, as at the grip head")
         }
         Section {
             Button("Delete", role: .destructive) { model.deleteSelected() }
@@ -1265,6 +1275,14 @@ private struct LightModifiers: View {
                     } label: { Image(systemName: "minus.circle") }
                         .buttonStyle(.borderless)
                         .accessibilityLabel("Remove \(m?.name ?? id)")
+                }
+            }
+            if on.contains(where: { model.catalog.modifier($0)?.isBarnDoors == true }) {
+                ForEach(Array(["Top door", "Bottom door", "Left door", "Right door"].enumerated()), id: \.offset) { i, title in
+                    NumberRow(title: title, value: Binding(get: { (model.document.lights.first { $0.id == held.id } ?? held).doorAngles[i] },
+                                                           set: { v in model.updateLight(held.id) { l in var d = l.doorAngles; d[i] = v; l.barnDoors = d } }),
+                              unit: "°", range: -45...90, step: 5, digits: 0, reset: 30)
+                        .help("Opening from the beam axis: 0 is parallel to it, below 0 closes in")
                 }
             }
             ForEach(steps, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }

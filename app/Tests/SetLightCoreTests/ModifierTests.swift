@@ -235,3 +235,37 @@ import Testing
     let csv = ShotList.csv(s, Catalog())
     #expect(csv.components(separatedBy: "\r\n").count == 6)   // header, 2 shots x 2 cameras, trailing newline
 }
+
+/// Roll turns the cloth, not its stand; opening a floppy keeps the edge it hangs from; scenes without either still load.
+@Test func rollFloppyAndDoors() throws {
+    var g = GripInstance(modifierId: "flag-24x72", position: [0, 2, 0], yawDeg: 30, tiltDeg: 10, sizeM: [0.6, 1.8])
+    let stand = g.level
+    g.rollDeg = 90
+    #expect(simd_length(g.level - stand) < 1e-9 && abs(simd_dot(g.basis.u, stand)) < 1e-9)
+    #expect(simd_length(simd_cross(g.basis.u, g.basis.v) - simd_cross(stand, simd_cross(stand, g.basis.normal))) < 1e-9)
+    let old = Data(#"{"id":"\#(g.id.uuidString)","modifierId":"flag-24x72","position":[0,2,0],"yawDeg":0,"tiltDeg":0,"sizeM":[0.6,1.8]}"#.utf8)
+    #expect(try JSONDecoder().decode(GripInstance.self, from: old).rollDeg == nil)
+
+    let c = Catalog.load(dataDir: URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../data").standardized)
+    let floppy = try #require(c.modifier("floppy-mse-48x48"))
+    var f = GripInstance(modifierId: floppy.id, position: [0, 2, 0], sizeM: floppy.faceM ?? [])
+    let closed = f, top = f.position.y + f.size.y / 2
+    f.setOpen(true, floppy)
+    #expect(f.isOpen(floppy) && f.size.y == 2 * closed.size.y && abs(f.position.y + f.size.y / 2 - top) < 1e-9)
+    f.setOpen(false, floppy)
+    #expect(f == closed)
+}
+
+/// Diffusion clipped to a light never makes it brighter in the middle, nor its shadows harder; green gels tint and dim.
+@Test func gelsOnTheLight() throws {
+    let c = Catalog.load(dataDir: URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../data").standardized)
+    func light(_ gels: [String]) throws -> RenderLight {
+        var s = SceneFile.defaultScene(c)
+        s.lights = [LightInstance(fixtureId: "amaran-halo-600x", name: "k", position: [0, 2, 0])]
+        s.lights[0].gelIds = gels
+        return try #require(Photometry.renderLights(s, c).first { $0.id == s.lights[0].id })
+    }
+    let bare = try light([]), soft = try light(["lee-216"]), green = try light(["lee-244"])
+    #expect(soft.candela < bare.candela && soft.sourceSize >= bare.sourceSize)
+    #expect(green.candela < bare.candela && green.rgb.y / green.rgb.x > bare.rgb.y / bare.rgb.x)
+}

@@ -13,7 +13,7 @@ private struct FogUniforms { var inverse: simd_float4x4; var tint: SIMD4<Float> 
 private struct BackUniforms { var inverse: simd_float4x4; var eye, p: SIMD4<Float> }
 /// Indirect lux on +x, -x, +y, -y, +z, -z.
 struct AmbientCube { var px, nx, py, ny, pz, nz: SIMD4<Float> }
-struct ItemUniforms { var model, normal: simd_float4x4; var color, info: SIMD4<Float>; var shade: SIMD4<Float> = .zero; var cube = AmbientCube(px: .zero, nx: .zero, py: .zero, ny: .zero, pz: .zero, nz: .zero) }
+struct ItemUniforms { var model, normal: simd_float4x4; var color, info: SIMD4<Float>; var shade: SIMD4<Float> = .zero; var cube = AmbientCube(px: .zero, nx: .zero, py: .zero, ny: .zero, pz: .zero, nz: .zero); var glow: SIMD4<Float> = .zero }
 struct LightUniforms { var shadowVP: simd_float4x4; var pos, dir, intensity, params, shadow: SIMD4<Float>; var iesR = SIMD4<Float>(0, 0, 0, -1), iesU = SIMD4<Float>.zero }
 
 /// A mesh uploaded for drawing.
@@ -40,6 +40,8 @@ struct FrameInput {
     var room: Room? = nil             // nil = no bounce
     var bounceKey: BounceKey? = nil   // nil = recompute every frame
     var grips: [GripSurface] = []     // boards and frames re-emit the light that reaches them
+    var leaves: [GripSurface] = []    // barn doors: they only hold light back
+    var people: [SIMD4<Float>] = []   // for the meter, see Occluders
     var sky: SIMD3<Float> = .zero     // outdoor sky: lux on level ground, per channel
     var apertures: [SIMD4<Float>] = []   // origin, u, v per rectangle that lets the sun into a room
     var openWindows = 0                  // this many leading apertures are cut out of the room faces
@@ -126,7 +128,10 @@ public final class Renderer {
     private var gripDraws: [UUID: (grip: GripInstance, draws: [Draw])] = [:]
     private var iesCache: (key: [UInt64], texture: MTLTexture)?
     private var iesTexture: MTLTexture?   // the atlas of the frame being drawn
-    private var gripLight: (key: BounceKey, emitters: [RenderLight])?
+    private typealias LitFace = (grip: GripSurface, side: Float, lux: SIMD3<Float>)
+    private var gripLight: (key: BounceKey, faces: [LitFace], emitters: [RenderLight])?
+    private var litFaces: [LitFace] = []
+    private var occluders = Occluders()
     private var drawnShadows: [Float: simd_float4x4] = [:]   // slice -> matrix, this frame
     private(set) var emitters: [RenderLight] = []        // boards and frames, from the last frame drawn
     private(set) var staticBuilds = 0, propBuilds = 0   // for tests
@@ -138,13 +143,14 @@ public final class Renderer {
     public func bounceLux(at p: SIMD3<Double>, normal n: SIMD3<Double>) -> Double {
         let e = Radiosity.gather(p: SIMD3<Float>(p), n: simd_normalize(SIMD3<Float>(n)), patches: bounce.patches, M: bounce.M,
                                  blockers: bounce.blockers)
-        // light off boards and frames counts as indirect too
-        let boards = emitters.reduce(0.0) { sum, l in
-            let v = SIMD3<Float>(p) - l.position
-            let d = max(simd_length(v), 0.1), w = v / d
-            return sum + Double(l.candela * max(0, simd_dot(l.direction, w)) * max(0, -simd_dot(simd_normalize(SIMD3<Float>(n)), w)) / (d * d))
-        }
-        return Double(simd_dot(e, [0.2126, 0.7152, 0.0722])) + boards
+        // light off boards and through frames counts as indirect too
+        return Double(simd_dot(e, [0.2126, 0.7152, 0.0722])) + gripLux(at: p, normal: n).reduce(0) { $0 + $1.1 }
+    }
+
+    /// The part of `bounceLux` that comes off each board or through each frame, by grip id.
+    public func gripLux(at p: SIMD3<Double>, normal n: SIMD3<Double>) -> [(UUID, Double)] {
+        let n = simd_normalize(n)
+        return emitters.map { ($0.id, $0.lux(at: p, normal: n, behind: occluders)) }
     }
 
     public init(device: MTLDevice) throws {
@@ -357,6 +363,7 @@ public final class Renderer {
             var f = f
             (f.openWindows, f.environment, f.skyFill) = (open, env, fill)
             f.haze = s.haze
+            (f.leaves, f.people) = (s.leafSurfaces(c), Occluders(s, c).people)
             if view == .monitor { f.colour = ColourFrame.make(s, c, lutLoaded: lut != nil); f.grade = GradeBake.make(s.colour?.grade); f.display = s.colour?.displayPrimaries }
             f.hazeAmbient = s.room.outdoor.map { ViewMath.f3(Haze.outdoorAmbient($0, floorAlbedo: s.room.floorAlbedo)) }
             return f
@@ -640,7 +647,8 @@ public final class Renderer {
         let bouncing = input.grips.reduce(0) { sum, g in switch g.effect { case .board, .frame: sum + 2; default: sum } }
         shadows.reserve(max(1, min(ShadowMaps.maxLights, source.filter(\.castsShadows).count + bouncing)))
         drawnShadows = [:]
-        let nets = input.grips.compactMap(\.net)
+        let nets = (input.grips + input.leaves).compactMap(\.net)
+        occluders = Occluders(quads: nets, people: input.people)
         let packed = nets.isEmpty ? [SIMD4<Float>](repeating: .zero, count: 4) : nets.flatMap { $0 }   // the binding must exist
         guard let netBuffer = device.makeBuffer(bytes: packed, length: packed.count * 16) else { return }
         bounce.nets = netBuffer
@@ -655,11 +663,11 @@ public final class Renderer {
         iesTexture = atlas
         bounce.ies = atlas
         var lights = Self.uniforms(source + emitters, nets: netCount, sigma: Float(input.haze?.sigma ?? 0))
-        let lightCount = lights.count
+        var lightCount = lights.count
         if lights.isEmpty {   // the binding must exist even when the count is 0
             lights = [LightUniforms(shadowVP: matrix_identity_float4x4, pos: .zero, dir: .zero, intensity: .zero, params: .zero, shadow: .zero)]
         }
-        guard let lightBuffer = device.makeBuffer(bytes: lights, length: lights.count * MemoryLayout<LightUniforms>.stride) else { return }
+        guard var lightBuffer = device.makeBuffer(bytes: lights, length: lights.count * MemoryLayout<LightUniforms>.stride) else { return }
 
         bounce.blockers = input.grips.compactMap { g in
             let pass: Double
@@ -674,6 +682,14 @@ public final class Renderer {
         if let room = input.room {
             shadowed = bounce.update(room: room, key: input.bounceKey, draws: draws, lights: lightBuffer, lightCount: lightCount,
                                      maps: shadows.texture, full: full, hold: deferBounce && !full, skyFill: input.skyFill) { encodeShadows(lights, draws, $0) }
+            // a white board also returns the light of the room. Added after the solve, so it is not bounced again (small)
+            if bounce.M.count == bounce.patches.count, litFaces.contains(where: { if case .board = $0.grip.effect { true } else { false } }) {
+                emitters = roomLitEmitters()
+                let all = Self.uniforms(source + emitters, nets: netCount, sigma: Float(input.haze?.sigma ?? 0))
+                if !all.isEmpty, let more = device.makeBuffer(bytes: all, length: all.count * MemoryLayout<LightUniforms>.stride) {
+                    (lights, lightCount, lightBuffer) = (all, all.count, more)
+                }
+            }
         } else {
             bounce.disable()
         }
@@ -730,8 +746,7 @@ public final class Renderer {
             var u = d.u
             if let face = d.glow {   // a lit frame shows its own luminance
                 if let l = emitters.first(where: { $0.id == face.id && simd_dot($0.direction, face.normal) > 0 }) {
-                    u.color = SIMD4(l.rgb * (l.candela / (l.panelSizeM.x * l.panelSizeM.y)), 1)
-                    u.info.x = 1
+                    u.glow = SIMD4(l.rgb * (l.candela / (l.panelSizeM.x * l.panelSizeM.y)), 0)
                 }
             }
             if input.room != nil, let centre = d.item.cubeCentre, bounce.M.count == bounce.patches.count, !bounce.M.isEmpty {
@@ -863,21 +878,18 @@ public final class Renderer {
         var slices = 0, webs = 0
         return list.map { l in
             var slice: Float = -1
-            if l.castsShadows && slices < ShadowMaps.maxLights { slice = Float(slices); slices += 1 }
+            if l.castsShadows && l.shadowMap && slices < ShadowMaps.maxLights { slice = Float(slices); slices += 1 }
             let beam = max(1, l.beamDeg) * .pi / 180
             let panel = l.kind == .panel
-            // source size for the penumbra: panel or softbox face; a spot's reflector mouth or lens
-            // ponytail: one number for both axes, so a strip softens as much across as along
-            // sun: 0.53 degrees across, seen from the shadow camera
-            let size: Float = l.directional ? 2 * tan(0.265 * .pi / 180) * Photometry.sunStandOffM
-                : panel ? max(l.panelSizeM.x, l.panelSizeM.y) : l.sourceM
+            // ponytail: one number for both axes, so a strip's shadow map softens as much across as along
+            let size = l.sourceSize
             var out = LightUniforms(
                 shadowVP: ShadowMaps.viewProjection(l),
                 pos: SIMD4(l.position, l.directional ? 2 : panel ? 1 : 0),
                 dir: SIMD4(simd_normalize(l.direction), cos(min(.pi, 1.5 * beam))),
                 intensity: SIMD4(l.rgb * l.candela, l.directional ? 0 : sigma),
                 params: [beam / 2, l.panelSizeM.x, l.panelSizeM.y, slice],
-                shadow: [size, tan(ShadowMaps.halfFov(l)), l.exponent, Float(nets)])
+                shadow: [size, tan(ShadowMaps.halfFov(l)), l.exponent, l.castsShadows ? Float(nets) : 0])
             if let web = l.ies, !l.directional, webs < Self.maxIES {   // slot = order among the IES lights, as `iesAtlas` packs them
                 let (r, u) = IESProfile.frame(axis: l.direction)
                 out.iesR = SIMD4(r, Float(webs)); out.iesU = SIMD4(u, web.axisymmetric ? 1 : 0)
@@ -911,9 +923,8 @@ public final class Renderer {
     /// Solved in this frame, twice when there are several, so a book light (board through frame) works.
     private func gripEmitters(_ input: FrameInput, _ source: [RenderLight], _ draws: [Draw], full: Bool) -> [RenderLight] {
         let active = input.grips.filter { switch $0.effect { case .board, .frame: true; default: false } }
-        guard !active.isEmpty, !source.isEmpty else { gripLight = nil; return [] }
-        if let key = input.bounceKey, let cached = gripLight, cached.key == key { return cached.emitters }
-        if deferBounce, !full, let cached = gripLight { return cached.emitters }
+        guard !active.isEmpty, !source.isEmpty else { (gripLight, litFaces) = (nil, []); return [] }
+        if let cached = gripLight, cached.key == input.bounceKey || deferBounce && !full { litFaces = cached.faces; return cached.emitters }
         // both faces of every grip; samples sit 2 mm off the face so a grip never shadows its own input
         let sides: [(grip: GripSurface, side: Float)] = active.flatMap { [($0, Float(1)), ($0, Float(-1))] }
         let patches = sides.map { g, side in
@@ -928,12 +939,29 @@ public final class Renderer {
             guard let buffer = device.makeBuffer(bytes: u, length: u.count * MemoryLayout<LightUniforms>.stride),
                   let e = bounce.directLux(patches, lights: buffer, lightCount: u.count, maps: shadows.texture,
                                            encodeShadows: { encodeShadows(u, draws, $0) }) else { return [] }
-            out = zip(sides, e).compactMap { s, lux in
-                s.grip.emitter(eLux: lux + (input.skyFill?.lux(s.grip.normal * s.side) ?? input.sky * (1 + s.side * s.grip.normal.y) / 2), from: s.side)
+            litFaces = zip(sides, e).map { s, lux in
+                (s.grip, s.side, lux + (input.skyFill?.lux(s.grip.normal * s.side) ?? input.sky * (1 + s.side * s.grip.normal.y) / 2))
             }
+            out = litFaces.compactMap { $0.grip.emitter(eLux: $0.lux, from: $0.side) }
         }
-        if let key = input.bounceKey { gripLight = (key, out) }
+        if let key = input.bounceKey { gripLight = (key, litFaces, out) }
         return out
+    }
+
+    /// The emitters with the room's bounce on the boards added. A face without direct light is a new, weak source: it gets no
+    /// shadow map, and the others keep theirs; under a tenth of the brightest it is left out, as every light costs time.
+    private func roomLitEmitters() -> [RenderLight] {
+        let all: [RenderLight] = litFaces.compactMap { g, side, lux in
+            var room = SIMD3<Float>.zero
+            if case .board = g.effect {
+                room = Radiosity.gather(p: g.centre + g.normal * (0.002 * side), n: g.normal * side, patches: bounce.patches, M: bounce.M, blockers: bounce.blockers)
+            }
+            var l = g.emitter(eLux: lux + room, from: side)
+            l?.shadowMap = g.emitter(eLux: lux, from: side) != nil
+            return l
+        }
+        let floor = 0.1 * (all.map(\.candela).max() ?? 0)
+        return all.filter { $0.shadowMap || $0.candela > floor }
     }
 
     private func encodeShadows(_ lights: [LightUniforms], _ draws: [Draw], _ cb: MTLCommandBuffer) -> Bool {

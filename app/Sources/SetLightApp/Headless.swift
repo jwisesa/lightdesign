@@ -222,11 +222,11 @@ enum Headless {
         }
     }
 
-    /// The light meter at the subject's face, dome to the camera (as the app's readout: direct unoccluded, plus bounce and sky).
+    /// The light meter at the subject's face, dome to the camera (as the app's readout: direct behind grips and people, plus bounce and sky).
     private static func faceMeter(_ s: SceneDocument, _ c: Catalog, _ renderer: Renderer) -> String {
         let point = s.subjectCharacter.facePoint(c), normal = simd_normalize(s.camera.position - point)
         let bounce = s.bounce ?? true ? renderer.bounceLux(at: point, normal: normal) : 0
-        let lux = Photometry.illuminance(at: point, normal: normal, s, c).reduce(bounce + s.skyFill(normal)) { $0 + $1.1 }
+        let lux = Photometry.illuminance(at: point, normal: normal, s, c, occluded: true).reduce(bounce + s.skyFill(normal)) { $0 + $1.1 }
         return String(format: "face %.1f lx, %+.2f stop", lux, s.stops(lux: lux))
     }
 

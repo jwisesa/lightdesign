@@ -103,6 +103,7 @@ public enum SceneFile {
         p3(&s.orbit.target, 1000, [0, 1, 0])
         for i in (s.grip ?? []).indices {
             p3(&s.grip![i].position, 1000, .zero); f(&s.grip![i].yawDeg, -3600...3600, 0); f(&s.grip![i].tiltDeg, -3600...3600, 0)
+            if let r = s.grip![i].rollDeg { s.grip![i].rollDeg = r.isFinite ? min(max(r, -3600), 3600) : nil }
             if s.grip![i].sizeM.contains(where: { !$0.isFinite }) { s.grip![i].sizeM = [1, 1] }
         }
         s.room.daylight = nil
@@ -164,6 +165,7 @@ public enum SceneFile {
             f(&s.lights[i].yawDeg, -3600...3600, 0); f(&s.lights[i].tiltDeg, -3600...3600, -20)
             if let k = s.lights[i].cctK { s.lights[i].cctK = min(max(k, 1000), 40000) }   // Colorimetry's range
             if let h = s.lights[i].hsi { s.lights[i].hsi = HSIColor(hueDeg: min(max(h.hueDeg, 0), 360), saturation: min(max(h.saturation, 0), 1)) }
+            if let d = s.lights[i].barnDoors { s.lights[i].barnDoors = d.count == 4 ? d.map { min(max($0, -45), 90) } : nil }
             if let t = s.lights[i].tintGM { s.lights[i].tintGM = min(max(t, -100), 100) }
             if let cd = s.lights[i].candelaOverride { s.lights[i].candelaOverride = min(max(cd, 0), 1e8) }
             if let t = s.lights[i].iesText, t.utf8.count > 4_000_000 || IESCache.profile(t, name: "") == nil { s.lights[i].iesText = nil; s.lights[i].iesName = nil }   // unreadable or absurd: drop

@@ -58,21 +58,29 @@ enum Shaders {
         return D * F * g1l * g1v / (4 * nv);
     }
 
-    // Nets dim without diffusing: no shadow map, just whether the ray to the light crosses the quad.
-    // ponytail: one ray to the light's centre with a linear edge over the source size, not per panel sample
+    // Flags, boards, frames, nets and barn doors hold light back here, not in the shadow maps: a map has a near plane and
+    // there are only 8. centre.w is the fraction that goes straight on. The source (panel face, or a square as wide as a
+    // spot's opening) is projected from p onto the grip's plane and its overlap with the grip taken, so a flag half across a
+    // softbox takes half of it. CPU twin: Occluders.passed
+    // ponytail: grips multiply, so two flags side by side leak a little along the seam in a soft source's penumbra
     static float netFactor(constant Light& l, float3 p, constant Net* nets) {
         float t = 1;
         if (!hasNets) return t;
         int count = int(l.shadow.w);
-        float3 ray = l.pos.w > 1.5 ? -l.dir.xyz * length(l.pos.xyz - p) : l.pos.xyz - p;
+        float3 axis = l.dir.xyz, ray = l.pos.w > 1.5 ? -axis * length(l.pos.xyz - p) : l.pos.xyz - p;
+        float3 right = normalize(cross(axis, abs(axis.y) > 0.99 ? float3(0, 0, 1) : float3(0, 1, 0))), up = cross(right, axis);
+        bool panel = l.pos.w > 0.5 && l.pos.w < 1.5;
+        right *= panel ? l.params.y : l.shadow.x;
+        up *= panel ? l.params.z : l.shadow.x;
         for (int i = 0; i < count; i++) {
             float3 n = nets[i].n.xyz, c = nets[i].centre.xyz - p;
-            float s = dot(c, n) / dot(ray, n);
-            if (!(s > 1e-4 && s < 1)) continue;   // also a ray along the net's plane
-            float3 h = ray * s - c;
-            // distance inside each edge, in metres
-            float2 in = float2(nets[i].u.w, nets[i].v.w) - abs(float2(dot(h, nets[i].u.xyz), dot(h, nets[i].v.xyz)));
-            float2 cover = saturate(0.5 + in / max(l.shadow.x * s, 0.002));
+            float rn = dot(ray, n), s = dot(c, n) / rn;
+            if (!(s > 1e-4 && s < 1)) continue;   // also a ray along the plane
+            float3 h = ray * s - c, a = right - ray * (dot(right, n) / rn), b = up - ray * (dot(up, n) / rn);
+            float3 u = nets[i].u.xyz, v = nets[i].v.xyz;
+            float2 at = float2(dot(h, u), dot(h, v)), half_ = float2(nets[i].u.w, nets[i].v.w);
+            float2 w = max(s * float2(abs(dot(a, u)) + abs(dot(b, u)), abs(dot(a, v)) + abs(dot(b, v))), 0.002);
+            float2 cover = saturate((min(at + w / 2, half_) - max(at - w / 2, -half_)) / w);
             t *= 1 - (1 - nets[i].centre.w) * cover.x * cover.y;
         }
         return t;
@@ -85,7 +93,7 @@ enum Shaders {
     private static let rest = """
 
     struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; float4 sky; float4 sh[9]; float4 haze; };   // info: lightCount, thirdEye, exposure, open windows. sky: lux on level ground; w 1 = use sh (environment irradiance). haze: sigma 1/m, HG g, ambient cd/m2 per metre, march steps
-    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on, room face
+    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; float4 glow; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on, room face. glow: cd/m2 leaving a lit frame on top of what it reflects
     constant bool hasScenery [[function_constant(6)]];   // open windows or environment sky fill; separate for the same reason
     constant bool hasHaze [[function_constant(7)]];
     static float3 shIrradiance(constant float4* sh, float3 n) {
@@ -412,7 +420,7 @@ enum Shaders {
                 sum.diffuse += one.diffuse;
                 sum.specular += one.specular;
             }
-            c = albedo * (1 - it.shade.y) * (sum.diffuse + in.indirect + (hasScenery && f.sky.w > 0.5 ? shIrradiance(f.sh, n) : f.sky.rgb * (0.5 + 0.5 * n.y))) / M_PI_F + sum.specular * shine;
+            c = albedo * (1 - it.shade.y) * (sum.diffuse + in.indirect + (hasScenery && f.sky.w > 0.5 ? shIrradiance(f.sh, n) : f.sky.rgb * (0.5 + 0.5 * n.y))) / M_PI_F + sum.specular * shine + it.glow.rgb;
         }
         if (third) {
             // fixed exposure plus a viewing fill so the set stays readable with no lights (not part of the lighting sim)

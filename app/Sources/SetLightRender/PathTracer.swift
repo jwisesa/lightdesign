@@ -120,9 +120,10 @@ public final class PathTracer {
             return renderer.upload([round])
         }
         // nets are outlines in the raster; here they are surfaces
-        for g in input.grips where g.net != nil { items += renderer.upload(Self.netFaces(g)) }
-        // the camera rig sits behind the lens: no primary ray reaches it, but shadow and bounce rays do
-        items = items.filter { ($0.item.views.contains(.monitor) || $0.item.isCameraRig) && !$0.item.mesh.isLines }
+        for g in input.grips { if case .net = g.effect { items += renderer.upload(Self.netFaces(g)) } }
+        // barn doors: only shadow rays meet them, the head's own model is what the camera sees
+        let leaves = items.count..<items.count + 2 * input.leaves.count
+        for g in input.leaves { items += renderer.upload(Self.netFaces(g)) }
 
         let white = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 1, height: 1, mipmapped: false)
         guard let blank = device.makeTexture(descriptor: white), let cb = queue.makeCommandBuffer() else { throw RendererError.allocation }
@@ -157,7 +158,8 @@ public final class PathTracer {
             build.build(accelerationStructure: a, descriptor: d, scratchBuffer: scratch, scratchBufferOffset: 0)
             return a
         }
-        for d in items {
+        for (k, d) in items.enumerated() where (d.item.views.contains(.monitor) || d.item.isCameraRig) && !d.item.mesh.isLines {
+            // (the camera rig sits behind the lens: no primary ray reaches it, but shadow and bounce rays do)
             let triangles = MTLAccelerationStructureTriangleGeometryDescriptor()
             triangles.vertexBuffer = d.p
             triangles.vertexStride = MemoryLayout<SIMD3<Float>>.stride
@@ -173,7 +175,7 @@ public final class PathTracer {
             let m = d.u.model
             func column(_ c: SIMD4<Float>) -> MTLPackedFloat3 { MTLPackedFloat3Make(c.x, c.y, c.z) }
             instance.transformationMatrix = MTLPackedFloat4x3(columns: (column(m.columns.0), column(m.columns.1), column(m.columns.2), column(m.columns.3)))
-            instance.mask = 0xFF
+            instance.mask = leaves.contains(k) ? 4 : d.item.grip == nil ? 1 : 3   // 1 path rays, 2 grips up to the lamp, 4 barn doors
             instance.options = .opaque
             instance.accelerationStructureIndex = UInt32(primitives.count)
             descriptors.append(instance)
@@ -182,7 +184,7 @@ public final class PathTracer {
             let grip: SIMD4<Float> = switch d.item.grip {
             case .flag: [1, d.u.color.x, 0, 0]
             case .board: [2, d.u.color.x, 0, 0]
-            case .frame(let t): [3, Float(t), 0, 0]
+            case .frame(let t): [3, Float(t), Float(Modifier.GripEffect.direct(t)), Float(Modifier.GripEffect.returned(t))]
             case .net(let t): [4, Float(t), 0, 0]
             default: .zero
             }

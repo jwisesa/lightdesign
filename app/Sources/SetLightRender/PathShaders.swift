@@ -4,7 +4,7 @@ enum PathShaders {
     static let source = "#include <metal_stdlib>\n#include <metal_raytracing>\nusing namespace metal;\nusing namespace metal::raytracing;\n" + Shaders.common + """
 
     // flags: 1 room face, 2 shadow rays pass (fixture head), 4 emitter already counted as a light
-    // grip.x: 0 none, 1 flag, 2 board, 3 diffusion frame, 4 net; grip.y: reflectance or transmission
+    // grip.x: 0 none, 1 flag, 2 board, 3 diffusion frame, 4 net; grip.y: reflectance or transmission; frames: z the part of it that goes straight on, w reflectance
     struct Instance {
         const device float3* positions; const device float3* normals; const device float2* uvs; const device float3* colors;
         const device uint* indices; texture2d<float> albedo;
@@ -115,15 +115,16 @@ enum PathShaders {
     typedef intersector<triangle_data, instancing> Tracer;
 
     // 0 when something is in the way; nets dim, and fixture heads, window panes and openings let the ray through.
-    static float visibility(float3 origin, float3 dir, float far, instance_acceleration_structure scene,
+    // mask: which instances count, from distance `done` on.
+    static float visibility(float3 origin, float3 dir, float done, float far, uint mask, instance_acceleration_structure scene,
                             const device Instance* all, constant Aperture* holes, uint apertures, thread Rng& rng) {
         Tracer isect;
         isect.assume_geometry_type(geometry_type::triangle);
         isect.force_opacity(forced_opacity::opaque);
-        float T = 1, done = 0;
+        float T = 1;
         for (int k = 0; k < 16; k++) {
             ray r(origin, dir, done, far);
-            auto hit = isect.intersect(r, scene);
+            auto hit = isect.intersect(r, scene, mask);
             if (hit.type == intersection_type::none) return T;
             const device Instance& it = all[hit.instance_id];
             if (it.flags.x == 0 && it.grip.x < 0.5 && it.info.z < 1.5) return 0;   // a plain opaque blocker
@@ -132,8 +133,9 @@ enum PathShaders {
             if (h.flags & 6) continue;
             if (h.grip.x > 0.5) {
                 if (dot(dir, h.n) >= 0) continue;           // grip faces count once, from the front
-                if (h.grip.x > 3.5) { T *= h.grip.y; continue; }
-                return 0;
+                T *= h.grip.x > 3.5 ? h.grip.y : h.grip.x > 2.5 ? h.grip.z : 0.0;
+                if (T <= 0) return 0;
+                continue;
             }
             if ((h.flags & 1) && inAperture(h.p, holes, apertures)) continue;
             if (h.alpha < 1 && rng.next() >= h.alpha) continue;
@@ -143,24 +145,41 @@ enum PathShaders {
         return 0;
     }
 
-    // Next event estimation: every light, once. n: shading normal; f0 and alpha as the raster's surface.
+    // Next event estimation: every light once, or `one` picked by what it would give unblocked. n: shading normal; f0 and alpha as the raster's surface.
     static float3 direct(Hit h, float3 n, float3 v, float3 albedo, constant Trace& u, constant Light* lights,
-                         instance_acceleration_structure scene, const device Instance* all, constant Aperture* holes, texture2d_array<float> ies, thread Rng& rng) {
+                         instance_acceleration_structure scene, const device Instance* all, constant Aperture* holes, texture2d_array<float> ies, thread Rng& rng, bool one = false) {
         float3 sum = 0;
         float alpha = h.shade.x * h.shade.x;
         float3 from = h.smooth + h.ng * max(2e-4, 1e-5 * length(h.p));
-        for (uint k = 0; k < u.counts.x; k++) {
+        uint first = 0, last = u.counts.x;
+        float share = 1;
+        if (one && last > 2) {
+            float total = 0, best = 0;
+            for (uint k = 0; k < u.counts.x; k++) {   // reservoir of one
+                constant Light& l = lights[k];
+                float3 d = l.pos.xyz - h.p;
+                float w = dot(l.intensity.xyz, float3(0.2126, 0.7152, 0.0722));
+                // the floor keeps lights whose centre does not reach the point but whose edge may
+                if (l.pos.w < 1.5) w *= max(iesIntensity(l, -normalize(d), ies), 0.05) / max(dot(d, d), 0.01);
+                total += w;
+                if (rng.next() * total < w) { first = k; best = w; }
+            }
+            if (best <= 0) return 0;
+            last = first + 1;
+            share = total / best;
+        }
+        for (uint k = first; k < last; k++) {
             constant Light& l = lights[k];
             float3 axis = l.dir.xyz, w, t, b;
             float3 E;       // irradiance on a surface facing w
-            float far;
+            float far, clear;   // up to `clear` everything blocks, from there on only grips
             if (l.pos.w > 1.5) {   // the sun: a cone of 0.265 degrees
                 basis(-axis, t, b);
                 float r = 0.0046251 * sqrt(rng.next()), a = 2 * M_PI_F * rng.next();
                 w = normalize(-axis + (t * cos(a) + b * sin(a)) * r);
                 if (l.params.y > 0.5 && sunGate(h.p, w, int(l.params.z), holes) < 0.5) continue;
                 E = l.intensity.xyz;
-                far = 1000;
+                far = clear = 1000;
             } else {
                 float3 sp;
                 if (l.pos.w > 0.5) {   // panel: a point on the rectangle
@@ -179,7 +198,8 @@ enum PathShaders {
                 float k0 = iesIntensity(l, -w, ies) / max(d2, 0.01);
                 if (k0 <= 0) continue;
                 E = l.intensity.xyz * k0 * exp(-l.intensity.w * dist);
-                far = dist - min(0.25, 0.5 * dist);   // as the shadow maps' near plane: clears the fixture's own stand
+                clear = dist - min(0.25, 0.5 * dist);   // as the shadow maps' near plane: clears the fixture's own stand
+                far = dist - 0.001;
             }
             float nl = dot(n, w);
             // skin: wrapped diffuse, red furthest (ASSUMED widths, a stand-in for subsurface scattering)
@@ -190,13 +210,14 @@ enum PathShaders {
             nl = max(nl, 0.0);
             if (alpha > 0 && nl > 0) f += float3(ggx(n, v, w, alpha, h.shade.y) * h.shine);
             if (l.params.w >= 0) {   // a light with shadows switched off is not blocked
-                float seen = visibility(from, w, far, scene, all, holes, u.counts.y, rng);
+                float seen = visibility(from, w, 0, clear, 0xFF, scene, all, holes, u.counts.y, rng);
+                if (seen > 0 && far > clear) seen *= visibility(from, w, clear, far, 6, scene, all, holes, u.counts.y, rng);
                 if (seen <= 0) continue;
                 E *= seen;
             }
             sum += f * E;
         }
-        return sum;
+        return sum * share;
     }
 
     static float3 environment(float3 d, constant Trace& u, texture2d<float> env) {
@@ -248,7 +269,7 @@ enum PathShaders {
         bool first = true;
         for (int step = 0; step < 24; step++) {
             ray r(origin, dir, near, INFINITY);
-            auto hit = isect.intersect(r, scene);
+            auto hit = isect.intersect(r, scene, 1);
             float3 add = 0;
             if (hit.type == intersection_type::none) {
                 if (u.env.z > 0.5 && (bounce == 0 || u.sky.w > 0.5)) add = environment(dir, u, env);
@@ -269,6 +290,7 @@ enum PathShaders {
             if (h.grip.x > 0.5) {
                 pass = dot(dir, h.n) >= 0;
                 if (!pass && h.grip.x > 3.5) { through *= h.grip.y; pass = true; }
+                else if (!pass && h.grip.x > 2.5) pass = rng.next() < h.grip.z;
             } else if (h.flags & 1) {
                 // room faces are one-sided, and have the window openings cut out
                 pass = dot(v, h.n) < -0.05 || inAperture(h.p, holes, u.counts.z);
@@ -295,7 +317,7 @@ enum PathShaders {
             // finish: painted walls and floors are never one flat value (ASSUMED +-7% over 10 cm to 1 m)
             if (u.counts.w > 0 && (h.flags & 1) && !h.textured) {
                 float m = noise3(h.p * 1.3) * 0.55 + noise3(h.p * 4.7) * 0.3 + noise3(h.p * 17.0) * 0.15;
-                h.albedo *= 1 + (m - 0.5) * 0.28;
+                h.albedo *= 1 + (m - 0.5) * 0.14;
             }
             if (pass) {
                 near = hit.distance + 1e-4;
@@ -317,10 +339,12 @@ enum PathShaders {
             }
             float3 n = h.n, ng = h.ng, albedo = h.albedo;
             if (h.grip.x > 2.5) {
-                // a diffusion frame transmits diffusely: shade its far side with albedo T
-                n = -h.n; ng = n; albedo = float3(h.grip.y); v = n;
+                // a diffusion frame scatters what did not go straight on: through to its far side, or back
+                float across = h.grip.y - h.grip.z, all_ = across + h.grip.w;
+                bool far = rng.next() * all_ < across;
+                n = far ? -h.n : h.n; ng = n; albedo = float3(all_ / max(1 - h.grip.z, 1e-3)); v = n;
                 h.shade = float4(0);
-                h.p -= h.n * 0.004;
+                if (far) h.p -= h.n * 0.004;
                 h.smooth = h.p;
             } else {
                 if (dot(ng, v) < 0) ng = -ng;
@@ -328,7 +352,7 @@ enum PathShaders {
                 if (h.grip.x > 0.5) albedo = float3(h.grip.y);
             }
             h.ng = ng;
-            add = through * direct(h, n, v, albedo, u, lights, scene, all, holes, ies, rng);
+            add = through * direct(h, n, v, albedo, u, lights, scene, all, holes, ies, rng, bounce > 0);
             if (bounce > 0) add *= min(1.0, u.iris.w / max(dot(add, float3(0.2126, 0.7152, 0.0722)), 1e-9));
             radiance += add;
             if (bounce == 5) break;

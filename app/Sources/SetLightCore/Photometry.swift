@@ -62,6 +62,8 @@ public enum Photometry {
         return [sun]
     }
 
+    /// ASSUMED: what a snoot leaves of the beam; no maker figure in the data.
+    static let snootDeg = 20.0
     static func beamDefault(_ kind: FixtureKind) -> Double { kind == .panel ? 110 : 40 }
 
     /// What a CCT control accepts for this fixture; an unknown end is 1000 or 20000 K.
@@ -168,6 +170,26 @@ public enum Photometry {
         var candela = point.map { $0.lux * $0.distanceM * $0.distanceM } ?? 0
         var beamDeg = l.beamDegOverride ?? beam ?? beamFallback
         var exponent = 0.0
+        /// Diffusion clipped to the light: the flux it passes, spread wider. The centre is the maker's on-fixture ratio, or else
+        /// the hard part of the beam plus an even spread of the rest.
+        func diffuse(_ g: Modifier, _ t: Double) {
+            guard kind == .spot else { candela *= t; return }   // already an even spread
+            let flux = exponent > 0 ? 2 * .pi * candela / (exponent + 1) : spotFlux(candela: candela, beamDeg: beamDeg)
+            let hard = Modifier.GripEffect.direct(t)
+            candela = min(g.transmissionAtSource.map { $0 * candela } ?? hard * candela + (t - hard) * flux / .pi, candela)
+            exponent = 0
+            var (lo, hi) = (min(beamDeg, 110), 110.0)
+            if spotFlux(candela: candela, beamDeg: hi) <= t * flux {
+                let d = sourceDiameterM(f, beamDeg: min(beamDeg, 99))
+                (kind, size, candela, beamDeg) = (.panel, SIMD2(d, d), t * flux / .pi, beamDefault(.panel))
+                return
+            }
+            for _ in 0..<20 {
+                let mid = (lo + hi) / 2
+                if spotFlux(candela: candela, beamDeg: mid) < t * flux { lo = mid } else { hi = mid }
+            }
+            beamDeg = hi
+        }
 
         for m in chain.dropFirst(covered) {
             if m.type == "softbox", let t = m.transmission, m.faceM != nil {
@@ -177,7 +199,7 @@ public enum Photometry {
                 beamDeg = beamDefault(.panel)
                 derived = true
                 steps.append("\(m.name): T \(t) of \(Int(flux)) lm, spread over the face (derived)")
-            } else if m.type == "grid", let t = m.transmission, let g = m.gridDeg, g > 0, g < 180 {
+            } else if let (g, t) = m.grid, g > 0, g < 180 {
                 candela *= t
                 // a grid wider than a spot's own beam only costs light
                 if kind == .panel || g < beamDeg {
@@ -185,27 +207,46 @@ public enum Photometry {
                     beamDeg = g
                 }
                 derived = true
-                steps.append("\(m.name): on-axis x \(t), cos^n \(Int(g)) deg (derived)")
+                steps.append("\(m.name): on-axis x \(t), cos^n \(Int(g)) deg (\(m.gridDeg == nil ? "ASSUMED, no published angle" : "derived"))")
+            } else if m.category == "scrim", let t = m.transmission {
+                candela *= t
+                derived = true
+                steps.append("\(m.name): x \(t), beam shape unchanged")
+            } else if m.isBarnDoors {
+                derived = true
+                steps.append("\(m.name): leaves cut the beam (leaf size and hinge ASSUMED)")
+            } else if m.type == "snoot" {
+                kind = .spot
+                (beamDeg, exponent) = (min(beamDeg, snootDeg), 0)
+                derived = true
+                steps.append("\(m.name): beam held to \(Int(beamDeg)) deg (ASSUMED), centre unchanged")
             } else {
                 derived = true
                 steps.append("\(m.name): not yet simulated")
             }
         }
-        var colour = source
+        var colour = source, tint: [Double] = []
         for g in gels {
             guard let y = g.transmission else {
                 steps.append("\(g.name): no published transmission, ignored")
                 derived = true
                 continue
             }
+            if g.isDiffusionGel {
+                diffuse(g, y)
+                derived = true
+                steps.append("\(g.name): on the light, T \(y)\(g.transmissionAtSource.map { ", centre x \($0)" } ?? ""), beam \(Int(beamDeg)) deg (spread ASSUMED)")
+                continue
+            }
             candela *= y
+            if let t = g.gelTint { tint.append(t) }
             if let shift = g.miredShift { colour = 1e6 / max(1e6 / colour + shift, 1) }
             derived = true
             steps.append("\(g.name): x \(y)" + (g.miredShift.map { ", \($0) mired" } ?? "") + " (\(g.confidenceLabel.lowercased()))")
         }
 
         // colour modes only where the data says the fixture has them
-        var rgb = Colorimetry.rgb(cctK: colour)
+        var rgb = tint.reduce(Colorimetry.rgb(cctK: colour)) { Colorimetry.tinted($0, gm: $1) }
         var applied: (hsi: HSIColor?, tint: Double?) = (nil, nil)
         var output = 1.0
         if f.hsi == true, let h = l.hsi {
@@ -266,7 +307,9 @@ public enum Photometry {
                 rgb: SIMD3(Float(rgb.x), Float(rgb.y), Float(rgb.z)),
                 panelSizeM: r.panelSizeM, castsShadows: l.castsShadows)
             out.exponent = Float(r.exponent)
-            out.sourceM = sourceDiameterM(f, beamDeg: r.beamDeg)
+            // diffusion clipped on glows across the whole opening, not just the chip behind it
+            let diffused = (l.gelIds ?? []).contains { c.modifier($0)?.isDiffusionGel == true }
+            out.sourceM = sourceDiameterM(f, beamDeg: diffused ? min(r.beamDeg, 99) : r.beamDeg)
             if let text = l.iesText, let ies = IESCache.profile(text, name: l.iesName ?? "IES") {
                 // the file's own shape and peak (MEASURED by whoever made it); an entered candela rescales the peak
                 out.ies = ies
@@ -302,39 +345,15 @@ public enum Photometry {
         return SIMD2(Float(w / 1000), Float(h / 1000))
     }
 
-    /// Illuminance (lux) from each light at a point with a surface normal. No occlusion.
-    /// Spot: Gaussian beam profile, zero beyond 1.5·beam. Panel: Lambertian cos falloff.
-    public static func illuminance(at point: SIMD3<Double>, normal: SIMD3<Double>, _ s: SceneDocument, _ c: Catalog) -> [(UUID, Double)] {
-        let n = simd_normalize(normal)
-        let sigma = s.haze?.sigma ?? 0   // the sun is not attenuated before it reaches the set (ASSUMED)
-        return renderLights(s, c).map { (rl) -> (UUID, Double) in
-            if rl.directional {
-                let to = -simd_normalize(SIMD3<Double>(rl.direction))
-                if rl.panelSizeM.x > 0, !s.room.sunlit(point, toSun: to) { return (rl.id, 0) }
-                return (rl.id, Double(rl.candela) * max(0, simd_dot(n, to)))
-            }
-            let lp = SIMD3<Double>(Double(rl.position.x), Double(rl.position.y), Double(rl.position.z))
-            let v = point - lp
-            let d = simd_length(v)
-            guard d > 1e-9, rl.candela > 0 else { return (rl.id, 0) }
-            let fromLight = v / d
-            let cosAxis = simd_dot(SIMD3<Double>(Double(rl.direction.x), Double(rl.direction.y), Double(rl.direction.z)), fromLight)
-            var profile: Double
-            switch rl.kind {
-            case _ where rl.ies != nil:
-                let (r, u) = IESProfile.frame(axis: rl.direction)
-                profile = Double(rl.ies!.relative(towards: SIMD3<Float>(fromLight), axis: simd_normalize(rl.direction), right: r, up: u))
-            case .spot where rl.exponent > 0:
-                profile = pow(max(0, cosAxis), Double(rl.exponent))
-            case .spot:
-                let beam = max(Double(rl.beamDeg), 1e-6)
-                let theta = acos(min(1, max(-1, cosAxis))) * 180 / .pi
-                profile = theta > 1.5 * beam ? 0 : exp(-log(2.0) * pow(theta / (beam / 2), 2))
-            case .panel:
-                profile = pow(max(0, cosAxis), rl.exponent > 0 ? Double(rl.exponent) : 1)
-            }
-            let cosSurface = max(0, simd_dot(n, -fromLight))
-            return (rl.id, Double(rl.candela) * profile * cosSurface / (d * d) * exp(-sigma * d))
+    /// Illuminance (lux) from each light at a point with a surface normal; `occluded`: behind whatever grips, barn doors
+    /// and people stand in the way, as a meter on the set reads it. A frame's diffused light is a source of its own: see `Renderer.gripLux`.
+    /// Spot: Gaussian beam profile, zero beyond 1.5·beam. Panel: Lambertian cos falloff. The sun is not attenuated by haze
+    /// before it reaches the set (ASSUMED).
+    public static func illuminance(at point: SIMD3<Double>, normal: SIMD3<Double>, _ s: SceneDocument, _ c: Catalog, occluded: Bool = false) -> [(UUID, Double)] {
+        let n = simd_normalize(normal), o = occluded ? Occluders(s, c) : nil
+        return renderLights(s, c).map { l in
+            if l.directional, l.panelSizeM.x > 0, !s.room.sunlit(point, toSun: -simd_normalize(SIMD3<Double>(l.direction))) { return (l.id, 0) }
+            return (l.id, l.lux(at: point, normal: n, sigma: s.haze?.sigma ?? 0, behind: o))
         }
     }
 }

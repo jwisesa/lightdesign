@@ -226,7 +226,7 @@ struct CameraReadout: View {
         let face = s.subjectCharacter.facePoint(model.catalog)
         let toCamera = camera.position - face
         let normal = simd_length(toCamera) > 0 ? simd_normalize(toCamera) : SIMD3(0, 0, 1)
-        let readings = Photometry.illuminance(at: face, normal: normal, s, model.catalog)
+        let readings = Photometry.illuminance(at: face, normal: normal, s, model.catalog, occluded: true)
         let lux = Dictionary(readings, uniquingKeysWith: +)
         let bounce = s.bounce ?? true ? model.bounceLux : 0
         let sky = s.skyFill(normal)
@@ -237,12 +237,12 @@ struct CameraReadout: View {
             VStack(alignment: .leading, spacing: 2) {
                 item("Focus", num(camera.focusM), "m")
                 item("DOF", "\(near) – \(far)", "m", help: dofHelp)
-                item("Face", stop, help: "Incident T-stop from \(num(total, 0)) lx, dome to camera, C = 250 (assumed). Direct light ignores occlusion; bounce, sun and sky are included.")
-                item("Bounce", num(bounce, 0), "lx", help: "Room bounce at the face, dome to camera.")
+                item("Face", stop, help: "Incident T-stop from \(num(total, 0)) lx, dome to camera, C = 250 (assumed). Grip and people in the way count, props and walls do not. Bounce, sun and sky are included.")
+                item("Bounce", num(bounce, 0), "lx", help: "Room bounce, boards and diffusion frames at the face, dome to camera.")
                 if s.room.outdoor != nil || s.sun != nil {
                     let own = Set(s.lights.map(\.id))
                     item("Sun", num(readings.filter { !own.contains($0.0) }.reduce(0) { $0 + $1.1 }, 0), "lx",
-                         color: Theme.assumed, help: "ASSUMED sun at the face, dome to camera, occlusion not considered.")
+                         color: Theme.assumed, help: "ASSUMED sun at the face, dome to camera, behind grip and people.")
                     item("Sky", num(sky, 0), "lx", color: Theme.assumed, help: "ASSUMED sky fill at the face, dome to camera.")
                 }
                 item("Body", body.map { "\($0.brand) \($0.model)" } ?? "unknown",
@@ -263,7 +263,7 @@ struct CameraReadout: View {
                 ForEach(s.lights) { light in
                     let basis = model.fixture(light.fixtureId).map { Photometry.resolve($0, light, model.catalog.modifiers).basis } ?? .missing
                     item(light.name, num(lux[light.id] ?? 0, 0), "lx", spike: Theme.spike(light.id), color: basis.label == "DATASHEET" ? nil : basis.color,
-                         help: "\(basis.explanation). At the face, dome to camera, occlusion not considered.")
+                         help: "\(basis.explanation). At the face, dome to camera, behind grip and people; props and walls not considered.")
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

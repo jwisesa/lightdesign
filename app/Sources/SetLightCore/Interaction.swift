@@ -368,8 +368,8 @@ public enum Gizmo {
     public static func handles(_ tool: GizmoTool, _ s: Selection) -> [GizmoHandle] {
         switch (tool, s) {
         case (.move, .camera), (.move, .character), (.move, .person), (.move, .light), (.move, .grip): [.axis(0), .axis(1), .axis(2), .floor]
-        case (.rotate, .camera): [.ring(0), .ring(1), .ring(2)]
-        case (.rotate, .light), (.rotate, .grip): [.ring(0), .ring(1)]
+        case (.rotate, .camera), (.rotate, .grip): [.ring(0), .ring(1), .ring(2)]
+        case (.rotate, .light): [.ring(0), .ring(1)]
         case (.rotate, .character), (.rotate, .person), (.rotate, .prop): [.ring(0)]
         case (.move, .prop): [.axis(0), .axis(2), .floor]
         case (.scale, .character), (.scale, .person), (.scale, .prop): [.scale(1)]   // props: imported models only
@@ -511,6 +511,7 @@ public enum Gizmo {
                 if let g = start.gripItem(id) {
                     if i == 0 { doc.updateGrip(id) { $0.turn(to: turned(g.yawDeg)) } }
                     if i == 1 { doc.updateGrip(id) { $0.tiltDeg = turned(g.tiltDeg) } }
+                    if i == 2 { doc.updateGrip(id) { $0.rollDeg = turned(g.rollDeg ?? 0) } }
                 }
             }
         case .scale(let i):

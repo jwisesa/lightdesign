@@ -2607,8 +2607,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": 0.03,
-  "note": "reflectance 0.03 assumed"
+  "reflectance": 0.015,
+  "note": "ASSUMED reflectance 0.015 for matte black cloth; not measured"
  },
  {
   "id": "ultrabounce-4x4",
@@ -2696,7 +2696,8 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss is not modelled. ASSUMED 0.03 for the black side Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
+  "backReflectance": 0.03
  },
  {
   "id": "net-single-4x4",
@@ -2933,8 +2934,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": 0.03,
-  "note": "reflectance 0.03 assumed"
+  "reflectance": 0.015,
+  "note": "ASSUMED reflectance 0.015 for matte black cloth; not measured"
  },
  {
   "id": "ultrabounce-6x6",
@@ -3022,7 +3023,8 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss is not modelled. ASSUMED 0.03 for the black side Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
+  "backReflectance": 0.03
  },
  {
   "id": "net-single-6x6",
@@ -3259,8 +3261,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": 0.03,
-  "note": "reflectance 0.03 assumed"
+  "reflectance": 0.015,
+  "note": "ASSUMED reflectance 0.015 for matte black cloth; not measured"
  },
  {
   "id": "ultrabounce-8x8",
@@ -3348,7 +3350,8 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss is not modelled. ASSUMED 0.03 for the black side Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
+  "backReflectance": 0.03
  },
  {
   "id": "net-single-8x8",
@@ -3585,8 +3588,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": 0.03,
-  "note": "reflectance 0.03 assumed"
+  "reflectance": 0.015,
+  "note": "ASSUMED reflectance 0.015 for matte black cloth; not measured"
  },
  {
   "id": "ultrabounce-12x12",
@@ -3674,7 +3677,8 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss is not modelled. ASSUMED 0.03 for the black side Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
+  "backReflectance": 0.03
  },
  {
   "id": "net-single-12x12",
@@ -3911,8 +3915,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": 0.03,
-  "note": "reflectance 0.03 assumed"
+  "reflectance": 0.015,
+  "note": "ASSUMED reflectance 0.015 for matte black cloth; not measured"
  },
  {
   "id": "ultrabounce-20x20",
@@ -4000,7 +4004,8 @@
   "status": "current",
   "confidence": "assumed",
   "reflectance": 0.8,
-  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss and the black side are not modelled Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented."
+  "note": "ASSUMED reflectance 0.8 for the white side, same as white poly; gloss is not modelled. ASSUMED 0.03 for the black side Transmission null on purpose: not a transmissive filter (shapes or reflects light); no manufacturer transmission figure published. Checked 2026-12-09, no value invented.",
+  "backReflectance": 0.03
  },
  {
   "id": "net-single-20x20",
@@ -4063,8 +4068,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": 0.03,
-  "note": "nominal size"
+  "reflectance": 0.015,
+  "note": "nominal size ASSUMED reflectance 0.015 for matte black cloth; not measured."
  },
  {
   "id": "net-single-12x18",
@@ -4148,8 +4153,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": 0.03,
-  "note": "nominal size"
+  "reflectance": 0.015,
+  "note": "nominal size ASSUMED reflectance 0.015 for matte black cloth; not measured."
  },
  {
   "id": "net-single-18x24",
@@ -4233,8 +4238,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": 0.03,
-  "note": "nominal size"
+  "reflectance": 0.015,
+  "note": "nominal size ASSUMED reflectance 0.015 for matte black cloth; not measured."
  },
  {
   "id": "net-single-24x36",
@@ -4318,8 +4323,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": 0.03,
-  "note": "nominal size"
+  "reflectance": 0.015,
+  "note": "nominal size ASSUMED reflectance 0.015 for matte black cloth; not measured."
  },
  {
   "id": "net-single-48x48",
@@ -4403,8 +4408,8 @@
   "accessed": "2026-12-08",
   "status": "current",
   "confidence": "assumed",
-  "reflectance": 0.03,
-  "note": "nominal size"
+  "reflectance": 0.015,
+  "note": "nominal size ASSUMED reflectance 0.015 for matte black cloth; not measured."
  },
  {
   "id": "net-single-24x72",
@@ -14542,9 +14547,10 @@
   "source_url": "https://www.filmtools.com/12x12lasicat.html",
   "accessed": "2026-12-10",
   "status": "current",
-  "confidence": "third_party",
+  "confidence": "assumed",
   "brand": "Matthews",
-  "note": "Filmtools spec table: Approx. Light Loss N/A; use 'medium soft reflector with warming effect'. No reflectance published, so reflectance stays null (rendered inert)."
+  "note": "Filmtools spec table: Approx. Light Loss N/A; use 'medium soft reflector with warming effect'. No reflectance published, so reflectance stays null (rendered inert). ASSUMED reflectance 0.7, spread evenly: its sheen and warm tint are not modelled.",
+  "reflectance": 0.7
  },
  {
   "id": "flag-mse-12x18",
@@ -15181,11 +15187,11 @@
    0.9
   ],
   "transmission": null,
-  "reflectance": null,
+  "reflectance": 0.7,
   "source_url": "https://www.sunbounce-shop.com/c/sun-bouncer",
-  "confidence": "third_party",
+  "confidence": "assumed",
   "brand": "Sun-Bounce",
-  "note": "Size 60 x 90 cm (2 x 3 ft) from the manufacturer's shop category page (frame size, 4:3). Fabric reflectance not printed on the pages read: reflectance null, rendered inert."
+  "note": "Size 60 x 90 cm (2 x 3 ft) from the manufacturer's shop category page (frame size, 4:3). Fabric reflectance not printed on the pages read: reflectance null, rendered inert. ASSUMED reflectance 0.7, spread evenly: the fabric is not chosen here and its sheen is not modelled."
  },
  {
   "fits": "any",
@@ -15204,11 +15210,11 @@
    1.25
   ],
   "transmission": null,
-  "reflectance": null,
+  "reflectance": 0.7,
   "source_url": "https://www.sunbounce-shop.com/c/sun-bouncer",
-  "confidence": "third_party",
+  "confidence": "assumed",
   "brand": "Sun-Bounce",
-  "note": "Size 90 x 125 cm (3 x 4 ft) from the manufacturer's shop category page (frame size, 4:3). Fabric reflectance not printed on the pages read: reflectance null, rendered inert."
+  "note": "Size 90 x 125 cm (3 x 4 ft) from the manufacturer's shop category page (frame size, 4:3). Fabric reflectance not printed on the pages read: reflectance null, rendered inert. ASSUMED reflectance 0.7, spread evenly: the fabric is not chosen here and its sheen is not modelled."
  },
  {
   "fits": "any",
@@ -15227,11 +15233,11 @@
    1.9
   ],
   "transmission": null,
-  "reflectance": null,
+  "reflectance": 0.7,
   "source_url": "https://www.sunbounce-shop.com/c/sun-bouncer",
-  "confidence": "third_party",
+  "confidence": "assumed",
   "brand": "Sun-Bounce",
-  "note": "Size 130 x 190 cm (4 x 6 ft) from the manufacturer's shop category page (frame size, 4:3). Fabric reflectance not printed on the pages read: reflectance null, rendered inert."
+  "note": "Size 130 x 190 cm (4 x 6 ft) from the manufacturer's shop category page (frame size, 4:3). Fabric reflectance not printed on the pages read: reflectance null, rendered inert. ASSUMED reflectance 0.7, spread evenly: the fabric is not chosen here and its sheen is not modelled."
  },
  {
   "fits": "any",
@@ -15250,10 +15256,10 @@
    2.45
   ],
   "transmission": null,
-  "reflectance": null,
+  "reflectance": 0.7,
   "source_url": "https://www.sunbounce-shop.com/c/sun-bouncer",
-  "confidence": "third_party",
+  "confidence": "assumed",
   "brand": "Sun-Bounce",
-  "note": "Size 180 x 245 cm (6 x 8 ft) from the manufacturer's shop category page (frame size, 4:3). Fabric reflectance not printed on the pages read: reflectance null, rendered inert."
+  "note": "Size 180 x 245 cm (6 x 8 ft) from the manufacturer's shop category page (frame size, 4:3). Fabric reflectance not printed on the pages read: reflectance null, rendered inert. ASSUMED reflectance 0.7, spread evenly: the fabric is not chosen here and its sheen is not modelled."
  }
 ]
