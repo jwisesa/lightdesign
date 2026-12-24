@@ -97,6 +97,12 @@ public extension SceneDocument {
             if subject == id { subject = nil }
             animation?.character.removeAll { $0.who == id }
         }
+        // eyes on whoever left look ahead again; whoever became the first is found under that key
+        let was = s == .character ? others?.first?.id.map { Selection.person($0).key } : nil
+        func follow(_ g: String?) -> String? { g == s.key ? nil : g != nil && g == was ? Selection.character.key : g }
+        character.gaze = follow(character.gaze)
+        for i in rest.indices { rest[i].gaze = follow(rest[i].gaze) }
+        for i in (animation?.character ?? []).indices { animation!.character[i].gaze = follow(animation!.character[i].gaze) }
         if animation?.camera.isEmpty == true, animation?.character.isEmpty == true { animation = nil }
         others = rest.isEmpty ? nil : rest
         return true

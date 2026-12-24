@@ -229,7 +229,7 @@ public enum Picking {
     private static func meshes(_ s: Selection, _ doc: SceneDocument, _ c: Catalog) -> [Mesh] {
         switch s {
         case .camera: [CameraShapes.body(doc.camera, c.cameraShape(doc.camera))] + CameraShapes.support(doc, c.cameraShape(doc.camera)).map(\.0)
-        case .character, .person: doc.who(s).map { SceneMeshes.characterItems($0, c).map(\.mesh) } ?? []
+        case .character, .person: doc.posedCast(c).first { $0.0 == s }.map { SceneMeshes.characterItems($0.1, c).map(\.mesh) } ?? []
         case .light(let id):
             doc.lights.first { $0.id == id }.map { SceneMeshes.build(light: $0, c).filter { !$0.isGizmo }.map(\.mesh) } ?? []
         case .room, .wall: []

@@ -244,10 +244,16 @@ public struct Mannequin: Codable, Equatable, Sendable {
     public var step: Int?               // set while a keyed move walks them: 1 one leg forward, 2 the other (no skin data)
     public var motion: Motion?          // the same moment for skinned characters; set by `sample(at:)` only
 
+    public var bend: [String: Double]?  // adjustments over the pose, by `PoseControl.body` id; nil = the preset
+    public var face: [String: Double]?  // expression and eyes, by `PoseControl.face` and `.eyes` id; nil = neutral
+    public var gaze: String?            // the eyes follow the camera or a person (a `Selection.key`); nil = as set in `face`
+
     public struct Motion: Codable, Equatable, Sendable {
         public var next = "standing", blend = 0.0       // pose being blended into
         public var walkM = 0.0, walk = 0.0              // distance walked (backwards counts down) and gait weight
         public var march = 0.0, marchCycles = 0.0       // stepping round while turning on the spot
+        public var easing: Bool?                        // pose or expression changing between keys
+        public var gazeNext: String?, gazeBlend: Double?   // the eyes going over to the next key's target ("" = set by hand)
     }
 
     public init(heightM: Double = 1.75, yawDeg: Double = 0.0, albedo: Double = 0.35, position: SIMD3<Double> = SIMD3<Double>(0, 0, 0)) {

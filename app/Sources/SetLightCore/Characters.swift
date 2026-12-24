@@ -177,6 +177,10 @@ public extension Mannequin {
             return position + SIMD3(0, heightM * (isSeated ? 0.725 : 0.935), 0)
         }
         var f = SIMD3(p.face[0], p.face[1], p.face[2])
+        if bend != nil, let a, let bent = bentFace(a, f / a.fit) {   // the skeleton says where the head went
+            let q = skeletonPlace(a) * SIMD4(ViewMath.f3(bent), 1)
+            return SIMD3(Double(q.x), Double(q.y), Double(q.z))
+        }
         if let n = nextPose(a), let q = a?.poses[n.name] { f += (SIMD3(q.face[0], q.face[1], q.face[2]) - f) * n.blend }
         if let turn = lookYawDeg {   // the same neck axis as SceneMeshes.turnHead
             let a = turn * .pi / 180
@@ -185,5 +189,14 @@ public extension Mannequin {
         f *= heightScale ?? 1
         let y = yawDeg * .pi / 180
         return position + SIMD3(f.x * cos(y) + f.z * sin(y), f.y, -f.x * sin(y) + f.z * cos(y))
+    }
+
+    /// The face point of the preset, carried along by the bent head. Both in the skeleton's space.
+    private func bentFace(_ a: CharacterAsset, _ face: SIMD3<Double>) -> SIMD3<Double>? {
+        guard let skin = Skin.load(a), let head = skin.roles["head"],
+              let r = SceneMeshes.request(self, a, skin, pose: effectivePose(a), width: Float((heightScale ?? 1) * a.fit * (build ?? 1))),
+              let now = skin.joints(r), let was = skin.joints(Skin.Request(from: effectivePose(a), to: effectivePose(a))) else { return nil }
+        let p = now.head[head] + now.turn[head].act(was.turn[head].inverse.act(ViewMath.f3(face) - was.head[head]))
+        return SIMD3<Double>(p)
     }
 }

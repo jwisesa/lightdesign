@@ -33,7 +33,7 @@ public enum SceneMeshes {
             if let r = m?.roughness { it.surface = .gloss(roughness: Float(r)) }
             return it
         }
-        for (sel, m) in s.cast where characters && !s.isHidden(sel) { items += characterItems(m, c) }
+        for (sel, m) in characters ? s.posedCast(c) : [] where !s.isHidden(sel) { items += characterItems(m, c) }
         if walls {
             // after the room faces and the character, which tests find by index
             items += (s.room.cyc ?? []).map {
@@ -446,7 +446,7 @@ public enum SceneMeshes {
         let face = a.poses[pose].map { V3(Float($0.face[0]), Float($0.face[1]), Float($0.face[2])) }
         // a skinned character leaves its baked meshes only to walk, change pose or turn the head
         var groups = baked, skinned = false
-        if let skin, let request = skinRequest(m, a, skin, pose: pose, width: w), let bent = skin.groups(a, request) {
+        if let skin, let request = request(m, a, skin, pose: pose, width: w), request != Skin.Request(from: pose, to: pose), let bent = skin.groups(a, request) {
             (groups, skinned) = (bent, true)
         }
         var items = groups.map { g in
@@ -475,8 +475,8 @@ public enum SceneMeshes {
         return items
     }
 
-    /// nil when the baked mesh of `pose` is already right.
-    private static func skinRequest(_ m: Mannequin, _ a: CharacterAsset, _ skin: Skin, pose: String, width: Float) -> Skin.Request? {
+    /// What the skeleton is asked for. A plain request of one pose is that pose's baked mesh.
+    static func request(_ m: Mannequin, _ a: CharacterAsset, _ skin: Skin, pose: String, width: Float) -> Skin.Request? {
         var r = Skin.Request(from: pose, to: pose, lookDeg: Float(m.lookYawDeg ?? 0))
         if let next = m.nextPose(a), next.name != pose { (r.to, r.blend) = (next.name, Float(next.blend)) }
         if let motion = m.motion {
@@ -490,8 +490,8 @@ public enum SceneMeshes {
             (r.march, r.marchCycles) = (Float(motion.march), Float(motion.marchCycles))
         }
         guard skin.poses[r.from] != nil, skin.poses[r.to] != nil else { return nil }
-        let asBaked = r.from == pose && r.to == pose && r.walk == 0 && r.march == 0 && r.lookDeg == 0
-        return asBaked ? nil : r
+        (r.bend, r.face) = ((m.bend ?? [:]).mapValues(Float.init), (m.face ?? [:]).mapValues(Float.init))
+        return r
     }
 
     private static func standInSeat(_ m: Mannequin, height h: Float, scale s: Float) -> DrawItem {

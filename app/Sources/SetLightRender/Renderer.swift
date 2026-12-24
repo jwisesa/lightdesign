@@ -329,7 +329,7 @@ public final class Renderer {
         }
         var draws = (staticDraws?.draws ?? []).filter { !$0.item.isGizmo || gizmos.camera }
         var cast: [(who: Mannequin, draws: [Draw])] = []
-        for (sel, who) in s.cast where !s.isHidden(sel) {
+        for (sel, who) in s.posedCast(c) where !s.isHidden(sel) {
             let entry = castDraws.first { $0.who == who } ?? {
                 let items = SceneMeshes.characterItems(who, c)
                 // a walker is rebuilt every frame: it keeps the plain mesh

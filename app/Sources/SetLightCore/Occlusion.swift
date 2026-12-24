@@ -19,6 +19,16 @@ public struct Occluders: Sendable {
         let face = ViewMath.f3(m.facePoint(c)), a = Float(m.yawDeg) * .pi / 180, foot = ViewMath.f3(m.position)
         let head = face - SIMD3(sin(a), 0, cos(a)) * 0.09
         let neck = head - SIMD3(0, 0.38, 0), low = SIMD3(foot.x, foot.y + 0.2, foot.z)
+        if let l = m.limbs(c) {   // posed by hand: along the trunk, arms and legs as they are
+            func along(_ line: [SIMD3<Float>], _ r: Float) -> [SIMD4<Float>] {
+                zip(line, line.dropFirst()).flatMap { a, b in
+                    let n = max(1, Int(simd_distance(a, b) / (r * 1.4)))
+                    return (0...n).map { SIMD4(a + (b - a) * (Float($0) / Float(n)), r) }
+                }
+            }
+            let shoulders = (l.arms[0][0] + l.arms[1][0]) / 2
+            return [SIMD4(head, 0.11)] + along([shoulders, l.hips], 0.17) + l.arms.flatMap { along($0, 0.05) } + l.legs.flatMap { along($0, 0.08) }
+        }
         let n = max(1, Int((neck.y - low.y) / 0.12))
         return [SIMD4(head, 0.11)] + (0...n).map { SIMD4(neck + (low - neck) * (Float($0) / Float(n)), 0.17) }
     }

@@ -26,10 +26,19 @@ public struct CharKey: Codable, Equatable, Sendable {
     public var who: UUID?            // nil = the first character
     public var pose: String?         // held from this key on; nil (older files) leaves the pose alone
     public var lookYawDeg: Double?   // head turn, eased to the next key
+    // adjustments, expression and gaze target; nil (older files) leaves them alone, empty is none. Eased to the next key.
+    public var bend, face: [String: Double]?
+    public var gaze: String?
 
     public init(t: Double, _ m: Mannequin) {
         (self.t, position, yawDeg, who) = (t, m.position, m.yawDeg, m.id)
         (pose, lookYawDeg) = (m.pose ?? "standing", m.lookYawDeg)
+        (bend, face, gaze) = (m.bend ?? [:], m.face ?? [:], m.gaze)
+    }
+
+    mutating func sanitisePose() {
+        if bend != nil { bend = PoseControl.clamped(bend, PoseControl.body) ?? [:] }
+        if face != nil { face = PoseControl.clamped(face, PoseControl.face + PoseControl.eyes) ?? [:] }
     }
 }
 
@@ -127,6 +136,17 @@ public extension SceneDocument {
                     let from = k.lookYawDeg ?? 0, look = from + ((n.lookYawDeg ?? 0) - from) * u
                     who.lookYawDeg = look == 0 ? nil : look
                 }
+                let eased = u * u * (3 - 2 * u)
+                if let from = k.bend {
+                    // a new preset blends in just before its key: its adjustments come with it
+                    let blend = (k.pose ?? "standing") == (n.pose ?? "standing") ? eased : i == j ? 0 : Self.motion(keys, i, j, u, t: t, held: held)?.blend ?? 0
+                    let bend = PoseControl.mix(from, n.bend ?? [:], blend)
+                    who.bend = bend.isEmpty ? nil : bend
+                }
+                if let from = k.face {
+                    let face = PoseControl.mix(from, n.face ?? [:], eased)
+                    (who.face, who.gaze) = (face.isEmpty ? nil : face, k.gaze)
+                }
                 if i != j { who.motion = Self.motion(keys, i, j, u, t: t, held: held) }
                 if i == j || u == 0 {
                     (who.position, who.yawDeg) = (k.position, k.yawDeg)
@@ -198,6 +218,11 @@ public extension SceneDocument {
             let length = min(0.6, n.t - k.t)
             let blend = smooth((t - (n.t - length)) / length)
             if blend > 0 { (m.next, m.blend) = (next, blend) }
+        }
+        if (k.bend ?? [:]) != (n.bend ?? [:]) || (k.face ?? [:]) != (n.face ?? [:]) { m.easing = true }
+        if k.face != nil, k.gaze != n.gaze {   // eyes jump: a glance takes 0.25 s
+            let length = min(0.25, n.t - k.t), blend = smooth((t - (n.t - length)) / length)
+            if blend > 0 { (m.gazeNext, m.gazeBlend) = (n.gaze ?? "", blend) }
         }
         return m == Mannequin.Motion() ? nil : m
     }
