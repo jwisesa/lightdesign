@@ -176,8 +176,15 @@ struct Skin: Sendable {
             drop = max(drop, give * (out.head[t].y - (target.y + max(0, reach * reach - flat * flat).squareRoot())))
             legs.append((t, c, f, target, pitch))
         }
+        if bent {
+            // crouch and lunge stop where a fully folded leg still fits above the floor (or where the preset already sits lower)
+            for l in legs { drop = min(drop, out.head[l.thigh].y - min(plain.head[l.thigh].y, plain.head[l.foot].y + 1.05 * Self.folded * leg)) }
+        }
         root.y -= drop
         for i in out.head.indices { out.head[i].y -= drop }
+        if bent {
+            for (i, side) in ["L", "R"].enumerated() { legs[i].target = footLimit(legs[i].target, hip: out.head[legs[i].thigh], side: side, floor: plain.head[legs[i].foot].y) }
+        }
         var set: [Int: simd_quatf] = [:]
         for (l, side) in zip(legs, ["L", "R"]) {
             if bent {
@@ -368,6 +375,8 @@ struct Skin: Sendable {
         }
     }
 
+    private static let folded: Float = 0.3   // hip to ankle or shoulder to wrist at its shortest, in limb lengths (ASSUMED)
+
     /// Two-bone IK. The middle joint starts on the side `from` has it and moves over to `pole` as the end moves away;
     /// it stays a hinge, and the upper bone takes the twist.
     private func bendLimb(_ l: (Int, Int, Int), to target: V3, pole: V3, swing: Float, from: Joints, _ now: Joints, _ set: inout [Int: simd_quatf]) {
@@ -376,7 +385,7 @@ struct Skin: Sendable {
         func frame(_ u: V3, _ n: V3) -> simd_quatf { simd_quatf(simd_float3x3(u, n, simd_cross(u, n))) }
         let old = from.head[l.2] - from.head[l.0], u0 = simd_normalize(old), mid = from.head[l.1] - from.head[l.0]
         let bow = simd_length(mid - u0 * simd_dot(mid, u0)) / whole
-        let to = target - now.head[l.0], u = simd_normalize(to), d = min(max(simd_length(to), abs(a - b) + 1e-4, min(0.3 * whole, simd_length(old))), whole * 0.9995)   // never folded flat
+        let to = target - now.head[l.0], u = simd_normalize(to), d = min(max(simd_length(to), abs(a - b) + 1e-4, min(Self.folded * whole, simd_length(old))), whole * 0.9995)   // never folded flat
         // a straight limb has no side of its own
         let p0 = across(simd_mix(across(pole, u0), across(mid, u0), V3(repeating: Self.smooth(0.01, 0.04, bow))), u0)
         let moved = Self.smooth(0.02, 0.4, simd_distance(to, old) / whole)

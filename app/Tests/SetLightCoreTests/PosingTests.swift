@@ -91,6 +91,21 @@ private let catalog = Catalog.load(dataDir: dataDir)
         }
     }
 
+    /// Recorded from a random run: a low seat, a crouch and a foot tucked back left no room for the folded leg, so the foot went through the floor.
+    @Test(.enabled(if: haveSkins), arguments: ["standing", "seated"]) func foldedLegsStayAboveTheFloor(pose: String) throws {
+        for id in ["Male_Adult_01", "Female_Child_01", "MH_Adult_Female_casual"] {
+            let a = try #require(catalog.characters.first { $0.id == id }), skin = try #require(Skin.load(a))
+            for crouch: Float in [35.05072, 50] {
+                for back: Float in stride(from: -100, through: 0, by: 2) {
+                    var r = Skin.Request(from: pose, to: pose)
+                    r.bend = ["crouch": crouch, "footLX": 35.275074, "footLY": 43.19468, "footRZ": back - 0.587193, "kneeR": 1.2437462]
+                    let j = try #require(skin.joints(r))
+                    for f in ["footL", "footR"] { #expect(j.head[skin.roles[f]!].y > 0.02, "\(id) \(f) \(j.head[skin.roles[f]!].y) hips \(j.head[skin.roles["pelvis"]!].y) \(r.bend)") }
+                }
+            }
+        }
+    }
+
     /// An arm that crosses the chest moves smoothly: the elbow never pops from one frame to the next.
     @Test(.enabled(if: haveSkins)) func elbowsDoNotPop() throws {
         for id in ["Male_Adult_01", "MH_Adult_Female_casual"] {
