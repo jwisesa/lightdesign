@@ -299,12 +299,14 @@ public final class Renderer {
     // MARK: Scene -> frame input
 
     /// The monitor is letterboxed to the desqueezed sensor aspect; the third eye fills the target.
+    /// Sensor sizes are rounded to 0.01 mm, so a "16:9" one is not exactly 16:9: bars of under 0.5% are that rounding, and are filled.
     static func imageRect(_ s: SceneDocument, _ c: Catalog, view: ViewKind, width: Int, height: Int) -> (x: Int, y: Int, w: Int, h: Int) {
         let width = max(1, width), height = max(1, height)
         guard view == .monitor else { return (0, 0, width, height) }
         let m = c.imageSensor(s.camera), aspect = m.widthMm / m.heightMm
         var w = width, h = Int((Double(width) / aspect).rounded())
         if h > height { h = height; w = Int((Double(height) * aspect).rounded()) }
+        if Double(width - w) < 0.005 * Double(width), Double(height - h) < 0.005 * Double(height) { (w, h) = (width, height) }
         w = max(1, min(w, width)); h = max(1, min(h, height))
         return ((width - w) / 2, (height - h) / 2, w, h)
     }

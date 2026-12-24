@@ -201,7 +201,8 @@ public struct FloorPlan: Sendable {
                 let p = onLine(gap), half = room.along(gap.wall) * (gap.widthM / 2)
                 page.append(line([at(p - half), at(p + half)], 1, 4))
             }
-            for (text, p) in [(metres(span.x), CGPoint(x: mid.x, y: at(lo.x, lo.y).y - 7)), (metres(span.y), CGPoint(x: at(lo.x, lo.y).x - 20, y: mid.y))] {
+            // drawn walls: below, once the symbols have their places
+            for (text, p) in room.walls != nil ? [] : [(metres(span.x), CGPoint(x: mid.x, y: at(lo.x, lo.y).y - 7)), (metres(span.y), CGPoint(x: at(lo.x, lo.y).x - 20, y: mid.y))] {
                 let tw = Self.width(text, 8)
                 page.append(.text(text, at: CGPoint(x: p.x - tw / 2, y: p.y + 3), size: 8, grey: 0.35, bold: false))
                 taken.append(CGRect(x: p.x - tw / 2, y: p.y - 5, width: tw, height: 10))
@@ -255,8 +256,35 @@ public struct FloorPlan: Sendable {
             for wall in room.walls ?? [] {
                 for s in stride(from: 0, through: wall.length, by: 0.1) { block(at(wall.from.x + wall.direction.x * s, wall.from.y + wall.direction.y * s), 2) }
             }
-            for y in [-d, d] { taken.append(CGRect(x: mid.x - w, y: mid.y + y - 2, width: 2 * w, height: 4)) }
-            for x in [-w, w] { taken.append(CGRect(x: mid.x + x - 2, y: mid.y - d, width: 4, height: 2 * d)) }
+            if room.walls == nil {
+                for y in [-d, d] { taken.append(CGRect(x: mid.x - w, y: mid.y + y - 2, width: 2 * w, height: 4)) }
+                for x in [-w, w] { taken.append(CGRect(x: mid.x + x - 2, y: mid.y - d, width: 4, height: 2 * d)) }
+            }
+            /// The first free place, else none: a measure never covers another or a symbol.
+            func measure(_ text: String, _ size: Double, _ places: [CGPoint]) {
+                let tw = Self.width(text, size)
+                let boxes = places.map { CGRect(x: $0.x - tw / 2, y: $0.y - size / 2 - 0.5, width: tw, height: size + 1) }
+                guard let r = boxes.first(where: { r in !taken.contains { $0.intersects(r) } }) else { return }
+                page.append(.text(text, at: CGPoint(x: r.minX, y: r.minY + size * 0.9), size: size, grey: 0.35, bold: false))
+                taken.append(r)
+            }
+            // each drawn wall's length beside it, outside first
+            for wall in (room.walls ?? []).sorted(by: { $0.length > $1.length }) {
+                let text = metres(wall.length), tw = Self.width(text, 7), n = SIMD2(-wall.direction.y, wall.direction.x)
+                let out = simd_dot(n, wall.middle - centre) < 0 ? -n : n, gap = 7 + abs(n.x) * tw / 2
+                measure(text, 7, [out, -out].flatMap { side in
+                    [0.0, 0.25, -0.25].map { t -> CGPoint in
+                        let q = wall.middle + wall.direction * (wall.length * t), p = at(q.x, q.y)
+                        return CGPoint(x: p.x + side.x * gap, y: p.y + side.y * gap)
+                    }
+                })
+            }
+            // the whole set, further out, unless one wall already says it
+            for k in 0..<2 where room.walls?.isEmpty == false && !room.walls!.contains(where: { abs(abs($0.to[k] - $0.from[k]) - span[k]) < 1e-3 && abs($0.length - span[k]) < 1e-3 }) {
+                measure(metres(span[k]), 8, [22.0, 34].flatMap { off in
+                    [-1.0, 1].map { side in k == 0 ? CGPoint(x: mid.x, y: mid.y + side * (d + off)) : CGPoint(x: mid.x + side * (w + off + 18), y: mid.y) }
+                })
+            }
         }
 
         for (s, m) in doc.cast where !doc.isHidden(s) {

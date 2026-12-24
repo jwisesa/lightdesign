@@ -799,6 +799,16 @@ extension RenderTests {
         return (s, c)
     }
 
+    /// A 16:9 sensor fills a 16:9 still to its edges; a really different shape keeps its bars.
+    @Test func noHairlineBars() {
+        let (s, c) = animatedDefault()
+        for (w, h) in [(960, 540), (1920, 1080), (3840, 2160)] {
+            #expect(Renderer.imageRect(s, c, view: .monitor, width: w, height: h) == (0, 0, w, h))
+        }
+        let square = Renderer.imageRect(s, c, view: .monitor, width: 1000, height: 1000)
+        #expect(square.w == 1000 && square.h < 600 && square.y > 200)
+    }
+
     @Test func firstFrameIsTheStaticFirstKey() throws {
         let (s, c) = animatedDefault()
         var still = s

@@ -93,6 +93,7 @@ struct SetLightApp: App {
                 Divider()
             }
             CommandMenu("Scene") {
+                Button(model.tool == .build ? "Stop Building (B)" : "Build Walls (B)") { model.page = .set; model.toggleBuild() }
                 Button("Search Library (A)") { model.findInLibrary() }.keyboardShortcut("f")
                 Button("Aim Light at Character") { model.aimSelectedLight() }
                     .keyboardShortcut("a", modifiers: [.command, .shift])
@@ -108,7 +109,7 @@ struct SetLightApp: App {
                 Button("Record Key (K)") { _ = model.recordKey() }
                     .disabled(model.selection != .camera && model.selection?.isCharacter != true)
                 Divider()
-                Button("Delete (⌫)") { model.deleteSelected() }.disabled(!model.canDuplicate || model.selectionLocked)
+                Button("Delete (⌫)") { model.deleteSelected() }.disabled(!model.canDelete || model.selectionLocked)
             }
         }
 

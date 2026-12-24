@@ -9,7 +9,7 @@ import simd
 
 /// A mouse press in the third eye, from down to up.
 struct Press {
-    enum Mode { case pending, orbit, pan, dolly, gizmo(GizmoHandle, Selection, from: Ray, start: SceneDocument), done }
+    enum Mode { case pending, orbit, pan, dolly, gizmo(GizmoHandle, Selection, from: Ray, start: SceneDocument), build, done }
     var mode: Mode
     var start: CGPoint
     var button: Int
@@ -23,7 +23,7 @@ enum PhotoSurface { case wall, floor }
 /// Working on the set, or choosing the camera, lens and recording settings.
 enum Page: String, CaseIterable { case set = "Set", camera = "Camera" }
 enum DockTab: String, CaseIterable { case library = "Library", lights = "Lights", scopes = "Scopes" }
-enum LibraryKind: String, CaseIterable { case fixtures = "Fixtures", modifiers = "Modifiers", grip = "Grip", people = "People", props = "Props" }
+enum LibraryKind: String, CaseIterable { case fixtures = "Fixtures", modifiers = "Modifiers", grip = "Grip", people = "People", props = "Props", set = "Set" }
 
 @MainActor @Observable
 final class AppModel {
@@ -63,7 +63,9 @@ final class AppModel {
     @ObservationIgnored private var restoring = false
     private var savedDocument: SceneDocument
     private(set) var fileURL: URL?
-    var selection: Selection? = .camera
+    var selection: Selection? = .camera { didSet { if selection != oldValue { opening = nil } } }
+    /// The door or window picked in the selected wall, an index into `room.windows`.
+    var opening: Int?
     /// Indirect lux at the face, reported by the monitor after each frame.
     var bounceLux = 0.0
 
@@ -94,7 +96,13 @@ final class AppModel {
     private(set) var lutRevision = 0   // the renderer's LUT changed: the monitor must redraw
     func setLUT(_ cube: CubeLUT?) { renderer?.lut = cube; lutRevision += 1 }
     var searchWanted = false   // the library takes the keyboard when it next appears
-    var tool = GizmoTool.move
+    var tool = GizmoTool.move {
+        didSet {
+            if tool == .build, oldValue != .build { enterBuild(from: oldValue) }
+            if tool != .build, oldValue == .build { leaveBuild() }
+        }
+    }
+    var build = BuildState()
     var snapping = false
     var renaming: Selection?
     var activeHandle: GizmoHandle?
@@ -190,6 +198,10 @@ final class AppModel {
     private func replace(with scene: SceneDocument, url: URL?) {
         pause()
         playhead = 0
+        if tool == .build {   // the old scene's view is not this one's
+            build.before?.orbit = nil
+            toggleBuild()
+        }
         (press, monitorDrag, activeHandle) = (nil, nil, nil)   // a drag in progress was of the old scene
         editGesture(false)
         restoring = true
@@ -391,6 +403,7 @@ final class AppModel {
             if redo { manager.redo() } else { manager.undo() }
             return
         }
+        if tool == .build, redo { build.chain = [] } else if tool == .build, undoCorner() { return }
         guard let next = redo ? history.redo(from: document) : history.undo(from: document) else { return }
         restoring = true
         document = next
@@ -400,6 +413,8 @@ final class AppModel {
     }
 
     private func dropStaleSelection() {
+        opening = nil
+        if case .wall = selection, selectedWall == nil { selection = nil }
         if case .light = selection, selectedLight == nil { selection = .camera }
         if case .prop = selection, selectedProp == nil { selection = .camera }
         if case .grip = selection, selectedGrip == nil { selection = .camera }
@@ -435,6 +450,7 @@ final class AppModel {
     }
 
     /// Lights, props and grips can be copied and removed.
+    var canDelete: Bool { canDuplicate || selectedWall != nil }
     var canDuplicate: Bool { selectedLight != nil || selectedProp != nil || selectedGrip != nil || selectedCharacter != nil }
 
     var selectedCharacter: Mannequin? { selection.flatMap { document.who($0) } }
@@ -615,12 +631,13 @@ final class AppModel {
 
     // MARK: Catalog drag and drop
 
-    /// Row payloads: a fixture id, or "mod:", "prop:" or "char:" and an id. Anything else is ignored.
+    /// Row payloads: a fixture id, or "mod:", "prop:", "char:" or "open:" and an id. Anything else is ignored.
     func dropName(_ payload: String) -> String? {
         let (kind, id) = Self.split(payload)
         switch kind {
         case "mod": return catalog.modifier(id).flatMap { $0.isGrip ? $0.name : nil }
         case "prop": return catalog.propIds.contains(id) ? catalog.propName(id) : nil
+        case "open": return Self.openingKind(payload)?.name
         case "char": return id.isEmpty ? "Mannequin" : catalog.characters.first { $0.id == id }?.name
         default: return fixture(id)?.model
         }
@@ -633,6 +650,7 @@ final class AppModel {
         case "mod": if let m = catalog.modifier(id) { addGrip(m, at: floor) }
         case "prop": addProp(id, at: floor)
         case "char": addCharacter(id, at: floor)
+        case "open": break   // goes on a wall, not on the floor: `dropOpening`
         default: if let f = fixture(id) { placeLight(f, at: floor) }
         }
     }
@@ -648,6 +666,7 @@ final class AppModel {
             let yaw = document.camera.yawDeg * .pi / 180, p = document.subjectCharacter.position
             addProp(id, at: SIMD3(p.x + 1.2 * cos(yaw), 0, p.z + 1.2 * sin(yaw)))
         case "char": addCharacter(id)
+        case "open": if let kind = Self.openingKind(payload) { addOpening(kind) }
         default: if let f = fixture(id) { step { addLight(f) } }
         }
     }
@@ -660,7 +679,7 @@ final class AppModel {
         case .grip(let id): d.gripItem(id).map { "mod:\($0.modifierId)" }
         case .prop(let id): d.prop(id).map { "prop:\($0.asset)" }
         case .character, .person: d.who(s).map { "char:\($0.characterId ?? "")" }
-        case .camera, .room: nil
+        case .camera, .room, .wall: nil
         }
         return p.flatMap { dropName($0) == nil ? nil : $0 }
     }
@@ -674,7 +693,7 @@ final class AppModel {
     var selectedModifiers: [String] { (heldLight?.modifierIds ?? []) + (heldLight?.gelIds ?? []) }
 
     private static func split(_ payload: String) -> (String, String) {
-        for kind in ["mod", "prop", "char"] where payload.hasPrefix(kind + ":") { return (kind, String(payload.dropFirst(kind.count + 1))) }
+        for kind in ["mod", "prop", "char", "open"] where payload.hasPrefix(kind + ":") { return (kind, String(payload.dropFirst(kind.count + 1))) }
         return ("", payload)
     }
 
@@ -773,7 +792,11 @@ final class AppModel {
     }
 
     func toggleHidden(_ s: Selection) { step { document.toggleHidden(s) } }
-    func toggleLocked(_ s: Selection) { step { document.setLocked(s, !document.isLocked(s)) } }
+    func toggleLocked(_ s: Selection) {
+        var s = s
+        if case .wall = s, document.isLocked(.room) { s = .room }   // it is the room's lock that holds the wall
+        step { document.setLocked(s, !document.isLocked(s)) }
+    }
     var selectionLocked: Bool { selection.map(document.isLocked) ?? false }
     /// For keys and commands that would move, turn or delete the selection: a locked one only beeps.
     private func refusedByLock() -> Bool {
@@ -1006,6 +1029,15 @@ final class AppModel {
             var gone = false
             step { gone = selection.map { document.deleteCharacter($0) } ?? false }
             if !gone { return }   // the scene keeps one character
+        case .wall:
+            guard let i = selectedWall else { return }
+            if let k = opening {   // the wall stays selected
+                editRoom { $0.removeOpening(k); return true }
+                opening = nil
+                return
+            }
+            if editRoom({ $0.removeWall(i); return true }) { selection = nil }
+            return
         default: return
         }
         selection = .camera
@@ -1165,6 +1197,7 @@ final class AppModel {
               !(window.firstResponder is NSText) else { return false }
         if code == 53, cancelDrag() { return true }   // Esc, even with a modifier held
         if framing != nil { commitLive(); framing = nil }
+        if flags.subtracting(.shift).isEmpty, buildKey(code: code, characters: characters) { return true }
         guard flags.subtracting(.shift).isEmpty else { return false }
         let shift = flags.contains(.shift), inThirdEye = focusedView == .thirdEye && page == .set
         // the set is out of sight on the camera page: only what shows there answers
@@ -1185,7 +1218,7 @@ final class AppModel {
                 if document.animation == nil { playhead = 0 }
                 return true
             }
-            guard canDuplicate else { return false }
+            guard canDelete else { return false }
             deleteSelected()
             return true
         default: break
@@ -1215,6 +1248,7 @@ final class AppModel {
         case "w": tool = .move
         case "e": tool = .rotate
         case "r": tool = .scale
+        case "b": toggleBuild()
         case "f": if shift { frameAll() } else { frameSelected() }
         case "x": document.falseColor.toggle()
         case "1" where inThirdEye: document.orbit = Navigate.preset(document.orbit, .front)

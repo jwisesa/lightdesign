@@ -8,7 +8,7 @@ func matches(_ query: String, _ text: String) -> Bool {
 
 /// One tile of the library. `id` is also what a drag carries (see `AppModel.drop`).
 struct LibraryItem: Identifiable, Equatable {
-    enum Art: Equatable { case fixture(FixtureSpec), onLight(Modifier, FixtureSpec), gel(Color), grip(GripInstance), prop, person }
+    enum Art: Equatable { case fixture(FixtureSpec), onLight(Modifier, FixtureSpec), gel(Color), grip(GripInstance), prop, person, opening(OpeningKind) }
     var id: String
     var name: String
     var fact: String
@@ -78,6 +78,11 @@ struct LibraryQuery: Equatable {
                     return LibraryItem(id: "char:\(a.id)", name: a.outfit == nil ? a.name : a.person, fact: outfits.count > 1 ? "\(outfits.count) outfits" : "\(num(a.heightM)) m",
                                        type: group, art: .person, text: a.name)
                 }
+            }
+        case .set:
+            return OpeningKind.all.map { k in
+                LibraryItem(id: "open:\(k.id)", name: k.name, fact: "\(num(k.widthM)) × \(num(k.heightM)) m", type: k.door || k.passage ? "Doors" : "Windows", art: .opening(k),
+                            help: "\(k.name) · sizes ASSUMED" + (k.sillM > 0 ? " · sill \(num(k.sillM)) m" : "") + (k.door ? " · closed: lets no light in" : k.passage ? " · an open hole through the wall" : ""))
             }
         case .props:
             let ids = Dictionary(grouping: (c.propIds + c.scans.map(\.id)).filter { !$0.hasPrefix(GearItem.prefix) }, by: c.propCategory)
@@ -157,7 +162,7 @@ struct LibraryView: View {
     var body: some View {
         VStack(spacing: 0) {
             controls
-            if model.library == .modifiers { hint }
+            if model.library == .modifiers || model.library == .set { hint }
             tiles
         }
         .onChange(of: current, initial: true) { old, new in
@@ -174,7 +179,7 @@ struct LibraryView: View {
 
     private var controls: some View {
         HStack(spacing: 8) {
-            TextField("Search \(found.total) \(model.library == .grip ? "grip items" : model.library.rawValue.lowercased())", text: $query.text)
+            TextField("Search \(found.total) \(model.library == .grip ? "grip items" : model.library == .set ? "doors and windows" : model.library.rawValue.lowercased())", text: $query.text)
                 .textFieldStyle(.roundedBorder)
                 .focused($focus, equals: .search)
                 .onSubmit { if let first = found.shelves.first?.items.first { add(first) } }
@@ -209,7 +214,7 @@ struct LibraryView: View {
     }
 
     private var hint: some View {
-        Text(model.selectedFixtureId.flatMap(model.fixture).map { "Fits the selected \($0.brand) \($0.model)" } ?? "Select a light first: these go on a light. Frames, flags and boards are under Grip.")
+        Text(model.library == .set ? "Drag one onto a wall. With a wall selected, a double-click puts it in that wall. Draw walls with Build (B)." : model.selectedFixtureId.flatMap(model.fixture).map { "Fits the selected \($0.brand) \($0.model)" } ?? "Select a light first: these go on a light. Frames, flags and boards are under Grip.")
             .font(.callout).foregroundStyle(.secondary).lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 12).padding(.bottom, 6)
@@ -337,6 +342,7 @@ private struct LibraryArt: View {
 
     var body: some View {
         switch item.art {
+        case .opening(let k): OpeningArt(kind: k)
         case .fixture(let f): FixtureThumbnail(fixture: f, model: model)
         case .gel(let color): RoundedRectangle(cornerRadius: 3).fill(color.gradient).frame(maxWidth: .infinity).frame(height: thumbnailSize.height)
         case .grip(let g): CatalogThumbnail(key: item.id, model: model) { SceneMeshes.build(grip: g, model.catalog) }

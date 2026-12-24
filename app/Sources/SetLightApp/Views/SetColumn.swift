@@ -129,12 +129,18 @@ private struct LayersView: View {
                 section("Grip", grips, .grip, warning: overflow(d))
                 section("People", d.cast.map(\.0), .people)
                 section("Props", props.map { .prop($0.id) }, .props, loading: model.importing)
-                section("Camera and room", [.camera, .room], nil)
+                section("Camera and room", [.camera, .room] + walls(d), nil)
             }
             .environment(\.defaultMinListRowHeight, 28)
             .scrollContentBackground(.hidden)
             .contextMenu(forSelectionType: Selection.self) { items in if let item = items.first { menu(item) } } primaryAction: { model.renaming = $0.first }
         }
+    }
+
+    /// A plain room's four are listed while building only.
+    private func walls(_ d: SceneDocument) -> [Selection] {
+        guard d.room.walls != nil || model.tool == .build, d.room.outdoor == nil, d.room.invisible != true else { return [] }
+        return d.room.wallList.map { .wall($0.id) }
     }
 
     private func closed(_ title: String) -> Binding<Bool> {
@@ -174,7 +180,7 @@ private struct LayersView: View {
         Button("Rename") { model.renaming = item }
         if item != .camera, item != .room {
             Divider()
-            Button("Duplicate") { model.selection = item; model.duplicateSelected() }
+            if !item.isWall { Button("Duplicate") { model.selection = item; model.duplicateSelected() } }
             Button("Delete") { model.selection = item; model.deleteSelected() }.disabled(locked)
         }
     }
@@ -201,6 +207,7 @@ extension AppModel {
         case .room: "square.split.bottomrightquarter"
         case .light: "lightbulb"
         case .grip: "rectangle.portrait"
+        case .wall: "square.split.2x1"
         case .prop(let id): panelDocument.prop(id)?.isGear == true ? "shippingbox" : "chair"
         }
     }
@@ -241,13 +248,14 @@ private struct LayerButtons: View {
         let d = model.panelDocument, locked = d.isLocked(item), hidden = d.isHidden(item)
         HStack(spacing: 0) {
             IconButton(title: locked ? "Unlock (L)" : "Lock: cannot be moved, turned or deleted (L)", symbol: locked ? "lock.fill" : "lock.open", strong: locked) { model.toggleLocked(item) }
-            IconButton(title: hidden ? "Show (H)" : item.isLight ? "Switch off (H)" : "Hide (H)", symbol: hidden ? "eye.slash" : "eye", strong: hidden) { model.toggleHidden(item) }
+            IconButton(title: hidden ? item.isWall ? "Put back in (H)" : "Show (H)" : item.isWall ? "Take out for the shot (H)" : item.isLight ? "Switch off (H)" : "Hide (H)", symbol: hidden ? "eye.slash" : "eye", strong: hidden) { model.toggleHidden(item) }
         }
     }
 }
 
 private extension Selection {
     var isLight: Bool { if case .light = self { true } else { false } }
+    var isWall: Bool { if case .wall = self { true } else { false } }
 }
 
 private struct LayerRow: View {
@@ -302,7 +310,7 @@ private struct InspectorHeader: View {
                     Button("Unlock") { model.toggleLocked(s) }.controlSize(.small).help("Locked: position and rotation cannot change (L)")
                 }
                 if s != .camera, s != .room {
-                    IconButton(title: "Duplicate (⌘D)", symbol: "plus.square.on.square") { model.duplicateSelected() }
+                    if !s.isWall { IconButton(title: "Duplicate (⌘D)", symbol: "plus.square.on.square") { model.duplicateSelected() } }
                     if !model.panelDocument.isLocked(s) { IconButton(title: "Delete (⌫)", symbol: "trash") { model.deleteSelected() } }
                 }
                 LayerButtons(model: model, item: s)

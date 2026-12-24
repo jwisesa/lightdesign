@@ -5,7 +5,7 @@ import simd
 // Selection, picking, gizmo and navigation maths for the third eye. No UI types.
 
 public enum Selection: Hashable, Sendable {
-    case camera, character, person(UUID), room, light(UUID), prop(UUID), grip(UUID)
+    case camera, character, person(UUID), room, light(UUID), prop(UUID), grip(UUID), wall(UUID)
 
     public var isProp: Bool { if case .prop = self { true } else { false } }
     /// The first character or one of the others.
@@ -17,16 +17,24 @@ public enum Selection: Hashable, Sendable {
         case .camera: "camera"
         case .character: "character"
         case .room: "room"
-        case .person(let id), .light(let id), .prop(let id), .grip(let id): id.uuidString
+        case .person(let id), .light(let id), .prop(let id), .grip(let id), .wall(let id): id.uuidString
         }
     }
 }
 
 public extension SceneDocument {
-    func isHidden(_ s: Selection) -> Bool { hidden?.contains(s.key) ?? false }
+    /// A hidden wall is one taken out for the shot (`Wall.wild`).
+    func isHidden(_ s: Selection) -> Bool {
+        if case .wall = s { return wallIndex(s).map { room.wallList[$0].wild == true } ?? false }
+        return hidden?.contains(s.key) ?? false
+    }
     var visibleLights: [LightInstance] { lights.filter { !isHidden(.light($0.id)) } }
 
     mutating func toggleHidden(_ s: Selection) {
+        if case .wall = s {
+            if let i = wallIndex(s) { _ = room.updateWall(i) { $0.wild = $0.wild == true ? nil : true } }
+            return
+        }
         var set = hidden ?? []
         if let i = set.firstIndex(of: s.key) { set.remove(at: i) } else { set.append(s.key) }
         hidden = set.isEmpty ? nil : set
@@ -35,6 +43,7 @@ public extension SceneDocument {
     /// Older files lock a prop on the prop itself.
     func isLocked(_ s: Selection) -> Bool {
         if locked?.contains(s.key) == true { return true }
+        if case .wall = s { return locked?.contains(Selection.room.key) == true }   // the room's lock holds its walls
         if case .prop(let id) = s { return prop(id)?.locked == true }
         return false
     }
@@ -54,6 +63,7 @@ public extension SceneDocument {
         case .room: names?[s.key] ?? "Room"
         case .prop: names?[s.key] ?? "Prop"
         case .grip: names?[s.key] ?? "Grip"
+        case .wall: names?[s.key] ?? "Wall \((wallIndex(s) ?? 0) + 1)"
         }
     }
 
@@ -222,7 +232,7 @@ public enum Picking {
         case .character, .person: doc.who(s).map { SceneMeshes.characterItems($0, c).map(\.mesh) } ?? []
         case .light(let id):
             doc.lights.first { $0.id == id }.map { SceneMeshes.build(light: $0, c).filter { !$0.isGizmo }.map(\.mesh) } ?? []
-        case .room: []
+        case .room, .wall: []
         case .prop(let id): doc.prop(id).map { [SceneMeshes.propBox($0, c)] } ?? []   // oriented bounding box
         case .grip(let id): doc.gripItem(id).map { SceneMeshes.build(grip: $0, c).map(\.mesh) } ?? []
         }
@@ -313,6 +323,11 @@ public enum Picking {
             let r = doc.room, b = r.bounds
             return Bounds(min: SIMD3(b.min.x, 0, b.min.y), max: SIMD3(b.max.x, r.height, b.max.y))
         }
+        if case .wall = s {
+            guard let i = doc.wallIndex(s) else { return nil }
+            let w = doc.room.wallList[i], lo = simd_min(w.from, w.to), hi = simd_max(w.from, w.to)
+            return Bounds(min: SIMD3(lo.x, 0, lo.y), max: SIMD3(hi.x, doc.room.height(ofWall: i), hi.y))
+        }
         let points = meshes(s, doc, c).flatMap(\.positions).map { SIMD3<Double>($0) }
         guard let first = points.first else { return nil }
         return points.reduce(Bounds(min: first, max: first)) { $0.union(Bounds(min: $1, max: $1)) }
@@ -325,7 +340,7 @@ public enum Picking {
 
 // MARK: Gizmos
 
-public enum GizmoTool: String, CaseIterable, Sendable { case select = "Select", move = "Move", rotate = "Rotate", scale = "Scale" }
+public enum GizmoTool: String, CaseIterable, Sendable { case select = "Select", move = "Move", rotate = "Rotate", scale = "Scale", build = "Build" }
 
 /// axis and scale: 0 X, 1 Y, 2 Z. ring: 0 pan, 1 tilt, 2 roll. floor: the horizontal plane square.
 /// body: the object itself, grabbed at that world point; it slides on the horizontal plane through it.
@@ -385,6 +400,7 @@ public enum Gizmo {
         case .room: SIMD3(doc.room.boundsCentre.x, 0, doc.room.boundsCentre.y)
         case .prop(let id): doc.prop(id)?.position
         case .grip(let id): doc.gripItem(id)?.position
+        case .wall: nil   // moved in Build, not by handles
         }
     }
 
@@ -489,7 +505,7 @@ public enum Gizmo {
             case .light(let id):
                 p.y = max(0, p.y)
                 if let i = doc.lights.firstIndex(where: { $0.id == id }) { doc.lights[i].position = p; if p.y != o.y { catalog.clampToStand(&doc.lights[i]) } }
-            case .room: break
+            case .room, .wall: break
             case .grip(let id):
                 p.y = max(0, p.y)
                 doc.updateGrip(id) { $0.position = p }
@@ -535,7 +551,7 @@ public enum Gizmo {
                     if i == 0 { doc.lights[k].yawDeg = turned(start.lights[k].yawDeg) }
                     if i == 1 { doc.lights[k].tiltDeg = turned(start.lights[k].tiltDeg) }
                 }
-            case .room: break
+            case .room, .wall: break
             case .prop(let id): doc.updateProp(id) { $0.yawDeg = turned(start.prop(id)?.yawDeg ?? 0) }
             case .grip(let id):
                 if let g = start.gripItem(id) {

@@ -111,6 +111,8 @@ struct InspectorView: View {
                 if let p = model.selectedProp { propSections(p).id(p.id) }
             case .grip:
                 if let g = model.selectedGrip { gripSections(g).id(g.id) }
+            case .wall:
+                if let i = model.selectedWall { WallSections(model: model, index: i).id(model.selection) }
             case nil:
                 Text("Click something on the set or in the layers above. Add with the library below the set.").foregroundStyle(.secondary)
             }

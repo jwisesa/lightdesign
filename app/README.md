@@ -23,6 +23,7 @@ Tes: `swift test -c release`. Tes render butuh GPU Metal dan menulis gambar ke `
 - **Lock (L):** benda terkunci tetap bisa dipilih, tetapi tidak bisa digeser, diputar, diarahkan, atau dihapus; seretan jadi orbit. Berlaku di semua shot, disimpan di scene (`locked`), dan bisa di-undo. Dimmer, warna, dan modifier lampu tetap bisa diubah.
 - **Library (dock bawah):** Fixtures, Modifiers, Grip (termasuk grip gear), People, Props; dengan kolom cari, tipe, merek, dan gambar. Seret ke third eye, klik dua kali, Return, atau "+". Modifier dan gel dipasang pada (atau dilepas dari) lampu yang dipilih. Yang belum disimulasikan disembunyikan sampai dinyalakan di menu filter. Maksimum 32 orang; satu bisa dijadikan "Subject" (sasaran kamera dan meter). Karakter yang berdiri dekat kursi mendapat tawaran "Sit". Tepi atas dock bisa diseret (klik dua kali: tinggi semula).
 - **Third eye (tampilan besar):** set dilihat dari luar. Pilih, geser, putar, dan ubah skala objek di sini. E: yaw, tilt, dan roll. Menu "View": dari kamera, ortho, cone, bingkai depth of field, timeline. "Meter": lux, foot-candle, T-stop di wajah atau titik yang diklik, tombol middle grey (C = 250, ASSUMED), dan rasio key:fill (key = sumber langsung terkuat di titik itu). Tombol "Fixture" di pengaturan lampu mengganti jenis lampu.
+- **Build (B):** gambar set sendiri. Seret di lantai = ruang kotak; klik demi klik = rantai dinding (klik titik awal menutup ruang, klik dua kali atau Esc berhenti). Ketik panjang (3,5 atau 3.5) lalu Return untuk ukuran pasti. Seret dinding atau sudut untuk mengubahnya; sambungannya ikut. Pintu dan jendela ada di library, tab Set (ukurannya ASSUMED): seret ke dinding. ⌘ membalik snap, ⌫ menghapus, L mengunci. Ukuran dinding terpilih ada di kolom kiri.
 - **Monitor:** gambar dari kamera film. Bisa di dock, float, disembunyikan, atau ditukar dengan third eye.
 - **Lights (dock bawah):** dimmer, CCT, tinggi, lux, watt, ampere, nomor sirkuit, dan label dasar angka tiap lampu. Ikon mata mematikan atau menyalakan lampu.
 - **Scopes (dock bawah, juga di halaman kamera):** waveform luminance, fokus, depth of field, perkiraan T-stop di wajah, dan lux tiap lampu. Light schedule mengarahkan dome meter ke lampu, readout mengarahkannya ke kamera, jadi angkanya berbeda.
@@ -65,6 +66,7 @@ Shortcut tanpa Command tidak berlaku saat sedang mengetik di kolom teks.
 | ⌘D | Duplikat lampu, prop, atau grip |
 | ⇧⌘A | Arahkan lampu ke karakter |
 | Q / W / E / R | Tool Select / Move / Rotate / Scale |
+| B | Build: gambar dinding dari atas (B atau Done untuk selesai) |
 | ⇧Tab | Snap; tahan ⌘ saat menyeret untuk membaliknya |
 | F / ⇧F atau Home | Frame pilihan / frame semua |
 | X | False color |

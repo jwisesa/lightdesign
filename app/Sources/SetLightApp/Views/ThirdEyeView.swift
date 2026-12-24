@@ -35,23 +35,31 @@ struct ThirdEyeView: View {
                 }
                 .accessibilityLabel("Third eye. Arrow keys move the selection.")
                 northArrow(size)
-                cameraPath(size)
-                depthPlanes(size)
-                labels(size)
-                gizmo(size)
+                if model.tool != .build {
+                    cameraPath(size)
+                    depthPlanes(size)
+                    labels(size)
+                    gizmo(size)
+                }
+                BuildOverlay(model: model, size: size)
                 dropMarker(size)
                 meterMarker(size)
             }
             .overlay(alignment: .bottomTrailing) { if model.meterOn { MeterPanel(model: model).padding(.trailing, 8).padding(.bottom, 28) } }
-            .onDrop(of: [.fileURL, .plainText], delegate: FixtureDrop(model: model, preview: $drop) {
-                Placement.floorPoint(ray($0, size), room: model.document.room)
-            })
+            .onDrop(of: [.fileURL, .plainText], delegate: FixtureDrop(model: model, preview: $drop, ray: { ray($0, size) }, reach: reach(size)))
             .overlay(alignment: .bottomLeading) {
                 Text("Drag object to move · drag empty, ⌥, middle or two-finger orbit · right, Space or ⇧ two-finger pan · wheel or pinch zoom · ⌥ right dolly · F frame · ⇧F all · PgUp/Dn height · [ ] turn · K key · 1/3/7/5 views")
                     .font(.caption).foregroundStyle(.secondary).lineLimit(1).padding(6).allowsHitTesting(false)
-                    .opacity(compact ? 0 : 1)
+                    .opacity(compact || model.tool == .build ? 0 : 1)
             }
-            .overlay(alignment: .topLeading) { if !compact { viewControls } }
+            .overlay(alignment: .topLeading) {
+                if !compact {
+                    VStack(alignment: .leading, spacing: 0) {
+                        viewControls
+                        if model.tool == .build { BuildHint(model: model).padding(.leading, 8) }
+                    }
+                }
+            }
             .overlay(alignment: .bottom) { seatPrompt.padding(.bottom, 32) }
             .overlay(alignment: .topTrailing) {
                 if !compact, model.document.haze != nil {
@@ -89,9 +97,10 @@ struct ThirdEyeView: View {
                 Text("Move").tag(GizmoTool.move)
                 Text("Rotate").tag(GizmoTool.rotate)
                 Text("Scale").tag(GizmoTool.scale)
+                Text("Build").tag(GizmoTool.build)
             }
             .pickerStyle(.segmented).labelsHidden().fixedSize()
-            .help("Select (Q), Move (W), Rotate: yaw, tilt, roll (E), Scale: character, room and imported models (R)")
+            .help("Select (Q), Move (W), Rotate: yaw, tilt, roll (E), Scale: character, room and imported models (R), Build: walls, doors and windows (B)")
             Toggle("Snap", isOn: $model.snapping).toggleStyle(.button)
                 .help("Snap 0.10 m, 15°, 0.05 (⇧Tab); hold ⌘ while dragging to invert")
             Divider().frame(height: 16)
@@ -138,6 +147,7 @@ struct ThirdEyeView: View {
         let doc = model.shown
         guard let selection = model.selection, !doc.isHidden(selection), !doc.isLocked(selection),
               let origin = Gizmo.origin(selection, doc) else { return [] }
+        if selection == .room, doc.room.walls != nil { return [] }   // drawn walls are not a box to stretch
         let m = matrices(size)
         let length = 80 * ViewMath.metresPerPoint(at: origin, view: m.view, proj: m.proj, size: size)
         if model.tool == .scale, selection.isProp, model.selectedProp?.isImport != true, model.selectedProp?.backdrop == nil { return [] }   // furniture is real size
@@ -371,6 +381,12 @@ struct ThirdEyeView: View {
 
     // MARK: Mouse
 
+    /// Metres on the floor under 10 points of the screen: how near counts as on it.
+    private func reach(_ size: CGSize) -> Double {
+        let m = matrices(size)
+        return 10 * ViewMath.metresPerPoint(at: model.shown.orbit.target, view: m.view, proj: m.proj, size: size)
+    }
+
     /// What a gesture turns about: the surface drawn under `p`, else the floor there, else the orbit target.
     private func anchor(_ p: CGPoint, _ size: CGSize) -> SIMD3<Double> {
         let m = matrices(size), target = model.shown.orbit.target
@@ -408,8 +424,13 @@ struct ThirdEyeView: View {
         }
         let space = model.spaceDown
         if space { model.spacePanned = true }
+        if model.tool == .build, button == 0, !space, !flags.contains(.option) {   // ⌥ still orbits
+            model.press = Press(mode: .build, start: p, button: button)
+            model.buildDown(ray(p, size), reach: reach(size))
+            return
+        }
         let handle = model.selection == nil ? nil : Gizmo.hit(p, handles: handleLines(size))
-        let grab = raw == 0 && handle == nil ? draggable(p, size) : nil
+        let grab = raw == 0 && handle == nil && model.tool != .build ? draggable(p, size) : nil
         let input = ViewportInput.mode(button: raw, shift: flags.contains(.shift), option: flags.contains(.option),
                                        control: flags.contains(.control), space: space, onHandle: handle != nil, onObject: grab != nil)
         var press = Press(mode: .pending, start: p, button: button)
@@ -489,6 +510,8 @@ struct ThirdEyeView: View {
             model.navigate(Navigate.zoom(model.shown.orbit, by: -delta.height * 0.01, anchor: press.pivot ?? model.shown.orbit.target), held: true)
         case .pan:
             model.navigate(Navigate.pan(model.shown.orbit, dx: delta.width, dy: delta.height, size: size), held: true)
+        case .build:
+            if moved || model.build.press?.dragging == true { model.buildDrag(ray(p, size), reach: reach(size), snap: model.snapping != flags.contains(.command)) }
         case .pending, .done: break
         }
     }
@@ -504,9 +527,13 @@ struct ThirdEyeView: View {
             model.editGesture(false)
             model.activeHandle = nil
             NSCursor.arrow.set()
-        case .pending where press.button == 0:
+        case .build: model.buildUp(ray(p, size), reach: reach(size), snap: model.snapping != NSEvent.modifierFlags.contains(.command))
+        case .pending where press.button == 0 && model.tool != .build:
             model.selection = Picking.pick(p, size: size, model.document, model.catalog)
         case .pan where press.button == 1 && clicked:
+            if model.tool == .build {
+                return menu(SetBuild.wall(under: ray(p, size), model.document.room, reach: reach(size)).map { .wall(model.document.room.wallList[$0.wall].id) })
+            }
             return menu(Picking.pick(p, size: size, model.document, model.catalog))
         default: break
         }
@@ -518,8 +545,8 @@ struct ThirdEyeView: View {
         let menu = NSMenu()
         if hit != nil {
             if let hit { menu.addItem(ClosureItem(model.document.isLocked(hit) ? "Unlock" : "Lock") { model.toggleLocked(hit) }) }
-            if model.canDuplicate {
-                menu.addItem(ClosureItem("Duplicate") { model.duplicateSelected() })
+            if model.canDelete {
+                if model.canDuplicate { menu.addItem(ClosureItem("Duplicate") { model.duplicateSelected() }) }
                 if !model.selectionLocked { menu.addItem(ClosureItem("Delete") { model.deleteSelected() }) }
             }
             if let hit, let at = model.focusPoint(hit) { menu.addItem(ClosureItem("Focus Camera Here") { model.focus(on: [at]) }) }
@@ -552,6 +579,14 @@ struct ThirdEyeView: View {
     /// Brightens the handle under the pointer; an open hand over what can be dragged.
     private func hover(_ p: CGPoint?, _ size: CGSize) {
         guard model.press == nil else { return }
+        if model.tool == .build {
+            let now = ProcessInfo.processInfo.systemUptime
+            guard p == nil || now - model.hoverTime >= 1.0 / 60 else { return }
+            model.hoverTime = now
+            model.buildHover(p.map { ray($0, size) }, reach: reach(size), snap: model.snapping != NSEvent.modifierFlags.contains(.command))
+            (p == nil ? NSCursor.arrow : model.build.hovered != nil ? .openHand : .crosshair).set()
+            return
+        }
         guard let p else {
             if model.hoverHandle != nil { model.hoverHandle = nil }
             NSCursor.arrow.set()
@@ -571,13 +606,18 @@ struct ThirdEyeView: View {
 private struct DropPreview {
     var name: String?
     var floor: SIMD3<Double>?
+    var opening: OpeningKind?   // goes on a wall instead
 }
 
 /// A catalog row (payload: see `AppModel.drop`) or a model file dragged onto the third eye.
 private struct FixtureDrop: DropDelegate {
     let model: AppModel
     @Binding var preview: DropPreview
-    let floor: (CGPoint) -> SIMD3<Double>?
+    let ray: (CGPoint) -> Ray
+    let reach: Double
+
+    private func floor(_ p: CGPoint) -> SIMD3<Double>? { Placement.floorPoint(ray(p), room: model.document.room) }
+    private var snap: Bool { model.snapping || model.tool != .build ? !NSEvent.modifierFlags.contains(.command) : NSEvent.modifierFlags.contains(.command) }
 
     private func item(_ info: DropInfo, _ done: @escaping @MainActor (String) -> Void) {
         guard let provider = info.itemProviders(for: [.plainText]).first else { return }
@@ -595,17 +635,27 @@ private struct FixtureDrop: DropDelegate {
     func dropEntered(info: DropInfo) {
         preview = DropPreview(floor: floor(info.location))
         let preview = $preview, model = model
-        item(info) { preview.wrappedValue.name = model.dropName($0) }
+        item(info) {
+            preview.wrappedValue.opening = AppModel.openingKind($0)
+            preview.wrappedValue.name = model.dropName($0)
+        }
     }
 
     func dropUpdated(info: DropInfo) -> DropProposal? {
+        if let kind = preview.opening {
+            preview.floor = nil
+            return DropProposal(operation: model.aimOpening(kind, ray(info.location), reach: reach, snap: snap) ? .move : .forbidden)
+        }
         preview.floor = floor(info.location)
         // A List only allows .move for drags inside the app; proposing .copy there refuses the drop.
         let isFile = !files(info).isEmpty
         return DropProposal(operation: isFile ? .copy : preview.floor == nil ? .forbidden : .move)
     }
 
-    func dropExited(info: DropInfo) { preview = DropPreview() }
+    func dropExited(info: DropInfo) {
+        preview = DropPreview()
+        (model.build.room, model.build.active) = (nil, ([], nil))
+    }
 
     func performDrop(info: DropInfo) -> Bool {
         preview = DropPreview()
@@ -620,8 +670,10 @@ private struct FixtureDrop: DropDelegate {
             }
             return true
         }
-        guard let at = floor(info.location) else { return false }
-        item(info) { model.drop($0, at: at) }
+        let ray = ray(info.location), at = floor(info.location), reach = reach, snap = snap
+        item(info) {
+            if let kind = AppModel.openingKind($0) { model.dropOpening(kind, ray, reach: reach, snap: snap) } else if let at { model.drop($0, at: at) }
+        }
         return true
     }
 }
