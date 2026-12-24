@@ -23,6 +23,31 @@ public struct OpeningKind: Sendable, Identifiable, Equatable {
     }
 }
 
+/// A plan to start from, on the library's Set shelf. Every size is ASSUMED. The middle of the floor stays free for the subject.
+public struct RoomTemplate: Sendable, Identifiable, Equatable {
+    public var id, name, fact: String
+    public var walls: [Wall]
+    public var openings: [Window] = []
+
+    private init(_ id: String, _ name: String, _ fact: String, _ corners: [[Double]], closed: Bool = true, more: [Wall] = []) {
+        (self.id, self.name, self.fact) = (id, name, fact)
+        walls = (0..<corners.count - (closed ? 0 : 1)).map { Wall(a: corners[$0], b: corners[($0 + 1) % corners.count]) } + more
+    }
+    /// New walls each time, so two uses share no id.
+    public static var all: [RoomTemplate] {
+        var two = RoomTemplate("two", "Two Rooms", "5 + 3 × 4 m, doorway", [[-2.5, -2], [2.5, -2], [5.5, -2], [5.5, 2], [2.5, 2], [-2.5, 2]], more: [Wall(a: [2.5, -2], b: [2.5, 2])])
+        two.openings = [OpeningKind.all.first { $0.id == "doorway" }!.window(wall: 6, at: 0.6)]
+        return [
+            RoomTemplate("rectangle", "Room", "5 × 4 m", [[-2.5, -2], [2.5, -2], [2.5, 2], [-2.5, 2]]),
+            RoomTemplate("l", "L-Shaped Room", "6 × 5 m, corner cut", [[-3, -2.5], [3, -2.5], [3, 0.8], [0.8, 0.8], [0.8, 2.5], [-3, 2.5]]),
+            RoomTemplate("corridor", "Corridor", "2 × 8 m", [[-1, -4], [1, -4], [1, 4], [-1, 4]]),
+            two,
+            RoomTemplate("flat2", "Two-Wall Set", "4 × 3 m, open", [[-2, 1.5], [-2, -1.5], [2, -1.5]], closed: false),
+            RoomTemplate("flat3", "Three-Wall Set", "4 × 3 m, open", [[-2, 1.5], [-2, -1.5], [2, -1.5], [2, 1.5]], closed: false),
+        ]
+    }
+}
+
 public extension Window {
     var title: String { passage == true ? "Doorway" : door == true ? "Door" : "Window" }
 }

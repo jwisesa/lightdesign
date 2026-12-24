@@ -187,4 +187,26 @@ import simd
         m.add("finish:marble")
         #expect(m.document.room.floorFinish == Finish("parquet"))
     }
+
+    @Test func roomsAndSavedSetsFromTheLibrary() async throws {
+        let r = try await rig(), m = r.model
+        let url = FileManager.default.temporaryDirectory.appending(path: "sets-\(UUID()).json")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let plain = m.document.room, lights = m.document.lights.map(\.id)
+        m.add("room:l")
+        #expect(m.document.room.wallList.count == 6 && m.document.lights.map(\.id) == lights)
+        m.add("finish:stucco")
+        let made = m.document.room
+        m.saveSet(name: "Mine", to: url)
+        let id = try #require(m.catalog.locations.last?.id)
+        #expect(m.dropName("saved:" + id) == "Mine")
+        m.undo()
+        m.undo()
+        #expect(m.document.room == plain)
+        m.add("saved:" + id)
+        #expect(m.document.room == made && m.document.lights.map(\.id) == lights)
+        m.toggleLocked(.room)
+        m.add("room:rectangle")
+        #expect(m.document.room == made && m.errorMessage != nil)
+    }
 }

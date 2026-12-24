@@ -14,7 +14,19 @@ public extension LocationPreset {
     }
 }
 
-/// The user's saved locations, one JSON array outside the data folder.
+public extension SceneDocument {
+    /// Walls, openings, finishes, furniture, cyc, sky and sun, to load again later. Lights, camera and people are not in it.
+    func savedSet(name: String) -> LocationPreset {
+        var p = LocationPreset(id: "user-" + UUID().uuidString.lowercased(), name: name, note: "Your saved set.", room: room, windows: room.windows ?? [], props: [])
+        p.room.daylight = nil
+        (p.pieces, p.sun, p.environment) = (props ?? [], sun, environment)
+        let keys = Set((props ?? []).map { Selection.prop($0.id).key } + room.wallList.map { Selection.wall($0.id).key })
+        p.names = names?.filter { keys.contains($0.key) }
+        return p
+    }
+}
+
+/// The user's saved locations and sets, one JSON array outside the data folder.
 public enum UserLocations {
     public static let url = URL.applicationSupportDirectory.appending(path: "SetLight/locations.json")
 
@@ -27,11 +39,14 @@ public enum UserLocations {
             // through the limits together: a dropped wall takes its openings along
             scene.room = p.room
             scene.room.windows = p.windows
+            scene.props = p.pieces?.map { var q = $0; if let s = q.scale, !PropInstance.scaleRange.contains(s) { q.scale = nil }; return q }
+            (scene.sun, scene.environment) = (p.sun, p.environment)
             SceneFile.clamp(&scene)
+            (p.pieces, p.sun, p.environment) = (scene.props, scene.sun, scene.environment)
             p.windows = scene.room.windows ?? []
             scene.room.windows = $0.room.windows
             p.room = scene.room
-            p.windows = p.windows.map(p.room.fitted)
+            if p.pieces == nil { p.windows = p.windows.map(p.room.fitted) }
             return p
         }
     }

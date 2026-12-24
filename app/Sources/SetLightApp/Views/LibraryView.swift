@@ -8,7 +8,7 @@ func matches(_ query: String, _ text: String) -> Bool {
 
 /// One tile of the library. `id` is also what a drag carries (see `AppModel.drop`).
 struct LibraryItem: Identifiable, Equatable {
-    enum Art: Equatable { case fixture(FixtureSpec), onLight(Modifier, FixtureSpec), gel(Color), grip(GripInstance), prop, person, opening(OpeningKind), finish(SurfaceMaterial) }
+    enum Art: Equatable { case fixture(FixtureSpec), onLight(Modifier, FixtureSpec), gel(Color), grip(GripInstance), prop, person, opening(OpeningKind), finish(SurfaceMaterial), plan(Room) }
     var id: String
     var name: String
     var fact: String
@@ -19,6 +19,7 @@ struct LibraryItem: Identifiable, Equatable {
     var problem: String?          // why it does nothing yet
     var help = ""
     var drags = true              // a gel or a softbox goes on the selected light instead
+    var replaces: Bool { if case .plan = art { true } else { false } }   // a whole room
 }
 
 /// What a shelf lists; the tiles are rebuilt only when this changes.
@@ -30,6 +31,7 @@ struct LibraryQuery: Equatable {
     var sort = FixtureQuery.Sort.name
     var unsimulated = false
     var lightFixture: String?     // the selected light's: modifiers list what fits it
+    var saved: String?            // a set saved again under its old name is new too
     var catalogSize = 0           // a new character or location adds tiles
 
     private static let people = ["Custom", "Adults", "Professions", "Children"]
@@ -80,7 +82,12 @@ struct LibraryQuery: Equatable {
                 }
             }
         case .set:
-            return OpeningKind.all.map { k in
+            return RoomTemplate.all.map { t in
+                LibraryItem(id: "room:\(t.id)", name: t.name, fact: t.fact, type: "Start from", art: .plan(Self.room(t)), help: "\(t.name) · sizes ASSUMED · replaces the walls, doors and windows; finishes, furniture and lights stay", drags: false)
+            } + c.locations.filter { $0.pieces != nil }.map { p in
+                LibraryItem(id: "saved:\(p.id)", name: p.name, fact: "\(num(p.room.boundsSize.x, 1)) × \(num(p.room.boundsSize.y, 1)) m", type: "My sets", art: .plan(p.room),
+                            help: "\(p.name) · replaces the walls and furniture; lights, camera and people stay", drags: false)
+            } + OpeningKind.all.map { k in
                 LibraryItem(id: "open:\(k.id)", name: k.name, fact: "\(num(k.widthM)) × \(num(k.heightM)) m", type: k.door || k.passage ? "Doors" : "Windows", art: .opening(k),
                             help: "\(k.name) · sizes ASSUMED" + (k.sillM > 0 ? " · sill \(num(k.sillM)) m" : "") + (k.door ? " · closed: lets no light in" : k.passage ? " · an open hole through the wall" : ""))
             }
@@ -95,6 +102,12 @@ struct LibraryQuery: Equatable {
                 (ids[type] ?? []).map { LibraryItem(id: "prop:\($0)", name: c.propName($0), fact: Self.size(c.propSize($0)), type: type, art: .prop) }
             }
         }
+    }
+
+    private static func room(_ t: RoomTemplate) -> Room {
+        var r = Room()
+        (r.walls, r.windows) = (t.walls, t.openings)
+        return r
     }
 
     private static func size(_ s: SIMD3<Double>) -> String { "\(num(s.x, 1)) × \(num(s.y, 1))\(s.z < 0.05 ? "" : " × \(num(s.z, 1))") m" }   // a picture is flat, not 0 deep
@@ -161,6 +174,7 @@ struct LibraryView: View {
         q.kind = model.library
         q.lightFixture = q.kind == .modifiers ? model.selectedFixtureId : nil
         q.catalogSize = model.catalog.characters.count + model.catalog.locations.count
+        q.saved = model.catalog.locations.last?.id
         return q
     }
 
@@ -184,7 +198,7 @@ struct LibraryView: View {
 
     private var controls: some View {
         HStack(spacing: 8) {
-            TextField("Search \(found.total) \(model.library == .grip ? "grip items" : model.library == .set ? "doors and windows" : model.library.rawValue.lowercased())", text: $query.text)
+            TextField("Search \(found.total) \(model.library == .grip ? "grip items" : model.library == .set ? "rooms, doors and windows" : model.library.rawValue.lowercased())", text: $query.text)
                 .textFieldStyle(.roundedBorder)
                 .focused($focus, equals: .search)
                 .onSubmit { if let first = found.shelves.first?.items.first { add(first) } }
@@ -219,7 +233,7 @@ struct LibraryView: View {
     }
 
     private var hint: some View {
-        Text(model.library == .finishes ? finishHint : model.library == .set ? "Drag one onto a wall. With a wall selected, a double-click puts it in that wall. Draw walls with Build (B)." : model.selectedFixtureId.flatMap(model.fixture).map { "Fits the selected \($0.brand) \($0.model)" } ?? "Select a light first: these go on a light. Frames, flags and boards are under Grip.")
+        Text(model.library == .finishes ? finishHint : model.library == .set ? "Double-click a room to start from it, then drag doors and windows onto its walls. Draw your own walls with Build (B)." : model.selectedFixtureId.flatMap(model.fixture).map { "Fits the selected \($0.brand) \($0.model)" } ?? "Select a light first: these go on a light. Frames, flags and boards are under Grip.")
             .font(.callout).foregroundStyle(.secondary).lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 12).padding(.bottom, 6)
@@ -242,7 +256,7 @@ struct LibraryView: View {
                                 LibraryTile(item: item, model: model, picked: picked == item.id, on: on.contains(item.id)) { add(item) }
                                     .id(item.id)
                                     .simultaneousGesture(TapGesture().onEnded { (picked, focus) = (item.id, .tiles) })
-                                    .contextMenu { Button(item.drags ? "Add to Set" : "Put On / Take Off") { add(item) } }
+                                    .contextMenu { Button(item.drags ? "Add to Set" : item.replaces ? "Use This Set" : "Put On / Take Off") { add(item) } }
                             }
                         } header: {
                             if !single {
@@ -315,7 +329,7 @@ private struct LibraryTile: View {
                                 .foregroundStyle(Theme.tapeInk).background(Theme.tape, in: RoundedRectangle(cornerRadius: 6))
                         }
                         .buttonStyle(.plain).padding(4)
-                        .help(on ? "On the light: click to take it off" : item.drags ? "Add to the set" : "Put on the selected light")
+                        .help(on ? "On the light: click to take it off" : item.drags ? "Add to the set" : item.replaces ? "Use this set" : "Put on the selected light")
                         .accessibilityLabel(on ? "Take off \(item.name)" : "Add \(item.name)")
                     }
                 }
@@ -354,6 +368,7 @@ private struct LibraryArt: View {
         switch item.art {
         case .opening(let k): OpeningArt(kind: k)
         case .finish(let m): FinishSwatch(material: m)
+        case .plan(let r): PlanArt(room: r)
         case .fixture(let f): FixtureThumbnail(fixture: f, model: model)
         case .gel(let color): RoundedRectangle(cornerRadius: 3).fill(color.gradient).frame(maxWidth: .infinity).frame(height: thumbnailSize.height)
         case .grip(let g): CatalogThumbnail(key: item.id, model: model) { SceneMeshes.build(grip: g, model.catalog) }

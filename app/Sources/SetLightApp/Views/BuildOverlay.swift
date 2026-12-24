@@ -273,6 +273,36 @@ struct FinishRows: View {
     }
 }
 
+/// A room from above, to fit.
+struct PlanArt: View {
+    let room: Room
+    var body: some View {
+        Canvas { context, size in
+            let b = room.bounds, span = room.boundsSize, k = min((size.width - 20) / span.x, (size.height - 14) / span.y), mid = (b.min + b.max) / 2
+            func at(_ p: SIMD2<Double>) -> CGPoint { CGPoint(x: size.width / 2 + (p.x - mid.x) * k, y: size.height / 2 + (p.y - mid.y) * k) }
+            func line(_ p: SIMD2<Double>, _ q: SIMD2<Double>, _ color: Color, _ width: Double) {
+                var path = Path()
+                path.addLines([at(p), at(q)])
+                context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: width, lineCap: width > 3 ? .butt : .square))
+            }
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(white: 0.16)))
+            for area in room.floorAreas {
+                var path = Path()
+                path.addLines(area.map(at))
+                context.fill(path, with: .color(Color(white: 0.34)))
+            }
+            let list = room.wallList
+            if room.outdoor == nil { for w in list where w.wild != true { line(w.a.simd, w.b.simd, Theme.tape, 3) } }
+            for w in room.windows ?? [] where list.indices.contains(w.wall) {
+                let wall = list[w.wall], d = wall.direction * (w.widthM / 2), c = wall.middle + wall.direction * w.centerM
+                line(c - d, c + d, w.passage == true || w.door == true ? Color(white: 0.34) : Theme.spikes[4], 4)
+            }
+        }
+        .frame(maxWidth: .infinity).frame(height: thumbnailSize.height).clipShape(.rect(cornerRadius: 3))
+        .accessibilityHidden(true)
+    }
+}
+
 /// An opening drawn to scale in a piece of wall.
 struct OpeningArt: View {
     let kind: OpeningKind

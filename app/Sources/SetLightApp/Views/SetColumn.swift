@@ -61,10 +61,13 @@ private struct ShotMenu: View {
 /// Scene presets, lighting setups and locations: what replaces a lot at once.
 private struct SetMenu: View {
     let model: AppModel
+    @State private var saving = false
+    @State private var name = ""
 
     var body: some View {
         let d = model.panelDocument, scene = model.scenePreset
         let location = model.catalog.locations.first { $0.id == d.location }?.name
+        let current = model.catalog.locations.first { $0.id == d.location && $0.pieces != nil }
         Menu {
             Menu("Scene") { ForEach(model.catalog.scenes) { p in Button(p.name) { model.applyScene(p) } } }
                 .help("Replaces location, cast, camera and lights (designed preset, not measured). Can be undone")
@@ -73,17 +76,21 @@ private struct SetMenu: View {
                     .help("Replaces only lights, grip, window light, ISO and T-stop")
             }
             Menu("Location") {
-                ForEach(model.catalog.locations) { preset in Button(preset.name) { model.applyLocation(preset) } }
+                ForEach(model.catalog.locations.filter { $0.pieces == nil }) { preset in Button(preset.name) { model.applyLocation(preset) } }
                 Divider()
                 Button("New Location…") { model.showNewLocation = true }
                 let mine = model.catalog.locations.filter { $0.id.hasPrefix("user-") }
                 if !mine.isEmpty {
-                    Menu("Delete Saved Location") {
+                    Menu("Delete Saved Location or Set") {
                         ForEach(mine) { preset in Button(preset.name, role: .destructive) { model.deleteLocation(preset.id) } }
                     }
                 }
             }
             .help("Replaces the room and furniture; character stays; camera and lights are kept inside the walls")
+            Divider()
+            Button("Save This Set…") { (name, saving) = (current?.name ?? "", true) }
+            let sets = model.catalog.locations.filter { $0.pieces != nil }
+            if !sets.isEmpty { Menu("My Sets") { ForEach(sets) { p in Button(p.name) { model.applyLocation(p) } } } }
             Divider()
             Button("Room Settings") { model.selection = .room }
             Button("Two People Talking, Standing") { model.arrangeConversation(seated: false) }
@@ -95,7 +102,14 @@ private struct SetMenu: View {
             Label(scene?.name ?? location ?? "Set", systemImage: "house").lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
         }
         .modifier(WideMenu())
-        .help("Scene presets, lighting setups and locations")
+        .help("Scene presets, lighting setups, locations and your saved sets")
+        .alert("Save This Set", isPresented: $saving) {
+            TextField("Name", text: $name)
+            Button("Save") { model.saveSet(name: name.trimmingCharacters(in: .whitespaces)) }.disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Walls, doors, windows, finishes, furniture, cyc and sky. Lights, camera and people are not saved with it. A set of the same name is replaced.")
+        }
     }
 }
 

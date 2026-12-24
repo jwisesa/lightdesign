@@ -513,7 +513,7 @@ struct InspectorView: View {
     }
 
     @ViewBuilder private var room: some View {
-        if let preset = model.catalog.locations.first(where: { $0.id == model.document.location }) {
+        if let preset = model.catalog.locations.first(where: { $0.id == model.document.location && $0.pieces == nil }) {
             TapeSection("Location (assumed)") {
                 Text(preset.note).foregroundStyle(.secondary)
             }

@@ -97,6 +97,10 @@ public struct LocationPreset: Codable, Equatable, Sendable, Identifiable {
     public struct Seat: Codable, Equatable, Sendable { public var position: [Double]; public var yawDeg: Double }
     public var seat: Seat?           // the actor is seated here; position is x, y, z (y < 0 sinks the feet)
     public var actor: [Double]?      // x, z: where the actor stands, when the room centre is taken
+    // A set saved whole (`SceneDocument.savedSet`): `room` is then used as it is, and `props` is empty.
+    public var pieces: [PropInstance]?
+    public var names: [String: String]?
+    public var environment: SkyEnvironment?
 
     init(id: String, name: String, note: String, room: Room, windows: [Window], props: [Item], actor: [Double]? = nil) {
         (self.id, self.name, self.note, self.room, self.windows, self.props, self.actor) = (id, name, note, room, windows, props, actor)
@@ -230,14 +234,19 @@ public extension SceneDocument {
         for p in props ?? [] { forget(.prop(p.id)) }
         // leaving full sun: its stopped-down iris would leave a room black
         if room.outdoor != nil { camera.tStop = 2.8 }
+        for w in room.wallList { forget(.wall(w.id)) }
         room = l.room
         room.windows = l.windows.isEmpty ? nil : l.windows
-        room.skyLuminance = room.panes.isEmpty ? nil : Photometry.skyLuminance
+        if l.pieces == nil { room.skyLuminance = room.panes.isEmpty ? nil : Photometry.skyLuminance }
         props = l.props.compactMap {
             guard $0.position.count == 2 else { return nil }
             var p = PropInstance(asset: $0.asset, position: SIMD3($0.position[0], 0, $0.position[1]), yawDeg: $0.yawDeg)
             p.lift = $0.liftM
             return p
+        }
+        if let pieces = l.pieces {
+            (props, environment) = (pieces, l.environment)
+            if let own = l.names { names = (names ?? [:]).merging(own) { $1 } }
         }
         (location, sun) = (l.id, l.sun)
         (preset, setup) = (nil, nil)
@@ -252,6 +261,19 @@ public extension SceneDocument {
             (character.yawDeg, character.pose) = (s.yawDeg, "seated")
         }
         keepInside()
+    }
+
+    /// Swaps the walls and their openings for a template's. Finishes, ceiling and furniture stay. False when the room or a wall is locked.
+    mutating func apply(_ t: RoomTemplate) -> Bool {
+        guard editRoom({ r in
+            r.clearWalls()
+            (r.walls, r.windows) = (t.walls, t.openings.isEmpty ? nil : t.openings)
+            (r.floorFinish, r.floorFinishes) = (r.floorFinish ?? r.floorFinishes?.first?.finish, nil)
+            r.matchSize()
+            return true
+        }) else { return false }
+        if !room.floorAreas.isEmpty { keepInside() }   // a camera shoots a flat from outside
+        return true
     }
 
     private mutating func keepInside() {

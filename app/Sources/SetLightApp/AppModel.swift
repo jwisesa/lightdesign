@@ -559,6 +559,23 @@ final class AppModel {
     var photoOpacity = 0.5
     var photoPick: PhotoSurface?
 
+    func applyTemplate(_ t: RoomTemplate) {
+        if let problem = buildProblem { errorMessage = problem; return }
+        build.chain = []
+        var next = document
+        guard next.apply(t) else { errorMessage = "A wall is locked. Unlock it to change the room."; return }
+        step { document = next }
+        dropStaleSelection()
+        frameAll()
+    }
+
+    /// The whole set but its lights, camera and people, for this and any other scene. The same name replaces the older one.
+    func saveSet(name: String, to url: URL = UserLocations.url) {
+        let preset = document.savedSet(name: name)
+        do { catalog.locations = catalog.locations.filter { !$0.id.hasPrefix("user-") } + (try UserLocations.save(preset, to: url)) }
+        catch { errorMessage = "Set not saved: \(error.localizedDescription)" }
+    }
+
     /// Saves the room as a named preset and applies it (one undo step).
     func createLocation(name: String, room: Room) {
         let preset = LocationPreset.custom(name: name, room: room)
@@ -631,7 +648,7 @@ final class AppModel {
 
     // MARK: Catalog drag and drop
 
-    /// Row payloads: a fixture id, or "mod:", "prop:", "char:", "open:" or "finish:" and an id. Anything else is ignored.
+    /// Row payloads: a fixture id, or "mod:", "prop:", "char:", "open:", "finish:", "room:" or "saved:" and an id. Anything else is ignored.
     func dropName(_ payload: String) -> String? {
         let (kind, id) = Self.split(payload)
         switch kind {
@@ -639,6 +656,8 @@ final class AppModel {
         case "prop": return catalog.propIds.contains(id) ? catalog.propName(id) : nil
         case "open": return Self.openingKind(payload)?.name
         case "finish": return material(payload)?.name
+        case "room": return RoomTemplate.all.first { $0.id == id }?.name
+        case "saved": return catalog.locations.first { $0.id == id }?.name
         case "char": return id.isEmpty ? "Mannequin" : catalog.characters.first { $0.id == id }?.name
         default: return fixture(id)?.model
         }
@@ -651,6 +670,7 @@ final class AppModel {
         case "mod": if let m = catalog.modifier(id) { addGrip(m, at: floor) }
         case "prop": addProp(id, at: floor)
         case "char": addCharacter(id, at: floor)
+        case "room", "saved": add(payload)
         case "open", "finish": break   // not things that stand on the floor: `dropOpening`, `dropFinish`
         default: if let f = fixture(id) { placeLight(f, at: floor) }
         }
@@ -669,6 +689,8 @@ final class AppModel {
         case "char": addCharacter(id)
         case "open": if let kind = Self.openingKind(payload) { addOpening(kind) }
         case "finish": if let m = material(payload) { addFinish(m) }
+        case "room": if let t = RoomTemplate.all.first(where: { $0.id == id }) { applyTemplate(t) }
+        case "saved": if let p = catalog.locations.first(where: { $0.id == id }) { applyLocation(p) }
         default: if let f = fixture(id) { step { addLight(f) } }
         }
     }
@@ -695,7 +717,7 @@ final class AppModel {
     var selectedModifiers: [String] { (heldLight?.modifierIds ?? []) + (heldLight?.gelIds ?? []) }
 
     private static func split(_ payload: String) -> (String, String) {
-        for kind in ["mod", "prop", "char", "open", "finish"] where payload.hasPrefix(kind + ":") { return (kind, String(payload.dropFirst(kind.count + 1))) }
+        for kind in ["mod", "prop", "char", "open", "finish", "room", "saved"] where payload.hasPrefix(kind + ":") { return (kind, String(payload.dropFirst(kind.count + 1))) }
         return ("", payload)
     }
 
