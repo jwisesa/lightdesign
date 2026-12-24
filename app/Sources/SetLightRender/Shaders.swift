@@ -759,6 +759,7 @@ enum Shaders {
         float4 lift, gam, gain;       // Colour page style: lift + saturation, 1/gamma + vectors on, gain
         float4 hueA, hueB, satA, satB, lumA, lumB;   // six colour vectors R,Y,G,C | B,M
         float4 dispV, d0, d1, d2;     // display primaries: x on, y transfer; linear Rec.709 -> display rows
+        float4 look;                  // white balance gain rgb, w soft film curve on
         float4 assist;
     };
     // rect: viewport origin xy, size zw (px). p: exposure k, coc at infinity px (diameter, source px), focus m,
@@ -960,6 +961,16 @@ enum Shaders {
         return saturate(x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14));
     }
 
+    // Softer film curve: x^n / (x^n + k) per channel with n = 1.35, 0.18 -> 0.18, 1 reached only in the limit, so highlights roll off
+    // and shadows stay open. It runs on slightly mixed channels (0.12 toward luminance), which keeps saturated skin from skewing to orange.
+    // n and the mix are chosen by eye (ASSUMED), not measured from a stock.
+    static float3 softCurve(float3 x) {
+        x = max(x, 0.0);
+        x = pow(mix(x, float3(dot(x, float3(0.2126, 0.7152, 0.0722))), 0.12), float3(1.35));
+        return x / (x + 0.44994);   // 0.18^1.35 * 0.82 / 0.18
+    }
+    static float3 filmCurve(float3 c, constant Post& u) { return u.look.w > 0.5 ? softCurve(c) : toneMap(c); }
+
     static float3 srgbEncode(float3 c) {
         return select(1.055 * pow(c, float3(1 / 2.4)) - 0.055, c * 12.92, c <= 0.0031308);
     }
@@ -1116,7 +1127,7 @@ enum Shaders {
         if (mode == 1) return code;
         if (mode == 3) return saturate(lutApply(code, u, t3, t1));
         decoded = rows3(u.n0, u.n1, u.n2, logDec3(code, ci));
-        return srgbEncode(toneMap(max(decoded, 0.0)));
+        return srgbEncode(filmCurve(max(decoded, 0.0), u));
     }
 
     // Colour page (ColourGrade.swift): levels + curves as one baked per-channel table on the sRGB-encoded value, then the primaries matrix in linear.
@@ -1172,14 +1183,14 @@ enum Shaders {
                                   texture3d<float> lut3 [[texture(1)]], texture1d<float> lut1 [[texture(2)]], texture1d<float> grade [[texture(4)]]) {
         constexpr sampler s(filter::linear, address::clamp_to_edge);
         float2 uv = pos.xy / u.rect.zw;
-        float3 c = tex.sample(s, uv).rgb * u.p.x;
+        float3 c = tex.sample(s, uv).rgb * u.p.x * u.look.xyz;
         if (u.vignette.w > 0.5) c *= vignetteGain(uv * 2 - 1, u);
         if (u.grade.x > 0.5) c = gradeApply(c, u, grade);
         if (u.view.x > 0.5) {   // the waveform shows what the monitor shows: log codes, or the LUT output (no noise)
             float3 decoded;
             return float4(recordedSignal(c, pos.xy, u, false, lut3, lut1, decoded), 1);
         }
-        return float4(srgbEncode(toneMap(c)), 1);
+        return float4(srgbEncode(filmCurve(c, u)), 1);
     }
 
     // ---- Flare: the brightest few sources of the frame, found on the GPU in one threadgroup from the bright pyramid ----
@@ -1346,10 +1357,11 @@ enum Shaders {
             }
             if (featFlare) c += flareLayer(px / u.rect.zw, u, flareSrc);
             if (u.flags.z > 0.5) return float4(c, 1);
+            if (u.flags.y < 0.5) c *= u.look.xyz;   // false colour reads the light itself, as the meter does
             if (u.grade.x > 0.5) c = gradeApply(c, u, grade);
             if (u.view.x < 0.5) {   // Scene: the app's own look
                 if (u.view.z > 0.5) c = sensorNoise(c, px, u);
-                out = u.flags.y > 0.5 ? srgbDecode(falseColor(dot(c, float3(0.2126, 0.7152, 0.0722)))) : toneMap(c);
+                out = u.flags.y > 0.5 ? srgbDecode(falseColor(dot(c, float3(0.2126, 0.7152, 0.0722)))) : filmCurve(c, u);
             } else {
                 float3 decoded;
                 signal = recordedSignal(c, px, u, true, lut3, lut1, decoded);

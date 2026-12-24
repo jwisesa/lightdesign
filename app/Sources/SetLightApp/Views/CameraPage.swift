@@ -266,6 +266,7 @@ private struct CameraColourSection: View {
         let data = model.catalog.colour
         let profiles = data.profiles(id)
         TapeSection("Colour") {
+            look(doc)
             if profiles.isEmpty {
                 Text("No log data for this camera").foregroundStyle(Theme.missing)
                     .help("Film cameras and bodies without a recording profile in data/color/camera_log.json: Scene view only.")
@@ -309,6 +310,39 @@ private struct CameraColourSection: View {
                 }
             }
         }
+    }
+
+    private func set(_ change: (inout ColourSetup) -> Void) {
+        var c = model.document.colour ?? ColourSetup()
+        change(&c)
+        model.document.colour = c
+    }
+
+    /// The picture only: lux, foot-candles, stops and false colour do not move.
+    @ViewBuilder private func look(_ doc: SceneDocument) -> some View {
+        let k = doc.colour?.whiteBalanceK
+        Toggle("White balance", isOn: Binding(get: { k != nil }, set: { on in set { $0.whiteBalanceK = on ? 5600 : nil } }))
+            .help("Light of this colour looks white. Off shows every light in its own colour, as older scenes do.")
+        if let k {
+            NumberRow(title: "Balanced for", value: Binding(get: { k }, set: { v in set { $0.whiteBalanceK = v } }), unit: "K", range: ColourSetup.balanceRange, step: 100, digits: 0)
+            Menu("Set White Balance") {
+                Button("Tungsten, 3200 K") { set { $0.whiteBalanceK = 3200 } }
+                Button("Daylight, 5600 K") { set { $0.whiteBalanceK = 5600 } }
+                if !doc.lights.isEmpty {
+                    Section("Match a Light") {
+                        ForEach(doc.lights) { l in
+                            let t = Photometry.cct(l, model.catalog.fixtures.first { $0.id == l.fixtureId })
+                            Button("\(l.name), \(Int(t)) K") { set { $0.whiteBalanceK = min(max(t, ColourSetup.balanceRange.lowerBound), ColourSetup.balanceRange.upperBound) } }
+                        }
+                    }
+                }
+            }
+        }
+        Picker("Film curve", selection: Binding(get: { doc.colour?.curve == "soft" }, set: { v in set { $0.curve = v ? "soft" : nil } })) {
+            Text("Soft").tag(true)
+            Text("Contrasty").tag(false)
+        }
+        .help("Soft: open shadows and gentle highlights, chosen by eye (ASSUMED). Contrasty: the ACES fit older scenes use. Log and LUT views do not use it.")
     }
 
     private func pickLUT() {

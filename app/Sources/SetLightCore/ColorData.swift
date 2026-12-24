@@ -28,8 +28,18 @@ public struct ColourSetup: Codable, Equatable, Sendable {
     public var noise: Bool?         // sensor noise model on; nil = off
     public var grade: ColourGrade?  // Colour page: levels, curves, primaries (before the LUT); nil = none
     public var display: String?     // DisplayPrimaries.rawValue of the output encoding; nil = sRGB (what older scenes got)
+    public var whiteBalanceK: Double?  // the light that reads neutral; nil = no balance (what older scenes got)
+    public var curve: String?          // "soft" = the softer film curve; nil = the ACES fit (what older scenes got)
     public init(recording: String? = nil, view: String? = nil, lutPath: String? = nil, noise: Bool? = nil, grade: ColourGrade? = nil, display: String? = nil) {
         (self.recording, self.view, self.lutPath, self.noise, self.grade, self.display) = (recording, view, lutPath, noise, grade, display)
+    }
+    public static let balanceRange = 2000.0...15000
+    /// Per-channel gain of the camera's white balance (von Kries in linear Rec.709), and 1 in w for the soft curve.
+    /// Light at the balance point keeps its luminance, so exposure on a key at that CCT does not move.
+    public var look: SIMD4<Float> {
+        var g = SIMD3<Double>(repeating: 1)
+        if let k = whiteBalanceK, k.isFinite { g = 1 / simd_max(Colorimetry.rgb(cctK: min(max(k, Self.balanceRange.lowerBound), Self.balanceRange.upperBound)), SIMD3(repeating: 0.02)) }
+        return SIMD4(Float(g.x), Float(g.y), Float(g.z), curve == "soft" ? 1 : 0)
     }
     public var displayPrimaries: DisplayPrimaries { DisplayPrimaries(stored: display) }
     public var mode: ColourView { view.flatMap(ColourView.init(rawValue:)) ?? .scene }

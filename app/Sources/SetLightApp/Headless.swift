@@ -27,7 +27,7 @@ enum Headless {
         var i = 0
         while i < args.count {
             let key = args[i]
-            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--display", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades", "--scene", "--setup", "--batch", "--width", "--info-bar", "--shot-list", "--animatic"].contains(key) else {
+            guard ["--render", "--write-default-scene", "--view", "--size", "--out", "--data", "--plan", "--still", "--location", "--frames", "--equipment", "--realistic", "--view-mode", "--white-balance", "--curve", "--display", "--lut", "--recording", "--noise", "--lens-character", "--flare", "--blades", "--scene", "--setup", "--batch", "--width", "--info-bar", "--shot-list", "--animatic"].contains(key) else {
                 throw Failure(description: "unknown argument \(key)")
             }
             guard i + 1 < args.count, !args[i + 1].hasPrefix("--") else { throw Failure(description: "\(key) needs a value") }
@@ -50,12 +50,12 @@ enum Headless {
         if let path = options["--write-default-scene"] {
             let url = URL(fileURLWithPath: path)
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try SceneFile.encode(SceneFile.defaultScene(catalog)).write(to: url)
+            try SceneFile.encode(SceneFile.newScene(catalog)).write(to: url)
         }
         // --scene <id> [--setup <id>] works on the default scene, or on top of a --render file
         let scenePath = options["--render"]
         guard scenePath != nil || options["--scene"] != nil || options["--setup"] != nil else { return }
-        var scene = try scenePath.map { try SceneFile.decode(Data(contentsOf: URL(fileURLWithPath: $0))) } ?? SceneFile.defaultScene(catalog)
+        var scene = try scenePath.map { try SceneFile.decode(Data(contentsOf: URL(fileURLWithPath: $0))) } ?? SceneFile.newScene(catalog)
         if let id = options["--location"] {
             guard let preset = catalog.locations.first(where: { $0.id == id }) else { throw Failure(description: "no location \(id)") }
             scene.apply(preset)
@@ -137,6 +137,15 @@ enum Headless {
         if let d = options["--display"] {
             guard DisplayPrimaries(rawValue: d) != nil else { throw Failure(description: "--display must be srgb, p3 or rec2020") }
             colour.display = d == DisplayPrimaries.srgb.rawValue ? nil : d
+        }
+        // --white-balance K, --curve soft|aces
+        if let w = options["--white-balance"] {
+            guard let k = Double(w), (2000...15000).contains(k) else { throw Failure(description: "--white-balance must be 2000...15000") }
+            colour.whiteBalanceK = k
+        }
+        if let c = options["--curve"] {
+            guard ["soft", "aces"].contains(c) else { throw Failure(description: "--curve must be soft or aces") }
+            colour.curve = c == "soft" ? c : nil
         }
         if let l = options["--lut"] { colour.lutPath = l }
         // Lens character: --lens-character on|off|auto, --flare 0...1, --blades N (comparison renders: straight blades, always shown)

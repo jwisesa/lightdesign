@@ -57,6 +57,7 @@ struct FrameInput {
     var hazeG = Float(Haze.g)            // tests set 0
     var hazeAmbient: SIMD3<Float>? = nil // outdoor cd/m² all round; nil = the room's mean bounce
     var colour: ColourFrame? = nil       // camera colour pipeline of the monitor and stills; nil = Scene look, no noise
+    var look: SIMD4<Float> = [1, 1, 1, 0]   // ColourSetup.look: white balance gain, soft curve
     var display: DisplayPrimaries? = nil // output encoding of the monitor and stills; nil = sRGB
     var grade: GradeBake? = nil          // Colour page: levels, curves, primaries; nil = none
     var fx: LensFrame? = nil             // lens character (bokeh shape, cat-eye, falloff, flare); nil = the plain lens
@@ -396,7 +397,7 @@ public final class Renderer {
             (f.openWindows, f.environment, f.skyFill) = (open, env, fill)
             f.haze = s.haze
             (f.leaves, f.walls, f.people) = (s.leafSurfaces(c), s.wallQuads(lights), Occluders(s, c, lights: []).people)
-            if view == .monitor { f.colour = ColourFrame.make(s, c, lutLoaded: lut != nil); f.grade = GradeBake.make(s.colour?.grade); f.display = s.colour?.displayPrimaries }
+            if view == .monitor { f.colour = ColourFrame.make(s, c, lutLoaded: lut != nil); f.grade = GradeBake.make(s.colour?.grade); f.display = s.colour?.displayPrimaries; f.look = s.colour?.look ?? [1, 1, 1, 0] }
             f.hazeAmbient = s.room.outdoor.map { ViewMath.f3(Haze.outdoorAmbient($0, floorAlbedo: s.room.floorAlbedo)) }
             return f
         }
@@ -661,6 +662,7 @@ public final class Renderer {
             u.apply(input.colour, lut: lut)
             u.apply(input.grade)
             u.apply(input.display)
+            u.look = input.look
             u.apply(input.fx)
             // lens flare, as the monitor does: without it an exported path-traced still loses part of the lens character
             var flare: MTLBuffer?
@@ -900,6 +902,7 @@ public final class Renderer {
         uniforms.apply(input.colour, lut: lut)
         uniforms.apply(input.grade)
         uniforms.apply(input.display)
+        uniforms.look = input.look
         uniforms.apply(input.fx)
         let gradeTex = gradeTexture(input.grade)
         if input.kind == .monitor { lastMonitor = (uniforms, shown); lastGrade = gradeTex }

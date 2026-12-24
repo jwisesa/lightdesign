@@ -124,6 +124,8 @@ public enum SceneFile {
         s.room.sanitiseFinishes()
         if s.environment != nil { c(&s.environment!.rotationDeg, -360...360) }
         if let g = s.colour?.grade { s.colour?.grade = g.isIdentity ? nil : g.clamped() }
+        if let k = s.colour?.whiteBalanceK { s.colour?.whiteBalanceK = k.isFinite ? min(max(k, ColourSetup.balanceRange.lowerBound), ColourSetup.balanceRange.upperBound) : nil }
+        if let v = s.colour?.curve, v != "soft" { s.colour?.curve = nil }
         if let d = s.colour?.display { s.colour?.display = DisplayPrimaries(stored: d) == .srgb ? nil : d }   // unknown or default: not stored
         if var l = s.lensSetup {
             l.flare = l.flare.map { $0.isFinite ? min(max($0, 0), 1) : LensSetup.defaultFlare }
@@ -182,6 +184,14 @@ public enum SceneFile {
         guard let old = LegacyCameras.table[rig.bodyId] else { return }
         rig.bodyId = old.id
         rig.sensorMode = old.modes[rig.sensorMode] ?? rig.sensorMode
+    }
+
+    /// What the app starts from: the default scene, balanced for daylight, with the soft curve. A file without these keeps the look it was saved with.
+    public static func newScene(_ c: Catalog) -> SceneDocument {
+        var scene = defaultScene(c), colour = ColourSetup()
+        (colour.whiteBalanceK, colour.curve) = (5600, "soft")
+        scene.colour = colour
+        return scene
     }
 
     /// A medium close-up inside the room: soft panel key camera left, hard back light camera right.

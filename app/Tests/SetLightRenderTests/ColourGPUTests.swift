@@ -24,7 +24,7 @@ private let renders = appDir.appendingPathComponent("renders")
     }
 
     /// Runs the final pass over `pixels` (width x height, RGB scene linear, exposure 1) and returns RGB of the output (float, no sRGB encode).
-    func run(_ pixels: [SIMD3<Float>], width: Int, height: Int, _ colour: ColourFrame, lut: CubeLUT? = nil, falseColor: Bool = false, grade: GradeBake? = nil, display: DisplayPrimaries? = nil) throws -> [SIMD3<Float>] {
+    func run(_ pixels: [SIMD3<Float>], width: Int, height: Int, _ colour: ColourFrame, lut: CubeLUT? = nil, falseColor: Bool = false, grade: GradeBake? = nil, display: DisplayPrimaries? = nil, look: SIMD4<Float> = [1, 1, 1, 0]) throws -> [SIMD3<Float>] {
         let src = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba16Float, width: width, height: height, mipmapped: false)
         src.usage = .shaderRead
         let source = try #require(device.makeTexture(descriptor: src))
@@ -40,6 +40,7 @@ private let renders = appDir.appendingPathComponent("renders")
         u.apply(colour, lut: lut)
         u.apply(grade)
         u.apply(display)
+        u.look = look
         let lutTex = lut.flatMap { LUTTextures.make(device, $0) }
         let cb = try #require(queue.makeCommandBuffer())
         post.encode(u, source: source, pass: pass, lut: lutTex, grade: grade.flatMap { GradeTexture.make(device, $0) }, commandBuffer: cb)
@@ -54,6 +55,19 @@ private let renders = appDir.appendingPathComponent("renders")
 
     func frame(_ mode: ColourView, _ curve: LogCurve, gamut: Gamut = .rec709, noise: NoiseModel? = nil) -> ColourFrame {
         ColourFrame(mode: mode, curve: curve, toCamera: Gamut.rec709.matrix(to: gamut), noise: noise)
+    }
+
+    /// White balance and the soft curve change the picture, never the false colour; middle grey stays middle grey.
+    @Test func cameraLook() throws {
+        var c = ColourSetup()
+        (c.whiteBalanceK, c.curve) = (3200, "soft")
+        let grey = SIMD3<Float>(Colorimetry.rgb(cctK: 3200) * 0.18), plain = frame(.scene, .logc4)
+        let out = try run([grey], width: 1, height: 1, plain, look: c.look)[0]
+        #expect(simd_distance(out, SIMD3(repeating: 0.4614)) < 0.004, "\(out)")   // sRGB code of 0.18
+        let px = Self.ramp.map { SIMD3<Float>($0, $0 * 0.6, $0 * 0.2) }
+        #expect(try run(px, width: px.count, height: 1, plain, falseColor: true, look: c.look) == run(px, width: px.count, height: 1, plain, falseColor: true))
+        let soft = try run(Self.ramp.map { SIMD3(repeating: $0) }, width: px.count, height: 1, plain, look: [1, 1, 1, 1]).map(\.x)
+        #expect(zip(soft, soft.dropFirst()).allSatisfy { $0 <= $1 } && soft.last! <= 1)
     }
 
     static let ramp: [Float] = [0, 0.0005, 0.005, 0.02, 0.05, 0.18, 0.5, 0.9, 1, 2, 4, 8, 16, 40, 100, 400]

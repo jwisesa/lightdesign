@@ -131,7 +131,7 @@ final class AppModel {
         catch { errorMessage = "Saved locations are unreadable (\(UserLocations.url.path)): \(error.localizedDescription)" }
         self.catalog = catalog
         dataDir = dir
-        let scene = SceneFile.defaultScene(catalog)
+        let scene = SceneFile.newScene(catalog)
         document = scene
         savedDocument = scene
 
@@ -189,7 +189,7 @@ final class AppModel {
     func perform(_ action: PendingAction) {
         switch action {
         case .new:
-            replace(with: SceneFile.defaultScene(catalog), url: nil)
+            replace(with: SceneFile.newScene(catalog), url: nil)
         case .open:
             showImporter = true
         }
