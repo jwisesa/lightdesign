@@ -1,0 +1,24 @@
+{
+  "id": "linoleum_brown",
+  "page": "https://polyhaven.com/a/linoleum_brown",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "accessed": "2026-12-24",
+  "files": {
+    "diffuse.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/linoleum_brown/linoleum_brown_diff_1k.jpg",
+      "size": 684269,
+      "sha256": "8947b927043fafc668d6b90454aee18edd37e6f49dc8f87253ca3693ef94f3a4"
+    },
+    "nor_gl.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/linoleum_brown/linoleum_brown_nor_gl_1k.jpg",
+      "size": 555729,
+      "sha256": "e880ac8cad3f79fe7babd61871e95c859f258deeba45aab5b53c3f18f139df2d"
+    },
+    "arm.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/linoleum_brown/linoleum_brown_arm_1k.jpg",
+      "size": 694142,
+      "sha256": "afc044820d88da82f4508be44296e757801e43d17322b2c44337c0674eb5abf1"
+    }
+  }
+}

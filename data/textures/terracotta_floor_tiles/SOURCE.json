@@ -1,0 +1,24 @@
+{
+  "id": "terracotta_floor_tiles",
+  "page": "https://polyhaven.com/a/terracotta_floor_tiles",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "accessed": "2026-12-24",
+  "files": {
+    "diffuse.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/terracotta_floor_tiles/terracotta_floor_tiles_diff_1k.jpg",
+      "size": 649304,
+      "sha256": "966ff423065e4a4ce9490864fba61fdb491985d4a2c60eb2b85181c7e7edcd5d"
+    },
+    "nor_gl.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/terracotta_floor_tiles/terracotta_floor_tiles_nor_gl_1k.jpg",
+      "size": 593169,
+      "sha256": "7d9a6935951f3b2c1f6ae372dd512969dd5c7c27efbbfe6941ed3ec1b7da9758"
+    },
+    "arm.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/terracotta_floor_tiles/terracotta_floor_tiles_arm_1k.jpg",
+      "size": 713722,
+      "sha256": "e518e200a45a630f5e66be477c21b8694eeb40b6d3dab9c6b13e5401817ed9a6"
+    }
+  }
+}

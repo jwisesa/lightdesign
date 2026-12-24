@@ -1,0 +1,24 @@
+{
+  "id": "painted_brick",
+  "page": "https://polyhaven.com/a/painted_brick",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "accessed": "2026-12-24",
+  "files": {
+    "diffuse.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_brick/painted_brick_diff_1k.jpg",
+      "size": 842226,
+      "sha256": "927c8742a483ff37a76a2571e5470215ca7b1d2acd62d6e93303ed109374f0ec"
+    },
+    "nor_gl.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_brick/painted_brick_nor_gl_1k.jpg",
+      "size": 1138659,
+      "sha256": "1bdb3aa98c76933a258cbd7d755e04eda7667b58aaebb6178f15ea142ad05db0"
+    },
+    "arm.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_brick/painted_brick_arm_1k.jpg",
+      "size": 627380,
+      "sha256": "8e1113ea6e8b0af6ff12bbb6c4aee6043a068ab37da034aa4bd04be529f8734b"
+    }
+  }
+}

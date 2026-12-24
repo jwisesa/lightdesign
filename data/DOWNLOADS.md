@@ -474,3 +474,11 @@ Nothing downloaded: tools_scripts/build_extended_optics.py merges tables already
 - `data/lenses_extended.json` (committed): 98 entries from the owner's `lens_research*.json` tables, only sets read from the lens maker's or rehouser's own site. Sony and Canon RF pages were read through web.archive.org snapshots and give f-stops (`"stop": "F"`). Numbers only, no page text.
 - `data/local/lenses.json` (gitignored, never published): 94 entries read from keslowcamera.com, Wikipedia or Panavision's listings of other makers' lenses, plus Zeiss CP.2, which was not checked against the maker. The app loads it when present.
 - Where a source row repeats the narrowest stop as the widest (Cooke S4/i FF, Panchro 65, AP3), the widest stop is left out as unknown. Image circles are given only where the maker states one for the set.
+
+## Surface textures (set builder)
+
+CC0-1.0, 1k JPG, fetched 2026-12-24 with tools_scripts/fetch_textures.py (approved by the owner). 33 MB in data/textures/<id>/;
+each folder's SOURCE.json has URL, size and sha256. Poly Haven (https://polyhaven.com/license): beige_wall_001, white_stucco,
+red_brick_03, painted_brick, concrete_wall_008, decrepit_wallpaper, plywood, laminate_floor_02, herringbone_parquet,
+dark_wooden_planks, smooth_concrete_floor, terracotta_floor_tiles, floor_tiles_06, linoleum_brown, asphalt_02.
+ambientCG (https://docs.ambientcg.com/license/): Tiles107, Carpet016, OfficeCeiling001.

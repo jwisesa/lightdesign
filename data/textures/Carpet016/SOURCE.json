@@ -1,0 +1,24 @@
+{
+  "id": "Carpet016",
+  "page": "https://ambientcg.com/view?id=Carpet016",
+  "license": "CC0-1.0",
+  "license_url": "https://docs.ambientcg.com/license/",
+  "accessed": "2026-12-24",
+  "files": {
+    "diffuse.jpg": {
+      "url": "https://ambientcg.com/get?file=Carpet016_1K-JPG.zip",
+      "size": 1207660,
+      "sha256": "c6fca66d1d570d27a921d7cb35b1963e83844e2b8ceec70f0193db5e99e04123"
+    },
+    "nor_gl.jpg": {
+      "url": "https://ambientcg.com/get?file=Carpet016_1K-JPG.zip",
+      "size": 2179963,
+      "sha256": "2820cad2593d1e1b58ce1fa38cb53e24be05bf935b40393c379be828a35755ea"
+    },
+    "rough.jpg": {
+      "url": "https://ambientcg.com/get?file=Carpet016_1K-JPG.zip",
+      "size": 686755,
+      "sha256": "307c7984100374da53261c51dee33665049e3fc5e0e90143da1f58b040298268"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "decrepit_wallpaper",
+  "page": "https://polyhaven.com/a/decrepit_wallpaper",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "accessed": "2026-12-24",
+  "files": {
+    "diffuse.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/decrepit_wallpaper/decrepit_wallpaper_diff_1k.jpg",
+      "size": 814172,
+      "sha256": "895823967eba5296c0928694d1299964aa1884184215c510515fb246f5bbe4ec"
+    },
+    "nor_gl.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/decrepit_wallpaper/decrepit_wallpaper_nor_gl_1k.jpg",
+      "size": 691701,
+      "sha256": "dcb75f00c055b23f82250ef5c7ced71a5e28e197a563ff69011d8deb2c45a83c"
+    },
+    "arm.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/decrepit_wallpaper/decrepit_wallpaper_arm_1k.jpg",
+      "size": 470742,
+      "sha256": "2649a9978007cf3ba1437d8d1f7b478f71ac02bbcaf213e9704ac5675e74b6f4"
+    }
+  }
+}

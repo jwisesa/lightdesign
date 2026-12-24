@@ -1,0 +1,24 @@
+{
+  "id": "Tiles107",
+  "page": "https://ambientcg.com/view?id=Tiles107",
+  "license": "CC0-1.0",
+  "license_url": "https://docs.ambientcg.com/license/",
+  "accessed": "2026-12-24",
+  "files": {
+    "diffuse.jpg": {
+      "url": "https://ambientcg.com/get?file=Tiles107_1K-JPG.zip",
+      "size": 271201,
+      "sha256": "09bc9cf6e08dc4a58df668df0f2cb30fea54eee48ece77263419222497a05d66"
+    },
+    "nor_gl.jpg": {
+      "url": "https://ambientcg.com/get?file=Tiles107_1K-JPG.zip",
+      "size": 560108,
+      "sha256": "9056b78a5e9d6021d54783a4674caadc0647abf43d6ef056d61afea0c31a0915"
+    },
+    "rough.jpg": {
+      "url": "https://ambientcg.com/get?file=Tiles107_1K-JPG.zip",
+      "size": 208620,
+      "sha256": "24b5813de52fc167c6dcefcaf45ee1097c3323f10c3196a547df0ac9cd6b7fbd"
+    }
+  }
+}

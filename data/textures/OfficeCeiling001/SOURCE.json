@@ -1,0 +1,24 @@
+{
+  "id": "OfficeCeiling001",
+  "page": "https://ambientcg.com/view?id=OfficeCeiling001",
+  "license": "CC0-1.0",
+  "license_url": "https://docs.ambientcg.com/license/",
+  "accessed": "2026-12-24",
+  "files": {
+    "diffuse.jpg": {
+      "url": "https://ambientcg.com/get?file=OfficeCeiling001_1K-JPG.zip",
+      "size": 153738,
+      "sha256": "1a34c9db312a12c49365875630136e421d77e729f275ef93529ad20c0b336208"
+    },
+    "nor_gl.jpg": {
+      "url": "https://ambientcg.com/get?file=OfficeCeiling001_1K-JPG.zip",
+      "size": 1847149,
+      "sha256": "d9d337c9bf76b844c8e5f7839cac1dcc2b2f6eccec4cc1efe36d43f9e239b70c"
+    },
+    "rough.jpg": {
+      "url": "https://ambientcg.com/get?file=OfficeCeiling001_1K-JPG.zip",
+      "size": 303697,
+      "sha256": "46cdb743986c567206d45e51d87371a998462c571b54d1ba3f3f52e5a2c7f97f"
+    }
+  }
+}
