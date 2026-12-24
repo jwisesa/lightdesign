@@ -91,6 +91,27 @@ public enum Interpolate {
         return mix(b1, b2, t1, t2)
     }
 
+    /// Length of the path from key `i` towards the next, up to fraction `u`.
+    public static func arc(_ p: [SIMD3<Double>], _ i: Int, _ u: Double) -> Double {
+        var last = p[i], total = 0.0
+        for step in 1...16 {
+            let at = spline(i > 0 ? p[i - 1] : nil, p[i], p[i + 1], i + 2 < p.count ? p[i + 2] : nil, u * Double(step) / 16)
+            total += simd_distance(last, at)
+            last = at
+        }
+        return total
+    }
+
+    /// The fastest moment of the camera between key `i` and the next, m/s: a smooth ease peaks at 1.5x the average.
+    static func peakSpeed(_ keys: [CamKey], _ i: Int) -> Double {
+        func at(_ x: Double) -> SIMD3<Double> {
+            spline(i > 0 ? keys[i - 1].position : nil, keys[i].position, keys[i + 1].position,
+                   i + 2 < keys.count ? keys[i + 2].position : nil, keys[i].ease == .smooth ? x * x * (3 - 2 * x) : x)
+        }
+        let h = 1e-3, fastest = (1..<64).map { simd_distance(at(Double($0) / 64 - h), at(Double($0) / 64 + h)) / (2 * h) }.max() ?? 0
+        return fastest / max(keys[i + 1].t - keys[i].t, 0.001)
+    }
+
     /// Shortest arc, in -180...180.
     static func angle(_ a: Double, _ b: Double, _ u: Double) -> Double {
         (a + (b - a).remainder(dividingBy: 360) * u).remainder(dividingBy: 360)
@@ -171,18 +192,6 @@ public extension SceneDocument {
         return (pose == "standing" || pose == "walk") && simd_distance(k.position, n.position) > 0.2
     }
 
-    /// Length of the path from key `i` towards the next, up to fraction `u`.
-    private static func arc(_ keys: [CharKey], _ i: Int, _ u: Double) -> Double {
-        var last = keys[i].position, total = 0.0
-        for step in 1...16 {
-            let p = Interpolate.spline(i > 0 ? keys[i - 1].position : nil, keys[i].position, keys[i + 1].position,
-                                       i + 2 < keys.count ? keys[i + 2].position : nil, u * Double(step) / 16)
-            total += simd_distance(last, p)
-            last = p
-        }
-        return total
-    }
-
     /// Gait, turn on the spot and pose blend at `t`, between keys `i` and `j` of one character.
     /// Timings (0.6 s pose blend, 0.35 m to get into stride, a step per 90 degrees) are ASSUMED.
     private static func motion(_ keys: [CharKey], _ i: Int, _ j: Int, _ u: Double, t: Double, held: String?) -> Mannequin.Motion? {
@@ -191,19 +200,20 @@ public extension SceneDocument {
         var m = Mannequin.Motion()
         let walking = walks(k, n, held: held)
         if walking {
+            let path = keys.map(\.position)
             var before = 0.0, run = 0.0, after = 0.0
             for s in 0..<i {
                 guard walks(keys[s], keys[s + 1], held: held) else { run = 0; continue }
-                let length = arc(keys, s, 1)
+                let length = Interpolate.arc(path, s, 1)
                 run += length
                 before += length * direction(keys[s], keys[s + 1])
             }
             var s = i + 1
             while s + 1 < keys.count, walks(keys[s], keys[s + 1], held: held) {
-                after += arc(keys, s, 1)
+                after += Interpolate.arc(path, s, 1)
                 s += 1
             }
-            let here = arc(keys, i, u), whole = arc(keys, i, 1)
+            let here = Interpolate.arc(path, i, u), whole = Interpolate.arc(path, i, 1)
             m.walkM = before + here * direction(k, n)
             m.walk = smooth(min(run + here, whole - here + after) / 0.35)
         } else {
@@ -287,6 +297,33 @@ public extension SceneDocument {
             a.camera.removeAll(where: here)
             a.camera.append(key)
         }
+        animation = a.sanitised
+    }
+
+    /// Keys the camera as it stands as the last position of its move, timed from the one before by the path between them
+    /// and the rig's speed. `replacing` moves the last position instead of adding one. The clip is `clip` seconds, or
+    /// longer if the move needs it.
+    mutating func placePosition(replacing: Bool, clip: Double) {
+        var a = animation ?? Animation(fps: min(max(camera.fps, 1), 240))
+        var keys = cameraKeys
+        let old = replacing ? keys.popLast() : nil
+        var key = CamKey(t: 0, camera, ease: old?.ease ?? .smooth)
+        key.cam = activeCamera == 0 ? nil : activeCamera
+        keys.append(key)
+        let n = keys.count - 1
+        if n > 0 {
+            var seconds = 2.0   // a pan or tilt on a tripod, ASSUMED
+            if let speed = camera.moveSpeed { seconds = max(0.5, Interpolate.arc(keys.map(\.position), n - 1, 1) / speed) }
+            keys[n].t = keys[n - 1].t + seconds
+            let top = camera.supportKind?.maxSpeedMS
+            if let top { seconds *= max(1, Interpolate.peakSpeed(keys, n - 1) / top) }
+            // whole frames; with a motor rounded up, so rounding never passes its limit
+            let least = (0.5 * a.fps - 1e-6).rounded(.up)
+            let frames = max(least, top == nil ? (seconds * a.fps).rounded() : (seconds * a.fps - 1e-6).rounded(.up))
+            keys[n].t = ((keys[n - 1].t * a.fps).rounded() + frames) / a.fps
+        }
+        a.camera = a.camera.filter { ($0.cam ?? 0) != activeCamera } + keys
+        a.durationS = max(clip, keys[n].t)
         animation = a.sanitised
     }
 

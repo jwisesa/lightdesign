@@ -36,6 +36,14 @@ final class AppModel {
     var document: SceneDocument {
         didSet {
             if !restoring {
+                if isPlacing, document.camera != oldValue.camera {   // the new position follows the camera, in the same undo step
+                    var next = document
+                    next.placePosition(replacing: true, clip: placing!.clip)
+                    restoring = true
+                    document = next
+                    restoring = false
+                    playhead = next.cameraKeys.last!.t
+                }
                 history.record(oldValue, document, at: Date.timeIntervalSinceReferenceDate)
                 updateUndoState()
             }
@@ -47,6 +55,7 @@ final class AppModel {
     var liveOrbit: OrbitState?
     var shown: SceneDocument {
         var s = live ?? document
+        if live != nil, isPlacing { s.placePosition(replacing: true, clip: placing!.clip) }
         if let liveOrbit { s.orbit = liveOrbit }
         return s
     }
@@ -123,6 +132,14 @@ final class AppModel {
     /// View state, never saved: where the timeline is.
     private(set) var playhead = 0.0
     private(set) var playing = false
+    /// The camera position "+ Position" just added: which camera, how many positions with it, and the clip length before it.
+    /// Until the playhead leaves it or it is retimed, moving the camera moves it and times it again.
+    private(set) var placing: (camera: Int, count: Int, clip: Double)?
+    var isPlacing: Bool {
+        guard let placing, placing.camera == document.activeCamera, !playing else { return false }
+        let keys = document.cameraKeys
+        return keys.count == placing.count && abs(keys[keys.count - 1].t - playhead) < 1e-6
+    }
     @ObservationIgnored private var playback: Task<Void, Never>?
     @ObservationIgnored var thirdEyeSize = CGSize(width: 16, height: 9)
     var focusedView: ViewKind?
@@ -201,7 +218,7 @@ final class AppModel {
 
     private func replace(with scene: SceneDocument, url: URL?) {
         pause()
-        playhead = 0
+        (playhead, placing) = (0, nil)
         if tool == .build {   // the old scene's view is not this one's
             build.before?.orbit = nil
             toggleBuild()
@@ -264,6 +281,7 @@ final class AppModel {
     /// Moves the playhead and poses the camera and character there. Never an undo step.
     func seek(_ t: Double) {
         guard let a = document.animation else { playhead = 0; return }
+        if abs(a.snapped(t) - playhead) > 1e-6 { placing = nil }
         playhead = a.snapped(t)
         let posed = document.sample(at: playhead)
         if playing { live = posed; return }   // the panels stay still until it stops
@@ -288,7 +306,7 @@ final class AppModel {
         guard let a = document.animation else { return }
         let from = playhead >= a.durationS - 0.5 / a.fps ? 0 : playhead
         let began = ContinuousClock.now
-        playing = true
+        (playing, placing) = (true, nil)
         playback = Task { [weak self] in
             while !Task.isCancelled, let self, let a = self.document.animation {
                 let passed = ContinuousClock.now - began
@@ -309,9 +327,30 @@ final class AppModel {
         return true
     }
 
+    /// "+ Position": the first press keys the start of the camera's move, every other one adds a position after the last
+    /// and goes there. A camera that was already moved is keyed where it stands.
+    func addPosition() {
+        guard !document.isLocked(.camera) else { return NSSound.beep() }
+        commitLive()
+        pause()
+        selection = .camera
+        guard let last = document.cameraKeys.last else {
+            step { document.recordKey(.camera, at: 0) }
+            return seek(0)
+        }
+        if document.sample(at: playhead).camera == document.camera { seek(last.t) }
+        placing = nil
+        let clip = document.animation?.durationS ?? 0
+        step { document.placePosition(replacing: false, clip: clip) }
+        let keys = document.cameraKeys
+        seek(keys.last?.t ?? 0)
+        placing = (document.activeCamera, keys.count, clip)
+    }
+
     /// Looks through another camera, posed where its own keys have it at the playhead.
     func switchCamera(_ i: Int) {
         pause()
+        placing = nil
         document.selectCamera(i)
         seek(playhead)
     }
@@ -319,6 +358,7 @@ final class AppModel {
     /// Dragging a key on the timeline. Returns where it ended up.
     func moveKeys(camera: Bool, from: Double, to: Double) -> Double {
         pause()
+        placing = nil
         var result = from
         step { result = document.moveKeys(camera: camera, from: from, to: to) }
         seek(playhead)
@@ -329,6 +369,7 @@ final class AppModel {
     func setDuration(_ seconds: Double) {
         guard var a = document.animation, seconds.isFinite else { return }
         pause()
+        placing = nil
         a.durationS = max(seconds, a.camera.last?.t ?? 0, a.character.last?.t ?? 0)
         step { document.animation = a.sanitised }
         seek(playhead)
@@ -412,6 +453,10 @@ final class AppModel {
         restoring = true
         document = next
         restoring = false
+        if let p = placing {   // the playhead stays on the position being placed, or goes back to the one before
+            playhead = document.cameraKeys.last?.t ?? 0
+            if document.cameraKeys.count != p.count { placing = nil }
+        }
         updateUndoState()
         dropStaleSelection()
     }
@@ -1149,8 +1194,10 @@ final class AppModel {
         document.camera.pitchDeg = a.pitch
     }
 
-    func focusOnCharacter() {
-        document.camera.focusM = simd_distance(document.camera.position, facePoint)
+    /// One undo step. Does nothing when no face is in frame.
+    func focusNearestActor() {
+        guard let d = document.nearestFaceDepth(catalog) else { return NSSound.beep() }
+        step { document.camera.focusM = (d * 100).rounded() / 100 }
     }
 
     /// Pulls focus to one point, or between several. One undo step.
@@ -1376,15 +1423,21 @@ final class AppModel {
         let steps = Int(focalScroll)
         guard steps != 0, let lens, let low = lens.focalsMm.min(), let high = lens.focalsMm.max() else { return }
         focalScroll -= Double(steps)
-        var camera = document.camera
+        let camera = document.camera
         if lens.isZoom {
-            camera.focalMm = min(max(camera.focalMm.rounded() + Double(steps), low), high)
+            setFocal(min(max(camera.focalMm.rounded() + Double(steps), low), high))
         } else {
             let focals = lens.focalsMm.sorted()
             let now = focals.indices.min { abs(focals[$0] - camera.focalMm) < abs(focals[$1] - camera.focalMm) } ?? 0
-            camera.focalMm = focals[min(max(now + steps, 0), focals.count - 1)]
+            setFocal(focals[min(max(now + steps, 0), focals.count - 1)])
         }
-        camera.tStop = max(camera.tStop, lens.widest(atMm: camera.focalMm))
+    }
+
+    /// The T-stop follows when the lens is not that fast at the new focal length.
+    func setFocal(_ mm: Double) {
+        var camera = document.camera
+        camera.focalMm = mm
+        camera.tStop = max(camera.tStop, lens?.widest(atMm: mm) ?? 0)
         if camera != document.camera { document.camera = camera }
     }
 }

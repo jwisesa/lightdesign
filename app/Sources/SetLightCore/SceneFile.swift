@@ -80,6 +80,7 @@ public enum SceneFile {
         if let a = s.camera.frameLineAspect { s.camera.frameLineAspect = a.isFinite && a >= 0.1 && a <= 10 ? a : nil }
         p3(&s.camera.position, 1000, r.position)
         if s.camera.supportKind == nil { s.camera.support = nil }
+        if let v = s.camera.moveSpeedMS { s.camera.moveSpeedMS = v.isFinite ? min(max(v, 0.05), 10) : nil }
         if let a = s.camera.trackYawDeg { s.camera.trackYawDeg = a.isFinite ? min(max(a, -3600), 3600) : nil }
         func person(_ m: inout Mannequin) {
             f(&m.heightM, 0.3...3, 1.75); f(&m.albedo, 0...1, 0.35); f(&m.yawDeg, -3600...3600, 0)
@@ -217,7 +218,7 @@ public enum SceneFile {
         rig.position = SIMD3(0, 1.55, 2.1)
         let framing = ViewMath.angles(from: rig.position, to: SIMD3(0, face.y - 0.2, -0.5))
         (rig.yawDeg, rig.pitchDeg) = (framing.yaw, framing.pitch)
-        rig.focusM = (simd_distance(rig.position, face) * 100).rounded() / 100
+        rig.focusM = (simd_dot(face - rig.position, ViewMath.forward(yawDeg: rig.yawDeg, tiltDeg: rig.pitchDeg)) * 100).rounded() / 100
 
         var scene = SceneDocument(camera: rig, character: character, orbit: OrbitState(distanceM: 11))
         // Only fixtures with usable datasheet photometry; preferred model first, else any of the same kind.

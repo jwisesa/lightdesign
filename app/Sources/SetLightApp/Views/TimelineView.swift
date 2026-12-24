@@ -15,14 +15,21 @@ struct Timeline: View {
         let animation = model.document.animation
         let shown = animation ?? SetLightCore.Animation(fps: min(max(model.document.camera.fps, 1), 240))
         HStack(spacing: 8) {
-            HStack(spacing: 6) {
-                Button { model.togglePlay() } label: { Image(systemName: model.playing ? "pause.fill" : "play.fill") }
-                    .disabled(animation == nil)
-                    .accessibilityLabel(model.playing ? "Pause" : "Play")
-                    .help("Play or pause (Space)")
-                Text("\(num(model.playhead)) s").monospacedDigit().lineLimit(1)
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(spacing: 6) {
+                    Button { model.togglePlay() } label: { Image(systemName: model.playing ? "pause.fill" : "play.fill") }
+                        .disabled(animation == nil)
+                        .accessibilityLabel(model.playing ? "Pause" : "Play")
+                        .help("Play or pause (Space)")
+                    Text("\(num(model.playhead)) s").monospacedDigit().lineLimit(1)
+                }
+                HStack(spacing: 6) {
+                    AddPositionButton(model: model)
+                    pace
+                }
             }
-            .frame(width: 96, alignment: .leading)
+            .controlSize(.small)
+            .frame(width: 196, alignment: .leading)
 
             lanes(shown)
 
@@ -55,6 +62,22 @@ struct Timeline: View {
         .background(Theme.panel)
         .overlay(alignment: .top) { Theme.edge.frame(height: 1) }
         .environment(model)   // for ScrubField's one-drag-one-undo
+    }
+
+    /// The speed new positions are timed with.
+    @ViewBuilder private var pace: some View {
+        let camera = model.document.camera, rig = camera.supportKind?.label ?? "No rig chosen"
+        if let speed = camera.moveSpeed {
+            HStack(spacing: 4) {
+                ScrubField(title: "Move speed", value: Binding(get: { speed }, set: { model.document.camera.moveSpeedMS = $0 }),
+                           range: 0.05...(camera.supportKind?.maxSpeedMS.map { $0 / 1.5 } ?? 5), step: 0.05, width: 40)
+                Text("m/s").foregroundStyle(camera.moveSpeedMS == nil ? Theme.assumed : .secondary)
+            }
+            .help("\(rig): average speed of a new camera move\(camera.moveSpeedMS == nil ? ", ASSUMED" : ""). Drag or click the number to change it")
+        } else {
+            Text("2 s, pan/tilt").foregroundStyle(Theme.assumed).lineLimit(1)
+                .help("\(rig): it only pans and tilts, so a new position takes 2 s (ASSUMED). Choose another support on the Camera page to travel")
+        }
     }
 
     private func endDrag() {
@@ -134,6 +157,50 @@ struct Timeline: View {
                 .accessibilityAdjustableAction { model.seek(model.playhead + ($0 == .increment ? 1 : -1) / a.fps) }
             }
             .frame(height: Self.ruler + 40)
+        }
+    }
+}
+
+struct AddPositionButton: View {
+    let model: AppModel
+
+    var body: some View {
+        Button("Position", systemImage: "plus") { model.addPosition() }
+            .disabled(model.document.isLocked(.camera))
+            .accessibilityLabel("Add camera position")
+            .help(model.document.cameraKeys.isEmpty ? "Sets where the camera move starts" : "Adds the next stop of the camera move. Then drag the camera there: the time follows from the distance")
+    }
+}
+
+/// In the third eye, while a camera move is being laid out: what to do next, how long the move takes, what the rig cannot do.
+struct MovePrompt: View {
+    let model: AppModel
+
+    var body: some View {
+        let first = model.selection == .camera && model.document.cameraKeys.count == 1
+        if first || model.isPlacing {
+            let doc = model.shown, keys = doc.cameraKeys
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 10) {
+                    if model.isPlacing, keys.count > 1 {
+                        let far = Interpolate.arc(keys.map(\.position), keys.count - 2, 1), seconds = keys[keys.count - 1].t - keys[keys.count - 2].t
+                        Text(far < 0.005 ? "Position \(keys.count): drag the camera to where it should go" : "Position \(keys.count): \(num(far)) m in \(num(seconds)) s").monospacedDigit()
+                        Button("Play", systemImage: "play.fill") { model.seek(0); model.togglePlay() }.disabled(far < 0.005 && keys.count == 2)
+                    } else {
+                        Text("Start is set. Add a position, then drag the camera there")
+                    }
+                    AddPositionButton(model: model)
+                }
+                if let warning = doc.camera.supportKind?.warning(doc) {
+                    Label(warning, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.assumed)
+                        .fixedSize(horizontal: false, vertical: true).frame(maxWidth: 460, alignment: .leading)
+                }
+            }
+            .font(.callout)
+            .controlSize(.small)
+            .padding(8)
+            .background(Theme.ground.opacity(0.95), in: RoundedRectangle(cornerRadius: 6))
+            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Theme.edge))
         }
     }
 }

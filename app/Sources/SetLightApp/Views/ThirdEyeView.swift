@@ -63,7 +63,7 @@ struct ThirdEyeView: View {
                 }
             }
             .overlay(alignment: .bottom) {
-                VStack(spacing: 6) { seatPrompt; if !compact { KeyPrompt(model: model) } }.padding(.bottom, 32)
+                VStack(spacing: 6) { seatPrompt; if !compact { KeyPrompt(model: model); MovePrompt(model: model) } }.padding(.bottom, 32)
             }
             .overlay(alignment: .topTrailing) {
                 if !compact, model.document.haze != nil {

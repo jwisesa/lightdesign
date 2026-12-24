@@ -74,7 +74,7 @@ public extension SceneDocument {
             camera.rollDeg = 0
         }
         camera.focalMm = c.lens(camera)?.focalsMm.min { abs($0 - p.camera.focalMm) < abs($1 - p.camera.focalMm) } ?? p.camera.focalMm
-        camera.focusM = simd_distance(camera.position, subjectCharacter.facePoint(c))
+        camera.focusM = depth(of: subjectCharacter.facePoint(c))
         preset = p.id
         if let first = p.setups.first { apply(first, of: p, c) }
     }

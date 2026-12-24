@@ -108,11 +108,24 @@ public enum CameraSupport: String, CaseIterable, Sendable {
         }
     }
 
+    /// Average speed "+ Position" times a move with, m/s. ASSUMED, a comfortable pace; `CameraRig.moveSpeedMS` overrides it.
+    /// nil: the rig only pans and tilts.
+    public var averageSpeedMS: Double? {
+        switch self {
+        case .tripod, .hiHat: nil
+        case .slider, .motorSlider: 0.25
+        case .dolly, .fisher10, .peeWee, .motorDolly, .danaDolly, .westernDolly, .skater, .jib: 0.5
+        case .gimbal, .steadicam: 1.2
+        case .handheld: 1.0
+        }
+    }
+
     public var usesTrack: Bool { [.dolly, .fisher10, .peeWee, .motorDolly].contains(self) }
 
     /// What a grip would object to before the take. nil when the shot is within the rig's range.
     public func warning(_ doc: SceneDocument) -> String? {
-        let keys = [doc.camera.position] + (doc.animation?.camera ?? []).map(\.position)
+        let moves = doc.cameraKeys   // this camera's own: another one stands on its own rig
+        let keys = [doc.camera.position] + moves.map(\.position)
         let r = lensHeightM
         if let y = keys.map(\.y).first(where: { !r.contains($0) }) {
             return String(format: "Lens at %.2f m. %@ works at about %.2f to %.2f m.", y, label, r.lowerBound, r.upperBound)
@@ -122,10 +135,7 @@ public enum CameraSupport: String, CaseIterable, Sendable {
             return most < 0.1 ? String(format: "The lens changes height by %.2f m, but a %@ cannot go up or down during the take.", rise, label)
                 : String(format: "The lens rises %.2f m. %@ lifts about %.2f m.", rise, label, most)
         }
-        let moves = doc.animation?.camera ?? []
-        if let top = maxSpeedMS, let v = zip(moves, moves.dropFirst()).map({ a, b in
-            simd_distance(a.position, b.position) / max(b.t - a.t, 0.001) * (a.ease == .smooth ? 1.5 : 1)   // a smooth ease peaks at 1.5x the average
-        }).max(), v > top {
+        if let top = maxSpeedMS, let v = moves.indices.dropLast().map({ Interpolate.peakSpeed(moves, $0) }).max(), v > top + 1e-6 {
             return String(format: "The move peaks at about %.1f m/s. %@ does about %.1f m/s (ASSUMED). Give it more time.", v, label, top)
         }
         guard let limit = travelM else { return nil }
@@ -138,6 +148,11 @@ public enum CameraSupport: String, CaseIterable, Sendable {
 
 public extension CameraRig {
     var supportKind: CameraSupport? { support.flatMap(CameraSupport.init) }
+    /// Average speed of a new camera move, m/s; nil on a rig that only pans and tilts. 0.5 without a rig (ASSUMED, as a dolly).
+    var moveSpeed: Double? {
+        guard let kind = supportKind else { return moveSpeedMS ?? 0.5 }
+        return kind.averageSpeedMS.map { moveSpeedMS ?? $0 }
+    }
 }
 
 public extension Catalog {

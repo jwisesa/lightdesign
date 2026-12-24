@@ -48,7 +48,12 @@ struct MonitorView: View {
                 photoBar
                     .frame(maxHeight: .infinity, alignment: .top)
                     .padding(6).padding(.top, warning == nil ? 0 : 32)   // under the coverage warning
-                HStack(spacing: 6) { quickCameras; tools; if model.document.isLocked(.camera) { unlock } }
+                ViewThatFits(in: .horizontal) {   // the narrower the monitor, the more of it folds into menus
+                    bar(focals: true, ratios: true, titled: true)
+                    bar(focals: true, ratios: true, titled: false)
+                    bar(focals: true, ratios: false, titled: false)
+                    bar(focals: false, ratios: false, titled: false)
+                }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .padding(6)
                 if let message = model.rendererError {
@@ -106,6 +111,45 @@ struct MonitorView: View {
             .pickerStyle(.segmented).labelsHidden().controlSize(.small).fixedSize()
             .help("Switch camera (C)")
         }
+    }
+
+    private func bar(focals: Bool, ratios: Bool, titled: Bool) -> some View {
+        HStack(spacing: 6) {
+            quickCameras
+            if focals { quickFocals.pickerStyle(.segmented) } else { quickFocals.pickerStyle(.menu) }
+            if ratios { quickRatios.pickerStyle(.segmented) } else { quickRatios.pickerStyle(.menu) }
+            if titled { FocusNearestButton(model: model).fixedSize() } else { FocusNearestButton(model: model).labelStyle(.iconOnly).fixedSize() }
+            tools
+            if model.document.isLocked(.camera) { unlock }
+        }
+        .controlSize(.small)
+    }
+
+    @ViewBuilder private var quickFocals: some View {
+        if let lens = model.lens {
+            let now = model.document.camera.focalMm, quick = lens.quickFocals
+            Picker("Focal length", selection: Binding(get: { now }, set: { mm in model.step { model.setFocal(mm) } })) {
+                ForEach(quick, id: \.self) { Text(num($0, 0)).tag($0) }
+                if !quick.contains(now) { Text(num(now, 0)).tag(now) }   // reached with the wheel or the inspector
+            }
+            .labelsHidden().fixedSize()
+            .disabled(model.document.isLocked(.camera))
+            .help("Focal length, mm, from \(lens.title). A small number shows more of the set, a large one less\(lens.focalsAssumed ? ". ASSUMED: generic set" : "")")
+        }
+    }
+
+    private static let ratios = CameraRig.frameAspects.filter { [2.39, 1.85, 1.78, 0.5625].contains($0.ratio) }
+
+    private var quickRatios: some View {
+        let now = model.document.camera.frameLineAspect
+        return Picker("Frame ratio", selection: Binding(get: { now }, set: { a in
+            model.step { model.document.camera.frameLineAspect = a }
+            showFrameLines = true
+        })) {
+            ForEach(Self.ratios, id: \.ratio) { Text($0.name.replacing(":1", with: "", maxReplacements: $0.name.hasSuffix(":1") ? 1 : 0)).tag(Double?.some($0.ratio)) }
+        }
+        .labelsHidden().fixedSize()
+        .help("Shape of the finished picture: 2.39 wide cinema, 1.85 cinema, 16:9 TV and web, 9:16 phone. More under Assist")
     }
 
     /// Why a drag or a swipe does nothing here.
@@ -189,6 +233,16 @@ struct MonitorView: View {
         .allowsHitTesting(false)
     }
 
+}
+
+struct FocusNearestButton: View {
+    let model: AppModel
+
+    var body: some View {
+        Button("Focus Nearest Actor", systemImage: "person.fill.viewfinder") { model.focusNearestActor() }
+            .disabled(model.document.nearestFaceDepth(model.catalog) == nil)
+            .help("Puts the focus on the face nearest to the camera. Off when no face is in frame")
+    }
 }
 
 /// Camera, depth of field and face exposure, under the waveform.

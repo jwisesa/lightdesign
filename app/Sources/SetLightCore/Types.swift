@@ -211,6 +211,7 @@ public struct CameraRig: Codable, Equatable, Sendable {
         (1.78, "16:9"), (1.66, "1.66:1"), (1.33, "4:3"), (1.0, "1:1"), (0.8, "4:5"), (0.5625, "9:16")]
     public var support: String?        // CameraSupport; nil = none (scenes from before supports)
     public var trackYawDeg: Double?    // dolly track direction; nil = along the camera's pan
+    public var moveSpeedMS: Double?    // average speed for new positions; nil = the rig's own, ASSUMED
 
     public init(bodyId: String, sensorMode: String, lensId: String, focalMm: Double = 35.0, position: SIMD3<Double> = SIMD3<Double>(0, 1.6, 3.5), yawDeg: Double = 0.0, pitchDeg: Double = 0.0, rollDeg: Double = 0.0, focusM: Double = 3.5, tStop: Double = 2.8, shutterAngleDeg: Double = 180.0, fps: Double = 24.0, iso: Double = 800.0, frameLineAspect: Double? = 2.39) {
         self.bodyId = bodyId

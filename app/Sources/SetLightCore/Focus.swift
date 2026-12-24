@@ -24,4 +24,28 @@ public extension SceneDocument {
         guard let near = d.min(), let far = d.max() else { return nil }
         return 2 * near * far / (near + far)
     }
+
+    /// Depth of the nearest visible character whose face is inside the frame lines (the whole picture without them).
+    /// Walls and props in the way are not considered. nil when no face is in frame.
+    func nearestFaceDepth(_ c: Catalog) -> Double? {
+        let sensor = c.imageSensor(camera), aspect = sensor.widthMm / sensor.heightMm
+        let m = ViewMath.camera(camera, sensor: sensor, aspect: aspect), lines = camera.frameLineAspect ?? aspect
+        let half = SIMD2(min(1, lines / aspect), min(1, aspect / lines)) / 2
+        return cast.filter { !isHidden($0.0) }.compactMap { _, who in
+            let face = who.facePoint(c)
+            guard let p = ViewMath.project(face, view: m.view, proj: m.proj, size: CGSize(width: 1, height: 1)),
+                  abs(p.x - 0.5) <= half.x, abs(p.y - 0.5) <= half.y else { return nil }
+            return depth(of: face)
+        }.min()
+    }
+}
+
+public extension LensSeries {
+    /// Up to five focal lengths of this set for quick buttons, wide to long: the ones nearest to the common five.
+    var quickFocals: [Double] {
+        var left = focalsMm
+        return [35.0, 50, 25, 85, 18].compactMap { want in
+            left.indices.min { abs(left[$0] - want) < abs(left[$1] - want) }.map { left.remove(at: $0) }
+        }.sorted()
+    }
 }

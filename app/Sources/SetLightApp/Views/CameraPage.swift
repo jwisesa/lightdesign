@@ -209,6 +209,7 @@ private struct SettingsSections: View {
         TapeSection("Support") {
             Picker("Camera support", selection: Binding(get: { model.document.camera.supportKind }, set: { v in
                 model.document.camera.support = v?.rawValue
+                model.document.camera.moveSpeedMS = nil   // each rig has its own pace
                 model.document.camera.trackYawDeg = v?.usesTrack == true ? model.document.camera.yawDeg : nil
             })) {
                 Text("None").tag(CameraSupport?.none)

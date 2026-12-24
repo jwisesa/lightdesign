@@ -642,6 +642,7 @@ private struct CameraSections: View {
                     .help("Keys this camera, focus included, at the playhead: two keys with different focus make a pull")
             }
         }
+        FocusNearestButton(model: model)
         let limit = doc.depthOfField(model.catalog)
         if doc.cast.count > 1 {
             ForEach(doc.cast, id: \.0) { s, who in
