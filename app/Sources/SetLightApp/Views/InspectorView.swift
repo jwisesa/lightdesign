@@ -518,6 +518,18 @@ struct InspectorView: View {
                 Text(preset.note).foregroundStyle(.secondary)
             }
         }
+        TapeSection("Finishes") {
+            let r = model.document.room
+            if r.outdoor == nil {
+                FinishRows(model: model, title: "Walls", place: .allWalls)
+                if (r.walls ?? []).contains(where: { $0.leftFinish != nil || $0.rightFinish != nil }) { Text("Some walls have a finish of their own. Choosing one here covers them too.").foregroundStyle(.secondary) }
+            }
+            FinishRows(model: model, title: r.outdoor == nil ? "Floor" : "Ground", place: .floor(nil))
+            if r.floorFinishes != nil { Text("Some floor areas have a finish of their own. Choosing one here covers them too.").foregroundStyle(.secondary) }
+            if r.isRoofed, r.outdoor == nil { FinishRows(model: model, title: "Ceiling", place: .ceiling) }
+            Button("Show Finishes in the Library") { model.findInLibrary(.finishes) }.help("Pictures to drag onto one wall, floor or ceiling")
+        }
+        .disabled(model.document.isLocked(.room))
         sunSection
         if !model.document.room.panes.isEmpty, model.document.sun == nil {
             TapeSection("Windows (assumed overcast sky)") {
@@ -578,7 +590,7 @@ struct InspectorView: View {
             Toggle("Bounce", isOn: Binding(get: { model.document.bounce ?? true }, set: { model.document.bounce = $0 }))
                 .help("Diffuse light reflected by floor, walls and ceiling")
         }
-        TapeSection("Reflectance (assumed)", folds: true) {
+        TapeSection("Reflectance without a finish", folds: true, startsClosed: true) {
             NumberRow(title: "Walls", value: $model.document.room.wallAlbedo, range: 0...0.95, step: 0.05, reset: Room().wallAlbedo)
             NumberRow(title: "Floor", value: $model.document.room.floorAlbedo, range: 0...0.95, step: 0.05, reset: Room().floorAlbedo)
             NumberRow(title: "Ceiling", value: $model.document.room.ceilingAlbedo, range: 0...0.95, step: 0.05, reset: Room().ceilingAlbedo)

@@ -121,6 +121,7 @@ public enum SceneFile {
             }
         }
         s.room.sanitiseWalls()
+        s.room.sanitiseFinishes()
         if s.environment != nil { c(&s.environment!.rotationDeg, -360...360) }
         if let g = s.colour?.grade { s.colour?.grade = g.isIdentity ? nil : g.clamped() }
         if let d = s.colour?.display { s.colour?.display = DisplayPrimaries(stored: d) == .srgb ? nil : d }   // unknown or default: not stored

@@ -66,6 +66,34 @@ struct FixtureThumbnail: View {
     }
 }
 
+/// A finish as it looks on the wall: the texture in the colour and reflectance it is shown with.
+struct FinishSwatch: View {
+    let material: SurfaceMaterial
+
+    var body: some View {
+        LazyThumbnail(key: "finish " + material.id) { Self.image(material) }
+    }
+
+    @MainActor static func image(_ m: SurfaceMaterial) -> NSImage? {
+        let key = "finish " + m.id, w = Thumbnails.width, h = Thumbnails.height
+        if let hit = Thumbnails.cache.object(forKey: key as NSString) { return hit }
+        let c = Finish(m.id).colour, space = CGColorSpace(name: CGColorSpace.sRGB)!
+        guard let g = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue),
+              let data = g.data?.assumingMemoryBound(to: UInt8.self) else { return nil }
+        let options = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 512] as CFDictionary
+        let picture = m.picture.flatMap { CGImageSourceCreateWithURL($0 as CFURL, nil) }.flatMap { CGImageSourceCreateThumbnailAtIndex($0, 0, options) }
+        if let picture { g.draw(picture, in: CGRect(x: 0, y: (h - w) / 2, width: w, height: w)) } else { g.setFillColor(gray: 1, alpha: 1); g.fill(CGRect(x: 0, y: 0, width: w, height: h)) }
+        func linear(_ v: Double) -> Double { v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4) }
+        func encoded(_ v: Double) -> Double { v <= 0.0031308 ? v * 12.92 : 1.055 * pow(v, 1 / 2.4) - 0.055 }
+        for k in 0..<3 {
+            let gain = picture == nil ? c[k] : c[k] / m.mean[k]
+            let table = (0..<256).map { UInt8(min(255, encoded(linear(Double($0) / 255) * gain) * 255)) }
+            for i in stride(from: k, to: w * h * 4, by: 4) { data[i] = table[Int(data[i])] }
+        }
+        return g.makeImage().map { Thumbnails.store(NSImage(cgImage: $0, size: thumbnailSize), key) }
+    }
+}
+
 /// Grip and gear, drawn from the same meshes as the set.
 struct CatalogThumbnail: View {
     let key: String

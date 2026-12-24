@@ -166,4 +166,25 @@ import simd
         m.undo()
         #expect(m.document.room == before)
     }
+
+    @Test func finishesFromTheLibrary() async throws {
+        let r = try await rig(), m = r.model
+        let plain = m.document.room
+        let brick = try #require(m.material("finish:brick-red")), ray = Ray(origin: [0, 1.6, 0], direction: [0, 0, -1])
+        #expect(m.aimFinish(brick, ray, reach: 0.1) && m.live?.room != plain && m.document.room == plain)   // seen before it is dropped
+        m.dropFinish(brick, ray, reach: 0.1)
+        #expect(m.live == nil && m.selectedWall == 2 && m.document.room.finish(wall: 2, left: true) == Finish("brick-red") && m.document.room.finish(wall: 0, left: true) == nil)
+        m.add("finish:paint-sage")   // on the selected wall
+        #expect(m.document.room.finish(wall: 2, left: true) == Finish("paint-sage"))
+        m.undo()
+        m.undo()
+        #expect(m.document.room == plain)
+        m.selection = nil
+        m.add("finish:brick-painted")
+        m.add("finish:parquet")
+        #expect(m.document.room.wallFinish == Finish("brick-painted") && m.document.room.floorFinish == Finish("parquet") && m.selection == .room)
+        m.toggleLocked(.room)
+        m.add("finish:marble")
+        #expect(m.document.room.floorFinish == Finish("parquet"))
+    }
 }

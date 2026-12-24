@@ -18,7 +18,7 @@ public enum Radiosity {
     /// A parallelogram, or with `skew` (how much longer u is at the far end of v) a trapezoid. part: 0 floor, 1 + wall, -1 ceiling.
     struct Face {
         var origin, u, v, normal: SIMD3<Float>; var nu, nv: Int; var rho: Float; var colour: SIMD3<Float>?
-        var part = 0, skew = SIMD3<Float>.zero
+        var part = 0, skew = SIMD3<Float>.zero, finish: Finish?
     }
 
     /// h = max(0.30, sqrt(A_room / 1500)); A_room is the whole box, ceiling included.
@@ -31,9 +31,12 @@ public enum Radiosity {
         let w = Float(r.width), d = Float(r.depth), H = Float(r.height), h = patchSize(room: r)
         let x = w / 2, z = d / 2, wall = Float(r.wallAlbedo)
         func face(_ o: SIMD3<Float>, _ u: SIMD3<Float>, _ v: SIMD3<Float>, _ n: SIMD3<Float>, _ rho: Float, _ colour: SIMD3<Float>?,
-                  _ part: Int, _ skew: SIMD3<Float> = .zero) -> Face {
-            Face(origin: o, u: u, v: v, normal: n, nu: max(1, Int((max(simd_length(u), simd_length(u + skew)) / h).rounded())),
-                 nv: max(1, Int((simd_length(v) / h).rounded())), rho: rho, colour: colour, part: part, skew: skew)
+                  _ part: Int, _ skew: SIMD3<Float> = .zero, _ finish: Finish? = nil) -> Face {
+            var (rho, colour, finish) = (rho, colour, finish)
+            if part > 0, r.isCycPainted(part - 1) { finish = nil }
+            if let f = finish { let c = f.colour; (rho, colour) = (Float(Finish.luminance(c)), SIMD3<Float>(c)) }
+            return Face(origin: o, u: u, v: v, normal: n, nu: max(1, Int((max(simd_length(u), simd_length(u + skew)) / h).rounded())),
+                 nv: max(1, Int((simd_length(v) / h).rounded())), rho: rho, colour: colour, part: part, skew: skew, finish: finish)
         }
         func tint(_ c: [Double]?, _ albedo: Double) -> SIMD3<Float>? { r.tinted(c, albedo: albedo).map { SIMD3<Float>($0) } }
         let wallTint = tint(r.wallColor, r.wallAlbedo)
@@ -47,21 +50,21 @@ public enum Radiosity {
         }
         let floorTint = tint(r.floorColor, r.floorAlbedo)
         if r.outdoor == nil, r.walls != nil || !r.gaps.isEmpty {
-            return r.shellFaces { o, u, v, n, part, skew in
-                part == 0 ? face(o, u, v, n, Float(r.floorAlbedo), floorTint, 0, skew)
-                    : part < 0 ? face(o, u, v, n, Float(r.ceilingAlbedo), nil, part, skew)
-                    : face(o, u, v, n, side(part - 1), paint(part - 1), part, skew)
+            return r.shellFaces { o, u, v, n, part, skew, finish in
+                part == 0 ? face(o, u, v, n, Float(r.floorAlbedo), floorTint, 0, skew, finish)
+                    : part < 0 ? face(o, u, v, n, Float(r.ceilingAlbedo), nil, part, skew, finish)
+                    : face(o, u, v, n, side(part - 1), paint(part - 1), part, skew, finish)
             }
         }
         var out = [
-            face([-x, 0, -z], [w, 0, 0], [0, 0, d], [0, 1, 0], Float(r.floorAlbedo), floorTint, 0),
-            face([-x, 0, -z], [0, 0, d], [0, H, 0], [1, 0, 0], side(0), paint(0), 1),
-            face([x, 0, -z], [0, 0, d], [0, H, 0], [-1, 0, 0], side(1), paint(1), 2),
-            face([-x, 0, -z], [w, 0, 0], [0, H, 0], [0, 0, 1], side(2), paint(2), 3),
-            face([-x, 0, z], [w, 0, 0], [0, H, 0], [0, 0, -1], side(3), paint(3), 4),
+            face([-x, 0, -z], [w, 0, 0], [0, 0, d], [0, 1, 0], Float(r.floorAlbedo), floorTint, 0, .zero, r.floorFinish),
+            face([-x, 0, -z], [0, 0, d], [0, H, 0], [1, 0, 0], side(0), paint(0), 1, .zero, r.wallFinish),
+            face([x, 0, -z], [0, 0, d], [0, H, 0], [-1, 0, 0], side(1), paint(1), 2, .zero, r.wallFinish),
+            face([-x, 0, -z], [w, 0, 0], [0, H, 0], [0, 0, 1], side(2), paint(2), 3, .zero, r.wallFinish),
+            face([-x, 0, z], [w, 0, 0], [0, H, 0], [0, 0, -1], side(3), paint(3), 4, .zero, r.wallFinish),
         ]
         if r.outdoor != nil { return [out[0]] }   // ground only
-        if r.hasCeiling { out.append(face([-x, H, -z], [w, 0, 0], [0, 0, d], [0, -1, 0], Float(r.ceilingAlbedo), nil, -1)) }
+        if r.hasCeiling { out.append(face([-x, H, -z], [w, 0, 0], [0, 0, d], [0, -1, 0], Float(r.ceilingAlbedo), nil, -1, .zero, r.ceilingFinish)) }
         return out
     }
 

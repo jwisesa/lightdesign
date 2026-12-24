@@ -268,6 +268,40 @@ extension AppModel {
         guard let i = selectedWall, let s = document.room.freeSpot(kind, onWall: i) else { return NSSound.beep() }
         if editRoom({ $0.addOpening(kind, onWall: i, at: s) }) { select(opening: document.room.windows!.count - 1) }
     }
+
+    // MARK: Finishes from the library
+
+    func material(_ payload: String) -> SurfaceMaterial? {
+        payload.hasPrefix("finish:") ? catalog.materials.first { $0.id == payload.dropFirst(7) } : nil
+    }
+
+    /// Shows the finish on whatever is under the pointer; false when that is nothing.
+    func aimFinish(_ m: SurfaceMaterial, _ ray: Ray, reach: Double) -> Bool {
+        var next = document
+        guard !playing, let place = SetBuild.place(under: ray, document.room, reach: tool == .build ? reach : 0),
+              next.editRoom({ $0.setFinish(Finish(m.id), at: place) }) else { live = nil; return false }
+        if live?.room != next.room { live = next }
+        return true
+    }
+
+    func dropFinish(_ m: SurfaceMaterial, _ ray: Ray, reach: Double) {
+        live = nil
+        guard let place = SetBuild.place(under: ray, document.room, reach: tool == .build ? reach : 0) else { return NSSound.beep() }
+        setFinish(Finish(m.id), at: place)
+    }
+
+    /// Double-click and +: on the selected wall, else everywhere it is usually used.
+    func addFinish(_ m: SurfaceMaterial) {
+        if let i = selectedWall, m.use.contains("wall") { return setFinish(Finish(m.id), at: .wall(i, left: document.facing(wall: i))) }
+        setFinish(Finish(m.id), at: document.room.outdoor != nil || m.use.first == "floor" ? .floor(nil) : m.use.first == "ceiling" ? .ceiling : .allWalls)
+    }
+
+    /// One undo step; what was finished is then selected, so its colour is at hand.
+    func setFinish(_ f: Finish?, at place: Room.Place) {
+        let wall: UUID? = if case .wall(let i, _) = place { document.room.wallList[i].id } else { nil }
+        guard editRoom(orSay: place == .ceiling ? "There is no ceiling here. Turn it on in the room settings." : "The room or a wall is locked.", { $0.setFinish(f, at: place) }) else { return }
+        selection = wall.map { .wall($0) } ?? .room
+    }
 }
 
 extension [Double] {

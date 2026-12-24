@@ -143,7 +143,7 @@ enum Shaders {
         float3 n = normalize(in.normal);
         float facing = dot(n, normalize(f.eye.xyz - in.world));
         if (it.info.z > 1.5 && albedo.sample(surfaceSampler, in.uv).a < 0.5) discard_fragment();
-        if (it.info.z > 0.5) { if (facing < 0) n = -n; }
+        if (it.info.z > 0.5 && it.shade.w < 0.5) { if (facing < 0) n = -n; }
         else if (facing < -0.05) discard_fragment();
         return float4(n, max(abs((f.view * float4(in.world, 1)).z), 1e-3) * it.glow.w);
     }
@@ -547,6 +547,8 @@ enum Shaders {
         float3 albedo = it.color.rgb * in.tint;
         float3 smoothN = n;
         gradient2d slope(dfdx(in.uvC), dfdy(in.uvC));
+        // a room face, plain or with a texture, is not there from behind
+        if (cuts && it.shade.w > 0.5 && dot(n, v) < -0.05) discard_fragment();
         if (it.info.z > 0.5) {
             float4 t = albedoMap.sample(surfaceSampler, in.uv, slope);
             albedo *= t.rgb;

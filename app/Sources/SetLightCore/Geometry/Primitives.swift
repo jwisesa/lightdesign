@@ -15,7 +15,9 @@ extension Mesh {
             let base = UInt32(p.count)
             p += part.positions; n += part.normals; i += part.indices.map { $0 + base }
         }
-        return Mesh(positions: p, normals: n, indices: i, isLines: parts.first?.isLines ?? false)
+        var out = Mesh(positions: p, normals: n, indices: i, isLines: parts.first?.isLines ?? false)
+        out.uvs = parts.flatMap(\.uvs)
+        return out
     }
 
     func transformed(by m: simd_float4x4) -> Mesh {

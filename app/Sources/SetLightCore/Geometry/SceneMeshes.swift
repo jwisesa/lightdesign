@@ -21,19 +21,23 @@ public enum SceneMeshes {
         let paint = s.room.cycColor.flatMap { $0.count == 3 ? V3(Float($0[0]), Float($0[1]), Float($0[2])) : nil }
         func painted(_ wall: Int) -> V3? { s.room.cyc?.contains(wall) == true ? paint : nil }
         func tint(_ c: [Double]?, _ albedo: Double) -> V3? { s.room.tinted(c, albedo: albedo).map { V3(Float($0.x), Float($0.y), Float($0.z)) } }
-        let wallTint = tint(s.room.wallColor, s.room.wallAlbedo), floorTint = tint(s.room.floorColor, s.room.floorAlbedo)
+        let wallTint = tint(s.room.wallColor, s.room.wallAlbedo)
         let walls = !s.isHidden(.room) && s.room.invisible != true
-        var items = (walls ? roomSurfaces(s.room) : []).map { mesh, rho, part in
-            let colour = part == 0 ? floorTint : part > 0 ? painted(part - 1) ?? wallTint : nil
-            var it = item(mesh, .diffuse(albedo: colour ?? V3(repeating: rho)), both, shadow: false, bounce: true)
+        var items = (walls ? roomSurfaces(s.room) : []).map { surface in
+            var colour = surface.colour ?? V3(repeating: surface.rho)
+            let m = surface.finish.flatMap { f in c.materials.first { $0.id == f.material } }, maps = m?.maps
+            if maps != nil, let mean = m?.mean { colour /= V3(Float(mean[0]), Float(mean[1]), Float(mean[2])) }   // times the picture this is the finish's colour
+            var it = item(surface.mesh, .diffuse(albedo: colour), both, shadow: false, bounce: true)
             it.isShell = true
+            it.maps = maps
+            if let r = m?.roughness { it.surface = .gloss(roughness: Float(r)) }
             return it
         }
         for (sel, m) in s.cast where characters && !s.isHidden(sel) { items += characterItems(m, c) }
         if walls {
             // after the room faces and the character, which tests find by index
             items += (s.room.cyc ?? []).map {
-                item(coveMesh(s.room, wall: $0), .diffuse(albedo: painted($0) ?? wallTint ?? V3(repeating: Float(s.room.wallAlbedo))), both, shadow: false, bounce: true)
+                item(coveMesh(s.room, wall: $0), .diffuse(albedo: painted($0) ?? s.room.finish(wall: $0, left: true).map { V3($0.colour) } ?? wallTint ?? V3(repeating: Float(s.room.wallAlbedo))), both, shadow: false, bounce: true)
             }
             // door finish: reflectance ASSUMED
             items += s.room.doors.flatMap { w in
@@ -169,13 +173,18 @@ public enum SceneMeshes {
     static func roomParts(_ r: Room) -> [(Mesh, Float)] { roomSurfaces(r).map { ($0.mesh, $0.rho) } }
 
     /// The bounce's own faces, one mesh each for the floor (part 0), every wall (1 + its number) and the ceiling (-1).
-    static func roomSurfaces(_ r: Room) -> [(mesh: Mesh, rho: Float, part: Int)] {
-        let faces = Radiosity.faces(r)
-        var parts: [Int] = []
-        for f in faces where parts.last != f.part { parts.append(f.part) }   // they come sorted
-        return parts.map { part in
-            let mine = faces.filter { $0.part == part }
-            return (mine.count == 1 ? mesh(of: mine[0]) : .merged(mine.map(mesh)), mine[0].rho, part)
+    /// A part with several finishes has a mesh for each.
+    static func roomSurfaces(_ r: Room) -> [(mesh: Mesh, rho: Float, part: Int, colour: V3?, finish: Finish?)] {
+        struct Key: Hashable { var part: Int, finish: Finish? }
+        var keys: [Key] = [], groups: [Key: [Radiosity.Face]] = [:]
+        for f in Radiosity.faces(r) {
+            let k = Key(part: f.part, finish: f.finish)
+            if groups[k] == nil { keys.append(k) }
+            groups[k, default: []].append(f)
+        }
+        return keys.map { k in
+            let mine = groups[k]!
+            return (mine.count == 1 ? mesh(of: mine[0]) : .merged(mine.map(mesh)), mine[0].rho, k.part, mine[0].colour, k.finish)
         }
     }
 
@@ -193,7 +202,13 @@ public enum SceneMeshes {
                 idx += flip ? [a, c, b, a, d, c] : [a, b, c, a, c, d]
             }
         }
-        return Mesh(positions: pos, normals: [V3](repeating: f.normal, count: pos.count), indices: idx)
+        var out = Mesh(positions: pos, normals: [V3](repeating: f.normal, count: pos.count), indices: idx)
+        if let tile = f.finish.flatMap({ SurfaceMaterial.of($0.material)?.tileM }) {
+            // laid out from the set's origin and from the floor up, so it runs on from one face to the next
+            let along = simd_cross(V3(0, 1, 0), f.normal), k = 1 / Float(tile)
+            out.uvs = pos.map { abs(f.normal.y) > 0.5 ? SIMD2($0.x, $0.z) * k : SIMD2(simd_dot($0, along), -$0.y) * k }
+        }
+        return out
     }
 
     /// Floor grid at 1 m over the room footprint.

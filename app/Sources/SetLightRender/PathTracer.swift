@@ -110,7 +110,7 @@ public final class PathTracer {
 
         // people and textured props are rounded: their low-poly outlines read as CG in a still
         var items = (input.draws ?? renderer.upload(input.items)).flatMap { d in
-            guard d.item.maps != nil, !d.rounded, d.item.mesh.indices.count < 600_000 else { return [d] }
+            guard d.item.maps != nil, !d.item.isShell, !d.rounded, d.item.mesh.indices.count < 600_000 else { return [d] }
             return renderer.upload([Renderer.rounded(d.item)])
         }
         // nets are outlines in the raster; here they are surfaces

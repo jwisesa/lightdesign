@@ -482,3 +482,6 @@ each folder's SOURCE.json has URL, size and sha256. Poly Haven (https://polyhave
 red_brick_03, painted_brick, concrete_wall_008, decrepit_wallpaper, plywood, laminate_floor_02, herringbone_parquet,
 dark_wooden_planks, smooth_concrete_floor, terracotta_floor_tiles, floor_tiles_06, linoleum_brown, asphalt_02.
 ambientCG (https://docs.ambientcg.com/license/): Tiles107, Carpet016, OfficeCeiling001.
+`neutral.jpg` in painted_brick and smooth_concrete_floor is our own grey copy (tools_scripts/neutral_textures.swift). data/materials.json names the
+finishes: typical reflectances from the IESVE and Decrolux tables linked there, the rest ASSUMED; `mean` is computed from the pictures; every
+`tile_m` is ASSUMED (counted courses, boards and tiles), and so are the paint colours.

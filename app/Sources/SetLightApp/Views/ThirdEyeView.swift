@@ -607,6 +607,7 @@ private struct DropPreview {
     var name: String?
     var floor: SIMD3<Double>?
     var opening: OpeningKind?   // goes on a wall instead
+    var finish: SurfaceMaterial?   // covers a wall, floor or ceiling instead
 }
 
 /// A catalog row (payload: see `AppModel.drop`) or a model file dragged onto the third eye.
@@ -637,6 +638,7 @@ private struct FixtureDrop: DropDelegate {
         let preview = $preview, model = model
         item(info) {
             preview.wrappedValue.opening = AppModel.openingKind($0)
+            preview.wrappedValue.finish = model.material($0)
             preview.wrappedValue.name = model.dropName($0)
         }
     }
@@ -646,6 +648,10 @@ private struct FixtureDrop: DropDelegate {
             preview.floor = nil
             return DropProposal(operation: model.aimOpening(kind, ray(info.location), reach: reach, snap: snap) ? .move : .forbidden)
         }
+        if let m = preview.finish {
+            preview.floor = nil
+            return DropProposal(operation: model.aimFinish(m, ray(info.location), reach: reach) ? .move : .forbidden)
+        }
         preview.floor = floor(info.location)
         // A List only allows .move for drags inside the app; proposing .copy there refuses the drop.
         let isFile = !files(info).isEmpty
@@ -653,6 +659,7 @@ private struct FixtureDrop: DropDelegate {
     }
 
     func dropExited(info: DropInfo) {
+        if preview.finish != nil { model.live = nil }
         preview = DropPreview()
         (model.build.room, model.build.active) = (nil, ([], nil))
     }
@@ -672,7 +679,8 @@ private struct FixtureDrop: DropDelegate {
         }
         let ray = ray(info.location), at = floor(info.location), reach = reach, snap = snap
         item(info) {
-            if let kind = AppModel.openingKind($0) { model.dropOpening(kind, ray, reach: reach, snap: snap) } else if let at { model.drop($0, at: at) }
+            if let kind = AppModel.openingKind($0) { model.dropOpening(kind, ray, reach: reach, snap: snap) }
+            else if let m = model.material($0) { model.dropFinish(m, ray, reach: reach) } else if let at { model.drop($0, at: at) }
         }
         return true
     }

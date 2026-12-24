@@ -538,17 +538,21 @@ public final class Renderer {
     }
 
     private nonisolated static func load(_ url: URL, srgb: Bool, device: any MTLDevice) -> MTLTexture? {
-        try? MTKTextureLoader(device: device).newTexture(URL: url, options: [
+        let t = try? MTKTextureLoader(device: device).newTexture(URL: url, options: [
             .SRGB: srgb, .generateMipmaps: true, .origin: MTKTextureLoader.Origin.topLeft,
             .textureStorageMode: MTLStorageMode.private.rawValue, .textureUsage: MTLTextureUsage.shaderRead.rawValue,
         ])
+        guard let t, t.pixelFormat == .r8Unorm || t.pixelFormat == .r8Unorm_srgb else { return t }
+        // a grey picture has one channel, which would show red
+        return t.makeTextureView(pixelFormat: t.pixelFormat, textureType: t.textureType, levels: 0..<t.mipmapLevelCount, slices: 0..<1,
+                                 swizzle: MTLTextureSwizzleChannels(red: .red, green: .red, blue: .red, alpha: .one))
     }
 
     /// The map beside an albedo texture that says how it reflects, if tools_scripts/surface_maps.py has put one there.
     /// 1: Poly Haven's ARM (occlusion, roughness, metal), 2: Rocketbox's specular.
     private static func surfaceMap(_ albedo: URL) -> (url: URL, kind: Float)? {
         let name = albedo.lastPathComponent
-        for (from, to, kind) in [("_diff_1k", "_arm_1k", Float(1)), ("_color", "_specular", 2)] where name.contains(from) {
+        for (from, to, kind) in [("_diff_1k", "_arm_1k", Float(1)), ("_color", "_specular", 2), ("diffuse.jpg", "arm.jpg", 1), ("neutral.jpg", "arm.jpg", 1)] where name.contains(from) {
             let url = albedo.deletingLastPathComponent().appending(path: name.replacingOccurrences(of: from, with: to))
             if FileManager.default.fileExists(atPath: url.path) { return (url, kind) }
         }

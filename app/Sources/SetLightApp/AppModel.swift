@@ -23,7 +23,7 @@ enum PhotoSurface { case wall, floor }
 /// Working on the set, or choosing the camera, lens and recording settings.
 enum Page: String, CaseIterable { case set = "Set", camera = "Camera" }
 enum DockTab: String, CaseIterable { case library = "Library", lights = "Lights", scopes = "Scopes" }
-enum LibraryKind: String, CaseIterable { case fixtures = "Fixtures", modifiers = "Modifiers", grip = "Grip", people = "People", props = "Props", set = "Set" }
+enum LibraryKind: String, CaseIterable { case fixtures = "Fixtures", modifiers = "Modifiers", grip = "Grip", people = "People", props = "Props", set = "Set", finishes = "Finishes" }
 
 @MainActor @Observable
 final class AppModel {
@@ -631,13 +631,14 @@ final class AppModel {
 
     // MARK: Catalog drag and drop
 
-    /// Row payloads: a fixture id, or "mod:", "prop:", "char:" or "open:" and an id. Anything else is ignored.
+    /// Row payloads: a fixture id, or "mod:", "prop:", "char:", "open:" or "finish:" and an id. Anything else is ignored.
     func dropName(_ payload: String) -> String? {
         let (kind, id) = Self.split(payload)
         switch kind {
         case "mod": return catalog.modifier(id).flatMap { $0.isGrip ? $0.name : nil }
         case "prop": return catalog.propIds.contains(id) ? catalog.propName(id) : nil
         case "open": return Self.openingKind(payload)?.name
+        case "finish": return material(payload)?.name
         case "char": return id.isEmpty ? "Mannequin" : catalog.characters.first { $0.id == id }?.name
         default: return fixture(id)?.model
         }
@@ -650,7 +651,7 @@ final class AppModel {
         case "mod": if let m = catalog.modifier(id) { addGrip(m, at: floor) }
         case "prop": addProp(id, at: floor)
         case "char": addCharacter(id, at: floor)
-        case "open": break   // goes on a wall, not on the floor: `dropOpening`
+        case "open", "finish": break   // not things that stand on the floor: `dropOpening`, `dropFinish`
         default: if let f = fixture(id) { placeLight(f, at: floor) }
         }
     }
@@ -667,6 +668,7 @@ final class AppModel {
             addProp(id, at: SIMD3(p.x + 1.2 * cos(yaw), 0, p.z + 1.2 * sin(yaw)))
         case "char": addCharacter(id)
         case "open": if let kind = Self.openingKind(payload) { addOpening(kind) }
+        case "finish": if let m = material(payload) { addFinish(m) }
         default: if let f = fixture(id) { step { addLight(f) } }
         }
     }
@@ -693,7 +695,7 @@ final class AppModel {
     var selectedModifiers: [String] { (heldLight?.modifierIds ?? []) + (heldLight?.gelIds ?? []) }
 
     private static func split(_ payload: String) -> (String, String) {
-        for kind in ["mod", "prop", "char", "open"] where payload.hasPrefix(kind + ":") { return (kind, String(payload.dropFirst(kind.count + 1))) }
+        for kind in ["mod", "prop", "char", "open", "finish"] where payload.hasPrefix(kind + ":") { return (kind, String(payload.dropFirst(kind.count + 1))) }
         return ("", payload)
     }
 

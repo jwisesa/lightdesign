@@ -9,6 +9,7 @@ public struct Wall: Codable, Hashable, Sendable, Identifiable {
     public var heightM: Double?     // nil = the room's
     public var thicknessM: Double?  // nil = 0.10, ASSUMED
     public var wild: Bool?          // taken out for the shot: neither seen nor in the light's way, but still closes the floor
+    public var leftFinish, rightFinish: Finish?   // of each side looking from a to b; nil = the room's (Finishes.swift)
     public init(id: UUID = UUID(), a: [Double], b: [Double], heightM: Double? = nil, thicknessM: Double? = nil, wild: Bool? = nil) {
         (self.id, self.a, self.b, self.heightM, self.thicknessM, self.wild) = (id, a, b, heightM, thicknessM, wild)
     }
@@ -27,6 +28,7 @@ public struct Wall: Codable, Hashable, Sendable, Identifiable {
         func c(_ v: Double?, _ r: ClosedRange<Double>) -> Double? { v.flatMap { $0.isFinite ? min(max($0, r.lowerBound), r.upperBound) : nil } }
         var w = self
         (w.heightM, w.thicknessM) = (c(heightM, 0.3...20), c(thicknessM, 0.02...1))
+        (w.leftFinish, w.rightFinish) = (leftFinish?.sanitised, rightFinish?.sanitised)
         return w
     }
 }
@@ -48,7 +50,7 @@ struct RoomShell: Sendable {
         var isOuter: Bool { (areas.0 == nil) != (areas.1 == nil) }
     }
     /// Floor between two edges, z0 to z1.
-    struct Trapezoid: Sendable { var z0, z1, l0, l1, r0, r1: Double }
+    struct Trapezoid: Sendable { var z0, z1, l0, l1, r0, r1: Double; var area: Int? }
 
     var pieces: [Piece] = []
     /// Corner points of each closed area, along the wall lines. Empty when nothing closes: the floor is then the bounds.
@@ -164,7 +166,7 @@ struct RoomShell: Sendable {
             // ponytail: the floor of an open set runs under its walls; trimming needs the closed outline it lacks
             floor = [Trapezoid(z0: lo.y, z1: hi.y, l0: lo.x, l1: lo.x, r0: hi.x, r1: hi.x)]
         } else {
-            for k in areas.indices { floor += Self.slabs(edges.filter { $0.area == k }.map { ($0.a, $0.b) }) }
+            for k in areas.indices { floor += Self.slabs(edges.filter { $0.area == k }.map { ($0.a, $0.b) }).map { var t = $0; t.area = k; return t } }
         }
     }
 
@@ -209,6 +211,9 @@ struct RoomShell: Sendable {
             return (a.y > p.y) != (b.y > p.y) && p.x < a.x + (p.y - a.y) / (b.y - a.y) * (b.x - a.x) ? !inside : inside
         }
     }
+
+    /// The closed area this x, z is in.
+    func area(at p: SIMD2<Double>) -> Int? { areas.firstIndex { Self.contains($0, p) } }
 
     /// Cut at every corner's z, each strip is trapezoids between pairs of edges. Holes come out by themselves.
     private static func slabs(_ edges: [(SIMD2<Double>, SIMD2<Double>)]) -> [Trapezoid] {
@@ -367,42 +372,44 @@ public extension Room {
     }
 
     /// The surfaces of a room of drawn walls, or of a box with doorways, as `Radiosity.faces` has them for the box.
-    internal func shellFaces(_ face: (_ o: SIMD3<Float>, _ u: SIMD3<Float>, _ v: SIMD3<Float>, _ n: SIMD3<Float>, _ part: Int, _ skew: SIMD3<Float>) -> Radiosity.Face) -> [Radiosity.Face] {
+    internal func shellFaces(_ face: (_ o: SIMD3<Float>, _ u: SIMD3<Float>, _ v: SIMD3<Float>, _ n: SIMD3<Float>, _ part: Int, _ skew: SIMD3<Float>, _ finish: Finish?) -> Radiosity.Face) -> [Radiosity.Face] {
         let shell = shell, list = wallList, gaps = gaps
         func ground(_ y: Double, _ n: SIMD3<Float>, _ part: Int) -> [Radiosity.Face] {
             shell.floor.map { t in
-                face(up(SIMD2(t.l0, t.z0), y), up(SIMD2(t.r0 - t.l0, 0)), up(SIMD2(t.l1 - t.l0, t.z1 - t.z0)), n, part, up(SIMD2(t.r1 - t.l1 - t.r0 + t.l0, 0)))
+                face(up(SIMD2(t.l0, t.z0), y), up(SIMD2(t.r0 - t.l0, 0)), up(SIMD2(t.l1 - t.l0, t.z1 - t.z0)), n, part, up(SIMD2(t.r1 - t.l1 - t.r0 + t.l0, 0)),
+                     part == 0 ? finish(floorArea: t.area) : ceilingFinish)
             }
         }
         var sills: [Radiosity.Face] = [], sides: [[Radiosity.Face]] = Array(repeating: [], count: list.count)
         for p in shell.pieces where !p.wild {
             let w = list[p.wall], H = height(ofWall: p.wall), d = w.direction, n = left(d), holes = gaps.filter { $0.wall == p.wall }
-            func add(_ a: SIMD2<Double>, _ b: SIMD2<Double>, _ y: (Double, Double), _ n: SIMD2<Double>) {
-                sides[p.wall].append(face(up(a, y.0), up(b - a), SIMD3(0, Float(y.1 - y.0), 0), up(n), 1 + p.wall, .zero))
+            let edge = finish(wall: p.wall, left: !p.isOuter || p.areas.0 != nil)   // ends, tops and openings go with one side
+            func add(_ a: SIMD2<Double>, _ b: SIMD2<Double>, _ y: (Double, Double), _ n: SIMD2<Double>, _ finish: Finish?) {
+                sides[p.wall].append(face(up(a, y.0), up(b - a), SIMD3(0, Float(y.1 - y.0), 0), up(n), 1 + p.wall, .zero, finish))
             }
-            for (k, a, b, inward) in [(p.areas.0, p.left0, p.left1, n), (p.areas.1, p.right0, p.right1, -n)] where k != nil || !p.isOuter {
+            for (k, a, b, inward, left) in [(p.areas.0, p.left0, p.left1, n, true), (p.areas.1, p.right0, p.right1, -n, false)] where k != nil || !p.isOuter {
                 let s0 = simd_dot(a - w.middle, d), s1 = simd_dot(b - w.middle, d)
                 guard s1 - s0 > 1e-4 else { continue }
                 for r in Self.solid(s0, s1, H, holes) {
                     // the ends as they are, so a room of four walls has the numbers of the box
-                    add(r.s.0 == s0 ? a : a + d * (r.s.0 - s0), r.s.1 == s1 ? b : a + d * (r.s.1 - s0), r.y, inward)
+                    add(r.s.0 == s0 ? a : a + d * (r.s.0 - s0), r.s.1 == s1 ? b : a + d * (r.s.1 - s0), r.y, inward, finish(wall: p.wall, left: left))
                 }
             }
-            for c in p.caps { add(c.from, c.to, (0, H), c.normal) }
+            for c in p.caps { add(c.from, c.to, (0, H), c.normal, edge) }
             // the thickness of the wall round an opening
             let depth = -n * (p.offsets.0 + p.offsets.1)
             func at(_ s: Double) -> SIMD2<Double> { w.middle + d * s + n * p.offsets.0 }
             for h in holes {
                 let l = max(p.s0, h.centerM - h.widthM / 2), r = min(p.s1, h.centerM + h.widthM / 2), y = (max(0, h.sillM), min(H, h.sillM + h.heightM))
                 guard r - l > 1e-4, y.1 - y.0 > 1e-4 else { continue }
-                if l > p.s0 { add(at(l), at(l) + depth, y, d) }
-                if r < p.s1 { add(at(r), at(r) + depth, y, -d) }
+                if l > p.s0 { add(at(l), at(l) + depth, y, d, edge) }
+                if r < p.s1 { add(at(r), at(r) + depth, y, -d, edge) }
                 let across = up(d * (r - l))
-                if y.1 < H { sides[p.wall].append(face(up(at(l), y.1), across, up(depth), SIMD3(0, -1, 0), 1 + p.wall, .zero)) }
+                if y.1 < H { sides[p.wall].append(face(up(at(l), y.1), across, up(depth), SIMD3(0, -1, 0), 1 + p.wall, .zero, edge)) }
                 if y.0 > 0 {
-                    sides[p.wall].append(face(up(at(l), y.0), across, up(depth), SIMD3(0, 1, 0), 1 + p.wall, .zero))
+                    sides[p.wall].append(face(up(at(l), y.0), across, up(depth), SIMD3(0, 1, 0), 1 + p.wall, .zero, edge))
                 } else if !p.isOuter, !shell.areas.isEmpty {
-                    sills.append(face(up(at(l)), across, up(depth), SIMD3(0, 1, 0), 0, .zero))
+                    sills.append(face(up(at(l)), across, up(depth), SIMD3(0, 1, 0), 0, .zero, finish(floorArea: p.areas.0 ?? p.areas.1)))
                 }
             }
             // a partition seen from above
@@ -412,7 +419,7 @@ public extension Room {
                     let f = (r.s.0 - p.s0) / span, g = (r.s.1 - p.s0) / span
                     let a = p.left0 + (p.left1 - p.left0) * f, b = p.left0 + (p.left1 - p.left0) * g
                     let c = p.right0 + (p.right1 - p.right0) * f, e = p.right0 + (p.right1 - p.right0) * g
-                    sides[p.wall].append(face(up(a, H), up(b - a), up(c - a), SIMD3(0, 1, 0), 1 + p.wall, up(e - c - b + a)))
+                    sides[p.wall].append(face(up(a, H), up(b - a), up(c - a), SIMD3(0, 1, 0), 1 + p.wall, up(e - c - b + a), edge))
                 }
             }
         }

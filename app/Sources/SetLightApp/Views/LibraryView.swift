@@ -8,7 +8,7 @@ func matches(_ query: String, _ text: String) -> Bool {
 
 /// One tile of the library. `id` is also what a drag carries (see `AppModel.drop`).
 struct LibraryItem: Identifiable, Equatable {
-    enum Art: Equatable { case fixture(FixtureSpec), onLight(Modifier, FixtureSpec), gel(Color), grip(GripInstance), prop, person, opening(OpeningKind) }
+    enum Art: Equatable { case fixture(FixtureSpec), onLight(Modifier, FixtureSpec), gel(Color), grip(GripInstance), prop, person, opening(OpeningKind), finish(SurfaceMaterial) }
     var id: String
     var name: String
     var fact: String
@@ -83,6 +83,11 @@ struct LibraryQuery: Equatable {
             return OpeningKind.all.map { k in
                 LibraryItem(id: "open:\(k.id)", name: k.name, fact: "\(num(k.widthM)) × \(num(k.heightM)) m", type: k.door || k.passage ? "Doors" : "Windows", art: .opening(k),
                             help: "\(k.name) · sizes ASSUMED" + (k.sillM > 0 ? " · sill \(num(k.sillM)) m" : "") + (k.door ? " · closed: lets no light in" : k.passage ? " · an open hole through the wall" : ""))
+            }
+        case .finishes:
+            return (c.materials.filter { $0.folder != nil } + c.materials.filter { $0.folder == nil }).map { m in
+                LibraryItem(id: "finish:\(m.id)", name: m.name, fact: "Reflects \(num(m.reflectance * 100, 0))%", type: m.folder == nil ? "Paint" : m.use[0].capitalized + "s", art: .finish(m),
+                            text: m.use.joined(separator: " "), help: "\(m.name) · for \(m.use.joined(separator: ", ")) · typical reflectance \(num(m.reflectance)) (\(m.basis == "ASSUMED" ? "ASSUMED" : "published table"))")
             }
         case .props:
             let ids = Dictionary(grouping: (c.propIds + c.scans.map(\.id)).filter { !$0.hasPrefix(GearItem.prefix) }, by: c.propCategory)
@@ -162,7 +167,7 @@ struct LibraryView: View {
     var body: some View {
         VStack(spacing: 0) {
             controls
-            if model.library == .modifiers || model.library == .set { hint }
+            if [.modifiers, .set, .finishes].contains(model.library) { hint }
             tiles
         }
         .onChange(of: current, initial: true) { old, new in
@@ -214,10 +219,15 @@ struct LibraryView: View {
     }
 
     private var hint: some View {
-        Text(model.library == .set ? "Drag one onto a wall. With a wall selected, a double-click puts it in that wall. Draw walls with Build (B)." : model.selectedFixtureId.flatMap(model.fixture).map { "Fits the selected \($0.brand) \($0.model)" } ?? "Select a light first: these go on a light. Frames, flags and boards are under Grip.")
+        Text(model.library == .finishes ? finishHint : model.library == .set ? "Drag one onto a wall. With a wall selected, a double-click puts it in that wall. Draw walls with Build (B)." : model.selectedFixtureId.flatMap(model.fixture).map { "Fits the selected \($0.brand) \($0.model)" } ?? "Select a light first: these go on a light. Frames, flags and boards are under Grip.")
             .font(.callout).foregroundStyle(.secondary).lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 12).padding(.bottom, 6)
+    }
+
+    private var finishHint: String {
+        if let i = model.selectedWall { return "Drag onto a wall, floor or ceiling. A double-click covers the selected wall, \(model.panelDocument.name(of: .wall(model.panelDocument.room.wallList[i].id)))." }
+        return "Drag onto one wall, floor or ceiling. A double-click covers all walls, the whole floor or the ceiling."
     }
 
     private var tiles: some View {
@@ -343,6 +353,7 @@ private struct LibraryArt: View {
     var body: some View {
         switch item.art {
         case .opening(let k): OpeningArt(kind: k)
+        case .finish(let m): FinishSwatch(material: m)
         case .fixture(let f): FixtureThumbnail(fixture: f, model: model)
         case .gel(let color): RoundedRectangle(cornerRadius: 3).fill(color.gradient).frame(maxWidth: .infinity).frame(height: thumbnailSize.height)
         case .grip(let g): CatalogThumbnail(key: item.id, model: model) { SceneMeshes.build(grip: g, model.catalog) }

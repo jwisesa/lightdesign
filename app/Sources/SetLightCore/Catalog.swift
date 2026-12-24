@@ -336,6 +336,19 @@ public extension Catalog {
         if FileManager.default.fileExists(atPath: dataDir.appending(path: sceneFile).path) {
             catalog.scenes = readArray(ScenePreset.self, dataDir.appending(path: sceneFile), file: sceneFile, &catalog.issues)
         }
+        let materialFile = "materials.json"
+        if FileManager.default.fileExists(atPath: dataDir.appending(path: materialFile).path) {
+            catalog.materials = readArray(SurfaceMaterial.self, dataDir.appending(path: materialFile), file: materialFile, &catalog.issues).compactMap { m in
+                guard m.mean.count == 3, m.mean.allSatisfy({ $0 > 0 }), (0.01...1).contains(m.reflectance), m.tileM ?? 1 > 0.01 else {
+                    catalog.issues.append(CatalogIssue(file: materialFile, message: "\(m.id): mean, reflectance or tile size out of range"))
+                    return nil
+                }
+                var m = m
+                m.directory = m.folder.map { dataDir.appending(path: "textures/\($0)") }.flatMap { FileManager.default.fileExists(atPath: $0.path) ? $0 : nil }
+                return m
+            }
+            SurfaceMaterial.register(catalog.materials)
+        }
         let modifierFile = "modifiers.json"
         if FileManager.default.fileExists(atPath: dataDir.appending(path: modifierFile).path) {
             catalog.modifiers = readArray(Modifier.self, dataDir.appending(path: modifierFile), file: modifierFile, &catalog.issues)

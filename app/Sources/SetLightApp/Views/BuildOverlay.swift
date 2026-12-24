@@ -162,6 +162,17 @@ struct WallSections: View {
                 Toggle("Wild (taken out for the shot)", isOn: Binding(get: { w.wild == true }, set: { _ in model.toggleHidden(.wall(w.id)) }))
                     .help("Neither seen nor in the light's way; it stays on the plan as a dashed line")
             }
+            TapeSection("Finish") {
+                let seen = model.panelDocument.facing(wall: index)
+                if room.hasTwoSides(wall: index) {
+                    FinishRows(model: model, title: "Side facing you", place: .wall(index, left: seen))
+                    FinishRows(model: model, title: "Other side", place: .wall(index, left: !seen))
+                } else { FinishRows(model: model, title: "Finish", place: .wall(index, left: seen)) }
+                if room.isCycPainted(index) { Text("This wall is part of the cyc and shows the cyc's paint. Change that in the room settings.").foregroundStyle(Theme.assumed) }
+                let f = room.finish(wall: index, left: seen)
+                Button("Apply to All Walls") { model.setFinish(f, at: .allWalls) }.disabled(f == nil)
+            }
+            .disabled(locked)
             ForEach(room.openings(onWall: index), id: \.self) { k in opening(k, on: w).disabled(locked) }
             TapeSection("Add to this wall") {
                 ForEach(OpeningKind.all) { kind in
@@ -204,6 +215,61 @@ struct WallSections: View {
                       value: value(k, { $0.distances(of: $1).b }, { w, r, v in w.centerM -= v - r.distances(of: w).b }), unit: "m", range: 0...100, step: 0.1)
             Button("Remove \(w.title)", role: .destructive) { model.opening = nil; model.editRoom { $0.removeOpening(k); return true } }
         }
+    }
+}
+
+/// Choose a finish, and for a paint its colour.
+struct FinishRows: View {
+    let model: AppModel
+    let title: String
+    let place: Room.Place
+
+    var body: some View {
+        let room = model.document.room, f = room.finish(at: place), m = f.flatMap { f in model.catalog.materials.first { $0.id == f.material } }
+        let use = switch place { case .ceiling: "ceiling"; case .floor: "floor"; default: "wall" }
+        let all = model.catalog.materials.filter { $0.use.contains(use) }
+        LabeledContent(title) {
+            Menu {
+                Section("Paint") { ForEach(all.filter { $0.folder == nil }, content: choice) }
+                Section("Material") { ForEach(all.filter { $0.folder != nil }, content: choice) }
+                Divider()
+                Button("None (plain grey)") { model.setFinish(nil, at: place) }
+            } label: {
+                if let m { Label { Text(m.name) } icon: { icon(m) } } else { Text(f == nil ? "None" : "Unknown finish") }
+            }
+            .labelStyle(.titleAndIcon)
+            .accessibilityLabel("\(title) finish")
+        }
+        if let f {
+            if m?.paint == true {
+                ColorPicker("Colour", selection: Binding(get: { let c = f.colour; return Color(.sRGBLinear, red: c.x, green: c.y, blue: c.z) }, set: { set(f, $0) }), supportsOpacity: false)
+                    .help("How light the colour is sets how much light the surface gives back")
+            }
+            NumberRow(title: f.reflectance == nil ? "Reflectance (typical)" : "Reflectance", field: "\(title) reflectance", value: Binding(get: { f.reflectance ?? m?.reflectance ?? 0.5 }, set: { v in change { $0.reflectance = v == m?.reflectance ? nil : v } }),
+                      range: Finish.reflectances, step: 0.05, reset: m?.reflectance)
+                .help("How much of the light that falls on it comes back. " + (m.map { "\(num($0.reflectance)) is typical for \($0.name.lowercased()) (\($0.basis == "ASSUMED" ? "ASSUMED" : "published table")), not measured on your set" } ?? "This finish is not in the library"))
+        }
+    }
+
+    private func icon(_ m: SurfaceMaterial) -> Image {
+        guard let picture = FinishSwatch.image(m) else { return Image(systemName: "square") }
+        return Image(nsImage: NSImage(size: NSSize(width: 16, height: 16), flipped: false) { r in picture.draw(in: r, from: NSRect(x: 12, y: 0, width: 72, height: 72), operation: .copy, fraction: 1); return true })
+    }
+
+    private func choice(_ m: SurfaceMaterial) -> some View {
+        Button { model.setFinish(Finish(m.id), at: place) } label: { Label { Text(m.name) } icon: { icon(m) } }.labelStyle(.titleAndIcon)
+    }
+
+    private func change(_ edit: (inout Finish) -> Void) {
+        guard var f = model.document.room.finish(at: place) else { return }
+        edit(&f)
+        model.setRoom { $0.setFinish(f, at: place) }
+    }
+
+    private func set(_ f: Finish, _ colour: Color) {
+        let c = colour.resolve(in: EnvironmentValues())
+        let rgb = [c.linearRed, c.linearGreen, c.linearBlue].map { min(max(Double($0), 0.002), 1) }
+        change { ($0.tint, $0.reflectance) = (rgb, min(max(0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2], Finish.reflectances.lowerBound), Finish.reflectances.upperBound)) }
     }
 }
 

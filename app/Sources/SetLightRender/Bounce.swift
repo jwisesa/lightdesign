@@ -57,7 +57,7 @@ final class Bounce {
 
     /// What the form factors depend on: the room without its finishes, and of its openings only those cut through a wall.
     private static func shape(_ room: Room) -> Room {
-        var shape = room
+        var shape = room.bare
         (shape.floorAlbedo, shape.wallAlbedo, shape.ceilingAlbedo) = (0, 0, 0)
         let gaps = room.gaps
         (shape.windows, shape.skyLuminance, shape.cyc, shape.cycColor, shape.wallColor, shape.floorColor) = (gaps.isEmpty ? nil : gaps, nil, nil, nil, nil, nil)
