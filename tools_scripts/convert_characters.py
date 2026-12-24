@@ -14,7 +14,7 @@ Output per character, in <out>/<id>/:
       Metres, Y up, character faces +Z, feet on y = 0, centred on the pelvis (standing).
   skin.bin        skeleton and linear-blend weights for the vertices of standing.mesh, little-endian:
       4s "SKIN", u32 version=1, u32 headerBytes, u32 vertexCount, JSON header
-      {joints: [{parent, head}] (parents first, rest pose), roles: {name: joint}, poses: {pose: {root, q}}},
+      {joints: [{parent, head}] (parents first, rest pose), roles: {name: joint, see FACE_BONES}, poses: {pose: {root, q}}},
       f32 restPositions[3*v], f32 restNormals[3*v], u8 joints[4*v], f32 weights[4*v]
       A vertex in a pose is sum w * (q * (rest - head) + posedHead); q is the joint's world turn from rest.
   *.png           albedo (sRGB) and normal maps, at most 2048 px
@@ -54,6 +54,14 @@ ARMS_WALK = [("UpperArm", "Forearm", lambda s: (0.12 * s, 0.30 * s, -1)),
 ARMS_LEAN = [("UpperArm", "Forearm", lambda s: (0.14 * s, -0.45, -1)),
              ("Forearm", "Hand", lambda s: (-0.18 * s, -1, -0.25)),
              ("Hand", "Finger2", lambda s: (-0.15 * s, -1, -0.15))]
+
+
+# Role in skin.bin -> face bone, without the "Bip01 " prefix. Every Rocketbox head has them, the children's too.
+FACE_BONES = {"jaw": "MJaw", "lipTop": "MUpperLip", "lipBottom": "MBottomLip", "browMid": "MMiddleEyebrow",
+              **{role + s: s + bone for s in "LR" for role, bone in (
+                  ("eye", "Eye"), ("lidTop", "EyeBlinkTop"), ("lidBottom", "EyeBlinkBottom"), ("browIn", "InnerEyebrow"),
+                  ("browOut", "OuterEyebrow"), ("mouth", "MouthCorner"), ("mouthTop", "Upperlip"), ("mouthBottom", "MouthBottom"),
+                  ("fold", "Caninus"), ("cheek", "Cheek"))}}
 
 
 def right_arm(rest, upper, fore, hand):
@@ -276,6 +284,7 @@ def convert(src_root, out_root, cid):
     for s in "LR":
         for role, bone in (("thigh", "Thigh"), ("calf", "Calf"), ("foot", "Foot"), ("upperArm", "UpperArm"), ("forearm", "Forearm")):
             roles[role + s] = f"{prefix} {s} {bone}"
+    roles.update({role: f"{prefix} {bone}" for role, bone in FACE_BONES.items()})
     write_skin(os.path.join(out, "skin.bin"), arm, [obj], standing_src, states, roles)
 
     with open(os.path.join(out, "manifest.json"), "w") as f:

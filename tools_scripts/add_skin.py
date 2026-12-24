@@ -1,4 +1,5 @@
-"""Add skin.bin to the characters of data/characters that have none. Existing files are never written.
+"""Add skin.bin to the characters of data/characters that have none, or a Rocketbox one from before the face roles.
+No other file is written.
 
   BLENDER_USER_RESOURCES="$PWD/tools/blender_user" tools/Blender.app/Contents/MacOS/Blender -b --factory-startup \
       --disable-autoexec --offline-mode --python-exit-code 1 -P tools_scripts/add_skin.py -- \
@@ -8,8 +9,10 @@ Each character is baked again into <tmp> (no textures), its standing.mesh must c
 installed, and only then is skin.bin copied over.
 """
 import filecmp
+import json
 import os
 import shutil
+import struct
 import sys
 
 sys.dont_write_bytecode = True
@@ -24,8 +27,17 @@ for module in (convert_characters, make_people):
 make_people.darken = lambda *a: None
 
 
+def current(cid):
+    path = os.path.join(out, cid, "skin.bin")
+    if not os.path.exists(path):
+        return False
+    with open(path, "rb") as f:
+        roles = json.loads(f.read(struct.unpack("<4sIII", f.read(16))[2]))["roles"]
+    return cid.startswith(("MH_", "Custom_")) or "jaw" in roles
+
+
 def wanted(cid):
-    return (os.path.exists(os.path.join(out, cid, "standing.mesh")) and not os.path.exists(os.path.join(out, cid, "skin.bin"))
+    return (os.path.exists(os.path.join(out, cid, "standing.mesh")) and not current(cid)
             and (not args[4:] or cid in args[4:]))
 
 
