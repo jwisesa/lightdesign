@@ -76,8 +76,8 @@ public enum Expression {
         ("smile", "Smile", ["smile": 80, "blink": 9, "brows": 12]),
         ("sad", "Sad", ["smile": -70, "frown": -80, "blink": 16, "brows": -5]),
         ("angry", "Angry", ["frown": 100, "brows": -35, "blink": 11, "smile": -45]),
-        ("surprised", "Surprised", ["brows": 100, "blink": -80, "open": 55]),
-        ("scared", "Scared", ["brows": 60, "frown": -90, "blink": -90, "open": 22, "smile": -45]),
+        ("surprised", "Surprised", ["brows": 100, "blink": -80, "open": 62]),
+        ("scared", "Scared", ["brows": 60, "frown": -90, "blink": -90, "open": 35, "smile": -45]),
     ]
     /// The preset `face` equals, eyes aside; nil when the sliders were moved.
     public static func id(_ face: [String: Double]?) -> String? {

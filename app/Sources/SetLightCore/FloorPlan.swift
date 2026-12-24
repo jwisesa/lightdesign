@@ -290,7 +290,7 @@ public struct FloorPlan: Sendable {
         for (s, m) in doc.cast where !doc.isHidden(s) {
             let a = m.yawDeg * .pi / 180, o = at(m.position)
             // posed by hand: arms and legs from above, to scale
-            if let l = m.limbs(c) { for limb in l.legs + l.arms { page.append(line(limb.map { at(SIMD3<Double>($0)) }, 0.3, 2)) } }
+            if let l = m.limbs(c) { for limb in l.legs + l.arms { for (a, b) in zip(limb, limb.dropFirst()) { page.append(line([at(SIMD3<Double>(a)), at(SIMD3<Double>(b))], 0.3, 2)) } } }
             page.append(.circle(o, radius: 7, stroke: 0, fill: 1, width: 1.5))
             page.append(line([CGPoint(x: o.x + 7 * sin(a), y: o.y + 7 * cos(a)), CGPoint(x: o.x + 13 * sin(a), y: o.y + 13 * cos(a))], 0, 1.5))
         }

@@ -396,7 +396,7 @@ struct Skin: Sendable {
 
     // MARK: Expression
 
-    private static let jawOpen: Float = 0.30   // radians
+    private static let jawOpen: Float = 0.17   // radians; wider shows that these heads are black inside
 
     /// Moves the face joints. Distances are for an adult head and scale with it; all chosen by eye on renders.
     private func express(_ j: inout Joints, _ face: [String: Float]) {
