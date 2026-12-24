@@ -809,6 +809,13 @@ extension RenderTests {
         #expect(square.w == 1000 && square.h < 600 && square.y > 200)
     }
 
+    /// One scene, one picture: hair used to pick its mip from uvs that are undefined beside a triangle's edge.
+    @Test func repeatedRendersAreIdentical() throws {
+        let c = dataCatalog, s = try location("bedroom", c)
+        let first = try makeRenderer().renderLinear(s, c, view: .monitor, width: 960, height: 540)
+        for _ in 0..<6 { #expect(try makeRenderer().renderLinear(s, c, view: .monitor, width: 960, height: 540) == first) }
+    }
+
     @Test func firstFrameIsTheStaticFirstKey() throws {
         let (s, c) = animatedDefault()
         var still = s

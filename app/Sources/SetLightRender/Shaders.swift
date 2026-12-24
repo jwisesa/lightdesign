@@ -109,7 +109,9 @@ enum Shaders {
         return max(e, 0.0);
     }
     // centroid: a pixel an edge only touches is shaded where the triangle is, not where it would go on to
-    struct VOut { float4 position [[position]]; float3 world [[centroid_perspective]]; float3 normal [[centroid_perspective]]; float3 indirect; float2 uv [[centroid_perspective]]; float3 tint; };
+    struct VOut { float4 position [[position]]; float3 world [[centroid_perspective]]; float3 normal [[centroid_perspective]]; float3 indirect; float2 uv [[centroid_perspective]]; float3 tint;
+                  // the same at the pixel centre, for derivatives: a pixel of the quad the triangle misses has no centroid, and what it holds there changes from run to run
+                  float3 worldC; float2 uvC; };
     // Item.info: y 1 per-vertex bounce / 2 ambient cube, z 1 textured / 2 textured with opacity, w has normal map
     constexpr sampler surfaceSampler(filter::linear, mip_filter::linear, address::repeat, max_anisotropy(8));
 
@@ -119,10 +121,10 @@ enum Shaders {
                             const device float2* uvs [[buffer(6)]], const device float3* colors [[buffer(4)]]) {
         VOut o;
         o.tint = it.color.w > 1.5 ? colors[vid] : float3(1);
-        o.uv = it.info.z > 0.5 ? uvs[vid] : float2(0);
+        o.uv = o.uvC = it.info.z > 0.5 ? uvs[vid] : float2(0);
         o.indirect = it.info.y > 0.5 && it.info.y < 1.5 ? ind[vid] : float3(0);
         float4 w = it.model * float4(pos[vid], 1);
-        o.world = w.xyz;
+        o.world = o.worldC = w.xyz;
         o.normal = (it.normal * float4(nrm[vid], 0)).xyz;
         o.position = f.viewProj * w;
         return o;
@@ -544,8 +546,9 @@ enum Shaders {
         float3 v = normalize(f.eye.xyz - in.world);
         float3 albedo = it.color.rgb * in.tint;
         float3 smoothN = n;
+        gradient2d slope(dfdx(in.uvC), dfdy(in.uvC));
         if (it.info.z > 0.5) {
-            float4 t = albedoMap.sample(surfaceSampler, in.uv);
+            float4 t = albedoMap.sample(surfaceSampler, in.uv, slope);
             albedo *= t.rgb;
             if (cuts && it.info.z > 1.5) {
                 float dither = fract(52.9829189 * fract(dot(floor(in.position.xy), float2(0.06711056, 0.00583715))));
@@ -553,7 +556,7 @@ enum Shaders {
             }
             // two-sided: hair cards, and the inside of collars and cuffs
             if (dot(n, v) < (it.info.z > 1.5 ? 0.0 : -0.05)) { n = -n; smoothN = n; }
-            if (it.info.w > 0.5) n = mappedNormal(n, in.world, in.uv, normalMap.sample(surfaceSampler, in.uv).xyz * 2 - 1);
+            if (it.info.w > 0.5) n = mappedNormal(n, in.worldC, in.uvC, normalMap.sample(surfaceSampler, in.uv, slope).xyz * 2 - 1);
         } else if (cuts && dot(n, v) < -0.05) {
             // Winding-independent back-face removal, so walls between the eye and the set disappear.
             discard_fragment();
@@ -582,7 +585,7 @@ enum Shaders {
             float4 shade = it.shade;
             float visible = visibilityAt(in.position.xy, depth, open);
             if (it.glow.w > 0.5) {   // as the path tracer reads them
-                float4 s = surfaceMap.sample(surfaceSampler, in.uv);
+                float4 s = surfaceMap.sample(surfaceSampler, in.uv, slope);
                 if (it.glow.w < 1.5) {
                     shade.x = clamp(s.g, 0.12, 1.0);
                     shade.y = mix(0.04, dot(albedo, float3(0.2126, 0.7152, 0.0722)), s.b);
@@ -595,7 +598,7 @@ enum Shaders {
             ambient = openTo(visible, albedo);
             float2 at = floor(in.position.xy);
             float2 spin = float2(fract(52.9829189 * fract(dot(at, float2(0.06711056, 0.00583715)))) * 6.2831853, dot(at - 2 * floor(at / 2), float2(1, 2)));
-            float pixel = max(length(dfdx(in.world)), length(dfdy(in.world)));
+            float pixel = max(length(dfdx(in.worldC)), length(dfdy(in.worldC)));
             Lit sum = { float3(0), float3(0) };
             for (int i = 0; i < int(f.info.x); i++) {
                 float3 from = origin;
