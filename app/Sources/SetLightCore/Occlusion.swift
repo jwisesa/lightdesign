@@ -3,14 +3,15 @@ import simd
 
 /// What stands between a point and a light, for the meter. The quads are the shader's own (`netFactor` is the twin of `quads`),
 /// so meter and picture agree on flags, nets, frames, boards and barn doors.
-/// ponytail: people are spheres along head and body (ASSUMED radii); walls, props and stands do not block the meter.
+/// ponytail: people are spheres along head and body (ASSUMED radii); ceilings, props and stands do not block the meter.
 public struct Occluders: Sendable {
     public var quads: [[SIMD4<Float>]] = []
     public var people: [SIMD4<Float>] = []   // centre, radius
 
     public init(quads: [[SIMD4<Float>]] = [], people: [SIMD4<Float>] = []) { (self.quads, self.people) = (quads, people) }
-    public init(_ s: SceneDocument, _ c: Catalog) {
-        quads = (s.gripSurfaces(c) + s.leafSurfaces(c)).compactMap(\.net)
+    /// `lights`: what `Photometry.renderLights` gives, when the caller has it.
+    public init(_ s: SceneDocument, _ c: Catalog, lights: [RenderLight]? = nil) {
+        quads = (s.gripSurfaces(c) + s.leafSurfaces(c)).compactMap(\.net) + s.wallQuads(lights ?? Photometry.renderLights(s, c))
         people = s.cast.filter { !s.isHidden($0.0) }.flatMap { Self.spheres($0.1, c) }
     }
 
@@ -34,7 +35,8 @@ public struct Occluders: Sendable {
 
     /// Fraction of `l` that passes the quads on its way to `p`. Twin of `netFactor`.
     public func passed(_ p: SIMD3<Float>, _ l: RenderLight) -> Float {
-        var t: Float = 1
+        // 1.0001: pieces that cover a source between them add up to 1 less a rounding error, and dark must be dark
+        var t: Float = 1, walls = SIMD2<Float>.zero, group: Float = 0
         let axis = simd_normalize(l.direction), ray = l.directional ? -axis * simd_length(l.position - p) : l.position - p
         var (right, up) = l.sourceAxes
         let panel = l.kind == .panel && !l.directional, size = l.sourceSize
@@ -48,9 +50,11 @@ public struct Occluders: Sendable {
                 let e = xyz(axis), at = simd_dot(h, e), w = max(s * (abs(simd_dot(a, e)) + abs(simd_dot(b, e))), 0.002)
                 return min(max((min(at + w / 2, axis.w) - max(at - w / 2, -axis.w)) / w, 0), 1)
             }
-            t *= 1 - (1 - q[0].w) * cover(q[2]) * cover(q[3])
+            let held = (1 - q[0].w) * cover(q[2]) * cover(q[3])
+            if q[1].w != group { (t, walls, group) = (t * (1 - min(walls.max() * 1.0001, 1)), .zero, q[1].w) }
+            if group == 0 { t *= 1 - held } else { walls[rn > 0 ? 0 : 1] += held }
         }
-        return t
+        return t * (1 - min(walls.max() * 1.0001, 1))
     }
 }
 

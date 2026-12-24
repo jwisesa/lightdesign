@@ -2,7 +2,7 @@ import Accelerate
 import Foundation
 import simd
 
-/// Diffuse radiosity on the parametric box room (BOUNCE.md). No occlusion between room surfaces.
+/// Diffuse radiosity on the room (BOUNCE.md). Only drawn walls stand between its surfaces; a box has nothing in the way.
 public enum Radiosity {
     public struct Patch: Sendable {
         public var center, normal, du, dv: SIMD3<Float>   // du, dv: full cell edges
@@ -15,21 +15,25 @@ public enum Radiosity {
         }
     }
 
-    struct Face { var origin, u, v, normal: SIMD3<Float>; var nu, nv: Int; var rho: Float; var colour: SIMD3<Float>? }
+    /// A parallelogram, or with `skew` (how much longer u is at the far end of v) a trapezoid. part: 0 floor, 1 + wall, -1 ceiling.
+    struct Face {
+        var origin, u, v, normal: SIMD3<Float>; var nu, nv: Int; var rho: Float; var colour: SIMD3<Float>?
+        var part = 0, skew = SIMD3<Float>.zero
+    }
 
     /// h = max(0.30, sqrt(A_room / 1500)); A_room is the whole box, ceiling included.
     public static func patchSize(room r: Room) -> Float {
-        let area = 2 * (r.width * r.depth + r.width * r.height + r.depth * r.height)
-        return Float(max(0.30, (area / 1500).squareRoot()))
+        Float(max(0.30, (r.surfaceM2 / 1500).squareRoot()))
     }
 
-    /// Floor, -x, +x, -z, +z walls, then the ceiling if present.
+    /// Floor, the walls in order (-x, +x, -z, +z in a box), then the ceiling if present.
     static func faces(_ r: Room) -> [Face] {
         let w = Float(r.width), d = Float(r.depth), H = Float(r.height), h = patchSize(room: r)
         let x = w / 2, z = d / 2, wall = Float(r.wallAlbedo)
-        func face(_ o: SIMD3<Float>, _ u: SIMD3<Float>, _ v: SIMD3<Float>, _ n: SIMD3<Float>, _ rho: Float, _ colour: SIMD3<Float>?) -> Face {
-            Face(origin: o, u: u, v: v, normal: n, nu: max(1, Int((simd_length(u) / h).rounded())),
-                 nv: max(1, Int((simd_length(v) / h).rounded())), rho: rho, colour: colour)
+        func face(_ o: SIMD3<Float>, _ u: SIMD3<Float>, _ v: SIMD3<Float>, _ n: SIMD3<Float>, _ rho: Float, _ colour: SIMD3<Float>?,
+                  _ part: Int, _ skew: SIMD3<Float> = .zero) -> Face {
+            Face(origin: o, u: u, v: v, normal: n, nu: max(1, Int((max(simd_length(u), simd_length(u + skew)) / h).rounded())),
+                 nv: max(1, Int((simd_length(v) / h).rounded())), rho: rho, colour: colour, part: part, skew: skew)
         }
         func tint(_ c: [Double]?, _ albedo: Double) -> SIMD3<Float>? { r.tinted(c, albedo: albedo).map { SIMD3<Float>($0) } }
         let wallTint = tint(r.wallColor, r.wallAlbedo)
@@ -41,26 +45,37 @@ public enum Radiosity {
             guard let k = r.cycColor, k.count == 3, r.cyc?.contains(i) == true else { return wall }
             return Float(0.2126 * k[0] + 0.7152 * k[1] + 0.0722 * k[2])
         }
+        let floorTint = tint(r.floorColor, r.floorAlbedo)
+        if r.outdoor == nil, r.walls != nil || !r.gaps.isEmpty {
+            return r.shellFaces { o, u, v, n, part, skew in
+                part == 0 ? face(o, u, v, n, Float(r.floorAlbedo), floorTint, 0, skew)
+                    : part < 0 ? face(o, u, v, n, Float(r.ceilingAlbedo), nil, part, skew)
+                    : face(o, u, v, n, side(part - 1), paint(part - 1), part, skew)
+            }
+        }
         var out = [
-            face([-x, 0, -z], [w, 0, 0], [0, 0, d], [0, 1, 0], Float(r.floorAlbedo), tint(r.floorColor, r.floorAlbedo)),
-            face([-x, 0, -z], [0, 0, d], [0, H, 0], [1, 0, 0], side(0), paint(0)),
-            face([x, 0, -z], [0, 0, d], [0, H, 0], [-1, 0, 0], side(1), paint(1)),
-            face([-x, 0, -z], [w, 0, 0], [0, H, 0], [0, 0, 1], side(2), paint(2)),
-            face([-x, 0, z], [w, 0, 0], [0, H, 0], [0, 0, -1], side(3), paint(3)),
+            face([-x, 0, -z], [w, 0, 0], [0, 0, d], [0, 1, 0], Float(r.floorAlbedo), floorTint, 0),
+            face([-x, 0, -z], [0, 0, d], [0, H, 0], [1, 0, 0], side(0), paint(0), 1),
+            face([x, 0, -z], [0, 0, d], [0, H, 0], [-1, 0, 0], side(1), paint(1), 2),
+            face([-x, 0, -z], [w, 0, 0], [0, H, 0], [0, 0, 1], side(2), paint(2), 3),
+            face([-x, 0, z], [w, 0, 0], [0, H, 0], [0, 0, -1], side(3), paint(3), 4),
         ]
         if r.outdoor != nil { return [out[0]] }   // ground only
-        if r.hasCeiling { out.append(face([-x, H, -z], [w, 0, 0], [0, 0, d], [0, -1, 0], Float(r.ceilingAlbedo), nil)) }
+        if r.hasCeiling { out.append(face([-x, H, -z], [w, 0, 0], [0, 0, d], [0, -1, 0], Float(r.ceilingAlbedo), nil, -1)) }
         return out
     }
 
     public static func patches(room: Room) -> [Patch] {
-        faces(room).enumerated().flatMap { face, f -> [Patch] in
-            let du = f.u / Float(f.nu), dv = f.v / Float(f.nv)
+        let isOpen = room.isOpen
+        return faces(room).flatMap { f -> [Patch] in
+            let row = f.v / Float(f.nv)
             return (0..<f.nv).flatMap { j in
-                (0..<f.nu).map { i in
-                    let c = f.origin + du * (Float(i) + 0.5) + dv * (Float(j) + 0.5)
-                    // faces 1...4 are walls 0...3; light leaves through an open window
-                    let open = (1...4).contains(face) && room.isOpen(wall: face - 1, c)
+                let du = (f.u + f.skew * ((Float(j) + 0.5) / Float(f.nv))) / Float(f.nu)
+                return (0..<f.nu).map { i in
+                    let c = f.origin + du * (Float(i) + 0.5) + row * (Float(j) + 0.5)
+                    let dv = (f.v + f.skew * ((Float(i) + 0.5) / Float(f.nu))) / Float(f.nv)
+                    // light leaves through an open window
+                    let open = f.part > 0 && isOpen(f.part - 1, c)
                     return Patch(center: c, normal: f.normal, du: du, dv: dv, rho: open ? 0 : f.rho, colour: open ? nil : f.colour)
                 }
             }
@@ -71,7 +86,8 @@ public enum Radiosity {
 
     /// Dense row-major N×N: F[i*N+j] is the fraction of light leaving i that reaches j.
     /// Symmetrised (A_i F_ij = A_j F_ji); a closed room then has each row divided by its sum.
-    public static func formFactors(_ patches: [Patch], h: Float, closed: Bool) -> [Float] {
+    /// `blockers` stand between patches (see `Room.wallBlockers`).
+    public static func formFactors(_ patches: [Patch], h: Float, closed: Bool, blockers: [Blocker] = []) -> [Float] {
         let n = patches.count
         guard n > 0 else { return [] }
         func samples(_ s: Int) -> [SIMD3<Float>] {
@@ -110,6 +126,11 @@ public enum Radiosity {
                                 sum += cosines / r2 * 0.5 * (1 / max(r2, dAb / .pi) + 1 / max(r2, dAa / .pi))
                             }
                         }
+                    }
+                    if !blockers.isEmpty, sum > 0 {
+                        var seen: Float = 0
+                        for k in 0..<4 { seen += seenThrough(blockers, coarse[i * 4 + k] + a.normal * 1e-3, coarse[j * 4 + k] + b.normal * 1e-3) }
+                        sum *= seen / 4
                     }
                     let G = sum * dAa * dAb / .pi
                     out.p[i * n + j] = G / a.area
@@ -200,6 +221,13 @@ public enum Radiosity {
         }
     }
 
+    /// Callers start 1 mm off both surfaces, so neither meets a blocker it lies against.
+    private static func seenThrough(_ blockers: [Blocker], _ a: SIMD3<Float>, _ b: SIMD3<Float>) -> Float {
+        var t: Float = 1
+        for o in blockers { t *= o.through(a, b); if t == 0 { break } }
+        return t
+    }
+
     /// Indirect illuminance at a point. CPU twin of the `gatherIndirect` kernel.
     public static func gather(p: SIMD3<Float>, n: SIMD3<Float>, patches: [Patch], M: [SIMD3<Float>], blockers: [Blocker] = []) -> SIMD3<Float> {
         var sum = SIMD3<Float>.zero
@@ -224,7 +252,7 @@ public enum Radiosity {
                 for a in [Float(-0.25), 0.25] {
                     for b in [Float(-0.25), 0.25] {
                         let x = patch.center + patch.du * a + patch.dv * b
-                        seen += blockers.reduce(1) { $0 * $1.through(p, x) }
+                        seen += seenThrough(blockers, p + n * 1e-3, x + patch.normal * 1e-3)
                     }
                 }
                 k *= seen / 4

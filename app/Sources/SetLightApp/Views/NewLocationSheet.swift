@@ -89,8 +89,11 @@ struct NewLocationSheet: View {
         Form {
             TextField("Name", text: $name)
             Section("Size") {
-                NumberRow(title: "Width", value: $room.width, unit: "m", range: 1...50)
-                NumberRow(title: "Depth", value: $room.depth, unit: "m", range: 1...50)
+                Group {
+                    NumberRow(title: "Width", value: $room.width, unit: "m", range: 1...50)
+                    NumberRow(title: "Depth", value: $room.depth, unit: "m", range: 1...50)
+                }
+                .disabled(room.walls != nil)   // they follow the drawn walls
                 NumberRow(title: "Height", value: $room.height, unit: "m", range: 1...20)
             }
             Section("Finish (reflectance, estimated)") {
@@ -102,7 +105,11 @@ struct NewLocationSheet: View {
             ForEach(Array((room.windows ?? []).indices), id: \.self) { i in
                 Section(opening(i).wrappedValue.door == true ? "Door" : "Window") {
                     Picker("Wall", selection: opening(i).wall) {
-                        Text("Left").tag(0); Text("Right").tag(1); Text("Far").tag(2); Text("Near").tag(3)
+                        if let walls = room.walls {
+                            ForEach(walls.indices, id: \.self) { Text("Wall \($0 + 1)").tag($0) }
+                        } else {
+                            Text("Left").tag(0); Text("Right").tag(1); Text("Far").tag(2); Text("Near").tag(3)
+                        }
                     }
                     NumberRow(title: "From wall centre", value: opening(i).centerM, unit: "m", range: -25...25)
                     NumberRow(title: "Width", value: opening(i).widthM, unit: "m", range: 0.1...50)

@@ -310,8 +310,8 @@ public enum Picking {
 
     public static func bounds(_ s: Selection, _ doc: SceneDocument, _ c: Catalog) -> Bounds? {
         if s == .room {
-            let r = doc.room
-            return Bounds(min: SIMD3(-r.width / 2, 0, -r.depth / 2), max: SIMD3(r.width / 2, r.height, r.depth / 2))
+            let r = doc.room, b = r.bounds
+            return Bounds(min: SIMD3(b.min.x, 0, b.min.y), max: SIMD3(b.max.x, r.height, b.max.y))
         }
         let points = meshes(s, doc, c).flatMap(\.positions).map { SIMD3<Double>($0) }
         guard let first = points.first else { return nil }
@@ -382,7 +382,7 @@ public enum Gizmo {
         case .camera: doc.camera.position
         case .character, .person: doc.who(s)?.position
         case .light(let id): doc.lights.first { $0.id == id }?.position
-        case .room: .zero
+        case .room: SIMD3(doc.room.boundsCentre.x, 0, doc.room.boundsCentre.y)
         case .prop(let id): doc.prop(id)?.position
         case .grip(let id): doc.gripItem(id)?.position
         }
@@ -561,10 +561,10 @@ public enum Gizmo {
                 let next = min(max((prop.scale ?? 1) * factor, PropInstance.scaleRange.lowerBound), PropInstance.scaleRange.upperBound)
                 doc.updateProp(id) { $0.scale = next; $0.position = catalog.clamped($0, in: start.room) }
             } else if s == .room {
-                // The room is centred, so a wall dragged by delta changes width or depth by twice that.
-                if i == 0 { doc.room.width = scaled(start.room.width + 2 * delta, 1...50) }
+                // The room is centred, so a wall dragged by delta changes width or depth by twice that. Drawn walls are not a box to stretch.
+                if i == 0, start.room.walls == nil { doc.room.width = scaled(start.room.width + 2 * delta, 1...50) }
                 if i == 1 { doc.room.height = scaled(start.room.height + delta, 1...20) }
-                if i == 2 { doc.room.depth = scaled(start.room.depth + 2 * delta, 1...50) }
+                if i == 2, start.room.walls == nil { doc.room.depth = scaled(start.room.depth + 2 * delta, 1...50) }
             } else if let m = start.who(s) {
                 if m.characterId == nil {
                     doc.updateCharacter(s) { $0.heightM = scaled(m.heightM + delta, 0.5...2.5) }

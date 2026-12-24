@@ -186,6 +186,7 @@ public struct Room: Codable, Equatable, Sendable {
     public var daylight: Outdoor?       // a room's computed sun (`sunResolved`); never stored
     public var wallColor: [Double]?     // linear RGB tint picked from a photo; nil = grey. Bounce stays grey
     public var floorColor: [Double]?
+    public var walls: [Wall]?           // drawn walls, see Walls.swift; nil = the box above. `width` and `depth` are then their bounds
 
     public init(width: Double = 6.0, depth: Double = 5.0, height: Double = 3.0, hasCeiling: Bool = false, wallAlbedo: Double = 0.6, floorAlbedo: Double = 0.3, ceilingAlbedo: Double = 0.8) {
         self.width = width

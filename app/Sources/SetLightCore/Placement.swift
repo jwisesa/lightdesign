@@ -7,6 +7,7 @@ public enum Placement {
         let t = -ray.origin.y / ray.direction.y
         guard t > 0 else { return nil }
         let p = ray.origin + ray.direction * t
-        return SIMD3(min(max(p.x, -room.width / 2), room.width / 2), 0, min(max(p.z, -room.depth / 2), room.depth / 2))
+        let b = room.bounds
+        return SIMD3(min(max(p.x, b.min.x), b.max.x), 0, min(max(p.z, b.min.y), b.max.y))
     }
 }

@@ -74,10 +74,12 @@ public struct Outdoor: Codable, Equatable, Sendable {
     public func skyFill(_ n: SIMD3<Double>) -> Double { skyLux * (1 + n.y) / 2 }
 }
 
-/// An opening in a wall. wall: 0 -x, 1 +x, 2 -z, 3 +z. centerM: along the wall from its middle (+z or +x).
+/// An opening in a wall. wall: index into `Room.wallList`, in a plain room 0 -x, 1 +x, 2 -z, 3 +z.
+/// centerM: along the wall from its middle, toward its `b` end (+z or +x).
 public struct Window: Codable, Equatable, Sendable {
     public var wall: Int; public var centerM, sillM, widthM, heightM: Double
     public var door: Bool?   // a closed door: drawn on the wall, lets no light in
+    public var passage: Bool?   // an open doorway: cut through the wall
     public init(wall: Int, centerM: Double, sillM: Double, widthM: Double, heightM: Double) {
         (self.wall, self.centerM, self.sillM, self.widthM, self.heightM) = (wall, centerM, sillM, widthM, heightM)
     }
@@ -203,11 +205,12 @@ public extension Catalog {
         if p.backdrop != nil { return SIMD3(min(max(p.position.x, -100), 100), 0, min(max(p.position.z, -100), 100)) }
         let size = propSize(p), a = p.yawDeg * .pi / 180
         let x = (abs(cos(a)) * size.x + abs(sin(a)) * size.z) / 2, z = (abs(sin(a)) * size.x + abs(cos(a)) * size.z) / 2
-        let mx = max(0, room.width / 2 - x), mz = max(0, room.depth / 2 - z)
+        let half = room.boundsSize / 2, mid = room.boundsCentre
+        let mx = max(0, half.x - x), mz = max(0, half.y - z)
         // an imported set may be bigger than the room: that axis stays free, or it could not be moved
         let free = p.isImport
-        return SIMD3(free && x >= room.width / 2 ? p.position.x : min(max(p.position.x, -mx), mx), 0,
-                     free && z >= room.depth / 2 ? p.position.z : min(max(p.position.z, -mz), mz))
+        return SIMD3(free && x >= half.x ? p.position.x : min(max(p.position.x, mid.x - mx), mid.x + mx), 0,
+                     free && z >= half.y ? p.position.z : min(max(p.position.z, mid.y - mz), mid.y + mz))
     }
 }
 
@@ -253,11 +256,12 @@ public extension SceneDocument {
 
     private mutating func keepInside() {
         let margin = 0.2   // assumed clearance for a light head or the camera
-        let x = max(0, room.width / 2 - margin), z = max(0, room.depth / 2 - margin), top = max(0, room.height - margin)
+        let half = room.boundsSize / 2, mid = room.boundsCentre
+        let x = max(0, half.x - margin), z = max(0, half.y - margin), top = max(0, room.height - margin)
         // eye level of the mannequin proportion: near enough for characters, which need the catalog
         let who = subjectCharacter
         let face = who.position + SIMD3(0, who.heightM * (who.isSeated ? 0.72 : 0.935), 0)
-        func inside(_ p: SIMD3<Double>) -> SIMD3<Double> { SIMD3(min(max(p.x, -x), x), min(p.y, top), min(max(p.z, -z), z)) }
+        func inside(_ p: SIMD3<Double>) -> SIMD3<Double> { SIMD3(min(max(p.x, mid.x - x), mid.x + x), min(p.y, top), min(max(p.z, mid.y - z), mid.y + z)) }
         let c = inside(camera.position)
         if c != camera.position {
             let a = ViewMath.angles(from: c, to: face)
@@ -323,9 +327,16 @@ public extension SceneDocument {
 
 public extension Room {
     /// Windows that fit the numbering; others are ignored.
-    var panes: [Window] { openings.filter { $0.door != true } }
-    var doors: [Window] { openings.filter { $0.door == true } }
-    private var openings: [Window] { (windows ?? []).filter { (0...3).contains($0.wall) && $0.widthM > 0 && $0.heightM > 0 } }
+    var panes: [Window] { placed.filter { $0.door != true && !isGap($0) } }
+    var doors: [Window] { placed.filter { $0.door == true && $0.passage != true } }
+    /// Cut through the wall: open doorways, and windows from one room to another, which have no sky behind them.
+    var gaps: [Window] { placed.filter(isGap) }
+    private func isGap(_ w: Window) -> Bool { w.passage == true || (w.door != true && isInterior(w)) }
+    private var placed: [Window] {
+        guard let windows, !windows.isEmpty else { return [] }
+        let list = wallList
+        return windows.filter { list.indices.contains($0.wall) && list[$0.wall].wild != true && $0.widthM > 0 && $0.heightM > 0 }
+    }
 
     /// A picked tint (linear RGB) at the reflectance `albedo`: the slider sets how bright, the tint only the hue. nil = grey.
     func tinted(_ tint: [Double]?, albedo: Double) -> SIMD3<Double>? {
@@ -338,8 +349,10 @@ public extension Room {
     func fitted(_ w: Window) -> Window {
         var w = w
         func c(_ v: Double, _ lo: Double, _ hi: Double) -> Double { v.isFinite ? min(max(v, lo), hi) : lo }
-        w.wall = min(max(w.wall, 0), 3)
-        let length = w.wall < 2 ? depth : width
+        let list = wallList
+        guard !list.isEmpty else { return w }
+        w.wall = min(max(w.wall, 0), list.count - 1)
+        let length = list[w.wall].length, height = height(ofWall: w.wall)
         w.widthM = c(w.widthM, 0.1, length)
         w.heightM = c(w.heightM, 0.1, height)
         w.centerM = w.centerM.isFinite ? c(w.centerM, -(length - w.widthM) / 2, (length - w.widthM) / 2) : 0
@@ -349,17 +362,17 @@ public extension Room {
 
     /// World centre of a window and the wall's inward normal.
     func centre(of w: Window) -> (position: SIMD3<Double>, inward: SIMD3<Double>) {
-        let y = w.sillM + w.heightM / 2, side: Double = w.wall % 2 == 0 ? -1 : 1
-        return w.wall < 2 ? (SIMD3(side * width / 2, y, w.centerM), SIMD3(-side, 0, 0))
-                          : (SIMD3(w.centerM, y, side * depth / 2), SIMD3(0, 0, -side))
+        sides(of: w).first ?? (SIMD3(0, w.sillM + w.heightM / 2, 0), SIMD3(0, 0, 1))
     }
 
-    /// Is this point of wall `wall` inside a lit window?
-    func isOpen(wall: Int, _ p: SIMD3<Float>) -> Bool {
-        guard (skyLuminance ?? 0) > 0 else { return false }
-        return panes.contains {
-            $0.wall == wall && abs(Double(wall < 2 ? p.z : p.x) - $0.centerM) <= $0.widthM / 2
-                && Double(p.y) >= $0.sillM && Double(p.y) <= $0.sillM + $0.heightM
+    /// The windows light leaves through, as a test for a point of a wall. Made once for many points.
+    internal var isOpen: (_ wall: Int, _ p: SIMD3<Float>) -> Bool {
+        let lit = (skyLuminance ?? 0) > 0 ? panes : [], list = lit.isEmpty ? [] : wallList
+        return { wall, p in
+            lit.contains {
+                $0.wall == wall && abs(simd_dot(SIMD2(Double(p.x), Double(p.z)) - list[wall].middle, list[wall].direction) - $0.centerM) <= $0.widthM / 2
+                    && Double(p.y) >= $0.sillM && Double(p.y) <= $0.sillM + $0.heightM
+            }
         }
     }
 }

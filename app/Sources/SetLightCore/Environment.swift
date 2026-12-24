@@ -219,7 +219,7 @@ public extension SceneDocument {
         return o.skyFill(n)
     }
 
-    func isOutside(_ p: PropInstance) -> Bool { abs(p.position.x) > room.width / 2 || abs(p.position.z) > room.depth / 2 }
+    func isOutside(_ p: PropInstance) -> Bool { !room.contains(p.position) }
 
     /// Windows are see-through when there is something to see.
     var openWindows: Bool {
@@ -232,7 +232,7 @@ public extension SceneDocument {
         guard let image = BackdropImage.cached(path) else { return nil }
         var b = Backdrop()
         b.heightM = b.widthM / image.aspect
-        var p = PropInstance(asset: Backdrop.prefix + path, position: floor ?? SIMD3(0, 0, -room.depth / 2 + 0.1))
+        var p = PropInstance(asset: Backdrop.prefix + path, position: floor ?? SIMD3(room.boundsCentre.x, 0, room.bounds.min.y + 0.1))
         p.backdrop = b
         props = (props ?? []) + [p]
         return p.id
@@ -241,7 +241,8 @@ public extension SceneDocument {
     /// A translight 8 m outside the window's wall, 1.5 times what the window shows from the room centre.
     mutating func viewOutside(_ w: Window, image url: URL) -> UUID? {
         let at = room.centre(of: w)
-        let wall = abs(simd_dot(at.position, at.inward))   // room centre to wall
+        let mid = room.boundsCentre
+        let wall = abs(simd_dot(at.position - SIMD3(mid.x, 0, mid.y), at.inward))   // room centre to wall
         let beyond = at.position - at.inward * 8
         guard let id = addBackdrop(url, at: SIMD3(beyond.x, 0, beyond.z)),
               let image = BackdropImage.cached(url.standardizedFileURL.path) else { return nil }

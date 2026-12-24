@@ -23,11 +23,15 @@ public enum UserLocations {
         guard FileManager.default.fileExists(atPath: url.path) else { return [] }
         return try JSONDecoder().decode([LocationPreset].self, from: Data(contentsOf: url)).map {
             var scene = SceneDocument(camera: CameraRig(bodyId: "", sensorMode: "", lensId: ""))
-            scene.room = $0.room
-            SceneFile.clamp(&scene)
             var p = $0
+            // through the limits together: a dropped wall takes its openings along
+            scene.room = p.room
+            scene.room.windows = p.windows
+            SceneFile.clamp(&scene)
+            p.windows = scene.room.windows ?? []
+            scene.room.windows = $0.room.windows
             p.room = scene.room
-            p.windows = p.windows.prefix(32).map(p.room.fitted)
+            p.windows = p.windows.map(p.room.fitted)
             return p
         }
     }

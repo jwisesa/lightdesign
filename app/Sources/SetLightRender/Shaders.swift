@@ -6,7 +6,7 @@ enum Shaders {
     // iesR: xyz right, w atlas slice (-1 = no IES). iesU: xyz up, w 1 = axisymmetric. Frame: see IES.swift
     // pos.w: 1 = panel, 2 = sun (intensity is lux; params.y: 1 = through apertures only, params.z: their count). dir.w: cos(cut). params: half beam rad, panel w, panel h, shadow slice (-1 none). shadow: source size m, tan(half fov)
 
-    struct Net { float4 centre; float4 n; float4 u; float4 v; };   // centre.w: transmission; u, v: unit axes, w the half size. Count in Light.shadow.w
+    struct Net { float4 centre; float4 n; float4 u; float4 v; };   // centre.w: transmission; n.w: 0 a grip, else a wall's group; u, v: unit axes, w the half size. Count in Light.shadow.w
     constant bool hasNets [[function_constant(5)]];   // a second pipeline, so frames without nets pay nothing
     struct Aperture { float4 origin; float4 u; float4 v; };   // a rectangle on the room box that lets the sun in
     // 1 if the ray from p toward the sun leaves through an aperture. CPU twin: Room.sunlit
@@ -63,8 +63,11 @@ enum Shaders {
     // spot's opening) is projected from p onto the grip's plane and its overlap with the grip taken, so a flag half across a
     // softbox takes half of it. CPU twin: Occluders.passed
     // ponytail: grips multiply, so two flags side by side leak a little along the seam in a soft source's penumbra
+    // Walls (Room.wallQuads) come last, sorted by group. Pieces of one group crossed the same way lie side by side and add up,
+    // so no light gets through a corner or beside a door; those crossed going out and coming in again hide the same part, the larger counts.
     static float netFactor(constant Light& l, float3 p, constant Net* nets) {
-        float t = 1;
+        float t = 1, group = 0;
+        float2 walls = 0;
         if (!hasNets) return t;
         int count = int(l.shadow.w);
         float3 axis = l.dir.xyz, ray = l.pos.w > 1.5 ? -axis * length(l.pos.xyz - p) : l.pos.xyz - p;
@@ -81,9 +84,11 @@ enum Shaders {
             float2 at = float2(dot(h, u), dot(h, v)), half_ = float2(nets[i].u.w, nets[i].v.w);
             float2 w = max(s * float2(abs(dot(a, u)) + abs(dot(b, u)), abs(dot(a, v)) + abs(dot(b, v))), 0.002);
             float2 cover = saturate((min(at + w / 2, half_) - max(at - w / 2, -half_)) / w);
-            t *= 1 - (1 - nets[i].centre.w) * cover.x * cover.y;
+            float held = (1 - nets[i].centre.w) * cover.x * cover.y;
+            if (nets[i].n.w != group) { t *= 1 - min(max(walls.x, walls.y) * 1.0001, 1.0); walls = 0; group = nets[i].n.w; }
+            if (group == 0) t *= 1 - held; else walls[rn > 0 ? 0 : 1] += held;
         }
-        return t;
+        return t * (1 - min(max(walls.x, walls.y) * 1.0001, 1.0));
     }
 
     """
@@ -489,7 +494,8 @@ enum Shaders {
                 for (int s = 0; s < 4; s++) {
                     float3 x = q.center.xyz + q.du.xyz * ((s & 1) ? 0.25 : -0.25) + q.dv.xyz * ((s & 2) ? 0.25 : -0.25);
                     float v = 1;
-                    for (uint o = 0; o < blockerCount; o++) v *= through(blockers[o], p, x);
+                    // 1 mm off both surfaces, so neither meets a blocker it lies against
+                    for (uint o = 0; o < blockerCount && v > 0; o++) v *= through(blockers[o], p + n * 0.001, x + q.normal.xyz * 0.001);
                     seen += v;
                 }
                 k *= seen / 4;

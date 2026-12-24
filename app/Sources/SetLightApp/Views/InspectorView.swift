@@ -547,7 +547,7 @@ struct InspectorView: View {
                     ForEach(swatches, id: \.0) { Text($0.0).tag($0.1) }
                     if let k = model.document.room.cycColor, !swatches.contains(where: { $0.1 == k }) { Text("custom").tag(k) }
                 }
-                Text("Paint values other than 18% grey are ASSUMED: no measured data, check with a swatch. Colour spill from the cyc is not simulated. The cove is visual only: bounce treats the room as a box.")
+                Text("Paint values other than 18% grey are ASSUMED: no measured data, check with a swatch. Colour spill from the cyc is not simulated. The cove is visual only: bounce sees a square corner.")
                     .foregroundStyle(.secondary)
             }
         }
@@ -564,8 +564,11 @@ struct InspectorView: View {
         }
         TapeSection("Room") {
             Group {
-                NumberRow(title: "Width", value: $model.document.room.width, unit: "m", range: 1...50)
-                NumberRow(title: "Depth", value: $model.document.room.depth, unit: "m", range: 1...50)
+                Group {
+                    NumberRow(title: "Width", value: $model.document.room.width, unit: "m", range: 1...50)
+                    NumberRow(title: "Depth", value: $model.document.room.depth, unit: "m", range: 1...50)
+                }
+                .disabled(model.document.room.walls != nil)   // they follow the drawn walls
                 NumberRow(title: "Height", value: $model.document.room.height, unit: "m", range: 1...20)
             }
             .disabled(model.document.isLocked(.room))

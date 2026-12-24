@@ -55,6 +55,17 @@ final class Bounce {
 
     func disable() { converged = true }
 
+    /// What the form factors depend on: the room without its finishes, and of its openings only those cut through a wall.
+    private static func shape(_ room: Room) -> Room {
+        var shape = room
+        (shape.floorAlbedo, shape.wallAlbedo, shape.ceilingAlbedo) = (0, 0, 0)
+        let gaps = room.gaps
+        (shape.windows, shape.skyLuminance, shape.cyc, shape.cycColor, shape.wallColor, shape.floorColor) = (gaps.isEmpty ? nil : gaps, nil, nil, nil, nil, nil)
+        if shape.outdoor != nil { shape.outdoor = Outdoor() }   // ground-only geometry, whatever the sun does
+        shape.daylight = nil
+        return shape
+    }
+
     /// The frame's nets, set by the renderer before any pass.
     var nets: MTLBuffer?
     var ies: MTLTexture?   // atlas for the lights in `lights`, bound at 6
@@ -105,8 +116,7 @@ final class Bounce {
                 maps: MTLTexture, full: Bool, hold: Bool = false, skyFill: SkyFill? = nil, encodeShadows: (MTLCommandBuffer) -> Bool) -> Bool {
         // Hold the last solution while dragging, as long as it still lines up: same room shell, same vertices.
         let vertexCount = draws.reduce(0) { $0 + ($1.item.receivesBounce ? $1.item.mesh.positions.count : 0) }
-        if hold, let indirect, indirect.length == max(1, vertexCount) * 16,
-           key?.room.width == room.width, key?.room.depth == room.depth, key?.room.height == room.height {
+        if hold, let indirect, indirect.length == max(1, vertexCount) * 16, geometry?.room == Self.shape(room) {
             converged = true
             return false
         }
@@ -115,14 +125,10 @@ final class Bounce {
 
         var cold = M.isEmpty
         if dirty {
-            var shape = room
-            (shape.floorAlbedo, shape.wallAlbedo, shape.ceilingAlbedo) = (0, 0, 0)
-            (shape.windows, shape.skyLuminance, shape.cyc, shape.cycColor, shape.wallColor, shape.floorColor) = (nil, nil, nil, nil, nil, nil)
-            if shape.outdoor != nil { shape.outdoor = Outdoor() }   // ground-only geometry, whatever the sun does
-            shape.daylight = nil
+            let shape = Self.shape(room)
             let new = Radiosity.patches(room: room)
             if geometry?.room != shape {
-                geometry = (shape, Radiosity.formFactors(new, h: Radiosity.patchSize(room: room), closed: room.hasCeiling))
+                geometry = (shape, Radiosity.formFactors(new, h: Radiosity.patchSize(room: room), closed: room.isSealed, blockers: room.wallBlockers))
                 cold = true
             }
             patches = new

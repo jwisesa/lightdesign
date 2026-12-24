@@ -4,7 +4,7 @@ import Foundation
 public enum RigCheck {
     /// The head, taken as half its datasheet height either side of its centre, against the room's ceiling.
     public static func ceiling(_ room: Room, _ light: LightInstance, _ fixture: FixtureSpec?) -> String? {
-        guard room.hasCeiling else { return nil }
+        guard room.isRoofed else { return nil }
         let top = light.position.y + Double(FixtureShape.size(fixture).m.y) / 2
         guard top > room.height else { return nil }
         return String(format: "Head goes %.0f cm through the %.2f m ceiling. Lower it or use a shorter rig.", ((top - room.height) * 100).rounded(.up), room.height)

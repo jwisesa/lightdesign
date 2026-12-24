@@ -46,6 +46,7 @@ struct FrameInput {
     var bounceKey: BounceKey? = nil   // nil = recompute every frame
     var grips: [GripSurface] = []     // boards and frames re-emit the light that reaches them
     var leaves: [GripSurface] = []    // barn doors: they only hold light back
+    var walls: [[SIMD4<Float>]] = []  // walls between a light and the set, see Room.wallQuads. The path tracer meets the walls themselves
     var people: [SIMD4<Float>] = []   // for the meter, see Occluders
     var sky: SIMD3<Float> = .zero     // outdoor sky: lux on level ground, per channel
     var apertures: [SIMD4<Float>] = []   // origin, u, v per rectangle that lets the sun into a room
@@ -392,7 +393,7 @@ public final class Renderer {
             var f = f
             (f.openWindows, f.environment, f.skyFill) = (open, env, fill)
             f.haze = s.haze
-            (f.leaves, f.people) = (s.leafSurfaces(c), Occluders(s, c).people)
+            (f.leaves, f.walls, f.people) = (s.leafSurfaces(c), s.wallQuads(lights), Occluders(s, c, lights: []).people)
             if view == .monitor { f.colour = ColourFrame.make(s, c, lutLoaded: lut != nil); f.grade = GradeBake.make(s.colour?.grade); f.display = s.colour?.displayPrimaries }
             f.hazeAmbient = s.room.outdoor.map { ViewMath.f3(Haze.outdoorAmbient($0, floorAlbedo: s.room.floorAlbedo)) }
             return f
@@ -715,7 +716,7 @@ public final class Renderer {
         if now.count != casters.count || !zip(now, casters).allSatisfy({ $0.p === $1.p && $0.cut === $1.cut && $0.model == $1.model }) {
             (casters, drawnShadows) = (now, [:])
         }
-        let nets = (input.grips + input.leaves).compactMap(\.net)
+        let nets = (input.grips + input.leaves).compactMap(\.net) + input.walls
         occluders = Occluders(quads: nets, people: input.people)
         let packed = nets.isEmpty ? [SIMD4<Float>](repeating: .zero, count: 4) : nets.flatMap { $0 }   // the binding must exist
         guard let netBuffer = device.makeBuffer(bytes: packed, length: packed.count * 16) else { return }
@@ -745,7 +746,7 @@ public final class Renderer {
             case .inert: return nil
             }
             return Radiosity.Blocker(centre: g.centre, du: g.du, dv: g.dv, pass: Float(pass))
-        }
+        } + (input.room?.wallBlockers ?? [])
         var shadowed = false
         if let room = input.room {
             shadowed = bounce.update(room: room, key: input.bounceKey, draws: draws, lights: lightBuffer, lightCount: lightCount,

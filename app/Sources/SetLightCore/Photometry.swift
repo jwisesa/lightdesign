@@ -46,15 +46,15 @@ public enum Photometry {
 
     /// How far back the sun's shadow camera stands, and the ground radius its map covers.
     public static let sunStandOffM: Float = 40
-    public static func sunShadowRadius(_ r: Room) -> Float { Float(min(12, max(2, (r.width * r.width + r.depth * r.depth).squareRoot() / 2))) }
+    public static func sunShadowRadius(_ r: Room) -> Float { Float(min(12, max(2, simd_length(r.boundsSize) / 2))) }
 
     static func sunLights(_ s: SceneDocument) -> [RenderLight] {
         // indoors only a computed sun shines, and only through the apertures
         guard let o = s.room.outdoor ?? s.room.daylight, o.sunLux > 0 else { return [] }
         let gated = s.room.outdoor == nil && !s.isHidden(.room)
-        let c = Colorimetry.rgb(cctK: o.cctSun ?? Outdoor.sunCct), to = ViewMath.f3(o.toSun)
+        let c = Colorimetry.rgb(cctK: o.cctSun ?? Outdoor.sunCct), to = ViewMath.f3(o.toSun), mid = s.room.boundsCentre
         var sun = RenderLight(id: UUID(uuidString: "00000000-0000-0000-0001-000000000000")!, kind: .spot,
-                              position: SIMD3(0, 1, 0) + to * sunStandOffM, direction: -to, candela: Float(o.sunLux),
+                              position: SIMD3(Float(mid.x), 1, Float(mid.y)) + to * sunStandOffM, direction: -to, candela: Float(o.sunLux),
                               // beam only sizes the shadow camera
                               beamDeg: atan(sunShadowRadius(s.room) / sunStandOffM) * 180 / .pi / 1.5,
                               rgb: SIMD3(Float(c.x), Float(c.y), Float(c.z)), panelSizeM: gated ? SIMD2(1, Float(s.room.apertures.count)) : .zero, castsShadows: true)
@@ -350,8 +350,9 @@ public enum Photometry {
     /// Spot: Gaussian beam profile, zero beyond 1.5·beam. Panel: Lambertian cos falloff. The sun is not attenuated by haze
     /// before it reaches the set (ASSUMED).
     public static func illuminance(at point: SIMD3<Double>, normal: SIMD3<Double>, _ s: SceneDocument, _ c: Catalog, occluded: Bool = false) -> [(UUID, Double)] {
-        let n = simd_normalize(normal), o = occluded ? Occluders(s, c) : nil
-        return renderLights(s, c).map { l in
+        let lights = renderLights(s, c)
+        let n = simd_normalize(normal), o = occluded ? Occluders(s, c, lights: lights) : nil
+        return lights.map { l in
             if l.directional, l.panelSizeM.x > 0, !s.room.sunlit(point, toSun: -simd_normalize(SIMD3<Double>(l.direction))) { return (l.id, 0) }
             return (l.id, l.lux(at: point, normal: n, sigma: s.haze?.sigma ?? 0, behind: o))
         }

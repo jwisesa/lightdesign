@@ -131,7 +131,7 @@ public extension SceneDocument {
         room.width = min(max(size.x, 1), 50)
         room.depth = min(max(size.z, 1), 50)
         room.height = min(max(size.y + min(p.lift ?? 0, 0), 1), 20)
-        (room.windows, room.skyLuminance, room.cyc, room.outdoor, room.invisible) = (nil, nil, nil, nil, true)
+        (room.walls, room.windows, room.skyLuminance, room.cyc, room.outdoor, room.invisible) = (nil, nil, nil, nil, nil, true)
         updateProp(id) { $0.position = .zero; $0.locked = true }
     }
 }

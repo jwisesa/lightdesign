@@ -23,10 +23,9 @@ public enum SceneMeshes {
         func tint(_ c: [Double]?, _ albedo: Double) -> V3? { s.room.tinted(c, albedo: albedo).map { V3(Float($0.x), Float($0.y), Float($0.z)) } }
         let wallTint = tint(s.room.wallColor, s.room.wallAlbedo), floorTint = tint(s.room.floorColor, s.room.floorAlbedo)
         let walls = !s.isHidden(.room) && s.room.invisible != true
-        var items = (walls ? roomParts(s.room) : []).enumerated().map { i, part in
-            // faces: floor, then walls 0...3, then the ceiling
-            let colour = i == 0 ? floorTint : painted(i - 1) ?? (i <= 4 ? wallTint : nil)
-            var it = item(part.0, .diffuse(albedo: colour ?? V3(repeating: part.1)), both, shadow: false, bounce: true)
+        var items = (walls ? roomSurfaces(s.room) : []).map { mesh, rho, part in
+            let colour = part == 0 ? floorTint : part > 0 ? painted(part - 1) ?? wallTint : nil
+            var it = item(mesh, .diffuse(albedo: colour ?? V3(repeating: rho)), both, shadow: false, bounce: true)
             it.isShell = true
             return it
         }
@@ -37,7 +36,9 @@ public enum SceneMeshes {
                 item(coveMesh(s.room, wall: $0), .diffuse(albedo: painted($0) ?? wallTint ?? V3(repeating: Float(s.room.wallAlbedo))), both, shadow: false, bounce: true)
             }
             // door finish: reflectance ASSUMED
-            items += s.room.doors.map { item(windowMesh(s.room, $0), .diffuse(albedo: V3(repeating: 0.3)), both, shadow: false) }
+            items += s.room.doors.flatMap { w in
+                s.room.sides(of: w).map { item(windowMesh(s.room, w, $0), .diffuse(albedo: V3(repeating: 0.3)), both, shadow: false) }
+            }
             if let L = s.room.skyLuminance, L > 0, !s.openWindows {
                 let rgb = f3(Colorimetry.rgb(cctK: s.room.daylight?.cctSky ?? Photometry.skyCct))
                 items += s.room.panes.enumerated().map { n, w in
@@ -165,39 +166,52 @@ public enum SceneMeshes {
 
     /// Floor, walls and optional ceiling with normals facing into the room, paired with their albedo.
     /// Vertices sit on the radiosity patch grid, so bounce light varies across each face.
-    static func roomParts(_ r: Room) -> [(Mesh, Float)] {
-        Radiosity.faces(r).map { f in
-            var pos: [V3] = [], idx: [UInt32] = []
-            for j in 0...f.nv {
-                for i in 0...f.nu { pos.append(f.origin + f.u * (Float(i) / Float(f.nu)) + f.v * (Float(j) / Float(f.nv))) }
-            }
-            let flip = simd_dot(simd_cross(f.u, f.v), f.normal) < 0, row = UInt32(f.nu + 1)
-            for j in 0..<f.nv {
-                for i in 0..<f.nu {
-                    let a = UInt32(j) * row + UInt32(i), b = a + 1, c = a + row + 1, d = a + row
-                    idx += flip ? [a, c, b, a, d, c] : [a, b, c, a, c, d]
-                }
-            }
-            return (Mesh(positions: pos, normals: [V3](repeating: f.normal, count: pos.count), indices: idx), f.rho)
+    static func roomParts(_ r: Room) -> [(Mesh, Float)] { roomSurfaces(r).map { ($0.mesh, $0.rho) } }
+
+    /// The bounce's own faces, one mesh each for the floor (part 0), every wall (1 + its number) and the ceiling (-1).
+    static func roomSurfaces(_ r: Room) -> [(mesh: Mesh, rho: Float, part: Int)] {
+        let faces = Radiosity.faces(r)
+        var parts: [Int] = []
+        for f in faces where parts.last != f.part { parts.append(f.part) }   // they come sorted
+        return parts.map { part in
+            let mine = faces.filter { $0.part == part }
+            return (mine.count == 1 ? mesh(of: mine[0]) : .merged(mine.map(mesh)), mine[0].rho, part)
         }
+    }
+
+    private static func mesh(of f: Radiosity.Face) -> Mesh {
+        var pos: [V3] = [], idx: [UInt32] = []
+        for j in 0...f.nv {
+            let u = f.u + f.skew * (Float(j) / Float(f.nv))
+            for i in 0...f.nu { pos.append(f.origin + u * (Float(i) / Float(f.nu)) + f.v * (Float(j) / Float(f.nv))) }
+        }
+        // half the skew: a triangle has no u at one end
+        let flip = simd_dot(simd_cross(f.u + f.skew / 2, f.v), f.normal) < 0, row = UInt32(f.nu + 1)
+        for j in 0..<f.nv {
+            for i in 0..<f.nu {
+                let a = UInt32(j) * row + UInt32(i), b = a + 1, c = a + row + 1, d = a + row
+                idx += flip ? [a, c, b, a, d, c] : [a, b, c, a, c, d]
+            }
+        }
+        return Mesh(positions: pos, normals: [V3](repeating: f.normal, count: pos.count), indices: idx)
     }
 
     /// Floor grid at 1 m over the room footprint.
     static func floorGrid(_ r: Room) -> Mesh {
-        let w = Float(r.width) / 2, d = Float(r.depth) / 2, y: Float = 0.002
+        let b = r.bounds, lo = SIMD2<Float>(b.min), hi = SIMD2<Float>(b.max), y: Float = 0.002
         var segs: [(V3, V3)] = []
-        for x in stride(from: ceil(-w), through: w, by: 1) { segs.append((V3(x, y, -d), V3(x, y, d))) }
-        for z in stride(from: ceil(-d), through: d, by: 1) { segs.append((V3(-w, y, z), V3(w, y, z))) }
+        for x in stride(from: ceil(lo.x), through: hi.x, by: 1) { segs.append((V3(x, y, lo.y), V3(x, y, hi.y))) }
+        for z in stride(from: ceil(lo.y), through: hi.y, by: 1) { segs.append((V3(lo.x, y, z), V3(hi.x, y, z))) }
         return Prim.lines(segs)
     }
 
     // MARK: Window and cove
 
     /// A quad 5 mm inside its wall.
-    static func windowMesh(_ r: Room, _ w: Window) -> Mesh {
-        let at = r.centre(of: w), n = f3(at.inward)
+    static func windowMesh(_ r: Room, _ w: Window, _ side: (position: SIMD3<Double>, inward: SIMD3<Double>)? = nil) -> Mesh {
+        let at = side ?? r.centre(of: w), n = f3(at.inward)
         let p = f3(at.position) + n * 0.005
-        let u = (w.wall < 2 ? V3(0, 0, 1) : V3(1, 0, 0)) * Float(w.widthM / 2), v = V3(0, Float(w.heightM / 2), 0)
+        let u = f3(r.along(w.wall)) * Float(w.widthM / 2), v = V3(0, Float(w.heightM / 2), 0)
         let flip = simd_dot(simd_cross(u, v), n) < 0
         return Mesh(positions: [p - u - v, p + u - v, p + u + v, p - u + v], normals: [n, n, n, n],
                     indices: flip ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3])
@@ -206,10 +220,11 @@ public enum SceneMeshes {
     /// Casing round the opening, a sash in three above 1.3 m wide and a rail above 1.2 m high. Sizes ASSUMED.
     static func windowFrame(_ r: Room, _ w: Window) -> Mesh {
         let at = r.centre(of: w), n = f3(at.inward), p = f3(at.position)
-        let side: V3 = w.wall < 2 ? V3(0, 0, 1) : V3(1, 0, 0), W = Float(w.widthM), H = Float(w.heightM)
+        let W = Float(w.widthM), H = Float(w.heightM)
+        // the bars are symmetric, so either way along the wall will do
+        let side = simd_cross(V3(0, 1, 0), n), turn = Prim.affine(x: side, y: V3(0, 1, 0), z: n, origin: .zero)
         func bar(_ x: Float, _ y: Float, _ wide: Float, _ high: Float, _ deep: Float) -> Mesh {
-            Prim.box(size: V3(abs(side.x) * wide + abs(n.x) * deep, high, abs(side.z) * wide + abs(n.z) * deep))
-                .transformed(by: Prim.translation(p + side * x + V3(0, y, 0) + n * (deep / 2)))
+            Prim.box(size: V3(wide, high, deep)).transformed(by: Prim.translation(p + side * x + V3(0, y, 0) + n * (deep / 2)) * turn)
         }
         let rim = min(0.06, W / 6, H / 6), thin = rim * 0.6
         var bars = [bar(-W / 2, 0, rim, H + rim, 0.05), bar(W / 2, 0, rim, H + rim, 0.05),
@@ -221,34 +236,50 @@ public enum SceneMeshes {
 
     /// Quarter-round sweep from floor to wall, radius 0.6 m (assumed), mitred where two coves meet. Visual only.
     static func coveMesh(_ r: Room, wall: Int) -> Mesh {
-        guard (0...3).contains(wall) else { return Mesh(positions: [], normals: [], indices: []) }
-        let radius = Float(min(0.6, min(r.width, r.depth) / 2, r.height))
-        let alongZ = wall < 2, side: Float = wall % 2 == 0 ? -1 : 1
-        let half = Float(alongZ ? r.depth : r.width) / 2, reach = Float(alongZ ? r.width : r.depth) / 2
+        let size = r.boundsSize, H = r.wallList.indices.contains(wall) ? r.height(ofWall: wall) : r.height
+        let radius = Float(min(0.6, min(size.x, size.y) / 2, H))
+        /// Every wall face with floor before it: start and end, the way along it and into the room.
+        let faces = r.shell.pieces.filter { !$0.wild }.flatMap { p -> [(wall: Int, area: Int, a: SIMD2<Double>, b: SIMD2<Double>, d: SIMD2<Double>, n: SIMD2<Double>)] in
+            [(p.areas.0, p.left0, p.left1, 1.0), (p.areas.1, p.right0, p.right1, -1.0)].compactMap { k, a, b, s in
+                guard let k, simd_distance(a, b) > 1e-3 else { return nil }
+                let d = r.wallList[p.wall].direction
+                return (p.wall, k, a, b, d, SIMD2(-d.y, d.x) * s)
+            }
+        }
         let coves = Set(r.cyc ?? [])
-        let low = coves.contains(alongZ ? 2 : 0), high = coves.contains(alongZ ? 3 : 1)
-        let arcs = 8, spans = max(1, Int((half * 2 / 0.4).rounded()))
-        var pos: [V3] = [], nrm: [V3] = [], idx: [UInt32] = []
-        for i in 0...spans {
-            for k in 0...arcs {
-                let a = Float(k) / Float(arcs) * .pi / 2
-                let inset: Float = radius * (1 - sin(a)), y: Float = radius * (1 - cos(a))
-                let from = -half + (low ? inset : 0), to = half - (high ? inset : 0)
-                let t = from + (to - from) * Float(i) / Float(spans), d = side * (reach - inset)
-                let inward = -side * sin(a)
-                let n = alongZ ? V3(inward, cos(a), 0) : V3(0, cos(a), inward)
-                pos.append((alongZ ? V3(d, y, t) : V3(t, y, d)) + n * 0.002)   // clear of the floor and wall it covers
-                nrm.append(n)
+        /// How much sooner the sweep ends per metre it stands off the wall, where the next wall round has a cove too.
+        func mitre(_ f: (wall: Int, area: Int, a: SIMD2<Double>, b: SIMD2<Double>, d: SIMD2<Double>, n: SIMD2<Double>), _ corner: SIMD2<Double>, _ away: SIMD2<Double>) -> Float {
+            for g in faces where g.wall != f.wall && g.area == f.area && coves.contains(g.wall) {
+                guard let out = simd_distance(g.a, corner) < 1e-3 ? g.d : simd_distance(g.b, corner) < 1e-3 ? -g.d : nil else { continue }
+                let c = simd_dot(away, out)
+                return Float((max(1 + c, 0) / max(1 - c, 1e-3)).squareRoot() * (simd_dot(out, f.n) < 0 ? -1 : 1))
             }
+            return 0
         }
-        let row = UInt32(arcs + 1)
-        for i in 0..<spans {
-            for k in 0..<arcs {
-                let a = UInt32(i) * row + UInt32(k)
-                idx += [a, a + row, a + row + 1, a, a + row + 1, a + 1]
+        return .merged(faces.filter { $0.wall == wall }.map { f in
+            let long = Float(simd_distance(f.a, f.b)), low = mitre(f, f.a, f.d), high = mitre(f, f.b, -f.d)
+            let arcs = 8, spans = max(1, Int((long / 0.4).rounded()))
+            let foot = V3(Float(f.a.x), 0, Float(f.a.y)), d = V3(Float(f.d.x), 0, Float(f.d.y)), inward = V3(Float(f.n.x), 0, Float(f.n.y))
+            var pos: [V3] = [], nrm: [V3] = [], idx: [UInt32] = []
+            for i in 0...spans {
+                for k in 0...arcs {
+                    let a = Float(k) / Float(arcs) * .pi / 2
+                    let inset: Float = radius * (1 - sin(a)), y: Float = radius * (1 - cos(a))
+                    let from = low * inset, to = long - high * inset
+                    let n = inward * sin(a) + V3(0, cos(a), 0)
+                    pos.append(foot + d * (from + (to - from) * Float(i) / Float(spans)) + inward * inset + V3(0, y, 0) + n * 0.002)   // clear of the floor and wall it covers
+                    nrm.append(n)
+                }
             }
-        }
-        return Mesh(positions: pos, normals: nrm, indices: idx)
+            let row = UInt32(arcs + 1)
+            for i in 0..<spans {
+                for k in 0..<arcs {
+                    let a = UInt32(i) * row + UInt32(k)
+                    idx += [a, a + row, a + row + 1, a, a + row + 1, a + 1]
+                }
+            }
+            return Mesh(positions: pos, normals: nrm, indices: idx)
+        })
     }
 
     // MARK: Props

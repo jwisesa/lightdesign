@@ -108,17 +108,17 @@ public struct FloorPlan: Sendable {
         let beside = rows.count <= Self.rowsBesidePlan
         let tableTop = beside ? 595 - 34 - Self.rowHeight - Double(max(rows.count, 1)) * Self.lightRowHeight : 571
         let area = CGRect(x: 30, y: 52, width: 782, height: tableTop - 62)
-        let room = doc.room
+        let room = doc.room, span = room.boundsSize, centre = room.boundsCentre
         func perMetre(_ d: Int) -> Double { 1000 / Double(d) * 72 / 25.4 }
         scaleDenominator = [50, 100, 200].first {
-            room.width * perMetre($0) <= area.width - 80 && room.depth * perMetre($0) <= area.height - 40
+            span.x * perMetre($0) <= area.width - 80 && span.y * perMetre($0) <= area.height - 40
         } ?? 500
         let k = perMetre(scaleDenominator)
         pointsPerMetre = k
         let mid = CGPoint(x: area.midX, y: area.midY)
-        roomCentre = mid
-        func at(_ x: Double, _ z: Double) -> CGPoint { CGPoint(x: mid.x + x * k, y: mid.y + z * k) }
+        func at(_ x: Double, _ z: Double) -> CGPoint { CGPoint(x: mid.x + (x - centre.x) * k, y: mid.y + (z - centre.y) * k) }
         func at(_ p: SIMD3<Double>) -> CGPoint { at(p.x, p.z) }
+        roomCentre = at(0, 0)   // what x and z are measured from: a drawn set's middle can be elsewhere
         /// Corners of a w×d rectangle on the floor, turned by yaw.
         func box(_ p: SIMD3<Double>, _ w: Double, _ d: Double, _ yawDeg: Double, front: Double? = nil) -> [CGPoint] {
             let a = yawDeg * .pi / 180, fw = front ?? w
@@ -168,32 +168,48 @@ public struct FloorPlan: Sendable {
 
         var page: [PlanPrimitive] = []
         if !doc.isHidden(.room), room.outdoor == nil {   // open ground has no walls
-            let w = room.width / 2, d = room.depth / 2
-            page.append(shape([at(-w, -d), at(w, -d), at(w, d), at(-w, d)], width: 2.5))
+            let lo = room.bounds.min
+            /// An opening's middle on the wall's line, not on the face it is seen from.
+            func onLine(_ w: Window) -> SIMD3<Double> {
+                let wall = room.wallList[w.wall], p = wall.middle + wall.direction * w.centerM
+                return [p.x, 0, p.y]
+            }
+            if let walls = room.walls {
+                for w in walls {   // a wall taken out is a dashed line
+                    page.append(line([at(w.from.x, w.from.y), at(w.to.x, w.to.y)], w.wild == true ? 0.5 : 0, w.wild == true ? 0.75 : 2.5, dashed: w.wild == true))
+                }
+            } else {
+                let w = room.width / 2, d = room.depth / 2
+                page.append(shape([at(-w, -d), at(w, -d), at(w, d), at(-w, d)], width: 2.5))
+            }
             for win in room.panes {
-                let centre = room.centre(of: win), n = centre.inward
-                let along = win.wall < 2 ? SIMD3<Double>(0, 0, 1) : SIMD3<Double>(1, 0, 0)
-                let a = at(centre.position - along * (win.widthM / 2)), b = at(centre.position + along * (win.widthM / 2))
+                let centre = onLine(win), n = room.centre(of: win).inward
+                let along = room.along(win.wall)
+                let a = at(centre - along * (win.widthM / 2)), b = at(centre + along * (win.widthM / 2))
                 page.append(line([a, b], 1, 4))
                 for side in [-2.0, 2.0] {
                     page.append(line([CGPoint(x: a.x + n.x * side, y: a.y + n.z * side), CGPoint(x: b.x + n.x * side, y: b.y + n.z * side)], 0, 0.75))
                 }
             }
             for door in room.doors {   // a gap in the wall with the leaf as a thin line
-                let centre = room.centre(of: door), half = (door.wall < 2 ? SIMD3<Double>(0, 0, 1) : SIMD3<Double>(1, 0, 0)) * (door.widthM / 2)
-                let ends = [at(centre.position - half), at(centre.position + half)]
+                let centre = onLine(door), half = room.along(door.wall) * (door.widthM / 2)
+                let ends = [at(centre - half), at(centre + half)]
                 page.append(line(ends, 1, 4))
                 page.append(line(ends, 0, 0.75, dashed: true))
             }
-            for (text, p) in [(metres(room.width), CGPoint(x: mid.x, y: at(0, -d).y - 7)), (metres(room.depth), CGPoint(x: at(-w, 0).x - 20, y: mid.y))] {
+            for gap in room.gaps {   // an open doorway is only the gap
+                let p = onLine(gap), half = room.along(gap.wall) * (gap.widthM / 2)
+                page.append(line([at(p - half), at(p + half)], 1, 4))
+            }
+            for (text, p) in [(metres(span.x), CGPoint(x: mid.x, y: at(lo.x, lo.y).y - 7)), (metres(span.y), CGPoint(x: at(lo.x, lo.y).x - 20, y: mid.y))] {
                 let tw = Self.width(text, 8)
                 page.append(.text(text, at: CGPoint(x: p.x - tw / 2, y: p.y + 3), size: 8, grey: 0.35, bold: false))
                 taken.append(CGRect(x: p.x - tw / 2, y: p.y - 5, width: tw, height: 10))
             }
         }
-        // room-centre mark
-        page.append(line([CGPoint(x: mid.x - 4, y: mid.y), CGPoint(x: mid.x + 4, y: mid.y)], 0.6, 0.5))
-        page.append(line([CGPoint(x: mid.x, y: mid.y - 4), CGPoint(x: mid.x, y: mid.y + 4)], 0.6, 0.5))
+        // the mark x and z are measured from
+        page.append(line([CGPoint(x: roomCentre.x - 4, y: roomCentre.y), CGPoint(x: roomCentre.x + 4, y: roomCentre.y)], 0.6, 0.5))
+        page.append(line([CGPoint(x: roomCentre.x, y: roomCentre.y - 4), CGPoint(x: roomCentre.x, y: roomCentre.y + 4)], 0.6, 0.5))
 
         // power line, bottom right beside the scale bar; labels keep clear of it
         let power = Power.plan(doc, c), powerWidth = Self.width(power.titleLine, 7)
@@ -235,7 +251,10 @@ public struct FloorPlan: Sendable {
         for (_, rig) in cameras { block(at(rig.position), 9) }
         for (s, m) in doc.cast where !doc.isHidden(s) { block(at(m.position), 9) }
         if !doc.isHidden(.room), room.outdoor == nil {   // walls too, so no label breaks them
-            let w = room.width * k / 2, d = room.depth * k / 2
+            let w = span.x * k / 2, d = span.y * k / 2
+            for wall in room.walls ?? [] {
+                for s in stride(from: 0, through: wall.length, by: 0.1) { block(at(wall.from.x + wall.direction.x * s, wall.from.y + wall.direction.y * s), 2) }
+            }
             for y in [-d, d] { taken.append(CGRect(x: mid.x - w, y: mid.y + y - 2, width: 2 * w, height: 4)) }
             for x in [-w, w] { taken.append(CGRect(x: mid.x + x - 2, y: mid.y - d, width: 4, height: 2 * d)) }
         }
@@ -423,7 +442,7 @@ public struct FloorPlan: Sendable {
             return out
         }
         let notes = "ESTIMATED: lux per light at the subject's face, meter aimed at the light, no shadows or bounce; T-stop (± stops vs camera) at its ISO and shutter. "
-            + "x right, z down the page, from room centre; pan 0° = up the page, clockwise."
+            + "x right, z down the page, from \(doc.room.walls == nil ? "room centre" : "the cross"); pan 0° = up the page, clockwise."
         let footnote = PlanPrimitive.text(Self.fit(notes, 782, 6.5), at: CGPoint(x: 30, y: 581), size: 6.5, grey: 0.25, bold: false)
         if beside {
             pages = [page + lightTable(rows[...], top: tableTop) + [footnote]]

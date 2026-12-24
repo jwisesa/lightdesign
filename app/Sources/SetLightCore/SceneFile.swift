@@ -3,6 +3,8 @@ import simd
 
 public enum SceneFile {
     public static func encode(_ s: SceneDocument) -> Data {
+        var s = s
+        s.room.matchSize()
         let e = JSONEncoder()
         e.outputFormatting = [.prettyPrinted, .sortedKeys]
         return (try? e.encode(s)) ?? Data()   // only fails on non-finite numbers
@@ -118,6 +120,7 @@ public enum SceneFile {
                 return w
             }
         }
+        s.room.sanitiseWalls()
         if s.environment != nil { c(&s.environment!.rotationDeg, -360...360) }
         if let g = s.colour?.grade { s.colour?.grade = g.isIdentity ? nil : g.clamped() }
         if let d = s.colour?.display { s.colour?.display = DisplayPrimaries(stored: d) == .srgb ? nil : d }   // unknown or default: not stored

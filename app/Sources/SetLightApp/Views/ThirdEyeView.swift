@@ -217,7 +217,7 @@ struct ThirdEyeView: View {
         return Canvas { context, _ in
             guard let sun = s.sun else { return }
             let a = sun.northDeg * .pi / 180, north = SIMD3(sin(a), 0, cos(a)), side = SIMD3(cos(a), 0, -sin(a))
-            let tail = SIMD3(-s.room.width / 2 + 0.7, 0.01, s.room.depth / 2 - 0.7), tip = tail + north * 0.5
+            let tail = SIMD3(s.room.bounds.min.x + 0.7, 0.01, s.room.bounds.max.y - 0.7), tip = tail + north * 0.5
             var path = Path()
             for (from, to) in [(tail - north * 0.5, tip), (tip, tip - north * 0.18 + side * 0.12), (tip, tip - north * 0.18 - side * 0.12)] {
                 if let p = screen(from, size), let q = screen(to, size) { path.move(to: p); path.addLine(to: q) }

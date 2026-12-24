@@ -115,15 +115,30 @@ public enum Sun {
 }
 
 public extension Room {
-    /// Rectangles on the room box that let the sun in: the windows (8 at most) and an open top.
+    /// Rectangles round the room that let the sun in: the windows first (8 at most), open doorways, missing walls and an open top.
     var apertures: [(origin: SIMD3<Double>, u: SIMD3<Double>, v: SIMD3<Double>)] {
         var out = panes.prefix(8).map { w -> (origin: SIMD3<Double>, u: SIMD3<Double>, v: SIMD3<Double>) in
-            let along = w.wall < 2 ? SIMD3<Double>(0, 0, 1) : SIMD3<Double>(1, 0, 0)
-            let up = SIMD3<Double>(0, w.heightM, 0)
-            return (centre(of: w).position - along * (w.widthM / 2) - up / 2, along * w.widthM, up)
+            hole(w)
         }
-        if !hasCeiling { out.append((SIMD3(-width / 2, height, -depth / 2), SIMD3(width, 0, 0), SIMD3(0, 0, depth))) }
+        var top = height
+        if walls != nil || !gaps.isEmpty {
+            out += gaps.filter { !isInterior($0) }.map(hole)
+            let outer = shell.pieces.filter(\.isOuter)
+            if !isRoofed { top = outer.map { height(ofWall: $0.wall) }.max() ?? height }
+            for p in outer {   // a wall taken out, and the gap over a low one
+                let from = p.wild ? 0 : height(ofWall: p.wall), w = wallList[p.wall], d = w.direction
+                guard top - from > 1e-3 else { continue }
+                let a = w.middle + d * p.s0, u = d * (p.s1 - p.s0)
+                out.append((SIMD3(a.x, from, a.y), SIMD3(u.x, 0, u.y), SIMD3(0, top - from, 0)))
+            }
+        }
+        if !isRoofed { let b = bounds, s = b.max - b.min; out.append((SIMD3(b.min.x, top, b.min.y), SIMD3(s.x, 0, 0), SIMD3(0, 0, s.y))) }
         return out
+    }
+
+    private func hole(_ w: Window) -> (origin: SIMD3<Double>, u: SIMD3<Double>, v: SIMD3<Double>) {
+        let along = along(w.wall), up = SIMD3<Double>(0, w.heightM, 0)
+        return (centre(of: w).position - along * (w.widthM / 2) - up / 2, along * w.widthM, up)
     }
 
     /// Does the ray from `p` toward the sun leave the room through an aperture? CPU twin of `sunGate`.
