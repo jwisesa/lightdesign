@@ -7,13 +7,15 @@ public enum Radiosity {
     public struct Patch: Sendable {
         public var center, normal, du, dv: SIMD3<Float>   // du, dv: full cell edges
         public var area, rho: Float
-        public init(center: SIMD3<Float>, normal: SIMD3<Float>, du: SIMD3<Float>, dv: SIMD3<Float>, rho: Float) {
+        public var colour: SIMD3<Float>   // reflectance per channel; rho is its luminance
+        public init(center: SIMD3<Float>, normal: SIMD3<Float>, du: SIMD3<Float>, dv: SIMD3<Float>, rho: Float, colour: SIMD3<Float>? = nil) {
+            self.colour = colour ?? SIMD3(repeating: rho)
             (self.center, self.normal, self.du, self.dv, self.rho) = (center, normal, du, dv, rho)
             area = simd_length(simd_cross(du, dv))
         }
     }
 
-    struct Face { var origin, u, v, normal: SIMD3<Float>; var nu, nv: Int; var rho: Float }
+    struct Face { var origin, u, v, normal: SIMD3<Float>; var nu, nv: Int; var rho: Float; var colour: SIMD3<Float>? }
 
     /// h = max(0.30, sqrt(A_room / 1500)); A_room is the whole box, ceiling included.
     public static func patchSize(room r: Room) -> Float {
@@ -25,25 +27,29 @@ public enum Radiosity {
     static func faces(_ r: Room) -> [Face] {
         let w = Float(r.width), d = Float(r.depth), H = Float(r.height), h = patchSize(room: r)
         let x = w / 2, z = d / 2, wall = Float(r.wallAlbedo)
-        func face(_ o: SIMD3<Float>, _ u: SIMD3<Float>, _ v: SIMD3<Float>, _ n: SIMD3<Float>, _ rho: Float) -> Face {
+        func face(_ o: SIMD3<Float>, _ u: SIMD3<Float>, _ v: SIMD3<Float>, _ n: SIMD3<Float>, _ rho: Float, _ colour: SIMD3<Float>?) -> Face {
             Face(origin: o, u: u, v: v, normal: n, nu: max(1, Int((simd_length(u) / h).rounded())),
-                 nv: max(1, Int((simd_length(v) / h).rounded())), rho: rho)
+                 nv: max(1, Int((simd_length(v) / h).rounded())), rho: rho, colour: colour)
         }
-        // a coloured cyc wall bounces with its Rec.709 luminance: bounce is scalar per patch
-        // ponytail: no colour spill; make rho RGB in `solve` when spill matters
+        func tint(_ c: [Double]?, _ albedo: Double) -> SIMD3<Float>? { r.tinted(c, albedo: albedo).map { SIMD3<Float>($0) } }
+        let wallTint = tint(r.wallColor, r.wallAlbedo)
+        func paint(_ i: Int) -> SIMD3<Float>? {
+            guard let k = r.cycColor, k.count == 3, r.cyc?.contains(i) == true else { return wallTint }
+            return SIMD3(Float(k[0]), Float(k[1]), Float(k[2]))
+        }
         func side(_ i: Int) -> Float {
             guard let k = r.cycColor, k.count == 3, r.cyc?.contains(i) == true else { return wall }
             return Float(0.2126 * k[0] + 0.7152 * k[1] + 0.0722 * k[2])
         }
         var out = [
-            face([-x, 0, -z], [w, 0, 0], [0, 0, d], [0, 1, 0], Float(r.floorAlbedo)),
-            face([-x, 0, -z], [0, 0, d], [0, H, 0], [1, 0, 0], side(0)),
-            face([x, 0, -z], [0, 0, d], [0, H, 0], [-1, 0, 0], side(1)),
-            face([-x, 0, -z], [w, 0, 0], [0, H, 0], [0, 0, 1], side(2)),
-            face([-x, 0, z], [w, 0, 0], [0, H, 0], [0, 0, -1], side(3)),
+            face([-x, 0, -z], [w, 0, 0], [0, 0, d], [0, 1, 0], Float(r.floorAlbedo), tint(r.floorColor, r.floorAlbedo)),
+            face([-x, 0, -z], [0, 0, d], [0, H, 0], [1, 0, 0], side(0), paint(0)),
+            face([x, 0, -z], [0, 0, d], [0, H, 0], [-1, 0, 0], side(1), paint(1)),
+            face([-x, 0, -z], [w, 0, 0], [0, H, 0], [0, 0, 1], side(2), paint(2)),
+            face([-x, 0, z], [w, 0, 0], [0, H, 0], [0, 0, -1], side(3), paint(3)),
         ]
         if r.outdoor != nil { return [out[0]] }   // ground only
-        if r.hasCeiling { out.append(face([-x, H, -z], [w, 0, 0], [0, 0, d], [0, -1, 0], Float(r.ceilingAlbedo))) }
+        if r.hasCeiling { out.append(face([-x, H, -z], [w, 0, 0], [0, 0, d], [0, -1, 0], Float(r.ceilingAlbedo), nil)) }
         return out
     }
 
@@ -54,8 +60,8 @@ public enum Radiosity {
                 (0..<f.nu).map { i in
                     let c = f.origin + du * (Float(i) + 0.5) + dv * (Float(j) + 0.5)
                     // faces 1...4 are walls 0...3; light leaves through an open window
-                    return Patch(center: c, normal: f.normal, du: du, dv: dv,
-                                 rho: (1...4).contains(face) && room.isOpen(wall: face - 1, c) ? 0 : f.rho)
+                    let open = (1...4).contains(face) && room.isOpen(wall: face - 1, c)
+                    return Patch(center: c, normal: f.normal, du: du, dv: dv, rho: open ? 0 : f.rho, colour: open ? nil : f.colour)
                 }
             }
         }
@@ -134,6 +140,11 @@ public enum Radiosity {
     /// Jacobi: M = rho·(Ed + F·M). Stops when max|ΔM| < 1e-3·max(M) and Σ|ΔM| < 1e-3·ΣM. The second condition is
     /// needed for small bright sources: the first alone stops while 1.8% of the total flux is still missing.
     public static func solve(F: [Float], rho: [Float], Ed: [SIMD3<Float>], warm: [SIMD3<Float>]? = nil, maxIter: Int = 100) -> Solution {
+        solve(F: F, colour: rho.map { SIMD3(repeating: $0) }, Ed: Ed, warm: warm, maxIter: maxIter)
+    }
+
+    /// The same with a reflectance per channel: a red wall reddens what stands beside it.
+    public static func solve(F: [Float], colour rho: [SIMD3<Float>], Ed: [SIMD3<Float>], warm: [SIMD3<Float>]? = nil, maxIter: Int = 100) -> Solution {
         let n = rho.count
         precondition(F.count == n * n && Ed.count == n)
         var M = warm?.count == n ? warm! : (0..<n).map { rho[$0] * Ed[$0] }

@@ -463,6 +463,9 @@ public struct Mesh: Sendable {
     public var uvs: [SIMD2<Float>] = []   // textured meshes only; v = 0 at the image top
     public var colors: [SIMD3<Float>] = []   // linear vertex colours of imported scans; they multiply the albedo
 
+    /// After `smoothed()`: the last `between.count` vertices each lie between two earlier ones, and `coarse` draws the mesh without them.
+    public var between: [SIMD2<UInt32>] = [], coarse: [UInt32] = []
+
     public init(positions: [SIMD3<Float>], normals: [SIMD3<Float>], indices: [UInt32], isLines: Bool = false) {
         self.positions = positions
         self.normals = normals
@@ -488,6 +491,7 @@ public struct DrawItem {               // not Sendable: built and used on the ma
     public var isGizmo = false      // beam cone or frustum: the third eye can hide it
     public var isCameraRig = false  // behind the lens: only in the third eye, but it shadows and the path tracer has it
     public var isShell = false      // a room face: window openings are cut out of it
+    public var inward: SIMD3<Float>?   // fixed to a wall that is not drawn from outside: gone with it on that side (tested at cubeCentre)
     public var lightId: UUID?       // what this surface emits is already a light: the path tracer does not count it twice
     public var isHead = false       // fixture and modifier bodies: the path tracer's shadow rays pass
     public var grip: Modifier.GripEffect?   // a board, flag or frame face, for the path tracer

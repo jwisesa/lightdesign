@@ -26,7 +26,7 @@ final class Bounce {
     private static let perFrame = 8, total = 100
     private let device: MTLDevice
     private let queue: MTLCommandQueue
-    private let gather: MTLComputePipelineState
+    private let gather, gatherBetween: MTLComputePipelineState
     private let library: MTLLibrary
     private var directPipelines: [Int: MTLComputePipelineState] = [:]   // by nets (1) and haze (2), made on use
 
@@ -49,6 +49,7 @@ final class Bounce {
         }
         self.library = library
         gather = try pipeline("gatherIndirect")
+        gatherBetween = try pipeline("gatherBetween")
         directPipelines[0] = try device.makeComputePipelineState(function: Renderer.function(library, "patchDirect", nets: false))
     }
 
@@ -142,7 +143,7 @@ final class Bounce {
         }
 
         let budget = full || cold ? Self.total - iterations : min(Self.perFrame, Self.total - iterations)
-        let s = Radiosity.solve(F: F, rho: patches.map(\.rho), Ed: Ed, warm: cold ? nil : M, maxIter: budget)
+        let s = Radiosity.solve(F: F, colour: patches.map(\.colour), Ed: Ed, warm: cold ? nil : M, maxIter: budget)
         M = s.M
         iterations += s.iterations
         converged = s.converged || iterations >= Self.total
@@ -170,8 +171,16 @@ final class Bounce {
             // one SIMD group per vertex: whole groups, so no lane reads past the vertices
             let w = gather.threadExecutionWidth
             e.setComputePipelineState(gather)
-            e.dispatchThreads(MTLSize(width: d.item.mesh.positions.count * w, height: 1, depth: 1),
+            var own = UInt32(d.item.mesh.positions.count - d.item.mesh.between.count)
+            e.dispatchThreads(MTLSize(width: Int(own) * w, height: 1, depth: 1),
                               threadsPerThreadgroup: MTLSize(width: w, height: 1, depth: 1))
+            if let ends = d.between {
+                e.setBuffer(ends, offset: 0, index: 0)
+                e.setBytes(&own, length: 4, index: 2)
+                dispatch(e, gatherBetween, d.item.mesh.between.count)
+                e.setBuffer(patchBuffer, offset: 0, index: 0)
+                e.setBytes(&count, length: 4, index: 2)
+            }
             offset += d.item.mesh.positions.count
         }
         e.endEncoding()

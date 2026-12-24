@@ -171,6 +171,8 @@ public struct GripSupport: Equatable, Sendable {
 
 public extension GripInstance {
     static let armLength = 1.016
+    /// The arm from the frame's edge, through the stand's head at `top`, the spare length behind: never across the light.
+    func arm(_ top: SIMD3<Double>) -> (SIMD3<Double>, SIMD3<Double>) { (top - level * 0.1, top + level * (Self.armLength - 0.1)) }
 
     /// How far along the width axis the one C-stand holds this grip; nil on two stands or flat on the floor.
     var armOffset: Double? { position.y > 0.15 && max(size.x, size.y) <= 1.9 ? size.x / 2 + 0.1 : nil }

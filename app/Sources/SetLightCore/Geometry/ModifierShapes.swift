@@ -207,13 +207,18 @@ extension SceneMeshes {
                 .transformed(by: Prim.translation(V3(top.x, 0, top.z))))
             frame.append(Prim.sphere(center: top, radius: 0.04))
             if support.arm {
-                frame.append(Prim.cylinder(from: top, to: top - side * Float(GripInstance.armLength), radius: 0.008))
+                let arm = g.arm(support.top)
+                frame.append(Prim.cylinder(from: f3(arm.0), to: f3(arm.1), radius: 0.008))
             } else {   // clamp to the frame's side
                 let edge = p + side * (simd_dot(top - p, side) > 0 ? Float(s.x / 2) : -Float(s.x / 2))
                 frame.append(Prim.cylinder(from: top, to: edge, radius: 0.012))
             }
         }
-        if !frame.isEmpty { items.append(item(.merged(frame), 0.2)) }
+        if !frame.isEmpty {
+            var tubes = item(.merged(frame), 0.2)
+            tubes.castsShadow = true
+            items.append(tubes)
+        }
         return items
     }
 }

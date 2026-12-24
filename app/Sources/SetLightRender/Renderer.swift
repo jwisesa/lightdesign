@@ -20,6 +20,11 @@ struct LightUniforms { var shadowVP: simd_float4x4; var pos, dir, intensity, par
 struct Draw {
     var item: DrawItem; var p, n, i: MTLBuffer; var u: ItemUniforms
     var uv: MTLBuffer? = nil; var colors: MTLBuffer? = nil; var albedo: MTLTexture? = nil; var normalMap: MTLTexture? = nil
+    var surface: MTLTexture? = nil   // roughness and metal, or how much each texel shines; u.glow.w says which
+    var rounded = false              // its mesh is `smoothed`: shadows and occlusion draw the plain one inside it
+    var coarse: MTLBuffer? = nil, between: MTLBuffer? = nil
+    /// Indices for the passes that only need the shape.
+    var hull: (buffer: MTLBuffer, count: Int) { coarse.map { ($0, item.mesh.coarse.count) } ?? (i, item.mesh.indices.count) }
     var glow: (id: UUID, normal: SIMD3<Float>)? = nil   // a frame face: drawn with the luminance leaving it
 }
 
@@ -88,8 +93,9 @@ public final class Renderer {
         return lutGPU
     }
     private let device: MTLDevice
-    private let queue: MTLCommandQueue
-    private var scenePipelines: [Int: MTLRenderPipelineState] = [:]   // by nets (1), scenery (2) and haze (4), made on use
+    /// The app's views draw with it too: shadow maps outlive a frame, and Metal orders their use within one queue only.
+    public let queue: MTLCommandQueue
+    private var scenePipelines: [Int: MTLRenderPipelineState] = [:]   // by nets (1), scenery (2), haze (4) and cuts (8), made on use
     private let library: MTLLibrary
     private let sceneDescriptor: MTLRenderPipelineDescriptor
     private var textures: [URL: MTLTexture] = [:]   // trimmed to what is drawn after each static rebuild
@@ -103,6 +109,9 @@ public final class Renderer {
     private var envTexture: (id: UUID, texture: MTLTexture)?
     private let depthState: MTLDepthStencilState
     private let shadows: ShadowMaps
+    private let occlusion: AmbientOcclusion
+    private let tileResolve: MTLRenderPipelineState?   // nil: the plain resolve
+    private var surfaces: [URL: (texture: MTLTexture, kind: Float)?] = [:]   // by albedo; nil = the asset has none
     private var netCount = 0
     private let post: PostProcess
     private var targets: [String: (msaa: MTLTexture, resolve: MTLTexture, depth: MTLTexture, resolvedDepth: MTLTexture?)] = [:]   // per view, full and reduced
@@ -132,7 +141,8 @@ public final class Renderer {
     private var gripLight: (key: BounceKey, faces: [LitFace], emitters: [RenderLight])?
     private var litFaces: [LitFace] = []
     private var occluders = Occluders()
-    private var drawnShadows: [Float: simd_float4x4] = [:]   // slice -> matrix, this frame
+    private var drawnShadows: [Float: simd_float4x4] = [:]   // slice -> matrix, of the casters below
+    private var casters: [(p: MTLBuffer, cut: MTLTexture?, model: simd_float4x4)] = []
     private(set) var emitters: [RenderLight] = []        // boards and frames, from the last frame drawn
     private(set) var staticBuilds = 0, propBuilds = 0   // for tests
 
@@ -166,7 +176,7 @@ public final class Renderer {
         self.library = library
         sceneDescriptor = d.copy() as! MTLRenderPipelineDescriptor
         d.fragmentFunction = try Self.function(library, "sceneFragment", nets: false)
-        scenePipelines[0] = try device.makeRenderPipelineState(descriptor: d)
+        scenePipelines[8] = try device.makeRenderPipelineState(descriptor: d)
         let ds = MTLDepthStencilDescriptor()
         ds.depthCompareFunction = .lessEqual
         ds.isDepthWriteEnabled = true
@@ -179,11 +189,22 @@ public final class Renderer {
         guard let backDepth = device.makeDepthStencilState(descriptor: ds) else { throw RendererError.allocation }
         self.backDepth = backDepth
         shadows = try ShadowMaps(device: device, library: library)
+        occlusion = try AmbientOcclusion(device: device, library: library, depthState: depthState)
+        let tile = MTLTileRenderPipelineDescriptor()
+        tile.rasterSampleCount = Self.samples
+        tile.colorAttachments[0].pixelFormat = .rgba16Float
+        tile.threadgroupSizeMatchesTileSize = true
+        if device.supportsFamily(.apple4), let f = library.makeFunction(name: "resolveTile") {
+            tile.tileFunction = f
+            tileResolve = try device.makeRenderPipelineState(tileDescriptor: tile, options: [], reflection: nil)
+        } else {
+            tileResolve = nil
+        }
         post = PostProcess(device: device, library: library)
         bounce = try Bounce(device: device, queue: queue, library: library)
     }
 
-    static func function(_ library: MTLLibrary, _ name: String, nets: Bool, scenery: Bool = false, haze: Bool = false) throws -> any MTLFunction {
+    static func function(_ library: MTLLibrary, _ name: String, nets: Bool, scenery: Bool = false, haze: Bool = false, cuts: Bool = true) throws -> any MTLFunction {
         let v = MTLFunctionConstantValues()
         var on = nets
         v.setConstantValue(&on, type: .bool, index: 5)
@@ -191,13 +212,15 @@ public final class Renderer {
         v.setConstantValue(&more, type: .bool, index: 6)
         var air = haze
         v.setConstantValue(&air, type: .bool, index: 7)
+        var holes = cuts
+        v.setConstantValue(&holes, type: .bool, index: 8)
         return try library.makeFunction(name: name, constantValues: v)
     }
 
-    private func scenePipeline(nets: Bool, scenery: Bool, haze: Bool) -> MTLRenderPipelineState? {
-        let key = (nets ? 1 : 0) + (scenery ? 2 : 0) + (haze ? 4 : 0)
+    private func scenePipeline(nets: Bool, scenery: Bool, haze: Bool, cuts: Bool) -> MTLRenderPipelineState? {
+        let key = (nets ? 1 : 0) + (scenery ? 2 : 0) + (haze ? 4 : 0) + (cuts ? 8 : 0)
         if let p = scenePipelines[key] { return p }
-        sceneDescriptor.fragmentFunction = try? Self.function(library, "sceneFragment", nets: nets, scenery: scenery, haze: haze)
+        sceneDescriptor.fragmentFunction = try? Self.function(library, "sceneFragment", nets: nets, scenery: scenery, haze: haze, cuts: cuts)
         scenePipelines[key] = try? device.makeRenderPipelineState(descriptor: sceneDescriptor)
         return scenePipelines[key]
     }
@@ -303,7 +326,12 @@ public final class Renderer {
         var draws = (staticDraws?.draws ?? []).filter { !$0.item.isGizmo || gizmos.camera }
         var cast: [(who: Mannequin, draws: [Draw])] = []
         for (sel, who) in s.cast where !s.isHidden(sel) {
-            let entry = castDraws.first { $0.who == who } ?? (who, upload(SceneMeshes.characterItems(who, c)))
+            let entry = castDraws.first { $0.who == who } ?? {
+                let items = SceneMeshes.characterItems(who, c)
+                // a walker is rebuilt every frame: it keeps the plain mesh
+                let still = who.motion == nil
+                return (who, upload(still ? items.map { $0.maps == nil ? $0 : Self.rounded($0) } : items))
+            }()
             cast.append(entry)
             draws += entry.draws
         }
@@ -346,6 +374,7 @@ public final class Renderer {
         if rebuilt {
             let used = Set(draws.compactMap(\.item.maps).flatMap { [$0.albedo, $0.normal].compactMap { $0 } })
             textures = textures.filter { used.contains($0.key) }
+            surfaces = surfaces.filter { used.contains($0.key) }
         }
         let lights = Photometry.renderLights(s, c)
         let room = (s.bounce ?? true) && !s.isHidden(.room) ? s.room : nil
@@ -394,6 +423,17 @@ public final class Renderer {
                           room: room, bounceKey: bounceKey, grips: grips, sky: sky, apertures: apertures, fx: fx))
     }
 
+    /// A person or prop with its low-poly outline rounded.
+    static func rounded(_ item: DrawItem) -> DrawItem {
+        var round = item
+        round.mesh = item.mesh.smoothed()
+        // hair and brow cards sit a hair's breadth off the skin: the rounder skin must not poke through
+        if item.maps?.alpha == true, item.surface == .matte {
+            round.mesh.positions = zip(round.mesh.positions, round.mesh.normals).map { $0 + $1 * 0.0015 }
+        }
+        return round
+    }
+
     static func sky(_ r: Room) -> SIMD3<Float> {
         guard let o = r.outdoor else { return .zero }
         let c = Colorimetry.rgb(cctK: o.cctSky ?? Outdoor.skyCct)
@@ -424,6 +464,7 @@ public final class Renderer {
             case .gloss(let roughness): d.u.shade = [roughness, 0.028, 0, 0]
             }
             if item.isShell { d.u.shade.w = 1 }
+            if !mesh.between.isEmpty { (d.rounded, d.coarse, d.between) = (true, buffer(mesh.coarse), buffer(mesh.between)) }
             if mesh.colors.count == mesh.positions.count, let c = buffer(mesh.colors) { (d.colors, d.u.color.w) = (c, 2) }
             // an unreadable texture leaves the surface plain grey rather than white
             if let maps = item.maps {
@@ -433,6 +474,7 @@ public final class Renderer {
                     d.normalMap = maps.normal.flatMap { texture($0, srgb: false) }
                     d.u.info.z = maps.alpha ? 2 : 1
                     d.u.info.w = d.normalMap == nil ? 0 : 1
+                    if let s = surfaces[maps.albedo] ?? nil { (d.surface, d.u.glow.w) = (s.texture, s.kind) }
                 } else {
                     d.u.color = [0.18, 0.18, 0.18, 1]
                 }
@@ -451,7 +493,7 @@ public final class Renderer {
     }
 
     /// For the thumbnail renderer, so 2048 px character textures never pile up.
-    func purgeTextures() { (textures, modelTextures) = ([:], [:]) }
+    func purgeTextures() { (textures, modelTextures, surfaces) = ([:], [:], [:]) }
     var cachedTextureCount: Int { textures.count + modelTextures.count }
 
     func environmentTexture(_ map: EnvironmentMap) -> MTLTexture? {
@@ -499,15 +541,31 @@ public final class Renderer {
         ])
     }
 
+    /// The map beside an albedo texture that says how it reflects, if tools_scripts/surface_maps.py has put one there.
+    /// 1: Poly Haven's ARM (occlusion, roughness, metal), 2: Rocketbox's specular.
+    private static func surfaceMap(_ albedo: URL) -> (url: URL, kind: Float)? {
+        let name = albedo.lastPathComponent
+        for (from, to, kind) in [("_diff_1k", "_arm_1k", Float(1)), ("_color", "_specular", 2)] where name.contains(from) {
+            let url = albedo.deletingLastPathComponent().appending(path: name.replacingOccurrences(of: from, with: to))
+            if FileManager.default.fileExists(atPath: url.path) { return (url, kind) }
+        }
+        return nil
+    }
+
     /// Decoding the PNGs is most of a preset's first frame, so the ones not yet loaded are decoded side by side.
     private func preload(_ items: [DrawItem]) {
         var wanted: [URL: Bool] = [:]   // url -> sRGB
+        var gloss: [(albedo: URL, url: URL, kind: Float)] = []
         for maps in items.compactMap(\.maps) {
             wanted[maps.albedo] = true
             if let n = maps.normal { wanted[n] = false }
+            if surfaces[maps.albedo] == nil {
+                surfaces[maps.albedo] = .some(nil)
+                if let s = Self.surfaceMap(maps.albedo) { gloss.append((maps.albedo, s.url, s.kind)) }
+            }
         }
-        let missing = wanted.filter { textures[$0.key] == nil }.map { (url: $0.key, srgb: $0.value) }
-        guard missing.count > 1 else { return }
+        let missing = wanted.filter { textures[$0.key] == nil }.map { (url: $0.key, srgb: $0.value) } + gloss.map { (url: $0.url, srgb: false) }
+        guard missing.count > 0 else { return }
         nonisolated(unsafe) var loaded = [MTLTexture?](repeating: nil, count: missing.count)
         loaded.withUnsafeMutableBufferPointer { buffer in
             nonisolated(unsafe) let out = buffer   // each iteration writes its own element
@@ -516,7 +574,9 @@ public final class Renderer {
                 out[i] = Self.load(missing[i].url, srgb: missing[i].srgb, device: device)
             }
         }
-        for (m, t) in zip(missing, loaded) { textures[m.url] = t }
+        let plain = missing.count - gloss.count
+        for (m, t) in zip(missing, loaded).prefix(plain) { textures[m.url] = t }
+        for (g, t) in zip(gloss, loaded.dropFirst(plain)) { surfaces[g.albedo] = t.map { ($0, g.kind) } }
     }
 
     private func buffer<T: BitwiseCopyable>(_ v: [T]) -> MTLBuffer? {
@@ -640,13 +700,21 @@ public final class Renderer {
         guard let t = sceneTargets(input.kind, max(1, Int((Double(rect.w) * scale).rounded())),
                                    max(1, Int((Double(rect.h) * scale).rounded())), reduced: moving) else { return }
 
-        let draws = input.draws ?? upload(input.items)
+        let from = input.view.inverse.columns.3
+        let draws = (input.draws ?? upload(input.items)).filter { d in
+            guard let n = d.item.inward, let at = d.item.cubeCentre else { return true }
+            return simd_dot(SIMD3(from.x, from.y, from.z) - at, n) > 0
+        }
 
         let source = input.lights.filter { $0.candela > 0 }
         // size the maps first: growing them later would lose what is already rendered
         let bouncing = input.grips.reduce(0) { sum, g in switch g.effect { case .board, .frame: sum + 2; default: sum } }
-        shadows.reserve(max(1, min(ShadowMaps.maxLights, source.filter(\.castsShadows).count + bouncing)))
-        drawnShadows = [:]
+        if shadows.reserve(max(1, min(ShadowMaps.maxLights, source.filter(\.castsShadows).count + bouncing))) { drawnShadows = [:] }
+        // maps drawn for an earlier frame still hold while nothing that casts has moved
+        let now = draws.filter { $0.item.castsShadow && !$0.item.mesh.isLines }.map { (p: $0.p, cut: $0.u.info.z > 1.5 ? $0.albedo : nil, model: $0.u.model) }
+        if now.count != casters.count || !zip(now, casters).allSatisfy({ $0.p === $1.p && $0.cut === $1.cut && $0.model == $1.model }) {
+            (casters, drawnShadows) = (now, [:])
+        }
         let nets = (input.grips + input.leaves).compactMap(\.net)
         occluders = Occluders(quads: nets, people: input.people)
         let packed = nets.isEmpty ? [SIMD4<Float>](repeating: .zero, count: 4) : nets.flatMap { $0 }   // the binding must exist
@@ -714,13 +782,6 @@ public final class Renderer {
             pass.depthAttachment.storeAction = .multisampleResolve
             lastDepth = resolved
         }
-        guard let e = cb.makeRenderCommandEncoder(descriptor: pass) else { return }
-        guard let pipeline = scenePipeline(nets: netCount > 0, scenery: input.openWindows > 0 || input.skyFill != nil, haze: input.haze != nil) else {
-            e.endEncoding()
-            return
-        }
-        e.setRenderPipelineState(pipeline)
-        e.setDepthStencilState(depthState)
         let inv = input.view.inverse
         var frame = FrameUniforms(view: input.view, viewProj: input.proj * input.view, eye: inv.columns.3,
                                   info: [Float(lightCount), third ? 1 : 0, input.exposure, Float(input.openWindows)], sky: SIMD4(input.sky, 0))
@@ -729,6 +790,17 @@ public final class Renderer {
             frame.sh = SHUniforms(a: v[0], b: v[1], c: v[2], d: v[3], e: v[4], f: v[5], g: v[6], h: v[7], i: v[8])
             frame.sky.w = 1
         }
+        let indirect = input.room == nil ? nil : bounce.indirect
+        var open: MTLTexture?
+        if third || indirect != nil || input.skyFill != nil || input.sky != .zero {
+            open = occlusion.encode(draws, frame: &frame, frameLength: MemoryLayout<FrameUniforms>.stride, view: input.view, proj: input.proj, kind: input.kind,
+                                    width: t.resolve.width, height: t.resolve.height, commandBuffer: cb)
+        }
+        let scenery = input.openWindows > 0 || input.skyFill != nil
+        guard let cutting = scenePipeline(nets: netCount > 0, scenery: scenery, haze: input.haze != nil, cuts: true),
+              let solid = scenePipeline(nets: netCount > 0, scenery: scenery, haze: input.haze != nil, cuts: false),
+              let e = cb.makeRenderCommandEncoder(descriptor: pass) else { return }
+        e.setDepthStencilState(depthState)
         e.setVertexBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
         e.setFragmentBytes(&frame, length: MemoryLayout<FrameUniforms>.stride, index: 2)
         e.setFragmentBuffer(lightBuffer, offset: 0, index: 4)
@@ -736,17 +808,23 @@ public final class Renderer {
         e.setFragmentBuffer(apertureBuffer, offset: 0, index: 11)
         e.setFragmentTexture(shadows.texture, index: 0)
         e.setFragmentTexture(atlas, index: 6)
-        let indirect = input.room == nil ? nil : bounce.indirect
+        e.setFragmentTexture(open ?? occlusion.none, index: 4)
         var next = 0   // receivers are packed in draw order
         var cubes: [SIMD3<Float>: AmbientCube] = [:]
+        // whole surfaces first, then what may be cut open, the room behind it all last: hidden pixels are then not shaded
+        var order: [[(d: Draw, offset: Int?)]] = [[], [], []]
         for d in draws {
             var offset: Int?
             if d.item.receivesBounce { offset = next; next += d.item.mesh.positions.count }
             guard d.item.views.contains(input.kind) else { continue }
+            order[d.item.isShell ? 2 : d.u.info.x < 1.5 && d.u.info.z == 1 ? 0 : 1].append((d, offset))
+        }
+        for (k, (d, offset)) in order.enumerated().flatMap({ k, list in list.map { (k, $0) } }) {
+            e.setRenderPipelineState(k == 0 ? solid : cutting)
             var u = d.u
             if let face = d.glow {   // a lit frame shows its own luminance
                 if let l = emitters.first(where: { $0.id == face.id && simd_dot($0.direction, face.normal) > 0 }) {
-                    u.glow = SIMD4(l.rgb * (l.candela / (l.panelSizeM.x * l.panelSizeM.y)), 0)
+                    u.glow = SIMD4(l.rgb * (l.candela / (l.panelSizeM.x * l.panelSizeM.y)), u.glow.w)
                 }
             }
             if input.room != nil, let centre = d.item.cubeCentre, bounce.M.count == bounce.patches.count, !bounce.M.isEmpty {
@@ -770,6 +848,7 @@ public final class Renderer {
             e.setVertexBuffer(d.uv ?? d.p, offset: 0, index: 6)   // read only when textured
             e.setFragmentTexture(d.albedo, index: 1)
             e.setFragmentTexture(d.normalMap, index: 2)
+            e.setFragmentTexture(d.surface, index: 3)
             e.setFragmentBuffer(d.i, offset: 0, index: 7)
             e.setFragmentBuffer(d.p, offset: 0, index: 8)
             e.setFragmentBuffer(d.n, offset: 0, index: 9)
@@ -786,6 +865,12 @@ public final class Renderer {
             e.setFragmentBytes(&u, length: MemoryLayout<BackUniforms>.stride, index: 0)
             e.setFragmentTexture(texture, index: 0)
             e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+        }
+        if !third, let tileResolve {   // up to 2.5 ms, and the third eye has no exposure to blow a window out
+            var exposure = input.exposure
+            e.setRenderPipelineState(tileResolve)
+            e.setTileBytes(&exposure, length: 4, index: 0)
+            e.dispatchThreadsPerTile(MTLSize(width: e.tileWidth, height: e.tileHeight, depth: 1))
         }
         e.endEncoding()
 
@@ -931,16 +1016,29 @@ public final class Renderer {
             GPUPatch(center: SIMD4(g.centre + g.normal * (0.002 * side), simd_length(g.du) * simd_length(g.dv)),
                      normal: SIMD4(g.normal * side, 0), du: SIMD4(g.du, 0), dv: SIMD4(g.dv, 0))
         }
-        var out: [RenderLight] = []
-        for _ in 0..<(active.count > 1 ? 2 : 1) {
-            let all = source + out
-            bounce.ies = iesAtlas(all)
-            let u = Self.uniforms(all, nets: netCount, sigma: Float(input.haze?.sigma ?? 0))
-            guard let buffer = device.makeBuffer(bytes: u, length: u.count * MemoryLayout<LightUniforms>.stride),
-                  let e = bounce.directLux(patches, lights: buffer, lightCount: u.count, maps: shadows.texture,
-                                           encodeShadows: { encodeShadows(u, draws, $0) }) else { return [] }
-            litFaces = zip(sides, e).map { s, lux in
-                (s.grip, s.side, lux + (input.skyFill?.lux(s.grip.normal * s.side) ?? input.sky * (1 + s.side * s.grip.normal.y) / 2))
+        let sigma = Float(input.haze?.sigma ?? 0)
+        bounce.ies = iesAtlas(source)
+        let u = Self.uniforms(source, nets: netCount, sigma: sigma)
+        guard let buffer = device.makeBuffer(bytes: u, length: u.count * MemoryLayout<LightUniforms>.stride),
+              let e = bounce.directLux(patches, lights: buffer, lightCount: u.count, maps: shadows.texture,
+                                       encodeShadows: { encodeShadows(u, draws, $0) }) else { return [] }
+        litFaces = zip(sides, e).map { s, lux in
+            (s.grip, s.side, lux + (input.skyFill?.lux(s.grip.normal * s.side) ?? input.sky * (1 + s.side * s.grip.normal.y) / 2))
+        }
+        var out = litFaces.compactMap { $0.grip.emitter(eLux: $0.lux, from: $0.side) }
+        if active.count > 1 {
+            // what the grips give each other, from the same formula on the CPU: a second trip to the GPU costs more than the sum
+            // ponytail: people and grips hold it back here, furniture between a board and a frame does not
+            let first = out
+            litFaces = litFaces.map { g, side, lux in
+                var lux = lux
+                for l in first where l.id != g.id {
+                    for k in 0..<4 {
+                        let p = g.centre + g.normal * (0.002 * side) + g.du * (k & 1 == 0 ? -0.25 : 0.25) + g.dv * (k & 2 == 0 ? -0.25 : 0.25)
+                        lux += l.rgb * Float(l.lux(at: SIMD3<Double>(p), normal: SIMD3<Double>(g.normal * side), sigma: Double(sigma), behind: occluders) / 4)
+                    }
+                }
+                return (g, side, lux)
             }
             out = litFaces.compactMap { $0.grip.emitter(eLux: $0.lux, from: $0.side) }
         }
@@ -991,8 +1089,8 @@ public final class Renderer {
                 }
                 e.setVertexBuffer(d.p, offset: 0, index: 0)
                 e.setVertexBytes(&u, length: MemoryLayout<ItemUniforms>.stride, index: 3)
-                e.drawIndexedPrimitives(type: .triangle, indexCount: d.item.mesh.indices.count, indexType: .uint32,
-                                        indexBuffer: d.i, indexBufferOffset: 0)
+                e.drawIndexedPrimitives(type: .triangle, indexCount: d.hull.count, indexType: .uint32,
+                                        indexBuffer: d.hull.buffer, indexBufferOffset: 0)
             }
             e.endEncoding()
         }

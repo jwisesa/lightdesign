@@ -114,6 +114,19 @@ private func png(_ grey: UInt8, width: Int = 8, height: Int = 4) throws -> URL {
     #expect(!changed.isEmpty && changed.allSatisfy { $0.normal == SIMD3(0, 0, 1) && abs($0.rho - 0.3519) < 1e-3 })
 }
 
+/// White light on the set comes back in the colour of the wall it met.
+@Test func aGreenWallSpillsGreen() throws {
+    var r = Room()
+    r.cyc = [2]
+    r.cycColor = [0.10, 0.45, 0.12]
+    let p = Radiosity.patches(room: r)
+    let F = Radiosity.formFactors(p, h: Radiosity.patchSize(room: r), closed: r.hasCeiling)
+    let light = Radiosity.solve(F: F, colour: p.map(\.colour), Ed: p.map { $0.normal == SIMD3(0, 0, 1) ? SIMD3(repeating: 1000) : .zero })
+    let floor = try #require(p.indices.filter { p[$0].normal == SIMD3(0, 1, 0) }.min { p[$0].center.z < p[$1].center.z })
+    let back = Radiosity.gather(p: p[floor].center, n: p[floor].normal, patches: p, M: light.M)
+    #expect(back.y > 2 * back.x && back.y > 2 * back.z && back.x > 0)
+}
+
 /// The mesh both renderers draw: emitted nits for a translight, albedo for a print.
 @Test func backdropExposureScalesTheDrawnPicture() throws {
     let url = try png(255)

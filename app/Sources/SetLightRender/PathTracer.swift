@@ -110,14 +110,8 @@ public final class PathTracer {
 
         // people and textured props are rounded: their low-poly outlines read as CG in a still
         var items = (input.draws ?? renderer.upload(input.items)).flatMap { d in
-            guard let maps = d.item.maps, d.item.mesh.indices.count < 600_000 else { return [d] }
-            var round = d.item
-            round.mesh = d.item.mesh.smoothed()
-            // hair and brow cards sit a hair's breadth off the skin: the rounder skin must not poke through
-            if maps.alpha, d.item.surface == .matte {
-                round.mesh.positions = zip(round.mesh.positions, round.mesh.normals).map { $0 + $1 * 0.0015 }
-            }
-            return renderer.upload([round])
+            guard d.item.maps != nil, !d.rounded, d.item.mesh.indices.count < 600_000 else { return [d] }
+            return renderer.upload([Renderer.rounded(d.item)])
         }
         // nets are outlines in the raster; here they are surfaces
         for g in input.grips { if case .net = g.effect { items += renderer.upload(Self.netFaces(g)) } }
@@ -132,20 +126,6 @@ public final class PathTracer {
         var table: [Instance] = [], primitives: [MTLAccelerationStructure] = [], descriptors: [MTLAccelerationStructureInstanceDescriptor] = []
         var scratches: [MTLBuffer] = []
         var bumps: [MTLResourceID] = []
-        var surfaces: [URL: MTLTexture] = [:]
-        /// The roughness map beside an albedo texture, if tools_scripts/surface_maps.py has put one there. 1: ARM, 2: specular.
-        func surfaceMap(_ albedo: URL?) -> (MTLTexture, UInt32)? {
-            guard let albedo else { return nil }
-            let name = albedo.lastPathComponent
-            for (from, to, kind) in [("_diff_1k", "_arm_1k", UInt32(1)), ("_color", "_specular", 2)] where name.contains(from) {
-                let url = albedo.deletingLastPathComponent().appending(path: name.replacingOccurrences(of: from, with: to))
-                if let t = surfaces[url] { return (t, kind) }
-                guard FileManager.default.fileExists(atPath: url.path), let t = renderer.texture(url, srgb: false) else { continue }
-                surfaces[url] = t
-                return (t, kind)
-            }
-            return nil
-        }
         guard let build = cb.makeAccelerationStructureCommandEncoder() else { throw RendererError.allocation }
         func structure(_ d: MTLAccelerationStructureDescriptor) throws -> MTLAccelerationStructure {
             let size = device.accelerationStructureSizes(descriptor: d)
@@ -194,17 +174,16 @@ public final class PathTracer {
             if d.item.lightId != nil { flags |= 4 }
             var shade = d.u.shade
             shade.w = 0
-            let surface = d.albedo == nil ? nil : surfaceMap(d.item.maps?.albedo)
             table.append(Instance(positions: d.p.gpuAddress, normals: d.n.gpuAddress, uvs: (d.uv ?? d.p).gpuAddress,
                                   colors: (d.colors ?? d.p).gpuAddress, indices: d.i.gpuAddress,
                                   albedo: d.albedo.map(\.gpuResourceID) ?? blankID, model: d.u.model, normal: d.u.normal,
-                                  color: d.u.color, info: d.u.info, shade: shade, grip: grip, flags: [flags, surface?.1 ?? 0, 0, 0]))
+                                  color: d.u.color, info: d.u.info, shade: shade, grip: grip, flags: [flags, UInt32(d.u.glow.w), 0, 0]))
             resources += [d.p, d.n, d.i]
             resources += [d.uv, d.colors].compactMap { $0 }
             if let t = d.albedo { resources.append(t) }
             if let t = d.normalMap { resources.append(t) }
-            if let t = surface?.0 { resources.append(t) }
-            bumps += [d.normalMap.map(\.gpuResourceID) ?? blankID, surface?.0.gpuResourceID ?? blankID]
+            if let t = d.surface { resources.append(t) }
+            bumps += [d.normalMap.map(\.gpuResourceID) ?? blankID, d.surface?.gpuResourceID ?? blankID]
         }
         guard !primitives.isEmpty else { build.endEncoding(); throw RendererError.export("nothing to trace") }
         build.endEncoding()

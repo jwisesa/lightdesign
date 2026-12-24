@@ -61,6 +61,23 @@ extension RenderTests {
         }
     }
 
+    /// Bounce fades where an object meets the floor; what the lamps send there directly does not.
+    @Test func contactDarkensTheBounceOnly() throws {
+        let c = Catalog.load(dataDir: data), r = try Renderer(device: try #require(MTLCreateSystemDefaultDevice()))
+        r.gizmos = Gizmos(camera: false, lights: [])
+        func floor(actorAt x: Double, bounce: Bool) throws -> Double {
+            var s = overhead(c)
+            (s.bounce, s.character.position) = (bounce, [x, 0, -0.0])   // the point measured lies between the shoes
+            (s.lights[0].position, s.lights[0].tiltDeg) = ([0, 3, 1.5], -63.4)
+            return try measure(s, c, r).picture
+        }
+        let direct = (near: try floor(actorAt: 0, bounce: false), open: try floor(actorAt: 2, bounce: false))
+        let bounced = (near: try floor(actorAt: 0, bounce: true) - direct.near, open: try floor(actorAt: 2, bounce: true) - direct.open)
+        print("contact: direct \(direct.near / direct.open), bounce \(bounced.near / bounced.open)")
+        #expect(abs(direct.near / direct.open - 1) < 0.02)
+        #expect(bounced.open > 0 && bounced.near / bounced.open < 0.9)
+    }
+
     @Test func aFlagHoldsBackTheNinthLight() throws {
         let c = Catalog.load(dataDir: data), r = try Renderer(device: try #require(MTLCreateSystemDefaultDevice()))
         r.gizmos = Gizmos(camera: false, lights: [])

@@ -47,6 +47,16 @@ public enum SceneMeshes {
                 }
             }
         }
+        if walls, s.openWindows || (s.room.skyLuminance ?? 0) > 0 {   // a dark window is no window
+            // painted wood, reflectance ASSUMED. For the eye only: neither the window's light nor the sun is held back by it
+            items += s.room.panes.map { w in
+                var it = item(windowFrame(s.room, w), .diffuse(albedo: V3(repeating: 0.6)), both, shadow: false)
+                it.isHead = true
+                let at = s.room.centre(of: w)
+                (it.inward, it.cubeCentre) = (f3(at.inward), f3(at.position + at.inward * 0.1))
+                return it
+            }
+        }
         if c.body(s.camera) != nil, !s.isHidden(.camera) {
             let shape = c.cameraShape(s.camera)
             let g = cameraGizmos(s.camera, sensor: c.imageSensor(s.camera), shape: shape)
@@ -191,6 +201,22 @@ public enum SceneMeshes {
         let flip = simd_dot(simd_cross(u, v), n) < 0
         return Mesh(positions: [p - u - v, p + u - v, p + u + v, p - u + v], normals: [n, n, n, n],
                     indices: flip ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3])
+    }
+
+    /// Casing round the opening, a sash in three above 1.3 m wide and a rail above 1.2 m high. Sizes ASSUMED.
+    static func windowFrame(_ r: Room, _ w: Window) -> Mesh {
+        let at = r.centre(of: w), n = f3(at.inward), p = f3(at.position)
+        let side: V3 = w.wall < 2 ? V3(0, 0, 1) : V3(1, 0, 0), W = Float(w.widthM), H = Float(w.heightM)
+        func bar(_ x: Float, _ y: Float, _ wide: Float, _ high: Float, _ deep: Float) -> Mesh {
+            Prim.box(size: V3(abs(side.x) * wide + abs(n.x) * deep, high, abs(side.z) * wide + abs(n.z) * deep))
+                .transformed(by: Prim.translation(p + side * x + V3(0, y, 0) + n * (deep / 2)))
+        }
+        let rim = min(0.06, W / 6, H / 6), thin = rim * 0.6
+        var bars = [bar(-W / 2, 0, rim, H + rim, 0.05), bar(W / 2, 0, rim, H + rim, 0.05),
+                    bar(0, H / 2, W - rim, rim, 0.05), bar(0, -H / 2, W - rim, rim, 0.05)]
+        if W > 1.3 { bars += [-W / 6, W / 6].map { bar($0, 0, thin, H - rim, 0.03) } }
+        if H > 1.2 { bars.append(bar(0, H * 0.2, W - rim, thin, 0.025)) }
+        return .merged(bars)
     }
 
     /// Quarter-round sweep from floor to wall, radius 0.6 m (assumed), mitred where two coves meet. Visual only.

@@ -37,8 +37,11 @@ final class ShadowMaps {
         return tex
     }
 
-    func reserve(_ slices: Int) {
-        if slices > texture.arrayLength, let t = try? Self.makeTexture(device, slices: slices) { texture = t }
+    /// True when the maps are new, so empty.
+    func reserve(_ slices: Int) -> Bool {
+        guard slices > texture.arrayLength, let t = try? Self.makeTexture(device, slices: slices) else { return false }
+        texture = t
+        return true
     }
 
     /// Half field of view of a light's shadow camera.

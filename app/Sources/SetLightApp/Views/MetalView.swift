@@ -28,7 +28,6 @@ final class ViewportView: MTKView, MTKViewDelegate {
     private var last = CGPoint.zero
     /// The button that owns the gesture. Others are ignored until it is up, so every onDown gets its onUp.
     private var pressed: Int?
-    private lazy var queue = device?.makeCommandQueue()
 
     override var acceptsFirstResponder: Bool { true }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -118,7 +117,7 @@ final class ViewportView: MTKView, MTKViewDelegate {
     func draw(in view: MTKView) {
         guard let model, let scene3D, let renderer = model.renderer,
               let pass = currentRenderPassDescriptor, let drawable = currentDrawable,
-              let buffer = queue?.makeCommandBuffer() else { return }
+              let buffer = renderer.queue.makeCommandBuffer() else { return }
         if kind == .monitor, let layer = layer as? CAMetalLayer {   // the monitor picture is encoded for the chosen display primaries (default sRGB)
             let name = switch scene3D.colour?.displayPrimaries ?? .srgb { case .srgb: CGColorSpace.sRGB; case .p3: CGColorSpace.displayP3; case .rec2020: CGColorSpace.itur_2020 }
             if layer.colorspace?.name as String? != name as String { layer.colorspace = CGColorSpace(name: name) }

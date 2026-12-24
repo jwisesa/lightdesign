@@ -220,7 +220,7 @@ public struct FloorPlan: Sendable {
             }
             let stands = g.supports(c).flatMap { s -> [PlanPrimitive] in
                 [.circle(at(s.base), radius: s.footprint / 2 * k, stroke: 0.7, fill: nil, width: 0.5)]
-                    + (s.arm ? [line([at(s.base), at(s.top - g.level * GripInstance.armLength)], 0.3, 0.75)] : [])
+                    + (s.arm ? [line([at(g.arm(s.top).0), at(g.arm(s.top).1)], 0.3, 0.75)] : [])
             }
             page.append(.group(id: "grip-\(g.id.uuidString)", stands + symbol))
         }

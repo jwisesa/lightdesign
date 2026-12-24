@@ -93,16 +93,18 @@ enum Shaders {
     private static let rest = """
 
     struct Frame { float4x4 view; float4x4 viewProj; float4 eye; float4 info; float4 sky; float4 sh[9]; float4 haze; };   // info: lightCount, thirdEye, exposure, open windows. sky: lux on level ground; w 1 = use sh (environment irradiance). haze: sigma 1/m, HG g, ambient cd/m2 per metre, march steps
-    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; float4 glow; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on, room face. glow: cd/m2 leaving a lit frame on top of what it reflects
+    struct Item  { float4x4 model; float4x4 normal; float4 color; float4 info; float4 shade; float4 cube[6]; float4 glow; };  // info.x: 0 diffuse, 1 emissive, 2 overlay. shade: roughness (0 = matte), F0, wrap on, room face. glow: cd/m2 leaving a lit frame on top of what it reflects; w: surface map, 1 ARM (occlusion, roughness, metal), 2 specular
     constant bool hasScenery [[function_constant(6)]];   // open windows or environment sky fill; separate for the same reason
     constant bool hasHaze [[function_constant(7)]];
+    constant bool cuts [[function_constant(8)]];   // may discard or thin its coverage; off, the GPU drops hidden pixels before shading them
     static float3 shIrradiance(constant float4* sh, float3 n) {
         float3 e = sh[0].rgb * 0.282095 + 0.488603 * (sh[1].rgb * n.y + sh[2].rgb * n.z + sh[3].rgb * n.x)
             + 1.092548 * (sh[4].rgb * n.x * n.y + sh[5].rgb * n.y * n.z + sh[7].rgb * n.x * n.z)
             + sh[6].rgb * (0.315392 * (3 * n.z * n.z - 1)) + sh[8].rgb * (0.546274 * (n.x * n.x - n.y * n.y));
         return max(e, 0.0);
     }
-    struct VOut { float4 position [[position]]; float3 world; float3 normal; float3 indirect; float2 uv; float3 tint; };
+    // centroid: a pixel an edge only touches is shaded where the triangle is, not where it would go on to
+    struct VOut { float4 position [[position]]; float3 world [[centroid_perspective]]; float3 normal [[centroid_perspective]]; float3 indirect; float2 uv [[centroid_perspective]]; float3 tint; };
     // Item.info: y 1 per-vertex bounce / 2 ambient cube, z 1 textured / 2 textured with opacity, w has normal map
     constexpr sampler surfaceSampler(filter::linear, mip_filter::linear, address::repeat, max_anisotropy(8));
 
@@ -118,11 +120,132 @@ enum Shaders {
         o.world = w.xyz;
         o.normal = (it.normal * float4(nrm[vid], 0)).xyz;
         o.position = f.viewProj * w;
-        if (it.info.y > 1.5) {   // cube faces +x, -x, +y, -y, +z, -z, blended by the squared normal
-            float3 n = normalize(o.normal), q = n * n;
-            o.indirect = q.x * it.cube[n.x > 0 ? 0 : 1].rgb + q.y * it.cube[n.y > 0 ? 2 : 3].rgb + q.z * it.cube[n.z > 0 ? 4 : 5].rgb;
-        }
         return o;
+    }
+
+    // cube faces +x, -x, +y, -y, +z, -z, blended by the squared direction
+    static float3 cubeLux(constant Item& it, float3 n) {
+        float3 q = n * n;
+        return q.x * it.cube[n.x > 0 ? 0 : 1].rgb + q.y * it.cube[n.y > 0 ? 2 : 3].rgb + q.z * it.cube[n.z > 0 ? 4 : 5].rgb;
+    }
+
+    // ---- Ambient occlusion (AmbientOcclusion.swift) ----
+    // rgb: world normal, a: view depth, negative where the surface holds nothing back (room faces), 0 where nothing is
+    fragment float4 surfaceFragment(VOut in [[stage_in]], constant Frame& f [[buffer(2)]], constant Item& it [[buffer(3)]],
+                                    texture2d<float> albedo [[texture(1)]]) {
+        float3 n = normalize(in.normal);
+        float facing = dot(n, normalize(f.eye.xyz - in.world));
+        if (it.info.z > 1.5 && albedo.sample(surfaceSampler, in.uv).a < 0.5) discard_fragment();
+        if (it.info.z > 0.5) { if (facing < 0) n = -n; }
+        else if (facing < -0.05) discard_fragment();
+        return float4(n, max(abs((f.view * float4(in.world, 1)).z), 1e-3) * it.glow.w);
+    }
+
+    struct AO { float4x4 view; float4 p; uint4 size; };   // p: half extents per metre of depth, radius m, parallel view
+    static float3 aoPosition(float2 px, float depth, constant AO& u) {
+        float2 ndc = px / float2(u.size.xy) * float2(2, -2) + float2(-1, 1);
+        return float3(ndc * u.p.xy * (u.p.w > 0.5 ? 1.0 : depth), -depth);
+    }
+    kernel void aoTrace(uint2 id [[thread_position_in_grid]], constant AO& u [[buffer(0)]],
+                        texture2d<float> surface [[texture(0)]], texture2d<float, access::write> out [[texture(1)]]) {
+        float4 here = surface.read(id);
+        float depth = abs(here.a);
+        if (depth == 0) { out.write(float4(1, 1000, 0, 0), id); return; }
+        float3 N = normalize((u.view * float4(here.rgb, 0)).xyz);
+        float2 px = float2(id) + 0.5;
+        float3 P = aoPosition(px, depth, u) + N * 0.004 * min(depth, 4.0);   // off its own surface, more so where a texel is wide
+        float3 V = u.p.w > 0.5 ? float3(0, 0, 1) : normalize(-P);
+        float reach = u.p.z / (u.p.x * (u.p.w > 0.5 ? 1.0 : depth)) * 0.5 * u.size.x;
+        reach = min(reach, 0.25 * u.size.x);
+        if (reach < 1.5) { out.write(float4(1, depth, 0, 0), id); return; }
+        const int slices = 2, steps = 4;
+        // a 4x4 pattern the blur averages out
+        const float noise = float(((id.x & 3) * 4 + (id.y & 3) * 11 + ((id.x ^ id.y) & 3) * 5) & 15) / 16, jitter = float((id.x * 7 + id.y * 3) & 3) / 4 + 0.125;
+        float seen = 0;
+        for (int k = 0; k < slices; k++) {
+            float phi = M_PI_F * (k + noise) / slices;
+            float2 along = float2(cos(phi), sin(phi));
+            float3 dir = float3(along.x, -along.y, 0);
+            float3 ortho = dir - dot(dir, V) * V, axis = normalize(cross(dir, V));
+            float3 flat_ = N - axis * dot(N, axis);
+            float len = length(flat_), cosN = saturate(dot(flat_, V) / max(len, 1e-5));
+            float tilt = sign(dot(ortho, flat_)) * acos(cosN);
+            float lobe = 0;
+            for (int side = 0; side < 2; side++) {
+                float s = side ? 1 : -1;
+                float open = cos(tilt + s * M_PI_F / 2), horizon = open;
+                for (int i = 0; i < steps; i++) {
+                    float t = (i + jitter) / steps;
+                    float2 at = px + along * s * (t * t * reach + 1);
+                    if (any(at < 0) || any(at >= float2(u.size.xy))) break;
+                    float d = surface.read(uint2(at)).a;
+                    if (d <= 0) continue;
+                    float3 v = aoPosition(floor(at) + 0.5, d, u) - P;
+                    float far = length(v);
+                    float w = saturate(1 - far * far / (u.p.z * u.p.z));
+                    horizon = max(horizon, mix(open, dot(v, V) / max(far, 1e-5), w));
+                }
+                float h = s * acos(clamp(horizon, -1.0, 1.0));
+                h = tilt + clamp(h - tilt, -M_PI_F / 2, M_PI_F / 2);
+                lobe += (cosN + 2 * h * sin(tilt) - cos(2 * h - tilt)) / 4;
+            }
+            seen += len * lobe;
+        }
+        out.write(float4(saturate(seen / slices), depth, 0, 0), id);
+    }
+    kernel void aoBlur(uint2 id [[thread_position_in_grid]], constant AO& u [[buffer(0)]],
+                       texture2d<float> raw [[texture(0)]], texture2d<float, access::write> out [[texture(1)]]) {
+        float2 here = raw.read(id).rg;
+        float sum = 0, total = 0;
+        for (int y = -2; y < 2; y++) for (int x = -2; x < 2; x++) {
+            float2 s = raw.read(uint2(clamp(int2(id) + int2(x, y), int2(0), int2(u.size.xy) - 1))).rg;
+            float w = 1 / (1 + 60 * abs(s.y - here.y) / here.y);
+            w *= w;
+            sum += s.x * w;
+            total += w;
+        }
+        out.write(float4(sum / total, here.y, 0, 0), id);
+    }
+    // The four half-size texels around a full-size pixel, those at another depth left out.
+    static float visibilityAt(float2 px, float depth, texture2d<float> map) {
+        constexpr sampler near(coord::normalized, address::clamp_to_edge);
+        float2 q = px * 0.5 - 0.5, t = fract(q), at = (floor(q) + 1) / float2(map.get_width(), map.get_height());
+        float4 v = map.gather(near, at, int2(0), component::x), z = map.gather(near, at, int2(0), component::y);   // (0,1) (1,1) (1,0) (0,0)
+        float4 w = float4(1 - t.x, t.x, t.x, 1 - t.x) * float4(t.y, t.y, 1 - t.y, 1 - t.y) + 1e-3;
+        w /= 1 + 100 * abs(z - depth) / max(depth, 0.1);
+        return dot(v, w) / dot(w, 1.0);
+    }
+    // Light still reaches a pale crevice off its own sides (Jimenez 2016, fit).
+    static float3 openTo(float v, float3 albedo) {
+        float3 a = 2.0404 * albedo - 0.3324, b = -4.7951 * albedo + 0.6417, c = 2.7552 * albedo + 0.6903;
+        return max(float3(v), ((v * a + b) * v + c) * v);
+    }
+    // Share of an even surrounding light a glossy surface returns (Karis 2014, fit): F0 scale, bias.
+    static float ambientGloss(float roughness, float nv, float f0) {
+        float4 r = roughness * float4(-1, -0.0275, -0.572, 0.022) + float4(1, 0.0425, 1.04, -0.04);
+        float a = min(r.x * r.x, exp2(-9.28 * nv)) * r.x + r.y;
+        return f0 * (-1.04 * a + r.z) + 1.04 * a + r.w;
+    }
+
+    // The 4x MSAA resolve by hand, in tile memory: a plain mean lets a sample of a white window swamp the three of dark hair
+    // in front of it, and mixes their depths. Weighted by what the tone map leaves (Karis), with the nearest depth.
+    struct TileColour { half4 c [[color(0)]]; };
+    kernel void resolveTile(imageblock<TileColour, imageblock_layout_implicit> block, ushort2 at [[thread_position_in_threadgroup]],
+                            constant float& exposure [[buffer(0)]]) {
+        ushort n = block.get_num_colors(at);
+        if (n < 2) return;
+        float4 sum = 0;
+        float total = 0, near = 65000;
+        for (ushort i = 0; i < n; i++) {
+            float4 c = float4(block.read(at, i, imageblock_data_rate::color).c);
+            float w = popcount(block.get_color_coverage_mask(at, i)) / (1 + exposure * dot(max(c.rgb, 0.0), float3(0.2126, 0.7152, 0.0722)));
+            sum += c * w;
+            total += w;
+            near = min(near, c.a);
+        }
+        sum /= total;
+        sum.a = near;
+        block.write({ half4(sum) }, at, 0xF);
     }
 
     vertex float4 shadowVertex(uint vid [[vertex_id]], const device float3* pos [[buffer(0)]],
@@ -155,8 +278,9 @@ enum Shaders {
     static float2 shadowUV(float3 ndc) { return float2(ndc.x, -ndc.y) * 0.5 + 0.5; }
     static float linearDepth(float z) { return 0.25 * 60.0 / (60.0 - z * (60.0 - 0.25)); }   // near and far of ShadowMaps
 
-    // PCSS. spin rotates the taps per pixel. wrapN: N·L over the wrap width for skin, else 1.
-    static float shadowFactor(constant Light& l, float3 p, float3 n, depth2d_array<float> maps, float spin, float wrapN) {
+    // PCSS. spin: rotation of the taps for this pixel, and which pixel of its quad it is. Pooled taps form one spiral, turned per quad. wrapN: N·L over the wrap width for skin, else 1.
+    // pixel: width of a pixel at p, m; 0 in a compute pass. The four pixels of a quad pool their taps where the penumbra is wider than that.
+    static float shadowFactor(constant Light& l, float3 p, float3 n, depth2d_array<float> maps, float2 spin, float wrapN, float pixel) {
         int slice = int(l.params.w);
         if (slice < 0) return 1;
         float dist = length(l.pos.xyz - p);
@@ -182,11 +306,32 @@ enum Shaders {
         float perUV = 1.0 / (2.0 * l.shadow.y * c.w);   // metres at the receiver -> uv
         float search = max(2.0 / 2048.0, l.shadow.x * perUV);
         float blockers = 0, count = 0;
-        for (int i = 0; i < 16; i++) {
-            float r = sqrt((i + 0.5) / 16) * search, a = i * 2.39996323 + spin;
+        bool shared = pixel > 0 && l.shadow.x > 8 * pixel;
+        int looks = shared ? 4 : 16;
+        // together the four draw one spiral
+        float quadTurn = pixel > 0 ? quad_sum(spin.x) : 0, turn = shared ? quadTurn : spin.x, of = shared ? looks * 4 : looks;
+        for (int i = 0; i < looks; i++) {
+            float k = shared ? i * 4 + spin.y : i;
+            float r = sqrt((k + 0.5) / of) * search, a = k * 2.39996323 + turn;
             float2 d = r * float2(cos(a), sin(a));
             float z = maps.sample(raw, uv + d, slice);
             if (z < q.z + clamp(dot(grad, d), -limit, limit)) { blockers += linearDepth(z); count += 1; }
+        }
+        float all = looks, most = 8;
+        if (shared) {
+            blockers = quad_sum(blockers);
+            count = quad_sum(count);
+            all = quad_sum(all);
+            most = count == 0 ? 2 : 6;
+            // Few hits: one strand of hair more or less would swing their average, and the shadow would jump there. Up to two more
+            // blockers a sixth of the way up steady it (ASSUMED, by eye). None found still filters, for what the search missed.
+            // A blocker right on the line to the lamp is the one that counts.
+            float steady = 2 * saturate(1 - count / 4);
+            if (steady > 0) {
+                float z = maps.sample(raw, uv, slice);
+                blockers += steady * (z < q.z ? linearDepth(z) : linearDepth(q.z) / 1.2);
+                count += steady;
+            }
         }
         // No disc tap hit: ask the centre, or a thin blocker between the taps leaves single pixels of its shadow fully lit.
         if (count == 0) {
@@ -201,13 +346,16 @@ enum Shaders {
         float sum = 0;
         // every search tap blocked and the filter well inside the searched disc: umbra, skip the filter
         // 32 taps from an 8-texel radius up; small penumbrae need fewer (frame budget)
-        int taps = count == 16 && radius < 0.7 * search ? 0 : int(clamp(radius * radius * 2048 * 2048 * 0.5, 6.0, 32.0));
+        bool pooled = pixel > 0 && width > 6 * pixel;
+        int taps = count == all && radius < 0.7 * search ? 0 : int(clamp(radius * radius * 2048 * 2048 * 0.5, pooled ? min(most, 6.0) : 6.0, pooled ? most : 32.0));
         for (int i = 0; i < taps; i++) {
-            float r = sqrt((i + 0.5) / taps) * radius, a = i * 2.39996323 + spin;
+            float k = pooled ? i * 4 + spin.y : i;
+            float r = sqrt((k + 0.5) / (pooled ? taps * 4 : taps)) * radius, a = k * 2.39996323 + (pooled ? quadTurn : spin.x);
             float2 d = r * float2(cos(a), sin(a));
             sum += maps.sample_compare(cmp, uv + d, slice, q.z + clamp(dot(grad, d), -limit, limit));
         }
         float lit = taps > 0 ? sum / taps : 0.0;
+        if (pooled) lit = quad_sum(lit) / quad_sum(1.0);
         // Skin past the terminator is shadowed by itself (blocker within 3 cm, ASSUMED); the wrap lets that through.
         if (wrapN < 1 && dr - db < 0.03) lit = mix(1.0, lit, smoothstep(0.0, 1.0, wrapN));
         return lit;
@@ -218,7 +366,7 @@ enum Shaders {
 
     // shade: roughness, F0, wrap on. o: where the shadow is looked up.
     static Lit lightSurface(constant Light& l, float3 p, float3 n, float3 v, float4 shade, float3 o, float3 on,
-                            depth2d_array<float> maps, float spin, constant Net* nets, constant Aperture* holes, texture2d_array<float> ies) {
+                            depth2d_array<float> maps, float2 spin, float pixel, constant Net* nets, constant Aperture* holes, texture2d_array<float> ies) {
         float3 axis = l.dir.xyz;
         float3 wrap = shade.z > 0.5 ? float3(0.08, 0.04, 0.02) : float3(0);   // ASSUMED subsurface widths, kept subtle
         float alpha = shade.x * shade.x;
@@ -233,6 +381,10 @@ enum Shaders {
             float3 up = abs(axis.y) > 0.99 ? float3(0, 0, 1) : float3(0, 1, 0);
             float3 right = normalize(cross(axis, up));
             up = cross(right, axis);
+            float3 to = l.pos.xyz - p;
+            // behind the face, or no corner of it above this surface's horizon: nothing arrives
+            if (l.iesR.w < 0 && dot(to, axis) >= 0) return { float3(0), float3(0) };
+            if (dot(n, to) + (abs(dot(n, right)) * l.params.y + abs(dot(n, up)) * l.params.z) / 2 <= -wrap.x * (length(to) + l.params.y + l.params.z)) return { float3(0), float3(0) };
             float source = max(l.params.y, l.params.z) / 8;   // radius of one sub-emitter
             for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) {
                 float3 sp = l.pos.xyz + right * ((i + 0.5) / 4 - 0.5) * l.params.y + up * ((j + 0.5) / 4 - 0.5) * l.params.z;
@@ -241,10 +393,16 @@ enum Shaders {
                 float3 w = d * rsqrt(max(dot(d, d), 1e-8));
                 float k = iesIntensity(l, -w, ies) / d2;
                 diffuse += max((dot(n, w) + wrap) / (1 + wrap), 0.0) / (1 + wrap) * k;
-                if (alpha > 0) spec += ggx(n, v, w, min(1.0, alpha + source / (2 * sqrt(d2))), shade.y) * k;
+                if (alpha > 0 && alpha <= 0.1) spec += ggx(n, v, w, min(1.0, alpha + source / (2 * sqrt(d2))), shade.y) * k / 16;
             }
             diffuse /= 16;
-            spec /= 16;
+            // a dull surface smears the source anyway: four points do
+            if (alpha > 0.1) for (int i = 0; i < 4; i++) {
+                float3 d = l.pos.xyz + right * ((i & 1) ? 0.25 : -0.25) * l.params.y + up * ((i & 2) ? 0.25 : -0.25) * l.params.z - p;
+                float d2 = max(dot(d, d), 0.01);
+                float3 w = d * rsqrt(max(dot(d, d), 1e-8));
+                spec += ggx(n, v, w, min(1.0, alpha + source / sqrt(d2)), shade.y) * iesIntensity(l, -w, ies) / d2 / 4;
+            }
         } else {
             float3 d = l.pos.xyz - p;
             float d2 = max(dot(d, d), 0.01);
@@ -255,7 +413,7 @@ enum Shaders {
         }
         if (max(diffuse.r, spec) <= 0) return { float3(0), float3(0) };
         float wrapN = shade.z > 0.5 ? saturate(dot(n, normalize(l.pos.xyz - p)) / 0.08) : 1.0;
-        float s = shadowFactor(l, o, on, maps, spin, wrapN);
+        float s = shadowFactor(l, o, on, maps, spin, wrapN, pixel);
         if (s > 0) s *= netFactor(l, o, nets);
         if (s > 0 && l.pos.w > 1.5 && l.params.y > 0.5) s *= sunGate(p, -axis, int(l.params.z), holes);
         if (hasHaze && s > 0) s *= exp(-l.intensity.w * length(l.pos.xyz - p));   // haze between light and surface
@@ -264,7 +422,7 @@ enum Shaders {
 
     static float3 illuminance(constant Light& l, float3 p, float3 n, depth2d_array<float> maps, constant Net* nets,
                               constant Aperture* holes, texture2d_array<float> ies) {
-        return lightSurface(l, p, n, n, float4(0), p, n, maps, 0, nets, holes, ies).diffuse;
+        return lightSurface(l, p, n, n, float4(0), p, n, maps, float2(0), 0, nets, holes, ies).diffuse;
     }
 
     struct Patch { float4 center; float4 normal; float4 du; float4 dv; };   // center.w: area
@@ -342,9 +500,15 @@ enum Shaders {
         if (lane == 0) out[vid] = sum;
     }
 
+    // The points `Mesh.smoothed` put between two vertices take the mean of theirs.
+    kernel void gatherBetween(uint i [[thread_position_in_grid]], device float3* out [[buffer(1)]], const device uint2* ends [[buffer(0)]],
+                              constant uint& first [[buffer(2)]]) {
+        out[first + i] = (out[ends[i].x] + out[ends[i].y]) / 2;
+    }
+
     // Monitor: rgb = luminance cd/m2, a = view depth in metres.
     // Third eye: rgb = exposed linear (overlays: display linear), a = 1 for overlays.
-    struct FOut { float4 color [[color(0)]]; uint mask [[sample_mask]]; };
+    struct FOut { float4 color [[color(0)]]; uint mask [[sample_mask, function_constant(cuts)]]; };
 
     fragment FOut sceneFragment(VOut in [[stage_in]], constant Frame& f [[buffer(2)]], constant Item& it [[buffer(3)]],
                                 constant Light* lights [[buffer(4)]], depth2d_array<float> maps [[texture(0)]],
@@ -352,7 +516,8 @@ enum Shaders {
                                 const device uint* indices [[buffer(7)]], const device float3* positions [[buffer(8)]],
                                 const device float3* normals [[buffer(9)]], uint prim [[primitive_id]],
                                 constant Net* nets [[buffer(10)]], constant Aperture* holes [[buffer(11)]],
-                                texture2d_array<float> ies [[texture(6)]]
+                                texture2d_array<float> ies [[texture(6)]], texture2d<float> surfaceMap [[texture(3)]],
+                                texture2d<float> open [[texture(4)]]
     #ifdef HAS_BARYCENTRIC
                                 , float3 bary [[barycentric_coord]]
     #endif
@@ -362,7 +527,7 @@ enum Shaders {
         depth = abs(depth);
         uint mask = 0xF;   // 4x MSAA; alpha holds depth, so opacity becomes sample coverage
         if (it.info.x > 1.5) return { float4(it.color.rgb, third ? 1.0 : depth), mask };
-        if (hasScenery && it.shade.w > 0.5) {   // a room face: cut the window openings
+        if (cuts && hasScenery && it.shade.w > 0.5) {   // a room face: cut the window openings
             for (int i = 0; i < int(f.info.w); i++) {
                 float3 u = holes[i].u.xyz, h = holes[i].v.xyz, q = in.world - holes[i].origin.xyz;
                 float x = dot(q, u) / dot(u, u), y = dot(q, h) / dot(h, h);
@@ -376,18 +541,18 @@ enum Shaders {
         if (it.info.z > 0.5) {
             float4 t = albedoMap.sample(surfaceSampler, in.uv);
             albedo *= t.rgb;
-            if (it.info.z > 1.5) {
+            if (cuts && it.info.z > 1.5) {
                 float dither = fract(52.9829189 * fract(dot(floor(in.position.xy), float2(0.06711056, 0.00583715))));
                 mask = (1u << uint(clamp(t.a * 4 + dither, 0.0, 4.0))) - 1;
             }
             // two-sided: hair cards, and the inside of collars and cuffs
             if (dot(n, v) < (it.info.z > 1.5 ? 0.0 : -0.05)) { n = -n; smoothN = n; }
             if (it.info.w > 0.5) n = mappedNormal(n, in.world, in.uv, normalMap.sample(surfaceSampler, in.uv).xyz * 2 - 1);
-        } else if (dot(n, v) < -0.05) {
+        } else if (cuts && dot(n, v) < -0.05) {
             // Winding-independent back-face removal, so walls between the eye and the set disappear.
             discard_fragment();
         }
-        float3 c;
+        float3 c, ambient = 1;   // ambient: how open the point is to light from all round
         if (it.info.x > 0.5) {
             c = albedo;   // emissive: colour x nits, times the picture on a translight
         } else {
@@ -408,7 +573,23 @@ enum Shaders {
             // Head textures paint hair, brows and lashes on the skin material: no skin shine on dark texels.
             // ponytail: luminance mask (ASSUMED thresholds), so very dark skin loses shine too; a per-asset mask map if that matters
             float shine = it.shade.z > 0.5 && it.info.z > 0.5 ? smoothstep(0.04, 0.16, dot(albedo / max(it.color.rgb, 1e-3), float3(0.2126, 0.7152, 0.0722))) : 1.0;
-            float spin = fract(52.9829189 * fract(dot(floor(in.position.xy), float2(0.06711056, 0.00583715)))) * 6.2831853;
+            float4 shade = it.shade;
+            float visible = visibilityAt(in.position.xy, depth, open);
+            if (it.glow.w > 0.5) {   // as the path tracer reads them
+                float4 s = surfaceMap.sample(surfaceSampler, in.uv);
+                if (it.glow.w < 1.5) {
+                    shade.x = clamp(s.g, 0.12, 1.0);
+                    shade.y = mix(0.04, dot(albedo, float3(0.2126, 0.7152, 0.0722)), s.b);
+                    visible = min(visible, s.r);
+                } else {
+                    shine *= saturate(s.r * 2.2);
+                    if (shade.z < 0.5) { shade.x = mix(0.75, 0.4, s.r); shade.y = 0.035; }
+                }
+            }
+            ambient = openTo(visible, albedo);
+            float2 at = floor(in.position.xy);
+            float2 spin = float2(fract(52.9829189 * fract(dot(at, float2(0.06711056, 0.00583715)))) * 6.2831853, dot(at - 2 * floor(at / 2), float2(1, 2)));
+            float pixel = max(length(dfdx(in.world)), length(dfdy(in.world)));
             Lit sum = { float3(0), float3(0) };
             for (int i = 0; i < int(f.info.x); i++) {
                 float3 from = origin;
@@ -416,16 +597,23 @@ enum Shaders {
                 float texel = 2 * lights[i].shadow.y * length(lights[i].pos.xyz - in.world) / 2048;
                 from += smoothN * texel * (1 + 3 * (1 - saturate(dot(smoothN, normalize(lights[i].pos.xyz - in.world)))));
     #endif
-                Lit one = lightSurface(lights[i], in.world, n, v, it.shade, from, n, maps, spin, nets, holes, ies);
+                Lit one = lightSurface(lights[i], in.world, n, v, shade, from, n, maps, spin, pixel, nets, holes, ies);
                 sum.diffuse += one.diffuse;
                 sum.specular += one.specular;
             }
-            c = albedo * (1 - it.shade.y) * (sum.diffuse + in.indirect + (hasScenery && f.sky.w > 0.5 ? shIrradiance(f.sh, n) : f.sky.rgb * (0.5 + 0.5 * n.y))) / M_PI_F + sum.specular * shine + it.glow.rgb;
+            bool cube = it.info.y > 1.5, sh = hasScenery && f.sky.w > 0.5;
+            float3 around = (cube ? cubeLux(it, n) : in.indirect) + (sh ? shIrradiance(f.sh, n) : f.sky.rgb * (0.5 + 0.5 * n.y));
+            c = albedo * (1 - shade.y) * (sum.diffuse + around * ambient) / M_PI_F + sum.specular * shine + it.glow.rgb;
+            if (shade.x > 0) {   // the room or sky mirrored in it: the same light from the mirror direction, blurred as a cosine lobe is
+                float3 r = reflect(-v, n);
+                float3 e = (cube ? cubeLux(it, r) : in.indirect) + (sh ? shIrradiance(f.sh, r) : f.sky.rgb * (0.5 + 0.5 * r.y));
+                c += e / M_PI_F * (ambientGloss(shade.x, saturate(dot(n, v)), shade.y) * shine * visible);
+            }
         }
         if (third) {
             // fixed exposure plus a viewing fill so the set stays readable with no lights (not part of the lighting sim)
             float fill = 0.05 + 0.10 * max(dot(n, v), 0.0) + 0.04 * n.y;
-            return { float4(c * f.info.z + (it.info.x > 0.5 ? float3(0) : albedo * fill), 0), mask };
+            return { float4(c * f.info.z + (it.info.x > 0.5 ? float3(0) : albedo * fill * ambient), 0), mask };
         }
         return { float4(c, depth), mask };
     }
