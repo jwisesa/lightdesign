@@ -43,7 +43,8 @@ struct Timeline: View {
                         .help("Camera move from this key to the next")
                     }
                 } else {
-                    Button("Add Camera Key", systemImage: "diamond") { model.selection = .camera; _ = model.recordKey() }
+                    let person = model.selection?.isCharacter == true
+                    Button(person ? "Add Character Key" : "Add Camera Key", systemImage: "diamond") { if !person { model.selection = .camera }; _ = model.recordKey() }
                         .help("Starts the animation here. K keys the selected camera or character")
                 }
             }

@@ -40,6 +40,7 @@ struct ThirdEyeView: View {
                     depthPlanes(size)
                     labels(size)
                     gizmo(size)
+                    poseDots(size)
                 }
                 BuildOverlay(model: model, size: size)
                 dropMarker(size)
@@ -50,17 +51,20 @@ struct ThirdEyeView: View {
             .overlay(alignment: .bottomLeading) {
                 Text("Drag object to move · drag empty, ⌥, middle or two-finger orbit · right, Space or ⇧ two-finger pan · wheel or pinch zoom · ⌥ right dolly · F frame · ⇧F all · PgUp/Dn height · [ ] turn · K key · 1/3/7/5 views")
                     .font(.caption).foregroundStyle(.secondary).lineLimit(1).padding(6).allowsHitTesting(false)
-                    .opacity(compact || model.tool == .build ? 0 : 1)
+                    .opacity(compact || model.tool == .build || model.tool == .pose ? 0 : 1)
             }
             .overlay(alignment: .topLeading) {
                 if !compact {
                     VStack(alignment: .leading, spacing: 0) {
                         viewControls
                         if model.tool == .build { BuildHint(model: model).padding(.leading, 8) }
+                        if model.tool == .pose { PoseHint(model: model).padding(.leading, 8) }
                     }
                 }
             }
-            .overlay(alignment: .bottom) { seatPrompt.padding(.bottom, 32) }
+            .overlay(alignment: .bottom) {
+                VStack(spacing: 6) { seatPrompt; if !compact { KeyPrompt(model: model) } }.padding(.bottom, 32)
+            }
             .overlay(alignment: .topTrailing) {
                 if !compact, model.document.haze != nil {
                     Text("Haze shows in the monitor and stills").font(.caption).foregroundStyle(.secondary).padding(6).allowsHitTesting(false)
@@ -97,10 +101,11 @@ struct ThirdEyeView: View {
                 Text("Move").tag(GizmoTool.move)
                 Text("Rotate").tag(GizmoTool.rotate)
                 Text("Scale").tag(GizmoTool.scale)
+                Text("Pose").tag(GizmoTool.pose)
                 Text("Build").tag(GizmoTool.build)
             }
             .pickerStyle(.segmented).labelsHidden().fixedSize()
-            .help("Select (Q), Move (W), Rotate: yaw, tilt, roll (E), Scale: character, room and imported models (R), Build: walls, doors and windows (B)")
+            .help("Select (Q), Move (W), Rotate: yaw, tilt, roll (E), Scale: character, room and imported models (R), Pose: hands, feet, head and body (P), Build: walls, doors and windows (B)")
             Toggle("Snap", isOn: $model.snapping).toggleStyle(.button)
                 .help("Snap 0.10 m, 15°, 0.05 (⇧Tab); hold ⌘ while dragging to invert")
             Divider().frame(height: 16)
@@ -219,6 +224,52 @@ struct ThirdEyeView: View {
             }
         }
         .allowsHitTesting(false)
+    }
+
+    /// The Pose tool's handles on the selected character: round ones move, square ones turn.
+    private func handles(_ size: CGSize) -> [(handle: PoseHandle, at: CGPoint, world: SIMD3<Double>)] {
+        let doc = model.shown
+        guard model.tool == .pose, let s = model.selection, !doc.isHidden(s), !doc.isLocked(s), let m = doc.who(s) else { return [] }
+        return m.poseHandles(model.catalog).compactMap { h in screen(h.at, size).map { (h.handle, $0, h.at) } }
+    }
+
+    private func handle(at p: CGPoint, _ size: CGSize) -> (handle: PoseHandle, at: CGPoint, world: SIMD3<Double>)? {
+        handles(size).map { ($0, hypot($0.at.x - p.x, $0.at.y - p.y)) }.filter { $0.1 < 14 }.min { $0.1 < $1.1 }?.0
+    }
+
+    private func poseDots(_ size: CGSize) -> some View {
+        let dots = handles(size), active = model.poseHandle, hover = model.hoverPose
+        return Canvas { context, _ in
+            for d in dots {
+                let on = d.handle == (active ?? hover), r = on ? 8.0 : 6.0, box = CGRect(x: d.at.x - r, y: d.at.y - r, width: 2 * r, height: 2 * r)
+                let shape = d.handle.moves ? Path(ellipseIn: box) : Path(roundedRect: box.insetBy(dx: 1, dy: 1), cornerRadius: 2)
+                context.fill(shape, with: .color(on ? .yellow : d.handle.moves ? Theme.tape : .cyan))
+                context.stroke(shape, with: .color(.black.opacity(0.8)), lineWidth: 1.5)
+            }
+            if let d = dots.first(where: { $0.handle == (active ?? hover) }) {
+                let text = context.resolve(Text(d.handle.name).font(.caption.bold()).foregroundStyle(Theme.tapeInk)), w = text.measure(in: size)
+                let box = CGRect(x: d.at.x + 14, y: d.at.y - w.height / 2 - 1, width: w.width + 8, height: w.height + 2)
+                context.fill(Path(roundedRect: box, cornerRadius: 3), with: .color(.yellow))
+                context.draw(text, at: CGPoint(x: box.midX, y: box.midY))
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
+    /// A hand or foot follows the pointer across the view; the head, chest and hips turn 0.4° a point (ASSUMED feel).
+    private func pose(_ h: PoseHandle, _ s: Selection, _ at: SIMD3<Double>, _ start: SceneDocument, from: CGPoint, to p: CGPoint, _ size: CGSize) {
+        var next = start
+        let view = ray(CGPoint(x: size.width / 2, y: size.height / 2), size).direction, catalog = model.catalog
+        if h.moves {
+            guard let a = Gizmo.planeHit(ray(from, size), point: at, normal: view), let b = Gizmo.planeHit(ray(p, size), point: at, normal: view) else { return }
+            next.updateCharacter(s) { $0.reach(h, to: at + b - a, catalog) }
+        } else if let m = start.who(s) {
+            // seen from behind, the side facing you goes the other way
+            let yaw = m.yawDeg * .pi / 180, side: Double = sin(yaw) * view.x + cos(yaw) * view.z <= 0 ? 1 : -1
+            next.updateCharacter(s) { $0.turn(h, yaw: (p.x - from.x) * 0.4 * side, lean: (p.y - from.y) * 0.4, from: m) }
+        }
+        (next.orbit, next.falseColor) = (model.document.orbit, model.document.falseColor)
+        model.live = next
     }
 
     /// True north on the floor, while the sun comes from date and place.
@@ -429,8 +480,16 @@ struct ThirdEyeView: View {
             model.buildDown(ray(p, size), reach: reach(size))
             return
         }
+        if button == 0, !space, !flags.contains(.option), let hit = handle(at: p, size), let s = model.selection {
+            model.editGesture(true)
+            model.poseHandle = hit.handle
+            model.press = Press(mode: .pose(hit.handle, s, at: hit.world, start: model.document), start: p, button: button)
+            NSCursor.closedHand.set()
+            return
+        }
         let handle = model.selection == nil ? nil : Gizmo.hit(p, handles: handleLines(size))
-        let grab = raw == 0 && handle == nil && model.tool != .build ? draggable(p, size) : nil
+        // while posing, a miss beside a dot must not slide the person away: it orbits
+        let grab = raw == 0 && handle == nil && model.tool != .build && model.tool != .pose ? draggable(p, size) : nil
         let input = ViewportInput.mode(button: raw, shift: flags.contains(.shift), option: flags.contains(.option),
                                        control: flags.contains(.control), space: space, onHandle: handle != nil, onObject: grab != nil)
         var press = Press(mode: .pending, start: p, button: button)
@@ -512,6 +571,7 @@ struct ThirdEyeView: View {
             model.navigate(Navigate.pan(model.shown.orbit, dx: delta.width, dy: delta.height, size: size), held: true)
         case .build:
             if moved || model.build.press?.dragging == true { model.buildDrag(ray(p, size), reach: reach(size), snap: model.snapping != flags.contains(.command)) }
+        case .pose(let h, let s, let at, let start): if moved || model.live != nil { pose(h, s, at, start, from: press.start, to: p, size) }
         case .pending, .done: break
         }
     }
@@ -526,6 +586,11 @@ struct ThirdEyeView: View {
             model.commitLive()   // while the gesture is still held: one undo step
             model.editGesture(false)
             model.activeHandle = nil
+            NSCursor.arrow.set()
+        case .pose:
+            model.commitLive()
+            model.editGesture(false)
+            model.poseHandle = nil
             NSCursor.arrow.set()
         case .build: model.buildUp(ray(p, size), reach: reach(size), snap: model.snapping != NSEvent.modifierFlags.contains(.command))
         case .pending where press.button == 0 && model.tool != .build:
@@ -589,6 +654,7 @@ struct ThirdEyeView: View {
         }
         guard let p else {
             if model.hoverHandle != nil { model.hoverHandle = nil }
+            if model.hoverPose != nil { model.hoverPose = nil }
             NSCursor.arrow.set()
             return
         }
@@ -597,7 +663,9 @@ struct ThirdEyeView: View {
             model.hoverTime = now
             let handle = model.selection == nil ? nil : Gizmo.hit(p, handles: handleLines(size))
             if model.hoverHandle != handle { model.hoverHandle = handle }
-            model.hoverObject = handle == nil && draggable(p, size) != nil
+            let dot = self.handle(at: p, size)?.handle
+            if model.hoverPose != dot { model.hoverPose = dot }
+            model.hoverObject = dot != nil || (model.tool != .pose && handle == nil && draggable(p, size) != nil)
         }
         (model.hoverObject ? NSCursor.openHand : .arrow).set()
     }

@@ -340,7 +340,7 @@ public enum Picking {
 
 // MARK: Gizmos
 
-public enum GizmoTool: String, CaseIterable, Sendable { case select = "Select", move = "Move", rotate = "Rotate", scale = "Scale", build = "Build" }
+public enum GizmoTool: String, CaseIterable, Sendable { case select = "Select", move = "Move", rotate = "Rotate", scale = "Scale", pose = "Pose", build = "Build" }
 
 /// axis and scale: 0 X, 1 Y, 2 Z. ring: 0 pan, 1 tilt, 2 roll. floor: the horizontal plane square.
 /// body: the object itself, grabbed at that world point; it slides on the horizontal plane through it.

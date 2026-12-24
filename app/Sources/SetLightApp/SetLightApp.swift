@@ -94,6 +94,7 @@ struct SetLightApp: App {
             }
             CommandMenu("Scene") {
                 Button(model.tool == .build ? "Stop Building (B)" : "Build Walls (B)") { model.page = .set; model.toggleBuild() }
+                Button(model.tool == .pose ? "Stop Posing (P)" : "Pose Characters (P)") { model.togglePosing() }
                 Button("Search Library (A)") { model.findInLibrary() }.keyboardShortcut("f")
                 Button("Aim Light at Character") { model.aimSelectedLight() }
                     .keyboardShortcut("a", modifiers: [.command, .shift])

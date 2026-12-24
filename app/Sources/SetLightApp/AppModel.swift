@@ -9,7 +9,7 @@ import simd
 
 /// A mouse press in the third eye, from down to up.
 struct Press {
-    enum Mode { case pending, orbit, pan, dolly, gizmo(GizmoHandle, Selection, from: Ray, start: SceneDocument), build, done }
+    enum Mode { case pending, orbit, pan, dolly, gizmo(GizmoHandle, Selection, from: Ray, start: SceneDocument), pose(PoseHandle, Selection, at: SIMD3<Double>, start: SceneDocument), build, done }
     var mode: Mode
     var start: CGPoint
     var button: Int
@@ -100,6 +100,7 @@ final class AppModel {
         didSet {
             if tool == .build, oldValue != .build { enterBuild(from: oldValue) }
             if tool != .build, oldValue == .build { leaveBuild() }
+            if tool == .pose { beginPosing() } else { (poseHandle, hoverPose) = (nil, nil) }
         }
     }
     var build = BuildState()
@@ -107,6 +108,9 @@ final class AppModel {
     var renaming: Selection?
     var activeHandle: GizmoHandle?
     var hoverHandle: GizmoHandle?
+    var poseHandle: PoseHandle?   // dragged with the Pose tool
+    var hoverPose: PoseHandle?
+    var poses = (try? UserPoses.load()) ?? []   // the user's own, for any scene
     @ObservationIgnored var hoverTime = 0.0
     @ObservationIgnored var hoverObject = false
     @ObservationIgnored var scrollAnchor: SIMD3<Double>?   // of the swipe or pinch in progress
@@ -432,9 +436,12 @@ final class AppModel {
 
     /// Esc during a gizmo drag: back to the start, with no undo entry.
     func cancelDrag() -> Bool {
-        guard case .gizmo = press?.mode else { return false }
+        switch press?.mode {
+        case .gizmo, .pose: break
+        default: return false
+        }
         press?.mode = .done
-        activeHandle = nil
+        (activeHandle, poseHandle) = (nil, nil)
         live = nil
         interacting = false
         held = nil
@@ -1272,6 +1279,7 @@ final class AppModel {
         case "w": tool = .move
         case "e": tool = .rotate
         case "r": tool = .scale
+        case "p": togglePosing()
         case "b": toggleBuild()
         case "f": if shift { frameAll() } else { frameSelected() }
         case "x": document.falseColor.toggle()

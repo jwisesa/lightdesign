@@ -139,15 +139,11 @@ struct InspectorView: View {
         TapeSection("Position and rotation") {
             NumberRow(title: "Pan", value: m.yawDeg, unit: "°", range: -180...180, step: 5, digits: 1, reset: 0, slider: true)
                 .help("Where the character faces: E and drag the PAN knob, or [ ] for 15° steps")
-            if m.wrappedValue.asset(model.catalog) != nil {
-                NumberRow(title: "Head turn", value: Binding(get: { m.wrappedValue.lookYawDeg ?? 0 },
-                                                              set: { m.wrappedValue.lookYawDeg = $0 == 0 ? nil : $0 }),
-                          unit: "°", range: -Mannequin.maxLookDeg...Mannequin.maxLookDeg, step: 5, digits: 0, reset: 0, slider: true)
-            }
             NumberRow(title: "X", value: Binding(get: { m.wrappedValue.position.x }, set: { model.document.moveCharacter(s, to: SIMD3($0, m.wrappedValue.position.y, m.wrappedValue.position.z)) }), unit: "m")
             NumberRow(title: "Z", value: Binding(get: { m.wrappedValue.position.z }, set: { model.document.moveCharacter(s, to: SIMD3(m.wrappedValue.position.x, m.wrappedValue.position.y, $0)) }), unit: "m")
         }
         .disabled(locked)
+        PoseSections(model: model, s: s)
         TapeSection("Character") {
             let who = m.wrappedValue
             let asset = who.asset(model.catalog)
@@ -193,21 +189,6 @@ struct InspectorView: View {
                 if who.skinTone != nil {
                     Button("Default skin tone") { m.wrappedValue.skinTone = nil }
                 }
-            }
-            // a pose the model has no mesh for is not offered
-            Picker("Pose", selection: Binding(get: { who.effectivePose(asset) },
-                                              set: { new in
-                                                  if !locked, !new.hasPrefix("seated"), who.seatProp != nil { model.standUp(s) }
-                                                  model.document.updateCharacter(s) { $0.pose = new == "standing" ? nil : new }
-                                                  // picking a seated pose next to a free chair means sitting on that chair
-                                                  if !locked, new.hasPrefix("seated"), let seat = model.document.seatOffer(s, model.catalog) { model.sit(s, on: seat) }
-                                              })) {
-                ForEach(Pose.all.filter { asset == nil ? $0.id != "lean" : asset?.poses[$0.id] != nil }, id: \.id) { Text($0.name).tag($0.id) }
-            }
-            if who.seatProp != nil {
-                Button("Stand up") { model.standUp(s) }.disabled(locked)
-            } else if let seat = model.document.seatOffer(s, model.catalog) {
-                Button("Sit on the seat next to them") { model.sit(s, on: seat) }.disabled(locked)
             }
             if let asset {
                 NumberRow(title: "Height", value: Binding(get: { asset.heightM * (m.wrappedValue.heightScale ?? 1) },
@@ -286,6 +267,9 @@ struct InspectorView: View {
         .disabled(model.document.isLocked(.prop(p.id)))
         TapeSection("Prop") {
             LabeledContent("Model", value: model.catalog.propName(p.asset))
+            if model.catalog.scans.contains(where: { $0.id == p.asset }) {
+                Text("A scanned person is one solid shape: it can be moved and turned, not posed. Add someone from People to pose them.").font(.caption).foregroundStyle(.secondary)
+            }
             if let gear = model.catalog.gearItem(p.asset) {
                 LabeledContent("Confidence") {
                     Text(gear.statusLabel).foregroundStyle(gear.status == "datasheet" ? Color.secondary : Theme.assumed)
