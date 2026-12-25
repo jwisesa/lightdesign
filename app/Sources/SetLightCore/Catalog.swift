@@ -240,6 +240,8 @@ public extension Catalog {
     /// data/local is this Mac's own and not in the repository, so it may be missing.
     static func loadExtended(dataDir: URL) -> Catalog {
         var c = load(dataDir: dataDir)
+        // cast members that may not be redistributed; make_dist.sh does not copy data/local
+        c.characters += CharacterAsset.load(dir: dataDir.appending(path: "local/characters"), &c.issues)
         func read<T: Decodable>(_ type: T.Type, _ file: String) -> T? {
             let url = dataDir.appending(path: file)
             guard FileManager.default.fileExists(atPath: url.path) else { return nil }

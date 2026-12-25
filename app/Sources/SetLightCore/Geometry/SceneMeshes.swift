@@ -452,7 +452,7 @@ public enum SceneMeshes {
         var items = groups.map { g in
             let mat = a.materials[g.material]
             // the eye textures read blood red at exposure: pulled towards brown-grey (chosen by eye, ASSUMED)
-        let tone = mat.name == "eyes" ? SIMD3<Float>(0.85, 1.1, 1.1) : mat.skin == true ? (m.skinTone ?? a.skinTone)?.factor : nil
+        let tone = mat.name == "eyes" ? SIMD3<Float>(0.85, 1.1, 1.1) : mat.skin == true && mat.name != "scan" ? (m.skinTone ?? a.skinTone)?.factor : nil   // "scan": skin and clothes in one
             var mesh = g.mesh
             if skin == nil, m.step == 2 {   // the other leg: the walking mesh seen in a mirror
                 mesh.positions = mesh.positions.map { SIMD3(-$0.x, $0.y, $0.z) }

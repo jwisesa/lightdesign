@@ -485,3 +485,10 @@ ambientCG (https://docs.ambientcg.com/license/): Tiles107, Carpet016, OfficeCeil
 `neutral.jpg` in painted_brick and smooth_concrete_floor is our own grey copy (tools_scripts/neutral_textures.swift). data/materials.json names the
 finishes: typical reflectances from the IESVE and Decrolux tables linked there, the rest ASSUMED; `mean` is computed from the pictures; every
 `tile_m` is ASSUMED (counted courses, boards and tiles), and so are the paint colours.
+
+## Renderpeople free people (2026-12-25)
+
+Downloaded by the user from https://renderpeople.com/free-3d-people/ (rigged, posed and animated sample zips).
+Licence: free samples, usable commercially, the 3D data may not be passed on. Kept in `data/local/` only:
+not in git, not in `dist/`. Rigged Eric, Carla and Claudia are baked into `data/local/characters/` with
+`tools_scripts/convert_renderpeople.py`.
